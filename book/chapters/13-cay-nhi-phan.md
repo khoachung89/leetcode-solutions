@@ -11289,8 +11289,8 @@ Mọi đường sau khi chỉnh đều có tổng 9.
 ### Bài liên quan (cùng tag)
 
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Binary Tree, Dynamic Programming, Tree)
+- [3068. Find the Maximum Sum of Node Values](11-tham-lam.md#p3068) (Array, Dynamic Programming, Greedy, Tree)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
 - [95. Unique Binary Search Trees II](#p0095) (Binary Tree, Dynamic Programming, Tree)
 - [96. Unique Binary Search Trees](10-quy-hoach-dong.md#p0096) (Binary Tree, Dynamic Programming, Tree)
-- [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105) (Array, Binary Tree, Tree)

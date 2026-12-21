@@ -1,6 +1,6 @@
 # Medium problems
 
-1180 solved. Back to the [main index](../README.md).
+1253 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -1184,3 +1184,76 @@
 | 2982 | [Find Longest Special Substring That Occurs Thrice II](2982-find-longest-special-substring-that-occurs-thrice-ii/solution.md) | Medium | Hash Table, String, Binary Search, Sliding Window, Counting | Three longest runs per letter |
 | 2997 | [Minimum Number of Operations to Make Array XOR Equal to K](2997-minimum-number-of-operations-to-make-array-xor-equal-to-k/solution.md) | Medium | Array, Bit Manipulation | XOR all, count set bits |
 | 2998 | [Minimum Number of Operations to Make X and Y Equal](2998-minimum-number-of-operations-to-make-x-and-y-equal/solution.md) | Medium | Dynamic Programming, Breadth-First Search, Memoization | Memoized recursion around multiples of 5 and 11 |
+| 3001 | [Minimum Moves to Capture The Queen](3001-minimum-moves-to-capture-the-queen/solution.md) | Medium | Math, Enumeration | Case analysis of rook and bishop lines |
+| 3002 | [Maximum Size of a Set After Removals](3002-maximum-size-of-a-set-after-removals/solution.md) | Medium | Array, Hash Table, Greedy | Greedy count of unique and shared values |
+| 3006 | [Find Beautiful Indices in the Given Array I](3006-find-beautiful-indices-in-the-given-array-i/solution.md) | Medium | Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm | KMP matching plus two pointers |
+| 3007 | [Maximum Number That Sum of the Prices Is Less Than or Equal to K](3007-maximum-number-that-sum-of-the-prices-is-less-than-or-equal-to-k/solution.md) | Medium | Math, Binary Search, Dynamic Programming, Bit Manipulation | Binary search on the answer with per-bit counting |
+| 3011 | [Find if Array Can Be Sorted](3011-find-if-array-can-be-sorted/solution.md) | Medium | Array, Bit Manipulation, Sorting | Groups of equal set-bit counts |
+| 3012 | [Minimize Length of Array Using Operations](3012-minimize-length-of-array-using-operations/solution.md) | Medium | Array, Math, Greedy, Number Theory | Math on the minimum value |
+| 3015 | [Count the Number of Houses at a Certain Distance I](3015-count-the-number-of-houses-at-a-certain-distance-i/solution.md) | Medium | Breadth-First Search, Graph Theory, Prefix Sum | Shortest distance by enumerating pairs |
+| 3016 | [Minimum Number of Pushes to Type Word II](3016-minimum-number-of-pushes-to-type-word-ii/solution.md) | Medium | Hash Table, String, Greedy, Sorting, Counting | Greedy: most frequent letters get the cheapest key slots |
+| 3020 | [Find the Maximum Number of Elements in Subset](3020-find-the-maximum-number-of-elements-in-subset/solution.md) | Medium | Array, Hash Table, Enumeration | Count values, climb the chain of squares from each start |
+| 3021 | [Alice and Bob Playing Flower Game](3021-alice-and-bob-playing-flower-game/solution.md) | Medium | Math | Parity counting |
+| 3025 | [Find the Number of Ways to Place People I](3025-find-the-number-of-ways-to-place-people-i/solution.md) | Medium | Array, Math, Geometry, Sorting, Enumeration | Sort by x then y descending, scan right keeping the highest y below |
+| 3026 | [Maximum Good Subarray Sum](3026-maximum-good-subarray-sum/solution.md) | Medium | Array, Hash Table, Prefix Sum | Prefix sums with a hash map of the smallest prefix before each value |
+| 3029 | [Minimum Time to Revert Word to Initial State I](3029-minimum-time-to-revert-word-to-initial-state-i/solution.md) | Medium | String, Rolling Hash, String Matching, Hash Function | Try each shift: is the suffix at t*k a prefix of the word? |
+| 3030 | [Find the Grid of Region Average](3030-find-the-grid-of-region-average/solution.md) | Medium | Array, Matrix | Check every 3x3 window, accumulate averages per cell |
+| 3034 | [Number of Subarrays That Match a Pattern I](3034-number-of-subarrays-that-match-a-pattern-i/solution.md) | Medium | Array, Rolling Hash, String Matching, Hash Function | Brute-force window check on comparison signs |
+| 3035 | [Maximum Palindromes After Operations](3035-maximum-palindromes-after-operations/solution.md) | Medium | Array, Hash Table, String, Greedy, Sorting, Counting | Count letter pairs, fill shortest words first |
+| 3039 | [Apply Operations to Make String Empty](3039-apply-operations-to-make-string-empty/solution.md) | Medium | Array, Hash Table, Sorting, Counting | Max frequency letters ordered by last index |
+| 3040 | [Maximum Number of Operations With the Same Score II](3040-maximum-number-of-operations-with-the-same-score-ii/solution.md) | Medium | Array, Dynamic Programming, Memoization | Interval DP for each of three scores |
+| 3043 | [Find the Length of the Longest Common Prefix](3043-find-the-length-of-the-longest-common-prefix/solution.md) | Medium | Array, Hash Table, String, Trie | Hash set of numeric prefixes |
+| 3044 | [Most Frequent Prime](3044-most-frequent-prime/solution.md) | Medium | Array, Hash Table, Math, Matrix, Counting, Enumeration, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve | Enumerate 8-direction rays, count primes |
+| 3047 | [Find the Largest Area of Square Inside Two Rectangles](3047-find-the-largest-area-of-square-inside-two-rectangles/solution.md) | Medium | Array, Math, Geometry | Pairwise rectangle intersection |
+| 3048 | [Earliest Second to Mark Indices I](3048-earliest-second-to-mark-indices-i/solution.md) | Medium | Array, Binary Search | Binary search on the answer with a greedy check |
+| 3066 | [Minimum Operations to Exceed Threshold Value II](3066-minimum-operations-to-exceed-threshold-value-ii/solution.md) | Medium | Array, Heap (Priority Queue), Simulation | Min-heap simulation |
+| 3067 | [Count Pairs of Connectable Servers in a Weighted Tree Network](3067-count-pairs-of-connectable-servers-in-a-weighted-tree-network/solution.md) | Medium | Array, Tree, Depth-First Search | DFS from every node, counting per branch |
+| 3070 | [Count Submatrices with Top-Left Element and Sum Less Than k](3070-count-submatrices-with-top-left-element-and-sum-less-than-k/solution.md) | Medium | Array, Matrix, Prefix Sum | Running column sums over prefix rectangles |
+| 3071 | [Minimum Operations to Write the Letter Y on a Grid](3071-minimum-operations-to-write-the-letter-y-on-a-grid/solution.md) | Medium | Array, Hash Table, Matrix, Counting | Count values on and off the Y, try every color pair |
+| 3075 | [Maximize Happiness of Selected Children](3075-maximize-happiness-of-selected-children/solution.md) | Medium | Array, Greedy, Sorting | Sort descending, greedy |
+| 3076 | [Shortest Uncommon Substring in an Array](3076-shortest-uncommon-substring-in-an-array/solution.md) | Medium | Array, Hash Table, String, Trie | Substring counting with hash map |
+| 3080 | [Mark Elements on Array by Performing Queries](3080-mark-elements-on-array-by-performing-queries/solution.md) | Medium | Array, Hash Table, Sorting, Heap (Priority Queue), Simulation | Sorted index order with a moving pointer |
+| 3081 | [Replace Question Marks in String to Minimize Its Value](3081-replace-question-marks-in-string-to-minimize-its-value/solution.md) | Medium | Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting | Greedy least-frequent letter, then sort |
+| 3084 | [Count Substrings Starting and Ending with Given Character](3084-count-substrings-starting-and-ending-with-given-character/solution.md) | Medium | Math, String, Counting | Counting pairs (combinatorics) |
+| 3085 | [Minimum Deletions to Make String K-Special](3085-minimum-deletions-to-make-string-k-special/solution.md) | Medium | Hash Table, String, Greedy, Sorting, Counting | Try every kept minimum frequency |
+| 3091 | [Apply Operations to Make Sum of Array Greater Than or Equal to k](3091-apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k/solution.md) | Medium | Math, Greedy, Enumeration | Enumerate the final element value |
+| 3092 | [Most Frequent IDs](3092-most-frequent-ids/solution.md) | Medium | Array, Hash Table, Heap (Priority Queue), Ordered Set | Max-heap with lazy deletion |
+| 3096 | [Minimum Levels to Gain More Points](3096-minimum-levels-to-gain-more-points/solution.md) | Medium | Array, Prefix Sum | Prefix sum against the total |
+| 3097 | [Shortest Subarray With OR at Least K II](3097-shortest-subarray-with-or-at-least-k-ii/solution.md) | Medium | Array, Bit Manipulation, Sliding Window | Sliding window with per-bit counts |
+| 3100 | [Water Bottles II](3100-water-bottles-ii/solution.md) | Medium | Math, Simulation | Simulation |
+| 3101 | [Count Alternating Subarrays](3101-count-alternating-subarrays/solution.md) | Medium | Array, Math | Count subarrays by their right end |
+| 3106 | [Lexicographically Smallest String After Operations With Constraint](3106-lexicographically-smallest-string-after-operations-with-constraint/solution.md) | Medium | String, Greedy | Greedy left to right with cyclic distance |
+| 3107 | [Minimum Operations to Make Median of Array Equal to K](3107-minimum-operations-to-make-median-of-array-equal-to-k/solution.md) | Medium | Array, Greedy, Sorting | Sort, then fix the median and the values that cross k |
+| 3111 | [Minimum Rectangles to Cover Points](3111-minimum-rectangles-to-cover-points/solution.md) | Medium | Array, Greedy, Sorting | Sort x-coordinates, greedy interval covering |
+| 3112 | [Minimum Time to Visit Disappearing Nodes](3112-minimum-time-to-visit-disappearing-nodes/solution.md) | Medium | Array, Graph Theory, Heap (Priority Queue), Shortest Path | Dijkstra that skips arrivals at or after a node's deadline |
+| 3115 | [Maximum Prime Difference](3115-maximum-prime-difference/solution.md) | Medium | Array, Math, Number Theory, Primality Test | First and last prime index by trial division |
+| 3121 | [Count the Number of Special Characters II](3121-count-the-number-of-special-characters-ii/solution.md) | Medium | Hash Table, String | Last lowercase vs first uppercase index |
+| 3122 | [Minimum Number of Operations to Satisfy Conditions](3122-minimum-number-of-operations-to-satisfy-conditions/solution.md) | Medium | Array, Dynamic Programming, Matrix | Column DP over the 10 digit values |
+| 3128 | [Right Triangles](3128-right-triangles/solution.md) | Medium | Array, Hash Table, Math, Combinatorics, Counting | Row and column counts of ones |
+| 3129 | [Find All Possible Stable Binary Arrays I](3129-find-all-possible-stable-binary-arrays-i/solution.md) | Medium | Dynamic Programming, Prefix Sum | DP on counts with a run-length subtraction |
+| 3132 | [Find the Integer Added to Array II](3132-find-the-integer-added-to-array-ii/solution.md) | Medium | Array, Two Pointers, Sorting, Enumeration | Sorting plus subsequence check for three candidates |
+| 3133 | [Minimum Array End](3133-minimum-array-end/solution.md) | Medium | Bit Manipulation | Fill the free bits of x with the bits of n - 1 |
+| 3137 | [Minimum Number of Operations to Make Word K-Periodic](3137-minimum-number-of-operations-to-make-word-k-periodic/solution.md) | Medium | Hash Table, String, Counting | Count the k-length blocks, keep the most common one |
+| 3138 | [Minimum Length of Anagram Concatenation](3138-minimum-length-of-anagram-concatenation/solution.md) | Medium | Hash Table, String, Counting | Try divisors of n, compare letter counts of each block |
+| 3143 | [Maximum Points Inside the Square](3143-maximum-points-inside-the-square/solution.md) | Medium | Array, Hash Table, String, Binary Search, Sorting | Track nearest and second-nearest distance per tag |
+| 3144 | [Minimum Substring Partition of Equal Character Frequency](3144-minimum-substring-partition-of-equal-character-frequency/solution.md) | Medium | Hash Table, String, Dynamic Programming, Counting | Prefix DP, balance test by max count times distinct letters |
+| 3147 | [Taking Maximum Energy From the Mystic Dungeon](3147-taking-maximum-energy-from-the-mystic-dungeon/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Suffix sums with stride k |
+| 3148 | [Maximum Difference Score in a Grid](3148-maximum-difference-score-in-a-grid/solution.md) | Medium | Array, Dynamic Programming, Matrix | Telescoping sum plus 2D prefix minimum |
+| 3152 | [Special Array II](3152-special-array-ii/solution.md) | Medium | Array, Binary Search, Prefix Sum | Prefix count of same-parity neighbours |
+| 3153 | [Sum of Digit Differences of All Pairs](3153-sum-of-digit-differences-of-all-pairs/solution.md) | Medium | Array, Hash Table, Math, Counting | Per-digit-position counting |
+| 3159 | [Find Occurrences of an Element in an Array](3159-find-occurrences-of-an-element-in-an-array/solution.md) | Medium | Array, Hash Table | Precomputed occurrence index list |
+| 3160 | [Find the Number of Distinct Colors Among the Balls](3160-find-the-number-of-distinct-colors-among-the-balls/solution.md) | Medium | Array, Hash Table, Simulation | Two hash maps with color counts |
+| 3163 | [String Compression III](3163-string-compression-iii/solution.md) | Medium | String | Run-length scan capped at 9 |
+| 3164 | [Find the Number of Good Pairs II](3164-find-the-number-of-good-pairs-ii/solution.md) | Medium | Array, Hash Table | Counting with multiples enumeration (harmonic sum) |
+| 3169 | [Count Days Without Meetings](3169-count-days-without-meetings/solution.md) | Medium | Array, Sorting | Sort and merge intervals |
+| 3170 | [Lexicographically Minimum String After Removing Stars](3170-lexicographically-minimum-string-after-removing-stars/solution.md) | Medium | Hash Table, String, Stack, Greedy, Heap (Priority Queue) | Greedy with one stack of positions per letter |
+| 3175 | [Find The First Player to win K Games in a Row](3175-find-the-first-player-to-win-k-games-in-a-row/solution.md) | Medium | Array, Simulation | One-pass champion simulation |
+| 3176 | [Find the Maximum Length of a Good Subsequence I](3176-find-the-maximum-length-of-a-good-subsequence-i/solution.md) | Medium | Array, Hash Table, Dynamic Programming | DP by last value and change count, with a running best per count |
+| 3179 | [Find the N-th Value After K Seconds](3179-find-the-n-th-value-after-k-seconds/solution.md) | Medium | Array, Math, Simulation, Combinatorics, Prefix Sum | Repeated prefix sums (binomial coefficient) |
+| 3180 | [Maximum Total Reward Using Operations I](3180-maximum-total-reward-using-operations-i/solution.md) | Medium | Array, Dynamic Programming, Bit Manipulation, Sorting | Sort, then bitset subset-sum restricted to totals below each value |
+| 3185 | [Count Pairs That Form a Complete Day II](3185-count-pairs-that-form-a-complete-day-ii/solution.md) | Medium | Array, Hash Table, Counting | Counting remainders mod 24 |
+| 3186 | [Maximum Total Damage With Spell Casting](3186-maximum-total-damage-with-spell-casting/solution.md) | Medium | Array, Hash Table, Two Pointers, Binary Search, Dynamic Programming, Sorting, Counting | Sort distinct values, DP with a lagging pointer |
+| 3191 | [Minimum Operations to Make Binary Array Elements Equal to One I](3191-minimum-operations-to-make-binary-array-elements-equal-to-one-i/solution.md) | Medium | Array, Bit Manipulation, Queue, Sliding Window, Prefix Sum | Greedy left-to-right flipping |
+| 3192 | [Minimum Operations to Make Binary Array Elements Equal to One II](3192-minimum-operations-to-make-binary-array-elements-equal-to-one-ii/solution.md) | Medium | Array, Dynamic Programming, Greedy | Greedy with flip parity |
+| 3195 | [Find the Minimum Area to Cover All Ones I](3195-find-the-minimum-area-to-cover-all-ones-i/solution.md) | Medium | Array, Matrix | Bounding box in one scan |
+| 3196 | [Maximize Total Cost of Alternating Subarrays](3196-maximize-total-cost-of-alternating-subarrays/solution.md) | Medium | Array, Dynamic Programming | Two-state DP on the sign of each element |

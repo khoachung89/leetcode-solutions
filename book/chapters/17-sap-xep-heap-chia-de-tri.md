@@ -757,9 +757,9 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Bucket Sort, Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
+- [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Counting, Hash Table, Heap (Priority Queue), Sorting, String)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Counting, Hash Table, Heap (Priority Queue), Sorting)
 - [1054. Distant Barcodes](11-tham-lam.md#p1054) (Counting, Hash Table, Heap (Priority Queue), Sorting)
-- [1366. Rank Teams by Votes](01-mang-va-bang-bam.md#p1366) (Counting, Hash Table, Sorting, String)
 
 ---
 
@@ -3510,10 +3510,10 @@ Bước cuối cho thấy vì sao cặp `(giờ kết thúc, số phòng)` quan 
 
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [2593. Find Score of an Array After Marking All Elements](#p2593) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [3080. Mark Elements on Array by Performing Queries](01-mang-va-bang-bam.md#p3080) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
-- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -4473,7 +4473,7 @@ flowchart TD
 
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [2402. Meeting Rooms III](#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
+- [3080. Mark Elements on Array by Performing Queries](01-mang-va-bang-bam.md#p3080) (Array, Hash Table, Heap (Priority Queue), Simulation, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue), Sorting)
 - [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Hash Table, Heap (Priority Queue), Sorting)
-- [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Array, Hash Table, Heap (Priority Queue), Sorting)

@@ -215,6 +215,11 @@ flowchart TD
 | 2973 | [Find Number of Coins to Place in Tree Nodes](#p2973) | Khó | Post-order DFS keeping 3 largest and 2 smallest values |
 | 2976 | [Minimum Cost to Convert String I](#p2976) | Trung bình | Floyd-Warshall on the 26 letters |
 | 2977 | [Minimum Cost to Convert String II](#p2977) | Khó | Trie ids + Floyd-Warshall + prefix DP |
+| 3015 | [Count the Number of Houses at a Certain Distance I](#p3015) | Trung bình | Shortest distance by enumerating pairs |
+| 3017 | [Count the Number of Houses at a Certain Distance II](#p3017) | Khó | Distance intervals per source on a cycle with tails, difference array |
+| 3067 | [Count Pairs of Connectable Servers in a Weighted Tree Network](#p3067) | Trung bình | DFS from every node, counting per branch |
+| 3112 | [Minimum Time to Visit Disappearing Nodes](#p3112) | Trung bình | Dijkstra that skips arrivals at or after a node's deadline |
+| 3123 | [Find Edges in Shortest Paths](#p3123) | Khó | Dijkstra from both ends |
 
 ---
 
@@ -2383,9 +2388,9 @@ flowchart TD
 - [787. Cheapest Flights Within K Stops](#p0787) (Breadth-First Search, Depth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Breadth-First Search, Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [3123. Find Edges in Shortest Paths](#p3123) (Breadth-First Search, Depth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [778. Swim in Rising Water](#p0778) (Breadth-First Search, Depth-First Search, Dijkstra's Algorithm, Heap (Priority Queue))
-- [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -2990,11 +2995,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [743. Network Delay Time](#p0743) (Breadth-First Search, Depth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [3123. Find Edges in Shortest Paths](#p3123) (Breadth-First Search, Depth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Dynamic Programming, Graph Theory)
 - [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
-- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -9680,12 +9685,12 @@ Kiểm tra lại: cặp (1, 2) chỉ chạm 3 cạnh; cặp (1, 3) và (2, 3) c�
 
 ### Bài liên quan (cùng tag)
 
+- [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Counting, Hash Table, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
 - [923. 3Sum With Multiplicity](02-hai-con-tro.md#p0923) (Array, Counting, Hash Table, Sorting, Two Pointers)
 - [1346. Check If N and Its Double Exist](01-mang-va-bang-bam.md#p1346) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
-- [2856. Minimum Array Length After Pair Removals](02-hai-con-tro.md#p2856) (Array, Binary Search, Counting, Hash Table, Two Pointers)
 
 ---
 
@@ -14052,8 +14057,8 @@ flowchart TD
 - [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [3112. Minimum Time to Visit Disappearing Nodes](#p3112) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Heap (Priority Queue))
-- [399. Evaluate Division](#p0399) (Array, Graph Theory, Shortest Path)
 
 ---
 
@@ -14660,8 +14665,8 @@ flowchart TD
 - [2507. Smallest Value After Replacing With Sum of Prime Factors](05-toan-va-bit.md#p2507) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
 - [2521. Distinct Prime Factors of Product of Array](05-toan-va-bit.md#p2521) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
 - [2523. Closest Prime Numbers in Range](05-toan-va-bit.md#p2523) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Math, Number Theory, Primality Test, Prime Number Sieve, Sieve Theory)
 - [1175. Prime Arrangements](05-toan-va-bit.md#p1175) (Math, Primality Test, Prime Number Sieve, Sieve Theory)
-- [1766. Tree of Coprimes](13-cay-nhi-phan.md#p1766) (Depth-First Search, Math, Number Theory, Tree)
 
 ---
 
@@ -15506,3 +15511,421 @@ flowchart TD
 - [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, String, Trie)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, String, Trie)
 - [2707. Extra Characters in a String](10-quy-hoach-dong.md#p2707) (Array, Dynamic Programming, String, Trie)
+
+---
+
+## <a id="p3015"></a>3015. Count the Number of Houses at a Certain Distance I
+
+**Độ khó:** Trung bình · **Tag:** Breadth-First Search, Graph Theory, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-i/) · [Lời giải 4 ngôn ngữ](../../medium/3015-count-the-number-of-houses-at-a-certain-distance-i/)
+
+### Bài toán hỏi gì
+
+Các nhà `1..n` nằm trên một đường thẳng, mỗi nhà nối với nhà kề bằng một con đường, cộng thêm một con đường phụ nối nhà `x` với nhà `y`. Với mỗi `d` từ 1 đến `n`, đếm số cặp nhà có thứ tự mà khoảng cách ngắn nhất giữa chúng đúng bằng `d`.
+
+### Cách nghĩ
+
+- **Cách tổng quát:** chạy BFS từ mỗi nhà, O(n · (n + m)) = O(n²). Với `n ≤ 100` hoàn toàn ổn, nhưng có cách gọn hơn nhờ cấu trúc đặc biệt của đồ thị.
+- **Câu hỏi then chốt:** đường đi ngắn nhất từ `i` tới `j` (`i < j`) trông như thế nào? Chỉ có một cạnh "lạ" (`x`, `y`), nên đường ngắn nhất hoặc:
+  - đi thẳng trên đường: `j - i`;
+  - đi tới `x`, nhảy sang `y`, đi tiếp tới `j`: `|i - x| + 1 + |j - y|`;
+  - hoặc đi tới `y`, nhảy sang `x`, đi tới `j`: `|i - y| + 1 + |j - x|`.
+- Dùng cạnh phụ hai lần không bao giờ có lợi (đi tới rồi quay về chỉ tốn thêm). Vậy khoảng cách là min của ba giá trị, tính O(1).
+- Liệt kê mọi cặp `i < j`, mỗi cặp góp 2 cặp có thứ tự. Nếu `x == y`, cạnh phụ là vòng lặp tại chỗ và công thức tự trả về `j - i`.
+
+### Kiến thức cần có trước
+
+- Khoảng cách trên đồ thị đường thẳng: `|i - j|`.
+- BFS cho đường đi ngắn nhất trên đồ thị không trọng số (để kiểm chứng công thức).
+- Lập luận "một cạnh phụ dùng tối đa một lần" trên đường đi ngắn nhất.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 5`, `x = 2`, `y = 4`: đồ thị là đường 1-2-3-4-5 thêm cạnh 2-4.
+
+```mermaid
+flowchart LR
+    H1["1"] --- H2["2"] --- H3["3"] --- H4["4"] --- H5["5"]
+    H2 -. "đường phụ" .- H4
+```
+
+Tính khoảng cách cặp (1, 5):
+
+```mermaid
+flowchart TD
+    P["Cặp i = 1, j = 5"] --> A["Đi thẳng: 5 - 1 = 4"]
+    P --> B["Qua x rồi y: |1-2| + 1 + |5-4| = 3"]
+    P --> C["Qua y rồi x: |1-4| + 1 + |5-2| = 7"]
+    A --> M["min = 3"]
+    B --> M
+    C --> M
+    M --> R(["res[2] += 2"])
+```
+
+Làm vậy cho mọi cặp thu được `[10, 8, 2, 0, 0]`.
+
+### Các bước giải
+
+1. Tạo mảng `res` gồm `n` số 0.
+2. Với mọi `1 ≤ i < j ≤ n`, tính `d = min(j - i, |i - x| + 1 + |j - y|, |i - y| + 1 + |j - x|)`.
+3. Cộng 2 vào `res[d - 1]`.
+4. Trả về `res`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) cặp, mỗi cặp O(1).
+- **Bộ nhớ:** O(n) cho kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi đồ thị là "cấu trúc đơn giản + vài cạnh phụ", khoảng cách ngắn nhất thường có công thức đóng: thử mọi cách dùng cạnh phụ.
+- Đề hỏi cặp **có thứ tự**: nhớ nhân đôi.
+- Khi `n` lớn (phiên bản II, `n` tới 10^5), không liệt kê cặp được nữa; phải đếm theo khoảng bằng mảng hiệu (difference array).
+
+### Bài nâng cao gợi ý
+
+- [3017. Count the Number of Houses at a Certain Distance II](#p3017): cùng bài với `n` lớn, cần đếm bằng mảng hiệu.
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334): khoảng cách mọi cặp bằng Floyd-Warshall.
+- [1971. Find if Path Exists in Graph](#p1971): BFS/DFS cơ bản trên đồ thị.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Breadth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Graph Theory)
+
+---
+
+## <a id="p3017"></a>3017. Count the Number of Houses at a Certain Distance II
+
+**Độ khó:** Khó · **Tag:** Graph Theory, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3017-count-the-number-of-houses-at-a-certain-distance-ii/)
+
+### Bài toán hỏi gì
+
+Có `n` ngôi nhà đánh số `1..n` nằm trên một đường thẳng, nhà kề nhau nối bằng một con đường, thêm một con đường phụ giữa nhà `x` và nhà `y`. Với mỗi `k` từ 1 đến `n`, đếm số cặp nhà có thứ tự mà khoảng cách ngắn nhất giữa chúng đúng bằng `k`. Ở bản này `n` lên tới 10^5.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS từ mọi nhà, tổng O(n²). Đó là cách của bản I ([3015. Count the Number of Houses at a Certain Distance I](#p3015)) với `n` nhỏ, ở đây quá chậm.
+- **Nhìn hình dạng đồ thị:** giả sử `x < y`. Nếu `y - x <= 1` thì con đường phụ vô dụng, đáp án là của đường thẳng: `2 * (n - k)`. Còn lại, đồ thị là **một chu trình** gồm các nhà `x..y` (độ dài `L = y - x + 1`), với **đuôi trái** `1..x-1` treo ở `x` và **đuôi phải** `y+1..n` treo ở `y`.
+- **Câu hỏi đúng:** từ một nhà `i`, các nhà ở khoảng cách 1, 2, 3, ... trông thế nào? Mỗi hướng đi (sang trái dọc đuôi, vòng chu trình theo chiều này, chiều kia, ...) cho đúng **một nhà ở mỗi khoảng cách liên tiếp**. Nghĩa là tập khoảng cách từ `i` là hợp của vài **đoạn liên tiếp** `[a, b]`, mỗi đoạn góp "1 nhà cho mỗi khoảng cách trong đoạn".
+- Cộng "1 cho cả đoạn" là việc của **mảng hiệu (difference array)**: O(1) mỗi đoạn, cuối cùng cộng dồn một lần. Mỗi nhà chỉ có tối đa 6 đoạn, nên tổng O(n).
+- Phần khó còn lại chỉ là liệt kê đúng các đoạn cho ba vị trí của `i`: trên đuôi trái, trên chu trình, trên đuôi phải.
+
+### Kiến thức cần có trước
+
+- BFS và khoảng cách ngắn nhất trên đồ thị không trọng số.
+- Khoảng cách trên một chu trình: từ một đỉnh, hai cung có độ dài `floor(L/2)` và `floor((L-1)/2)`.
+- Mảng hiệu để cộng trên đoạn ([1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109)).
+
+### Ý tưởng và sơ đồ
+
+Hình dạng đồ thị khi `y - x >= 2`:
+
+```mermaid
+flowchart LR
+    T1["Đuôi trái<br/>1 .. x-1"] --- X["x"]
+    X --- P["x+1 .. y-1<br/>(cung trên đường thẳng)"]
+    P --- Y["y"]
+    X -- "đường phụ" --- Y
+    Y --- T2["Đuôi phải<br/>y+1 .. n"]
+```
+
+Các đoạn khoảng cách cho từng vị trí của nhà nguồn `i` (đặt `a1 = floor(L/2)`, `a2 = floor((L-1)/2)`):
+
+```mermaid
+flowchart TD
+    I{"Nhà i nằm ở đâu?"}
+    I -- "i < x, t = x - i" --> A["[1, i-1] phía trái i<br/>[1, t-1] giữa i và x<br/>[t, t] chính x<br/>[t+1, t+a1] và [t+1, t+a2] hai cung<br/>[t+2, t+1+n-y] đuôi phải qua đường phụ"]
+    I -- "x ≤ i ≤ y" --> B["[1, a1] và [1, a2] hai cung<br/>dx = min(i-x, y-i+1)<br/>dy = min(y-i, i-x+1)<br/>[dx+1, dx+x-1] đuôi trái<br/>[dy+1, dy+n-y] đuôi phải"]
+    I -- "i > y, t = i - y" --> C["Đối xứng với trường hợp đầu<br/>đuôi trái thành [t+2, t+x]"]
+    A --> D["Cộng từng đoạn vào mảng hiệu"]
+    B --> D
+    C --> D
+    D --> R(["Cộng dồn: kết quả[k]"])
+```
+
+Ví dụ `n = 5, x = 2, y = 4` (chu trình 2-3-4, `L = 3`, `a1 = a2 = 1`). Nhà 1: `t = 1`, các đoạn `[1,1]` (nhà 2), `[2,2]` hai lần (nhà 3 và 4), `[3,3]` (nhà 5). Cộng cho cả năm nhà ra `[10, 8, 2, 0, 0]`.
+
+Lưu ý: tính khoảng cách từ mọi nguồn nghĩa là mỗi cặp có thứ tự được đếm đúng một lần, khớp với yêu cầu đếm cặp có thứ tự.
+
+### Các bước giải
+
+1. Đổi chỗ để `x <= y`; nếu `y - x <= 1` trả về `2 * (n - k)` cho mọi `k`.
+2. Tạo mảng hiệu `diff` kích thước `n + 2`; hàm `add(a, b)` bỏ qua đoạn rỗng.
+3. Với mỗi nhà `i`, gọi `add` cho các đoạn ứng với vị trí của `i` như sơ đồ.
+4. Cộng dồn `diff[1..n]` thành kết quả (dùng số 64 bit vì có thể tới khoảng 10^10).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi nhà một số hằng đoạn.
+- **Bộ nhớ:** O(n) cho mảng hiệu.
+
+### Sau bài này bạn nên biết
+
+- Khi đồ thị có cấu trúc đặc biệt (đường thẳng + một cạnh), hãy **vẽ hình dạng** của nó (chu trình + hai đuôi) trước khi nghĩ thuật toán đồ thị tổng quát.
+- "Mỗi hướng đi góp một đỉnh cho mỗi khoảng cách" biến bài đếm khoảng cách thành bài **cộng trên đoạn**.
+- Mẹo kiểm tra: tổng mọi phần tử của kết quả phải là `n(n-1)`. Viết thêm một BFS vét cạn để đối chiếu với `n` nhỏ là cách bắt lỗi lệch một rất hiệu quả.
+- Trường hợp `x == y` hoặc `y = x + 1` phải tách riêng, nếu không công thức đuôi phải sẽ lệch một đơn vị.
+
+### Bài nâng cao gợi ý
+
+- [3015. Count the Number of Houses at a Certain Distance I](#p3015): cùng bài với `n` nhỏ, giải bằng BFS hoặc công thức trực tiếp.
+- [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): mảng hiệu ở dạng thuần.
+- [1162. As Far from Land as Possible](#p1162): khoảng cách BFS nhiều nguồn trên lưới.
+
+### Bài liên quan (cùng tag)
+
+- [3015. Count the Number of Houses at a Certain Distance I](#p3015) (Graph Theory, Prefix Sum)
+- [133. Clone Graph](#p0133) (Graph Theory)
+- [207. Course Schedule](#p0207) (Graph Theory)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Prefix Sum)
+- [210. Course Schedule II](#p0210) (Graph Theory)
+- [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Prefix Sum)
+
+---
+
+## <a id="p3067"></a>3067. Count Pairs of Connectable Servers in a Weighted Tree Network
+
+**Độ khó:** Trung bình · **Tag:** Array, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-of-connectable-servers-in-a-weighted-tree-network/) · [Lời giải 4 ngôn ngữ](../../medium/3067-count-pairs-of-connectable-servers-in-a-weighted-tree-network/)
+
+### Bài toán hỏi gì
+
+Cho một cây có trọng số trên cạnh và số `signalSpeed`. Với mỗi đỉnh `c`, đếm số cặp đỉnh khác `a`, `b` sao cho khoảng cách từ `c` tới mỗi đỉnh đều chia hết cho `signalSpeed`, và đường đi từ `c` tới `a` và tới `b` không dùng chung cạnh nào.
+
+### Cách nghĩ
+
+- **"Không dùng chung cạnh" nghĩa là gì?** Trong cây, đường từ `c` tới `a` và tới `b` tách nhau ngay tại `c` khi và chỉ khi `a` và `b` nằm ở **hai nhánh khác nhau** của `c` (hai cây con treo dưới hai đỉnh kề khác nhau của `c`).
+- **Ngây thơ:** với mỗi `c`, xét mọi cặp `(a, b)` và kiểm tra: O(n³) hoặc tệ hơn.
+- **Đếm theo nhánh:** cố định `c`. Với mỗi nhánh, chạy DFS để đếm số đỉnh "tốt" (khoảng cách chia hết). Nếu các nhánh có số đỉnh tốt `k1, k2, ..., kd` thì số cặp là tổng `ki × kj` với `i < j`.
+- **Cộng dồn thay vì hai vòng lặp:** duyệt từng nhánh, giữ `seen` là tổng số đỉnh tốt của các nhánh trước; nhánh mới với `k` đỉnh tạo thêm `seen × k` cặp, rồi `seen += k`.
+- Mỗi `c` tốn O(n) để duyệt toàn cây, tổng O(n²) với n ≤ 1000 là ổn.
+
+### Kiến thức cần có trước
+
+- Biểu diễn cây bằng danh sách kề có trọng số; DFS mang theo khoảng cách từ gốc.
+- Đếm cặp giữa các nhóm bằng tổng cộng dồn (tránh O(d²)).
+- DFS bằng ngăn xếp tường minh để tránh tràn đệ quy khi cây là một chuỗi dài.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ thứ hai với `signalSpeed = 3`, tâm `c = 0`. Đỉnh 0 có hai nhánh: qua đỉnh 6 (cạnh 3) và qua đỉnh 3 (cạnh 1).
+
+```mermaid
+flowchart TD
+    C["Tâm 0"] -- "3" --> N6["6: d = 3, tốt"]
+    N6 -- "3" --> N5["5: d = 6, tốt"]
+    C -- "1" --> N3["3: d = 1"]
+    N3 -- "7" --> N2["2: d = 8"]
+    N3 -- "6" --> N1["1: d = 7"]
+    N3 -- "2" --> N4["4: d = 3, tốt"]
+```
+
+Nhánh 6 có 2 đỉnh tốt, nhánh 3 có 1 đỉnh tốt, nên đỉnh 0 có `2 × 1 = 2` cặp.
+
+Cộng dồn qua các nhánh:
+
+```mermaid
+flowchart LR
+    S["seen = 0, ans = 0"] --> B1["Nhánh 6: k = 2<br/>ans += 0 × 2, seen = 2"]
+    B1 --> B2["Nhánh 3: k = 1<br/>ans += 2 × 1, seen = 3"]
+    B2 --> R(["ans[0] = 2"])
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề `(đỉnh kề, trọng số)`.
+2. Với mỗi đỉnh `c`: đặt `seen = 0`.
+3. Với mỗi cạnh `(c, v, w)`: DFS từ `v` (không quay về `c`) với khoảng cách ban đầu `w`, đếm số đỉnh có khoảng cách chia hết cho `signalSpeed` thành `k`.
+4. `ans[c] += seen * k`, `seen += k`.
+5. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi tâm duyệt toàn bộ cây một lần.
+- **Bộ nhớ:** O(n) cho danh sách kề và ngăn xếp DFS.
+
+### Sau bài này bạn nên biết
+
+- Trong cây, "hai đường đi từ `c` không chung cạnh" tương đương "hai đỉnh thuộc hai nhánh khác nhau của `c`".
+- Mẫu đếm cặp giữa các nhóm: `Σ ki·kj = cộng dồn seen × k`, hoặc `((Σk)² - Σk²) / 2`.
+- Với n nhỏ, "lấy từng đỉnh làm gốc" là cách đơn giản và đủ nhanh; với n lớn cần kỹ thuật đổi gốc (rerooting).
+
+### Bài nâng cao gợi ý
+
+- [2049. Count Nodes With the Highest Score](#p2049): tích kích thước các nhánh khi bỏ một đỉnh.
+- [834. Sum of Distances in Tree](#p0834): tính đại lượng cho mọi đỉnh bằng kỹ thuật đổi gốc trong O(n).
+- [2867. Count Valid Paths in a Tree](#p2867): đếm đường đi qua một đỉnh bằng cách ghép các nhánh.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](#p0690) (Array, Depth-First Search, Tree)
+- [1110. Delete Nodes And Return Forest](13-cay-nhi-phan.md#p1110) (Array, Depth-First Search, Tree)
+- [1766. Tree of Coprimes](13-cay-nhi-phan.md#p1766) (Array, Depth-First Search, Tree)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Tree)
+- [1932. Merge BSTs to Create Single BST](13-cay-nhi-phan.md#p1932) (Array, Depth-First Search, Tree)
+- [1993. Operations on Tree](15-thiet-ke-cau-truc-du-lieu.md#p1993) (Array, Depth-First Search, Tree)
+
+---
+
+## <a id="p3112"></a>3112. Minimum Time to Visit Disappearing Nodes
+
+**Độ khó:** Trung bình · **Tag:** Array, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/3112-minimum-time-to-visit-disappearing-nodes/)
+
+### Bài toán hỏi gì
+
+Bắt đầu ở đỉnh 0 tại thời điểm 0 trên một đồ thị vô hướng có trọng số. Mỗi đỉnh **biến mất** tại thời điểm `disappear[i]`, nên chỉ được có mặt ở đó **trước** thời điểm ấy. Với mỗi đỉnh, tìm thời điểm sớm nhất có thể tới, hoặc `-1` nếu không bao giờ tới được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi đường đi và kiểm tra hạn của từng đỉnh trên đường. Số đường đi bùng nổ.
+- **Câu hỏi then chốt:** tới một đỉnh **sớm hơn** có bao giờ tệ hơn tới muộn hơn không? Không. Từ lần tới sớm hơn ta làm được mọi thứ lần tới muộn làm được, và các hạn chót còn dễ đáp ứng hơn. Vậy "thời điểm sớm nhất" chính là khoảng cách ngắn nhất, chỉ thêm một luật lọc.
+- **Luật lọc:** khi nới cạnh `u → v` cho ra thời điểm `d + w`, nếu `d + w >= disappear[v]` thì đỉnh `v` đã biến mất, bỏ cạnh này.
+- Trọng số không âm, nên **Dijkstra** với hàng đợi ưu tiên là lựa chọn tự nhiên. Tính chất "đỉnh được lấy ra lần đầu thì thời gian là cuối cùng" vẫn giữ nguyên, vì luật lọc chỉ loại bỏ bớt các lần tới, không thay đổi thứ tự.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với heap, như trong [743. Network Delay Time](#p0743).
+- Danh sách kề cho đồ thị có cạnh lặp và cạnh khuyên.
+- Kỹ thuật "lazy deletion": bỏ qua phần tử cũ khi lấy ra khỏi heap.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ 3 đỉnh, cạnh `0-1 (2)`, `1-2 (1)`, `0-2 (4)`, `disappear = [1, 3, 5]`:
+
+```mermaid
+flowchart LR
+    S["Lấy 0 tại t = 0"] --> A["Tới 1 lúc 2: 2 nhỏ hơn 3, nhận<br/>Tới 2 lúc 4: 4 nhỏ hơn 5, nhận"]
+    A --> B["Lấy 1 tại t = 2<br/>Tới 2 lúc 3: tốt hơn 4, cập nhật"]
+    B --> C["Lấy 2 tại t = 3"]
+    C --> R(["Kết quả [0, 2, 3]"])
+```
+
+Nếu `disappear = [1, 1, 5]` thì tới đỉnh 1 lúc 2 bị loại (2 không nhỏ hơn 1), đỉnh 1 thành `-1`, đỉnh 2 chỉ tới được qua cạnh trực tiếp lúc 4.
+
+```mermaid
+flowchart TD
+    P["Lấy (d, u) nhỏ nhất khỏi heap"] --> Q{"u đã chốt?"}
+    Q -- "Rồi" --> P
+    Q -- "Chưa" --> F["dist[u] = d"]
+    F --> E["Với mỗi cạnh u-v trọng số w:<br/>nd = d + w"]
+    E --> C{"nd nhỏ hơn disappear[v]<br/>và nhỏ hơn best[v]?"}
+    C -- "Có" --> PUSH["best[v] = nd, đẩy (nd, v)"] --> P
+    C -- "Không" --> P
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề hai chiều từ các cạnh.
+2. `dist` toàn `-1`, `best` toàn vô cực, `best[0] = 0`, đẩy `(0, 0)` vào heap.
+3. Lặp: lấy đỉnh có thời gian nhỏ nhất; nếu đã chốt thì bỏ qua; nếu chưa thì chốt `dist[u] = d`.
+4. Nới các cạnh kề theo luật lọc ở trên.
+5. Trả về `dist`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log m) với heap.
+- **Bộ nhớ:** O(n + m).
+
+### Sau bài này bạn nên biết
+
+- Khi có ràng buộc "phải tới trước hạn", hãy kiểm tra tính **đơn điệu**: tới sớm hơn có luôn tốt hơn không? Nếu có, chỉ cần thêm một điều kiện lọc vào Dijkstra.
+- So sánh là **nhỏ hơn hẳn**: tới đúng lúc đỉnh biến mất là không hợp lệ.
+- JavaScript không có heap sẵn, phải tự cài; C# có `PriorityQueue<TElement, TPriority>`.
+
+### Bài nâng cao gợi ý
+
+- [743. Network Delay Time](#p0743): Dijkstra cơ bản.
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577): Dijkstra với ràng buộc thời gian trên lưới, phải chờ để vào ô.
+- [1976. Number of Ways to Arrive at Destination](#p1976): Dijkstra kèm đếm số đường đi ngắn nhất.
+- [1631. Path With Minimum Effort](#p1631): biến thể Dijkstra với hàm chi phí khác tổng.
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2662. Minimum Cost of a Path With Special Roads](#p2662) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [332. Reconstruct Itinerary](#p0332) (Array, Graph Theory, Heap (Priority Queue))
+
+---
+
+## <a id="p3123"></a>3123. Find Edges in Shortest Paths
+
+**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/find-edges-in-shortest-paths/) · [Lời giải 4 ngôn ngữ](../../hard/3123-find-edges-in-shortest-paths/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị vô hướng có trọng số dương với `n` đỉnh. Với từng cạnh, xác định xem nó có nằm trên **ít nhất một** đường đi ngắn nhất từ đỉnh 0 tới đỉnh `n - 1` hay không. Trả về mảng boolean theo thứ tự cạnh.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi đường đi ngắn nhất rồi đánh dấu cạnh. Số đường ngắn nhất có thể tăng theo hàm mũ, không khả thi.
+- Cách khác: bỏ từng cạnh rồi chạy lại Dijkstra, xem khoảng cách có đổi không. Cách này sai về ý nghĩa (cạnh có thể nằm trên một đường ngắn nhất dù bỏ đi vẫn còn đường khác) và cũng chậm: O(m · m log n).
+- **Câu hỏi then chốt:** một cạnh `(a, b, w)` nằm trên đường ngắn nhất khi nào? Khi đi "ngắn nhất từ 0 tới a, qua cạnh, rồi ngắn nhất từ b tới n-1" có tổng **đúng bằng** khoảng cách ngắn nhất `D`. Đây là điều kiện cần và đủ, vì bất kỳ đường ngắn nhất nào đi qua cạnh cũng phải dùng đoạn ngắn nhất ở hai phía.
+- Hai đoạn đó là **khoảng cách từ một nguồn cố định**: từ đỉnh 0, và từ đỉnh `n - 1` (đồ thị vô hướng nên "từ b tới n-1" bằng "từ n-1 tới b"). Hai lần Dijkstra cho ta mọi thứ, sau đó mỗi cạnh kiểm tra O(1).
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên (heap).
+- Danh sách kề cho đồ thị vô hướng.
+- Bài nền: [743. Network Delay Time](#p0743) (Dijkstra cơ bản).
+
+### Ý tưởng và sơ đồ
+
+Sơ đồ kiểm tra một cạnh, xét cả hai chiều vì cạnh vô hướng:
+
+```mermaid
+flowchart LR
+    S(["Đỉnh 0"]) -- "d0[a]" --> A["a"]
+    A -- "w" --> B["b"]
+    B -- "dn[b]" --> T(["Đỉnh n-1"])
+```
+
+```mermaid
+flowchart TD
+    E["Cạnh (a, b, w)"] --> R{"n-1 đến được từ 0?"}
+    R -- "Không" --> F(["false cho mọi cạnh"])
+    R -- "Có" --> X{"d0[a] + w + dn[b] = D<br/>hoặc d0[b] + w + dn[a] = D?"}
+    X -- "Có" --> Y(["true"])
+    X -- "Không" --> N(["false"])
+```
+
+Ví dụ nhỏ: 4 đỉnh, cạnh `2-0 (1)`, `0-1 (1)`, `0-3 (4)`, `3-2 (2)`. Ta có `d0 = [0, 1, 1, 3]`, `dn = [3, 4, 2, 0]`, `D = 3`. Cạnh `2-0`: `d0[0] + 1 + dn[2] = 0 + 1 + 2 = 3`, đúng. Cạnh `0-1`: `0 + 1 + 4 = 5`, sai. Cạnh `0-3`: `0 + 4 + 0 = 4`, sai. Cạnh `3-2`: `d0[2] + 2 + dn[3] = 1 + 2 + 0 = 3`, đúng.
+
+### Các bước giải
+
+1. Xây danh sách kề, thêm cạnh theo cả hai chiều.
+2. Chạy Dijkstra từ 0 được `d0`, từ `n - 1` được `dn`; đặt `D = d0[n - 1]`.
+3. Nếu `D` là vô cùng (không tới được), trả về toàn `false`.
+4. Với mỗi cạnh `(a, b, w)`, kết quả là `d0[a] + w + dn[b] == D` hoặc `d0[b] + w + dn[a] == D`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log n) cho hai lần Dijkstra, cộng O(m) để kiểm tra cạnh.
+- **Bộ nhớ:** O(n + m) cho danh sách kề, heap và hai mảng khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- Mẹo **Dijkstra hai đầu**: muốn biết một đỉnh/cạnh có nằm trên đường ngắn nhất không, tính khoảng cách từ nguồn và từ đích rồi ghép lại.
+- Tổng khoảng cách có thể vượt 32 bit (5·10^4 cạnh nhân trọng số 10^5): dùng `long` trong C#. Cẩn thận cộng với giá trị "vô cùng" gây tràn số; hãy kiểm tra trước khi cộng.
+- Kiểm tra cả hai hướng của cạnh vô hướng.
+- Trường hợp đích không tới được phải xử lý riêng, nếu không "vô cùng = vô cùng" có thể cho kết quả sai.
+
+### Bài nâng cao gợi ý
+
+- [1976. Number of Ways to Arrive at Destination](#p1976): đếm số đường ngắn nhất, Dijkstra kèm đếm.
+- [2203. Minimum Weighted Subgraph With the Required Paths](#p2203): chạy Dijkstra từ ba nguồn rồi ghép tại một đỉnh chung.
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334): khoảng cách ngắn nhất giữa mọi cặp đỉnh.
+
+### Bài liên quan (cùng tag)
+
+- [743. Network Delay Time](#p0743) (Breadth-First Search, Depth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Breadth-First Search, Depth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path)

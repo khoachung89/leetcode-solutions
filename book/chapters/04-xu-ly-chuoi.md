@@ -229,6 +229,12 @@ flowchart TD
 | 2947 | [Count Beautiful Substrings I](#p2947) | Trung bình | Enumerate substrings with running vowel and consonant counts |
 | 2949 | [Count Beautiful Substrings II](#p2949) | Khó | Prefix balance plus length modulo 2d in a hash map |
 | 2983 | [Palindrome Rearrangement Queries](#p2983) | Khó | Prefix letter counts with interval case analysis |
+| 3006 | [Find Beautiful Indices in the Given Array I](#p3006) | Trung bình | KMP matching plus two pointers |
+| 3008 | [Find Beautiful Indices in the Given Array II](#p3008) | Khó | KMP matching plus two pointers |
+| 3029 | [Minimum Time to Revert Word to Initial State I](#p3029) | Trung bình | Try each shift: is the suffix at t*k a prefix of the word? |
+| 3031 | [Minimum Time to Revert Word to Initial State II](#p3031) | Khó | Z-function on suffixes at multiples of k |
+| 3034 | [Number of Subarrays That Match a Pattern I](#p3034) | Trung bình | Brute-force window check on comparison signs |
+| 3036 | [Number of Subarrays That Match a Pattern II](#p3036) | Khó | KMP over the sign sequence |
 
 ---
 
@@ -561,12 +567,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Two Pointers, Z Algorithm)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Two Pointers, Z Algorithm)
 - [686. Repeated String Match](#p0686) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [2223. Sum of Scores of Built Strings](#p2223) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 
 ---
 
@@ -1143,10 +1149,10 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 
 - [1392. Longest Happy Prefix](#p1392) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
 - [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
-- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 
 ---
 
@@ -1749,9 +1755,9 @@ Chỉ những bước đi qua một bội của 3 mới có lời. Dãy đang �
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Heap (Priority Queue), String)
 - [1405. Longest Happy String](#p1405) (Greedy, Heap (Priority Queue), String)
 - [2182. Construct String With Repeat Limit](#p2182) (Greedy, Heap (Priority Queue), String)
+- [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Greedy, Heap (Priority Queue), String)
+- [3170. Lexicographically Minimum String After Removing Stars](07-ngan-xep.md#p3170) (Greedy, Heap (Priority Queue), String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
-- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
-- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 
 ---
 
@@ -1908,7 +1914,7 @@ flowchart TD
 - [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [2223. Sum of Scores of Built Strings](#p2223) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (String, Z Algorithm)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 
 ---
 
@@ -2820,11 +2826,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 - [1392. Longest Happy Prefix](#p1392) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [2223. Sum of Scores of Built Strings](#p2223) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Boyer–Moore String-Search Algorithm, String, Z Algorithm)
 
 ---
 
@@ -4925,8 +4931,8 @@ flowchart TD
 - [1316. Distinct Echo Substrings](#p1316) (Hash Function, Rolling Hash, String, Suffix Array, Suffix Automaton, Suffix Tree)
 - [1923. Longest Common Subpath](05-toan-va-bit.md#p1923) (Binary Search, Hash Function, Rolling Hash, Suffix Array, Suffix Automaton, Suffix Tree)
 - [2223. Sum of Scores of Built Strings](#p2223) (Binary Search, Hash Function, Rolling Hash, String, Suffix Array, Z Algorithm)
-- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String, Z Algorithm)
-- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Binary Search, Hash Function, Rolling Hash, Sliding Window)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Binary Search, Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, String, Z Algorithm)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Binary Search, Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, String, Z Algorithm)
 
 ---
 
@@ -5322,9 +5328,9 @@ flowchart TD
 - [1960. Maximum Product of the Length of Two Palindromic Substrings](#p1960) (Hash Function, Rolling Hash, String, Two Pointers)
 - [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Dynamic Programming, Hash Function, Rolling Hash, String)
 - [2472. Maximum Number of Non-overlapping Palindrome Substrings](10-quy-hoach-dong.md#p2472) (Dynamic Programming, Greedy, String, Two Pointers)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Hash Function, Rolling Hash, String, Two Pointers)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Hash Function, Rolling Hash, String, Two Pointers)
 - [5. Longest Palindromic Substring](#p0005) (Dynamic Programming, String, Two Pointers)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy, String)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
 
 ---
 
@@ -5584,7 +5590,7 @@ flowchart TD
 - [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Counting, Greedy, String)
 - [2182. Construct String With Repeat Limit](#p2182) (Counting, Greedy, String)
 - [2384. Largest Palindromic Number](#p2384) (Counting, Greedy, String)
-- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
+- [3016. Minimum Number of Pushes to Type Word II](01-mang-va-bang-bam.md#p3016) (Counting, Greedy, String)
 
 ---
 
@@ -5915,9 +5921,9 @@ Ví dụ `"aaaa"`: các chuỗi dạng `xx` là `"aa"` (ở 0, 1, 2) và `"aaaa"
 - [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String, Suffix Array, Suffix Automaton, Suffix Tree)
 - [1923. Longest Common Subpath](05-toan-va-bit.md#p1923) (Hash Function, Rolling Hash, Suffix Array, Suffix Automaton, Suffix Tree)
 - [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Rolling Hash, String, Suffix Array)
+- [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Hash Function, Rolling Hash, String, Trie)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Hash Function, Rolling Hash, String, Trie)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
-- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String)
-- [336. Palindrome Pairs](#p0336) (Hash Function, String, Trie)
 
 ---
 
@@ -6240,10 +6246,10 @@ Ví dụ `s = "aabaaab"`: tới `i = 5`, `k = 2` ("aa") nhưng `s[5] = 'a'` khá
 
 - [214. Shortest Palindrome](#p0214) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
 - [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
 - [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
-- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [686. Repeated String Match](#p0686) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
 
 ---
 
@@ -6325,8 +6331,8 @@ flowchart TD
 - [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Counting, Greedy, Hash Table, String)
 - [2182. Construct String With Repeat Limit](#p2182) (Counting, Greedy, Hash Table, String)
 - [2384. Largest Palindromic Number](#p2384) (Counting, Greedy, Hash Table, String)
-- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
-- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
+- [3016. Minimum Number of Pushes to Type Word II](01-mang-va-bang-bam.md#p3016) (Counting, Greedy, Hash Table, String)
+- [3035. Maximum Palindromes After Operations](01-mang-va-bang-bam.md#p3035) (Counting, Greedy, Hash Table, String)
 
 ---
 
@@ -6495,9 +6501,9 @@ flowchart LR
 - [420. Strong Password Checker](#p0420) (Greedy, Heap (Priority Queue), String)
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Heap (Priority Queue), String)
 - [2182. Construct String With Repeat Limit](#p2182) (Greedy, Heap (Priority Queue), String)
+- [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Greedy, Heap (Priority Queue), String)
+- [3170. Lexicographically Minimum String After Removing Stars](07-ngan-xep.md#p3170) (Greedy, Heap (Priority Queue), String)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Greedy, String)
-- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, String)
-- [316. Remove Duplicate Letters](07-ngan-xep.md#p0316) (Greedy, String)
 
 ---
 
@@ -6575,9 +6581,9 @@ flowchart TD
 - [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, String Matching)
 - [2185. Counting Words With a Given Prefix](#p2185) (Array, String, String Matching)
 - [2301. Match Substring After Replacement](#p2301) (Array, String, String Matching)
+- [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, String, String Matching)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, String, String Matching)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 
 ---
 
@@ -7288,10 +7294,10 @@ flowchart TD
 
 - [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching, Two Pointers)
 - [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (String, String Matching, Two Pointers)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (String, String Matching, Two Pointers)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (String, String Matching, Two Pointers)
 - [5. Longest Palindromic Substring](#p0005) (String, Two Pointers)
 - [125. Valid Palindrome](02-hai-con-tro.md#p0125) (String, Two Pointers)
-- [151. Reverse Words in a String](02-hai-con-tro.md#p0151) (String, Two Pointers)
-- [165. Compare Version Numbers](02-hai-con-tro.md#p0165) (String, Two Pointers)
 
 ---
 
@@ -7538,9 +7544,9 @@ flowchart LR
 - [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Hash Table, Sorting, String)
 - [1647. Minimum Deletions to Make Character Frequencies Unique](11-tham-lam.md#p1647) (Greedy, Hash Table, Sorting, String)
 - [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Greedy, Hash Table, Sorting, String)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Hash Table, Sorting, String)
-- [179. Largest Number](11-tham-lam.md#p0179) (Greedy, Sorting, String)
-- [242. Valid Anagram](01-mang-va-bang-bam.md#p0242) (Hash Table, Sorting, String)
+- [3016. Minimum Number of Pushes to Type Word II](01-mang-va-bang-bam.md#p3016) (Greedy, Hash Table, Sorting, String)
+- [3035. Maximum Palindromes After Operations](01-mang-va-bang-bam.md#p3035) (Greedy, Hash Table, Sorting, String)
+- [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Greedy, Hash Table, Sorting, String)
 
 ---
 
@@ -10251,10 +10257,10 @@ Vì sao trừ 2 là đúng? `"bab"` kết thúc ở chỉ số 3 với tâm 2; c
 
 - [214. Shortest Palindrome](#p0214) (Hash Function, Manacher, Rolling Hash, String)
 - [1147. Longest Chunked Palindrome Decomposition](#p1147) (Hash Function, Rolling Hash, String, Two Pointers)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Hash Function, Rolling Hash, String, Two Pointers)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Hash Function, Rolling Hash, String, Two Pointers)
 - [5. Longest Palindromic Substring](#p0005) (Manacher, String, Two Pointers)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
-- [1044. Longest Duplicate Substring](#p1044) (Hash Function, Rolling Hash, String)
-- [1316. Distinct Echo Substrings](#p1316) (Hash Function, Rolling Hash, String)
 
 ---
 
@@ -12245,11 +12251,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [767. Reorganize String](11-tham-lam.md#p0767) (Counting, Greedy, Hash Table, Heap (Priority Queue), String)
+- [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Counting, Greedy, Hash Table, Heap (Priority Queue), String)
 - [451. Sort Characters By Frequency](17-sap-xep-heap-chia-de-tri.md#p0451) (Counting, Hash Table, Heap (Priority Queue), String)
 - [621. Task Scheduler](11-tham-lam.md#p0621) (Counting, Greedy, Hash Table, Heap (Priority Queue))
 - [692. Top K Frequent Words](01-mang-va-bang-bam.md#p0692) (Counting, Hash Table, Heap (Priority Queue), String)
 - [1054. Distant Barcodes](11-tham-lam.md#p1054) (Counting, Greedy, Hash Table, Heap (Priority Queue))
-- [1400. Construct K Palindrome Strings](#p1400) (Counting, Greedy, Hash Table, String)
 
 ---
 
@@ -12320,9 +12326,9 @@ flowchart TD
 - [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, String Matching)
 - [1408. String Matching in an Array](#p1408) (Array, String, String Matching)
 - [2301. Match Substring After Replacement](#p2301) (Array, String, String Matching)
+- [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, String, String Matching)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, String, String Matching)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String)
-- [28. Find the Index of the First Occurrence in a String](#p0028) (String, String Matching)
-- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, String)
 
 ---
 
@@ -12647,12 +12653,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Binary Search, Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Binary Search, Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
 - [214. Shortest Palindrome](#p0214) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
 - [1044. Longest Duplicate Substring](#p1044) (Binary Search, Hash Function, Rolling Hash, String, Suffix Array, Z Algorithm)
 - [1392. Longest Happy Prefix](#p1392) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
-- [28. Find the Index of the First Occurrence in a String](#p0028) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String, Z Algorithm)
-- [459. Repeated Substring Pattern](#p0459) (Knuth–Morris–Pratt Algorithm, String, String Matching, Z Algorithm)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
 
 ---
 
@@ -13852,8 +13858,8 @@ Ví dụ `"00011"`: half = `"10"`, mid = `"0"` (0 có 3 bản, còn lẻ một),
 - [1400. Construct K Palindrome Strings](#p1400) (Counting, Greedy, Hash Table, String)
 - [2131. Longest Palindrome by Concatenating Two Letter Words](11-tham-lam.md#p2131) (Counting, Greedy, Hash Table, String)
 - [2182. Construct String With Repeat Limit](#p2182) (Counting, Greedy, Hash Table, String)
-- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
-- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
+- [3016. Minimum Number of Pushes to Type Word II](01-mang-va-bang-bam.md#p3016) (Counting, Greedy, Hash Table, String)
+- [3035. Maximum Palindromes After Operations](01-mang-va-bang-bam.md#p3035) (Counting, Greedy, Hash Table, String)
 
 ---
 
@@ -13937,7 +13943,7 @@ flowchart TD
 - [2211. Count Collisions on a Road](07-ngan-xep.md#p2211) (Simulation, Stack, String)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [2696. Minimum String Length After Removing Substrings](07-ngan-xep.md#p2696) (Simulation, Stack, String)
-- [20. Valid Parentheses](07-ngan-xep.md#p0020) (Stack, String)
+- [3174. Clear Digits](01-mang-va-bang-bam.md#p3174) (Simulation, Stack, String)
 
 ---
 
@@ -15596,11 +15602,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [2949. Count Beautiful Substrings II](#p2949) (Hash Table, Math, Number Theory, Prefix Sum, String)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Enumeration, Hash Table, Math, Number Theory)
 - [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
 - [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Hash Table, Math, String)
 - [166. Fraction to Recurring Decimal](05-toan-va-bit.md#p0166) (Hash Table, Math, String)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration, Math, Number Theory)
-- [423. Reconstruct Original Digits from English](01-mang-va-bang-bam.md#p0423) (Hash Table, Math, String)
 
 ---
 
@@ -15779,3 +15785,494 @@ flowchart TD
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
 - [336. Palindrome Pairs](#p0336) (Array, Hash Table, String)
 - [500. Keyboard Row](01-mang-va-bang-bam.md#p0500) (Array, Hash Table, String)
+
+---
+
+## <a id="p3006"></a>3006. Find Beautiful Indices in the Given Array I
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-i/) · [Lời giải 4 ngôn ngữ](../../medium/3006-find-beautiful-indices-in-the-given-array-i/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi `s`, hai mẫu `a`, `b` và số `k`. Liệt kê theo thứ tự tăng mọi vị trí `i` mà `a` bắt đầu tại `i`, đồng thời có một vị trí `j` nơi `b` bắt đầu với `|i - j| ≤ k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi `i` khớp `a`, quét mọi `j` trong `[i - k, i + k]` và so sánh `b` tại đó. Chi phí O(n · k · |b|), dễ vượt giới hạn khi `k` lớn.
+- **Tách bài thành hai việc độc lập:**
+  1. Tìm **mọi** vị trí khớp của `a` và của `b` trong `s`.
+  2. Với mỗi vị trí của `a`, hỏi: *có vị trí nào của `b` trong khoảng `[i - k, i + k]` không?*
+- Việc 1: ở phiên bản này mẫu ngắn nên so sánh trực tiếp cũng qua, nhưng **KMP** cho O(|s| + |mẫu|) và dùng lại được cho phiên bản khó [3008. Find Beautiful Indices in the Given Array II](#p3008).
+- Việc 2: hai danh sách vị trí đều **đã sắp xếp**. Khi `i` tăng, cận trái `i - k` cũng tăng, nên một vị trí `b` đã "quá xa bên trái" thì mãi mãi quá xa. Đó là tín hiệu của **hai con trỏ**: con trỏ vào danh sách `b` chỉ tiến, không lùi.
+- Sau khi bỏ các `b` nhỏ hơn `i - k`, chỉ cần kiểm tra `b` gần nhất còn lại có `≤ i + k` không.
+
+### Kiến thức cần có trước
+
+- Tìm chuỗi con, đặc biệt KMP với bảng `fail` (xem [28. Find the Index of the First Occurrence in a String](#p0028)).
+- Kỹ thuật hai con trỏ trên hai danh sách đã sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "isawsquirrelnearmysquirrelhouseohmy"`, `a = "my"`, `b = "squirrel"`, `k = 15`:
+
+```mermaid
+flowchart LR
+    S["s"] --> A["Vị trí của a: [16, 33]"]
+    S --> B["Vị trí của b: [4, 18]"]
+    A --> I1["i = 16: b gần nhất ≥ 1 là 4<br/>4 ≤ 31: đẹp"]
+    A --> I2["i = 33: bỏ 4 (nhỏ hơn 18)<br/>còn 18 ≤ 48: đẹp"]
+    I1 --> R(["[16, 33]"])
+    I2 --> R
+```
+
+Con trỏ `p` chỉ đi tới:
+
+```mermaid
+flowchart TD
+    X["Lấy i tiếp theo trong danh sách a"] --> W{"B[p] nhỏ hơn i - k?"}
+    W -- "Có" --> INC["p++"] --> W
+    W -- "Không" --> Q{"Còn B[p] và B[p] ≤ i + k?"}
+    Q -- "Có" --> ADD["Thêm i vào kết quả"] --> X
+    Q -- "Không" --> X
+```
+
+### Các bước giải
+
+1. Dựng bảng `fail` của mẫu, quét `s` để lấy mọi vị trí bắt đầu khớp; làm cho `a` và `b`.
+2. Đặt `p = 0`. Với mỗi vị trí `i` của `a` (tăng dần), tăng `p` khi `B[p] < i - k`.
+3. Nếu `p` còn trong danh sách và `B[p] ≤ i + k`, thêm `i`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|s| + |a| + |b|): KMP tuyến tính, hai con trỏ mỗi con đi một lượt.
+- **Bộ nhớ:** O(|s|) cho hai danh sách vị trí.
+
+### Sau bài này bạn nên biết
+
+- Bài "tìm vị trí thỏa điều kiện gần nhau" thường tách được thành *tìm vị trí* rồi *ghép vị trí*.
+- Hai danh sách đã sắp xếp + cửa sổ khoảng cách ⇒ hai con trỏ (hoặc tìm kiếm nhị phân, O(log) mỗi truy vấn).
+- KMP: khi khớp xong cả mẫu, đặt `j = fail[j - 1]` để bắt được các lần khớp **chồng lên nhau** (ví dụ `"aa"` trong `"aaaa"`).
+- `a` và `b` có thể giống nhau, khi đó mọi vị trí của `a` đều đẹp với chính nó (`j = i`).
+
+### Bài nâng cao gợi ý
+
+- [3008. Find Beautiful Indices in the Given Array II](#p3008): cùng bài với chuỗi và mẫu dài hơn nhiều, bắt buộc so khớp tuyến tính.
+- [28. Find the Index of the First Occurrence in a String](#p0028): bài nhập môn để luyện KMP.
+- [1392. Longest Happy Prefix](#p1392): chính là bảng `fail` của KMP.
+- [214. Shortest Palindrome](#p0214): dùng KMP trên chuỗi ghép để tìm tiền tố đối xứng dài nhất.
+
+### Bài liên quan (cùng tag)
+
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Binary Search, Boyer–Moore String-Search Algorithm, Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Two Pointers, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](#p2223) (Binary Search, Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Two Pointers, Z Algorithm)
+- [214. Shortest Palindrome](#p0214) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [1044. Longest Duplicate Substring](#p1044) (Binary Search, Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, String, Z Algorithm)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+
+---
+
+## <a id="p3008"></a>3008. Find Beautiful Indices in the Given Array II
+
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3008-find-beautiful-indices-in-the-given-array-ii/)
+
+### Bài toán hỏi gì
+
+Giống [3006. Find Beautiful Indices in the Given Array I](#p3006): tìm mọi vị trí `i` nơi mẫu `a` bắt đầu trong `s` mà trong khoảng cách `k` có một vị trí bắt đầu của mẫu `b`. Khác biệt là chuỗi và cả hai mẫu đều có thể rất dài.
+
+### Cách nghĩ
+
+- **Ngây thơ:** so sánh mẫu tại mọi vị trí tốn O(|s| · |mẫu|). Khi mẫu dài tới hàng trăm nghìn ký tự, con số này lên tới cỡ 10^11, không thể chạy. Hàm `find`/`indexOf` lặp lại cũng có trường hợp xấu tương tự.
+- **Điểm nghẽn là so khớp chuỗi**, không phải phần ghép cặp. Phần ghép cặp với hai con trỏ vốn đã tuyến tính.
+- **Vì sao KMP tuyến tính?** Khi sai khớp sau khi đã khớp `j` ký tự, ta không lùi con trỏ trên `s`. Ta biết `j` ký tự vừa đọc chính là tiền tố của mẫu, nên chỉ cần nhảy `j` về độ dài **biên dài nhất** (vừa là tiền tố vừa là hậu tố) của tiền tố đó, lưu trong `fail[j - 1]`. Con trỏ trên `s` chỉ tiến, `j` chỉ giảm bao nhiêu lần thì trước đó đã tăng bấy nhiêu lần, nên tổng là O(|s|).
+- Các lựa chọn tương đương: thuật toán Z trên chuỗi `mẫu + '#' + s`, hoặc băm lăn (rolling hash) nhưng phải lo va chạm. KMP chắc chắn và đơn giản.
+- Sau khi có hai danh sách vị trí đã sắp xếp, dùng lại đúng lập luận hai con trỏ: con trỏ vào danh sách `b` chỉ tiến khi `B[p] < i - k`.
+
+### Kiến thức cần có trước
+
+- Bài [3006. Find Beautiful Indices in the Given Array I](#p3006) và kỹ thuật hai con trỏ.
+- KMP: bảng `fail`, biên (border) của chuỗi; luyện ở [28. Find the Index of the First Occurrence in a String](#p0028).
+- Phân tích khấu hao (amortized) để thấy vòng `while` bên trong không làm thuật toán thành bậc hai.
+
+### Ý tưởng và sơ đồ
+
+Bảng `fail` cho mẫu `"abab"`: `[0, 0, 1, 2]`. Khi quét `s = "ababab"`:
+
+```mermaid
+flowchart LR
+    A["i=0..3: khớp đủ 'abab'<br/>ghi vị trí 0"] --> B["j = fail[3] = 2<br/>giữ lại 'ab' đã khớp"]
+    B --> C["i=4,5: khớp tiếp 'ab'<br/>j = 4, ghi vị trí 2"]
+    C --> R(["Vị trí: [0, 2]<br/>bắt được lần khớp chồng nhau"])
+```
+
+Trạng thái của KMP tại mỗi ký tự:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Doc: đọc ký tự s[i]
+    Doc --> Lui: s[i] khác mẫu[j] và j > 0
+    Lui --> Doc: j = fail[j-1]
+    Doc --> Tang: s[i] bằng mẫu[j]
+    Tang --> Ghi: j bằng độ dài mẫu
+    Ghi --> Doc: ghi i-m+1, j = fail[j-1]
+    Tang --> Doc: chưa đủ, sang ký tự sau
+```
+
+### Các bước giải
+
+1. Dựng bảng `fail` cho `a` và cho `b`.
+2. Quét `s` bằng KMP để lấy danh sách vị trí `A` và `B` (tự động tăng dần).
+3. Hai con trỏ: với mỗi `i` trong `A`, bỏ qua `B[p] < i - k`; nếu `B[p] ≤ i + k` thì `i` là vị trí đẹp.
+
+### Độ phức tạp
+
+- **Thời gian:** O(|s| + |a| + |b|).
+- **Bộ nhớ:** O(|s| + |a| + |b|) cho bảng `fail` và danh sách vị trí.
+
+### Sau bài này bạn nên biết
+
+- Khi phiên bản "II" chỉ khác giới hạn, hãy tìm xem bước nào của lời giải cũ thành điểm nghẽn; ở đây là so khớp chuỗi.
+- Không tin vào `indexOf`/`find` lặp lại cho mẫu dài: trường hợp xấu là bậc hai.
+- KMP, Z-function và rolling hash là ba công cụ chính cho so khớp tuyến tính; KMP không có rủi ro va chạm.
+- Phân tích khấu hao: một vòng `while` lồng trong `for` vẫn có thể là tuyến tính nếu biến bị giảm luôn được "trả" bằng các lần tăng trước đó.
+
+### Bài nâng cao gợi ý
+
+- [214. Shortest Palindrome](#p0214): KMP trên chuỗi ghép `s + '#' + đảo(s)`.
+- [1392. Longest Happy Prefix](#p1392): tính đúng giá trị cuối của bảng `fail`.
+- [459. Repeated Substring Pattern](#p0459): dùng biên dài nhất để phát hiện chuỗi lặp.
+- [686. Repeated String Match](#p0686): so khớp mẫu trên chuỗi lặp lại.
+
+### Bài liên quan (cùng tag)
+
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Binary Search, Boyer–Moore String-Search Algorithm, Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Two Pointers, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](#p2223) (Binary Search, Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [28. Find the Index of the First Occurrence in a String](#p0028) (Boyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Two Pointers, Z Algorithm)
+- [214. Shortest Palindrome](#p0214) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+- [1044. Longest Duplicate Substring](#p1044) (Binary Search, Boyer–Moore String-Search Algorithm, Hash Function, Rolling Hash, String, Z Algorithm)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Knuth–Morris–Pratt Algorithm, Rolling Hash, String, String Matching, Z Algorithm)
+
+---
+
+## <a id="p3029"></a>3029. Minimum Time to Revert Word to Initial State I
+
+**Độ khó:** Trung bình · **Tag:** String, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-i/) · [Lời giải 4 ngôn ngữ](../../medium/3029-minimum-time-to-revert-word-to-initial-state-i/)
+
+### Bài toán hỏi gì
+
+Mỗi giây, `k` ký tự đầu của một từ bị xóa và ta được thêm vào cuối `k` ký tự tùy ý. Tìm số giây dương nhỏ nhất để từ có thể trở lại đúng như ban đầu. Ở bản này từ dài tối đa 50.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn ký tự để thêm vào: không gian khổng lồ. Nhưng thực ra ta không cần "chọn" gì cả.
+- **Câu hỏi đúng:** sau `t` giây, phần nào của từ ban đầu **còn sót lại**? Chính là hậu tố `word[t*k:]`, nay đã trượt lên đầu. Mọi ký tự phía sau nó đều do ta tự chọn, nên luôn có thể chọn cho khớp.
+- Vậy tại thời điểm `t`, khôi phục được khi và chỉ khi:
+  - `t * k ≥ n`: không còn ký tự gốc nào, ta tự viết lại cả từ; hoặc
+  - `word[t*k:]` là **tiền tố** của `word`: phần còn sót đã đúng vị trí, chỉ cần thêm phần đuôi thiếu.
+- Thử `t = 1, 2, ...` và dừng ở giá trị đầu tiên thỏa. Với `n ≤ 50`, so sánh trực tiếp là đủ.
+- Điều kiện "hậu tố là tiền tố" chính là khái niệm **border** của chuỗi; bản lớn [3031. Minimum Time to Revert Word to Initial State II](#p3031) dùng hàm Z hoặc KMP để kiểm tra mọi vị trí trong O(n).
+
+### Kiến thức cần có trước
+
+- Cắt chuỗi và kiểm tra tiền tố (`startswith`).
+- Khái niệm tiền tố, hậu tố, border ([1392. Longest Happy Prefix](#p1392)).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `word = "abacaba"`, `k = 3`:
+
+```mermaid
+flowchart TD
+    A["t = 1: còn 'caba'<br/>'abacaba' bắt đầu bằng 'caba'? Không"] --> B["t = 2: còn 'a'<br/>'abacaba' bắt đầu bằng 'a'? Có"]
+    B --> R(["Đáp án 2"])
+```
+
+Quy tắc tại mỗi thời điểm:
+
+```mermaid
+flowchart TD
+    T["Thời điểm t"] --> Q1{"t * k ≥ n?"}
+    Q1 -- "Có" --> OK(["Trả về t: tự viết lại cả từ"])
+    Q1 -- "Không" --> Q2{"word[t*k:] là tiền tố của word?"}
+    Q2 -- "Có" --> OK2(["Trả về t: thêm phần đuôi thiếu"])
+    Q2 -- "Không" --> N["t = t + 1"] --> T
+```
+
+Với `k = 4` cùng từ đó: `t = 1` còn `"aba"`, là tiền tố của `"abacaba"`, nên đáp án 1.
+
+### Các bước giải
+
+1. `t = 1`.
+2. Trong khi `t * k < n` và `word` không bắt đầu bằng `word[t*k:]`: tăng `t`.
+3. Trả về `t`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² / k): tối đa `n / k` lần thử, mỗi lần so sánh O(n).
+- **Bộ nhớ:** O(n) cho chuỗi con.
+
+### Sau bài này bạn nên biết
+
+- Khi một phần dữ liệu "tự do", hãy tập trung vào phần **bị ràng buộc**: ở đây chỉ hậu tố còn sót mới quan trọng.
+- "Hậu tố bắt đầu tại vị trí `p` là tiền tố của chuỗi" tương đương `Z[p] = n - p` trong hàm Z.
+- Luôn có lời giải với `t = ceil(n / k)`, nên vòng lặp chắc chắn dừng.
+
+### Bài nâng cao gợi ý
+
+- [3031. Minimum Time to Revert Word to Initial State II](#p3031): cùng bài với từ dài tới 10^6, cần hàm Z hoặc băm lăn.
+- [1392. Longest Happy Prefix](#p1392): tìm border dài nhất, nền tảng của KMP.
+- [459. Repeated Substring Pattern](#p0459): lại là quan hệ giữa dịch chuyển chuỗi và tiền tố.
+- [28. Find the Index of the First Occurrence in a String](#p0028): so khớp chuỗi, chỗ để học KMP và hàm Z.
+
+### Bài liên quan (cùng tag)
+
+- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String, String Matching)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String, String Matching)
+- [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Rolling Hash, String, String Matching)
+- [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Hash Function, Rolling Hash, String, String Matching)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Hash Function, Rolling Hash, String, String Matching)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Hash Function, Rolling Hash, String, String Matching)
+
+---
+
+## <a id="p3031"></a>3031. Minimum Time to Revert Word to Initial State II
+
+**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3031-minimum-time-to-revert-word-to-initial-state-ii/)
+
+### Bài toán hỏi gì
+
+Mỗi giây, ta cắt bỏ `k` ký tự đầu của `word` rồi gắn thêm `k` ký tự tùy chọn vào cuối. Hỏi sau ít nhất bao nhiêu giây (lớn hơn 0) thì chuỗi có thể trở lại đúng như ban đầu.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng mọi cách chọn ký tự gắn thêm là vô vọng: số lựa chọn bùng nổ theo cấp số mũ.
+- **Câu hỏi đúng:** sau `t` giây, phần nào của chuỗi là "của đề", phần nào là "của ta"? Phần đầu luôn là `word[t·k:]` (những ký tự gốc chưa bị cắt), còn toàn bộ phần sau là ký tự ta tự gắn, nên ta muốn gì cũng được.
+- Vậy chuỗi có thể bằng `word` khi và chỉ khi **hậu tố `word[t·k:]` trùng với tiền tố cùng độ dài của `word`**. Phần còn lại ta cứ gắn đúng ký tự cần thiết.
+- Nếu `t·k ≥ n` thì không còn ký tự gốc nào, ta tự viết lại toàn bộ: luôn được. Đây là cận trên `ceil(n / k)`.
+- Bài I (n nhỏ) có thể so chuỗi trực tiếp. Bài II có `n` tới 10^6, so mỗi hậu tố mất O(n) sẽ thành O(n²/k). Câu hỏi "hậu tố bắt đầu tại `i` có phải tiền tố không?" chính là thứ **Z-function** trả lời trong O(1) sau khi dựng mảng O(n): `z[i] == n - i`.
+
+### Kiến thức cần có trước
+
+- Tiền tố, hậu tố của chuỗi.
+- Z-function (mảng Z): `z[i]` là độ dài tiền tố chung dài nhất của `word` và `word[i:]`, dựng trong O(n) bằng "hộp Z" `[l, r)`.
+- Hoặc thay thế: hàm tiền tố của KMP, hay rolling hash (đều trả lời được câu hỏi tiền tố = hậu tố).
+- Bài khởi động về so khớp chuỗi: [28. Find the Index of the First Occurrence in a String](#p0028).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `word = "abacaba"`, `k = 3`, `n = 7`:
+
+```mermaid
+flowchart LR
+    T1["t = 1: còn lại 'caba'<br/>z[3] = 0, khác 4"] --> T2["t = 2: còn lại 'a'<br/>z[6] = 1 = n - 6"]
+    T2 --> R(["Trả về 2"])
+```
+
+Sau 2 giây chuỗi có dạng `a + 6 ký tự tự chọn`; ta chọn `"bacaba"` là xong.
+
+Luồng kiểm tra:
+
+```mermaid
+flowchart TD
+    A["Dựng mảng Z của word"] --> B["t = 1"]
+    B --> Q1{"t·k nhỏ hơn n?"}
+    Q1 -- "Không" --> C(["Trả về t: viết lại toàn bộ"])
+    Q1 -- "Có" --> Q2{"z[t·k] == n - t·k?"}
+    Q2 -- "Có" --> D(["Trả về t"])
+    Q2 -- "Không" --> E["t = t + 1"] --> Q1
+```
+
+Vì sao chỉ cần kiểm tra các vị trí bội của `k`? Vì sau `t` giây đúng `t·k` ký tự đầu đã bị cắt, không hơn không kém; các vị trí khác không bao giờ trở thành đầu chuỗi.
+
+### Các bước giải
+
+1. Dựng mảng Z: duy trì đoạn `[l, r)` khớp với tiền tố xa nhất; với mỗi `i` khởi tạo `z[i]` từ `z[i - l]` nếu `i < r`, rồi mở rộng bằng so sánh trực tiếp.
+2. Với `t = 1, 2, ...` khi `t·k < n`: nếu `z[t·k] == n - t·k` thì trả về `t`.
+3. Nếu vòng lặp kết thúc, trả về `t` hiện tại (bằng `ceil(n / k)`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): dựng mảng Z tuyến tính, sau đó tối đa `n / k` phép tra.
+- **Bộ nhớ:** O(n) cho mảng Z.
+
+### Sau bài này bạn nên biết
+
+- Khi một phần của trạng thái "tự do" (ta chọn được), hãy tách nó ra và chỉ ràng buộc phần cố định. Bài toán mô phỏng phức tạp hóa ra chỉ là kiểm tra tiền tố = hậu tố.
+- "Hậu tố tại `i` có là tiền tố không" ↔ `z[i] == n - i`. Đây là mẫu dùng Z-function rất phổ biến.
+- Đừng quên trường hợp biên `t·k ≥ n`: đáp án không bao giờ vượt `ceil(n / k)`.
+- Trong C#, phép nhân `t * k` có thể vượt `int` khi `k` lớn; ép sang `long` khi so sánh cho chắc.
+
+### Bài nâng cao gợi ý
+
+- [3029. Minimum Time to Revert Word to Initial State I](#p3029): cùng bài với ràng buộc nhỏ, luyện so sánh trực tiếp trước.
+- [1392. Longest Happy Prefix](#p1392): tìm tiền tố dài nhất đồng thời là hậu tố, dùng KMP hoặc Z.
+- [2223. Sum of Scores of Built Strings](#p2223): tổng toàn bộ mảng Z, bài Z-function thuần.
+- [214. Shortest Palindrome](#p0214): ghép chuỗi với đảo ngược rồi dùng hàm tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String, String Matching)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String, String Matching)
+- [2223. Sum of Scores of Built Strings](#p2223) (Hash Function, Rolling Hash, String, String Matching)
+- [2430. Maximum Deletions on a String](10-quy-hoach-dong.md#p2430) (Hash Function, Rolling Hash, String, String Matching)
+- [3006. Find Beautiful Indices in the Given Array I](#p3006) (Hash Function, Rolling Hash, String, String Matching)
+- [3008. Find Beautiful Indices in the Given Array II](#p3008) (Hash Function, Rolling Hash, String, String Matching)
+
+---
+
+## <a id="p3034"></a>3034. Number of Subarrays That Match a Pattern I
+
+**Độ khó:** Trung bình · **Tag:** Array, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-i/) · [Lời giải 4 ngôn ngữ](../../medium/3034-number-of-subarrays-that-match-a-pattern-i/)
+
+### Bài toán hỏi gì
+
+`pattern` là một dãy các số `-1`, `0`, `1` mô tả từng bước "đi xuống", "đứng yên", "đi lên". Đếm số đoạn con liên tiếp của `nums` (dài hơn `pattern` một phần tử) mà các bước so sánh giữa hai phần tử kề nhau khớp đúng với `pattern`.
+
+### Cách nghĩ
+
+- Một đoạn con dài `m + 1` có `m` bước. Bước thứ `k` được mã hóa bằng dấu của `nums[s+k+1] - nums[s+k]`: `1` nếu tăng, `0` nếu bằng, `-1` nếu giảm.
+- Bài I cho `n ≤ 100`: thử mọi vị trí bắt đầu, so `m` bước, dừng ngay khi gặp bước sai. O(n · m) là quá đủ.
+- **Góc nhìn quan trọng cho bài sau:** nếu viết dấu của mọi bước thành một dãy `text` dài `n - 1`, thì "đoạn con khớp" chính là "`pattern` xuất hiện trong `text`". Đây là bài **tìm chuỗi con**, chỉ là bảng chữ cái có 3 ký tự. Bài II ([3036. Number of Subarrays That Match a Pattern II](#p3036)) dùng đúng góc nhìn này với KMP.
+
+### Kiến thức cần có trước
+
+- Hàm dấu (sign) của một hiệu.
+- Kỹ thuật duyệt cửa sổ cố định độ dài và dừng sớm khi sai.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 4, 4, 1, 3, 5, 5, 3]`, `pattern = [1, 0, -1]`. Dãy dấu các bước:
+
+```mermaid
+flowchart LR
+    A["1→4: 1"] --> B["4→4: 0"] --> C["4→1: -1"] --> D["1→3: 1"] --> E["3→5: 1"] --> F["5→5: 0"] --> G["5→3: -1"]
+```
+
+`pattern` khớp tại bước 0 (đoạn `[1, 4, 4, 1]`) và bước 4 (đoạn `[3, 5, 5, 3]`), đáp án 2.
+
+Kiểm tra một vị trí bắt đầu `s`:
+
+```mermaid
+flowchart TD
+    S["k = 0"] --> Q{"k nhỏ hơn m?"}
+    Q -- "Không" --> OK(["Khớp: count++"])
+    Q -- "Có" --> C{"sign(nums[s+k+1] - nums[s+k]) == pattern[k]?"}
+    C -- "Có" --> N["k++"] --> Q
+    C -- "Không" --> NO(["Không khớp, sang s + 1"])
+```
+
+### Các bước giải
+
+1. Với mỗi `s` từ 0 tới `n - m - 1`:
+2. So lần lượt `m` bước với `pattern`, dừng ở bước sai đầu tiên.
+3. Nếu không có bước sai, tăng bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m), với ràng buộc nhỏ là tối đa khoảng 10^4 phép so.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Chuyển một dãy số thành dãy "ký hiệu" (dấu của hiệu) để đưa bài về so khớp chuỗi.
+- Dừng sớm ở lần sai đầu tiên giúp brute force nhanh hơn trong thực tế.
+- Cẩn thận biên: số vị trí bắt đầu là `n - m`, không phải `n - m + 1`, vì đoạn con dài `m + 1`.
+
+### Bài nâng cao gợi ý
+
+- [3036. Number of Subarrays That Match a Pattern II](#p3036): cùng đề nhưng `n` tới 10^6, cần KMP hoặc Z.
+- [28. Find the Index of the First Occurrence in a String](#p0028): tìm chuỗi con, nơi học KMP.
+- [686. Repeated String Match](#p0686): thêm một bài so khớp chuỗi con có biến tấu.
+
+### Bài liên quan (cùng tag)
+
+- [3036. Number of Subarrays That Match a Pattern II](#p3036) (Array, Hash Function, Rolling Hash, String Matching)
+- [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, Hash Function, Rolling Hash, String Matching)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, Hash Function, Rolling Hash, String Matching)
+- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String Matching)
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Array, Hash Function, Rolling Hash)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String Matching)
+
+---
+
+## <a id="p3036"></a>3036. Number of Subarrays That Match a Pattern II
+
+**Độ khó:** Khó · **Tag:** Array, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3036-number-of-subarrays-that-match-a-pattern-ii/)
+
+### Bài toán hỏi gì
+
+Giống [3034. Number of Subarrays That Match a Pattern I](#p3034): đếm các đoạn con của `nums` có chuỗi bước tăng/bằng/giảm khớp `pattern`. Khác ở chỗ `nums` có thể dài tới 10^6 phần tử, nên không thể thử từng đoạn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí bắt đầu, so `m` bước: O(n · m), tới 10^12 phép so ở trường hợp xấu.
+- **Đổi góc nhìn:** viết dấu của mỗi bước `sign(nums[i+1] - nums[i])` thành dãy `text` dài `n - 1`. Một đoạn con khớp ⇔ `pattern` xuất hiện trong `text` tại vị trí bắt đầu của đoạn. Bài toán thành **đếm số lần xuất hiện (cho phép chồng lấn) của một chuỗi trong chuỗi khác**.
+- Đếm xuất hiện trong thời gian tuyến tính là việc của **KMP** (hoặc Z-function trên `pattern + # + text`, hoặc rolling hash). KMP còn có ưu điểm: đọc `text` từng ký tự một, nên không cần lưu dãy dấu, mỗi dấu tính ngay khi cần.
+- Vì sao KMP không bỏ sót? Khi so sai, nó lùi trạng thái `j` về độ dài tiền tố-hậu tố dài nhất của phần đã khớp, nên mọi vị trí khớp tiềm năng vẫn được giữ. Khi khớp đủ `m`, lùi về `fail[m-1]` để bắt được cả lần xuất hiện chồng lấn.
+
+### Kiến thức cần có trước
+
+- Hàm tiền tố (failure function) của KMP và cách duyệt văn bản bằng nó.
+- Bài tìm chuỗi con cơ bản: [28. Find the Index of the First Occurrence in a String](#p0028).
+- Cách đưa dãy số về dãy ký hiệu (xem bài 3034).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 2, 1, 2, 1, 2, 1]`, `pattern = [1, -1, 1]`. Dãy dấu là `1, -1, 1, -1, 1, -1`. `pattern` có `fail = [0, 0, 1]`.
+
+```mermaid
+flowchart LR
+    A["i=0 c=1: j=1"] --> B["i=1 c=-1: j=2"] --> C["i=2 c=1: j=3 = m<br/>đếm 1, j = fail[2] = 1"]
+    C --> D["i=3 c=-1: j=2"] --> E["i=4 c=1: j=3<br/>đếm 2, j = 1"] --> F["i=5 c=-1: j=2"]
+    F --> R(["Kết quả 2"])
+```
+
+Hai lần khớp chồng lên nhau ở phần tử `nums[2..3]`; nhờ lùi về `fail[2] = 1` thay vì 0 mà lần thứ hai không bị bỏ sót.
+
+Một bước của vòng KMP:
+
+```mermaid
+flowchart TD
+    A["c = sign(nums[i+1] - nums[i])"] --> Q{"j lớn hơn 0 và c khác pattern[j]?"}
+    Q -- "Có" --> F["j = fail[j-1]"] --> Q
+    Q -- "Không" --> M{"c == pattern[j]?"}
+    M -- "Có" --> I["j++"] --> FULL{"j == m?"}
+    M -- "Không" --> NEXT(["sang i + 1"])
+    FULL -- "Có" --> CNT["count++, j = fail[m-1]"] --> NEXT
+    FULL -- "Không" --> NEXT
+```
+
+### Các bước giải
+
+1. Dựng mảng `fail` cho `pattern`: `fail[i]` là độ dài tiền tố thật sự dài nhất của `pattern[0..i]` đồng thời là hậu tố.
+2. Duyệt `i = 0..n-2`, tính dấu `c` của bước `i`, cập nhật trạng thái `j` như sơ đồ.
+3. Mỗi lần `j == m`: tăng bộ đếm và đặt `j = fail[m-1]`.
+4. Trả về bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): mỗi lần `j` lùi đều được "trả" bằng một lần `j` tăng trước đó.
+- **Bộ nhớ:** O(m) cho mảng `fail`; dãy dấu không cần lưu.
+
+### Sau bài này bạn nên biết
+
+- KMP không chỉ dành cho chuỗi ký tự: bất kỳ dãy nào so sánh bằng nhau được đều dùng được.
+- Biến đổi dữ liệu (ở đây là lấy dấu của hiệu) để lộ ra cấu trúc so khớp là kỹ năng quan trọng.
+- Đếm xuất hiện chồng lấn: sau khi khớp đủ, lùi về `fail[m-1]`, đừng về 0.
+- Khi tính dấu, dùng so sánh thay vì trừ nếu giá trị có thể tràn số (trong C# dùng `CompareTo`).
+
+### Bài nâng cao gợi ý
+
+- [1392. Longest Happy Prefix](#p1392): chính là mảng `fail` của cả chuỗi, hiểu sâu hàm tiền tố.
+- [459. Repeated Substring Pattern](#p0459): dùng hàm tiền tố để phát hiện chu kỳ.
+- [3008. Find Beautiful Indices in the Given Array II](#p3008): tìm mọi vị trí xuất hiện của hai mẫu bằng KMP rồi ghép bằng hai con trỏ.
+- [214. Shortest Palindrome](#p0214): KMP trên chuỗi ghép với chuỗi đảo.
+
+### Bài liên quan (cùng tag)
+
+- [3034. Number of Subarrays That Match a Pattern I](#p3034) (Array, Hash Function, Rolling Hash, String Matching)
+- [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, Hash Function, Rolling Hash, String Matching)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, Hash Function, Rolling Hash, String Matching)
+- [214. Shortest Palindrome](#p0214) (Hash Function, Rolling Hash, String Matching)
+- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Array, Hash Function, Rolling Hash)
+- [1392. Longest Happy Prefix](#p1392) (Hash Function, Rolling Hash, String Matching)

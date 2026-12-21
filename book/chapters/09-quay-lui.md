@@ -3865,9 +3865,9 @@ flowchart LR
 - [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle, Sorting, Two Pointers)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle)
 - [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Dynamic Programming, Ordered Set, Sorting)
+- [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Dynamic Programming, Sorting, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation, Sorting)
 - [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation, Two Pointers)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 

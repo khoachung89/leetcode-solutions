@@ -3995,7 +3995,7 @@ stateDiagram-v2
 - [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
-- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Ordered Set)
+- [3092. Most Frequent IDs](11-tham-lam.md#p3092) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
 
 ---
 

@@ -308,6 +308,30 @@ flowchart TD
 | 2957 | [Remove Adjacent Almost-Equal Characters](#p2957) | Trung bình | Greedy scan, change every second character of a bad run |
 | 2998 | [Minimum Number of Operations to Make X and Y Equal](#p2998) | Trung bình | Memoized recursion around multiples of 5 and 11 |
 | 2999 | [Count the Number of Powerful Integers](#p2999) | Khó | Digit counting over the free prefix |
+| 3003 | [Maximize the Number of Partitions After Operations](#p3003) | Khó | Prefix simulation plus suffix partition counts |
+| 3040 | [Maximum Number of Operations With the Same Score II](#p3040) | Trung bình | Interval DP for each of three scores |
+| 3041 | [Maximize Consecutive Elements in an Array After Modification](#p3041) | Khó | Sort, then DP on the value a run ends at |
+| 3077 | [Maximum Strength of K Disjoint Subarrays](#p3077) | Khó | DP over subarray count with open/closed states |
+| 3082 | [Find the Sum of the Power of All Subsequences](#p3082) | Khó | 0/1 knapsack counting with doubling |
+| 3098 | [Find the Sum of Subsequence Powers](#p3098) | Khó | Count subsequences with every gap at least d, then take differences |
+| 3117 | [Minimum Sum of Values by Dividing Array](#p3117) | Khó | Forward DP over (piece index, running AND) with few distinct ANDs |
+| 3122 | [Minimum Number of Operations to Satisfy Conditions](#p3122) | Trung bình | Column DP over the 10 digit values |
+| 3129 | [Find All Possible Stable Binary Arrays I](#p3129) | Trung bình | DP on counts with a run-length subtraction |
+| 3130 | [Find All Possible Stable Binary Arrays II](#p3130) | Khó | DP on counts with a run-length subtraction |
+| 3144 | [Minimum Substring Partition of Equal Character Frequency](#p3144) | Trung bình | Prefix DP, balance test by max count times distinct letters |
+| 3147 | [Taking Maximum Energy From the Mystic Dungeon](#p3147) | Trung bình | Suffix sums with stride k |
+| 3148 | [Maximum Difference Score in a Grid](#p3148) | Trung bình | Telescoping sum plus 2D prefix minimum |
+| 3149 | [Find the Minimum Cost Array Permutation](#p3149) | Khó | Bitmask DP over a cycle fixed at 0, greedy reconstruction |
+| 3165 | [Maximum Sum of Subsequence With Non-adjacent Elements](#p3165) | Khó | Segment tree with endpoint-state DP |
+| 3176 | [Find the Maximum Length of a Good Subsequence I](#p3176) | Trung bình | DP by last value and change count, with a running best per count |
+| 3177 | [Find the Maximum Length of a Good Subsequence II](#p3177) | Khó | DP by last value and change count, with a running best per count |
+| 3180 | [Maximum Total Reward Using Operations I](#p3180) | Trung bình | Sort, then bitset subset-sum restricted to totals below each value |
+| 3181 | [Maximum Total Reward Using Operations II](#p3181) | Khó | Sort, then bitset subset-sum restricted to totals below each value |
+| 3191 | [Minimum Operations to Make Binary Array Elements Equal to One I](#p3191) | Trung bình | Greedy left-to-right flipping |
+| 3192 | [Minimum Operations to Make Binary Array Elements Equal to One II](#p3192) | Trung bình | Greedy with flip parity |
+| 3193 | [Count the Number of Inversions](#p3193) | Khó | Prefix-by-prefix inversion DP with prefix sums |
+| 3196 | [Maximize Total Cost of Alternating Subarrays](#p3196) | Trung bình | Two-state DP on the sign of each element |
+| 3197 | [Find the Minimum Area to Cover All Ones II](#p3197) | Khó | Enumerate the six guillotine splits, bounding box per part |
 
 ---
 
@@ -565,9 +589,9 @@ flowchart TD
 - [918. Maximum Sum Circular Subarray](#p0918) (Array, Divide and Conquer, Dynamic Programming)
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Divide and Conquer, Dynamic Programming)
 - [2407. Longest Increasing Subsequence II](18-mang-cong-don-va-cay-fenwick.md#p2407) (Array, Divide and Conquer, Dynamic Programming)
+- [3165. Maximum Sum of Subsequence With Non-adjacent Elements](#p3165) (Array, Divide and Conquer, Dynamic Programming)
 - [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
 
 ---
 
@@ -7551,11 +7575,11 @@ Khi nén về mảng một chiều `cover[j]`, cập nhật `j` từ **lớn xu�
 ### Bài liên quan (cùng tag)
 
 - [902. Numbers At Most N Given Digit Set](05-toan-va-bit.md#p0902) (Binary Search, Dynamic Programming, Math)
+- [3007. Maximum Number That Sum of the Prices Is Less Than or Equal to K](05-toan-va-bit.md#p3007) (Binary Search, Dynamic Programming, Math)
 - [62. Unique Paths](#p0062) (Dynamic Programming, Math)
 - [69. Sqrt(x)](08-tim-kiem-nhi-phan.md#p0069) (Binary Search, Math)
 - [70. Climbing Stairs](#p0070) (Dynamic Programming, Math)
 - [96. Unique Binary Search Trees](#p0096) (Dynamic Programming, Math)
-- [233. Number of Digit One](05-toan-va-bit.md#p0233) (Dynamic Programming, Math)
 
 ---
 
@@ -9222,10 +9246,10 @@ flowchart TD
 
 - [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String, Two Pointers)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table, Sorting, String)
+- [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Dynamic Programming, Hash Table, Sorting, Two Pointers)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
 - [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table, String)
 - [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table, String)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Sorting, Two Pointers)
 
 ---
 
@@ -16802,8 +16826,8 @@ flowchart TD
 - [2501. Longest Square Streak in an Array](01-mang-va-bang-bam.md#p2501) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 - [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 - [2830. Maximize the Profit as the Salesman](#p2830) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
+- [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Sorting)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
 
 ---
 
@@ -18923,8 +18947,8 @@ Nhận xét: xóa ít ký tự nhất có thể (`k = 1`) **không** phải lúc
 - [1147. Longest Chunked Palindrome Decomposition](04-xu-ly-chuoi.md#p1147) (Dynamic Programming, Hash Function, Rolling Hash, String)
 - [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392) (Hash Function, Rolling Hash, String, String Matching)
 - [2223. Sum of Scores of Built Strings](04-xu-ly-chuoi.md#p2223) (Hash Function, Rolling Hash, String, String Matching)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Rolling Hash, String)
-- [718. Maximum Length of Repeated Subarray](03-cua-so-truot.md#p0718) (Dynamic Programming, Hash Function, Rolling Hash)
+- [3006. Find Beautiful Indices in the Given Array I](04-xu-ly-chuoi.md#p3006) (Hash Function, Rolling Hash, String, String Matching)
+- [3008. Find Beautiful Indices in the Given Array II](04-xu-ly-chuoi.md#p3008) (Hash Function, Rolling Hash, String, String Matching)
 
 ---
 
@@ -19610,8 +19634,8 @@ Chi phí đoạn chỉ là `k + trimmed`, nên tại mỗi bước ta so sánh n
 - [1655. Distribute Repeating Integers](#p1655) (Array, Counting, Dynamic Programming, Hash Table)
 - [1787. Make the XOR of All Segments Equal to Zero](#p1787) (Array, Counting, Dynamic Programming, Hash Table)
 - [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Counting, Dynamic Programming, Hash Table)
+- [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Counting, Dynamic Programming, Hash Table)
 - [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table)
-- [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table)
 
 ---
 
@@ -21593,8 +21617,8 @@ flowchart LR
 - [2008. Maximum Earnings From Taxi](#p2008) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 - [2501. Longest Square Streak in an Array](01-mang-va-bang-bam.md#p2501) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 - [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
+- [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Sorting)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
 
 ---
 
@@ -22608,3 +22632,2011 @@ flowchart TD
 - [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Dynamic Programming, Math, String)
 - [2063. Vowels of All Substrings](04-xu-ly-chuoi.md#p2063) (Dynamic Programming, Math, String)
 - [2147. Number of Ways to Divide a Long Corridor](05-toan-va-bit.md#p2147) (Dynamic Programming, Math, String)
+
+---
+
+## <a id="p3003"></a>3003. Maximize the Number of Partitions After Operations
+
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-the-number-of-partitions-after-operations/) · [Lời giải 4 ngôn ngữ](../../hard/3003-maximize-the-number-of-partitions-after-operations/)
+
+### Bài toán hỏi gì
+
+Một chuỗi được cắt tham lam từ trái: mỗi khúc là tiền tố dài nhất có không quá `k` chữ cái khác nhau. Trước khi cắt, ta được đổi tối đa một ký tự thành chữ cái tùy ý. Hỏi số khúc nhiều nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi vị trí `i` và mọi chữ cái `c` (26n cách), mỗi lần chạy lại phép cắt tham lam O(n). Tổng O(26n²), với `n = 10^4` là vài tỷ phép, quá chậm.
+- **Quan sát 1: phần trước `i` không đổi.** Phép cắt tham lam đi từ trái, nên mọi khúc kết thúc trước `i` giữ nguyên. Khi chạy phép cắt trên chuỗi gốc đến `i`, ta biết ngay `done` (số khúc đã đóng) và `mask` (tập chữ cái của khúc đang mở, phần trước `i`).
+- **Quan sát 2: phần sau khúc bị ảnh hưởng cũng không đổi.** Sau khi khúc chứa vị trí bị đổi kết thúc tại `j`, một khúc mới bắt đầu từ `j` trên chuỗi gốc. Số khúc từ đó là `suf[j]`, tính trước một lần từ phải sang trái.
+- **Vậy chỉ còn một khúc cần tính:** khúc chứa ký tự mới. Có hai tình huống:
+  - `c` đã có trong `mask` hoặc `mask` còn chỗ: `c` nhập vào khúc đang mở, tập chữ cái thành `mask | c`.
+  - `mask` đã đủ `k` chữ và `c` là chữ mới: khúc đang mở đóng lại ngay trước `i`, khúc mới bắt đầu tại `i` với tập `{c}`.
+- **Câu hỏi then chốt:** từ vị trí `p` với tập chữ cái hiện tại `M`, khúc kết thúc ở đâu? Khúc chỉ "nở" khi gặp **chữ cái mới lần đầu**. Trong `s[p..]` có tối đa 26 lần "lần đầu gặp". Nếu chuẩn bị sẵn danh sách các vị trí xuất hiện đầu tiên của từng chữ cái trong `s[p..]` (sắp theo vị trí), ta chỉ cần đi tối đa 26 bước để biết khi nào số chữ cái vượt `k`.
+- Kết quả: mỗi cặp `(i, c)` tính trong O(26), tổng O(26 · 26 · n), cộng thêm trường hợp không đổi gì là `suf[0]`.
+
+### Kiến thức cần có trước
+
+- Bitmask biểu diễn tập chữ cái, đếm bit (`popcount`).
+- Ý tưởng tiền tố / hậu tố: tính sẵn thông tin hai phía rồi ghép ở giữa.
+- Cửa sổ "tối đa `k` ký tự khác nhau" như trong [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "accca"`, `k = 2`. Không đổi gì thì chỉ được 1 khúc. Đổi `s[2]` thành `b`: chuỗi thành `"acbca"`.
+
+```mermaid
+flowchart LR
+    A["Trước i=2: done = 0<br/>mask = {a,c}"] --> B{"c mới = b<br/>mask đã đủ 2 chữ?"}
+    B -- "Đủ, b là chữ mới" --> C["Đóng khúc 'ac'<br/>mở khúc mới {b} tại 2"]
+    C --> D["Từ 3: gặp c (2 chữ), gặp a (3 chữ)<br/>khúc kết thúc tại j = 4"]
+    D --> E["suf[4] = 1 (khúc 'a')"]
+    E --> R(["0 + 2 + 1 = 3 khúc"])
+```
+
+Cấu trúc tổng thể, ghép ba phần lại:
+
+```mermaid
+flowchart TD
+    P["Phần trước i: chạy cắt tham lam trên chuỗi gốc<br/>được done và mask"] --> M["Khúc chứa ký tự mới:<br/>tính điểm kết thúc j bằng order[i+1]"]
+    M --> S["Phần sau j: tra suf[j]<br/>(tính sẵn từ phải sang trái)"]
+    S --> T(["Tổng = done + 1 hoặc 2 + suf[j]"])
+```
+
+Hàm `end(p, M)`: đếm `|M|`, rồi đi theo `order[p]` (vị trí xuất hiện đầu tiên của từng chữ cái trong `s[p..]`), mỗi chữ không thuộc `M` làm tăng bộ đếm; khi bộ đếm vượt `k` thì vị trí đó là điểm kết thúc. Nếu đi hết danh sách mà không vượt, khúc kéo đến cuối chuỗi.
+
+### Các bước giải
+
+1. Dựng `order[p]` từ phải sang trái: `order[p]` = `p` đứng đầu, nối với `order[p+1]` đã bỏ vị trí có cùng chữ cái với `s[p]`.
+2. Viết hàm `end(p, M)` như trên.
+3. Tính `suf[i] = 1 + suf[end(i, rỗng)]` từ phải sang trái, `suf[n] = 0`.
+4. Đi `i` từ trái sang phải, duy trì `done`, `mask` của phép cắt gốc. Với mỗi `c` trong 26 chữ cái, tính tổng theo hai tình huống và cập nhật kết quả.
+5. Trả về giá trị lớn nhất (khởi đầu bằng `suf[0]`).
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · 26 · n) trường hợp xấu nhất; thực tế nhanh hơn vì `end` dừng sau `k + 1` chữ mới.
+- **Bộ nhớ:** O(26 · n) cho các danh sách `order`.
+
+### Sau bài này bạn nên biết
+
+- Với bài "được sửa một chỗ", hãy tìm phần **không bị ảnh hưởng** ở hai phía và tính sẵn chúng; chỉ phần giữa cần tính lại.
+- Phép cắt tham lam từ trái có tính chất "khởi động lại": sau mỗi điểm cắt, phần còn lại là một bài toán con độc lập, nên `suf` là một mảng DP hậu tố.
+- Bảng chữ cái nhỏ (26) cho phép nhảy thẳng tới "lần đầu gặp chữ mới" thay vì duyệt từng ký tự.
+- Đừng quên trường hợp ký tự mới **đóng** khúc hiện tại và mở khúc mới ngay tại `i`; đây chính là nguồn tăng số khúc.
+
+### Bài nâng cao gợi ý
+
+- [763. Partition Labels](11-tham-lam.md#p0763): chia chuỗi thành khúc theo vị trí xuất hiện cuối của chữ cái.
+- [2405. Optimal Partition of String](11-tham-lam.md#p2405): cắt tham lam với điều kiện không lặp chữ, cùng kiểu "khởi động lại".
+- [992. Subarrays with K Different Integers](03-cua-so-truot.md#p0992): đếm đoạn con có đúng `k` giá trị khác nhau.
+- [76. Minimum Window Substring](03-cua-so-truot.md#p0076): cửa sổ trượt với tập ký tự cần phủ.
+
+### Bài liên quan (cùng tag)
+
+- [691. Stickers to Spell Word](#p0691) (Bit Manipulation, Bitmask, Dynamic Programming, String)
+- [943. Find the Shortest Superstring](#p0943) (Bit Manipulation, Bitmask, Dynamic Programming, String)
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Bit Manipulation, Bitmask, Dynamic Programming, String)
+- [2002. Maximum Product of the Length of Two Palindromic Subsequences](04-xu-ly-chuoi.md#p2002) (Bit Manipulation, Bitmask, Dynamic Programming, String)
+- [464. Can I Win](#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
+- [473. Matchsticks to Square](09-quay-lui.md#p0473) (Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p3040"></a>3040. Maximum Number of Operations With the Same Score II
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3040-maximum-number-of-operations-with-the-same-score-ii/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác xóa hai phần tử ở hai đầu mảng theo một trong ba cách: hai phần tử đầu, hai phần tử cuối, hoặc phần tử đầu cùng phần tử cuối; điểm là tổng hai phần tử bị xóa. Tìm số thao tác lớn nhất sao cho mọi thao tác có cùng điểm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi lựa chọn, mỗi bước 3 nhánh, tới `n / 2` bước: 3^1000 nhánh, không thể.
+- **Quan sát 1: điểm chỉ có 3 khả năng.** Thao tác đầu tiên đặt điểm, và nó chỉ có thể là `nums[0] + nums[1]`, `nums[n-2] + nums[n-1]` hoặc `nums[0] + nums[n-1]`. Cố định điểm rồi giải ba bài nhỏ, lấy max.
+- **Quan sát 2: trạng thái là một đoạn liên tiếp.** Dù xóa theo cách nào, phần còn lại luôn là `nums[l..r]`. Với điểm cố định, gọi `dp(l, r)` là số thao tác nhiều nhất trên đoạn đó. Các nhánh trùng nhau (ví dụ "đầu rồi cuối" và "cuối rồi đầu" cùng ra một đoạn) được gộp lại, nên chỉ còn O(n²) trạng thái.
+- **Quan sát 3: độ dài giảm đúng 2.** Mỗi thao tác bớt hai phần tử, nên chỉ những đoạn có độ dài cùng tính chẵn lẻ với `n` mới xuất hiện. Tính từ dưới lên theo độ dài, mỗi lớp chỉ cần lớp ngắn hơn 2, giữ hai mảng một chiều là đủ.
+- Đây là mẫu **quy hoạch động trên đoạn** kinh điển (giống các bài "lấy ở hai đầu").
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên đoạn: trạng thái `(l, r)`, chuyển sang đoạn ngắn hơn.
+- Ghi nhớ (memoization) hoặc tính bottom-up theo độ dài.
+- Bài khởi động: [3038. Maximum Number of Operations With the Same Score I](01-mang-va-bang-bam.md#p3038).
+
+### Ý tưởng và sơ đồ
+
+Ba cách chuyển từ đoạn `[l, r]` (chỉ được đi nếu cặp bị xóa có tổng bằng điểm):
+
+```mermaid
+flowchart TD
+    A["Đoạn [l, r]"] -- "xóa nums[l], nums[l+1]" --> B["[l+2, r]"]
+    A -- "xóa nums[r-1], nums[r]" --> C["[l, r-2]"]
+    A -- "xóa nums[l], nums[r]" --> D["[l+1, r-1]"]
+    B --> V["dp(l, r) = 1 + max của các nhánh hợp lệ<br/>0 nếu không nhánh nào hợp lệ"]
+    C --> V
+    D --> V
+```
+
+Ví dụ `nums = [3, 2, 1, 2, 3, 4]`, thử điểm `5` (= 3 + 2):
+
+```mermaid
+flowchart LR
+    S["[3,2,1,2,3,4]"] -- "đầu: 3+2" --> T["[1,2,3,4]"]
+    T -- "đầu-cuối: 1+4" --> U["[2,3]"]
+    U -- "2+3" --> W(["rỗng: 3 thao tác"])
+```
+
+Trong cách tính bottom-up, đoạn dài `L` bắt đầu tại `l` dùng `prev[l+2]` (đoạn bỏ hai đầu trái), `prev[l]` (bỏ hai đầu phải) và `prev[l+1]` (bỏ mỗi đầu một), với `prev` là lớp độ dài `L - 2`.
+
+### Các bước giải
+
+1. Với mỗi điểm trong ba ứng viên, chạy hàm `best(score)`:
+2. Khởi tạo lớp độ dài `n % 2` toàn số 0.
+3. Với `L = n % 2 + 2, n % 2 + 4, ..., n`: với mỗi `l`, `r = l + L - 1`, tính `cur[l]` là max của các nhánh hợp lệ (mỗi nhánh `1 + prev[...]`), mặc định 0.
+4. `best(score)` là `cur[0]` ở lớp `L = n`.
+5. Trả về max của ba lần chạy.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): mỗi điểm có khoảng `n² / 4` trạng thái, mỗi trạng thái O(1).
+- **Bộ nhớ:** O(n) nhờ chỉ giữ hai lớp.
+
+### Sau bài này bạn nên biết
+
+- Khi các thao tác chỉ lấy ở **hai đầu**, phần còn lại là một đoạn liên tiếp ⇒ nghĩ ngay tới DP trên đoạn.
+- Khi một tham số toàn cục (ở đây là điểm) có ít giá trị khả dĩ, hãy **cố định nó** và giải từng trường hợp.
+- Tận dụng bất biến chẵn lẻ để bỏ một nửa số trạng thái và giảm bộ nhớ.
+- Viết đệ quy có ghi nhớ cũng được, nhưng độ sâu đệ quy tới `n / 2`; với Python nhớ tăng giới hạn đệ quy hoặc dùng bottom-up như trên.
+
+### Bài nâng cao gợi ý
+
+- [877. Stone Game](#p0877): DP trên đoạn với lựa chọn lấy ở hai đầu.
+- [1690. Stone Game VII](#p1690): cùng khung lấy hai đầu, tối ưu hiệu điểm.
+- [1770. Maximum Score from Performing Multiplication Operations](#p1770): lấy từ hai đầu, trạng thái mô tả bằng số phần tử đã lấy ở mỗi bên.
+- [516. Longest Palindromic Subsequence](#p0516): DP trên đoạn với ba nhánh tương tự.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](#p0139) (Array, Dynamic Programming, Memoization)
+- [140. Word Break II](#p0140) (Array, Dynamic Programming, Memoization)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Dynamic Programming, Memoization)
+- [546. Remove Boxes](#p0546) (Array, Dynamic Programming, Memoization)
+- [638. Shopping Offers](#p0638) (Array, Dynamic Programming, Memoization)
+- [691. Stickers to Spell Word](#p0691) (Array, Dynamic Programming, Memoization)
+
+---
+
+## <a id="p3041"></a>3041. Maximize Consecutive Elements in an Array After Modification
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-consecutive-elements-in-an-array-after-modification/) · [Lời giải 4 ngôn ngữ](../../hard/3041-maximize-consecutive-elements-in-an-array-after-modification/)
+
+### Bài toán hỏi gì
+
+Mỗi phần tử được tăng thêm tối đa 1 (tăng 0 hoặc 1). Sau đó chọn một số phần tử sao cho giá trị của chúng, khi sắp xếp, tạo thành một dãy số nguyên liên tiếp. Tìm số phần tử chọn được nhiều nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi phần tử có 2 lựa chọn, thử hết là 2^n. Không khả thi.
+- **Dãy liên tiếp không cần phần tử trùng:** mỗi giá trị trong dãy chỉ cần một phần tử, nên ta đang xây dãy các giá trị **khác nhau** `v, v+1, ..., v+k-1`.
+- **Gợi ý từ bài [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128):** "dãy liên tiếp dài nhất" thường xây bằng cách đi theo giá trị tăng dần và nhớ độ dài dãy kết thúc ở mỗi giá trị.
+- **Trạng thái:** `dp[v]` = độ dài dãy liên tiếp dài nhất **kết thúc tại giá trị `v`** dựng được từ các phần tử đã xét. Phần tử `x` có thể đóng vai `x` (nối sau dãy kết thúc tại `x - 1`) hoặc vai `x + 1` (nối sau dãy kết thúc tại `x`).
+- **Vì sao phải sắp xếp?** Khi xét `x`, mọi phần tử có thể tạo giá trị nhỏ hơn đã được xét, nên `dp[x - 1]` và `dp[x]` đã "xong" phần cần dùng.
+- **Bẫy thứ tự cập nhật:** nếu cập nhật `dp[x]` trước rồi mới tính `dp[x + 1] = dp[x] + 1`, ta vô tình dùng chính `x` hai lần (vừa là `x` vừa là `x + 1`). Phải tính `dp[x + 1]` từ `dp[x]` **cũ** trước.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và duyệt theo giá trị tăng dần.
+- Quy hoạch động với bảng băm (khóa là giá trị, không phải chỉ số).
+- Bài dãy liên tiếp dài nhất: [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 1, 5, 1, 1]` → sắp xếp `[1, 1, 1, 2, 5]`:
+
+```mermaid
+flowchart LR
+    A["x=1: dp[2]=1, dp[1]=1"] --> B["x=1: dp[2]=dp[1]+1=2<br/>dp[1]=1"]
+    B --> C["x=1: dp[2]=2, dp[1]=1"]
+    C --> D["x=2: dp[3]=dp[2]+1=3<br/>dp[2]=max(2, dp[1]+1)=2"]
+    D --> E["x=5: dp[6]=1, dp[5]=1"]
+    E --> R(["Đáp án 3: giá trị 1, 2, 3"])
+```
+
+Ở bước `x = 1` thứ hai, phần tử này đóng vai `2` và nối sau phần tử `1` đầu tiên. Phần tử `2` đóng vai `3`.
+
+Thứ tự cập nhật cho mỗi `x`:
+
+```mermaid
+flowchart TD
+    X["Lấy x theo thứ tự tăng"] --> U1["dp[x+1] = max(dp[x+1], dp[x] + 1)<br/>dùng dp[x] cũ"]
+    U1 --> U2["dp[x] = max(dp[x], dp[x-1] + 1)"]
+    U2 --> B["best = max(best, dp[x], dp[x+1])"]
+    B --> X
+```
+
+### Các bước giải
+
+1. Sắp xếp `nums` tăng dần.
+2. Với mỗi `x`: cập nhật `dp[x + 1]` từ `dp[x]` cũ, rồi cập nhật `dp[x]` từ `dp[x - 1]` (khóa vắng mặt coi là 0).
+3. Theo dõi giá trị lớn nhất xuất hiện; trả về nó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, O(n) cho phần DP.
+- **Bộ nhớ:** O(n) cho bảng băm.
+
+### Sau bài này bạn nên biết
+
+- DP có thể đánh chỉ số theo **giá trị** chứ không chỉ theo vị trí; bảng băm giúp khi giá trị lớn và thưa.
+- Khi một phần tử có nhiều "vai", thứ tự cập nhật quyết định nó có bị dùng hai lần hay không: luôn tính trạng thái phụ thuộc vào giá trị cũ trước.
+- Sắp xếp trước là cách tạo thứ tự topo cho DP theo giá trị.
+- Phần tử trùng nhau là hữu ích ở bài này: bản thứ hai có thể đóng vai `x + 1`.
+
+### Bài nâng cao gợi ý
+
+- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128): dãy liên tiếp dài nhất khi không được sửa phần tử.
+- [1218. Longest Arithmetic Subsequence of Given Difference](#p1218): DP theo giá trị với bảng băm, rất gần về kỹ thuật.
+- [300. Longest Increasing Subsequence](#p0300): dãy con tăng dài nhất, một DP kinh điển khác trên dãy đã sắp.
+
+### Bài liên quan (cùng tag)
+
+- [354. Russian Doll Envelopes](#p0354) (Array, Dynamic Programming, Sorting)
+- [368. Largest Divisible Subset](#p0368) (Array, Dynamic Programming, Sorting)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Dynamic Programming, Sorting)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, Sorting)
+- [646. Maximum Length of Pair Chain](#p0646) (Array, Dynamic Programming, Sorting)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Sorting)
+
+---
+
+## <a id="p3077"></a>3077. Maximum Strength of K Disjoint Subarrays
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-strength-of-k-disjoint-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3077-maximum-strength-of-k-disjoint-subarrays/)
+
+### Bài toán hỏi gì
+
+Chọn đúng `k` (lẻ) đoạn con liên tiếp không chồng lên nhau, xếp theo thứ tự từ trái sang phải. Tổng của đoạn thứ `j` được nhân với `k - j + 1` và đổi dấu xen kẽ (`+`, `-`, `+`, ...). Tìm giá trị lớn nhất của tổng có trọng số này.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chọn `2k` điểm đầu, cuối cho các đoạn: số cách là tổ hợp cỡ `C(n, 2k)`, không khả thi.
+- **Quan sát then chốt:** một khi biết phần tử `x` thuộc đoạn thứ `j`, đóng góp của nó đơn giản là `x · w_j` với `w_j = (k - j + 1) · (-1)^(j+1)`. Trọng số **không phụ thuộc vào độ dài hay vị trí** của đoạn, chỉ phụ thuộc vào chỉ số `j`. Vậy bài toán là: duyệt mảng từ trái sang phải, quyết định từng phần tử thuộc đoạn nào (hoặc không thuộc đoạn nào), với điều kiện các đoạn liên tiếp và theo thứ tự.
+- Đây là dạng **DP theo số đoạn đã dùng**, giống "Maximum Subarray" mở rộng lên `k` đoạn (họ bài mua bán cổ phiếu với `k` giao dịch).
+- Cần phân biệt hai trạng thái, vì "tiếp tục đoạn đang mở" chỉ hợp lệ nếu phần tử trước thuộc đúng đoạn đó:
+  - `open[j]`: đoạn `j` kết thúc **đúng tại** phần tử hiện tại.
+  - `done[j]`: đã có `j` đoạn trong phần đã duyệt (đoạn cuối có thể đã kết thúc sớm hơn).
+- Chuyển trạng thái với phần tử `x`: đoạn `j` hoặc kéo dài (`open[j]`), hoặc bắt đầu mới ngay sau một cấu hình có `j - 1` đoạn (`done[j - 1]`).
+
+### Kiến thức cần có trước
+
+- Thuật toán Kadane cho [53. Maximum Subarray](#p0053).
+- DP nhiều trạng thái, cập nhật mảng tại chỗ bằng cách duyệt chỉ số ngược.
+- Dùng giá trị "âm vô cùng" để đánh dấu trạng thái không thể đạt.
+
+### Ý tưởng và sơ đồ
+
+Mỗi phần tử có thể ở một trong các trạng thái sau so với đoạn `j`:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    D0: done[j-1] (đã xong j-1 đoạn)
+    O: open[j] (đoạn j mở tới x)
+    D1: done[j] (đã xong j đoạn)
+    D0 --> O: bắt đầu đoạn j tại x, cộng x·w_j
+    O --> O: kéo dài đoạn j, cộng x·w_j
+    O --> D1: đóng đoạn j
+    D1 --> D1: bỏ qua x
+```
+
+Công thức cho mỗi phần tử `x`, với `j` đi từ `k` xuống 1:
+
+```mermaid
+flowchart TD
+    A["Phần tử x"] --> B["j = k"]
+    B --> C["open[j] = max(open[j], done[j-1]) + x · w_j"]
+    C --> D["done[j] = max(done[j], open[j])"]
+    D --> E{"j lớn hơn 1?"}
+    E -- "Có" --> F["j = j - 1"] --> C
+    E -- "Không" --> G(["Sang phần tử tiếp theo"])
+```
+
+Duyệt `j` giảm dần đảm bảo `done[j - 1]` vẫn là giá trị **trước** phần tử `x`, nên một phần tử không vừa kết thúc đoạn `j - 1` vừa mở đoạn `j`. Ví dụ `nums = [1, 2, 3, -1, 2]`, `k = 3` (trọng số `3, -2, 1`): chọn `[1,2,3]`, `[-1]`, `[2]` cho `6·3 - (-1)·2 + 2·1 = 22`.
+
+### Các bước giải
+
+1. Khởi tạo `done[0] = 0`, mọi `done[j]` khác và mọi `open[j]` bằng âm vô cùng.
+2. Với mỗi phần tử `x`, với `j = k..1`: tính `w_j`, cập nhật `open[j]` rồi `done[j]` như sơ đồ.
+3. Trả về `done[k]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k), giới hạn đề bài bảo đảm tích này không quá 10^6.
+- **Bộ nhớ:** O(k) cho hai mảng trạng thái.
+
+### Sau bài này bạn nên biết
+
+- Khi đóng góp của một phần tử chỉ phụ thuộc vào "nó thuộc nhóm thứ mấy", hãy làm DP với chỉ số nhóm làm chiều trạng thái.
+- Tách trạng thái "đang mở" và "đã đóng" để mô tả đoạn liên tiếp: đây là khung chung cho bài `k` đoạn con, `k` giao dịch.
+- Âm vô cùng trong C# nên là `long.MinValue / 4` và cần chặn trước khi cộng để tránh tràn số; trong JS có `-Infinity` sẵn.
+- Giá trị lớn tới khoảng 10^15: dùng `long` trong C#, `number` trong JS vẫn chính xác.
+
+### Bài nâng cao gợi ý
+
+- [123. Best Time to Buy and Sell Stock III](#p0123): hai giao dịch, cùng khung "đang giữ / đã bán".
+- [188. Best Time to Buy and Sell Stock IV](#p0188): `k` giao dịch, DP theo số giao dịch.
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](03-cua-so-truot.md#p0689): ba đoạn có độ dài cố định, kết hợp tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](03-cua-so-truot.md#p0689) (Array, Dynamic Programming, Prefix Sum)
+- [813. Largest Sum of Averages](#p0813) (Array, Dynamic Programming, Prefix Sum)
+- [1000. Minimum Cost to Merge Stones](#p1000) (Array, Dynamic Programming, Prefix Sum)
+- [1140. Stone Game II](#p1140) (Array, Dynamic Programming, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](#p1444) (Array, Dynamic Programming, Prefix Sum)
+
+---
+
+## <a id="p3082"></a>3082. Find the Sum of the Power of All Subsequences
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-sum-of-the-power-of-all-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/3082-find-the-sum-of-the-power-of-all-subsequences/)
+
+### Bài toán hỏi gì
+
+"Sức mạnh" của một dãy con là số dãy con của chính nó có tổng bằng `k`. Tính tổng sức mạnh của **mọi** dãy con của `nums`, lấy theo modulo `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê `2^n` dãy con, với mỗi dãy lại đếm các dãy con có tổng `k`: `O(4^n)` về bản chất, vô vọng với `n = 100`.
+- **Đổi góc nhìn tổng kép:** thay vì "với mỗi `S`, đếm `T ⊆ S` có tổng `k`", hãy đếm **cặp** `(T, S)` với `T ⊆ S ⊆ nums` và `sum(T) = k`.
+- **Nhìn từng phần tử:** trong một cặp, mỗi phần tử ở đúng một trong ba tình huống: ngoài `S`; trong `S` nhưng ngoài `T`; trong cả hai. Hai tình huống đầu không đổi tổng của `T`, tình huống cuối cộng thêm phần tử đó.
+- Vậy đây là **knapsack 0/1 đếm số cách** quen thuộc, chỉ khác là lựa chọn "không lấy" có **2 cách** thay vì 1:
+  `ways[s] = 2 · ways[s] + ways[s - x]`.
+- Cách hiểu tương đương: mỗi tập `T` có tổng `k` được đếm `2^(n - |T|)` lần, ứng với các cách chọn phần còn lại của `S`.
+
+### Kiến thức cần có trước
+
+- Knapsack 0/1 dạng đếm số cách, duyệt tổng giảm dần để dùng mảng một chiều.
+- Phép đổi thứ tự tổng / đếm cặp thay vì đếm lồng nhau.
+- Số học modulo.
+
+### Ý tưởng và sơ đồ
+
+Ba lựa chọn cho mỗi phần tử `x`:
+
+```mermaid
+flowchart TD
+    X["Phần tử x, tổng T hiện tại là s"] --> A["Ngoài S<br/>tổng giữ nguyên s"]
+    X --> B["Trong S, ngoài T<br/>tổng giữ nguyên s"]
+    X --> C["Trong S và T<br/>tổng thành s + x"]
+    A --> M["ways_mới[s] nhận 2 · ways[s]"]
+    B --> M
+    C --> N["ways_mới[s + x] nhận ways[s]"]
+```
+
+Vết trên `nums = [1, 2, 3]`, `k = 3` (chỉ ghi `ways[0..3]`):
+
+```mermaid
+flowchart LR
+    S0["Ban đầu<br/>[1, 0, 0, 0]"] --> S1["Sau x = 1<br/>[2, 1, 0, 0]"]
+    S1 --> S2["Sau x = 2<br/>[4, 2, 2, 1]"]
+    S2 --> S3["Sau x = 3<br/>[8, 4, 4, 6]"]
+    S3 --> R(["Đáp án ways[3] = 6"])
+```
+
+Kiểm tra: `{1, 2}` được đếm `2^1 = 2` lần, `{3}` được đếm `2^2 = 4` lần, tổng 6.
+
+### Các bước giải
+
+1. Khởi tạo `ways[0] = 1`, các ô khác bằng 0, độ dài `k + 1`.
+2. Với mỗi `x`, duyệt `s` từ `k` xuống 0: `ways[s] = (2 · ways[s] + (s ≥ x ? ways[s - x] : 0)) mod M`.
+3. Trả về `ways[k]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k).
+- **Bộ nhớ:** O(k).
+
+### Sau bài này bạn nên biết
+
+- Tổng kép kiểu "tổng theo mọi tập của một đại lượng đếm" thường được giải bằng cách đếm cặp và gán vai trò cho từng phần tử.
+- Knapsack đếm có thể mang **trọng số** cho mỗi lựa chọn (ở đây "không lấy" nặng 2).
+- Duyệt tổng giảm dần để mỗi phần tử được dùng nhiều nhất một lần trong mảng một chiều.
+- Trong JS, `2 · ways[s] + ways[s - x]` vẫn nhỏ hơn `2^53`, nên không cần BigInt.
+
+### Bài nâng cao gợi ý
+
+- [416. Partition Equal Subset Sum](#p0416): knapsack 0/1 dạng có/không.
+- [494. Target Sum](#p0494): knapsack đếm số cách với hai lựa chọn dấu.
+- [2585. Number of Ways to Earn Points](#p2585): knapsack đếm với số lượng giới hạn.
+- [1498. Number of Subsequences That Satisfy the Given Sum Condition](02-hai-con-tro.md#p1498): đếm dãy con bằng lũy thừa của 2.
+
+### Bài liên quan (cùng tag)
+
+- [416. Partition Equal Subset Sum](#p0416) (0-1 Knapsack, Array, Dynamic Programming, Knapsack Problem)
+- [474. Ones and Zeroes](#p0474) (0-1 Knapsack, Array, Dynamic Programming, Knapsack Problem)
+- [494. Target Sum](#p0494) (0-1 Knapsack, Array, Dynamic Programming, Knapsack Problem)
+- [879. Profitable Schemes](#p0879) (0-1 Knapsack, Array, Dynamic Programming, Knapsack Problem)
+- [956. Tallest Billboard](#p0956) (0-1 Knapsack, Array, Dynamic Programming, Knapsack Problem)
+- [1049. Last Stone Weight II](#p1049) (0-1 Knapsack, Array, Dynamic Programming, Knapsack Problem)
+
+---
+
+## <a id="p3098"></a>3098. Find the Sum of Subsequence Powers
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-sum-of-subsequence-powers/) · [Lời giải 4 ngôn ngữ](../../hard/3098-find-the-sum-of-subsequence-powers/)
+
+### Bài toán hỏi gì
+
+"Sức mạnh" của một dãy con là hiệu tuyệt đối nhỏ nhất giữa hai phần tử của nó. Tính tổng sức mạnh của mọi dãy con độ dài đúng `k`, lấy modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi tổ hợp `C(50, 25)`, con số khổng lồ, không thể.
+- **Bước 1, sắp xếp:** dãy con chỉ là một tập chỉ số, thứ tự không ảnh hưởng tới hiệu nhỏ nhất. Sau khi sắp xếp, hiệu nhỏ nhất của một tập luôn nằm giữa **hai phần tử kề nhau** trong tập. Vậy sức mạnh = khoảng cách kề nhỏ nhất.
+- **Bước 2, đổi "min" thành "đếm":** tính trực tiếp tổng các min rất khó. Nhưng đếm "có bao nhiêu tập mà **mọi** khoảng cách kề đều ≥ d" thì dễ, vì đó là điều kiện cục bộ giữa hai phần tử liên tiếp, hợp với DP. Gọi số đó là `F(d)`.
+- **Bước 3, lấy hiệu:** sức mạnh của mọi tập đều là một trong các hiệu `a[j] - a[i]` (tối đa 1225 giá trị). Số tập có sức mạnh **đúng bằng** `d` là `F(d) - F(d')` với `d'` là hiệu lớn kế tiếp. Đáp án là tổng `d · (F(d) - F(d'))`.
+- **DP cho `F(d)`:** `ways[i][j]` = số chuỗi `j` phần tử hợp lệ kết thúc ở `i`, bằng tổng `ways[q][j-1]` với mọi `q` thỏa `a[i] - a[q] ≥ d`. Các `q` đó là một **tiền tố** `0..ptr-1`, và `ptr` chỉ tăng khi `i` tăng. Nên dùng tổng tiền tố cùng một con trỏ, mỗi `F(d)` chỉ tốn O(n·k).
+
+### Kiến thức cần có trước
+
+- Sắp xếp để biến điều kiện toàn cục thành điều kiện giữa các phần tử kề nhau.
+- Kỹ thuật "đúng bằng = ít nhất d trừ ít nhất d'" (đếm phần bù / hiệu của hai hàm đếm).
+- DP đếm dãy con với tổng tiền tố, ví dụ [300. Longest Increasing Subsequence](#p0300) ở dạng đếm.
+- Số học modulo, chú ý tràn khi nhân (JS dùng BigInt cho phép nhân cuối).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 3, 4]`, `k = 3`, các hiệu khác nhau là 1, 2, 3:
+
+```mermaid
+flowchart LR
+    F3["F(3) = 0<br/>không có bộ ba nào<br/>cách nhau ≥ 3"] --> F2["F(2) = 0<br/>vẫn không có"]
+    F2 --> F1["F(1) = 4<br/>cả 4 bộ ba"]
+    F1 --> S["Tổng = 3·0 + 2·(0 - 0) + 1·(4 - 0) = 4"]
+```
+
+Phụ thuộc trong DP với một giá trị `d` cố định:
+
+```mermaid
+flowchart TD
+    I["Xét chỉ số i đã sắp xếp"] --> P["Đẩy ptr tới khi a[i] - a[ptr] nhỏ hơn d"]
+    P --> W["ways[i][1] = 1<br/>ways[i][j] = pre[j-1][ptr]"]
+    W --> U["pre[j][i+1] = pre[j][i] + ways[i][j]"]
+    U --> T["F(d) += ways[i][k]"]
+    T --> N["Sang i + 1"] --> P
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng, gom các hiệu `a[j] - a[i]` khác nhau.
+2. Duyệt các hiệu từ lớn tới nhỏ; với mỗi `d` tính `F(d)` bằng DP tổng tiền tố và con trỏ.
+3. Cộng `d · (F(d) - F(hiệu lớn kế trước))` vào đáp án, mọi phép tính theo modulo.
+4. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · n·k), khoảng 1225 · 50 · 50 ≈ 3 triệu phép tính.
+- **Bộ nhớ:** O(n·k) cho bảng tổng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Khi cần **tổng của min (hoặc max)**, hãy chuyển sang **đếm theo ngưỡng**: tổng các min = tổng theo ngưỡng của số đối tượng có min ≥ ngưỡng, hoặc hiệu của các hàm đếm như ở đây.
+- Sắp xếp thường biến điều kiện "mọi cặp" thành điều kiện "mọi cặp kề nhau".
+- Phép trừ theo modulo phải cộng lại modulo để không âm; phép nhân hai số cỡ 10^9 vượt 2^53 trong JS.
+
+### Bài nâng cao gợi ý
+
+- [2681. Power of Heroes](18-mang-cong-don-va-cay-fenwick.md#p2681): tổng theo mọi tập của biểu thức dựa trên min và max, sắp xếp rồi đóng góp từng phần tử.
+- [891. Sum of Subsequence Widths](05-toan-va-bit.md#p0891): tổng của max trừ min trên mọi dãy con, sắp xếp và đếm đóng góp.
+- [1498. Number of Subsequences That Satisfy the Given Sum Condition](02-hai-con-tro.md#p1498): sắp xếp rồi đếm dãy con theo điều kiện trên min và max.
+
+### Bài liên quan (cùng tag)
+
+- [354. Russian Doll Envelopes](#p0354) (Array, Dynamic Programming, Sorting)
+- [368. Largest Divisible Subset](#p0368) (Array, Dynamic Programming, Sorting)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Dynamic Programming, Sorting)
+- [472. Concatenated Words](16-cay-tien-to-trie.md#p0472) (Array, Dynamic Programming, Sorting)
+- [646. Maximum Length of Pair Chain](#p0646) (Array, Dynamic Programming, Sorting)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Sorting)
+
+---
+
+## <a id="p3117"></a>3117. Minimum Sum of Values by Dividing Array
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Bit Manipulation, Segment Tree, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-sum-of-values-by-dividing-array/) · [Lời giải 4 ngôn ngữ](../../hard/3117-minimum-sum-of-values-by-dividing-array/)
+
+### Bài toán hỏi gì
+
+Cắt mảng `nums` thành đúng `m` đoạn liên tiếp khác rỗng sao cho phép **AND bit** của đoạn thứ `j` bằng `andValues[j]`. Giá trị của một đoạn là **phần tử cuối** của nó. Tìm tổng giá trị nhỏ nhất của các đoạn, hoặc `-1` nếu không cắt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt `m - 1` vết cắt, số cách là tổ hợp chập `m - 1` của `n - 1`, quá lớn khi n tới 10^4.
+- **Quy hoạch động tự nhiên:** trạng thái `(i, j, a)`: đã xét tới vị trí `i`, đang ở đoạn thứ `j`, AND của đoạn đang mở là `a`. Thoạt nhìn `a` có thể nhận tới 10^5 giá trị, bùng nổ trạng thái.
+- **Quan sát then chốt về AND:** với một vị trí kết thúc cố định, AND của các đoạn kết thúc ở đó chỉ nhận **rất ít giá trị khác nhau**: mỗi lần kéo dài đoạn, AND hoặc giữ nguyên hoặc mất ít nhất một bit, mà giá trị chỉ có khoảng 17 bit. Vậy với mỗi `(i, j)` chỉ có khoảng 17 giá trị `a`, tổng số trạng thái chỉ cỡ `n · m · 17`.
+- **Cắt tỉa:** bit đã mất thì không bao giờ quay lại. Nếu `a & x` đã thiếu một bit mà `andValues[j]` cần, trạng thái chết vĩnh viễn, bỏ ngay.
+- **Chuyển trạng thái** khi đọc `x`: AND mới `na = a & x`.
+  - Giữ đoạn `j` mở với AND `na`.
+  - Nếu `na == andValues[j]`, có thể **đóng** đoạn `j` tại `x`: cộng `x` vào tổng, chuyển sang đoạn `j + 1` với AND "toàn bit 1" (chưa có phần tử).
+- Duyệt tiến từ trái sang phải với hai lớp (`cur`, `nxt`), mỗi lớp là `m` từ điển "AND → tổng nhỏ nhất". Cách này tránh đệ quy sâu 10^4 tầng.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động chia mảng thành đoạn, như [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410).
+- Tính chất "AND của mảng con kết thúc tại một vị trí chỉ có O(log V) giá trị", xem [1521. Find a Value of a Mysterious Function Closest to Target](05-toan-va-bit.md#p1521) và [898. Bitwise ORs of Subarrays](05-toan-va-bit.md#p0898) (phiên bản OR).
+- Dùng `-1` làm phần tử trung hòa của AND.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 3, 5, 7, 7, 7, 5]`, `andValues = [0, 7, 5]`. Đoạn `[2, 3, 5]` có AND 0, đoạn `[7, 7, 7]` có AND 7, đoạn `[5]` có AND 5; tổng `5 + 7 + 5 = 17`.
+
+```mermaid
+flowchart LR
+    S["j = 0, AND mở = toàn 1"] --> A["đọc 2, 3, 5<br/>AND = 0 = andValues[0]<br/>đóng, tổng 5"]
+    A --> B["j = 1: đọc 7, 7, 7<br/>AND = 7, đóng tại 7 cuối<br/>tổng 12"]
+    B --> C["j = 2: đọc 5<br/>AND = 5, đóng, tổng 17"]
+    C --> R(["Đủ 3 đoạn ở cuối mảng: 17"])
+```
+
+Chuyển trạng thái cho một cặp `(j, a)` khi đọc `x`:
+
+```mermaid
+flowchart TD
+    I["Trạng thái (j, a) với tổng cost"] --> N["na = a AND x"]
+    N --> Q1{"na còn đủ mọi bit<br/>của andValues[j]?"}
+    Q1 -- "Không" --> D(["Bỏ trạng thái"])
+    Q1 -- "Có" --> K["nxt[j][na] = min(.., cost)<br/>(giữ đoạn mở)"]
+    K --> Q2{"na == andValues[j]?"}
+    Q2 -- "Có" --> C["nxt[j+1][toàn 1] = min(.., cost + x)<br/>(đóng đoạn tại x)"]
+    Q2 -- "Không" --> W(["Xong"])
+```
+
+### Các bước giải
+
+1. `cur[0] = {-1: 0}`, các `cur[j]` khác rỗng.
+2. Với mỗi `x` trong `nums`, tạo `nxt` rỗng; với mỗi `j < m` và mỗi `(a, cost)` trong `cur[j]`, áp dụng chuyển trạng thái ở sơ đồ.
+3. Không chuyển tiếp trạng thái đã đủ `m` đoạn (thêm phần tử sẽ không có đoạn chứa).
+4. Gán `cur = nxt`. Sau phần tử cuối, đáp án là `cur[m][-1]`, nếu không có thì `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m · log V), với khoảng 17 giá trị AND khác nhau cho mỗi đoạn.
+- **Bộ nhớ:** O(m · log V) cho hai lớp trạng thái.
+
+### Sau bài này bạn nên biết
+
+- Khi trạng thái chứa AND/OR/GCD của một đoạn, hãy nhớ rằng số giá trị khác nhau rất ít (mỗi bước thay đổi là mất bit hoặc chia ít nhất đôi): **trạng thái tưởng lớn mà thực ra nhỏ**.
+- Cắt tỉa sớm bằng tính chất "bit đã mất không quay lại".
+- Duyệt tiến với từ điển theo lớp thay cho đệ quy có ghi nhớ giúp tránh tràn ngăn xếp khi n lớn.
+- Các tag "Segment Tree", "Queue" ứng với lời giải khác (DP theo đoạn với truy vấn min trên khoảng); cách trên đơn giản hơn mà vẫn đủ nhanh.
+
+### Bài nâng cao gợi ý
+
+- [1521. Find a Value of a Mysterious Function Closest to Target](05-toan-va-bit.md#p1521): tập AND của mảng con kết thúc tại mỗi vị trí.
+- [898. Bitwise ORs of Subarrays](05-toan-va-bit.md#p0898): cùng tính chất cho OR, đếm số giá trị khác nhau.
+- [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411): theo dõi từng bit để tìm đoạn ngắn nhất.
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410): bài kinh điển chia mảng thành `k` đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [1521. Find a Value of a Mysterious Function Closest to Target](05-toan-va-bit.md#p1521) (Array, Binary Search, Bit Manipulation, Segment Tree)
+- [1687. Delivering Boxes from Storage to Ports](#p1687) (Array, Dynamic Programming, Queue, Segment Tree)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Dynamic Programming)
+- [2407. Longest Increasing Subsequence II](18-mang-cong-don-va-cay-fenwick.md#p2407) (Array, Dynamic Programming, Queue, Segment Tree)
+- [2926. Maximum Balanced Subsequence Sum](18-mang-cong-don-va-cay-fenwick.md#p2926) (Array, Binary Search, Dynamic Programming, Segment Tree)
+- [2945. Find Maximum Non-decreasing Array Length](07-ngan-xep.md#p2945) (Array, Binary Search, Dynamic Programming, Queue)
+
+---
+
+## <a id="p3122"></a>3122. Minimum Number of Operations to Satisfy Conditions
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-satisfy-conditions/) · [Lời giải 4 ngôn ngữ](../../medium/3122-minimum-number-of-operations-to-satisfy-conditions/)
+
+### Bài toán hỏi gì
+
+Cho lưới `m x n` gồm các chữ số 0-9. Cần đổi giá trị ít ô nhất để mỗi cột chỉ có một giá trị duy nhất (các ô trong cùng cột bằng nhau) và hai cột kề nhau có giá trị khác nhau. Trả về số ô tối thiểu phải đổi.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách gán một chữ số cho từng cột: 10^n khả năng, không thể.
+- **Quan sát 1:** khi lưới đã thỏa điều kiện, mỗi cột được mô tả trọn vẹn bằng **một chữ số**. Lưới 2 chiều co lại thành một **dãy chữ số** độ dài n, hai phần tử kề nhau khác nhau.
+- **Quan sát 2:** chi phí biến cột `j` thành toàn chữ số `v` là số ô trong cột khác `v`, tức `m - count[j][v]`. Chi phí này **độc lập** giữa các cột; ràng buộc duy nhất là giữa hai cột liền kề.
+- Bài toán "chọn một trạng thái cho mỗi vị trí, chi phí cộng dồn, chỉ ràng buộc với vị trí trước đó" chính là dạng **DP theo dãy** kiểu "sơn nhà" (Paint House): trạng thái là chữ số của cột hiện tại, chỉ có 10 trạng thái.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động một chiều với nhiều trạng thái mỗi bước.
+- Đếm tần suất trong một cột của ma trận.
+- Bài nền tảng: [64. Minimum Path Sum](#p0064) (DP trên lưới), [198. House Robber](#p0198) (DP theo dãy với ràng buộc kề nhau).
+
+### Ý tưởng và sơ đồ
+
+Gọi `dp[j][v]` là chi phí nhỏ nhất cho các cột `0..j` khi cột `j` toàn chữ số `v`:
+
+`dp[j][v] = (m - count[j][v]) + min(dp[j-1][u])` với mọi `u != v`.
+
+```mermaid
+flowchart LR
+    P["Cột j-1<br/>dp[j-1][0..9]"] -- "lấy min với u khác v" --> C["Cột j, chữ số v<br/>dp[j][v]"]
+    K["Chi phí cột j:<br/>m - count[j][v]"] --> C
+    C --> N["Cột j+1"]
+```
+
+Ví dụ `[[1,1,1],[0,0,0]]` (m = 2): mỗi cột có một số 1 và một số 0, nên biến cột thành 0 hay 1 đều tốn 1 ô; các chữ số khác tốn 2.
+
+```mermaid
+flowchart TD
+    A["Cột 0: dp[0]=1, dp[1]=1, khác = 2"] --> B["Cột 1: dp[0]=1+1=2<br/>dp[1]=1+1=2"]
+    B --> C["Cột 2: dp[0]=1+2=3<br/>dp[1]=1+2=3"]
+    C --> R(["Đáp án: min = 3"])
+```
+
+Vì hai cột kề phải khác nhau, ta không thể giữ cả ba cột cùng một giá trị; dãy tối ưu kiểu `0, 1, 0` vẫn phải đổi một ô mỗi cột.
+
+### Các bước giải
+
+1. Với mỗi cột, đếm số lần mỗi chữ số 0-9 xuất hiện.
+2. Cột đầu tiên: `dp[v] = m - count[v]`.
+3. Mỗi cột tiếp theo: `new[v] = m - count[v] + min(dp[u] với u != v)`.
+4. Kết quả là `min(dp)` sau cột cuối.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n + n·10·10): đếm toàn lưới cộng 100 phép so sánh mỗi cột.
+- **Bộ nhớ:** O(1) ngoài dữ liệu vào: chỉ giữ hai mảng 10 phần tử.
+
+### Sau bài này bạn nên biết
+
+- Khi ràng buộc ép cả một hàng/cột về một giá trị, hãy **nén chiều** đó lại: mỗi cột thành một "nút" với chi phí riêng.
+- Mẫu "min của mọi trạng thái trước trừ trạng thái hiện tại" có thể tăng tốc bằng cách giữ **min nhỏ nhất và nhì**, đưa 10·10 về 10·2. Ở đây 10 trạng thái nên không cần.
+- Đừng quên trường hợp chỉ có một cột: không có ràng buộc kề, đáp án là số ô khác giá trị phổ biến nhất.
+
+### Bài nâng cao gợi ý
+
+- [256. Paint House](https://leetcode.com/problems/paint-house/): đúng khuôn mẫu "mỗi nhà một màu, hai nhà kề khác màu".
+- [265. Paint House II](https://leetcode.com/problems/paint-house-ii/): k màu, cần kỹ thuật giữ min nhỏ nhất và nhì.
+- [1289. Minimum Falling Path Sum II](#p1289): chọn mỗi hàng một cột, hai hàng kề không cùng cột, cùng ý tưởng.
+
+### Bài liên quan (cùng tag)
+
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming, Matrix)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming, Matrix)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
+- [174. Dungeon Game](#p0174) (Array, Dynamic Programming, Matrix)
+- [221. Maximal Square](#p0221) (Array, Dynamic Programming, Matrix)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Dynamic Programming, Matrix)
+
+---
+
+## <a id="p3129"></a>3129. Find All Possible Stable Binary Arrays I
+
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-possible-stable-binary-arrays-i/) · [Lời giải 4 ngôn ngữ](../../medium/3129-find-all-possible-stable-binary-arrays-i/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng nhị phân có đúng `zero` số 0 và `one` số 1, trong đó không có đoạn liên tiếp các giá trị bằng nhau nào dài hơn `limit`. Kết quả lấy modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi cách sắp xếp, có C(zero + one, one) mảng, bùng nổ tổ hợp.
+- **Câu hỏi trạng thái:** khi xây mảng từ trái sang phải, ta cần nhớ gì để biết bước tiếp có hợp lệ không? Số 0 và số 1 đã dùng, và **giá trị cuối cùng**. Đặt `end0[i][j]`, `end1[i][j]` là số mảng hợp lệ có `i` số 0, `j` số 1, kết thúc bằng 0 / 1.
+- Cách chuyển trạng thái tự nhiên: mảng kết thúc bằng 0 thì **khối 0 cuối** dài từ 1 tới `limit`, đứng ngay sau một mảng kết thúc bằng 1. Cộng qua mọi độ dài khối tốn thêm thừa số `limit`.
+- **Mẹo trừ:** thêm một số 0 vào cuối **mọi** mảng hợp lệ có `i-1` số 0 rồi trừ đi những mảng vừa bị hỏng. Mảng bị hỏng là mảng giờ kết thúc bằng đúng `limit + 1` số 0, tức là trước khối đó nó là một mảng hợp lệ **kết thúc bằng 1** với `i - limit - 1` số 0: chính là `end1[i - limit - 1][j]`. Mỗi ô tính trong O(1).
+
+### Kiến thức cần có trước
+
+- Quy hoạch động đếm với trạng thái "phần tử cuối".
+- Số học modulo, xử lý số âm sau phép trừ.
+- Bài tương tự về giới hạn chạy liên tiếp: [1223. Dice Roll Simulation](#p1223).
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart LR
+    A["end0[i-1][j]<br/>(kết thúc bằng 0)"] -- "thêm 0" --> E["end0[i][j]"]
+    B["end1[i-1][j]<br/>(kết thúc bằng 1)"] -- "thêm 0" --> E
+    X["end1[i-limit-1][j]<br/>(sẽ thành limit+1 số 0)"] -- "trừ đi" --> E
+```
+
+Trường hợp cơ sở: mảng toàn 0 hợp lệ khi độ dài không vượt `limit` (`end0[i][0] = 1` với `1 <= i <= limit`), tương tự cho mảng toàn 1.
+
+Ví dụ `zero = 1, one = 2, limit = 1`: các mảng có thể là `011`, `101`, `110`; chỉ `101` không có hai số giống nhau liên tiếp, đáp án 1.
+
+```mermaid
+flowchart TD
+    S["Bắt đầu: end0[1][0]=1, end1[0][1]=1"] --> A["end0[1][1] = end0[0][1] + end1[0][1] = 0 + 1 = 1"]
+    S --> B["end1[1][1] = end0[1][0] + end1[1][0] = 1 + 0 = 1"]
+    A --> C["end1[1][2] = end0[1][1] + end1[1][1]<br/>- end0[1][0] = 1 + 1 - 1 = 1"]
+    B --> C
+    C --> R(["end0[1][2] + end1[1][2] = 0 + 1 = 1"])
+```
+
+`end0[1][2] = end0[0][2] + end1[0][2] = 0` vì `end1[0][2]` (mảng `11`) đã không hợp lệ.
+
+### Các bước giải
+
+1. Tạo hai bảng `(zero+1) x (one+1)` khởi tạo 0, điền các trường hợp cơ sở.
+2. Với `i` từ 1 tới `zero`, `j` từ 1 tới `one`:
+   - `end0[i][j] = end0[i-1][j] + end1[i-1][j] - (i > limit ? end1[i-limit-1][j] : 0)`.
+   - `end1[i][j] = end0[i][j-1] + end1[i][j-1] - (j > limit ? end0[i][j-limit-1] : 0)`.
+   - Lấy modulo và đưa về không âm.
+3. Trả về `end0[zero][one] + end1[zero][one]` modulo 10^9 + 7.
+
+### Độ phức tạp
+
+- **Thời gian:** O(zero · one), mỗi ô O(1) nhờ phép trừ.
+- **Bộ nhớ:** O(zero · one) cho hai bảng.
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "không có đoạn chạy dài hơn L" xử lý được bằng **cộng tất cả rồi trừ phần vừa vượt ngưỡng**, thay vì cộng theo từng độ dài khối.
+- Sau phép trừ trong modulo, luôn đưa về không âm: `((v % MOD) + MOD) % MOD`.
+- Trạng thái "kết thúc bằng gì" là chìa khóa của rất nhiều bài đếm chuỗi.
+
+### Bài nâng cao gợi ý
+
+- [3130. Find All Possible Stable Binary Arrays II](#p3130): cùng bài với giới hạn lớn hơn, lời giải O(zero · one) này vẫn dùng được.
+- [1223. Dice Roll Simulation](#p1223): giới hạn số lần lặp liên tiếp cho từng mặt xúc xắc, cùng mẹo trừ.
+- [1220. Count Vowels Permutation](#p1220): DP đếm chuỗi theo ký tự cuối.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Dynamic Programming, Prefix Sum)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](03-cua-so-truot.md#p0689) (Dynamic Programming, Prefix Sum)
+- [813. Largest Sum of Averages](#p0813) (Dynamic Programming, Prefix Sum)
+- [903. Valid Permutations for DI Sequence](#p0903) (Dynamic Programming, Prefix Sum)
+- [1000. Minimum Cost to Merge Stones](#p1000) (Dynamic Programming, Prefix Sum)
+- [1140. Stone Game II](#p1140) (Dynamic Programming, Prefix Sum)
+
+---
+
+## <a id="p3130"></a>3130. Find All Possible Stable Binary Arrays II
+
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-possible-stable-binary-arrays-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3130-find-all-possible-stable-binary-arrays-ii/)
+
+### Bài toán hỏi gì
+
+Giống phần I: đếm số mảng nhị phân có đúng `zero` số 0, `one` số 1 và không có đoạn liên tiếp cùng giá trị dài hơn `limit`, modulo 10^9 + 7. Khác biệt là giới hạn lớn hơn (tới 1000 cho mỗi tham số).
+
+### Cách nghĩ
+
+- Lời giải "cộng theo độ dài khối cuối" (khối cuối dài 1..`limit`) có độ phức tạp O(zero · one · limit), tới 10^9 phép tính, quá chậm.
+- Có hai cách tăng tốc: dùng **tổng tiền tố** trên bảng để cộng một dải độ dài khối trong O(1), hoặc tinh tế hơn là **mẹo trừ**: thêm một phần tử vào mọi mảng hợp lệ rồi trừ những mảng vừa có đoạn chạy dài `limit + 1`.
+- Mẹo trừ dựa trên nhận xét: mảng bị hỏng khi thêm số 0 thứ `i` là mảng kết thúc bằng đúng `limit + 1` số 0, và phần trước khối đó là một mảng hợp lệ **kết thúc bằng 1** có `i - limit - 1` số 0. Số mảng như vậy là `end1[i - limit - 1][j]`, đọc được ngay.
+- Về bản chất, đây chính là một hiệu tổng tiền tố viết gọn: `end0[i][j]` bằng tổng `end1[i-k][j]` với `k = 1..limit`, và hiệu giữa hai ô liên tiếp theo `i` chỉ thêm một số hạng và bớt một số hạng.
+
+### Kiến thức cần có trước
+
+- Lời giải phần I: [3129. Find All Possible Stable Binary Arrays I](#p3129).
+- Tổng tiền tố và kỹ thuật "cửa sổ trượt" trên công thức truy hồi.
+- Số học modulo với phép trừ.
+
+### Ý tưởng và sơ đồ
+
+So sánh hai cách chuyển trạng thái:
+
+```mermaid
+flowchart TD
+    N["Cách trực tiếp:<br/>end0[i][j] = tổng end1[i-k][j], k = 1..limit"] --> C1["O(limit) mỗi ô<br/>tổng O(zero·one·limit)"]
+    T["Mẹo trừ:<br/>end0[i][j] = end0[i-1][j] + end1[i-1][j]<br/>- end1[i-limit-1][j]"] --> C2["O(1) mỗi ô<br/>tổng O(zero·one)"]
+```
+
+Vì sao hai công thức bằng nhau: `end0[i-1][j]` đã là tổng `end1[i-1-k][j]` với `k = 1..limit`. Cộng thêm `end1[i-1][j]` (khối 0 mới dài 1) và bớt `end1[i-limit-1][j]` (khối dài `limit + 1`), ta được đúng cửa sổ `k = 1..limit` cho `i`.
+
+```mermaid
+flowchart LR
+    W1["Cửa sổ của i-1:<br/>end1[i-2] ... end1[i-1-limit]"] -- "thêm end1[i-1]" --> W2["Cửa sổ của i:<br/>end1[i-1] ... end1[i-limit]"]
+    W1 -- "bớt end1[i-1-limit]" --> W2
+```
+
+### Các bước giải
+
+1. Khởi tạo `end0[i][0] = 1` với `1 <= i <= min(zero, limit)` và `end1[0][j] = 1` với `1 <= j <= min(one, limit)`.
+2. Với `i = 1..zero`, `j = 1..one`:
+   - `end0[i][j] = end0[i-1][j] + end1[i-1][j]`, trừ `end1[i-limit-1][j]` nếu `i > limit`.
+   - `end1[i][j] = end0[i][j-1] + end1[i][j-1]`, trừ `end0[i][j-limit-1]` nếu `j > limit`.
+   - Lấy modulo, đưa về không âm.
+3. Trả về `(end0[zero][one] + end1[zero][one]) mod 10^9 + 7`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(zero · one), khoảng 10^6 ô.
+- **Bộ nhớ:** O(zero · one) (có thể giảm, nhưng 2 x 10^6 số là chấp nhận được).
+
+### Sau bài này bạn nên biết
+
+- Truy hồi dạng "tổng trên một cửa sổ cố định" luôn rút được về O(1) mỗi bước bằng **thêm đầu mới, bớt đầu cũ**.
+- Khi phiên bản II chỉ tăng giới hạn, hãy tìm phép tính lặp lại trong vòng lặp trong cùng của lời giải phần I.
+- Trong JS, các giá trị trung gian dưới 2^53 nên phép cộng trừ modulo vẫn chính xác; trong C# dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1223. Dice Roll Simulation](#p1223): giới hạn chạy liên tiếp cho 6 giá trị, cùng mẹo trừ.
+- [1155. Number of Dice Rolls With Target Sum](#p1155): truy hồi tổng trên cửa sổ, tối ưu bằng tổng tiền tố.
+- [629. K Inverse Pairs Array](#p0629): truy hồi cửa sổ trượt kinh điển, thêm một số hạng và bớt một số hạng.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Dynamic Programming, Prefix Sum)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](03-cua-so-truot.md#p0689) (Dynamic Programming, Prefix Sum)
+- [813. Largest Sum of Averages](#p0813) (Dynamic Programming, Prefix Sum)
+- [903. Valid Permutations for DI Sequence](#p0903) (Dynamic Programming, Prefix Sum)
+- [1000. Minimum Cost to Merge Stones](#p1000) (Dynamic Programming, Prefix Sum)
+- [1140. Stone Game II](#p1140) (Dynamic Programming, Prefix Sum)
+
+---
+
+## <a id="p3144"></a>3144. Minimum Substring Partition of Equal Character Frequency
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Dynamic Programming, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-substring-partition-of-equal-character-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/3144-minimum-substring-partition-of-equal-character-frequency/)
+
+### Bài toán hỏi gì
+
+Cắt chuỗi thành ít mảnh nhất sao cho trong mỗi mảnh, mọi chữ cái có mặt đều xuất hiện **cùng số lần** (gọi là mảnh cân bằng). Trả về số mảnh ít nhất.
+
+### Cách nghĩ
+
+- **Dạng bài:** "cắt chuỗi thành các đoạn thỏa tính chất, tối thiểu số đoạn" là mẫu **quy hoạch động trên tiền tố**, giống [132. Palindrome Partitioning II](#p0132) (cắt thành palindrome) hay [139. Word Break](#p0139).
+- Gọi `dp[i]` là số mảnh ít nhất cho tiền tố dài `i`. Mảnh cuối là `s[j..i)` nào đó, nên `dp[i] = min(dp[j] + 1)` trên mọi `j` mà `s[j..i)` cân bằng.
+- **Nút thắt:** có O(n²) cặp `(j, i)`. Nếu mỗi lần kiểm tra cân bằng mất O(26) hay O(độ dài) thì tổng có thể lên O(n³) hoặc O(26 · n²).
+- **Mẹo kiểm tra O(1):** cố định `i`, cho `j` chạy lùi dần, mảnh cuối lớn thêm một chữ mỗi bước. Giữ bảng đếm, số chữ khác nhau `distinct` và số đếm lớn nhất `most`. Mảnh dài `L` cân bằng **khi và chỉ khi `most · distinct == L`**: tổng các số đếm bằng `L`, mỗi số đếm không vượt `most`, nên dấu bằng xảy ra chỉ khi mọi số đếm đều bằng `most`.
+- Nhờ vậy mỗi cặp `(j, i)` chỉ tốn hằng số phép tính.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên tiền tố cho bài cắt chuỗi ([132. Palindrome Partitioning II](#p0132), [139. Word Break](#p0139)).
+- Bảng tần suất 26 chữ cái.
+- Lập luận "tổng cố định + chặn trên" để suy ra mọi phần tử bằng nhau.
+
+### Ý tưởng và sơ đồ
+
+Phụ thuộc trong bảng DP: `dp[i]` lấy từ mọi `dp[j]` có mảnh `s[j..i)` cân bằng.
+
+```mermaid
+flowchart LR
+    D0["dp[0] = 0"] --> Di["dp[i]"]
+    D1["dp[1]"] -- "nếu s[1..i) cân bằng" --> Di
+    D2["dp[2]"] -- "nếu s[2..i) cân bằng" --> Di
+    Dj["dp[i-1]"] -- "1 chữ luôn cân bằng" --> Di
+```
+
+Ví dụ kiểm tra khi mảnh cuối lớn dần sang trái, với chuỗi kết thúc bằng `...ccdd`:
+
+```mermaid
+flowchart TD
+    A["d: most 1, distinct 1, L 1<br/>1·1 = 1: cân bằng"] --> B["dd: most 2, distinct 1, L 2<br/>cân bằng"]
+    B --> C["cdd: most 2, distinct 2, L 3<br/>4 khác 3: không"]
+    C --> E["ccdd: most 2, distinct 2, L 4<br/>cân bằng"]
+```
+
+### Các bước giải
+
+1. `dp[0] = 0`, các `dp[i]` khác khởi tạo bằng `n`.
+2. Với mỗi `i` từ 1 đến `n`: xóa bảng đếm, cho `j` chạy từ `i - 1` về 0, thêm `s[j]`.
+3. Cập nhật `distinct` (khi một chữ xuất hiện lần đầu) và `most`.
+4. Nếu `most · distinct == i - j` thì thử `dp[i] = min(dp[i], dp[j] + 1)`.
+5. Trả về `dp[n]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), hằng số việc cho mỗi cặp `(j, i)`; với `n <= 1000` là khoảng nửa triệu bước.
+- **Bộ nhớ:** O(n) cho `dp` và 26 bộ đếm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "cắt thành ít đoạn nhất": `dp[i] = min(dp[j] + 1)`, trọng tâm là kiểm tra đoạn nhanh.
+- Mở rộng đoạn **từng ký tự một** cho phép cập nhật thống kê tăng dần thay vì tính lại.
+- Thủ thuật `max · số loại == độ dài` kiểm tra "mọi số đếm bằng nhau" trong O(1).
+
+### Bài nâng cao gợi ý
+
+- [132. Palindrome Partitioning II](#p0132): cùng khung DP cắt chuỗi, kiểm tra palindrome được tính trước.
+- [1278. Palindrome Partitioning III](#p1278): cắt thành đúng `k` đoạn với chi phí sửa, thêm một chiều cho DP.
+- [1043. Partition Array for Maximum Sum](#p1043): DP tiền tố, mảnh cuối lớn dần và cập nhật thống kê (giá trị lớn nhất) tăng dần.
+- [1941. Check if All Characters Have Equal Number of Occurrences](01-mang-va-bang-bam.md#p1941): chính phép kiểm tra cân bằng, cho cả chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [1255. Maximum Score Words Formed by Letters](09-quay-lui.md#p1255) (Counting, Dynamic Programming, Hash Table, String)
+- [1857. Largest Color Value in a Directed Graph](14-do-thi-bfs-dfs.md#p1857) (Counting, Dynamic Programming, Hash Table, String)
+- [139. Word Break](#p0139) (Dynamic Programming, Hash Table, String)
+- [140. Word Break II](#p0140) (Dynamic Programming, Hash Table, String)
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, Hash Table, String)
+- [383. Ransom Note](01-mang-va-bang-bam.md#p0383) (Counting, Hash Table, String)
+
+---
+
+## <a id="p3147"></a>3147. Taking Maximum Energy From the Mystic Dungeon
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/taking-maximum-energy-from-the-mystic-dungeon/) · [Lời giải 4 ngôn ngữ](../../medium/3147-taking-maximum-energy-from-the-mystic-dungeon/)
+
+### Bài toán hỏi gì
+
+Có một dãy ô với năng lượng (có thể âm). Chọn một ô xuất phát, nhận năng lượng ô đó, rồi cứ nhảy tới ô cách `k` bước phía sau và nhận tiếp, cho tới khi nhảy ra ngoài dãy. Tìm tổng năng lượng lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi ô xuất phát và đi hết đường nhảy, mỗi đường dài tới `n / k`. Khi `k = 1`, tổng là O(n²), quá chậm với `n` tới 10^5.
+- **Quan sát:** đường đi từ `i` là "nhận `energy[i]`, rồi đi đúng đường từ `i + k`". Vậy `gain(i) = energy[i] + gain(i + k)`, với `gain(i) = energy[i]` khi `i + k` vượt khỏi dãy. Các đường đi **chia sẻ phần đuôi**, nên tính một lần và dùng lại, đó chính là quy hoạch động.
+- Thứ tự tính: `gain(i)` cần `gain(i + k)`, nên đi **từ phải sang trái**. Nói cách khác, đây là tổng hậu tố với bước nhảy `k`, tách dãy thành `k` chuỗi độc lập theo phần dư `i mod k`.
+- Lưu ý: không được dừng giữa chừng, nên không phải bài "đoạn con lớn nhất"; ta chỉ được chọn điểm bắt đầu, còn điểm kết thúc là bắt buộc.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và hậu tố.
+- Quy hoạch động một chiều với quan hệ `dp[i]` phụ thuộc `dp[i + k]`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `energy = [5, 2, -10, -5, 1]`, `k = 3`:
+
+```mermaid
+flowchart RL
+    G4["gain[4] = 1"] --> G1["gain[1] = 2 + 1 = 3"]
+    G3["gain[3] = -5"] --> G0["gain[0] = 5 + (-5) = 0"]
+    G2["gain[2] = -10"]
+    G1 --> R(["max = 3"])
+    G0 --> R
+    G2 --> R
+```
+
+Ba chuỗi độc lập theo phần dư khi `k = 3`:
+
+```mermaid
+flowchart LR
+    A0["Dư 0: ô 0 → ô 3"] --> X["Mỗi chuỗi cộng dồn<br/>từ cuối về đầu"]
+    A1["Dư 1: ô 1 → ô 4"] --> X
+    A2["Dư 2: ô 2"] --> X
+    X --> M(["Lấy max mọi gain"])
+```
+
+### Các bước giải
+
+1. Sao chép `energy` sang `gain`.
+2. Với `i` từ `n - 1 - k` về 0: `gain[i] += gain[i + k]`.
+3. Trả về giá trị lớn nhất của `gain`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ô cộng đúng một lần.
+- **Bộ nhớ:** O(n) cho bản sao (có thể làm tại chỗ để còn O(1)).
+
+### Sau bài này bạn nên biết
+
+- Khi nhiều đường đi có chung phần đuôi, tính đuôi trước rồi dùng lại: **DP từ cuối về đầu**.
+- Bước nhảy cố định `k` tách dãy thành `k` lớp theo phần dư; mỗi lớp là một bài một chiều riêng.
+- Kết quả có thể âm hết; khởi tạo giá trị lớn nhất là âm vô cực, đừng khởi tạo bằng 0.
+
+### Bài nâng cao gợi ý
+
+- [55. Jump Game](11-tham-lam.md#p0055): nhảy trên dãy, nhưng tự chọn độ dài bước.
+- [1696. Jump Game VI](07-ngan-xep.md#p1696): được chọn bước từ 1 tới `k` và tối đa tổng điểm, cần DP với hàng đợi hai đầu đơn điệu.
+- [53. Maximum Subarray](#p0053): tổng lớn nhất khi được chọn cả điểm đầu lẫn điểm cuối.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](03-cua-so-truot.md#p0689) (Array, Dynamic Programming, Prefix Sum)
+- [813. Largest Sum of Averages](#p0813) (Array, Dynamic Programming, Prefix Sum)
+- [1000. Minimum Cost to Merge Stones](#p1000) (Array, Dynamic Programming, Prefix Sum)
+- [1140. Stone Game II](#p1140) (Array, Dynamic Programming, Prefix Sum)
+- [1444. Number of Ways of Cutting a Pizza](#p1444) (Array, Dynamic Programming, Prefix Sum)
+
+---
+
+## <a id="p3148"></a>3148. Maximum Difference Score in a Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-difference-score-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3148-maximum-difference-score-in-a-grid/)
+
+### Bài toán hỏi gì
+
+Trên một lưới số, từ một ô bất kỳ ta có thể nhảy tới một ô khác nằm cùng cột phía dưới hoặc cùng hàng phía bên phải (xa bao nhiêu cũng được). Mỗi bước nhảy được điểm bằng giá trị ô đích trừ giá trị ô nguồn. Phải nhảy ít nhất một lần; tìm tổng điểm lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** DP theo từng ô với mọi cách đến nó, hoặc thử mọi đường đi: số đường đi bùng nổ.
+- **Quan sát then chốt: tổng lồng nhau (telescoping).** Đường `a → b → c` được `(b - a) + (c - b) = c - a`. Mọi ô trung gian triệt tiêu, **chỉ ô đầu và ô cuối quan trọng**.
+- Từ ô đầu `(i', j')` tới được ô cuối `(i, j)` khi và chỉ khi `i' <= i`, `j' <= j` và hai ô khác nhau (đi xuống rồi sang phải). Vậy với mỗi ô cuối, cần **giá trị nhỏ nhất trong hình chữ nhật phía trên bên trái**, trừ chính ô đó.
+- Giá trị nhỏ nhất đó lấy từ bảng "min tiền tố hai chiều": `low[i][j] = min(low[i-1][j], low[i][j-1], grid[i][j])`. Phần "trừ chính ô đó" chính là `min(low[i-1][j], low[i][j-1])`, tính trước khi thêm ô hiện tại.
+- Đây là phiên bản hai chiều của bài mua bán cổ phiếu một lần ([121. Best Time to Buy and Sell Stock](#p0121)): "bán" ở ô cuối, "mua" ở ô rẻ nhất đi trước.
+
+### Kiến thức cần có trước
+
+- Bài [121. Best Time to Buy and Sell Stock](#p0121): giữ giá nhỏ nhất đã gặp, so với giá hiện tại.
+- DP trên lưới theo hướng xuống và sang phải ([64. Minimum Path Sum](#p0064)).
+- Tổng lồng nhau: tổng các hiệu liên tiếp bằng hiệu cuối trừ đầu.
+
+### Ý tưởng và sơ đồ
+
+Tổng lồng nhau trên một đường đi:
+
+```mermaid
+flowchart LR
+    A["Ô đầu: 5"] -- "+2" --> B["7"]
+    B -- "+7" --> C["Ô cuối: 14"]
+    C --> R(["Tổng = 14 - 5 = 9<br/>ô giữa không quan trọng"])
+```
+
+Phụ thuộc khi tính tại ô `(i, j)`:
+
+```mermaid
+flowchart TD
+    U["low[i-1][j]<br/>min vùng phía trên"] --> B["before = min của hai giá trị"]
+    L["low[i][j-1]<br/>min vùng bên trái"] --> B
+    B --> S["Ứng viên: grid[i][j] - before"]
+    B --> N["low[i][j] = min(before, grid[i][j])"]
+    S --> M(["best = max mọi ứng viên"])
+```
+
+### Các bước giải
+
+1. Duyệt các ô theo hàng, từ trái sang phải.
+2. `before = min(low[i-1][j], low[i][j-1])`, ô không tồn tại coi là vô cực.
+3. Nếu `before` hữu hạn, cập nhật `best = max(best, grid[i][j] - before)`.
+4. Đặt `low[i][j] = min(before, grid[i][j])`.
+5. Trả về `best` (có thể âm, vì bắt buộc nhảy ít nhất một lần).
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô hằng số việc.
+- **Bộ nhớ:** O(m · n) cho `low` (giữ một hàng là đủ).
+
+### Sau bài này bạn nên biết
+
+- Khi điểm là **hiệu giữa các bước liên tiếp**, tổng chỉ phụ thuộc hai đầu: hãy rút gọn đường đi.
+- "Min trên hình chữ nhật góc trên trái" tính được tăng dần bằng min tiền tố hai chiều.
+- Bắt buộc ít nhất một bước nghĩa là không được ghép ô với chính nó; khởi tạo đáp án là âm vô cực.
+
+### Bài nâng cao gợi ý
+
+- [121. Best Time to Buy and Sell Stock](#p0121): phiên bản một chiều của cùng ý tưởng.
+- [1014. Best Sightseeing Pair](#p1014): tối đa một biểu thức hai chỉ số bằng cách giữ phần tốt nhất của chỉ số trước.
+- [2874. Maximum Value of an Ordered Triplet II](18-mang-cong-don-va-cay-fenwick.md#p2874): mở rộng "giữ tốt nhất phía trước" cho bộ ba.
+- [64. Minimum Path Sum](#p0064): DP trên lưới theo hai hướng xuống và phải.
+
+### Bài liên quan (cùng tag)
+
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming, Matrix)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming, Matrix)
+- [85. Maximal Rectangle](07-ngan-xep.md#p0085) (Array, Dynamic Programming, Matrix)
+- [174. Dungeon Game](#p0174) (Array, Dynamic Programming, Matrix)
+- [221. Maximal Square](#p0221) (Array, Dynamic Programming, Matrix)
+- [329. Longest Increasing Path in a Matrix](14-do-thi-bfs-dfs.md#p0329) (Array, Dynamic Programming, Matrix)
+
+---
+
+## <a id="p3149"></a>3149. Find the Minimum Cost Array Permutation
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-cost-array-permutation/) · [Lời giải 4 ngôn ngữ](../../hard/3149-find-the-minimum-cost-array-permutation/)
+
+### Bài toán hỏi gì
+
+Cho `nums` là một hoán vị của `0..n-1` với `n <= 14`. Tìm một hoán vị `perm` khác làm nhỏ nhất điểm vòng tròn: tổng `abs(perm[i] - nums[perm[i + 1]])`, trong đó phần tử sau phần tử cuối là phần tử đầu. Nếu có nhiều đáp án tối ưu, trả về hoán vị nhỏ nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Kích thước gợi ý thuật toán:** `n <= 14` là dấu hiệu kinh điển của **quy hoạch động trên tập con (bitmask)**, chi phí `2^n · n²` khoảng 3 triệu. Thử mọi hoán vị `14!` khoảng 87 tỷ là không thể.
+- **Quan sát 1: vòng tròn không có điểm bắt đầu.** Điểm là tổng trên các cặp liền kề của một **chu trình**, nên xoay `perm` không đổi điểm. Mọi chu trình tối ưu có thể xoay để bắt đầu bằng `0`, và hoán vị nhỏ nhất theo từ điển chắc chắn bắt đầu bằng `0`. Cố định phần tử đầu loại bỏ hẳn một chiều tìm kiếm.
+- **Quan sát 2: chi phí mỗi bước chỉ phụ thuộc phần tử vừa đặt và phần tử kế tiếp.** Đặt `next` ngay sau `last` tốn `abs(last - nums[next])`. Vậy trạng thái chỉ cần (tập đã đặt, phần tử đặt cuối), giống bài người du lịch.
+- **Quan sát 3: để dựng đáp án nhỏ nhất theo từ điển, hãy tính DP "từ trạng thái tới đích".** Gọi `cost[mask][last]` là chi phí nhỏ nhất để **hoàn thành** chu trình từ trạng thái đó. Khi dựng, từ đầu ta tham lam chọn `next` **nhỏ nhất** sao cho `abs(last - nums[next]) + cost[mask | next][next]` vẫn bằng tối ưu. Nếu DP tính "từ đầu tới trạng thái", ta chỉ biết dựng ngược từ cuối, và việc giữ thứ tự từ điển sẽ khó hơn nhiều.
+
+### Kiến thức cần có trước
+
+- Biểu diễn tập con bằng bitmask, phép `mask | (1 << i)` và `(mask >> i) & 1`.
+- DP bitmask kiểu người du lịch ([847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847)).
+- Dựng lại nghiệm từ bảng DP, và mẹo "DP hướng về đích để dựng nghiệm nhỏ nhất theo từ điển".
+
+### Ý tưởng và sơ đồ
+
+Không gian trạng thái (ví dụ `n = 3`, luôn bắt đầu ở `{0}` với `last = 0`):
+
+```mermaid
+flowchart LR
+    S["mask = {0}<br/>last = 0"] -- "đặt 1: abs(0 - nums[1])" --> A["mask = {0,1}<br/>last = 1"]
+    S -- "đặt 2: abs(0 - nums[2])" --> B["mask = {0,2}<br/>last = 2"]
+    A -- "đặt 2" --> F1["mask đầy<br/>last = 2"]
+    B -- "đặt 1" --> F2["mask đầy<br/>last = 1"]
+    F1 -- "đóng vòng: abs(2 - nums[0])" --> Z(["Về 0"])
+    F2 -- "đóng vòng: abs(1 - nums[0])" --> Z
+```
+
+Dựng đáp án tham lam theo từ điển:
+
+```mermaid
+flowchart TD
+    I["perm = [0], mask = {0}, last = 0"] --> L["Thử next = 0, 1, 2, ... chưa dùng"]
+    L --> Q{"bước + cost[mask | next][next]<br/>bằng cost[mask][last]?"}
+    Q -- "Có, next nhỏ nhất" --> U["Thêm next vào perm<br/>cập nhật mask, last"]
+    Q -- "Không" --> L
+    U --> D{"mask đầy?"}
+    D -- "Chưa" --> L
+    D -- "Rồi" --> R(["Trả về perm"])
+```
+
+### Các bước giải
+
+1. `cost[full][last] = abs(last - nums[0])` cho mọi `last`.
+2. Với `mask` từ `full - 1` về 1 (chỉ những mask chứa 0), với mỗi `last` trong mask: `cost[mask][last] = min` trên `next` ngoài mask của `abs(last - nums[next]) + cost[mask | next][next]`.
+3. Dựng: `perm = [0]`, `mask = {0}`, `last = 0`; lặp lại chọn `next` nhỏ nhất giữ được tối ưu.
+4. Trả về `perm`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^n · n²), khoảng 3 triệu phép tính khi `n = 14`.
+- **Bộ nhớ:** O(2^n · n) cho bảng `cost`.
+
+### Sau bài này bạn nên biết
+
+- `n` khoảng 12 tới 20 gần như luôn là tín hiệu DP bitmask.
+- Bài trên **chu trình**: cố định một điểm để loại bỏ đối xứng xoay.
+- Muốn nghiệm nhỏ nhất theo từ điển, tính DP **hướng về đích** rồi dựng tham lam từ đầu, mỗi bước chọn lựa chọn nhỏ nhất còn giữ được tối ưu.
+- Chỉ duyệt các mask chứa phần tử cố định giúp giảm một nửa công việc.
+
+### Bài nâng cao gợi ý
+
+- [847. Shortest Path Visiting All Nodes](14-do-thi-bfs-dfs.md#p0847): DP bitmask kiểu người du lịch kết hợp BFS.
+- [943. Find the Shortest Superstring](#p0943): người du lịch trên các từ, cũng phải dựng lại thứ tự tối ưu.
+- [1125. Smallest Sufficient Team](#p1125): DP bitmask có dựng lại nghiệm.
+- [526. Beautiful Arrangement](09-quay-lui.md#p0526): đếm hoán vị thỏa điều kiện bằng DP trên tập đã dùng.
+
+### Bài liên quan (cùng tag)
+
+- [473. Matchsticks to Square](09-quay-lui.md#p0473) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [638. Shopping Offers](#p0638) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [691. Stickers to Spell Word](#p0691) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+
+---
+
+## <a id="p3165"></a>3165. Maximum Sum of Subsequence With Non-adjacent Elements
+
+**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Dynamic Programming, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-subsequence-with-non-adjacent-elements/) · [Lời giải 4 ngôn ngữ](../../hard/3165-maximum-sum-of-subsequence-with-non-adjacent-elements/)
+
+### Bài toán hỏi gì
+
+Mỗi truy vấn ghi đè một phần tử của mảng. Sau mỗi truy vấn, tìm tổng lớn nhất của một dãy con không chứa hai chỉ số kề nhau (dãy rỗng, tổng 0, cũng được). Trả về tổng của các đáp án đó, lấy dư cho 10^9 + 7.
+
+### Cách nghĩ
+
+- **Không có cập nhật**, đây chính là [198. House Robber](#p0198): quy hoạch động một lượt, giữ "lấy phần tử hiện tại" và "không lấy". Giá trị âm thì đơn giản không lấy.
+- **Ngây thơ:** chạy lại DP sau mỗi truy vấn: O(n · q), tới 2,5 · 10^9 phép tính. Quá chậm.
+- **Câu hỏi then chốt:** DP này có **ghép được** không? Nếu biết đáp án của nửa trái và nửa phải, có suy ra đáp án cả đoạn không? Chưa đủ: chỗ nối giữa hai nửa có thể vi phạm (lấy cả phần tử cuối của trái và đầu của phải). Vậy mỗi đoạn cần nhớ thêm **trạng thái hai đầu mút**.
+- Với mỗi đoạn, lưu bốn giá trị theo việc phần tử đầu và cuối **có được phép lấy** hay không:
+  - `f11`: không ràng buộc; `f10`: cấm lấy phần tử cuối; `f01`: cấm lấy phần tử đầu; `f00`: cấm cả hai.
+- Ghép `L` và `R`: điểm nối hợp lệ khi ít nhất một trong hai phần tử ở chỗ nối bị cấm. Ví dụ `f11 = max(L.f10 + R.f11, L.f11 + R.f01)`. Ba giá trị còn lại làm tương tự, chỉ đổi ràng buộc ở hai đầu ngoài.
+- Có phép ghép rồi thì dựng **cây phân đoạn**: cập nhật một lá, tính lại O(log n) tổ tiên, đáp án là `f11` ở gốc.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động House Robber ([198. House Robber](#p0198)).
+- Cây phân đoạn cập nhật điểm, như [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307).
+- Ý tưởng "nút cây lưu nhiều giá trị để ghép được", giống cách giải chia để trị của [53. Maximum Subarray](#p0053).
+
+### Ý tưởng và sơ đồ
+
+Phép ghép hai đoạn, với chỗ nối ở giữa:
+
+```mermaid
+flowchart LR
+    subgraph L["Đoạn trái L"]
+        L1["đầu"] --- L2["... cuối"]
+    end
+    subgraph R["Đoạn phải R"]
+        R1["đầu ..."] --- R2["cuối"]
+    end
+    L2 -- "không được lấy cả hai" --> R1
+```
+
+Hai cách tạo `f11` của đoạn ghép:
+
+```mermaid
+flowchart TD
+    F["f11 của L + R"] --> A["L.f10 + R.f11<br/>cấm cuối của L,<br/>R tự do"]
+    F --> B["L.f11 + R.f01<br/>L tự do,<br/>cấm đầu của R"]
+    A --> M(["lấy max"])
+    B --> M
+```
+
+Một lá giá trị `v`: `f11 = max(v, 0)`, ba giá trị còn lại bằng 0 (bị cấm lấy thì chỉ còn dãy rỗng).
+
+Trên `nums = [3, 5, 9]`: sau truy vấn đổi `nums[1] = -2` thành `[3, -2, 9]`, gốc cho `f11 = 12` (lấy 3 và 9). Sau truy vấn đổi `nums[0] = -3` thành `[-3, -2, 9]`, gốc cho 9. Tổng 21.
+
+### Các bước giải
+
+1. Chọn `size` là lũy thừa của 2 không nhỏ hơn n; lá thừa để toàn 0 (trung tính khi ghép).
+2. Đặt lá `i`: `f11 = max(nums[i], 0)`, còn lại 0. Tính các nút trong từ dưới lên bằng phép ghép.
+3. Với mỗi truy vấn `(pos, x)`: cập nhật lá `pos`, đi lên gốc tính lại từng nút, cộng `f11` của gốc vào tổng (lấy dư).
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q log n).
+- **Bộ nhớ:** O(n) cho bốn mảng của cây.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"DP trên cây phân đoạn"**: khi DP tuyến tính bị cập nhật điểm, hãy tìm trạng thái ở hai đầu đoạn để DP **ghép được**, rồi đặt vào cây.
+- Số trạng thái biên quyết định chi phí ghép: ở đây 2 x 2 trạng thái, mỗi phép ghép vài phép `max`.
+- Lá đệm phải là **phần tử trung tính** của phép ghép; toàn 0 ở đây đúng vì dãy rỗng luôn hợp lệ.
+- Tổng các đáp án có thể vượt 2^31: dùng `long` và lấy dư khi cộng dồn.
+
+### Bài nâng cao gợi ý
+
+- [198. House Robber](#p0198): DP gốc không có cập nhật.
+- [213. House Robber II](#p0213): thêm ràng buộc vòng tròn ở hai đầu, cùng tư duy về trạng thái biên.
+- [2407. Longest Increasing Subsequence II](18-mang-cong-don-va-cay-fenwick.md#p2407): quy hoạch động tăng tốc bằng cây phân đoạn.
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): cây phân đoạn cơ bản để nắm vững trước.
+
+### Bài liên quan (cùng tag)
+
+- [2407. Longest Increasing Subsequence II](18-mang-cong-don-va-cay-fenwick.md#p2407) (Array, Divide and Conquer, Dynamic Programming, Segment Tree)
+- [53. Maximum Subarray](#p0053) (Array, Divide and Conquer, Dynamic Programming)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Divide and Conquer, Segment Tree)
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Array, Divide and Conquer, Segment Tree)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Divide and Conquer, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Divide and Conquer, Segment Tree)
+
+---
+
+## <a id="p3176"></a>3176. Find the Maximum Length of a Good Subsequence I
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-a-good-subsequence-i/) · [Lời giải 4 ngôn ngữ](../../medium/3176-find-the-maximum-length-of-a-good-subsequence-i/)
+
+### Bài toán hỏi gì
+
+Một dãy được gọi là "tốt" nếu có không quá `k` cặp phần tử kề nhau mang giá trị khác nhau. Tìm độ dài lớn nhất của một dãy con (giữ thứ tự, không cần liên tiếp) tốt của `nums`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi dãy con là O(2^n), không khả thi.
+- **Trạng thái tự nhiên:** khi xây dãy con từ trái sang phải, điều duy nhất quyết định tương lai là **giá trị cuối cùng** (để biết phần tử tiếp theo có tạo "lần đổi" hay không) và **số lần đổi đã dùng**. Gọi `dp[i][j]` là độ dài dài nhất của dãy con kết thúc tại chỉ số `i` với tối đa `j` lần đổi. Chuyển trạng thái nhìn mọi `p < i`: cùng giá trị thì giữ `j`, khác giá trị thì dùng `j - 1`. Đó là O(n² · k), với `n = 500`, `k = 25` thì vừa đủ.
+- **Câu hỏi để tối ưu:** khi phần tử `x` đến, ta thực sự cần gì từ quá khứ?
+  - Dãy tốt nhất **đã kết thúc bằng `x`** với `j` lần đổi: nối thêm không tốn lần đổi.
+  - Dãy tốt nhất **bất kỳ** với `j - 1` lần đổi: nối thêm tốn tối đa một lần đổi.
+- Vậy chỉ cần hai bảng: `dp[v][j]` theo **giá trị** `v` (không theo chỉ số) và `best[j] = max_v dp[v][j]`. Mỗi phần tử tốn O(k). Lời giải này đủ nhanh cho cả phiên bản II ([3177. Find the Maximum Length of a Good Subsequence II](#p3177)).
+- Nếu dãy tốt nhất với `j - 1` lần đổi tình cờ cũng kết thúc bằng `x`, thì nối thêm thực ra không tốn lần đổi nào; giá trị `best[j - 1] + 1` vẫn là một độ dài đạt được, chỉ là ước lượng hơi bi quan, nên không sai.
+
+### Kiến thức cần có trước
+
+- Quy hoạch động trên dãy con, kiểu [300. Longest Increasing Subsequence](#p0300).
+- Kỹ thuật giữ "giá trị tốt nhất toàn cục" để bỏ vòng lặp trong.
+- Bảng băm ánh xạ giá trị sang hàng DP.
+
+### Ý tưởng và sơ đồ
+
+Công thức cập nhật khi đọc `x`, với `j` chạy từ `k` xuống 0:
+
+`dp[x][j] = max(dp[x][j], best[j - 1]) + 1`, sau đó `best[j] = max(best[j], dp[x][j])`.
+
+```mermaid
+flowchart TD
+    X["Đọc x, xét j từ k xuống 0"] --> A["Nối vào dãy kết thúc bằng x<br/>dp[x][j] + 1, không tốn lần đổi"]
+    X --> B["Nối vào dãy tốt nhất bất kỳ<br/>best[j - 1] + 1, tốn 1 lần đổi"]
+    A --> M["dp[x][j] = lớn hơn trong hai"]
+    B --> M
+    M --> U["best[j] = max(best[j], dp[x][j])"]
+```
+
+Vì sao `j` phải đi **giảm dần**? Khi tính `dp[x][j]` ta cần `best[j - 1]` **trước khi** `x` được xét. Nếu đi tăng dần, `best[j - 1]` đã chứa chính `x`, dẫn tới nối `x` vào sau chính nó.
+
+Lần theo `nums = [1, 2, 1, 1, 3]`, `k = 2` (chỉ ghi `best`):
+
+```mermaid
+flowchart LR
+    S["best = [0, 0, 0]"] --> A["x = 1<br/>best = [1, 1, 1]"]
+    A --> B["x = 2<br/>best = [1, 2, 2]"]
+    B --> C["x = 1<br/>best = [2, 2, 3]"]
+    C --> D["x = 1<br/>best = [3, 3, 4]"]
+    D --> E["x = 3<br/>best = [3, 4, 4]"]
+    E --> R(["Đáp án best[2] = 4"])
+```
+
+### Các bước giải
+
+1. `best[0..k] = 0`; `dp` là bảng băm từ giá trị sang mảng `k + 1` số 0.
+2. Với mỗi `x`, lấy (hoặc tạo) hàng `row = dp[x]`.
+3. Với `j` từ `k` xuống 0: `row[j] = max(row[j], j > 0 ? best[j - 1] : 0) + 1`, rồi `best[j] = max(best[j], row[j])`.
+4. Trả về `best[k]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k).
+- **Bộ nhớ:** O(d · k) với `d` là số giá trị khác nhau.
+
+### Sau bài này bạn nên biết
+
+- Khi chuyển trạng thái "nhìn mọi phần tử trước", hãy hỏi: ta chỉ cần **cực trị** của nhóm nào? Lưu sẵn cực trị đó là bỏ được một vòng lặp.
+- Lập chỉ mục DP theo **giá trị** thay vì theo chỉ số khi các phần tử cùng giá trị có thể dùng chung kết quả.
+- Thứ tự duyệt chiều phụ (giảm dần) để tránh dùng lại phần tử hiện tại, giống DP cái túi 0/1.
+- Định nghĩa "tối đa `j`" thay vì "đúng `j`" giúp `best` đơn điệu và đáp án nằm ngay ở `best[k]`.
+
+### Bài nâng cao gợi ý
+
+- [3177. Find the Maximum Length of a Good Subsequence II](#p3177): cùng bài với giới hạn lớn hơn, chính lời giải này.
+- [1218. Longest Arithmetic Subsequence of Given Difference](#p1218): DP theo giá trị cuối với bảng băm.
+- [300. Longest Increasing Subsequence](#p0300): DP dãy con kinh điển và cách tối ưu bằng tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table)
+- [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table)
+- [691. Stickers to Spell Word](#p0691) (Array, Dynamic Programming, Hash Table)
+- [740. Delete and Earn](#p0740) (Array, Dynamic Programming, Hash Table)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Dynamic Programming, Hash Table)
+
+---
+
+## <a id="p3177"></a>3177. Find the Maximum Length of a Good Subsequence II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-a-good-subsequence-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3177-find-the-maximum-length-of-a-good-subsequence-ii/)
+
+### Bài toán hỏi gì
+
+Giống [3176. Find the Maximum Length of a Good Subsequence I](#p3176): tìm dãy con dài nhất có không quá `k` cặp kề nhau khác giá trị. Lần này `nums` dài tới 5000 và `k` tới 50, nên DP trên mọi cặp chỉ số không còn chạy kịp.
+
+### Cách nghĩ
+
+- **DP cơ bản:** `dp[i][j]` = dãy con dài nhất kết thúc tại chỉ số `i`, dùng tối đa `j` lần đổi; mỗi ô nhìn lại mọi `p < i`. Chi phí O(n² · k) = 5000² · 50, hơn một tỷ phép tính: quá chậm.
+- **Nhìn kỹ vòng lặp trong:** với mỗi `p < i`, ta chỉ phân biệt hai trường hợp:
+  - `nums[p] == nums[i]`: lấy `dp[p][j]`. Trong số đó ta chỉ cần **lớn nhất** trên các `p` cùng giá trị, tức một ô `dp[giá trị][j]`.
+  - `nums[p] != nums[i]`: lấy `dp[p][j - 1]`. Ta chỉ cần lớn nhất trên các `p` khác giá trị. Thay "khác giá trị" bằng "mọi giá trị" (`best[j - 1]`) vẫn đúng, vì nếu dãy tốt nhất đó kết thúc bằng cùng giá trị thì nối thêm còn rẻ hơn, độ dài vẫn đạt được.
+- Vậy vòng lặp trong O(n) co lại thành O(1) nhờ hai bảng: `dp[v][j]` theo giá trị và `best[j]` toàn cục. Tổng chi phí O(n · k) = 250 nghìn bước.
+- Đây là mẫu tối ưu DP rất hay gặp: **thay "duyệt mọi trạng thái trước" bằng "tra cực trị đã lưu sẵn"**.
+
+### Kiến thức cần có trước
+
+- Lời giải O(n² · k) của [3176. Find the Maximum Length of a Good Subsequence I](#p3176).
+- DP cái túi 0/1 và lý do duyệt chiều dung lượng giảm dần.
+- Bảng băm ánh xạ giá trị (tới 10^9) sang hàng DP.
+
+### Ý tưởng và sơ đồ
+
+Từ DP theo cặp chỉ số sang DP theo giá trị:
+
+```mermaid
+flowchart LR
+    A["dp[i][j]: nhìn mọi p nhỏ hơn i<br/>O(n² · k)"] --> B["Tách: p cùng giá trị<br/>và p khác giá trị"]
+    B --> C["Cùng giá trị: dp[v][j]<br/>(lưu theo giá trị)"]
+    B --> D["Khác giá trị: best[j - 1]<br/>(cực trị toàn cục)"]
+    C --> E(["O(1) mỗi ô, tổng O(n · k)"])
+    D --> E
+```
+
+Thứ tự cập nhật khi đọc phần tử `x`:
+
+```mermaid
+flowchart TD
+    S["Đọc x, row = dp[x]"] --> J["j = k"]
+    J --> C["row[j] = max(row[j], best[j - 1]) + 1"]
+    C --> U["best[j] = max(best[j], row[j])"]
+    U --> Q{"j lớn hơn 0?"}
+    Q -- "Có" --> DEC["j = j - 1"] --> C
+    Q -- "Không" --> N(["Sang phần tử tiếp theo"])
+```
+
+`j` đi giảm dần để `best[j - 1]` vẫn là giá trị **trước khi** xét `x`; nếu đi tăng, `x` sẽ bị nối vào sau chính nó.
+
+### Các bước giải
+
+1. `best[0..k] = 0`; `dp` là bảng băm rỗng.
+2. Với mỗi `x`: lấy hoặc tạo `row = dp[x]` (mảng `k + 1` số 0).
+3. Với `j` từ `k` xuống 0: `row[j] = max(row[j], j > 0 ? best[j - 1] : 0) + 1`; `best[j] = max(best[j], row[j])`.
+4. Trả về `best[k]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · k).
+- **Bộ nhớ:** O(d · k), `d` là số giá trị khác nhau (tối đa `n`).
+
+### Sau bài này bạn nên biết
+
+- Phiên bản "II" thường không cần ý tưởng mới mà cần **bỏ một vòng lặp** của phiên bản "I"; hãy viết công thức chuyển trạng thái ra và hỏi phần nào chỉ cần cực trị.
+- Thay điều kiện "khác giá trị" bằng "mọi giá trị" là hợp lệ khi trường hợp bị gộp thêm chỉ làm kết quả **không tốt hơn thực tế**.
+- Lưu DP theo giá trị khi giá trị lớn tới 10^9: dùng bảng băm, đừng dùng mảng.
+
+### Bài nâng cao gợi ý
+
+- [3176. Find the Maximum Length of a Good Subsequence I](#p3176): phiên bản nhỏ, nên tự viết lời giải O(n² · k) trước.
+- [1218. Longest Arithmetic Subsequence of Given Difference](#p1218): DP theo giá trị cuối, bỏ vòng lặp trong bằng bảng băm.
+- [300. Longest Increasing Subsequence](#p0300): một kiểu tối ưu khác, thay vòng lặp trong bằng tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](#p0139) (Array, Dynamic Programming, Hash Table)
+- [140. Word Break II](#p0140) (Array, Dynamic Programming, Hash Table)
+- [691. Stickers to Spell Word](#p0691) (Array, Dynamic Programming, Hash Table)
+- [740. Delete and Earn](#p0740) (Array, Dynamic Programming, Hash Table)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table)
+- [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Dynamic Programming, Hash Table)
+
+---
+
+## <a id="p3180"></a>3180. Maximum Total Reward Using Operations I
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Bit Manipulation, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-reward-using-operations-i/) · [Lời giải 4 ngôn ngữ](../../medium/3180-maximum-total-reward-using-operations-i/)
+
+### Bài toán hỏi gì
+
+Bắt đầu với tổng bằng 0, ta lần lượt chọn các phần thưởng (mỗi chỉ số tối đa một lần); một phần thưởng chỉ được cộng vào nếu nó **lớn hơn hẳn** tổng hiện tại. Tìm tổng lớn nhất có thể đạt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự chọn, bùng nổ giai thừa.
+- **Quan sát 1, thứ tự:** nếu một tập phần thưởng chọn được theo thứ tự nào đó, thì cũng chọn được theo thứ tự **tăng dần**. Lý do: mỗi giá trị phải lớn hơn tổng các giá trị đã chọn trước nó, tức là lớn hơn mọi giá trị nhỏ hơn đã chọn. Vậy sắp xếp tăng dần, rồi chỉ cần quyết định chọn hay bỏ từng giá trị.
+- **Quan sát 2, trùng lặp:** hai giá trị bằng nhau không bao giờ cùng được chọn (cái sau không lớn hơn tổng đã chứa cái trước). Nên chỉ xét các giá trị khác nhau.
+- **Đưa về tập tổng đạt được:** gọi `reach[s]` là "tổng `s` đạt được". Xét `v` theo thứ tự tăng: mọi `s < v` đạt được thì `s + v` cũng đạt được. Đây là DP cái túi 0/1 với thêm ràng buộc `s < v`.
+- **Chặn trên:** tổng cuối nhỏ hơn `2 · max` (giá trị cuối cùng lớn hơn mọi thứ trước nó), nên bảng chỉ cần `2 · max` ô. Với giới hạn 2000 thì O(n · max) đã đủ; dùng thêm **bitset** thì càng nhanh và giải luôn được phiên bản II.
+
+### Kiến thức cần có trước
+
+- DP tổng tập con, ví dụ [416. Partition Equal Subset Sum](#p0416).
+- Bitset: biểu diễn tập số nguyên bằng các bit, dịch bit để "cộng thêm `v`" cho mọi phần tử.
+- Lập luận trao đổi (exchange argument) để cố định thứ tự chọn.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `rewardValues = [1, 6, 4, 3, 2]`, các giá trị khác nhau đã sắp xếp: `1, 2, 3, 4, 6`.
+
+```mermaid
+flowchart TD
+    S["reach = {0}"] --> A["v = 1: 0 nhỏ hơn 1<br/>reach = {0, 1}"]
+    A --> B["v = 2: 0, 1 nhỏ hơn 2<br/>reach = {0, 1, 2, 3}"]
+    B --> C["v = 3: 0, 1, 2 nhỏ hơn 3<br/>thêm 3, 4, 5"]
+    C --> D["v = 4: 0..3 nhỏ hơn 4<br/>thêm 4..7"]
+    D --> E["v = 6: 0..5 nhỏ hơn 6<br/>thêm 6..11"]
+    E --> R(["Lớn nhất: 11"])
+```
+
+Phép cập nhật trên bitset cho một giá trị `v`:
+
+```mermaid
+flowchart LR
+    R0["reach"] --> M["Giữ các bit dưới v:<br/>reach AND (2^v - 1)"]
+    M --> SH["Dịch trái v bit"]
+    SH --> OR["OR trở lại vào reach"]
+```
+
+Trong Python, số nguyên lớn làm sẵn mọi việc: `dp |= (dp & ((1 << v) - 1)) << v`. Ở JS/TS và C#, ta tự cài bitset bằng mảng từ 32 hoặc 64 bit: duyệt các từ chứa bit dưới `v` từ cao xuống thấp, dịch và OR vào vị trí mới. Bit nguồn luôn nhỏ hơn `v` còn bit đích luôn từ `v` trở lên, nên không đọc nhầm dữ liệu vừa ghi.
+
+### Các bước giải
+
+1. Lấy các giá trị khác nhau và sắp xếp tăng dần.
+2. Khởi tạo bitset chỉ có bit 0.
+3. Với mỗi `v`: lấy các bit dưới `v`, dịch trái `v`, OR vào bitset.
+4. Trả về chỉ số của bit cao nhất đang bật.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + d · max / w), `d` là số giá trị khác nhau, `w` là 32 hoặc 64.
+- **Bộ nhớ:** O(max / w) từ máy.
+
+### Sau bài này bạn nên biết
+
+- Khi phép chọn có điều kiện phụ thuộc tổng hiện tại, hãy tìm **thứ tự chuẩn** (ở đây tăng dần) để đưa về DP chọn hoặc bỏ.
+- DP tổng tập con với giá trị bool có thể tăng tốc 32 đến 64 lần bằng bitset.
+- Một mẹo nữa: nếu `max - 1` có trong mảng thì đáp án chắc chắn là `2 · max - 1`.
+
+### Bài nâng cao gợi ý
+
+- [3181. Maximum Total Reward Using Operations II](#p3181): cùng bài, giới hạn lớn hơn, bắt buộc dùng bitset.
+- [416. Partition Equal Subset Sum](#p0416): DP tổng tập con kinh điển, cũng giải được bằng bitset.
+- [1049. Last Stone Weight II](#p1049): đưa về tổng tập con gần một nửa tổng nhất.
+- [494. Target Sum](#p0494): biến thể đếm số cách của tổng tập con.
+
+### Bài liên quan (cùng tag)
+
+- [1755. Closest Subsequence Sum](#p1755) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [3068. Find the Maximum Sum of Node Values](11-tham-lam.md#p3068) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [3181. Maximum Total Reward Using Operations II](#p3181) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Sorting)
+
+---
+
+## <a id="p3181"></a>3181. Maximum Total Reward Using Operations II
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-reward-using-operations-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3181-maximum-total-reward-using-operations-ii/)
+
+### Bài toán hỏi gì
+
+Giống [3180. Maximum Total Reward Using Operations I](#p3180): lần lượt cộng các phần thưởng, mỗi phần thưởng chỉ được cộng khi lớn hơn hẳn tổng hiện tại, và tìm tổng lớn nhất. Lần này cả số lượng phần thưởng lẫn giá trị đều tới 5 · 10^4.
+
+### Cách nghĩ
+
+- **Lời giải của phiên bản I:** sắp xếp các giá trị khác nhau, giữ tập tổng đạt được `reach`, và với mỗi `v` thì mọi `s < v` trong `reach` sinh ra `s + v`. Với mảng bool, chi phí là O(d · max) với `d` giá trị khác nhau: tới 5 · 10^4 · 10^5 = 5 · 10^9 thao tác, quá chậm.
+- **Câu hỏi mở khóa:** phép cập nhật "với mọi `s < v`, bật `s + v`" có cấu trúc gì? Đó là **lấy một đoạn tiền tố của tập, dịch nó lên `v`, rồi hợp vào tập**. Đây là các phép toán tự nhiên trên **bitset**: AND với mặt nạ, dịch bit, OR.
+- Một thao tác trên từ 64 bit xử lý 64 tổng cùng lúc, nên chi phí giảm 64 lần, còn khoảng 4 · 10^7 phép toán từ máy: chạy nhanh.
+- **Cắt tỉa thêm (tùy chọn):** nếu `max - 1` có mặt thì chọn `max - 1` rồi `max` được `2 · max - 1`, là cận trên tuyệt đối, nên trả về ngay. Lời giải của ta không cần mẹo này vẫn đủ nhanh.
+
+### Kiến thức cần có trước
+
+- Lời giải và hai quan sát (thứ tự tăng dần, bỏ trùng) của [3180. Maximum Total Reward Using Operations I](#p3180).
+- Thao tác bit trên mảng từ máy: dịch một bitset lớn qua ranh giới các từ.
+- DP tổng tập con [416. Partition Equal Subset Sum](#p0416).
+
+### Ý tưởng và sơ đồ
+
+Dịch một bitset lên `v` bit được tách thành dịch nguyên từ và dịch phần lẻ:
+
+```mermaid
+flowchart TD
+    V["Giá trị v"] --> P["ws = v / 64 (số từ dịch)<br/>bs = v mod 64 (số bit lẻ)"]
+    P --> L["Duyệt từ w = từ cuối chứa bit dưới v<br/>xuống tới 0"]
+    L --> M["src = bits[w]<br/>(từ cuối: chỉ giữ bit dưới v)"]
+    M --> A["bits[w + ws] |= src dịch trái bs"]
+    A --> B{"bs khác 0?"}
+    B -- "Có" --> C["bits[w + ws + 1] |= src dịch phải (64 - bs)"]
+    B -- "Không" --> N["w - 1"]
+    C --> N
+```
+
+Vì sao an toàn khi ghi đè trên cùng một mảng: bit nguồn luôn có chỉ số nhỏ hơn `v`, bit đích luôn từ `v` trở lên. Duyệt từ cao xuống thấp, mọi từ đích đều có chỉ số không nhỏ hơn từ đang đọc, nên ta không bao giờ đọc phải dữ liệu vừa ghi trong cùng lượt.
+
+So sánh hai cách lưu tập tổng:
+
+```mermaid
+flowchart LR
+    B1["Mảng bool<br/>1 tổng mỗi phép"] --> T1["~5 · 10^9 phép: quá chậm"]
+    B2["Bitset 64 bit<br/>64 tổng mỗi phép"] --> T2["~4 · 10^7 phép: nhanh"]
+```
+
+Python không cần tự cài: số nguyên lớn chính là bitset, `dp |= (dp & ((1 << v) - 1)) << v`.
+
+### Các bước giải
+
+1. Lấy các giá trị khác nhau, sắp xếp tăng dần; `m` là giá trị lớn nhất.
+2. Tạo bitset đủ `2 · m` bit, bật bit 0.
+3. Với mỗi `v`: chép các bit dưới `v` lên vị trí cao hơn `v` bit bằng thao tác theo từ như sơ đồ.
+4. Tìm từ khác 0 cao nhất và trả về chỉ số bit cao nhất của nó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + d · m / w) với `w = 64` (C#) hoặc 32 (JS/TS).
+- **Bộ nhớ:** O(m / w) từ máy.
+
+### Sau bài này bạn nên biết
+
+- Khi DP bool có dạng "dịch rồi hợp", bitset là công cụ tăng tốc mặc định, gấp 32 đến 64 lần.
+- Cài bitset dịch bit qua ranh giới từ: tách `v` thành phần nguyên từ và phần lẻ, nhớ trường hợp phần lẻ bằng 0 (dịch 64 bit là hành vi không xác định ở nhiều ngôn ngữ).
+- Mặt nạ cho từ cuối là chỗ dễ sai lệch một; luôn kiểm tra với `v` là bội của 32 hoặc 64.
+- Trong JavaScript, các phép bit làm việc trên số nguyên 32 bit; dùng `Uint32Array` và `>>>` để tránh dấu âm.
+
+### Bài nâng cao gợi ý
+
+- [3180. Maximum Total Reward Using Operations I](#p3180): phiên bản nhỏ, nên giải bằng mảng bool trước.
+- [416. Partition Equal Subset Sum](#p0416): thử giải lại bằng bitset.
+- [1049. Last Stone Weight II](#p1049): tổng tập con gần một nửa nhất, cũng hợp với bitset.
+
+### Bài liên quan (cùng tag)
+
+- [1755. Closest Subsequence Sum](#p1755) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [3068. Find the Maximum Sum of Node Values](11-tham-lam.md#p3068) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [3180. Maximum Total Reward Using Operations I](#p3180) (Array, Bit Manipulation, Dynamic Programming, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Sorting)
+
+---
+
+## <a id="p3191"></a>3191. Minimum Operations to Make Binary Array Elements Equal to One I
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Queue, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/) · [Lời giải 4 ngôn ngữ](../../medium/3191-minimum-operations-to-make-binary-array-elements-equal-to-one-i/)
+
+### Bài toán hỏi gì
+
+Cho một mảng nhị phân. Mỗi thao tác đảo (0 thành 1, 1 thành 0) ba phần tử liên tiếp. Tìm số thao tác ít nhất để mọi phần tử bằng 1, hoặc trả về `-1` nếu không làm được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi mỗi trạng thái mảng là một đỉnh và BFS, có tới 2^n trạng thái. Không khả thi.
+- **Quan sát 1:** đảo cùng một cửa sổ hai lần thì như không đảo, và thứ tự các thao tác không quan trọng (phép đảo là XOR, giao hoán). Vậy lời giải chỉ là một **tập các vị trí bắt đầu cửa sổ**, mỗi vị trí dùng 0 hoặc 1 lần.
+- **Quan sát 2 (câu hỏi then chốt):** *ai có thể sửa phần tử đầu tiên?* Chỉ có cửa sổ bắt đầu tại 0. Vậy nếu `nums[0] = 0` thì **bắt buộc** đảo cửa sổ 0, nếu bằng 1 thì **bắt buộc** không đảo.
+- Sau khi quyết định xong, phần tử 1 chỉ còn bị cửa sổ bắt đầu tại 1 tác động (cửa sổ 0 đã chốt). Lặp lại lập luận: mỗi quyết định từ trái sang phải đều **bị ép**. Vì không có lựa chọn nào, cách tham lam này vừa đúng vừa tối thiểu.
+- Tới cuối, hai phần tử cuối không còn cửa sổ mới nào phủ được; nếu một trong hai còn là 0 thì không có lời giải.
+
+### Kiến thức cần có trước
+
+- Tính chất XOR: `a ^ 1 ^ 1 = a`, các phép XOR giao hoán.
+- Lập luận tham lam bằng "phần tử ngoài cùng bên trái chỉ có một cách sửa".
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [0, 1, 1, 1, 0, 0]`:
+
+```mermaid
+flowchart LR
+    S["0 1 1 1 0 0"] -- "i=0 là 0: đảo 0..2" --> A["1 0 0 1 0 0"]
+    A -- "i=1 là 0: đảo 1..3" --> B["1 1 1 0 0 0"]
+    B -- "i=2 là 1: bỏ qua" --> B2["1 1 1 0 0 0"]
+    B2 -- "i=3 là 0: đảo 3..5" --> C["1 1 1 1 1 1"]
+    C --> R(["3 thao tác"])
+```
+
+Luồng quyết định:
+
+```mermaid
+flowchart TD
+    I["i từ 0 tới n-3"] --> Q{"nums[i] = 0?"}
+    Q -- "Có" --> F["Đảo nums[i..i+2], ops += 1"]
+    Q -- "Không" --> N["Không làm gì"]
+    F --> I
+    N --> I
+    I -- "hết vòng" --> E{"Hai phần tử cuối đều là 1?"}
+    E -- "Có" --> OK(["Trả về ops"])
+    E -- "Không" --> NO(["Trả về -1"])
+```
+
+### Các bước giải
+
+1. Với `i` từ 0 tới `n - 3`: nếu `nums[i] = 0` thì đảo `nums[i], nums[i+1], nums[i+2]` và tăng bộ đếm.
+2. Nếu `nums[n-2]` và `nums[n-1]` đều bằng 1, trả về bộ đếm; ngược lại trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi vị trí xét một lần, mỗi lần đảo O(1).
+- **Bộ nhớ:** O(1) ngoài mảng đầu vào (ta sửa trực tiếp).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cửa sổ đảo bit, tham lam từ trái"**: phần tử trái nhất chưa đúng chỉ có một cách sửa, nên quyết định bị ép.
+- Khi cửa sổ dài `k` lớn, việc đảo thật từng phần tử tốn O(n·k); khi đó dùng **mảng hiệu / hàng đợi** để nhớ số lần đảo đang có hiệu lực (xem bài 995).
+- Luôn kiểm tra phần đuôi mà không cửa sổ nào còn sửa được.
+
+### Bài nâng cao gợi ý
+
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): tổng quát hóa với độ dài cửa sổ `k`, cần kỹ thuật đếm đảo bằng hàng đợi để đạt O(n).
+- [3192. Minimum Operations to Make Binary Array Elements Equal to One II](#p3192): thao tác đảo cả hậu tố, chỉ cần theo dõi tính chẵn lẻ.
+- [1529. Minimum Suffix Flips](11-tham-lam.md#p1529): cùng họ "đảo hậu tố", đếm số lần giá trị thay đổi.
+
+### Bài liên quan (cùng tag)
+
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995) (Array, Bit Manipulation, Prefix Sum, Queue, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Prefix Sum, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Prefix Sum, Queue, Sliding Window)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Prefix Sum, Queue, Sliding Window)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum, Sliding Window)
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Queue, Sliding Window)
+
+---
+
+## <a id="p3192"></a>3192. Minimum Operations to Make Binary Array Elements Equal to One II
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3192-minimum-operations-to-make-binary-array-elements-equal-to-one-ii/)
+
+### Bài toán hỏi gì
+
+Cho một mảng nhị phân. Mỗi thao tác chọn một chỉ số rồi đảo phần tử đó **và mọi phần tử phía sau**. Tìm số thao tác ít nhất để mọi phần tử bằng 1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi khi gặp số 0, đảo thật cả hậu tố, O(n) mỗi lần, tổng O(n²). Đúng nhưng chậm.
+- **Vì sao tham lam đúng:** giống bài 3191, phần tử đầu tiên chỉ bị thao tác tại chỉ số 0 tác động, nên quyết định ở đó bị ép. Khi tiền tố đã toàn 1, phần tử hiện tại chỉ còn sửa được bằng thao tác bắt đầu đúng tại nó. Vậy cứ gặp giá trị **hiện tại** bằng 0 là phải thao tác.
+- **Câu hỏi then chốt:** *có cần đảo thật không?* Mỗi thao tác trước đó đảo **mọi** phần tử phía sau, nên sau `ops` thao tác, mọi phần tử chưa xét đều bị đảo đúng `ops` lần. Giá trị hiện tại của `x` chỉ là `x XOR (ops mod 2)`. Chỉ cần nhớ **tính chẵn lẻ** của số thao tác.
+- Cách nhìn khác: đáp án = số lần giá trị **thay đổi** giữa hai phần tử liền kề, cộng 1 nếu phần tử đầu là 0.
+
+### Kiến thức cần có trước
+
+- XOR và tính chẵn lẻ: đảo chẵn lần thì như cũ.
+- Lập luận tham lam từ trái sang phải của [3191. Minimum Operations to Make Binary Array Elements Equal to One I](#p3191).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [0, 1, 1, 0, 1]`:
+
+```mermaid
+flowchart LR
+    A["x=0, ops=0<br/>hiện tại 0: thao tác<br/>ops=1"] --> B["x=1, ops lẻ<br/>hiện tại 0: thao tác<br/>ops=2"]
+    B --> C["x=1, ops chẵn<br/>hiện tại 1: bỏ qua"]
+    C --> D["x=0, ops chẵn<br/>hiện tại 0: thao tác<br/>ops=3"]
+    D --> E["x=1, ops lẻ<br/>hiện tại 0: thao tác<br/>ops=4"]
+    E --> R(["Kết quả 4"])
+```
+
+Quy tắc tại mỗi phần tử chỉ là một phép so sánh:
+
+```mermaid
+flowchart TD
+    X["Lấy x"] --> V["cur = x XOR (ops mod 2)"]
+    V --> Q{"cur = 0?"}
+    Q -- "Có" --> P["ops += 1<br/>(mọi phần tử sau bị đảo thêm một lần)"]
+    Q -- "Không" --> K["Giữ nguyên"]
+```
+
+### Các bước giải
+
+1. `ops = 0`.
+2. Với mỗi `x` từ trái sang phải: nếu `x XOR (ops & 1)` bằng 0 thì tăng `ops`.
+3. Trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- **Đảo lười (lazy flip):** thay vì sửa cả hậu tố, nhớ số lần đảo đang có hiệu lực; với phép đảo chỉ cần tính chẵn lẻ.
+- Bài này và 3191 là cặp đôi: cùng lập luận "quyết định bị ép từ trái", khác ở phạm vi tác động của thao tác.
+- Nhiều bài "đảo hậu tố / tiền tố" rút gọn được thành **đếm số điểm đổi giá trị**.
+
+### Bài nâng cao gợi ý
+
+- [1529. Minimum Suffix Flips](11-tham-lam.md#p1529): gần như cùng bài, đích là một chuỗi bit tùy ý thay vì toàn 1.
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): đảo cửa sổ dài `k`, cần nhớ các lần đảo hết hiệu lực.
+- [3191. Minimum Operations to Make Binary Array Elements Equal to One I](#p3191): phiên bản đảo ba phần tử liên tiếp.
+
+### Bài liên quan (cùng tag)
+
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
+- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
+- [376. Wiggle Subsequence](11-tham-lam.md#p0376) (Array, Dynamic Programming, Greedy)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Greedy)
+- [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Dynamic Programming, Greedy)
+
+---
+
+## <a id="p3193"></a>3193. Count the Number of Inversions
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-inversions/) · [Lời giải 4 ngôn ngữ](../../hard/3193-count-the-number-of-inversions/)
+
+### Bài toán hỏi gì
+
+Đếm số hoán vị của `0..n-1` thỏa một danh sách yêu cầu; mỗi yêu cầu nói rằng tiền tố kết thúc tại một chỉ số cho trước phải có **đúng** một số cặp nghịch thế cho trước. Luôn có một yêu cầu phủ cả mảng. Trả kết quả theo modulo `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê n! hoán vị. Vô vọng ngay cả với n = 15.
+- **Câu hỏi then chốt:** khi thêm phần tử thứ `i` vào cuối tiền tố, nó tạo thêm bao nhiêu nghịch thế? Đúng bằng số phần tử **đứng trước và lớn hơn nó**. Gọi số đó là `k`; `k` có thể là bất kỳ giá trị nào trong `0..i`, và cách sắp xếp của `i` phần tử trước **không ảnh hưởng** tới việc chọn `k`.
+- Vì vậy ta chỉ cần nghĩ theo **thứ tự tương đối**: mỗi tiền tố độ dài `i+1` tương ứng một cách chọn `(k_0, k_1, ..., k_i)` với `0 ≤ k_t ≤ t`, và số nghịch thế của tiền tố là tổng các `k_t`. Không cần biết giá trị thật của từng phần tử.
+- Từ đó có quy hoạch động: `dp[j]` = số cách để tiền tố hiện tại có đúng `j` nghịch thế. Thêm phần tử thứ `i`:
+  `new[j] = dp[j] + dp[j-1] + ... + dp[j-i]`.
+- Đây là **tổng một cửa sổ** độ rộng `i + 1`, tính O(1) bằng tổng tiền tố. Nếu không dùng tổng tiền tố, mỗi bước tốn thêm hệ số `n`.
+- Yêu cầu tại chỉ số `i` chỉ đơn giản là **xóa mọi ô khác** `cnt` sau bước `i`.
+- **Cắt bớt cột:** số nghịch thế chỉ tăng, nên trạng thái vượt quá yêu cầu lớn nhất `m` sẽ không bao giờ hợp lệ. Bảng chỉ cần `m + 1` cột (m ≤ 400).
+
+### Kiến thức cần có trước
+
+- Định nghĩa cặp nghịch thế.
+- Quy hoạch động đếm với modulo.
+- Tổng tiền tố để tính nhanh tổng một đoạn liên tiếp của mảng `dp`.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 3`, yêu cầu `[[2, 2], [0, 0]]`:
+
+```mermaid
+flowchart LR
+    A["i = 0<br/>dp = [1, 0, 0]<br/>yêu cầu 0 nghịch thế: giữ"] --> B["i = 1, k thuộc 0..1<br/>dp = [1, 1, 0]"]
+    B --> C["i = 2, k thuộc 0..2<br/>dp[2] = dp[2] + dp[1] + dp[0] = 2"]
+    C --> R(["Yêu cầu 2 nghịch thế: 2 cách"])
+```
+
+Sự phụ thuộc trong bảng: ô `new[j]` lấy tổng `i + 1` ô liền nhau của hàng trước.
+
+```mermaid
+flowchart TD
+    P["pre[t] = dp[0] + ... + dp[t-1]"] --> W["new[j] = pre[j+1] - pre[max(0, j-i)]"]
+    W --> Q{"Chỉ số i có yêu cầu cnt?"}
+    Q -- "Có" --> Z["Giữ new[cnt], các ô khác về 0"]
+    Q -- "Không" --> K["Giữ nguyên new"]
+    Z --> N["Sang i + 1"]
+    K --> N
+```
+
+### Các bước giải
+
+1. Lưu yêu cầu theo chỉ số kết thúc; `m` = số nghịch thế lớn nhất được yêu cầu. Nếu yêu cầu tại chỉ số 0 khác 0, trả về 0.
+2. `dp = [1, 0, ..., 0]` (một phần tử, không nghịch thế).
+3. Với `i = 1 .. n-1`: tính tổng tiền tố của `dp`, dựng `new[j]` bằng tổng cửa sổ, rồi áp yêu cầu tại `i` nếu có.
+4. Trả về `dp[cnt]` của yêu cầu tại `n - 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m), với n ≤ 300 và m ≤ 400 chỉ khoảng 1,2·10^5 phép tính.
+- **Bộ nhớ:** O(m).
+
+### Sau bài này bạn nên biết
+
+- Mẹo **xây hoán vị theo thứ tự tương đối**: chỉ cần biết phần tử mới đứng thứ mấy so với các phần tử trước, không cần giá trị thật.
+- Chuyển tiếp dạng "tổng một cửa sổ của hàng trước" luôn tối ưu được bằng tổng tiền tố.
+- Ràng buộc "tại mốc i phải bằng đúng c" được áp bằng cách **lọc** bảng `dp` tại mốc đó.
+- Nhớ cộng thêm `MOD` trước khi lấy dư khi trừ hai tổng tiền tố.
+
+### Bài nâng cao gợi ý
+
+- [629. K Inverse Pairs Array](#p0629): bài gốc đếm hoán vị có đúng k nghịch thế, cùng chuyển tiếp cửa sổ.
+- [903. Valid Permutations for DI Sequence](#p0903): lại là xây hoán vị theo thứ tự tương đối với ràng buộc tăng/giảm.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): đếm nghịch thế của một hoán vị cho sẵn bằng cây Fenwick.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p3196"></a>3196. Maximize Total Cost of Alternating Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-total-cost-of-alternating-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/3196-maximize-total-cost-of-alternating-subarrays/)
+
+### Bài toán hỏi gì
+
+Chi phí của một đoạn con là tổng các phần tử của nó với dấu xen kẽ, bắt đầu bằng dấu `+` ở phần tử đầu đoạn. Hãy cắt mảng thành các đoạn liên tiếp (có thể chỉ một đoạn) để tổng chi phí của các đoạn lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách cắt, có 2^(n-1) cách. Hoặc quy hoạch động theo điểm cắt cuối, O(n²). Đều chậm.
+- **Đổi góc nhìn:** đừng nghĩ về **chỗ cắt**, hãy nghĩ về **dấu** mà mỗi phần tử nhận được.
+  - Phần tử đầu mỗi đoạn mang dấu `+`.
+  - Trong một đoạn, dấu đổi luân phiên.
+- Hệ quả: một phần tử mang `-` **chỉ khi** phần tử ngay trước nó mang `+` (và cùng đoạn). Một phần tử mang `+` thì luôn được: hoặc mở đoạn mới, hoặc nối tiếp sau một dấu `-`. Nói cách khác, mọi dãy dấu bắt đầu bằng `+` và **không có hai dấu `-` liền nhau** đều đạt được, và chỉ những dãy đó.
+- Bài toán trở thành chọn dãy dấu tốt nhất với ràng buộc cục bộ, quy hoạch động hai trạng thái:
+  - `plus[i] = max(plus[i-1], minus[i-1]) + nums[i]`
+  - `minus[i] = plus[i-1] - nums[i]`
+- Giống House Robber: "không hai dấu trừ liền nhau" tương tự "không cướp hai nhà liền nhau".
+
+### Kiến thức cần có trước
+
+- Quy hoạch động với vài trạng thái tại mỗi vị trí, giống [53. Maximum Subarray](#p0053) và [152. Maximum Product Subarray](#p0152).
+- Kỹ năng biến "cách chia đoạn" thành "nhãn của từng phần tử".
+
+### Ý tưởng và sơ đồ
+
+Máy trạng thái của dấu:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Cong: phần tử đầu
+    Cong --> Cong: mở đoạn mới
+    Cong --> Tru: nối tiếp trong đoạn
+    Tru --> Cong: mở đoạn mới hoặc nối tiếp
+```
+
+Ở đây `Cong` là trạng thái dấu `+` và `Tru` là trạng thái dấu `-`; không có cạnh từ `Tru` sang `Tru`.
+
+Với `nums = [1, -2, 3, 4]`:
+
+```mermaid
+flowchart LR
+    A["x = 1<br/>plus = 1, minus = âm vô cùng"] --> B["x = -2<br/>plus = 1 + (-2) = -1<br/>minus = 1 - (-2) = 3"]
+    B --> C["x = 3<br/>plus = max(-1, 3) + 3 = 6<br/>minus = -1 - 3 = -4"]
+    C --> D["x = 4<br/>plus = max(6, -4) + 4 = 10<br/>minus = 6 - 4 = 2"]
+    D --> R(["max(10, 2) = 10"])
+```
+
+Kết quả 10 tương ứng dãy dấu `+ - + +`, tức là các đoạn `[1, -2, 3]` và `[4]`.
+
+### Các bước giải
+
+1. `plus = nums[0]`, `minus = -vô cùng`.
+2. Với mỗi phần tử tiếp theo `x`: `plus mới = max(plus, minus) + x`, `minus mới = plus cũ - x`.
+3. Trả về `max(plus, minus)` dùng số 64 bit.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1), chỉ hai biến.
+
+### Sau bài này bạn nên biết
+
+- Bài "chia đoạn" thường đổi được thành bài "gán nhãn từng phần tử" với ràng buộc giữa hai nhãn kề nhau, khi đó quy hoạch động chỉ cần vài trạng thái.
+- Khi cập nhật hai trạng thái cùng lúc, nhớ dùng giá trị **cũ** của `plus` để tính `minus`.
+- Tổng có thể vượt 32 bit; trạng thái "không thể" khởi tạo bằng âm vô cùng (hoặc một số rất âm nhưng không tràn).
+
+### Bài nâng cao gợi ý
+
+- [1911. Maximum Alternating Subsequence Sum](#p1911): dấu xen kẽ trên dãy con, cũng hai trạng thái cộng/trừ.
+- [198. House Robber](#p0198): cùng ràng buộc "không hai lựa chọn liền nhau".
+- [152. Maximum Product Subarray](#p0152): quy hoạch động hai trạng thái (lớn nhất, nhỏ nhất) trên đoạn con.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming)
+- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming)
+- [53. Maximum Subarray](#p0053) (Array, Dynamic Programming)
+- [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming)
+- [63. Unique Paths II](#p0063) (Array, Dynamic Programming)
+- [64. Minimum Path Sum](#p0064) (Array, Dynamic Programming)
+
+---
+
+## <a id="p3197"></a>3197. Find the Minimum Area to Cover All Ones II
+
+**Độ khó:** Khó · **Tag:** Array, Matrix, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-area-to-cover-all-ones-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3197-find-the-minimum-area-to-cover-all-ones-ii/)
+
+### Bài toán hỏi gì
+
+Cho một lưới 0/1 (tối đa 30 x 30, có ít nhất ba ô 1). Phải phủ mọi ô 1 bằng **đúng ba** hình chữ nhật có diện tích dương, không chồng lên nhau. Tìm tổng diện tích nhỏ nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** chọn ba hình chữ nhật bất kỳ. Lưới 30 x 30 có khoảng 2·10^5 hình chữ nhật, bộ ba thì vô số. Không khả thi.
+- **Quan sát 1 (từ bài 3195):** nếu đã biết **vùng** mà mỗi hình chịu trách nhiệm, thì hình tốt nhất trong vùng đó chính là **hộp bao** các ô 1 của vùng. Vậy bài toán là chia lưới thành ba vùng.
+- **Quan sát 2 (câu hỏi then chốt):** ba hình chữ nhật không chồng nhau sắp xếp thế nào? Luôn tồn tại một đường thẳng ngang hoặc dọc chạy hết lưới tách một hình ra khỏi hai hình còn lại, rồi một đường thứ hai tách hai hình kia. Vì vậy chỉ có **sáu bố cục**:
+  1. ba dải ngang;
+  2. ba dải dọc;
+  3. một dải ngang trên cùng, phần dưới cắt dọc làm hai;
+  4. một dải ngang dưới cùng, phần trên cắt dọc làm hai;
+  5. một dải dọc bên trái, phần phải cắt ngang làm hai;
+  6. một dải dọc bên phải, phần trái cắt ngang làm hai.
+- Với mỗi bố cục, thử mọi vị trí của hai đường cắt (tối đa khoảng 30 x 30), cộng diện tích ba hộp bao. Lưới nhỏ nên **liệt kê vét cạn** là đủ.
+- **Vùng rỗng?** Hộp bao của vùng không có ô 1 được tính là 0. Điều này không làm sai đáp án: nếu hai hình đã phủ hết, một trong hai hình chứa ít nhất hai ô 1, cắt hình đó giữa hai ô ấy được hai hộp bao có tổng diện tích không lớn hơn, tức là có một cách phủ hợp lệ bằng ba hình với chi phí không tệ hơn.
+
+### Kiến thức cần có trước
+
+- Hộp bao của các ô 1: [3195. Find the Minimum Area to Cover All Ones I](01-mang-va-bang-bam.md#p3195).
+- Kỹ thuật liệt kê (enumeration) khi kích thước nhỏ.
+- Ý tưởng "cắt chém" (guillotine cut): mỗi nhát cắt chạy hết chiều của vùng hiện tại.
+
+### Ý tưởng và sơ đồ
+
+Cây phân loại sáu bố cục:
+
+```mermaid
+flowchart TD
+    G["Lưới n x m"] --> H{"Nhát cắt đầu tiên?"}
+    H -- "Ngang tại hàng i" --> H2{"Nhát thứ hai?"}
+    H -- "Dọc tại cột j" --> V2{"Nhát thứ hai?"}
+    H2 -- "Ngang nữa" --> B1["Ba dải ngang"]
+    H2 -- "Dọc ở phần dưới" --> B3["Trên nguyên, dưới chia đôi"]
+    H2 -- "Dọc ở phần trên" --> B4["Dưới nguyên, trên chia đôi"]
+    V2 -- "Dọc nữa" --> B2["Ba dải dọc"]
+    V2 -- "Ngang ở phần phải" --> B5["Trái nguyên, phải chia đôi"]
+    V2 -- "Ngang ở phần trái" --> B6["Phải nguyên, trái chia đôi"]
+```
+
+Ví dụ lưới `[[1,0,1],[1,1,1]]`, bố cục "trái nguyên, phải chia đôi" với cột cắt `j = 1`, hàng cắt `i = 1`:
+
+```mermaid
+flowchart LR
+    L["Vùng trái: cột 0<br/>ô 1 ở hàng 0 và 1<br/>hộp 2 x 1 = 2"] --> S["Tổng 2 + 2 + 1 = 5"]
+    TR["Vùng phải trên: hàng 0, cột 1..2<br/>ô 1 ở (0,2)<br/>hộp 1 x 1 = 1"] --> S
+    BR["Vùng phải dưới: hàng 1, cột 1..2<br/>ô 1 ở (1,1), (1,2)<br/>hộp 1 x 2 = 2"] --> S
+    S --> R(["Đáp án 5"])
+```
+
+### Các bước giải
+
+1. Viết hàm `area(r0, r1, c0, c1)` trả về diện tích hộp bao các ô 1 trong vùng hàng `[r0, r1)`, cột `[c0, c1)`, hoặc 0 nếu vùng không có ô 1.
+2. Thử mọi cặp hàng cắt `i < j` cho ba dải ngang, mọi cặp cột cắt cho ba dải dọc.
+3. Thử mọi cặp (hàng `i`, cột `j`) cho bốn bố cục "một bên nguyên, bên kia chia đôi".
+4. Trả về tổng nhỏ nhất tìm được.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n² + m² + n·m) · n·m): khoảng 5 400 cách cắt, mỗi cách tính ba hộp bao trong O(n·m), cỡ 10^7 phép kiểm tra ô với lưới 30 x 30. Bản Python ghi nhớ kết quả `area` để nhanh hơn.
+- **Bộ nhớ:** O(1) ngoài bảng ghi nhớ.
+
+### Sau bài này bạn nên biết
+
+- Khi số vật thể nhỏ (ba hình), hãy **liệt kê cấu hình hình học** thay vì tìm kiếm mù quáng; chứng minh rằng mọi lời giải rơi vào một trong số ít bố cục.
+- Tách bài toán thành "chia vùng" + "giải tối ưu trên từng vùng" (ở đây là hộp bao).
+- Cần một lập luận riêng cho trường hợp biên (vùng rỗng, diện tích bằng 0) để chắc chắn không trả về lời giải không hợp lệ.
+- Có thể tăng tốc bằng cách tiền xử lý hộp bao theo tiền tố/hậu tố, nhưng với 30 x 30 thì không cần.
+
+### Bài nâng cao gợi ý
+
+- [3195. Find the Minimum Area to Cover All Ones I](01-mang-va-bang-bam.md#p3195): bài nền, một hình chữ nhật.
+- [1444. Number of Ways of Cutting a Pizza](#p1444): cũng cắt lưới bằng các nhát cắt ngang/dọc liên tiếp, đếm số cách bằng quy hoạch động.
+- [1240. Tiling a Rectangle with the Fewest Squares](09-quay-lui.md#p1240): chia hình chữ nhật thành các mảnh, nơi bố cục không còn đơn giản như cắt chém.
+
+### Bài liên quan (cùng tag)
+
+- [1958. Check if Move is Legal](12-ma-tran-khoang-mo-phong.md#p1958) (Array, Enumeration, Matrix)
+- [2018. Check if Word Can Be Placed In Crossword](12-ma-tran-khoang-mo-phong.md#p2018) (Array, Enumeration, Matrix)
+- [2397. Maximum Rows Covered by Columns](09-quay-lui.md#p2397) (Array, Enumeration, Matrix)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Matrix)
+- [3127. Make a Square with the Same Color](01-mang-va-bang-bam.md#p3127) (Array, Enumeration, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)

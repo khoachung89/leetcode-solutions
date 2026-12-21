@@ -1,6 +1,6 @@
 # Easy problems
 
-563 solved. Back to the [main index](../README.md).
+600 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -567,3 +567,40 @@
 | 2980 | [Check if Bitwise OR Has Trailing Zeros](2980-check-if-bitwise-or-has-trailing-zeros/solution.md) | Easy | Array, Bit Manipulation | Count even numbers |
 | 2996 | [Smallest Missing Integer Greater Than Sequential Prefix Sum](2996-smallest-missing-integer-greater-than-sequential-prefix-sum/solution.md) | Easy | Array, Hash Table, Sorting | Scan prefix, then hash set lookup |
 | 3000 | [Maximum Area of Longest Diagonal Rectangle](3000-maximum-area-of-longest-diagonal-rectangle/solution.md) | Easy | Array | Single pass comparing squared diagonals |
+| 3005 | [Count Elements With Maximum Frequency](3005-count-elements-with-maximum-frequency/solution.md) | Easy | Array, Hash Table, Counting | Frequency counting |
+| 3010 | [Divide an Array Into Subarrays With Minimum Cost I](3010-divide-an-array-into-subarrays-with-minimum-cost-i/solution.md) | Easy | Array, Sorting, Enumeration | Pick the two smallest after the first |
+| 3014 | [Minimum Number of Pushes to Type Word I](3014-minimum-number-of-pushes-to-type-word-i/solution.md) | Easy | Math, String, Greedy | Greedy fill of eight keys |
+| 3019 | [Number of Changing Keys](3019-number-of-changing-keys/solution.md) | Easy | String | Compare case-folded neighbours |
+| 3024 | [Type of Triangle](3024-type-of-triangle/solution.md) | Easy | Array, Math, Sorting, Polygons | Sort the sides, triangle inequality, compare equal sides |
+| 3028 | [Ant on the Boundary](3028-ant-on-the-boundary/solution.md) | Easy | Array, Simulation, Prefix Sum | Running prefix sum, count zeros |
+| 3033 | [Modify the Matrix](3033-modify-the-matrix/solution.md) | Easy | Array, Matrix | Column maximum, then fill |
+| 3038 | [Maximum Number of Operations With the Same Score I](3038-maximum-number-of-operations-with-the-same-score-i/solution.md) | Easy | Array, Simulation | Simulation over consecutive pairs |
+| 3042 | [Count Prefix and Suffix Pairs I](3042-count-prefix-and-suffix-pairs-i/solution.md) | Easy | Array, String, Trie, Rolling Hash, String Matching, Hash Function | Check every pair |
+| 3046 | [Split the Array](3046-split-the-array/solution.md) | Easy | Array, Hash Table, Counting | Count occurrences, each value at most twice |
+| 3065 | [Minimum Operations to Exceed Threshold Value I](3065-minimum-operations-to-exceed-threshold-value-i/solution.md) | Easy | Array | Count values below the threshold |
+| 3069 | [Distribute Elements Into Two Arrays I](3069-distribute-elements-into-two-arrays-i/solution.md) | Easy | Array, Two Pointers, Simulation | Direct simulation |
+| 3074 | [Apple Redistribution into Boxes](3074-apple-redistribution-into-boxes/solution.md) | Easy | Array, Greedy, Sorting | Greedy: largest boxes first |
+| 3079 | [Find the Sum of Encrypted Integers](3079-find-the-sum-of-encrypted-integers/solution.md) | Easy | Array, Math | Digit manipulation |
+| 3083 | [Existence of a Substring in a String and Its Reverse](3083-existence-of-a-substring-in-a-string-and-its-reverse/solution.md) | Easy | Hash Table, String | Hash set of adjacent pairs |
+| 3090 | [Maximum Length Substring With Two Occurrences](3090-maximum-length-substring-with-two-occurrences/solution.md) | Easy | Hash Table, String, Sliding Window | Sliding window with counts |
+| 3095 | [Shortest Subarray With OR at Least K I](3095-shortest-subarray-with-or-at-least-k-i/solution.md) | Easy | Array, Bit Manipulation, Sliding Window | Extend each start until the OR reaches k |
+| 3099 | [Harshad Number](3099-harshad-number/solution.md) | Easy | Math | Digit sum and a divisibility check |
+| 3105 | [Longest Strictly Increasing or Strictly Decreasing Subarray](3105-longest-strictly-increasing-or-strictly-decreasing-subarray/solution.md) | Easy | Array | One pass tracking increasing and decreasing run lengths |
+| 3110 | [Score of a String](3110-score-of-a-string/solution.md) | Easy | String | Single pass over adjacent pairs |
+| 3114 | [Latest Time You Can Obtain After Replacing Characters](3114-latest-time-you-can-obtain-after-replacing-characters/solution.md) | Easy | String, Enumeration | Enumerate all 720 times from latest to earliest |
+| 3120 | [Count the Number of Special Characters I](3120-count-the-number-of-special-characters-i/solution.md) | Easy | Hash Table, String | Set of seen characters, check both cases per letter |
+| 3127 | [Make a Square with the Same Color](3127-make-a-square-with-the-same-color/solution.md) | Easy | Array, Matrix, Enumeration | Count colors in each 2x2 block |
+| 3131 | [Find the Integer Added to Array I](3131-find-the-integer-added-to-array-i/solution.md) | Easy | Array | Difference of minimums |
+| 3136 | [Valid Word](3136-valid-word/solution.md) | Easy | String | Single scan with character classes |
+| 3142 | [Check if Grid Satisfies Conditions](3142-check-if-grid-satisfies-conditions/solution.md) | Easy | Array, Matrix | Compare each cell with its lower and right neighbour |
+| 3146 | [Permutation Difference between Two Strings](3146-permutation-difference-between-two-strings/solution.md) | Easy | Hash Table, String | Store each letter's index, sum the index gaps |
+| 3151 | [Special Array I](3151-special-array-i/solution.md) | Easy | Array | Check parity of each adjacent pair |
+| 3158 | [Find the XOR of Numbers Which Appear Twice](3158-find-the-xor-of-numbers-which-appear-twice/solution.md) | Easy | Array, Hash Table, Bit Manipulation | Hash set with XOR accumulation |
+| 3162 | [Find the Number of Good Pairs I](3162-find-the-number-of-good-pairs-i/solution.md) | Easy | Array, Hash Table | Brute force over all pairs |
+| 3168 | [Minimum Number of Chairs in a Waiting Room](3168-minimum-number-of-chairs-in-a-waiting-room/solution.md) | Easy | String, Simulation | Running balance simulation |
+| 3174 | [Clear Digits](3174-clear-digits/solution.md) | Easy | String, Stack, Simulation | Stack of letters |
+| 3178 | [Find the Child Who Has the Ball After K Seconds](3178-find-the-child-who-has-the-ball-after-k-seconds/solution.md) | Easy | Math, Simulation | Reduce modulo the round-trip period |
+| 3184 | [Count Pairs That Form a Complete Day I](3184-count-pairs-that-form-a-complete-day-i/solution.md) | Easy | Array, Hash Table, Counting | Count remainders mod 24 |
+| 3190 | [Find Minimum Operations to Make All Elements Divisible by Three](3190-find-minimum-operations-to-make-all-elements-divisible-by-three/solution.md) | Easy | Array, Math | Count non-multiples of 3 |
+| 3194 | [Minimum Average of Smallest and Largest Elements](3194-minimum-average-of-smallest-and-largest-elements/solution.md) | Easy | Array, Two Pointers, Sorting | Sort, then pair ends with two pointers |
+| 3200 | [Maximum Height of a Triangle](3200-maximum-height-of-a-triangle/solution.md) | Easy | Array, Enumeration | Simulate both starting colours |

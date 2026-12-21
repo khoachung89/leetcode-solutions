@@ -4664,10 +4664,10 @@ Ví dụ: đặt quân đen, đi xuống gặp `W, W, W` rồi gặp `B`: đoạ
 
 - [2018. Check if Word Can Be Placed In Crossword](#p2018) (Array, Enumeration, Matrix)
 - [2397. Maximum Rows Covered by Columns](09-quay-lui.md#p2397) (Array, Enumeration, Matrix)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Matrix)
+- [3127. Make a Square with the Same Color](01-mang-va-bang-bam.md#p3127) (Array, Enumeration, Matrix)
+- [3197. Find the Minimum Area to Cover All Ones II](10-quy-hoach-dong.md#p3197) (Array, Enumeration, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](#p0048) (Array, Matrix)
-- [54. Spiral Matrix](#p0054) (Array, Matrix)
 
 ---
 
@@ -4744,10 +4744,10 @@ Ví dụ khe `a _ c` khớp với từ `cba` vì từ đảo là `abc`: ô 0 là
 
 - [1958. Check if Move is Legal](#p1958) (Array, Enumeration, Matrix)
 - [2397. Maximum Rows Covered by Columns](09-quay-lui.md#p2397) (Array, Enumeration, Matrix)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Matrix)
+- [3127. Make a Square with the Same Color](01-mang-va-bang-bam.md#p3127) (Array, Enumeration, Matrix)
+- [3197. Find the Minimum Area to Cover All Ones II](10-quy-hoach-dong.md#p3197) (Array, Enumeration, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
-- [48. Rotate Image](#p0048) (Array, Matrix)
-- [54. Spiral Matrix](#p0054) (Array, Matrix)
 
 ---
 

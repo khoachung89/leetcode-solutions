@@ -107,6 +107,8 @@ flowchart TD
 | 2866 | [Beautiful Towers II](#p2866) | Trung bình | Monotonic stack for prefix and suffix mountain sums |
 | 2940 | [Find Building Where Alice and Bob Can Meet](#p2940) | Khó | Offline queries, right-to-left monotonic stack with binary search |
 | 2945 | [Find Maximum Non-decreasing Array Length](#p2945) | Khó | Prefix-sum DP with a monotonic queue of split points |
+| 3113 | [Find the Number of Subarrays Where Boundary Elements Are Maximum](#p3113) | Khó | Monotonic decreasing stack with counts of equal values |
+| 3170 | [Lexicographically Minimum String After Removing Stars](#p3170) | Trung bình | Greedy with one stack of positions per letter |
 
 ---
 
@@ -4372,7 +4374,7 @@ flowchart LR
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
 - [2696. Minimum String Length After Removing Substrings](#p2696) (Simulation, Stack, String)
-- [20. Valid Parentheses](#p0020) (Stack, String)
+- [3174. Clear Digits](01-mang-va-bang-bam.md#p3174) (Simulation, Stack, String)
 
 ---
 
@@ -4874,7 +4876,7 @@ flowchart TD
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
 - [2696. Minimum String Length After Removing Substrings](#p2696) (Simulation, Stack, String)
-- [20. Valid Parentheses](#p0020) (Stack, String)
+- [3174. Clear Digits](01-mang-va-bang-bam.md#p3174) (Simulation, Stack, String)
 
 ---
 
@@ -5292,12 +5294,12 @@ Ba ký tự đầu đều phải chờ, vì chữ `a` ở cuối nhỏ hơn tấ
 
 ### Bài liên quan (cùng tag)
 
+- [3170. Lexicographically Minimum String After Removing Stars](#p3170) (Greedy, Hash Table, Stack, String)
 - [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)
 - [402. Remove K Digits](#p0402) (Greedy, Stack, String)
 - [409. Longest Palindrome](01-mang-va-bang-bam.md#p0409) (Greedy, Hash Table, String)
 - [678. Valid Parenthesis String](#p0678) (Greedy, Stack, String)
 - [726. Number of Atoms](04-xu-ly-chuoi.md#p0726) (Hash Table, Stack, String)
-- [736. Parse Lisp Expression](04-xu-ly-chuoi.md#p0736) (Hash Table, Stack, String)
 
 ---
 
@@ -5464,7 +5466,7 @@ flowchart LR
 - [2211. Count Collisions on a Road](#p2211) (Simulation, Stack, String)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
-- [20. Valid Parentheses](#p0020) (Stack, String)
+- [3174. Clear Digits](01-mang-va-bang-bam.md#p3174) (Simulation, Stack, String)
 
 ---
 
@@ -6052,3 +6054,166 @@ flowchart LR
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Dynamic Programming, Prefix Sum)
+
+---
+
+## <a id="p3113"></a>3113. Find the Number of Subarrays Where Boundary Elements Are Maximum
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-number-of-subarrays-where-boundary-elements-are-maximum/) · [Lời giải 4 ngôn ngữ](../../hard/3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con mà **phần tử đầu và phần tử cuối đều bằng giá trị lớn nhất** của mảng con đó. Mảng con một phần tử luôn được tính.
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp `(i, j)`, vừa đi vừa giữ max, O(n²). Với n cỡ 10^5 là quá chậm.
+- **Cố định đầu phải:** đứng ở `j` với giá trị `x`. Đầu trái `i` hợp lệ khi `nums[i] == x` và **không có phần tử nào ở giữa lớn hơn `x`**. Vậy câu hỏi là: có bao nhiêu bản sao của `x` ở bên trái mà chưa bị một giá trị lớn hơn "che khuất"?
+- **Ai bị che khuất mãi mãi?** Khi `x` xuất hiện, mọi giá trị nhỏ hơn `x` ở bên trái sẽ không bao giờ làm đầu trái hợp lệ cho bất kỳ `j` nào sau này nữa, vì `x` nằm giữa và lớn hơn chúng. Có thể vứt chúng đi.
+- Đây chính là điều kiện của **ngăn xếp đơn điệu giảm**: giữ các giá trị giảm ngặt từ đáy lên đỉnh, mỗi giá trị kèm **số bản sao còn nhìn thấy được**. Khi `x` tới: bỏ các giá trị nhỏ hơn, rồi nếu đỉnh bằng `x` thì tăng bộ đếm, nếu không thì đẩy `(x, 1)`. Bộ đếm ở đỉnh chính là số đầu trái hợp lệ cho `j` (kể cả chính `j`).
+- Tag "Binary Search" gợi ý một cách khác (gom chỉ số theo giá trị rồi tìm phần tử lớn hơn gần nhất), nhưng ngăn xếp cho lời giải O(n) gọn hơn.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu, như trong [739. Daily Temperatures](#p0739).
+- Kỹ thuật đếm mảng con bằng cách cố định đầu phải.
+- Đếm cặp phần tử bằng nhau: thêm bản sao thứ `c` tạo ra `c` cặp mới (kể cả với chính nó).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 1, 2, 1, 2]`, kết quả 8:
+
+```mermaid
+flowchart LR
+    A["2: đẩy (2,1)<br/>+1, tổng 1"] --> B["1: đẩy (1,1)<br/>+1, tổng 2"]
+    B --> C["2: bỏ (1,1)<br/>(2,2), +2, tổng 4"]
+    C --> D["1: đẩy (1,1)<br/>+1, tổng 5"]
+    D --> E["2: bỏ (1,1)<br/>(2,3), +3, tổng 8"]
+```
+
+Các bước cho mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["Đọc x"] --> P{"Đỉnh nhỏ hơn x?"}
+    P -- "Có" --> POP["Bỏ đỉnh"] --> P
+    P -- "Không" --> Q{"Đỉnh bằng x?"}
+    Q -- "Có" --> INC["Tăng bộ đếm ở đỉnh"]
+    Q -- "Không" --> PUSH["Đẩy (x, 1)"]
+    INC --> ADD["Cộng bộ đếm ở đỉnh vào đáp án"]
+    PUSH --> ADD
+```
+
+### Các bước giải
+
+1. Ngăn xếp các cặp `(giá trị, số lượng)`, giá trị giảm ngặt từ đáy lên.
+2. Với mỗi `x`: bỏ đỉnh khi giá trị đỉnh nhỏ hơn `x`.
+3. Nếu đỉnh bằng `x`, tăng số lượng; nếu không, đẩy `(x, 1)`.
+4. Cộng số lượng ở đỉnh vào đáp án.
+5. Trả về đáp án dưới dạng số 64 bit.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử vào và ra ngăn xếp nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Đếm mảng con theo điều kiện về max/min: cố định một đầu rồi hỏi "phần tử nào còn **nhìn thấy được**" là lối dẫn tự nhiên tới ngăn xếp đơn điệu.
+- Gộp các giá trị bằng nhau thành một ô có bộ đếm giúp ngăn xếp gọn và đếm nhanh.
+- Kết quả có thể tới khoảng n²/2 (mảng toàn giá trị bằng nhau), cần `long`.
+
+### Bài nâng cao gợi ý
+
+- [907. Sum of Subarray Minimums](#p0907): ngăn xếp đơn điệu để tính đóng góp của mỗi phần tử khi là min.
+- [2104. Sum of Subarray Ranges](#p2104): dùng hai ngăn xếp cho cả max và min.
+- [1856. Maximum Subarray Min-Product](#p1856): ngăn xếp đơn điệu kết hợp tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [456. 132 Pattern](#p0456) (Array, Binary Search, Monotonic Stack, Stack)
+- [1574. Shortest Subarray to be Removed to Make Array Sorted](02-hai-con-tro.md#p1574) (Array, Binary Search, Monotonic Stack, Stack)
+- [1793. Maximum Score of a Good Subarray](02-hai-con-tro.md#p1793) (Array, Binary Search, Monotonic Stack, Stack)
+- [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Stack)
+- [2736. Maximum Sum Queries](#p2736) (Array, Binary Search, Monotonic Stack, Stack)
+- [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Binary Search, Monotonic Stack, Stack)
+
+---
+
+## <a id="p3170"></a>3170. Lexicographically Minimum String After Removing Stars
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-minimum-string-after-removing-stars/) · [Lời giải 4 ngôn ngữ](../../medium/3170-lexicographically-minimum-string-after-removing-stars/)
+
+### Bài toán hỏi gì
+
+Chuỗi gồm chữ thường và dấu `*`. Mỗi dấu `*` phải bị xóa cùng với một chữ **nhỏ nhất** nằm bên trái nó. Cần chọn xóa những chữ nào để chuỗi còn lại nhỏ nhất theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Phần bị ép buộc:** giá trị chữ bị xóa đã cố định, đó là chữ nhỏ nhất bên trái dấu `*`. Tự do duy nhất là chọn **bản sao nào** khi chữ nhỏ nhất xuất hiện nhiều lần.
+- **Thử với ví dụ nhỏ:** `"aba*"`. Xóa chữ `a` đầu tiên được `"ba"`; xóa chữ `a` thứ hai được `"ab"`. Rõ ràng xóa bản **muộn nhất** tốt hơn.
+- **Vì sao luôn như vậy:** xóa một bản sao sớm khiến các chữ phía sau dịch lên chiếm chỗ của nó. Chữ dịch lên không nhỏ hơn chữ bị xóa (vì chữ bị xóa là nhỏ nhất), nên tiền tố bị "đội giá" sớm hơn. Xóa bản muộn nhất giữ nguyên tiền tố lâu nhất có thể. Đây là lập luận tham lam theo vị trí đầu tiên khác nhau.
+- **Cấu trúc dữ liệu:** ta cần trả lời nhanh "chữ nhỏ nhất còn sống là gì, và bản sao muộn nhất của nó ở đâu". Giữ **26 ngăn xếp**, mỗi chữ một ngăn chứa các vị trí còn sống. Đỉnh ngăn xếp chính là bản muộn nhất. Duyệt từ `a` đến `z` tìm ngăn khác rỗng đầu tiên mất tối đa 26 bước.
+- Có thể dùng hàng đợi ưu tiên theo cặp (chữ, -vị trí), nhưng 26 ngăn xếp đơn giản và nhanh hơn.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp: lấy phần tử thêm vào gần nhất.
+- So sánh chuỗi theo thứ tự từ điển: quyết định bởi vị trí đầu tiên khác nhau.
+- Kỹ thuật đánh dấu xóa rồi dựng lại chuỗi, tránh xóa giữa chuỗi tốn O(n).
+
+### Ý tưởng và sơ đồ
+
+Lần theo `s = "aaba*"`: các ngăn xếp sau khi đọc bốn chữ đầu là `a: [0, 1, 3]`, `b: [2]`. Dấu `*` tìm ngăn `a` và lấy đỉnh là vị trí 3.
+
+```mermaid
+flowchart LR
+    A["Đọc a, a, b, a<br/>a: [0,1,3]<br/>b: [2]"] --> B["Gặp *<br/>chữ nhỏ nhất còn: a"]
+    B --> C["Lấy đỉnh ngăn a:<br/>xóa vị trí 3"]
+    C --> R(["Còn lại 'aab'"])
+```
+
+Quy trình cho mỗi ký tự:
+
+```mermaid
+flowchart TD
+    X["Ký tự tại i"] --> Q{"Là dấu *?"}
+    Q -- "Không" --> P["Đẩy i vào ngăn của chữ đó"]
+    Q -- "Có" --> S["Đánh dấu xóa i"]
+    S --> F["Tìm ngăn khác rỗng<br/>từ a đến z"]
+    F --> POP["Lấy đỉnh, đánh dấu xóa vị trí đó"]
+```
+
+### Các bước giải
+
+1. Tạo 26 ngăn xếp rỗng và mảng `removed` toàn `false`.
+2. Duyệt `i` từ trái sang phải: chữ thì đẩy `i` vào ngăn của nó.
+3. Gặp `*`: đánh dấu `removed[i]`, tìm chữ nhỏ nhất có ngăn khác rỗng, lấy đỉnh và đánh dấu xóa vị trí đó.
+4. Ghép các ký tự chưa bị đánh dấu thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(26 · n): mỗi dấu `*` quét tối đa 26 ngăn.
+- **Bộ nhớ:** O(n) cho các ngăn xếp và mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Khi tham lam có phần "bị ép" và phần "tự chọn", hãy tách riêng phần tự chọn và lập luận bằng vị trí khác nhau đầu tiên.
+- Bảng chữ cái nhỏ (26) cho phép thay hàng đợi ưu tiên bằng mảng 26 ngăn xếp.
+- Đừng xóa trực tiếp trong chuỗi khi duyệt; đánh dấu rồi dựng lại một lần là O(n).
+
+### Bài nâng cao gợi ý
+
+- [3174. Clear Digits](01-mang-va-bang-bam.md#p3174): bản dễ hơn, mỗi ký tự xóa chữ gần nhất bên trái, chỉ cần một ngăn xếp.
+- [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390): dấu `*` xóa ký tự gần nhất bên trái, cùng mẫu ngăn xếp.
+- [402. Remove K Digits](#p0402): tham lam theo thứ tự từ điển với ngăn xếp đơn điệu.
+- [316. Remove Duplicate Letters](#p0316): chuỗi nhỏ nhất theo từ điển với ràng buộc mỗi chữ giữ đúng một lần.
+
+### Bài liên quan (cùng tag)
+
+- [767. Reorganize String](11-tham-lam.md#p0767) (Greedy, Hash Table, Heap (Priority Queue), String)
+- [2182. Construct String With Repeat Limit](04-xu-ly-chuoi.md#p2182) (Greedy, Hash Table, Heap (Priority Queue), String)
+- [2434. Using a Robot to Print the Lexicographically Smallest String](#p2434) (Greedy, Hash Table, Stack, String)
+- [2813. Maximum Elegance of a K-Length Subsequence](11-tham-lam.md#p2813) (Greedy, Hash Table, Heap (Priority Queue), Stack)
+- [3081. Replace Question Marks in String to Minimize Its Value](11-tham-lam.md#p3081) (Greedy, Hash Table, Heap (Priority Queue), String)
+- [316. Remove Duplicate Letters](#p0316) (Greedy, Stack, String)

@@ -118,6 +118,12 @@ flowchart TD
 | 2968 | [Apply Operations to Maximize Frequency Score](#p2968) | Khó | Sort, then sliding window with median cost from prefix sums |
 | 2981 | [Find Longest Special Substring That Occurs Thrice I](#p2981) | Trung bình | Three longest runs per letter |
 | 2982 | [Find Longest Special Substring That Occurs Thrice II](#p2982) | Trung bình | Three longest runs per letter |
+| 3013 | [Divide an Array Into Subarrays With Minimum Cost II](#p3013) | Khó | Sliding window with Fenwick-tree order statistics |
+| 3086 | [Minimum Moves to Pick K Ones](#p3086) | Khó | Greedy cases plus sliding median window |
+| 3095 | [Shortest Subarray With OR at Least K I](#p3095) | Dễ | Extend each start until the OR reaches k |
+| 3097 | [Shortest Subarray With OR at Least K II](#p3097) | Trung bình | Sliding window with per-bit counts |
+| 3134 | [Find the Median of the Uniqueness Array](#p3134) | Khó | Binary search on the answer with a sliding-window count |
+| 3171 | [Find Subarray With Bitwise OR Closest to K](#p3171) | Khó | Distinct OR values of subarrays ending at each index |
 
 ---
 
@@ -897,11 +903,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [3013. Divide an Array Into Subarrays With Minimum Cost II](#p3013) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
-- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Hash Table, Heap (Priority Queue))
 
 ---
 
@@ -1911,18 +1917,18 @@ flowchart TD
 
 ### Bài nâng cao gợi ý
 
-- [3191. Minimum Operations to Make Binary Array Elements Equal to One I](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/): trường hợp k = 3, cùng lập luận tham lam.
+- [3191. Minimum Operations to Make Binary Array Elements Equal to One I](10-quy-hoach-dong.md#p3191): trường hợp k = 3, cùng lập luận tham lam.
 - [1109. Corporate Flight Bookings](18-mang-cong-don-va-cay-fenwick.md#p1109): luyện mảng hiệu cho cập nhật đoạn.
 - [1529. Minimum Suffix Flips](11-tham-lam.md#p1529): đảo cả hậu tố, đếm số lần bit thay đổi, cùng tư duy "trạng thái đang bị đảo".
 
 ### Bài liên quan (cùng tag)
 
+- [3191. Minimum Operations to Make Binary Array Elements Equal to One I](10-quy-hoach-dong.md#p3191) (Array, Bit Manipulation, Prefix Sum, Queue, Sliding Window)
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Queue, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Prefix Sum, Queue, Sliding Window)
 - [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Prefix Sum, Queue, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [239. Sliding Window Maximum](#p0239) (Array, Queue, Sliding Window)
-- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
 
 ---
 
@@ -3487,9 +3493,9 @@ Vì sao cần `q`? Nếu dồn thẳng `p` về trung vị, các số 1 sẽ ch�
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Greedy, Prefix Sum, Sliding Window)
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Greedy, Prefix Sum, Sliding Window)
 - [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Greedy, Prefix Sum, Sliding Window)
+- [3086. Minimum Moves to Pick K Ones](#p3086) (Array, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
-- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window)
 
 ---
 
@@ -3984,9 +3990,9 @@ flowchart TD
 - [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477) (Array, Binary Search, Hash Table, Sliding Window)
 - [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Hash Table, Sliding Window)
 - [2831. Find the Longest Equal Subarray](#p2831) (Array, Binary Search, Hash Table, Sliding Window)
+- [3134. Find the Median of the Uniqueness Array](#p3134) (Array, Binary Search, Hash Table, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 
 ---
 
@@ -5044,8 +5050,8 @@ flowchart LR
 - [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411) (Array, Bit Manipulation, Sliding Window)
 - [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Sliding Window)
 - [2935. Maximum Strong Pair XOR II](16-cay-tien-to-trie.md#p2935) (Array, Bit Manipulation, Sliding Window)
-- [78. Subsets](09-quay-lui.md#p0078) (Array, Bit Manipulation)
-- [90. Subsets II](09-quay-lui.md#p0090) (Array, Bit Manipulation)
+- [3095. Shortest Subarray With OR at Least K I](#p3095) (Array, Bit Manipulation, Sliding Window)
+- [3097. Shortest Subarray With OR at Least K II](#p3097) (Array, Bit Manipulation, Sliding Window)
 
 ---
 
@@ -6195,9 +6201,9 @@ Xóa hai phần tử (số 2 và số 1 ở giữa) là được ba số 3 liề
 - [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477) (Array, Binary Search, Hash Table, Sliding Window)
 - [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Hash Table, Sliding Window)
 - [2009. Minimum Number of Operations to Make Array Continuous](#p2009) (Array, Binary Search, Hash Table, Sliding Window)
+- [3134. Find the Median of the Uniqueness Array](#p3134) (Array, Binary Search, Hash Table, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 
 ---
 
@@ -6933,3 +6939,491 @@ flowchart LR
 - [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
 - [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
 - [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p3013"></a>3013. Divide an Array Into Subarrays With Minimum Cost II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sliding Window, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3013-divide-an-array-into-subarrays-with-minimum-cost-ii/)
+
+### Bài toán hỏi gì
+
+Chia mảng thành `k` đoạn liên tiếp, chi phí mỗi đoạn là phần tử đầu của nó. Ràng buộc thêm: điểm bắt đầu của đoạn thứ hai và của đoạn cuối cách nhau không quá `dist`. Tìm tổng chi phí nhỏ nhất.
+
+### Cách nghĩ
+
+- **Từ bài I:** như [3010. Divide an Array Into Subarrays With Minimum Cost I](01-mang-va-bang-bam.md#p3010), đoạn đầu luôn bắt đầu ở 0 nên `nums[0]` bắt buộc; các đoạn còn lại tương ứng với `k - 1` chỉ số bắt đầu tăng dần trong `1..n-1`.
+- **Dịch ràng buộc:** "đoạn thứ hai và đoạn cuối cách nhau ≤ `dist`" nghĩa là cả `k - 1` chỉ số nằm gọn trong một **cửa sổ** dài `dist + 1`. Ngược lại, bất kỳ `k - 1` chỉ số nào trong một cửa sổ như vậy đều hợp lệ.
+- Bài toán thành: trượt cửa sổ `[s, s + dist]` trên `1..n-1`, với mỗi cửa sổ tính **tổng `k - 1` giá trị nhỏ nhất**, lấy min.
+- **Ngây thơ:** mỗi cửa sổ sắp xếp lại, O(n · dist log dist), quá chậm khi `n = 10^5`.
+- **Cần cấu trúc dữ liệu:** mỗi bước trượt chỉ có một phần tử ra, một phần tử vào. Ta cần thêm, xóa, và hỏi "tổng `t` phần tử nhỏ nhất" đều trong O(log n).
+  - Cách phổ biến: hai tập có thứ tự (một tập giữ `k - 1` phần tử nhỏ nhất kèm tổng, một tập giữ phần còn lại) và cân bằng sau mỗi bước.
+  - Cách ở đây, dễ viết như nhau trong cả bốn ngôn ngữ: **nén tọa độ + hai cây Fenwick**. Sắp các chỉ số theo `(giá trị, chỉ số)` để mỗi phần tử có hạng riêng. Một cây đếm số phần tử có mặt, một cây cộng giá trị. Đi xuống cây Fenwick theo lũy thừa của 2 tìm được phần tử thứ `t` và tổng các phần tử trước nó.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định.
+- Cây Fenwick (Binary Indexed Tree): cập nhật điểm, tổng tiền tố, và tìm phần tử thứ `k` bằng cách đi xuống theo bit.
+- Nén tọa độ (đổi giá trị thành hạng).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 3, 2, 6, 4, 2]`, `k = 3`, `dist = 3`: cần 2 giá trị nhỏ nhất trong mỗi cửa sổ 4 chỉ số trên `1..5`.
+
+```mermaid
+flowchart LR
+    W1["Cửa sổ 1..4: [3,2,6,4]<br/>2 nhỏ nhất: 2 + 3 = 5"] --> W2["Cửa sổ 2..5: [2,6,4,2]<br/>2 nhỏ nhất: 2 + 2 = 4"]
+    W2 --> R(["1 + min(5, 4) = 5"])
+```
+
+Một bước trượt và truy vấn:
+
+```mermaid
+flowchart TD
+    A["Cửa sổ [s, s+dist] trong Fenwick"] --> B["Xóa hạng của s - 1<br/>Thêm hạng của s + dist"]
+    B --> C["Đi xuống cây: pos = 0, step = lũy thừa 2 lớn nhất"]
+    C --> D{"cnt[pos+step] nhỏ hơn t?"}
+    D -- "Có" --> E["pos += step, t -= cnt, acc += tot"]
+    D -- "Không" --> F["Giữ pos"]
+    E --> G{"step = step / 2 còn dương?"}
+    F --> G
+    G -- "Có" --> D
+    G -- "Không" --> H(["Tổng = acc + giá trị hạng pos+1"])
+```
+
+Vì các hạng là duy nhất, khi dừng thì phần tử thứ `t` chính là hạng `pos + 1`, còn `acc` là tổng của `t - 1` phần tử nhỏ hơn nó.
+
+### Các bước giải
+
+1. Sắp chỉ số `1..n-1` theo `(nums[i], i)`, gán hạng `1..n-1`.
+2. Thêm các chỉ số `1..dist+1` vào hai cây Fenwick; truy vấn tổng `k - 1` nhỏ nhất.
+3. Với `s = 2, 3, ...` khi `s + dist ≤ n - 1`: xóa `s - 1`, thêm `s + dist`, truy vấn, cập nhật min.
+4. Trả về `nums[0] + min`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp và mỗi bước trượt O(log n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Dịch ràng buộc "điểm đầu và điểm cuối cách nhau ≤ d" thành **cửa sổ trượt** là bước quan trọng nhất.
+- "Tổng `t` phần tử nhỏ nhất trong cửa sổ" là bài thống kê thứ tự động; có thể giải bằng hai tập có thứ tự hoặc Fenwick trên hạng.
+- Phá thế hòa bằng chỉ số để mọi hạng khác nhau, tránh lỗi khi có giá trị trùng.
+- Tổng có thể tới cỡ 10^14: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [480. Sliding Window Median](#p0480): cửa sổ trượt với truy vấn thứ tự, kỹ thuật hai tập cân bằng.
+- [295. Find Median from Data Stream](15-thiet-ke-cau-truc-du-lieu.md#p0295): hai heap giữ nửa nhỏ và nửa lớn.
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315): cây Fenwick trên giá trị đã nén.
+- [2163. Minimum Difference in Sums After Removal of Elements](17-sap-xep-heap-chia-de-tri.md#p2163): duy trì tổng `n` phần tử nhỏ nhất (và lớn nhất) của tiền tố bằng heap.
+
+### Bài liên quan (cùng tag)
+
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue))
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p3086"></a>3086. Minimum Moves to Pick K Ones
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-pick-k-ones/) · [Lời giải 4 ngôn ngữ](../../hard/3086-minimum-moves-to-pick-k-ones/)
+
+### Bài toán hỏi gì
+
+Alice chọn một vị trí trong mảng nhị phân và đứng yên ở đó; nếu vị trí ấy có số 1 thì nhặt miễn phí. Mỗi bước, hoặc biến một ô 0 (không phải chỗ Alice đứng) thành 1, tối đa `maxChanges` lần, hoặc đẩy một số 1 sang ô 0 kề bên, và số 1 bị đẩy vào đúng chỗ Alice thì được nhặt. Tìm số bước ít nhất để nhặt đủ `k` số 1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng trạng thái cả mảng với BFS: số trạng thái mũ, chỉ dùng được để kiểm tra trên mảng rất nhỏ.
+- **Định giá từng số 1 nhặt được** khi Alice đứng ở `a`:
+  - số 1 ngay dưới chân: **0** bước;
+  - số 1 thật cách `d` ô: đẩy dần vào, **d** bước;
+  - số 1 tạo ra: tạo ngay cạnh Alice rồi đẩy vào, **2** bước.
+- So sánh: số 1 thật ở khoảng cách 0 hoặc 1 rẻ hơn tạo mới; tạo mới (2) không bao giờ tệ hơn số 1 thật ở khoảng cách từ 2 trở lên. Từ đó chỉ còn hai trường hợp.
+- **Trường hợp 1, đủ số 1 rẻ:** gọi `near` là độ dài đoạn số 1 liên tiếp dài nhất, chặn ở 3 và ở `k`. Đứng giữa một đoạn như vậy, ta lấy `near` số 1 với chi phí `near - 1` (0 + 1 + 1). Nếu `near + maxChanges ≥ k`, phần còn lại lấy bằng tạo mới: đáp án `max(near - 1, 0) + 2(k - near)`.
+- **Trường hợp 2, không đủ:** dùng hết `maxChanges` lần tạo mới (mỗi lần 2 bước, không bao giờ tệ hơn số 1 xa). Còn `need = k - maxChanges` số 1 thật phải kéo về với chi phí bằng khoảng cách. Đây chính là bài "gom `need` điểm về một chỗ": tập tốt nhất là `need` số 1 **liên tiếp** trong danh sách vị trí, và chỗ đứng tốt nhất là **trung vị** của chúng. Với tổng tiền tố, chi phí mỗi cửa sổ tính trong O(1).
+- Một cái bẫy dễ mắc: lấy `near` là số số 1 trong một cửa sổ 3 ô bất kỳ. Với `1 0 1`, hai số 1 đều cách tâm 1 ô, tốn 2 bước chứ không phải 1; phải dùng **đoạn liên tiếp**.
+
+### Kiến thức cần có trước
+
+- Tổng khoảng cách tới một điểm nhỏ nhất khi điểm đó là trung vị ([462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462)).
+- Tổng tiền tố để tính tổng khoảng cách trong một cửa sổ.
+- Cửa sổ trượt độ dài cố định.
+- Lập luận tham lam bằng cách so sánh "giá" của từng nguồn.
+
+### Ý tưởng và sơ đồ
+
+Cây quyết định:
+
+```mermaid
+flowchart TD
+    A["near = đoạn 1 liên tiếp dài nhất<br/>chặn ở 3 và k"] --> Q{"near + maxChanges không nhỏ hơn k?"}
+    Q -- "Có" --> C1(["max(near - 1, 0) + 2 · (k - near)"])
+    Q -- "Không" --> B["need = k - maxChanges<br/>dùng hết lượt tạo mới"]
+    B --> W["Trượt cửa sổ need số 1 liên tiếp<br/>Alice đứng ở trung vị"]
+    W --> C2(["min chi phí cửa sổ + 2 · maxChanges"])
+```
+
+Chi phí một cửa sổ, với `pos` là vị trí các số 1, `mid` là trung vị và `pre` là tổng tiền tố của `pos`:
+
+```mermaid
+flowchart LR
+    L["Nửa trái<br/>pos[mid] · (mid - l) - (pre[mid] - pre[l])"] --> T(["Chi phí cửa sổ"])
+    R["Nửa phải<br/>(pre[r+1] - pre[mid+1]) - pos[mid] · (r - mid)"] --> T
+```
+
+Ví dụ `nums = [1,1,0,0,0,1,1,0,0,1]`, `k = 3`, `maxChanges = 1`: `near = 2`, `2 + 1 ≥ 3`, đáp án `1 + 2 = 3`.
+
+### Các bước giải
+
+1. Tính `near` từ đoạn số 1 liên tiếp dài nhất (chặn 3, chặn `k`).
+2. Nếu `near + maxChanges ≥ k`, trả về `max(near - 1, 0) + 2(k - near)`.
+3. Ngược lại, lập danh sách vị trí số 1 và tổng tiền tố; với mỗi cửa sổ `need` vị trí liên tiếp, tính tổng khoảng cách tới trung vị.
+4. Trả về chi phí nhỏ nhất cộng `2 · maxChanges`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho danh sách vị trí và tổng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- Với bài nhiều loại thao tác, hãy quy mọi thứ về **giá của mỗi đơn vị kết quả** rồi so sánh các nguồn.
+- "Gom các điểm về một chỗ với tổng khoảng cách nhỏ nhất" luôn gợi đến trung vị và cửa sổ liên tiếp trên danh sách vị trí đã sắp xếp.
+- Kiểm tra công thức tham lam bằng BFS vét cạn trên mảng nhỏ trước khi tin nó; chính cách đó lộ ra cái bẫy `1 0 1`.
+- Kết quả có thể tới khoảng 2.5 · 10^9: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): nền tảng "trung vị tối thiểu hóa tổng khoảng cách".
+- [1703. Minimum Adjacent Swaps for K Consecutive Ones](#p1703): cửa sổ trên vị trí số 1, trung vị và tổng tiền tố.
+- [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448): trung vị có trọng số.
+
+### Bài liên quan (cùng tag)
+
+- [1703. Minimum Adjacent Swaps for K Consecutive Ones](#p1703) (Array, Greedy, Prefix Sum, Sliding Window)
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Greedy, Prefix Sum, Sliding Window)
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Greedy, Prefix Sum, Sliding Window)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Greedy, Prefix Sum, Sliding Window)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
+
+---
+
+## <a id="p3095"></a>3095. Shortest Subarray With OR at Least K I
+
+**Độ khó:** Dễ · **Tag:** Array, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-i/) · [Lời giải 4 ngôn ngữ](../../easy/3095-shortest-subarray-with-or-at-least-k-i/)
+
+### Bài toán hỏi gì
+
+Tìm độ dài của mảng con khác rỗng ngắn nhất có phép OR từng bit của các phần tử đạt ít nhất `k`; nếu không có thì trả về `-1`.
+
+### Cách nghĩ
+
+- Mảng chỉ có tối đa 50 phần tử, nên thử mọi điểm bắt đầu là đủ nhanh.
+- **Quan sát quan trọng:** khi kéo dài mảng con sang phải, OR chỉ có thể **bật thêm bit**, không bao giờ tắt bit nào. Vậy OR **không giảm**.
+- Hệ quả: với một điểm bắt đầu cố định, điểm kết thúc **đầu tiên** làm OR đạt `k` cho mảng con ngắn nhất từ điểm đó. Đi tiếp chỉ làm dài thêm, nên dừng ngay.
+- Thêm một cắt tỉa nhỏ: không cần xét độ dài không ngắn hơn đáp án hiện có.
+- Tính đơn điệu này cũng là chìa khóa cho phiên bản lớn [3097. Shortest Subarray With OR at Least K II](#p3097), nơi ta dùng cửa sổ trượt.
+
+### Kiến thức cần có trước
+
+- Phép OR từng bit và tính chất "chỉ bật thêm bit".
+- Hai vòng lặp liệt kê mảng con.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 1, 8]`, `k = 10`:
+
+```mermaid
+flowchart LR
+    I0["Bắt đầu ở 0<br/>2 → 2|1 = 3 → 3|8 = 11<br/>đạt ở độ dài 3"] --> I1["Bắt đầu ở 1<br/>chỉ xét độ dài nhỏ hơn 3:<br/>1 → 1|8 = 9, chưa đạt"]
+    I1 --> I2["Bắt đầu ở 2<br/>8, chưa đạt"]
+    I2 --> R(["Đáp án 3"])
+```
+
+### Các bước giải
+
+1. Đặt `best = n + 1`.
+2. Với mỗi `i`, cộng dồn OR từ `j = i` trở đi, chỉ khi `j - i + 1 < best`.
+3. Gặp `j` đầu tiên có OR ≥ `k` thì gán `best = j - i + 1` và dừng vòng trong.
+4. Trả về `best` nếu `best ≤ n`, ngược lại `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²), với n ≤ 50 là rất nhỏ.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- OR (và AND) trên mảng con là **đơn điệu** theo độ dài: OR không giảm, AND không tăng. Đây là tín hiệu để nghĩ tới cửa sổ trượt hoặc dừng sớm.
+- `k = 0` luôn thỏa ngay với một phần tử, đáp án là 1.
+- Với giới hạn nhỏ, lời giải vét cạn có cắt tỉa là lựa chọn đúng; giữ thuật toán tinh vi cho bản lớn.
+
+### Bài nâng cao gợi ý
+
+- [3097. Shortest Subarray With OR at Least K II](#p3097): cùng bài với n tới 2·10^5, cần cửa sổ trượt có đếm bit.
+- [898. Bitwise ORs of Subarrays](05-toan-va-bit.md#p0898): tập các giá trị OR của mảng con kết thúc tại mỗi vị trí có không quá 32 phần tử.
+- [209. Minimum Size Subarray Sum](#p0209): mẫu "mảng con ngắn nhất đạt ngưỡng" với tổng thay cho OR.
+
+### Bài liên quan (cùng tag)
+
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Bit Manipulation, Sliding Window)
+- [2401. Longest Nice Subarray](#p2401) (Array, Bit Manipulation, Sliding Window)
+- [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411) (Array, Bit Manipulation, Sliding Window)
+- [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Sliding Window)
+- [2935. Maximum Strong Pair XOR II](16-cay-tien-to-trie.md#p2935) (Array, Bit Manipulation, Sliding Window)
+- [3097. Shortest Subarray With OR at Least K II](#p3097) (Array, Bit Manipulation, Sliding Window)
+
+---
+
+## <a id="p3097"></a>3097. Shortest Subarray With OR at Least K II
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3097-shortest-subarray-with-or-at-least-k-ii/)
+
+### Bài toán hỏi gì
+
+Giống bài [3095. Shortest Subarray With OR at Least K I](#p3095): tìm mảng con ngắn nhất có OR từng bit ít nhất `k`, hoặc `-1`. Nhưng giờ mảng dài tới 2·10^5 phần tử, nên cách thử mọi điểm bắt đầu không còn dùng được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** O(n²) như bản I, quá chậm.
+- **Tính đơn điệu:** mở rộng cửa sổ thì OR không giảm, thu hẹp thì OR không tăng. Đây đúng là điều kiện để dùng **cửa sổ trượt**: đẩy đầu phải tới khi đạt ngưỡng, rồi co đầu trái càng nhiều càng tốt.
+- **Trở ngại:** phép OR **không đảo ngược được**. Biết `OR(cửa sổ)` và phần tử bị bỏ ra, ta không suy ra được OR mới, vì một bit có thể còn được bật bởi phần tử khác.
+- **Gỡ nút:** thay vì giữ một số OR, giữ **bộ đếm cho từng bit**: `cnt[b]` là số phần tử trong cửa sổ có bit `b`. Thêm phần tử thì tăng đếm, bỏ phần tử thì giảm đếm; bit `b` chỉ biến mất khỏi OR khi `cnt[b]` về 0. Nói cách khác, ta biến OR thành 31 phép **cộng**, mà phép cộng thì đảo ngược được.
+- Mỗi phần tử vào và ra cửa sổ đúng một lần, mỗi lần tốn 31 thao tác bit.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt hai con trỏ với điều kiện đơn điệu, ví dụ [209. Minimum Size Subarray Sum](#p0209).
+- Tách số thành các bit: `(x >> b) & 1`.
+- Bản dễ [3095. Shortest Subarray With OR at Least K I](#p3095).
+
+### Ý tưởng và sơ đồ
+
+Vì sao cần bộ đếm bit: cửa sổ `[3, 1]` có OR = 3 (nhị phân `11`). Bỏ số 3 ra thì bit 0 **vẫn còn** nhờ số 1, chỉ bit 1 tắt.
+
+```mermaid
+flowchart LR
+    W["Cửa sổ [3, 1]<br/>cnt bit0 = 2, cnt bit1 = 1<br/>OR = 3"] -- "bỏ 3 ra" --> W2["Cửa sổ [1]<br/>cnt bit0 = 1, cnt bit1 = 0<br/>OR = 1"]
+```
+
+Vòng lặp cửa sổ trượt:
+
+```mermaid
+flowchart TD
+    R["Đưa nums[right] vào:<br/>tăng cnt, cur |= nums[right]"] --> Q{"left ≤ right và cur ≥ k?"}
+    Q -- "Có" --> U["best = min(best, right - left + 1)"]
+    U --> D["Bỏ nums[left]: giảm cnt,<br/>tắt bit nào có cnt về 0<br/>left = left + 1"]
+    D --> Q
+    Q -- "Không" --> N["right = right + 1"] --> R
+```
+
+### Các bước giải
+
+1. Khởi tạo `cnt[0..30] = 0`, `cur = 0`, `left = 0`, `best = n + 1`.
+2. Với mỗi `right`: tăng `cnt` cho các bit của `nums[right]`, gộp vào `cur`.
+3. Trong khi `left ≤ right` và `cur ≥ k`: cập nhật `best`, giảm `cnt` cho các bit của `nums[left]` (bit nào về 0 thì xóa khỏi `cur`), tăng `left`.
+4. Trả về `best` nếu tìm được, ngược lại `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(31·n), mỗi phần tử vào ra một lần.
+- **Bộ nhớ:** O(31) cho bộ đếm bit.
+
+### Sau bài này bạn nên biết
+
+- Phép gộp **không đảo được** (OR, AND, max, gcd) vẫn dùng được cửa sổ trượt nếu ta giữ **thông tin đủ để hoàn tác**: đếm bit cho OR/AND, multiset hoặc hàng đợi đơn điệu cho max.
+- Với `k = 0`, cửa sổ một phần tử đã thỏa, đáp án 1; vòng `while` xử lý tự nhiên trường hợp này.
+- Giá trị tới 10^9 nên cần 30 bit; dùng 31 cho an toàn.
+
+### Bài nâng cao gợi ý
+
+- [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411): với mỗi điểm bắt đầu, mảng con ngắn nhất đạt OR lớn nhất, theo dõi vị trí gần nhất của từng bit.
+- [898. Bitwise ORs of Subarrays](05-toan-va-bit.md#p0898): mỗi vị trí chỉ có tối đa khoảng 30 giá trị OR khác nhau cho các mảng con kết thúc tại đó.
+- [209. Minimum Size Subarray Sum](#p0209): khuôn mẫu cửa sổ trượt "ngắn nhất đạt ngưỡng" gốc.
+
+### Bài liên quan (cùng tag)
+
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Bit Manipulation, Sliding Window)
+- [2401. Longest Nice Subarray](#p2401) (Array, Bit Manipulation, Sliding Window)
+- [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411) (Array, Bit Manipulation, Sliding Window)
+- [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932) (Array, Bit Manipulation, Sliding Window)
+- [2935. Maximum Strong Pair XOR II](16-cay-tien-to-trie.md#p2935) (Array, Bit Manipulation, Sliding Window)
+- [3095. Shortest Subarray With OR at Least K I](#p3095) (Array, Bit Manipulation, Sliding Window)
+
+---
+
+## <a id="p3134"></a>3134. Find the Median of the Uniqueness Array
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-median-of-the-uniqueness-array/) · [Lời giải 4 ngôn ngữ](../../hard/3134-find-the-median-of-the-uniqueness-array/)
+
+### Bài toán hỏi gì
+
+Với mỗi mảng con của `nums`, đếm số giá trị phân biệt trong nó. Gom tất cả các con số đó, sắp xếp tăng dần, rồi trả về trung vị (nếu số phần tử chẵn thì lấy phần tử giữa nhỏ hơn).
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê n(n+1)/2 mảng con, đếm phân biệt, sắp xếp. Với n = 10^5 có khoảng 5·10^9 mảng con, không thể.
+- **Đổi câu hỏi:** thay vì liệt kê, hãy hỏi *"có bao nhiêu mảng con có **không quá k** giá trị phân biệt?"*. Đây là bài cửa sổ trượt kinh điển, trả lời trong O(n).
+- **Tính đơn điệu:** số đó tăng theo `k`. Trung vị là phần tử thứ `need = (total + 1) / 2` trong dãy đã sắp xếp, nên nó chính là **`k` nhỏ nhất** sao cho số mảng con có không quá `k` giá trị phân biệt đạt ít nhất `need`.
+- "Tìm giá trị nhỏ nhất thỏa một điều kiện đơn điệu" là dấu hiệu của **tìm kiếm nhị phân trên đáp án**. Mỗi bước tìm kiếm gọi hàm đếm O(n), tổng O(n log n).
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt với bảng băm đếm tần suất: [3. Longest Substring Without Repeating Characters](#p0003).
+- Tìm kiếm nhị phân trên đáp án.
+- Đếm mảng con theo đầu phải: với mỗi `right`, có `right - left + 1` mảng con kết thúc tại đó.
+
+### Ý tưởng và sơ đồ
+
+Khung tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    S["lo = 1, hi = số giá trị phân biệt"] --> Q{"lo < hi?"}
+    Q -- "Không" --> R(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2<br/>c = atMost(mid)"]
+    M --> C{"c >= need?"}
+    C -- "Có" --> H["hi = mid"]
+    C -- "Không" --> L["lo = mid + 1"]
+    H --> Q
+    L --> Q
+```
+
+Hàm `atMost(k)`: mở rộng cửa sổ sang phải; khi số giá trị phân biệt vượt `k`, thu hẹp bên trái; mỗi vị trí phải đóng góp độ dài cửa sổ.
+
+```mermaid
+flowchart LR
+    A["Thêm nums[right]<br/>vào bảng đếm"] --> B{"Số khóa > k?"}
+    B -- "Có" --> C["Giảm nums[left],<br/>xóa nếu về 0, left++"]
+    C --> B
+    B -- "Không" --> D["res += right - left + 1"]
+```
+
+Ví dụ `[3, 4, 3, 4, 5]`: có 15 mảng con, `need = 8`. `atMost(1) = 5` (chỉ các mảng con một phần tử), chưa đủ 8. `atMost(2) = 12`, đủ. Vậy trung vị là 2.
+
+### Các bước giải
+
+1. `total = n(n+1)/2`, `need = (total + 1) / 2`.
+2. Viết `atMost(k)` bằng cửa sổ trượt với bảng băm đếm.
+3. Tìm kiếm nhị phân `k` trong `[1, số giá trị phân biệt]`, tìm `k` nhỏ nhất có `atMost(k) >= need`.
+4. Trả về `k` đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): O(log n) lần gọi `atMost`, mỗi lần O(n) (mỗi phần tử vào và ra cửa sổ một lần).
+- **Bộ nhớ:** O(n) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Muốn tìm **phần tử thứ k** của một tập khổng lồ không liệt kê được, hãy đếm "có bao nhiêu phần tử ≤ v" rồi tìm kiếm nhị phân theo `v`.
+- Mẫu "đếm mảng con có không quá k giá trị phân biệt" là nền của nhiều bài; "đúng k" = `atMost(k) - atMost(k-1)`.
+- Tổng số mảng con tới khoảng 5·10^9, vượt 32 bit: dùng `long` trong C#.
+- Chú ý định nghĩa trung vị của đề: chọn phần tử giữa **nhỏ hơn**, tức hạng `(total + 1) / 2` tính từ 1.
+
+### Bài nâng cao gợi ý
+
+- [992. Subarrays with K Different Integers](#p0992): đếm mảng con có đúng k giá trị phân biệt bằng hiệu hai lần `atMost`.
+- [719. Find K-th Smallest Pair Distance](02-hai-con-tro.md#p0719): tìm kiếm nhị phân trên đáp án kết hợp đếm bằng hai con trỏ.
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): cùng mẫu "đếm số phần tử ≤ v" để tìm phần tử thứ k.
+
+### Bài liên quan (cùng tag)
+
+- [1477. Find Two Non-overlapping Sub-arrays Each With Target Sum](10-quy-hoach-dong.md#p1477) (Array, Binary Search, Hash Table, Sliding Window)
+- [1658. Minimum Operations to Reduce X to Zero](#p1658) (Array, Binary Search, Hash Table, Sliding Window)
+- [2009. Minimum Number of Operations to Make Array Continuous](#p2009) (Array, Binary Search, Hash Table, Sliding Window)
+- [2831. Find the Longest Equal Subarray](#p2831) (Array, Binary Search, Hash Table, Sliding Window)
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Sliding Window)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+
+---
+
+## <a id="p3171"></a>3171. Find Subarray With Bitwise OR Closest to K
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Bit Manipulation, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-subarray-with-bitwise-or-closest-to-k/) · [Lời giải 4 ngôn ngữ](../../hard/3171-find-subarray-with-bitwise-or-closest-to-k/)
+
+### Bài toán hỏi gì
+
+Xét mọi mảng con liên tiếp khác rỗng, lấy phép OR theo bit của các phần tử trong đó. Tìm giá trị nhỏ nhất của `|k - OR|`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** có O(n²) mảng con; cố định đầu trái rồi kéo dài đầu phải, cập nhật OR dần là O(n²) tổng cộng. Với `n = 10^5` thì quá chậm.
+- **Quan sát then chốt:** cố định **đầu phải** `r` và kéo đầu trái sang trái. Phép OR chỉ có thể **thêm bit**, không bao giờ mất bit. Mỗi lần giá trị thay đổi thì có ít nhất một bit mới bật lên. Giá trị nhỏ hơn 2^30 nên có tối đa khoảng 31 giá trị OR **khác nhau** kết thúc tại `r`.
+- Vậy dù có `r + 1` mảng con kết thúc tại `r`, chúng chỉ sinh ra tối đa ~31 giá trị. Ta chỉ cần lưu danh sách các giá trị khác nhau đó.
+- **Chuyển từ `r - 1` sang `r`:** mọi mảng con kết thúc tại `r` hoặc là `[nums[r]]`, hoặc là một mảng con kết thúc tại `r - 1` nối thêm `nums[r]`. Nên danh sách mới = `nums[r]` cộng mỗi giá trị cũ OR với `nums[r]`. Danh sách luôn tăng dần (đầu trái càng xa, OR càng lớn), nên giá trị trùng nằm cạnh nhau và loại bỏ dễ dàng.
+- Các tag gợi ý tìm kiếm nhị phân hay cây phân đoạn, nhưng mẹo "tập OR khác nhau" vừa đơn giản vừa nhanh hơn.
+
+### Kiến thức cần có trước
+
+- Phép OR theo bit và tính chất đơn điệu: `a | b ≥ a`.
+- Duyệt mảng con theo đầu phải cố định.
+- Đếm số bit để chặn số trạng thái.
+
+### Ý tưởng và sơ đồ
+
+Lần theo `nums = [1, 2, 4, 5]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    A["r = 0, x = 1<br/>ors = [1]<br/>sai số 2"] --> B["r = 1, x = 2<br/>ors = [2, 3]<br/>3 khớp k: sai số 0"]
+    B --> C["r = 2, x = 4<br/>ors = [4, 6, 7]"]
+    C --> D["r = 3, x = 5<br/>ors = [5, 7]<br/>(bỏ các giá trị trùng)"]
+    D --> R(["Đáp án 0"])
+```
+
+Cách dựng danh sách mới từ danh sách cũ:
+
+```mermaid
+flowchart TD
+    S["Phần tử x tại r"] --> N["nxt = [x]"]
+    N --> L{"Còn giá trị v trong ors cũ?"}
+    L -- "Có" --> W["w = v OR x"]
+    W --> Q{"w khác phần tử cuối của nxt?"}
+    Q -- "Có" --> ADD["Thêm w vào nxt"] --> L
+    Q -- "Không" --> L
+    L -- "Hết" --> U["ors = nxt<br/>cập nhật best với từng giá trị"]
+```
+
+Vì mỗi danh sách có tối đa ~31 phần tử, mỗi bước chỉ tốn O(31).
+
+### Các bước giải
+
+1. `ors = []`, `best = ∞`.
+2. Với mỗi `x`: tạo `nxt = [x]`; với mỗi `v` trong `ors`, tính `w = v | x` và thêm vào `nxt` nếu khác phần tử cuối.
+3. Gán `ors = nxt`, cập nhật `best = min(best, |k - v|)` cho mọi `v` trong `ors`.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · log(max)), khoảng 31 giá trị cho mỗi chỉ số.
+- **Bộ nhớ:** O(log(max)) cho danh sách hiện tại.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"tập giá trị khác nhau của các mảng con kết thúc tại r"** áp dụng cho mọi phép đơn điệu theo bit: OR (chỉ thêm bit), AND (chỉ mất bit), cả GCD (mỗi lần đổi ít nhất chia đôi).
+- Số giá trị khác nhau bị chặn bởi số bit, không bởi độ dài mảng: đây là cách biến O(n²) thành O(n log V).
+- Một biến thể khác là cập nhật tại chỗ: đi ngược từ `r - 1` và dừng khi `nums[j] | x == nums[j]`, vì từ đó trở về trước không còn gì thay đổi.
+
+### Bài nâng cao gợi ý
+
+- [898. Bitwise ORs of Subarrays](05-toan-va-bit.md#p0898): đếm số giá trị OR khác nhau, đúng kỹ thuật này.
+- [1521. Find a Value of a Mysterious Function Closest to Target](05-toan-va-bit.md#p1521): cùng bài nhưng với AND, tính chất đơn điệu ngược lại.
+- [2411. Smallest Subarrays With Maximum Bitwise OR](05-toan-va-bit.md#p2411): theo dõi vị trí gần nhất của từng bit.
+- [3097. Shortest Subarray With OR at Least K II](#p3097): cửa sổ trượt với bộ đếm bit.
+
+### Bài liên quan (cùng tag)
+
+- [1521. Find a Value of a Mysterious Function Closest to Target](05-toan-va-bit.md#p1521) (Array, Binary Search, Bit Manipulation, Segment Tree)
+- [3117. Minimum Sum of Values by Dividing Array](10-quy-hoach-dong.md#p3117) (Array, Binary Search, Bit Manipulation, Segment Tree)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation)
+- [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Search, Segment Tree)
+- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Search, Segment Tree)

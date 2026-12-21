@@ -1,6 +1,6 @@
 # Hard problems
 
-519 solved. Back to the [main index](../README.md).
+557 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -523,3 +523,41 @@
 | 2977 | [Minimum Cost to Convert String II](2977-minimum-cost-to-convert-string-ii/solution.md) | Hard | Array, String, Dynamic Programming, Graph Theory, Trie, Shortest Path | Trie ids + Floyd-Warshall + prefix DP |
 | 2983 | [Palindrome Rearrangement Queries](2983-palindrome-rearrangement-queries/solution.md) | Hard | Array, Hash Table, String, Prefix Sum | Prefix letter counts with interval case analysis |
 | 2999 | [Count the Number of Powerful Integers](2999-count-the-number-of-powerful-integers/solution.md) | Hard | Math, String, Dynamic Programming | Digit counting over the free prefix |
+| 3003 | [Maximize the Number of Partitions After Operations](3003-maximize-the-number-of-partitions-after-operations/solution.md) | Hard | String, Dynamic Programming, Bit Manipulation, Bitmask | Prefix simulation plus suffix partition counts |
+| 3008 | [Find Beautiful Indices in the Given Array II](3008-find-beautiful-indices-in-the-given-array-ii/solution.md) | Hard | Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm | KMP matching plus two pointers |
+| 3013 | [Divide an Array Into Subarrays With Minimum Cost II](3013-divide-an-array-into-subarrays-with-minimum-cost-ii/solution.md) | Hard | Array, Hash Table, Sliding Window, Heap (Priority Queue) | Sliding window with Fenwick-tree order statistics |
+| 3017 | [Count the Number of Houses at a Certain Distance II](3017-count-the-number-of-houses-at-a-certain-distance-ii/solution.md) | Hard | Graph Theory, Prefix Sum | Distance intervals per source on a cycle with tails, difference array |
+| 3022 | [Minimize OR of Remaining Elements Using Operations](3022-minimize-or-of-remaining-elements-using-operations/solution.md) | Hard | Array, Greedy, Bit Manipulation | Bit-by-bit greedy from the top bit with a greedy grouping check |
+| 3027 | [Find the Number of Ways to Place People II](3027-find-the-number-of-ways-to-place-people-ii/solution.md) | Hard | Array, Math, Geometry, Sorting, Enumeration | Sort by x then y descending, scan right keeping the highest y below |
+| 3031 | [Minimum Time to Revert Word to Initial State II](3031-minimum-time-to-revert-word-to-initial-state-ii/solution.md) | Hard | String, Rolling Hash, String Matching, Hash Function | Z-function on suffixes at multiples of k |
+| 3036 | [Number of Subarrays That Match a Pattern II](3036-number-of-subarrays-that-match-a-pattern-ii/solution.md) | Hard | Array, Rolling Hash, String Matching, Hash Function | KMP over the sign sequence |
+| 3041 | [Maximize Consecutive Elements in an Array After Modification](3041-maximize-consecutive-elements-in-an-array-after-modification/solution.md) | Hard | Array, Dynamic Programming, Sorting | Sort, then DP on the value a run ends at |
+| 3045 | [Count Prefix and Suffix Pairs II](3045-count-prefix-and-suffix-pairs-ii/solution.md) | Hard | Array, String, Trie, Rolling Hash, String Matching, Hash Function, Z Algorithm | Trie over (prefix char, suffix char) pairs |
+| 3049 | [Earliest Second to Mark Indices II](3049-earliest-second-to-mark-indices-ii/solution.md) | Hard | Array, Binary Search, Greedy, Heap (Priority Queue) | Binary search on the answer, backward greedy with a min-heap |
+| 3068 | [Find the Maximum Sum of Node Values](3068-find-the-maximum-sum-of-node-values/solution.md) | Hard | Array, Dynamic Programming, Greedy, Bit Manipulation, Tree, Sorting | Greedy XOR with parity fix-up |
+| 3072 | [Distribute Elements Into Two Arrays II](3072-distribute-elements-into-two-arrays-ii/solution.md) | Hard | Array, Binary Indexed Tree, Segment Tree, Simulation | Simulation with Fenwick trees over compressed values |
+| 3077 | [Maximum Strength of K Disjoint Subarrays](3077-maximum-strength-of-k-disjoint-subarrays/solution.md) | Hard | Array, Dynamic Programming, Prefix Sum | DP over subarray count with open/closed states |
+| 3082 | [Find the Sum of the Power of All Subsequences](3082-find-the-sum-of-the-power-of-all-subsequences/solution.md) | Hard | Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack | 0/1 knapsack counting with doubling |
+| 3086 | [Minimum Moves to Pick K Ones](3086-minimum-moves-to-pick-k-ones/solution.md) | Hard | Array, Greedy, Sliding Window, Prefix Sum | Greedy cases plus sliding median window |
+| 3093 | [Longest Common Suffix Queries](3093-longest-common-suffix-queries/solution.md) | Hard | Array, String, Trie | Trie of reversed words storing the best index per node |
+| 3098 | [Find the Sum of Subsequence Powers](3098-find-the-sum-of-subsequence-powers/solution.md) | Hard | Array, Dynamic Programming, Sorting | Count subsequences with every gap at least d, then take differences |
+| 3102 | [Minimize Manhattan Distances](3102-minimize-manhattan-distances/solution.md) | Hard | Array, Math, Geometry, Sorting, Ordered Set | Rotate to x+y and x-y, try removing each extreme point |
+| 3108 | [Minimum Cost Walk in Weighted Graph](3108-minimum-cost-walk-in-weighted-graph/solution.md) | Hard | Array, Bit Manipulation, Union-Find, Graph Theory | Union-Find with AND of all weights per component |
+| 3113 | [Find the Number of Subarrays Where Boundary Elements Are Maximum](3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum/solution.md) | Hard | Array, Binary Search, Stack, Monotonic Stack | Monotonic decreasing stack with counts of equal values |
+| 3116 | [Kth Smallest Amount With Single Denomination Combination](3116-kth-smallest-amount-with-single-denomination-combination/solution.md) | Hard | Array, Math, Binary Search, Bit Manipulation, Combinatorics, Number Theory | Binary search on the answer with inclusion-exclusion over subset LCMs |
+| 3117 | [Minimum Sum of Values by Dividing Array](3117-minimum-sum-of-values-by-dividing-array/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Bit Manipulation, Segment Tree, Queue | Forward DP over (piece index, running AND) with few distinct ANDs |
+| 3123 | [Find Edges in Shortest Paths](3123-find-edges-in-shortest-paths/solution.md) | Hard | Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path | Dijkstra from both ends |
+| 3130 | [Find All Possible Stable Binary Arrays II](3130-find-all-possible-stable-binary-arrays-ii/solution.md) | Hard | Dynamic Programming, Prefix Sum | DP on counts with a run-length subtraction |
+| 3134 | [Find the Median of the Uniqueness Array](3134-find-the-median-of-the-uniqueness-array/solution.md) | Hard | Array, Hash Table, Binary Search, Sliding Window | Binary search on the answer with a sliding-window count |
+| 3139 | [Minimum Cost to Equalize Array](3139-minimum-cost-to-equalize-array/solution.md) | Hard | Array, Greedy, Enumeration | Enumerate the final value, pair increments greedily |
+| 3145 | [Find Products of Elements of Big Array](3145-find-products-of-elements-of-big-array/solution.md) | Hard | Array, Binary Search, Bit Manipulation | Binary search on per-bit counts, product as a power of two |
+| 3149 | [Find the Minimum Cost Array Permutation](3149-find-the-minimum-cost-array-permutation/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Bitmask | Bitmask DP over a cycle fixed at 0, greedy reconstruction |
+| 3154 | [Find Number of Ways to Reach the K-th Stair](3154-find-number-of-ways-to-reach-the-k-th-stair/solution.md) | Hard | Math, Dynamic Programming, Bit Manipulation, Memoization, Combinatorics | Combinatorics: binomial count of down-step placements |
+| 3161 | [Block Placement Queries](3161-block-placement-queries/solution.md) | Hard | Array, Binary Search, Binary Indexed Tree, Segment Tree, Ordered Set | Offline reverse with max segment tree and union-find |
+| 3165 | [Maximum Sum of Subsequence With Non-adjacent Elements](3165-maximum-sum-of-subsequence-with-non-adjacent-elements/solution.md) | Hard | Array, Divide and Conquer, Dynamic Programming, Segment Tree | Segment tree with endpoint-state DP |
+| 3171 | [Find Subarray With Bitwise OR Closest to K](3171-find-subarray-with-bitwise-or-closest-to-k/solution.md) | Hard | Array, Binary Search, Bit Manipulation, Segment Tree | Distinct OR values of subarrays ending at each index |
+| 3177 | [Find the Maximum Length of a Good Subsequence II](3177-find-the-maximum-length-of-a-good-subsequence-ii/solution.md) | Hard | Array, Hash Table, Dynamic Programming | DP by last value and change count, with a running best per count |
+| 3181 | [Maximum Total Reward Using Operations II](3181-maximum-total-reward-using-operations-ii/solution.md) | Hard | Array, Dynamic Programming, Bit Manipulation, Sorting | Sort, then bitset subset-sum restricted to totals below each value |
+| 3187 | [Peaks in Array](3187-peaks-in-array/solution.md) | Hard | Array, Binary Indexed Tree, Segment Tree | Fenwick tree over peak flags |
+| 3193 | [Count the Number of Inversions](3193-count-the-number-of-inversions/solution.md) | Hard | Array, Dynamic Programming | Prefix-by-prefix inversion DP with prefix sums |
+| 3197 | [Find the Minimum Area to Cover All Ones II](3197-find-the-minimum-area-to-cover-all-ones-ii/solution.md) | Hard | Array, Matrix, Enumeration | Enumerate the six guillotine splits, bounding box per part |

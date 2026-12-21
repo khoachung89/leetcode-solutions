@@ -57,6 +57,9 @@ flowchart TD
 | 2261 | [K Divisible Elements Subarrays](#p2261) | Trung bình | Trie of subarrays: count new nodes while extending each start |
 | 2416 | [Sum of Prefix Scores of Strings](#p2416) | Khó | Trie with a pass-through counter on every node |
 | 2935 | [Maximum Strong Pair XOR II](#p2935) | Khó | Sorted sliding window with a binary trie that supports deletion |
+| 3042 | [Count Prefix and Suffix Pairs I](#p3042) | Dễ | Check every pair |
+| 3045 | [Count Prefix and Suffix Pairs II](#p3045) | Khó | Trie over (prefix char, suffix char) pairs |
+| 3093 | [Longest Common Suffix Queries](#p3093) | Khó | Trie of reversed words storing the best index per node |
 
 ---
 
@@ -1863,10 +1866,10 @@ flowchart TD
 
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, Hash Table, Trie)
 - [1948. Delete Duplicate Folders in System](#p1948) (Array, Hash Function, Hash Table, Trie)
+- [3042. Count Prefix and Suffix Pairs I](#p3042) (Array, Hash Function, Rolling Hash, Trie)
+- [3045. Count Prefix and Suffix Pairs II](#p3045) (Array, Hash Function, Rolling Hash, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
-- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Function, Hash Table, Rolling Hash)
-- [421. Maximum XOR of Two Numbers in an Array](#p0421) (Array, Hash Table, Trie)
 
 ---
 
@@ -2034,3 +2037,246 @@ Mảng `[1, 2, 3, 4, 5]`: khi `y = 4`, cửa sổ là `{2, 3, 4}` (vì `1 < 4/2`
 - [1938. Maximum Genetic Difference Query](#p1938) (Array, Bit Manipulation, Hash Table, Trie)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, Trie)
+
+---
+
+## <a id="p3042"></a>3042. Count Prefix and Suffix Pairs I
+
+**Độ khó:** Dễ · **Tag:** Array, String, Trie, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-i/) · [Lời giải 4 ngôn ngữ](../../easy/3042-count-prefix-and-suffix-pairs-i/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ, đếm số cặp chỉ số `i < j` mà `words[i]` vừa là **tiền tố** vừa là **hậu tố** của `words[j]`.
+
+### Cách nghĩ
+
+- Ràng buộc rất nhỏ (tối đa 50 từ, mỗi từ tối đa 10 ký tự), nên cách thẳng thắn nhất là thử mọi cặp và kiểm tra bằng hàm có sẵn `startsWith` / `endsWith`.
+- Tổng cộng khoảng 50 · 49 / 2 ≈ 1200 cặp, mỗi cặp tối đa 20 phép so ký tự: tức thì.
+- Điều đáng để ý: chỉ đếm cặp **có thứ tự** `i < j`. Từ ngắn đứng sau từ dài không được tính, và từ dài hơn không thể là tiền tố của từ ngắn hơn.
+- Khi danh sách lên tới 10^5 từ ([3045. Count Prefix and Suffix Pairs II](#p3045)), thử mọi cặp là O(n²), phải đổi sang trie. Học bài này trước để nắm rõ điều kiện.
+
+### Kiến thức cần có trước
+
+- Khái niệm tiền tố và hậu tố của chuỗi.
+- Hai vòng lặp lồng nhau trên các cặp `i < j`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words = ["a", "aba", "ababa", "aa"]`:
+
+```mermaid
+flowchart LR
+    P1["('a', 'aba'): có"] --> P2["('a', 'ababa'): có"] --> P3["('a', 'aa'): có"]
+    P3 --> P4["('aba', 'ababa'): có"] --> P5["('aba', 'aa'): không"] --> P6["('ababa', 'aa'): không"]
+    P6 --> R(["Tổng: 4"])
+```
+
+Kiểm tra một cặp:
+
+```mermaid
+flowchart TD
+    A["Cặp i nhỏ hơn j"] --> Q1{"words[j] bắt đầu bằng words[i]?"}
+    Q1 -- "Không" --> N(["bỏ qua"])
+    Q1 -- "Có" --> Q2{"words[j] kết thúc bằng words[i]?"}
+    Q2 -- "Không" --> N
+    Q2 -- "Có" --> Y(["count++"])
+```
+
+### Các bước giải
+
+1. Với mỗi `j` và mỗi `i < j`:
+2. Kiểm tra `words[j]` bắt đầu và kết thúc bằng `words[i]`.
+3. Nếu cả hai đều đúng, tăng bộ đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · L), với `L` là độ dài từ.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với ràng buộc nhỏ, brute force rõ ràng là lựa chọn đúng: ít lỗi, dễ kiểm chứng.
+- Trong C#, nên gọi `StartsWith` / `EndsWith` với `StringComparison.Ordinal` để so từng ký tự, tránh so theo văn hóa ngôn ngữ.
+- Một từ có thể vừa là tiền tố vừa là hậu tố mà hai lần xuất hiện **chồng lên nhau** (như `"aba"` trong `"ababa"`): không cần xử lý gì đặc biệt.
+
+### Bài nâng cao gợi ý
+
+- [3045. Count Prefix and Suffix Pairs II](#p3045): cùng đề với 10^5 từ, cần trie trên cặp ký tự.
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014): tiền tố chung dài nhất, bài nhập môn về tiền tố.
+- [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392): tiền tố đồng thời là hậu tố trong cùng một chuỗi.
+
+### Bài liên quan (cùng tag)
+
+- [3045. Count Prefix and Suffix Pairs II](#p3045) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
+- [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String, String Matching)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, String, Trie)
+- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, String Matching, Trie)
+- [1316. Distinct Echo Substrings](04-xu-ly-chuoi.md#p1316) (Hash Function, Rolling Hash, String, Trie)
+- [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392) (Hash Function, Rolling Hash, String, String Matching)
+
+---
+
+## <a id="p3045"></a>3045. Count Prefix and Suffix Pairs II
+
+**Độ khó:** Khó · **Tag:** Array, String, Trie, Rolling Hash, String Matching, Hash Function, Z Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3045-count-prefix-and-suffix-pairs-ii/)
+
+### Bài toán hỏi gì
+
+Giống [3042. Count Prefix and Suffix Pairs I](#p3042): đếm số cặp `i < j` mà `words[i]` vừa là tiền tố vừa là hậu tố của `words[j]`. Nhưng có tới 10^5 từ, tổng độ dài tới 5·10^5, nên không thể thử mọi cặp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp, O(n² · L), quá chậm.
+- **Chỉ tiền tố thì dễ:** đếm các từ trước đó là tiền tố của `w` là bài trie kinh điển: chèn các từ vào trie, khi đi theo đường của `w` thì cộng số từ kết thúc ở mỗi nút đi qua.
+- **Thêm điều kiện hậu tố thì sao?** Từ `p` dài `m` vừa là tiền tố vừa là hậu tố của `w` khi và chỉ khi với mọi `k < m`: `p[k] == w[k]` **và** `p[m-1-k] == w[len(w)-1-k]`.
+- **Ý tưởng then chốt: ghép cặp ký tự.** Mô tả mỗi từ bằng dãy cặp `(w[k], w[len-1-k])`, tức ký tự thứ `k` tính từ đầu đi kèm ký tự thứ `k` tính từ cuối. Khi đó `p` là tiền tố-hậu tố của `w` ⇔ dãy cặp của `p` là **tiền tố** của dãy cặp của `w`. Hai điều kiện gộp thành một điều kiện tiền tố duy nhất, và trie lại làm được.
+- Vì sao chiều "⇐" đúng? Nếu `m` cặp đầu trùng nhau thì thành phần thứ nhất cho `p` là tiền tố của `w`; thành phần thứ hai cho `p[m-1-k] == w[len-1-k]` với mọi `k`, tức `p` là hậu tố của `w`.
+- Các hướng khác cũng chạy được: Z-function để liệt kê độ dài là tiền tố-hậu tố của `w` rồi tra băm, hoặc rolling hash. Trie cặp ký tự gọn nhất và không có rủi ro va chạm băm.
+
+### Kiến thức cần có trước
+
+- Cấu trúc trie: chèn, đi theo đường, đếm số từ kết thúc ở nút.
+- Bài brute force [3042. Count Prefix and Suffix Pairs I](#p3042) để nắm điều kiện.
+- Mã hóa một cặp ký tự thành một khóa số (ví dụ `a · 26 + b`).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words = ["a", "aba", "ababa", "aa"]`. Dãy cặp: `"a"` → `(a,a)`; `"aba"` → `(a,a)(b,b)(a,a)`; `"ababa"` → `(a,a)(b,b)(a,a)(b,b)(a,a)`; `"aa"` → `(a,a)(a,a)`.
+
+```mermaid
+flowchart TD
+    R["gốc"] -- "(a,a)" --> N1["nút 1<br/>kết thúc: 'a'"]
+    N1 -- "(b,b)" --> N2["nút 2"]
+    N2 -- "(a,a)" --> N3["nút 3<br/>kết thúc: 'aba'"]
+    N3 -- "(b,b)" --> N4["nút 4"]
+    N4 -- "(a,a)" --> N5["nút 5<br/>kết thúc: 'ababa'"]
+    N1 -- "(a,a)" --> N6["nút 6<br/>kết thúc: 'aa'"]
+```
+
+Khi chèn `"ababa"`, đường đi qua nút 1 (có `"a"`) và nút 3 (có `"aba"`): cộng 2. Khi chèn `"aa"`, đi qua nút 1: cộng 1. Trước đó `"aba"` đi qua nút 1: cộng 1. Tổng 4.
+
+Xử lý một từ:
+
+```mermaid
+flowchart TD
+    A["node = gốc, k = 0"] --> Q{"k nhỏ hơn len(w)?"}
+    Q -- "Có" --> K["key = (w[k], w[len-1-k])"]
+    K --> M["đi/tạo con theo key"]
+    M --> C["total += ends[node]"] --> I["k++"] --> Q
+    Q -- "Không" --> E(["ends[node]++"])
+```
+
+Cộng `ends` trong lúc đi và chỉ tăng `ends` sau khi đi xong đảm bảo chỉ đếm các từ **đứng trước** (`i < j`), và một từ không tự ghép với chính nó.
+
+### Các bước giải
+
+1. Khởi tạo trie với nút gốc; mỗi nút có bảng con và bộ đếm `ends`.
+2. Với mỗi từ `w` theo thứ tự: đi theo các khóa `(w[k], w[len-1-k])`, tạo nút khi cần, cộng `ends` của từng nút đi qua vào `total`.
+3. Kết thúc từ: tăng `ends` ở nút cuối.
+4. Trả về `total` (kiểu 64 bit, vì có thể tới khoảng n²/2).
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài các từ).
+- **Bộ nhớ:** O(tổng độ dài) cho các nút trie.
+
+### Sau bài này bạn nên biết
+
+- Hai điều kiện "tiền tố" và "hậu tố" có thể **gộp** thành một điều kiện tiền tố trên dãy cặp: một mẹo đẹp đáng nhớ.
+- Trie đếm "bao nhiêu từ trước là tiền tố của từ này" bằng cách cộng bộ đếm kết thúc dọc đường đi.
+- Thứ tự "đếm khi đi, cộng dồn sau khi xong" là cách xử lý ràng buộc `i < j` tự nhiên.
+- Kết quả có thể vượt 2^31 (ví dụ 10^5 từ giống nhau): dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [208. Implement Trie (Prefix Tree)](#p0208): nền tảng cài đặt trie.
+- [2416. Sum of Prefix Scores of Strings](#p2416): trie với bộ đếm ở mỗi nút, cộng dọc đường đi.
+- [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392): tiền tố-hậu tố trong một chuỗi, dùng KMP hoặc Z.
+- [3031. Minimum Time to Revert Word to Initial State II](04-xu-ly-chuoi.md#p3031): kiểm tra hậu tố là tiền tố bằng Z-function.
+
+### Bài liên quan (cùng tag)
+
+- [3042. Count Prefix and Suffix Pairs I](#p3042) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
+- [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
+- [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
+- [2223. Sum of Scores of Built Strings](04-xu-ly-chuoi.md#p2223) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
+- [3006. Find Beautiful Indices in the Given Array I](04-xu-ly-chuoi.md#p3006) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
+- [3008. Find Beautiful Indices in the Given Array II](04-xu-ly-chuoi.md#p3008) (Hash Function, Rolling Hash, String, String Matching, Z Algorithm)
+
+---
+
+## <a id="p3093"></a>3093. Longest Common Suffix Queries
+
+**Độ khó:** Khó · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-suffix-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3093-longest-common-suffix-queries/)
+
+### Bài toán hỏi gì
+
+Với mỗi từ truy vấn, chọn từ trong danh sách gốc có **hậu tố chung dài nhất** với nó. Nếu hòa, ưu tiên từ gốc ngắn nhất, rồi đến chỉ số nhỏ nhất. Trả về các chỉ số được chọn.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, so hậu tố với mọi từ gốc. Tổng độ dài lên tới 5·10^5 mỗi bên, nên O(Q·N·L) là quá chậm.
+- **Đổi góc nhìn:** hậu tố chung của hai xâu chính là **tiền tố chung** của hai xâu đảo ngược. Bài toán tiền tố chung là sân nhà của **trie**.
+- Dựng trie trên các từ gốc đã đảo. Mỗi nút của trie ứng với một hậu tố mà một nhóm từ gốc cùng kết thúc. Truy vấn đi xuống trie theo các ký tự đảo của nó; nút sâu nhất đến được chính là hậu tố chung dài nhất.
+- **Luật phá hòa:** thay vì lưu danh sách từ ở mỗi nút rồi chọn lúc truy vấn, hãy **lưu sẵn đáp án tốt nhất** tại mỗi nút ngay khi chèn: từ ngắn nhất, rồi chỉ số nhỏ nhất. Chèn theo thứ tự chỉ số và chỉ thay khi **ngắn hơn hẳn** thì tự động giữ chỉ số nhỏ khi hòa.
+- Gốc trie là hậu tố rỗng, nên nó giữ đáp án cho truy vấn không khớp ký tự nào: từ ngắn nhất toàn danh sách.
+
+### Kiến thức cần có trước
+
+- Trie (cây tiền tố): xem [208. Implement Trie (Prefix Tree)](#p0208).
+- Mẹo đảo xâu để biến hậu tố thành tiền tố.
+- Lưu thông tin tổng hợp (aggregate) tại mỗi nút cây.
+
+### Ý tưởng và sơ đồ
+
+Từ gốc `["abcd", "bcd", "xbcd"]` (chỉ số 0, 1, 2), đảo thành `dcba`, `dcb`, `dcbx`. Trie với chỉ số tốt nhất ở mỗi nút:
+
+```mermaid
+flowchart TD
+    R["gốc<br/>tốt nhất: 1 (dài 3)"] --> D["d<br/>tốt nhất: 1"]
+    D --> C["dc<br/>tốt nhất: 1"]
+    C --> B["dcb<br/>tốt nhất: 1"]
+    B --> A["dcba<br/>tốt nhất: 0"]
+    B --> X["dcbx<br/>tốt nhất: 2"]
+```
+
+Truy vấn `"xyz"` đảo thành `zyx`: không có nhánh `z` ở gốc, nên dừng ở gốc và trả về 1. Truy vấn `"cd"` đảo thành `dc`: dừng ở nút `dc`, trả về 1.
+
+```mermaid
+flowchart TD
+    Q["Truy vấn q, nút = gốc"] --> N{"Còn ký tự đảo tiếp theo<br/>và có nhánh con khớp?"}
+    N -- "Có" --> M["Đi xuống nút con"] --> N
+    N -- "Không" --> A(["Trả về best tại nút hiện tại"])
+```
+
+### Các bước giải
+
+1. Tạo gốc với `best = 0`.
+2. Với từng từ gốc `i` (theo thứ tự), duyệt các ký tự từ cuối về đầu; ở gốc và ở mỗi nút đi qua, thay `best` bằng `i` nếu từ `i` ngắn hơn hẳn từ đang lưu; nút mới tạo nhận ngay `best = i`.
+3. Với mỗi truy vấn, đi xuống theo ký tự từ cuối về đầu cho đến khi thiếu nhánh; trả về `best` của nút cuối cùng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(tổng độ dài tất cả các từ), mỗi ký tự xử lý một lần.
+- **Bộ nhớ:** O(tổng độ dài từ gốc) cho các nút trie.
+
+### Sau bài này bạn nên biết
+
+- **Hậu tố = tiền tố của xâu đảo**: một phép đổi góc nhìn rất hay dùng.
+- Khi truy vấn cần "phần tử tốt nhất trong nhánh", hãy **tính sẵn khi chèn** thay vì tìm lúc hỏi.
+- Đừng quên nút gốc: nó đại diện cho trường hợp không khớp gì, một lỗi biên rất dễ bỏ sót.
+
+### Bài nâng cao gợi ý
+
+- [1032. Stream of Characters](#p1032): trie trên từ đảo để khớp hậu tố của luồng ký tự.
+- [820. Short Encoding of Words](#p0820): trie hậu tố để gộp những từ là hậu tố của từ khác.
+- [745. Prefix and Suffix Search](#p0745): kết hợp cả tiền tố và hậu tố, lưu chỉ số tốt nhất tại nút.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [212. Word Search II](#p0212) (Array, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
+- [472. Concatenated Words](#p0472) (Array, String, Trie)

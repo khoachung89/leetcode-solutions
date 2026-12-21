@@ -138,6 +138,8 @@ flowchart TD
 | 2938 | [Separate Black and White Balls](#p2938) | Trung bình | Count inversions: ones seen before each zero |
 | 2970 | [Count the Number of Incremovable Subarrays I](#p2970) | Dễ | Increasing prefix and suffix with two pointers |
 | 2972 | [Count the Number of Incremovable Subarrays II](#p2972) | Khó | Increasing prefix and suffix with two pointers |
+| 3132 | [Find the Integer Added to Array II](#p3132) | Trung bình | Sorting plus subsequence check for three candidates |
+| 3186 | [Maximum Total Damage With Spell Casting](#p3186) | Trung bình | Sort distinct values, DP with a lagging pointer |
 
 ---
 
@@ -4618,11 +4620,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Counting, Hash Table, Sorting, Two Pointers)
+- [3186. Maximum Total Damage With Spell Casting](#p3186) (Array, Counting, Hash Table, Sorting, Two Pointers)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table, Sorting)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table, Sorting)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table, Sorting)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Hash Table, Sorting, Two Pointers)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Hash Table, Sorting, Two Pointers)
 
 ---
 
@@ -5262,12 +5264,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3042. Count Prefix and Suffix Pairs I](16-cay-tien-to-trie.md#p3042) (Array, String, String Matching, Trie)
+- [3045. Count Prefix and Suffix Pairs II](16-cay-tien-to-trie.md#p3045) (Array, String, String Matching, Trie)
 - [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, String Matching, Two Pointers)
 - [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
-- [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, String, Trie)
-- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
 
 ---
 
@@ -7296,11 +7298,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898) (Binary Search, String, Two Pointers)
+- [3006. Find Beautiful Indices in the Given Array I](04-xu-ly-chuoi.md#p3006) (Binary Search, String, Two Pointers)
+- [3008. Find Beautiful Indices in the Given Array II](04-xu-ly-chuoi.md#p3008) (Binary Search, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [125. Valid Palindrome](#p0125) (String, Two Pointers)
-- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
-- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
 
 ---
 
@@ -7694,11 +7696,11 @@ Mỗi cặp có hai giá trị khác nhau, nên xóa được cả ba cặp.
 ### Bài liên quan (cùng tag)
 
 - [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Counting, Hash Table, Two Pointers)
+- [3186. Maximum Total Damage With Spell Casting](#p3186) (Array, Binary Search, Counting, Hash Table, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Two Pointers)
 - [611. Valid Triangle Number](#p0611) (Array, Binary Search, Greedy, Two Pointers)
-- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Counting, Greedy, Hash Table)
 
 ---
 
@@ -8099,3 +8101,170 @@ flowchart LR
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 - [475. Heaters](#p0475) (Array, Binary Search, Two Pointers)
 - [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Two Pointers)
+
+---
+
+## <a id="p3132"></a>3132. Find the Integer Added to Array II
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-integer-added-to-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3132-find-the-integer-added-to-array-ii/)
+
+### Bài toán hỏi gì
+
+Từ mảng `nums1` bỏ đi đúng hai phần tử, rồi cộng cùng một số `x` vào các phần tử còn lại thì được `nums2` (so như đa tập, không quan tâm thứ tự). Tìm `x` nhỏ nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp phần tử để bỏ (O(n²) cặp), mỗi cặp kiểm tra O(n log n): tổng O(n³ log n). Với n tối đa 200 vẫn chạy được, nhưng có cách đẹp hơn nhiều.
+- **Quan sát 1:** sau khi sắp xếp, phần tử nhỏ nhất của `nums2` phải tương ứng với phần tử nhỏ nhất **được giữ lại** của `nums1`. Vì chỉ bỏ hai phần tử, phần tử đó chỉ có thể là `a[0]`, `a[1]` hoặc `a[2]`. Do đó chỉ có **ba ứng viên** `x = b[0] - a[k]`.
+- **Quan sát 2:** với một `x` cố định, câu hỏi "có bỏ được hai phần tử để khớp không" chính là: dãy `b` (đã sắp xếp) dịch đi `x` có phải là **dãy con** của `a` đã sắp xếp không? Kiểm tra bằng hai con trỏ trong O(n), vì độ dài chênh nhau đúng 2.
+- **Quan sát 3:** `a[k]` càng lớn thì `x` càng nhỏ, nên thử `k = 2, 1, 0` theo thứ tự và trả về ứng viên đầu tiên khớp.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tư duy "phần tử nhỏ nhất ánh xạ tới phần tử nhỏ nhất".
+- Kiểm tra dãy con bằng hai con trỏ: [392. Is Subsequence](#p0392).
+- Phần dễ hơn: [3131. Find the Integer Added to Array I](01-mang-va-bang-bam.md#p3131).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [4, 20, 16, 12, 8]`, `nums2 = [14, 18, 10]`. Sắp xếp: `a = [4, 8, 12, 16, 20]`, `b = [10, 14, 18]`.
+
+```mermaid
+flowchart TD
+    S["Ứng viên theo thứ tự k = 2, 1, 0"] --> K2["k = 2: x = 10 - 12 = -2<br/>cần 12, 16, 20 trong a"]
+    K2 --> C2{"Là dãy con?"}
+    C2 -- "Có" --> R(["Trả về -2"])
+    C2 -- "Không" --> K1["k = 1: x = 10 - 8 = 2"]
+    K1 --> K0["k = 0: x = 10 - 4 = 6"]
+```
+
+Hai con trỏ khi kiểm tra `x = -2`:
+
+```mermaid
+flowchart LR
+    A1["4: 4-2=2, không khớp b[0]=10"] --> A2["8: 6, không khớp"]
+    A2 --> A3["12: 10 khớp b[0]"]
+    A3 --> A4["16: 14 khớp b[1]"]
+    A4 --> A5["20: 18 khớp b[2]"]
+    A5 --> OK(["Khớp hết b: hợp lệ"])
+```
+
+Ở đây ta bỏ đúng hai phần tử 4 và 8.
+
+### Các bước giải
+
+1. Sắp xếp `a = nums1` và `b = nums2`.
+2. Với `k` lần lượt là 2, 1, 0: đặt `x = b[0] - a[k]`.
+3. Duyệt `a` với con trỏ `j` trên `b`; nếu `a[i] + x == b[j]` thì tăng `j`.
+4. Nếu `j` đi hết `b`, trả về `x`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, cộng 3 lần kiểm tra O(n).
+- **Bộ nhớ:** O(n) cho các bản sao đã sắp xếp.
+
+### Sau bài này bạn nên biết
+
+- "Bỏ đi k phần tử" thường giới hạn ứng viên cho phần tử nhỏ nhất vào `k + 1` lựa chọn đầu tiên.
+- Thu hẹp không gian đáp án về vài ứng viên rồi **kiểm tra từng ứng viên** là mẫu rất mạnh.
+- So khớp đa tập sau khi sắp xếp chuyển thành bài toán dãy con, giải bằng hai con trỏ.
+- Thứ tự thử ứng viên giúp dừng sớm khi cần giá trị nhỏ nhất.
+
+### Bài nâng cao gợi ý
+
+- [392. Is Subsequence](#p0392): kỹ thuật hai con trỏ cốt lõi dùng trong bước kiểm tra.
+- [2122. Recover the Original Array](01-mang-va-bang-bam.md#p2122): thử vài ứng viên cho tham số dịch chuyển, rồi kiểm tra tham lam trên mảng đã sắp xếp.
+- [954. Array of Doubled Pairs](01-mang-va-bang-bam.md#p0954): ghép phần tử nhỏ nhất với "bạn" của nó trên mảng đã sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [2122. Recover the Original Array](01-mang-va-bang-bam.md#p2122) (Array, Enumeration, Sorting, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Enumeration, Sorting, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p3186"></a>3186. Maximum Total Damage With Spell Casting
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Binary Search, Dynamic Programming, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-damage-with-spell-casting/) · [Lời giải 4 ngôn ngữ](../../medium/3186-maximum-total-damage-with-spell-casting/)
+
+### Bài toán hỏi gì
+
+Mỗi phép thuật có một mức sát thương. Nếu dùng một phép có mức `v` thì không được dùng phép nào có mức `v - 2`, `v - 1`, `v + 1`, `v + 2` (các phép cùng mức thì không cấm nhau). Chọn các phép để tổng sát thương lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập con, O(2^n). Không khả thi.
+- **Quan sát 1:** các phép **cùng mức** không bao giờ xung đột với nhau. Vậy nếu đã chọn mức `v` thì nên lấy hết mọi bản sao, được `v · count(v)`. Bài toán chuyển từ "chọn phần tử" sang "chọn **giá trị khác nhau**".
+- **Quan sát 2:** sau khi sắp xếp các giá trị khác nhau, ràng buộc chỉ cấm những giá trị đứng gần nhau (cách nhau không quá 2). Đây chính là **House Robber**: không được cướp hai nhà kề nhau, chỉ khác là "kề" ở đây nghĩa là "chênh lệch không quá 2", có thể kéo dài qua 1 hoặc 2 giá trị trước đó.
+- Định nghĩa `dp[i]` = tổng lớn nhất khi chỉ xét `i` giá trị nhỏ nhất. Với giá trị thứ `i`:
+  - bỏ qua: `dp[i]`;
+  - lấy: `v · count(v) + dp[j]`, trong đó `j` là số giá trị **nhỏ hơn hẳn `v - 2`**.
+- Vì các giá trị đã sắp xếp, `j` chỉ tăng dần khi `i` tăng, nên dùng một **con trỏ chạy chậm** thay vì tìm kiếm nhị phân.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng bảng băm.
+- Quy hoạch động kiểu House Robber ([198. House Robber](10-quy-hoach-dong.md#p0198)).
+- Hai con trỏ cùng chiều trên mảng đã sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Với `power = [7, 1, 6, 6]`: các giá trị khác nhau `1, 6, 7` với giá trị gói `1, 12, 7`.
+
+```mermaid
+flowchart LR
+    S["dp[0] = 0"] --> A["v = 1, gói 1<br/>j = 0<br/>dp[1] = max(0, 0 + 1) = 1"]
+    A --> B["v = 6, gói 12<br/>j = 1 (chỉ 1 nhỏ hơn 4)<br/>dp[2] = max(1, 1 + 12) = 13"]
+    B --> C["v = 7, gói 7<br/>j = 1 (6 không nhỏ hơn 5)<br/>dp[3] = max(13, 1 + 7) = 13"]
+    C --> R(["Kết quả 13"])
+```
+
+Quyết định tại mỗi giá trị:
+
+```mermaid
+flowchart TD
+    V["Giá trị v thứ i, gói = v · count(v)"] --> M["Dời j tới giá trị đầu tiên không nhỏ hơn v - 2"]
+    M --> K{"Lấy v hay bỏ?"}
+    K -- "Bỏ" --> B1["dp[i]"]
+    K -- "Lấy" --> B2["dp[j] + gói"]
+    B1 --> MAX["dp[i+1] = max của hai nhánh"]
+    B2 --> MAX
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi giá trị; sắp xếp các giá trị khác nhau.
+2. `dp[0] = 0`, con trỏ `j = 0`.
+3. Với mỗi `i`: tăng `j` khi `vals[j] < vals[i] - 2`; đặt `dp[i+1] = max(dp[i], dp[j] + vals[i] · count)`.
+4. Trả về phần tử cuối của `dp` (dùng 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; phần quy hoạch động là O(n).
+- **Bộ nhớ:** O(n) cho bảng đếm và mảng `dp`.
+
+### Sau bài này bạn nên biết
+
+- Khi các phần tử bằng nhau "cùng phe", hãy **gộp chúng thành một gói**: bài toán nhỏ đi và rõ hơn.
+- House Robber tổng quát: "không chọn hai thứ gần nhau" + sắp xếp = quy hoạch động với bước nhảy về chỉ số hợp lệ gần nhất.
+- Tìm "chỉ số hợp lệ gần nhất" có thể dùng tìm kiếm nhị phân hoặc con trỏ chạy chậm khi nó đơn điệu.
+- Tổng có thể tới 10^14, cần 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [740. Delete and Earn](10-quy-hoach-dong.md#p0740): gần như cùng bài, khoảng cấm là 1 thay vì 2.
+- [198. House Robber](10-quy-hoach-dong.md#p0198): dạng gốc của quy hoạch động "không chọn hai phần tử kề nhau".
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): cùng khung "lấy hoặc bỏ, nhảy về phần tử tương thích gần nhất", với khoảng thời gian.
+
+### Bài liên quan (cùng tag)
+
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Counting, Hash Table, Sorting, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table, Sorting, Two Pointers)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Hash Table, Sorting)
+- [923. 3Sum With Multiplicity](#p0923) (Array, Counting, Hash Table, Sorting, Two Pointers)

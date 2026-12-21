@@ -115,6 +115,8 @@ flowchart TD
 | 2812 | [Find the Safest Path in a Grid](#p2812) | Trung bình | Multi-source BFS, then union-find opening cells by decreasing distance |
 | 2861 | [Maximum Number of Alloys](#p2861) | Trung bình | Binary search on the answer for each machine |
 | 2967 | [Minimum Cost to Make Array Equalindromic](#p2967) | Trung bình | Median, then the nearest palindromes on each side |
+| 3048 | [Earliest Second to Mark Indices I](#p3048) | Trung bình | Binary search on the answer with a greedy check |
+| 3049 | [Earliest Second to Mark Indices II](#p3049) | Khó | Binary search on the answer, backward greedy with a min-heap |
 
 ---
 
@@ -2699,11 +2701,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Hash Table, Sorting, String)
+- [3143. Maximum Points Inside the Square](01-mang-va-bang-bam.md#p3143) (Array, Binary Search, Hash Table, Sorting, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, Sorting, String)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table, Sorting)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table, Sorting)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table, Sorting)
-- [522. Longest Uncommon Subsequence II](02-hai-con-tro.md#p0522) (Array, Hash Table, Sorting, String)
 
 ---
 
@@ -5624,9 +5626,9 @@ flowchart TD
 - [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Counting)
 - [1862. Sum of Floored Pairs](18-mang-cong-don-va-cay-fenwick.md#p1862) (Array, Binary Search, Counting)
 - [2856. Minimum Array Length After Pair Removals](02-hai-con-tro.md#p2856) (Array, Binary Search, Counting)
+- [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Counting)
 - [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
 - [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
-- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
 
 ---
 
@@ -6466,3 +6468,176 @@ flowchart TD
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 - [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Math, Sorting)
 - [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting)
+
+---
+
+## <a id="p3048"></a>3048. Earliest Second to Mark Indices I
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-second-to-mark-indices-i/) · [Lời giải 4 ngôn ngữ](../../medium/3048-earliest-second-to-mark-indices-i/)
+
+### Bài toán hỏi gì
+
+Có `n` chỉ số với giá trị ban đầu và một lịch `changeIndices` dài `m` giây. Mỗi giây ta được: giảm một giá trị bất kỳ đi 1, hoặc đánh dấu chỉ số mà lịch chỉ định ở giây đó nếu giá trị của nó đã về 0, hoặc không làm gì. Hỏi giây sớm nhất mà mọi chỉ số đều có thể được đánh dấu, hoặc -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng mọi lựa chọn ở từng giây: bùng nổ tổ hợp.
+- **Tính đơn điệu:** nếu làm được trong `t` giây thì cũng làm được trong `t + 1` giây (giây thừa cứ đứng yên). Câu hỏi "giây sớm nhất" với tính chất đơn điệu là dấu hiệu của **tìm kiếm nhị phân trên đáp án**. Việc còn lại là trả lời câu hỏi dễ hơn: *với `t` cố định, có làm được không?*
+- **Đánh dấu lúc nào là tốt nhất?** Chỉ số `i` chỉ đánh dấu được vào các giây mà lịch gọi tên nó. Chọn **lần xuất hiện cuối cùng** trong `t` giây đầu là tốt nhất: trước đó có nhiều giây nhất để giảm giá trị của nó về 0. Nếu `i` không xuất hiện thì chắc chắn thất bại.
+- **Kiểm tra tham lam:** đi xuôi theo thời gian. Mỗi giây không phải "giây đánh dấu" là một giây rảnh, cộng vào quỹ. Đến giây đánh dấu của `i`, quỹ phải có ít nhất `nums[i]` giây để trả cho các lần giảm; trừ đi rồi đi tiếp. Thứ tự giảm không quan trọng, chỉ cần quỹ đủ trước hạn chót, giống bài xếp lịch với hạn chót.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án (binary search on the answer), như [875. Koko Eating Bananas](#p0875).
+- Lập luận tham lam với hạn chót: làm việc gần hạn trước, dồn công việc vào các khoảng rảnh trước hạn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 2, 0]`, lịch `[2, 2, 2, 2, 3, 2, 2, 1]`, thử `t = 8`. Lần cuối: chỉ số 2 ở giây 7, chỉ số 3 ở giây 5, chỉ số 1 ở giây 8.
+
+```mermaid
+flowchart LR
+    S1["Giây 1-4: rảnh<br/>quỹ = 4"] --> S5["Giây 5: đánh dấu chỉ số 3<br/>cần 0, quỹ = 4"]
+    S5 --> S6["Giây 6: rảnh<br/>quỹ = 5"]
+    S6 --> S7["Giây 7: đánh dấu chỉ số 2<br/>cần 2, quỹ = 3"]
+    S7 --> S8["Giây 8: đánh dấu chỉ số 1<br/>cần 2, quỹ = 1"]
+    S8 --> OK(["t = 8 làm được"])
+```
+
+Với `t = 7`, chỉ số 1 chưa xuất hiện nên thất bại; vì vậy đáp án là 8.
+
+```mermaid
+flowchart TD
+    B["lo = n, hi = m + 1"] --> M["mid = (lo + hi) / 2"]
+    M --> C{"can(mid)?"}
+    C -- "Được" --> H["hi = mid"]
+    C -- "Không" --> L["lo = mid + 1"]
+    H --> Q{"lo nhỏ hơn hi?"}
+    L --> Q
+    Q -- "Còn" --> M
+    Q -- "Hết" --> R(["lo nếu lo ≤ m, ngược lại -1"])
+```
+
+### Các bước giải
+
+1. Tìm kiếm nhị phân `t` trong `[n, m]` (cần ít nhất `n` giây để đánh dấu `n` chỉ số).
+2. Hàm `can(t)`: tính lần xuất hiện cuối của mỗi chỉ số trong `t` giây đầu; thiếu chỉ số nào thì trả về sai.
+3. Duyệt giây 1..t với biến `free`: giây đánh dấu của `i` cần `free ≥ nums[i]` rồi trừ đi; giây khác làm `free` tăng 1.
+4. Trả về `t` nhỏ nhất thỏa mãn, hoặc -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O((m + n) log m): mỗi lần kiểm tra O(m + n), có O(log m) lần.
+- **Bộ nhớ:** O(n) cho mảng lần xuất hiện cuối.
+
+### Sau bài này bạn nên biết
+
+- "Sớm nhất / nhỏ nhất mà vẫn làm được" + tính đơn điệu ⇒ tìm kiếm nhị phân, biến bài tối ưu thành bài kiểm tra.
+- Trong bài có hạn chót, hãy dời hành động "chốt" (ở đây là đánh dấu) về muộn nhất có thể để có nhiều tài nguyên nhất.
+- Cận dưới `n` của tìm kiếm là tự nhiên: mỗi lần đánh dấu tốn một giây.
+
+### Bài nâng cao gợi ý
+
+- [3049. Earliest Second to Mark Indices II](#p3049): phiên bản khó, có thêm thao tác đặt về 0, cần duyệt ngược và hàng đợi ưu tiên.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+- [1870. Minimum Speed to Arrive on Time](#p1870): cùng khung "tìm giá trị nhỏ nhất làm được".
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p3049"></a>3049. Earliest Second to Mark Indices II
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-second-to-mark-indices-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3049-earliest-second-to-mark-indices-ii/)
+
+### Bài toán hỏi gì
+
+Giống phiên bản I, nhưng luật thay đổi: ở giây `s` ta có thể giảm một giá trị bất kỳ đi 1, **đặt ngay** giá trị của chỉ số mà lịch gọi tên về 0, hoặc đánh dấu **bất kỳ** chỉ số nào đang bằng 0, hoặc đứng yên. Hỏi giây sớm nhất để đánh dấu hết mọi chỉ số, hoặc -1.
+
+### Cách nghĩ
+
+- **Vẫn đơn điệu**, nên vẫn tìm kiếm nhị phân trên `t`. Khó khăn nằm ở hàm kiểm tra.
+- **Hai cách xử lý một chỉ số `i`:**
+  - *Đường chậm:* giảm `nums[i]` lần rồi đánh dấu: tốn `nums[i] + 1` giây, giây nào cũng được.
+  - *Đường nhanh (đặt về 0):* tốn 1 giây đặt về 0 (phải đúng giây lịch gọi tên `i`) và 1 giây đánh dấu **sau đó**: tốn 2 giây.
+  - Đường nhanh chỉ có lợi khi `nums[i] > 1`. Và nên đặt về 0 ở **lần xuất hiện đầu tiên** của `i`: càng sớm thì càng nhiều giây phía sau để đánh dấu.
+- **Ràng buộc then chốt:** mỗi lần đặt về 0 cần một giây rảnh **ở phía sau** để đánh dấu. Vì vậy ta duyệt **ngược** từ giây `t` về giây 1, đếm số giây rảnh `free` đã gặp (tức là nằm sau thời điểm hiện tại).
+- **Khi hết giây rảnh phía sau:** ta không thể thêm một lần đặt về 0 nữa, nhưng có thể **đổi**: bỏ lần đặt về 0 có giá trị nhỏ nhất đã chọn (nó tiết kiệm ít nhất), trả lại hai giây (giây đặt và giây đánh dấu của nó), rồi dùng cho chỉ số hiện tại nếu giá trị hiện tại lớn hơn. Cần lấy nhanh phần tử nhỏ nhất ⇒ **min-heap**. Đây là mẫu "tham lam có hối hận" (regret greedy).
+- **Kết luận:** sau khi duyệt xong, các chỉ số không đặt về 0 cần tổng `Σ(nums[i] + 1)` giây theo đường chậm; số giây rảnh còn lại phải đủ trả.
+
+### Kiến thức cần có trước
+
+- Bài [3048. Earliest Second to Mark Indices I](#p3048): khung tìm kiếm nhị phân và ý tưởng quỹ giây rảnh.
+- Hàng đợi ưu tiên (min-heap).
+- Tham lam có hối hận: chọn trước, gặp lựa chọn tốt hơn thì đổi lựa chọn tệ nhất ra, như [630. Course Schedule III](11-tham-lam.md#p0630).
+
+### Ý tưởng và sơ đồ
+
+Quyết định tại mỗi giây khi duyệt ngược:
+
+```mermaid
+flowchart TD
+    S["Giây s (duyệt ngược), chỉ số i, v = nums[i]"] --> A{"s là lần đầu của i<br/>và v lớn hơn 1?"}
+    A -- "Không" --> F["free += 1"]
+    A -- "Có" --> B{"free lớn hơn 0?"}
+    B -- "Có" --> R["Đặt i về 0 tại s:<br/>push v, free -= 1, need -= v + 1"]
+    B -- "Không" --> C{"heap có min nhỏ hơn v?"}
+    C -- "Không" --> F
+    C -- "Có" --> D["Bỏ min: need += min + 1, free += 2"]
+    D --> R
+```
+
+Ví dụ `nums = [3, 2, 3]`, lịch `[1, 3, 2, 2, 2, 2, 3]`, thử `t = 6` (duyệt từ giây 6 về 1). Ban đầu `need = 3 + 2 + 3 + 3 = 11`.
+
+```mermaid
+flowchart LR
+    G6["Giây 6, 5: không phải lần đầu<br/>free = 2"] --> G4["Giây 4: không phải lần đầu<br/>free = 3"]
+    G4 --> G3["Giây 3: lần đầu của 2, v = 2<br/>đặt về 0: free = 2, need = 8"]
+    G3 --> G2["Giây 2: lần đầu của 3, v = 3<br/>đặt về 0: free = 1, need = 4"]
+    G2 --> G1["Giây 1: lần đầu của 1, v = 3<br/>đặt về 0: free = 0, need = 0"]
+    G1 --> OK(["free ≥ need: t = 6 làm được"])
+```
+
+Với `t = 5` thì số giây không đủ, nên đáp án là 6.
+
+### Các bước giải
+
+1. Tính `total = Σ nums + n` và lần xuất hiện đầu của mỗi chỉ số.
+2. Tìm kiếm nhị phân `t` trong `[n, m]`.
+3. Hàm kiểm tra: duyệt `s` từ `t` về 1 với `free = 0`, `need = total`, heap rỗng, theo sơ đồ trên.
+4. Kết thúc duyệt, trả về `free ≥ need`.
+5. Đáp án là `t` nhỏ nhất qua kiểm tra, hoặc -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m log n · log m): mỗi lần kiểm tra O(m log n) vì thao tác heap, nhân với số bước tìm kiếm nhị phân.
+- **Bộ nhớ:** O(n) cho heap và mảng lần xuất hiện đầu.
+
+### Sau bài này bạn nên biết
+
+- Khi một hành động cần tài nguyên **ở phía sau** nó, hãy duyệt ngược để biết chính xác còn bao nhiêu tài nguyên phía sau.
+- Mẫu "tham lam có hối hận": giữ các lựa chọn đã nhận trong heap, khi bị giới hạn thì thay lựa chọn kém nhất bằng lựa chọn tốt hơn.
+- So sánh chi phí hai đường (`nums[i] + 1` so với 2) để loại sớm các trường hợp không có lợi (`nums[i] ≤ 1`).
+- Đã đối chiếu với lời giải duyệt toàn bộ trạng thái trên hàng nghìn bộ dữ liệu nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [630. Course Schedule III](11-tham-lam.md#p0630): tham lam theo hạn chót, đổi khóa học dài nhất ra bằng heap.
+- [871. Minimum Number of Refueling Stops](11-tham-lam.md#p0871): heap để "hối hận" chọn trạm xăng tốt nhất đã đi qua.
+- [1642. Furthest Building You Can Reach](11-tham-lam.md#p1642): dùng thang cho các bước lớn nhất, đổi bằng min-heap.
+
+### Bài liên quan (cùng tag)
+
+- [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy, Heap (Priority Queue))
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Heap (Priority Queue))
+- [2333. Minimum Sum of Squared Difference](11-tham-lam.md#p2333) (Array, Binary Search, Greedy, Heap (Priority Queue))
+- [378. Kth Smallest Element in a Sorted Matrix](#p0378) (Array, Binary Search, Heap (Priority Queue))
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
