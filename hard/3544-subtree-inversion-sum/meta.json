@@ -1,0 +1,8 @@
+{
+  "id": 3544,
+  "title": "Subtree Inversion Sum",
+  "slug": "subtree-inversion-sum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Tree DP on sign and distance to last inversion"
+}

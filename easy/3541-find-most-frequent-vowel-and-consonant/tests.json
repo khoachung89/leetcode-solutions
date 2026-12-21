@@ -1,0 +1,12 @@
+{
+  "function": "maxFreqSum",
+  "cases": [
+    {"input": ["successes"], "output": 6},
+    {"input": ["aeiaeia"], "output": 3},
+    {"input": ["bcdfg"], "output": 1},
+    {"input": ["z"], "output": 1},
+    {"input": ["a"], "output": 1},
+    {"input": ["abcabcuuu"], "output": 5},
+    {"input": ["leetcode"], "output": 4}
+  ]
+}

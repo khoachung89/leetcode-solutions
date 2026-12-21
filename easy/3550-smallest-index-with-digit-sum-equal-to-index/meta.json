@@ -1,0 +1,8 @@
+{
+  "id": 3550,
+  "title": "Smallest Index With Digit Sum Equal to Index",
+  "slug": "smallest-index-with-digit-sum-equal-to-index",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Digit sum scan"
+}

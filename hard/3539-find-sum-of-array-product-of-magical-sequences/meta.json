@@ -1,0 +1,8 @@
+{
+  "id": 3539,
+  "title": "Find Sum of Array Product of Magical Sequences",
+  "slug": "find-sum-of-array-product-of-magical-sequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Dynamic Programming", "Bit Manipulation", "Combinatorics", "Bitmask"],
+  "technique": "Digit DP over binary carries with multinomial counting"
+}
