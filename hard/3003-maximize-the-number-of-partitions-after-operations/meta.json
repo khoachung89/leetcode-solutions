@@ -1,0 +1,8 @@
+{
+  "id": 3003,
+  "title": "Maximize the Number of Partitions After Operations",
+  "slug": "maximize-the-number-of-partitions-after-operations",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming", "Bit Manipulation", "Bitmask"],
+  "technique": "Prefix simulation plus suffix partition counts"
+}

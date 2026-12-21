@@ -1,0 +1,8 @@
+{
+  "id": 3015,
+  "title": "Count the Number of Houses at a Certain Distance I",
+  "slug": "count-the-number-of-houses-at-a-certain-distance-i",
+  "difficulty": "Medium",
+  "tags": ["Breadth-First Search", "Graph Theory", "Prefix Sum"],
+  "technique": "Shortest distance by enumerating pairs"
+}

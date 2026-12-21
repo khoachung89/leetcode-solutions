@@ -1,0 +1,8 @@
+{
+  "id": 3005,
+  "title": "Count Elements With Maximum Frequency",
+  "slug": "count-elements-with-maximum-frequency",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Frequency counting"
+}

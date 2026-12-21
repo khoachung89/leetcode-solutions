@@ -1,0 +1,14 @@
+{
+  "function": "maxPartitionsAfterOperations",
+  "cases": [
+    {"input": ["accca", 2], "output": 3},
+    {"input": ["aabaab", 3], "output": 1},
+    {"input": ["xxyz", 1], "output": 4},
+    {"input": ["a", 1], "output": 1},
+    {"input": ["aaaa", 1], "output": 3},
+    {"input": ["abcdefghijklmnopqrstuvwxyz", 26], "output": 1},
+    {"input": ["abcabcabc", 2], "output": 5},
+    {"input": ["zzzzzzzzzz", 2], "output": 1},
+    {"input": ["cbdaaeaceaebaaddabaedaeabeaeedabaebcdbeaecebaeebcaeaeaebdedcdedccbbbaecedcdceaaedbcbddaaeecccededaacdaacedcdcadcbeadabcbbdddabddecbdecdcdbbabbbbadebccabdeceecbeeadeddddaddababdbaceaaaebeaceaabedbccecdaaddddcabaccdbeabecbeaecacecbcbeeecbebbdbbedcaacdcbecdccababdbcbdeeadcaadbdbdcadddabbbabedbeedcbeeba", 3], "output": 60}
+  ]
+}

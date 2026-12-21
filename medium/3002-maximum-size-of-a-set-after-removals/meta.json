@@ -1,0 +1,8 @@
+{
+  "id": 3002,
+  "title": "Maximum Size of a Set After Removals",
+  "slug": "maximum-size-of-a-set-after-removals",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Greedy"],
+  "technique": "Greedy count of unique and shared values"
+}

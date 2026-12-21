@@ -1,0 +1,11 @@
+{
+  "function": "minimumPushes",
+  "cases": [
+    {"input": ["abcde"], "output": 5},
+    {"input": ["xycdefghij"], "output": 12},
+    {"input": ["a"], "output": 1},
+    {"input": ["abcdefgh"], "output": 8},
+    {"input": ["abcdefghi"], "output": 10},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": 56}
+  ]
+}

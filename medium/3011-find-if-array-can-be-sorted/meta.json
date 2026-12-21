@@ -1,0 +1,8 @@
+{
+  "id": 3011,
+  "title": "Find if Array Can Be Sorted",
+  "slug": "find-if-array-can-be-sorted",
+  "difficulty": "Medium",
+  "tags": ["Array", "Bit Manipulation", "Sorting"],
+  "technique": "Groups of equal set-bit counts"
+}

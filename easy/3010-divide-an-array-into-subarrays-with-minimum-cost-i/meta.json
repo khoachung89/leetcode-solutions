@@ -1,0 +1,8 @@
+{
+  "id": 3010,
+  "title": "Divide an Array Into Subarrays With Minimum Cost I",
+  "slug": "divide-an-array-into-subarrays-with-minimum-cost-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting", "Enumeration"],
+  "technique": "Pick the two smallest after the first"
+}

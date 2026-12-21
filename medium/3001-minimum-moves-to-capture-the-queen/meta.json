@@ -1,0 +1,8 @@
+{
+  "id": 3001,
+  "title": "Minimum Moves to Capture The Queen",
+  "slug": "minimum-moves-to-capture-the-queen",
+  "difficulty": "Medium",
+  "tags": ["Math", "Enumeration"],
+  "technique": "Case analysis of rook and bishop lines"
+}

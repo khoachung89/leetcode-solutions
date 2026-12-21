@@ -1,0 +1,12 @@
+{
+  "function": "beautifulIndices",
+  "cases": [
+    {"input": ["isawsquirrelnearmysquirrelhouseohmy", "my", "squirrel", 15], "output": [16, 33]},
+    {"input": ["abcd", "a", "a", 4], "output": [0]},
+    {"input": ["aaaa", "aa", "a", 1], "output": [0, 1, 2]},
+    {"input": ["abc", "d", "a", 3], "output": []},
+    {"input": ["abab", "ab", "b", 1], "output": [0, 2]},
+    {"input": ["xyz", "x", "z", 1], "output": []},
+    {"input": ["bbbbb", "b", "bb", 1], "output": [0, 1, 2, 3, 4]}
+  ]
+}

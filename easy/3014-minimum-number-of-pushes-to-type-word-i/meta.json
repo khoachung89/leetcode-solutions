@@ -1,0 +1,8 @@
+{
+  "id": 3014,
+  "title": "Minimum Number of Pushes to Type Word I",
+  "slug": "minimum-number-of-pushes-to-type-word-i",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Greedy"],
+  "technique": "Greedy fill of eight keys"
+}

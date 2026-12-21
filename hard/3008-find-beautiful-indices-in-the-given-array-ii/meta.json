@@ -1,0 +1,8 @@
+{
+  "id": 3008,
+  "title": "Find Beautiful Indices in the Given Array II",
+  "slug": "find-beautiful-indices-in-the-given-array-ii",
+  "difficulty": "Hard",
+  "tags": ["Two Pointers", "String", "Binary Search", "Rolling Hash", "String Matching", "Hash Function", "Z Algorithm", "Knuth–Morris–Pratt Algorithm", "Boyer–Moore String-Search Algorithm"],
+  "technique": "KMP matching plus two pointers"
+}
