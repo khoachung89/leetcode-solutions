@@ -246,6 +246,15 @@ flowchart TD
 | 3568 | [Minimum Moves to Clean the Classroom](#p3568) | Trung bình | BFS over (cell, litter mask) keeping the best energy |
 | 3594 | [Minimum Time to Transport All Individuals](#p3594) | Khó | Dijkstra over (bitmask, stage, boat side) states |
 | 3600 | [Maximize Spanning Tree Stability with Upgrades](#p3600) | Khó | Binary search on the answer with a greedy union-find check |
+| 3604 | [Minimum Time to Reach Destination in Directed Graph](#p3604) | Trung bình | Dijkstra on earliest arrival time with edge time windows |
+| 3607 | [Power Grid Maintenance](#p3607) | Trung bình | Union-Find + per-component sorted list with a lazy forward pointer |
+| 3608 | [Minimum Time for K Connected Components](#p3608) | Trung bình | Reverse time: add edges by decreasing time with Union-Find |
+| 3613 | [Minimize Maximum Component Cost](#p3613) | Trung bình | Kruskal stopped at k components |
+| 3619 | [Count Islands With Total Value Divisible by K](#p3619) | Trung bình | Flood fill (DFS) with sum modulo k |
+| 3629 | [Minimum Jumps to Reach End via Prime Teleportation](#p3629) | Trung bình | BFS with prime-to-indices teleport lists used once |
+| 3650 | [Minimum Cost Path with Edge Reversals](#p3650) | Trung bình | Dijkstra with doubled reverse edges |
+| 3666 | [Minimum Operations to Equalize Binary String](#p3666) | Khó | Counting argument on flip totals |
+| 3690 | [Split and Merge Array Transformation](#p3690) | Trung bình | BFS over arrangements |
 
 ---
 
@@ -610,8 +619,8 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 - [928. Minimize Malware Spread II](#p0928) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [3493. Properties Graph](#p3493) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
+- [3607. Power Grid Maintenance](#p3607) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -3867,9 +3876,9 @@ flowchart TD
 - [1494. Parallel Courses II](10-quy-hoach-dong.md#p1494) (Bit Manipulation, Bitmask, Dynamic Programming, Graph Theory)
 - [3376. Minimum Time to Break Locks I](10-quy-hoach-dong.md#p3376) (Bit Manipulation, Bitmask, Breadth-First Search, Dynamic Programming)
 - [3530. Maximum Profit from Valid Topological Order in DAG](10-quy-hoach-dong.md#p3530) (Bit Manipulation, Bitmask, Dynamic Programming, Graph Theory)
+- [3615. Longest Palindromic Path in Graph](10-quy-hoach-dong.md#p3615) (Bit Manipulation, Bitmask, Dynamic Programming, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Dynamic Programming, Graph Theory)
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
-- [473. Matchsticks to Square](09-quay-lui.md#p0473) (Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -4467,9 +4476,9 @@ flowchart TD
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3607. Power Grid Maintenance](#p3607) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -4553,9 +4562,9 @@ flowchart TD
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3607. Power Grid Maintenance](#p3607) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -9800,11 +9809,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1976. Number of Ways to Arrive at Destination](#p1976) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path, Topological Sort)
+- [3620. Network Recovery Pathways](10-quy-hoach-dong.md#p3620) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path, Topological Sort)
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
-- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Dijkstra's Algorithm, Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -10319,10 +10328,10 @@ flowchart TD
 
 - [1786. Number of Restricted Paths From First to Last Node](#p1786) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path, Topological Sort)
 - [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) (Dijkstra's Algorithm, Dynamic Programming, Graph Theory, Shortest Path)
+- [3620. Network Recovery Pathways](10-quy-hoach-dong.md#p3620) (Dynamic Programming, Graph Theory, Shortest Path, Topological Sort)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Dynamic Programming, Graph Theory, Topological Sort)
 - [743. Network Delay Time](#p0743) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Dynamic Programming, Graph Theory, Shortest Path)
-- [882. Reachable Nodes In Subdivided Graph](#p0882) (Dijkstra's Algorithm, Graph Theory, Shortest Path)
 
 ---
 
@@ -12344,9 +12353,9 @@ flowchart TD
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3607. Power Grid Maintenance](#p3607) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [690. Employee Importance](#p0690) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
-- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -12701,9 +12710,9 @@ Duyệt **ngược thứ tự BFS** cho ta con trước cha mà không cần đ�
 - [1766. Tree of Coprimes](13-cay-nhi-phan.md#p1766) (Array, Depth-First Search, Math, Tree)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Math, Tree)
 - [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Depth-First Search, Math, Tree)
+- [3715. Sum of Perfect Square Ancestors](13-cay-nhi-phan.md#p3715) (Array, Depth-First Search, Math, Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration, Math)
 - [690. Employee Importance](#p0690) (Array, Depth-First Search, Tree)
-- [1110. Delete Nodes And Return Forest](13-cay-nhi-phan.md#p1110) (Array, Depth-First Search, Tree)
 
 ---
 
@@ -13646,12 +13655,12 @@ Hai vị trí `n` và `n + 1` là lính canh (một cho mỗi tính chẵn lẻ)
 
 ### Bài liên quan (cùng tag)
 
+- [3607. Power Grid Maintenance](#p3607) (Array, Breadth-First Search, Hash Table, Ordered Set, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Hash Table, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Hash Table, Union-Find)
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Hash Table, Union-Find)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Hash Table, Union-Find)
-- [1202. Smallest String With Swaps](#p1202) (Array, Breadth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -16288,8 +16297,8 @@ flowchart TD
 - [2497. Maximum Star Sum of a Graph](11-tham-lam.md#p2497) (Array, Graph Theory, Greedy)
 - [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Greedy, Ordered Set)
 - [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Graph Theory, Greedy)
+- [3607. Power Grid Maintenance](#p3607) (Array, Graph Theory, Ordered Set)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
-- [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
 
 ---
 
@@ -17536,8 +17545,8 @@ flowchart TD
 - [743. Network Delay Time](#p0743) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
 - [3123. Find Edges in Shortest Paths](#p3123) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
+- [3710. Maximum Partition Factor](08-tim-kiem-nhi-phan.md#p3710) (Binary Search, Breadth-First Search, Depth-First Search, Graph Theory)
 - [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -17708,9 +17717,9 @@ flowchart TD
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3607. Power Grid Maintenance](#p3607) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -18136,4 +18145,750 @@ flowchart TD
 - [1584. Min Cost to Connect All Points](#p1584) (Graph Theory, Minimum Spanning Tree, Union-Find)
 - [3532. Path Existence Queries in a Graph I](08-tim-kiem-nhi-phan.md#p3532) (Binary Search, Graph Theory, Union-Find)
 - [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Binary Search, Graph Theory, Greedy)
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Union-Find)
+- [3608. Minimum Time for K Connected Components](#p3608) (Binary Search, Graph Theory, Union-Find)
+
+---
+
+## <a id="p3604"></a>3604. Minimum Time to Reach Destination in Directed Graph
+
+**Độ khó:** Trung bình · **Tag:** Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3604-minimum-time-to-reach-destination-in-directed-graph/)
+
+### Bài toán hỏi gì
+
+Đồ thị có hướng, mỗi cạnh chỉ được **bắt đầu đi** vào một thời điểm nguyên nằm trong khoảng `[start, end]` của nó, và đi qua mất một đơn vị thời gian. Xuất phát ở đỉnh 0 lúc 0, được phép đứng chờ ở bất kỳ đâu; hỏi sớm nhất lúc nào tới được đỉnh `n − 1`, hoặc `-1` nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** coi trạng thái là (đỉnh, thời điểm) rồi BFS. Nhưng thời điểm lên tới `10^9`, không thể liệt kê.
+- **Câu hỏi then chốt:** đến một đỉnh **sớm hơn** có bao giờ tệ hơn đến muộn không? Không, vì được chờ miễn phí: đến sớm thì cứ đứng chờ để bắt chước mọi lựa chọn của người đến muộn. Vậy mỗi đỉnh chỉ cần nhớ **thời điểm đến sớm nhất**, đúng như khoảng cách trong bài đường đi ngắn nhất.
+- Chi phí cạnh giờ phụ thuộc thời điểm: đứng ở `u` lúc `t`,
+  - nếu `t > end`: cạnh đã đóng vĩnh viễn, bỏ qua;
+  - ngược lại: chờ tới `max(t, start)` rồi đi, đến `v` lúc `max(t, start) + 1`.
+- Hàm "thời điểm đến" này **không giảm** theo `t` (tính chất FIFO: xuất phát muộn không bao giờ đến sớm hơn). Đó chính là điều kiện để **Dijkstra** vẫn đúng: đỉnh lấy ra khỏi heap với thời gian nhỏ nhất đã là tối ưu.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên và kỹ thuật bỏ qua phần tử cũ trong heap.
+- Biểu diễn đồ thị bằng danh sách kề.
+- Bài nền: [743. Network Delay Time](#p0743).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: cạnh `0→1` mở trong `[0, 3]`, `1→3` trong `[7, 8]`, `0→2` trong `[1, 5]`, `2→3` trong `[4, 7]`.
+
+```mermaid
+flowchart LR
+    N0["Đỉnh 0<br/>t = 0"] -- "đi ngay, mở [0,3]" --> N1["Đỉnh 1<br/>t = 1"]
+    N0 -- "chờ tới 1, mở [1,5]" --> N2["Đỉnh 2<br/>t = 2"]
+    N1 -- "chờ tới 7, mở [7,8]" --> A["Đỉnh 3<br/>t = 8"]
+    N2 -- "chờ tới 4, mở [4,7]" --> B["Đỉnh 3<br/>t = 5"]
+    B --> R(["Đáp án 5"])
+```
+
+Quyết định khi xét một cạnh lúc lấy đỉnh `u` ra khỏi heap với thời điểm `t`:
+
+```mermaid
+flowchart TD
+    P["Lấy (t, u) nhỏ nhất khỏi heap"] --> S{"t lớn hơn dist[u]?"}
+    S -- "Có (bản cũ)" --> P
+    S -- "Không" --> G{"u là đích?"}
+    G -- "Có" --> R(["Trả về t"])
+    G -- "Không" --> E{"Cạnh u→v: t ≤ end?"}
+    E -- "Không" --> P
+    E -- "Có" --> C["arrive = max(t, start) + 1<br/>nếu nhỏ hơn dist[v] thì cập nhật và đẩy vào heap"]
+    C --> P
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề, mỗi cạnh mang `(v, start, end)`.
+2. `dist[0] = 0`, đẩy `(0, 0)` vào heap nhỏ nhất.
+3. Lấy ra `(t, u)`; bỏ qua nếu `t > dist[u]`; trả về `t` nếu `u` là đích.
+4. Với mỗi cạnh còn mở (`t ≤ end`), tính thời điểm đến và nới lỏng như Dijkstra.
+5. Heap rỗng mà chưa tới đích thì trả `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + E) log E), như Dijkstra thông thường.
+- **Bộ nhớ:** O(n + E).
+
+### Sau bài này bạn nên biết
+
+- Dijkstra vẫn dùng được khi trọng số **phụ thuộc thời gian**, miễn là hàm thời điểm đến không giảm (FIFO) và được phép chờ.
+- Lập luận "đến sớm không bao giờ thiệt" là chìa khóa để thu trạng thái về một con số mỗi đỉnh.
+- Cẩn thận điều kiện biên: so sánh `t ≤ end` (cạnh còn dùng được đúng lúc `end`).
+
+### Bài nâng cao gợi ý
+
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577): Dijkstra với thời điểm mở cửa ô, nhưng không được đứng yên, phải đi tới đi lui.
+- [1631. Path With Minimum Effort](#p1631): Dijkstra với chi phí đường đi là cực đại thay vì tổng.
+- [787. Cheapest Flights Within K Stops](#p0787): đường đi ngắn nhất có thêm ràng buộc số cạnh.
+
+### Bài liên quan (cùng tag)
+
+- [743. Network Delay Time](#p0743) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p3607"></a>3607. Power Grid Maintenance
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/power-grid-maintenance/) · [Lời giải 4 ngôn ngữ](../../medium/3607-power-grid-maintenance/)
+
+### Bài toán hỏi gì
+
+Các trạm điện `1..c` nối với nhau bằng cáp hai chiều thành các lưới (thành phần liên thông). Có hai loại truy vấn: cho trạm `x` ngừng hoạt động vĩnh viễn, và hỏi ai xử lý kiểm tra tại `x`: chính `x` nếu còn hoạt động, nếu không thì trạm có số hiệu nhỏ nhất còn hoạt động trong cùng lưới, hoặc `-1` nếu cả lưới đã tắt.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn hỏi thì duyệt cả lưới tìm trạm nhỏ nhất còn sống, O(c) mỗi lần, quá chậm với `10^5` truy vấn.
+- **Quan sát 1: lưới không bao giờ thay đổi.** Trạm tắt nhưng cáp vẫn còn, nên các thành phần liên thông tính **một lần** bằng union-find (hoặc DFS) là xong.
+- **Quan sát 2: trạm chỉ tắt, không bao giờ bật lại.** Tập trạm sống của mỗi lưới chỉ co lại. Nên nếu xếp các trạm của lưới theo số hiệu tăng dần, "trạm nhỏ nhất còn sống" chỉ có thể **dịch sang phải**. Giữ một con trỏ cho mỗi lưới, khi được hỏi thì đẩy con trỏ qua các trạm đã tắt.
+- Mỗi trạm bị con trỏ bước qua tối đa một lần, nên tổng chi phí mọi lần đẩy là O(c): **phân tích khấu hao**.
+- Heap nhỏ nhất với xóa lười (lazy deletion) hay tập có thứ tự cũng làm được, nhưng danh sách đã sắp và con trỏ là gọn nhất, nhờ tính "một chiều" của thao tác tắt.
+
+### Kiến thức cần có trước
+
+- Union-find với nén đường: [547. Number of Provinces](#p0547).
+- Ý tưởng xóa lười và phân tích khấu hao (con trỏ chỉ tiến).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: 5 trạm nối thành một chuỗi `1-2-3-4-5`; truy vấn: hỏi 3, tắt 1, hỏi 1, tắt 2, hỏi 2.
+
+```mermaid
+flowchart TD
+    A["Lưới: [1, 2, 3, 4, 5], con trỏ ở 1"] --> B["Hỏi 3: 3 còn sống → 3"]
+    B --> C["Tắt 1"]
+    C --> D["Hỏi 1: 1 đã tắt<br/>con trỏ bỏ qua 1, dừng ở 2 → 2"]
+    D --> E["Tắt 2"]
+    E --> F["Hỏi 2: 2 đã tắt<br/>con trỏ bỏ qua 2, dừng ở 3 → 3"]
+    F --> R(["Kết quả [3, 2, 3]"])
+```
+
+Xử lý một truy vấn loại hỏi:
+
+```mermaid
+flowchart LR
+    Q["Hỏi x"] --> S{"x còn sống?"}
+    S -- "Có" --> X(["Trả về x"])
+    S -- "Không" --> F["r = find(x)"]
+    F --> P{"Trạm tại con trỏ của r đã tắt?"}
+    P -- "Có" --> M["Tiến con trỏ"] --> P
+    P -- "Không, còn trạm" --> A(["Trả về trạm đó"])
+    P -- "Hết danh sách" --> N(["Trả về -1"])
+```
+
+### Các bước giải
+
+1. Hợp nhất mọi cặp trạm có cáp.
+2. Duyệt `x = 1..c`, thêm `x` vào danh sách của gốc `find(x)`; danh sách tự nhiên đã tăng dần.
+3. Truy vấn tắt: đánh dấu `offline[x]`.
+4. Truy vấn hỏi: nếu `x` sống trả `x`; ngược lại tiến con trỏ của lưới qua các trạm tắt và trả trạm tại đó hoặc `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((c + E + Q)·α(c)), con trỏ tổng cộng tiến tối đa `c` bước.
+- **Bộ nhớ:** O(c).
+
+### Sau bài này bạn nên biết
+
+- Tách phần **tĩnh** (cấu trúc liên thông) khỏi phần **động** (trạng thái trạm) để xử lý mỗi phần bằng công cụ đơn giản nhất.
+- Khi tập chỉ co lại và ta cần phần tử nhỏ nhất, danh sách đã sắp và con trỏ tiến một chiều thay thế được heap.
+- Nếu trạm có thể bật lại, con trỏ không còn đúng; khi đó cần heap với xóa lười hoặc tập có thứ tự.
+
+### Bài nâng cao gợi ý
+
+- [1202. Smallest String With Swaps](#p1202): union-find rồi xử lý riêng từng thành phần theo thứ tự.
+- [1697. Checking Existence of Edge Length Limited Paths](#p1697): union-find kết hợp xử lý truy vấn ngoại tuyến.
+- [3608. Minimum Time for K Connected Components](#p3608): union-find với cạnh bị xóa theo thời gian, giải bằng cách chạy ngược.
+
+### Bài liên quan (cùng tag)
+
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+
+---
+
+## <a id="p3608"></a>3608. Minimum Time for K Connected Components
+
+**Độ khó:** Trung bình · **Tag:** Binary Search, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-for-k-connected-components/) · [Lời giải 4 ngôn ngữ](../../medium/3608-minimum-time-for-k-connected-components/)
+
+### Bài toán hỏi gì
+
+Đồ thị vô hướng `n` đỉnh, mỗi cạnh có một thời điểm; tại thời điểm `t`, mọi cạnh có thời điểm `≤ t` đều biến mất. Tìm `t` nhỏ nhất để đồ thị còn lại có **ít nhất** `k` thành phần liên thông.
+
+### Cách nghĩ
+
+- **Cách thẳng:** tìm kiếm nhị phân trên `t`, mỗi lần dựng union-find với các cạnh có thời điểm `> t` rồi đếm thành phần. Đúng, vì số thành phần chỉ tăng khi `t` tăng, nhưng tốn thêm một thừa số log.
+- **Câu hỏi then chốt:** union-find giỏi **thêm** cạnh, dở **xóa** cạnh. Vậy sao không **chạy ngược thời gian**? Xét các cạnh theo thời điểm giảm dần: tại `t` rất lớn mọi cạnh đã mất (n thành phần); lùi dần `t` thì cạnh lần lượt "quay lại".
+- Thêm cạnh theo thời điểm giảm dần, đếm số thành phần. Cạnh đầu tiên mà việc nối nó làm số thành phần **tụt dưới `k`** chính là cạnh bắt buộc phải mất, và đáp án là thời điểm `T` của nó:
+  - tại `t = T` chỉ còn các cạnh có thời điểm `> T`, đều đã được thêm trước đó khi số thành phần vẫn `≥ k`;
+  - tại mọi `t < T`, cạnh này vẫn còn, số thành phần `< k`.
+- Cạnh nối hai đỉnh đã cùng thành phần không thay đổi gì, bỏ qua. Nếu không cạnh nào làm tụt dưới `k`, đáp án là `0`.
+
+### Kiến thức cần có trước
+
+- Union-find (DSU) và đếm số thành phần.
+- Kỹ thuật "đảo thời gian": biến chuỗi xóa thành chuỗi thêm.
+- Sắp xếp theo khóa.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 3`, cạnh `0–1 (2)`, `1–2 (4)`, `k = 3`.
+
+```mermaid
+flowchart LR
+    S["Ban đầu: 3 thành phần<br/>{0} {1} {2}"] --> A["Thêm 1–2 (thời điểm 4)?<br/>sẽ còn 2 thành phần, nhỏ hơn k = 3"]
+    A --> R(["Cạnh này phải mất: đáp án 4"])
+```
+
+Ví dụ lớn hơn, `k = 3`, cạnh theo thứ tự giảm dần `1–2 (9)`, `2–3 (6)`, `0–2 (4)`, `0–1 (1)`, `3–4 (0)`:
+
+```mermaid
+flowchart TD
+    A["5 thành phần"] --> B["Thêm 1–2 (9): còn 4"]
+    B --> C["Thêm 2–3 (6): còn 3"]
+    C --> D{"Thêm 0–2 (4) sẽ còn 2 < 3"}
+    D --> R(["Đáp án 4: tại t = 4 còn {1,2,3} {0} {4}"])
+```
+
+### Các bước giải
+
+1. Sắp xếp cạnh theo thời điểm giảm dần.
+2. `comps = n`. Với mỗi cạnh nối hai thành phần khác nhau: nếu `comps − 1 < k` thì trả về thời điểm của cạnh; ngược lại hợp nhất và giảm `comps`.
+3. Hết cạnh mà không dừng thì trả về `0`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(E log E) cho việc sắp xếp; các phép union-find gần như hằng số.
+- **Bộ nhớ:** O(n + E).
+
+### Sau bài này bạn nên biết
+
+- **Xóa khó thì đảo ngược thành thêm**: mẫu chung cho union-find khi cạnh bị gỡ dần.
+- Khi đáp án đơn điệu, tìm kiếm nhị phân luôn là phương án dự phòng; nhưng thường có cách quét trực tiếp nhanh hơn.
+- Bài này là "anh em" của Kruskal: Kruskal thêm cạnh **tăng** dần để nối, ở đây thêm cạnh **giảm** dần và dừng trước khi nối quá nhiều.
+
+### Bài nâng cao gợi ý
+
+- [3613. Minimize Maximum Component Cost](#p3613): cùng ý dừng union-find ở đúng `k` thành phần, theo chiều ngược lại.
+- [803. Bricks Falling When Hit](#p0803): kỹ thuật đảo thời gian kinh điển với union-find.
+- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579): union-find và lập luận cạnh nào thực sự cần.
+
+### Bài liên quan (cùng tag)
+
+- [3613. Minimize Maximum Component Cost](#p3613) (Binary Search, Graph Theory, Sorting, Union-Find)
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489) (Graph Theory, Sorting, Union-Find)
+- [1632. Rank Transform of a Matrix](#p1632) (Graph Theory, Sorting, Union-Find)
+- [1697. Checking Existence of Edge Length Limited Paths](#p1697) (Graph Theory, Sorting, Union-Find)
+- [1782. Count Pairs Of Nodes](#p1782) (Binary Search, Graph Theory, Sorting)
+- [2092. Find All People With Secret](#p2092) (Graph Theory, Sorting, Union-Find)
+
+---
+
+## <a id="p3613"></a>3613. Minimize Maximum Component Cost
+
+**Độ khó:** Trung bình · **Tag:** Binary Search, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-maximum-component-cost/) · [Lời giải 4 ngôn ngữ](../../medium/3613-minimize-maximum-component-cost/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị vô hướng liên thông có trọng số và số `k`. Được xóa bao nhiêu cạnh tùy ý, miễn là còn **tối đa** `k` thành phần liên thông. Chi phí một thành phần là trọng số cạnh lớn nhất trong nó (0 nếu không có cạnh). Hãy làm cho chi phí lớn nhất giữa các thành phần nhỏ nhất có thể.
+
+### Cách nghĩ
+
+- **"Tối thiểu hóa giá trị lớn nhất"** gợi ý đặt câu hỏi ngưỡng: "có thể giữ mọi cạnh có trọng số `≤ W` không?". Nếu chỉ được dùng cạnh `≤ W`, cách tốt nhất là **giữ hết** chúng, vì thêm cạnh chỉ làm giảm số thành phần. Vậy `W` khả thi khi và chỉ khi đồ thị gồm các cạnh `≤ W` có không quá `k` thành phần.
+- Có thể tìm kiếm nhị phân trên `W` với union-find mỗi lần. Nhưng để ý: tăng dần `W` chính là **thêm cạnh theo trọng số tăng dần**, đúng như thuật toán **Kruskal**.
+- Chạy Kruskal, mỗi cạnh nối hai thành phần khác nhau làm giảm số thành phần đi 1. Trọng số của cạnh khiến số thành phần xuống tới `k` là đáp án. Cạnh tạo chu trình không thay đổi gì, bỏ qua.
+- Nhìn theo cây khung nhỏ nhất: Kruskal dừng sớm tương đương lấy cây khung nhỏ nhất rồi **cắt `k − 1` cạnh nặng nhất** của nó.
+- Biên: nếu `n ≤ k` thì không cần giữ cạnh nào, đáp án `0`.
+
+### Kiến thức cần có trước
+
+- Union-find (DSU).
+- Thuật toán Kruskal cho cây khung nhỏ nhất: [1584. Min Cost to Connect All Points](#p1584).
+- Dạng câu hỏi ngưỡng cho bài "min của max".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 5`, cạnh `0–1 (4)`, `1–2 (3)`, `1–3 (2)`, `3–4 (6)`, `k = 2`.
+
+```mermaid
+flowchart TD
+    S["5 thành phần"] --> A["Thêm 1–3 (2): còn 4"]
+    A --> B["Thêm 1–2 (3): còn 3"]
+    B --> C["Thêm 0–1 (4): còn 2 = k"]
+    C --> R(["Đáp án 4<br/>bỏ cạnh 3–4 (6), đỉnh 4 đứng riêng"])
+```
+
+Mối liên hệ giữa ngưỡng và số thành phần:
+
+```mermaid
+flowchart LR
+    W["Tăng ngưỡng W"] --> E["Thêm cạnh có trọng số ≤ W"]
+    E --> C["Số thành phần giảm dần"]
+    C --> Q{"Số thành phần ≤ k?"}
+    Q -- "Chưa" --> W
+    Q -- "Rồi" --> R(["W hiện tại là đáp án"])
+```
+
+### Các bước giải
+
+1. Nếu `n ≤ k`, trả về 0.
+2. Sắp xếp cạnh theo trọng số tăng dần; `comps = n`.
+3. Với mỗi cạnh nối hai thành phần khác nhau: hợp nhất, giảm `comps`; nếu `comps ≤ k` thì trả về trọng số cạnh đó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(E log E) cho sắp xếp, union-find gần như hằng số.
+- **Bộ nhớ:** O(n + E).
+
+### Sau bài này bạn nên biết
+
+- Với "min của max" trên đồ thị, hãy nghĩ đến **ngưỡng**: giữ tất cả cạnh dưới ngưỡng là tối ưu.
+- Kruskal là phiên bản "quét ngưỡng tăng dần" của tìm kiếm nhị phân, nên thường thay được tìm kiếm nhị phân + union-find.
+- Kruskal dừng ở `k` thành phần là kỹ thuật phân cụm (clustering) kinh điển.
+
+### Bài nâng cao gợi ý
+
+- [3608. Minimum Time for K Connected Components](#p3608): union-find dừng ở `k` thành phần nhưng thêm cạnh theo thứ tự giảm dần.
+- [1697. Checking Existence of Edge Length Limited Paths](#p1697): câu hỏi ngưỡng trên cạnh, xử lý truy vấn theo Kruskal.
+- [1584. Min Cost to Connect All Points](#p1584): cây khung nhỏ nhất trên đồ thị đầy đủ.
+
+### Bài liên quan (cùng tag)
+
+- [3608. Minimum Time for K Connected Components](#p3608) (Binary Search, Graph Theory, Sorting, Union-Find)
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489) (Graph Theory, Sorting, Union-Find)
+- [1632. Rank Transform of a Matrix](#p1632) (Graph Theory, Sorting, Union-Find)
+- [1697. Checking Existence of Edge Length Limited Paths](#p1697) (Graph Theory, Sorting, Union-Find)
+- [1782. Count Pairs Of Nodes](#p1782) (Binary Search, Graph Theory, Sorting)
+- [2092. Find All People With Secret](#p2092) (Graph Theory, Sorting, Union-Find)
+
+---
+
+## <a id="p3619"></a>3619. Count Islands With Total Value Divisible by K
+
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../medium/3619-count-islands-with-total-value-divisible-by-k/)
+
+### Bài toán hỏi gì
+
+Cho một lưới số nguyên không âm. Các ô dương nối nhau theo bốn hướng tạo thành một "đảo". Đếm xem có bao nhiêu đảo mà tổng giá trị các ô của nó chia hết cho `k`.
+
+### Cách nghĩ
+
+- **Nhận dạng bài:** "nhóm các ô liền nhau" là bài toán **thành phần liên thông** trên lưới, họ hàng trực tiếp của bài đếm đảo kinh điển. Điểm mới duy nhất là mỗi đảo mang thêm một con số: tổng giá trị.
+- **Mỗi ô dương thuộc đúng một đảo.** Vì vậy chỉ cần quét lưới một lần; gặp ô dương chưa thăm thì loang (DFS/BFS) hết đảo chứa nó, vừa loang vừa cộng dồn giá trị.
+- **Không cần giữ tổng thật:** câu hỏi chỉ quan tâm số dư khi chia cho `k`, nên cộng dồn theo modulo `k`. Nhờ vậy không lo tràn số dù lưới có tới 10^5 ô, mỗi ô tới 10^6.
+- **Chọn DFS lặp** (dùng ngăn xếp tự quản) thay vì đệ quy: một đảo có thể dài cả trăm nghìn ô, đệ quy dễ tràn ngăn xếp.
+
+### Kiến thức cần có trước
+
+- Duyệt lưới bốn hướng và đánh dấu ô đã thăm.
+- DFS/BFS tìm thành phần liên thông: [200. Number of Islands](#p0200).
+- Phép cộng theo modulo: `(a + b) mod k = ((a mod k) + b) mod k`.
+
+### Ý tưởng và sơ đồ
+
+Quy trình ở mức tổng thể:
+
+```mermaid
+flowchart TD
+    S["Quét từng ô (r, c)"] --> Q{"Ô dương và chưa thăm?"}
+    Q -- "Không" --> S
+    Q -- "Có" --> D["DFS loang cả đảo<br/>total = (total + giá trị) mod k"]
+    D --> M{"total == 0?"}
+    M -- "Có" --> C["count += 1"] --> S
+    M -- "Không" --> S
+```
+
+Ví dụ lưới 3 × 4, `k = 3`:
+
+```
+3 0 3 0
+0 3 0 3
+3 0 3 0
+```
+
+Không có hai ô dương nào kề nhau theo bốn hướng (chéo không tính), nên mỗi ô số 3 là một đảo riêng có tổng 3, chia hết cho 3. Đáp án là 6.
+
+```mermaid
+flowchart LR
+    A["Đảo (0,0): 3"] --> OK["3 mod 3 = 0 ✔"]
+    B["Đảo (0,2): 3"] --> OK
+    C["... 4 đảo còn lại"] --> OK
+    OK --> R(["Đếm được 6"])
+```
+
+### Các bước giải
+
+1. Tạo mảng `seen` đánh dấu ô đã thăm.
+2. Với mỗi ô dương chưa thăm: đánh dấu, đẩy vào ngăn xếp, `total = 0`.
+3. Lấy ô ra khỏi ngăn xếp, cộng giá trị vào `total` theo modulo `k`, đẩy các ô hàng xóm dương chưa thăm (đánh dấu ngay khi đẩy).
+4. Khi ngăn xếp rỗng, nếu `total == 0` thì tăng biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n), mỗi ô được đẩy vào ngăn xếp nhiều nhất một lần.
+- **Bộ nhớ:** O(m·n) cho mảng đánh dấu và ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"loang và gom thông tin"**: trong lúc duyệt một thành phần liên thông có thể tính kèm tổng, kích thước, chu vi, giá trị lớn nhất...
+- **Đánh dấu khi đẩy**, không phải khi lấy ra, để một ô không bị đẩy nhiều lần.
+- Khi chỉ cần tính chia hết, hãy làm việc với số dư để tránh tràn số.
+- Union-Find cũng giải được: hợp các ô kề, cộng tổng vào gốc; nhưng loang đơn giản hơn khi lưới không đổi.
+
+### Bài nâng cao gợi ý
+
+- [695. Max Area of Island](#p0695): cùng kiểu loang, gom diện tích thay vì tổng.
+- [1905. Count Sub Islands](#p1905): loang trên một lưới và kiểm tra điều kiện trên lưới thứ hai.
+- [2658. Maximum Number of Fish in a Grid](#p2658): loang gom tổng giá trị đảo, lấy đảo lớn nhất.
+- [463. Island Perimeter](#p0463): tính một đại lượng khác của đảo bằng cách đếm cạnh.
+
+### Bài liên quan (cùng tag)
+
+- [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [200. Number of Islands](#p0200) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [695. Max Area of Island](#p0695) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [778. Swim in Rising Water](#p0778) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [827. Making A Large Island](#p0827) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Matrix, Union-Find)
+
+---
+
+## <a id="p3629"></a>3629. Minimum Jumps to Reach End via Prime Teleportation
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Breadth-First Search, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/) · [Lời giải 4 ngôn ngữ](../../medium/3629-minimum-jumps-to-reach-end-via-prime-teleportation/)
+
+### Bài toán hỏi gì
+
+Đứng ở chỉ số `i` của mảng, một bước có thể sang `i − 1`, `i + 1`, hoặc, nếu `nums[i]` là số nguyên tố `p`, "dịch chuyển" tới bất kỳ chỉ số nào có giá trị chia hết cho `p`. Tìm số bước ít nhất để đi từ chỉ số 0 tới chỉ số cuối.
+
+### Cách nghĩ
+
+- **Mọi bước đều tốn 1** → đường ngắn nhất trên đồ thị không trọng số → **BFS**.
+- **Vấn đề là số cạnh:** một số nguyên tố nhỏ như 2 có thể nối tới hàng chục nghìn chỉ số. Nếu mỗi lần lấy ra một ô chứa số 2 ta lại duyệt hết danh sách đó, tổng chi phí thành O(n²).
+- **Quan sát then chốt:** lần **đầu tiên** BFS lấy ra một ô chứa số nguyên tố `p`, mọi chỉ số chia hết cho `p` đều được gán khoảng cách ngay lúc đó, và đó là khoảng cách cuối cùng (BFS xử lý theo tầng). Những ô chứa `p` lấy ra sau không thể cải thiện gì. Vậy **dùng danh sách của `p` một lần rồi xóa**. Đây là cùng mẹo với bài Jump Game IV.
+- **Xây danh sách "số nguyên tố → các chỉ số":** phân tích thừa số mỗi giá trị bằng sàng ước nguyên tố nhỏ nhất (SPF), thêm chỉ số vào danh sách của từng ước nguyên tố phân biệt.
+
+### Kiến thức cần có trước
+
+- BFS trên đồ thị không trọng số.
+- Sàng Eratosthenes và sàng ước nguyên tố nhỏ nhất: [204. Count Primes](05-toan-va-bit.md#p0204).
+- Mẹo xóa nhóm sau khi dùng trong BFS: [1345. Jump Game IV](#p1345).
+
+### Ý tưởng và sơ đồ
+
+Xử lý một ô khi lấy ra khỏi hàng đợi:
+
+```mermaid
+flowchart TD
+    U["Lấy u ra khỏi hàng đợi"] --> A["Hàng xóm: u − 1, u + 1"]
+    U --> P{"nums[u] là số nguyên tố p<br/>và danh sách của p còn?"}
+    P -- "Có" --> J["Thêm mọi chỉ số trong danh sách p<br/>rồi xóa danh sách"]
+    P -- "Không" --> Z["Không dịch chuyển"]
+    A --> V["Ô chưa thăm: dist = dist[u] + 1, đưa vào hàng đợi"]
+    J --> V
+```
+
+Ví dụ `nums = [1, 2, 4, 6]`:
+
+```mermaid
+flowchart LR
+    I0["chỉ số 0 (1)<br/>dist 0"] -- "bước sang phải" --> I1["chỉ số 1 (2, nguyên tố)<br/>dist 1"]
+    I1 -- "dịch chuyển: 6 chia hết cho 2" --> I3["chỉ số 3 (6)<br/>dist 2"]
+    I1 -- "dịch chuyển: 4 chia hết cho 2" --> I2["chỉ số 2 (4)<br/>dist 2"]
+```
+
+Đáp án là 2.
+
+### Các bước giải
+
+1. Nếu mảng chỉ có một phần tử, trả về 0.
+2. Sàng SPF tới `max(nums)`.
+3. Với mỗi chỉ số, phân tích giá trị và thêm chỉ số vào danh sách của từng ước nguyên tố phân biệt.
+4. BFS từ 0: hàng xóm là `u ± 1`, cộng thêm danh sách của `nums[u]` nếu nó là số nguyên tố và danh sách chưa bị xóa (xóa ngay sau khi dùng).
+5. Dừng khi chạm chỉ số cuối và trả về khoảng cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(M log log M + n log M), với M là giá trị lớn nhất: sàng cộng phân tích thừa số; mỗi danh sách chỉ duyệt một lần trong BFS.
+- **Bộ nhớ:** O(M + n log M).
+
+### Sau bài này bạn nên biết
+
+- BFS với "cạnh nhóm" (một nút nối tới cả nhóm): **dùng nhóm một lần rồi xóa** để giữ độ phức tạp tuyến tính.
+- Sàng SPF cho phép phân tích thừa số mỗi số trong O(log M).
+- Chỉ ô chứa **chính** số nguyên tố mới được dịch chuyển; ô chứa hợp số chỉ là điểm đến.
+
+### Bài nâng cao gợi ý
+
+- [1345. Jump Game IV](#p1345): cùng mẹo xóa nhóm giá trị bằng nhau sau khi dùng.
+- [2709. Greatest Common Divisor Traversal](05-toan-va-bit.md#p2709): nối chỉ số qua ước nguyên tố chung bằng Union-Find.
+- [1306. Jump Game III](#p1306): BFS/DFS trên chỉ số với bước nhảy cho bởi giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Hash Table, Math, Number Theory)
+- [952. Largest Component Size by Common Factor](#p0952) (Array, Hash Table, Math, Number Theory)
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Hash Table, Math, Number Theory)
+- [2001. Number of Pairs of Interchangeable Rectangles](01-mang-va-bang-bam.md#p2001) (Array, Hash Table, Math, Number Theory)
+- [2183. Count Array Pairs Divisible by K](05-toan-va-bit.md#p2183) (Array, Hash Table, Math, Number Theory)
+- [2521. Distinct Prime Factors of Product of Array](05-toan-va-bit.md#p2521) (Array, Hash Table, Math, Number Theory)
+
+---
+
+## <a id="p3650"></a>3650. Minimum Cost Path with Edge Reversals
+
+**Độ khó:** Trung bình · **Tag:** Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/) · [Lời giải 4 ngôn ngữ](../../medium/3650-minimum-cost-path-with-edge-reversals/)
+
+### Bài toán hỏi gì
+
+Có một đồ thị có hướng, cạnh có trọng số dương. Tại mỗi đỉnh, ta được dùng một lần quyền "đảo ngược" một cạnh đi vào đỉnh đó và đi ngay theo chiều mới với chi phí gấp đôi. Tìm chi phí nhỏ nhất đi từ đỉnh 0 tới đỉnh `n − 1`, hoặc `-1` nếu không tới được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đưa trạng thái "đã dùng quyền ở những đỉnh nào" vào Dijkstra: số trạng thái bùng nổ theo cấp số mũ.
+- **Câu hỏi then chốt:** quyền ở một đỉnh có bao giờ bị "dùng hai lần" trên đường đi ngắn nhất không? Quyền chỉ dùng **ngay lúc đứng ở đỉnh đó**. Vì mọi trọng số dương, đường đi ngắn nhất không bao giờ quay lại một đỉnh đã đi qua (quay lại chỉ tốn thêm). Vậy mỗi đỉnh được ghé tối đa một lần, nên giới hạn "một lần mỗi đỉnh" **tự động thỏa**.
+- **Biến luật chơi thành cạnh thường:** với mỗi cạnh `u → v` trọng số `w`, thêm cạnh `v → u` trọng số `2w`. Trạng thái phụ biến mất, chỉ còn Dijkstra chuẩn.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên: [743. Network Delay Time](#p0743).
+- Lý do đường đi ngắn nhất là đường đơn khi trọng số dương.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 4`, cạnh `0→1 (3)`, `3→1 (1)`, `2→3 (4)`, `0→2 (2)`:
+
+```mermaid
+flowchart LR
+    N0["0"] -- "3" --> N1["1"]
+    N0 -- "2" --> N2["2"]
+    N2 -- "4" --> N3["3"]
+    N1 -. "đảo 3→1: 2" .-> N3
+```
+
+Đường `0 → 1` (3) rồi đảo cạnh `3 → 1` để đi `1 → 3` với giá 2: tổng 5, rẻ hơn `0 → 2 → 3` (6).
+
+Quy trình:
+
+```mermaid
+flowchart TD
+    E["Mỗi cạnh u→v, w"] --> A["Thêm u→v giá w"]
+    E --> B["Thêm v→u giá 2w"]
+    A --> D["Dijkstra từ đỉnh 0"]
+    B --> D
+    D --> Q{"Tới được n-1?"}
+    Q -- "Có" --> R(["Khoảng cách tới n-1"])
+    Q -- "Không" --> X(["-1"])
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề: với mỗi cạnh `[u, v, w]`, thêm `(v, w)` vào `u` và `(u, 2w)` vào `v`.
+2. Chạy Dijkstra từ 0 bằng hàng đợi ưu tiên, bỏ qua phần tử đã lỗi thời.
+3. Khi lấy ra đỉnh `n − 1` thì trả về khoảng cách; hết hàng đợi thì trả về `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + m) log n) với `m` là số cạnh.
+- **Bộ nhớ:** O(n + m).
+
+### Sau bài này bạn nên biết
+
+- Trước khi thêm chiều trạng thái, hãy hỏi xem ràng buộc có **tự thỏa** trên lời giải tối ưu không.
+- Mẹo "cạnh ngược có giá khác" biến thao tác đặc biệt thành đồ thị thường.
+- Trong JS/TS phải tự viết heap; trong C# dùng `PriorityQueue`.
+- Có thể dừng Dijkstra ngay khi lấy ra đích.
+
+### Bài nâng cao gợi ý
+
+- [743. Network Delay Time](#p0743): Dijkstra cơ bản.
+- [1466. Reorder Routes to Make All Paths Lead to the City Zero](#p1466): cũng thêm cạnh ngược với "giá" khác để đếm số cạnh cần đảo.
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368): đổi hướng có giá, giải bằng 0-1 BFS hoặc Dijkstra.
+- [787. Cheapest Flights Within K Stops](#p0787): khi ràng buộc không tự thỏa, phải thêm chiều trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [743. Network Delay Time](#p0743) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [882. Reachable Nodes In Subdivided Graph](#p0882) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p3666"></a>3666. Minimum Operations to Equalize Binary String
+
+**Độ khó:** Khó · **Tag:** Math, String, Breadth-First Search, Union-Find, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-equalize-binary-string/) · [Lời giải 4 ngôn ngữ](../../hard/3666-minimum-operations-to-equalize-binary-string/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác lật đúng `k` vị trí khác nhau của một chuỗi nhị phân. Tìm số thao tác ít nhất để mọi ký tự thành `'1'`, hoặc trả về -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS trên trạng thái chuỗi: 2ⁿ trạng thái. Cải tiến chuẩn là BFS trên **số lượng số 0** (chỉ số lượng mới quan trọng do tính đối xứng), mỗi bước chuyển tới một dải giá trị cùng tính chẵn lẻ, cần thêm tập có thứ tự hoặc DSU để duyệt nhanh. Làm được nhưng khá phức tạp.
+- **Đổi câu hỏi: đếm số lần lật thay vì mô phỏng.** Giả sử làm `m` thao tác. Tổng số lần lật là `m·k`. Mỗi số 0 (có `z` số) phải bị lật **lẻ** lần, mỗi số 1 phải bị lật **chẵn** lần, và một vị trí bị lật nhiều nhất `m` lần (mỗi thao tác chọn nó tối đa một lần).
+- Ngược lại, nếu có cách gán số lần lật cho từng vị trí thỏa các điều kiện trên và tổng đúng bằng `m·k`, ta luôn xếp được thành `m` thao tác hợp lệ (rải các lần lật theo vòng tròn qua các thao tác). Vậy `m` khả thi **khi và chỉ khi**:
+  1. `m·k ≥ z`: mỗi số 0 cần ít nhất một lần.
+  2. `m·k − z` chẵn: phần dư phải đi theo cặp để giữ tính chẵn lẻ.
+  3. `m·k` không vượt tổng tối đa cho phép: nếu `m` lẻ, số 0 nhận tối đa `m`, số 1 tối đa `m − 1`; nếu `m` chẵn thì ngược lại `m − 1` và `m`.
+- Chỉ cần thử `m = 1, 2, ...`. Nếu có đáp án thì có đáp án không quá `n + 2`, vì với `m ≥ n` điều kiện 3 luôn đúng (khi `k < n`) và tính chẵn lẻ chỉ cần thêm một hai bước.
+
+### Kiến thức cần có trước
+
+- Tính chẵn lẻ của số lần lật: lật chẵn lần thì như không lật.
+- Lập luận "điều kiện cần và đủ" bằng đếm.
+- Phiên bản BFS: [1871. Jump Game VII](10-quy-hoach-dong.md#p1871) cho kỹ thuật duyệt dải chỉ số hiệu quả (tùy chọn).
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra một giá trị `m`:
+
+```mermaid
+flowchart TD
+    M["Thử m thao tác, tổng T = m·k lần lật"] --> A{"T >= z?"}
+    A -- "Không" --> N["m không được"]
+    A -- "Có" --> B{"T - z chẵn?"}
+    B -- "Không" --> N
+    B -- "Có" --> C{"T <= sức chứa tối đa?<br/>m lẻ: z·m + (n-z)(m-1)<br/>m chẵn: z(m-1) + (n-z)·m"}
+    C -- "Không" --> N
+    C -- "Có" --> Y(["Đáp án là m"])
+    N --> NEXT["Thử m + 1"] --> M
+```
+
+Ví dụ `s = "0101"`, `k = 3` (`n = 4`, `z = 2`):
+
+```mermaid
+flowchart LR
+    M1["m = 1: T = 3<br/>T - z = 1 lẻ: loại"] --> M2["m = 2: T = 6, T - z = 4 chẵn<br/>sức chứa = 2·1 + 2·2 = 6 >= 6"]
+    M2 --> R(["Đáp án 2"])
+```
+
+Kiểm chứng: lật vị trí 0, 1, 3 được `"1000"`, rồi lật 1, 2, 3 được `"1111"`. Hai số 1 ban đầu (vị trí 1 và 3) bị lật hai lần, đúng tính chẵn lẻ.
+
+### Các bước giải
+
+1. Đếm `z` số 0; nếu `z = 0` trả về 0.
+2. Với `m` từ 1 đến `n + 2`: nếu cả ba điều kiện đều thỏa thì trả về `m`.
+3. Trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để đếm và thử các giá trị `m`.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "số thao tác tối thiểu" có lời giải **đếm** gọn hơn BFS: hãy hỏi mỗi phần tử cần bị tác động bao nhiêu lần, và tổng tác động bị ràng buộc thế nào.
+- Ba loại ràng buộc thường gặp: chặn dưới, tính chẵn lẻ, chặn trên theo sức chứa.
+- Bẫy: `m·k` có thể vượt 2³¹ trong C#; dùng `long`. Trường hợp `k = n` chỉ làm được khi chuỗi toàn 0 hoặc toàn 1.
+
+### Bài nâng cao gợi ý
+
+- [995. Minimum Number of K Consecutive Bit Flips](03-cua-so-truot.md#p0995): lật k vị trí liên tiếp, tham lam với mảng hiệu.
+- [1529. Minimum Suffix Flips](11-tham-lam.md#p1529): đếm số lần đổi trạng thái thay vì mô phỏng.
+- [2571. Minimum Operations to Reduce an Integer to 0](05-toan-va-bit.md#p2571): tư duy đếm trên bit để tìm số thao tác tối thiểu.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Breadth-First Search, String, Union-Find)
+- [721. Accounts Merge](#p0721) (Breadth-First Search, String, Union-Find)
+- [839. Similar String Groups](#p0839) (Breadth-First Search, String, Union-Find)
+- [1202. Smallest String With Swaps](#p1202) (Breadth-First Search, String, Union-Find)
+- [2612. Minimum Reverse Operations](#p2612) (Breadth-First Search, Ordered Set, Union-Find)
+- [3235. Check if the Rectangle Corner Is Reachable](05-toan-va-bit.md#p3235) (Breadth-First Search, Math, Union-Find)
+
+---
+
+## <a id="p3690"></a>3690. Split and Merge Array Transformation
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/split-and-merge-array-transformation/) · [Lời giải 4 ngôn ngữ](../../medium/3690-split-and-merge-array-transformation/)
+
+### Bài toán hỏi gì
+
+Một thao tác là cắt ra một đoạn liên tiếp của `nums1` rồi chèn đoạn đó vào bất kỳ vị trí nào của phần còn lại. Hỏi cần ít nhất bao nhiêu thao tác để `nums1` trở thành `nums2` (hai mảng chứa cùng các giá trị, chỉ khác thứ tự).
+
+### Cách nghĩ
+
+- **Thử tìm công thức:** bài toán "sắp xếp bằng cắt dán khối" (block move) nói chung rất khó, không có công thức đơn giản. Cố gắng tham lam dễ sai.
+- **Nhìn ràng buộc:** mảng có tối đa **6 phần tử**. Số cách sắp xếp nhiều nhất là `6! = 720`. Khi không gian trạng thái nhỏ như vậy, câu hỏi đúng là: *có thể duyệt hết các trạng thái không?*
+- **Mô hình đồ thị:** mỗi cách sắp xếp là một đỉnh, mỗi thao tác cắt dán là một cạnh trọng số 1. "Ít thao tác nhất" chính là **đường đi ngắn nhất trên đồ thị không trọng số**, và BFS cho đáp án ngay khi lần đầu chạm đích.
+- Mỗi đỉnh có O(n³) cạnh: chọn đoạn `[left, right]` (O(n²)) và vị trí chèn (O(n)). Tổng cộng chỉ vài trăm nghìn phép thử.
+- Giá trị lặp lại (ví dụ hai số 1) chỉ làm một số trạng thái trùng nhau; dùng chính mảng (dưới dạng tuple hoặc chuỗi) làm khóa băm thì tự nhiên được xử lý.
+
+### Kiến thức cần có trước
+
+- BFS trên đồ thị không trọng số và lý do nó cho đường đi ngắn nhất.
+- Biểu diễn trạng thái bằng khóa băm (tuple, chuỗi nối bằng dấu phẩy).
+- Thao tác cắt và nối mảng con.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums1 = [3, 1, 2]`, `nums2 = [1, 2, 3]`: cắt `[3]` và chèn vào cuối, một bước.
+
+```mermaid
+flowchart LR
+    A["[3, 1, 2]"] -- "cắt [3], chèn cuối" --> B(["[1, 2, 3] đích"])
+    A -- "cắt [1, 2], chèn đầu" --> B
+    A -- "cắt [1], chèn đầu" --> C["[1, 3, 2]"]
+    A -- "cắt [2], chèn giữa" --> D["[3, 2, 1]"]
+```
+
+Khung BFS theo tầng: tầng `d` chứa mọi cách sắp xếp cần đúng `d` thao tác.
+
+```mermaid
+flowchart TD
+    S["Hàng đợi: nums1, dist = 0"] --> P["Lấy trạng thái cur"]
+    P --> G["Sinh mọi trạng thái kề:<br/>chọn đoạn, bỏ ra, chèn lại"]
+    G --> Q{"Đã gặp?"}
+    Q -- "Rồi" --> G
+    Q -- "Chưa" --> T{"Bằng nums2?"}
+    T -- "Có" --> R(["Trả về dist + 1"])
+    T -- "Không" --> E["Ghi dist, đưa vào hàng đợi"] --> P
+```
+
+### Các bước giải
+
+1. Nếu `nums1` đã bằng `nums2`, trả về 0.
+2. BFS từ `nums1`, lưu khoảng cách trong bảng băm (cũng là tập đã thăm).
+3. Với mỗi trạng thái, thử mọi đoạn `[left, right]`, bỏ đoạn đó ra và chèn lại ở mọi vị trí của phần còn lại.
+4. Gặp `nums2` thì trả về khoảng cách hiện tại cộng 1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n! · n⁴): tối đa `n!` trạng thái, mỗi trạng thái O(n³) bước chuyển, mỗi bước dựng mảng mới O(n).
+- **Bộ nhớ:** O(n! · n) cho bảng khoảng cách và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- **Ràng buộc rất nhỏ** (n ≤ 6 đến 10) là lời mời duyệt toàn bộ không gian trạng thái bằng BFS hoặc quay lui.
+- "Ít bước nhất, mỗi bước như nhau" gần như luôn là BFS.
+- Chọn khóa băm cho trạng thái là một quyết định thiết kế: tuple trong Python, chuỗi trong JS/C#.
+- Kiểm tra đích ngay khi sinh trạng thái giúp thoát sớm một tầng.
+
+### Bài nâng cao gợi ý
+
+- [752. Open the Lock](#p0752): BFS trên không gian các mã khóa, có trạng thái cấm.
+- [773. Sliding Puzzle](#p0773): BFS trên các cách xếp của một bảng nhỏ, khóa là chuỗi.
+- [854. K-Similar Strings](#p0854): số lần hoán đổi ít nhất giữa hai hoán vị, BFS kèm cắt tỉa.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](#p0690) (Array, Breadth-First Search, Hash Table)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Hash Table)
+- [752. Open the Lock](#p0752) (Array, Breadth-First Search, Hash Table)
+- [815. Bus Routes](#p0815) (Array, Breadth-First Search, Hash Table)
+- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Hash Table)
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Hash Table)

@@ -184,6 +184,9 @@ flowchart TD
 | 3585 | [Find Weighted Median Node in Tree](#p3585) | Khó | Binary lifting with LCA and weighted depths |
 | 3590 | [Kth Smallest Path XOR Sum](#p3590) | Khó | Small-to-large (sack) with a Fenwick tree for k-th order |
 | 3593 | [Minimum Increments to Equalize Leaf Paths](#p3593) | Trung bình | Post-order tree DP on the heaviest root-to-leaf sum |
+| 3715 | [Sum of Perfect Square Ancestors](#p3715) | Khó | Square-free kernel counting during DFS |
+| 3772 | [Maximum Subgraph Score in a Tree](#p3772) | Khó | Tree DP with rerooting |
+| 3786 | [Total Sum of Interaction Cost in Tree Groups](#p3786) | Khó | Edge contribution with per-group subtree counts |
 
 ---
 
@@ -9675,12 +9678,12 @@ stateDiagram-v2
 
 ### Bài liên quan (cùng tag)
 
+- [3715. Sum of Perfect Square Ancestors](#p3715) (Array, Depth-First Search, Math, Number Theory, Tree)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Math, Tree)
 - [2440. Create Components With Same Value](14-do-thi-bfs-dfs.md#p2440) (Array, Depth-First Search, Math, Tree)
 - [2867. Count Valid Paths in a Tree](14-do-thi-bfs-dfs.md#p2867) (Depth-First Search, Math, Number Theory, Tree)
 - [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Depth-First Search, Math, Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
-- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Tree)
 
 ---
 
@@ -11727,7 +11730,7 @@ flowchart TD
 - [2440. Create Components With Same Value](14-do-thi-bfs-dfs.md#p2440) (Depth-First Search, Math, Tree)
 - [2867. Count Valid Paths in a Tree](14-do-thi-bfs-dfs.md#p2867) (Depth-First Search, Math, Tree)
 - [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Depth-First Search, Math, Tree)
-- [94. Binary Tree Inorder Traversal](#p0094) (Depth-First Search, Tree)
+- [3715. Sum of Perfect Square Ancestors](#p3715) (Depth-First Search, Math, Tree)
 
 ---
 
@@ -12149,3 +12152,257 @@ flowchart LR
 - [2581. Count Number of Possible Root Nodes](#p2581) (Array, Depth-First Search, Dynamic Programming, Tree)
 - [2646. Minimize the Total Price of the Trips](14-do-thi-bfs-dfs.md#p2646) (Array, Depth-First Search, Dynamic Programming, Tree)
 - [2846. Minimum Edge Weight Equilibrium Queries in a Tree](14-do-thi-bfs-dfs.md#p2846) (Array, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p3715"></a>3715. Sum of Perfect Square Ancestors
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Tree, Depth-First Search, Counting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-perfect-square-ancestors/) · [Lời giải 4 ngôn ngữ](../../hard/3715-sum-of-perfect-square-ancestors/)
+
+### Bài toán hỏi gì
+
+Cho cây gốc 0, mỗi nút mang một giá trị. Với mỗi nút, đếm số tổ tiên của nó mà tích giá trị của tổ tiên và giá trị của nút là số chính phương; trả về tổng các số đếm đó trên mọi nút.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nút, đi ngược lên gốc và kiểm tra từng tích: O(n · độ sâu), tới O(n²) với cây dạng đường thẳng.
+- **Câu hỏi số học:** khi nào `a · b` là số chính phương? Khi mọi số nguyên tố có số mũ chẵn trong tích. Viết mỗi số thành (số chính phương) × (**phần không chính phương**, ta gọi là **nhân lõi**): nhân lõi là tích các số nguyên tố có số mũ lẻ. Khi đó `a · b` chính phương **khi và chỉ khi `a` và `b` có cùng nhân lõi**.
+- Bài toán biến thành: *mỗi nút có bao nhiêu tổ tiên cùng nhân lõi với nó?* Đây là bài đếm trên đường từ gốc.
+- **DFS với bộ đếm đường đi:** trong lúc DFS, các tổ tiên của nút hiện tại chính là các nút đang "mở" trên ngăn xếp. Giữ `count[nhân lõi]` cho đường từ gốc tới nút hiện tại: khi vào nút, cộng `count[k]` vào đáp án rồi tăng `count[k]`; khi rời nút, giảm lại.
+- **Tính nhân lõi nhanh:** sàng ước nguyên tố nhỏ nhất (SPF) tới `max(nums)`, rồi phân tích từng số trong O(log).
+- **DFS lặp** vì cây có thể là đường thẳng dài 10^5, đệ quy dễ tràn ngăn xếp.
+
+### Kiến thức cần có trước
+
+- Phân tích thừa số nguyên tố bằng sàng ước nhỏ nhất; sàng Eratosthenes: [204. Count Primes](05-toan-va-bit.md#p0204).
+- DFS trên cây với thao tác "vào/ra" để duy trì thông tin đường đi từ gốc.
+- Bảng đếm và kỹ thuật cộng dồn khi duyệt.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ cây `0 — 1 — 2` (đường thẳng), `nums = [2, 8, 2]`. Nhân lõi: `2 → 2`, `8 = 4·2 → 2`, `2 → 2`.
+
+```mermaid
+flowchart TD
+    N0["Vào nút 0 (lõi 2)<br/>count[2] = 0, cộng 0<br/>count[2] → 1"] --> N1["Vào nút 1 (lõi 2)<br/>cộng 1<br/>count[2] → 2"]
+    N1 --> N2["Vào nút 2 (lõi 2)<br/>cộng 2<br/>count[2] → 3"]
+    N2 --> R(["Tổng 0 + 1 + 2 = 3"])
+```
+
+Chuyển bài toán từ số chính phương sang nhân lõi:
+
+```mermaid
+flowchart LR
+    A["a = 12 = 4 · 3"] --> KA["lõi 3"]
+    B["b = 75 = 25 · 3"] --> KB["lõi 3"]
+    KA --> Q{"Cùng lõi ?"}
+    KB --> Q
+    Q -- "Có" --> S(["12 · 75 = 900 = 30²"])
+```
+
+Thao tác "ra" (giảm `count`) bảo đảm các nút ở nhánh anh em không bị tính như tổ tiên.
+
+### Các bước giải
+
+1. Sàng SPF tới `max(nums)`, tính nhân lõi của mỗi giá trị (nhân các số nguyên tố có số mũ lẻ).
+2. Dựng danh sách kề từ các cạnh.
+3. DFS lặp từ gốc với hai loại sự kiện: **vào** nút `u` thì `total += count[k]`, `count[k] += 1`, đẩy sự kiện **ra** và các con; **ra** thì `count[k] −= 1`.
+4. Trả về `total` (kiểu 64 bit vì có thể vượt 2^31).
+
+### Độ phức tạp
+
+- **Thời gian:** O(M log log M + n log M), với M là giá trị lớn nhất.
+- **Bộ nhớ:** O(M + n).
+
+### Sau bài này bạn nên biết
+
+- "Tích là số chính phương" ⇔ "cùng phần không chính phương": một phép biến đổi đưa bài số học về bài đếm bằng nhau.
+- Đếm theo tổ tiên: DFS với bộ đếm cộng khi vào, trừ khi ra.
+- Cây sâu 10^5: dùng DFS lặp với sự kiện vào/ra thay cho đệ quy.
+
+### Bài nâng cao gợi ý
+
+- [2862. Maximum Element-Sum of a Complete Subset of Indices](05-toan-va-bit.md#p2862): cũng nhóm các chỉ số theo phần không chính phương.
+- [1519. Number of Nodes in the Sub-Tree With the Same Label](14-do-thi-bfs-dfs.md#p1519): đếm theo nhãn trên cây bằng DFS.
+- [1026. Maximum Difference Between Node and Ancestor](#p1026): duy trì thông tin đường từ gốc trong DFS.
+
+### Bài liên quan (cùng tag)
+
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Counting, Hash Table, Math, Number Theory)
+- [1766. Tree of Coprimes](#p1766) (Array, Depth-First Search, Math, Number Theory, Tree)
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994) (Array, Counting, Hash Table, Math, Number Theory)
+- [2001. Number of Pairs of Interchangeable Rectangles](01-mang-va-bang-bam.md#p2001) (Array, Counting, Hash Table, Math, Number Theory)
+- [2183. Count Array Pairs Divisible by K](05-toan-va-bit.md#p2183) (Array, Counting, Hash Table, Math, Number Theory)
+- [2748. Number of Beautiful Pairs](01-mang-va-bang-bam.md#p2748) (Array, Counting, Hash Table, Math, Number Theory)
+
+---
+
+## <a id="p3772"></a>3772. Maximum Subgraph Score in a Tree
+
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subgraph-score-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3772-maximum-subgraph-score-in-a-tree/)
+
+### Bài toán hỏi gì
+
+Cho một cây, mỗi đỉnh là "tốt" hoặc "xấu". Điểm của một tập đỉnh liên thông bằng số đỉnh tốt trừ số đỉnh xấu. Với **mỗi** đỉnh, tìm điểm lớn nhất của một tập liên thông có chứa đỉnh đó.
+
+### Cách nghĩ
+
+- Gán mỗi đỉnh giá trị `+1` (tốt) hoặc `-1` (xấu); điểm là tổng giá trị của tập.
+- **Một đỉnh cố định làm gốc:** tập liên thông chứa gốc tốt nhất được dựng tham lam: gốc + với mỗi con, gắn thêm cây con của nó **nếu và chỉ nếu** phần tốt nhất trong đó dương. Đây là DP cây `down[u] = val[u] + Σ max(0, down[con])`.
+- **Ngây thơ cho mọi đỉnh:** chạy lại DP với từng đỉnh làm gốc, O(n²). Quá chậm.
+- **Câu hỏi mở khóa:** khi chuyển gốc từ `p` xuống con `c`, thứ gì thay đổi? Chỉ có một nhánh mới: "phần cây phía trên `c`", tức toàn bộ cây trừ cây con của `c`. Giá trị tốt nhất của nhánh đó (khi gắn vào `c` qua `p`) bằng `ans[p]` trừ đi phần `c` đã đóng góp cho `p`, tức `ans[p] - max(0, down[c])`.
+- Vậy `ans[c] = down[c] + max(0, ans[p] - max(0, down[c]))`. Đây là kỹ thuật **đổi gốc (rerooting)**: một lượt từ dưới lên, một lượt từ trên xuống.
+
+### Kiến thức cần có trước
+
+- DFS trên cây, thứ tự cha trước con; làm bằng ngăn xếp tường minh để tránh tràn đệ quy.
+- DP trên cây con (giống tổng đường đi lớn nhất): [124. Binary Tree Maximum Path Sum](#p0124).
+- Ý tưởng "chỉ cộng phần dương" của Kadane: [53. Maximum Subarray](10-quy-hoach-dong.md#p0053).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: cạnh `0–1, 0–2, 2–3, 2–4, 4–5`, tốt = `[1, 0, 0, 1, 0, 1]` (giá trị `+1, -1, -1, +1, -1, +1`).
+
+Lượt từ dưới lên (`down`):
+
+```mermaid
+flowchart TD
+    N0["0: val +1<br/>down = 1 + 0 + 0 = 1"]
+    N1["1: val -1<br/>down = -1"]
+    N2["2: val -1<br/>down = -1 + 1 + 0 = 0"]
+    N3["3: val +1<br/>down = 1"]
+    N4["4: val -1<br/>down = -1 + 1 = 0"]
+    N5["5: val +1<br/>down = 1"]
+    N0 --> N1
+    N0 --> N2
+    N2 --> N3
+    N2 --> N4
+    N4 --> N5
+```
+
+Lượt từ trên xuống (`ans`), ví dụ với đỉnh 2 và 1:
+
+```mermaid
+flowchart LR
+    A["ans[0] = down[0] = 1"] --> B["Đỉnh 2: phần ngoài = ans[0] - max(0, down[2]) = 1<br/>ans[2] = 0 + 1 = 1"]
+    A --> C["Đỉnh 1: phần ngoài = 1 - 0 = 1<br/>ans[1] = -1 + 1 = 0"]
+    B --> D["Đỉnh 4: phần ngoài = ans[2] - 0 = 1<br/>ans[4] = 0 + 1 = 1"]
+```
+
+Đỉnh 1 là đỉnh xấu nằm ở lá: tốt nhất là lấy nó cùng đỉnh 0 (tổng 0), tốt hơn lấy riêng nó (-1).
+
+### Các bước giải
+
+1. Dựng danh sách kề, chạy DFS bằng ngăn xếp từ đỉnh 0 để có thứ tự duyệt và mảng cha.
+2. Duyệt ngược thứ tự: `down[u] = val[u]` cộng các `down[con]` dương.
+3. `ans[0] = down[0]`; duyệt xuôi thứ tự: với mỗi `c` có cha `p`, `ans[c] = down[c] + max(0, ans[p] - max(0, down[c]))`.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): hai lượt qua cây.
+- **Bộ nhớ:** O(n) cho danh sách kề và các mảng.
+
+### Sau bài này bạn nên biết
+
+- **Mẫu đổi gốc:** khi cần một đáp án DP cây "cho mọi gốc", tính `down` một lần rồi truyền phần "phía trên" từ cha xuống con, nhớ **trừ phần con đã đóng góp** để không đếm hai lần.
+- "Chỉ gắn nhánh khi nó dương" là phiên bản cây của Kadane.
+- Với `n` lớn, dùng thứ tự duyệt từ ngăn xếp thay vì đệ quy (đặc biệt trong JS và C#).
+
+### Bài nâng cao gợi ý
+
+- [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): bài đổi gốc kinh điển, truyền tổng khoảng cách từ cha xuống con.
+- [2581. Count Number of Possible Root Nodes](#p2581): đổi gốc để đếm số dự đoán đúng với mỗi gốc.
+- [2858. Minimum Edge Reversals So Every Node Is Reachable](14-do-thi-bfs-dfs.md#p2858): đổi gốc trên cạnh có hướng.
+- [124. Binary Tree Maximum Path Sum](#p0124): DP cây với "chỉ lấy nhánh dương", nền tảng của lượt từ dưới lên.
+
+### Bài liên quan (cùng tag)
+
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2003. Smallest Missing Genetic Value in Each Subtree](#p2003) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2538. Difference Between Maximum and Minimum Price Sum](#p2538) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2581. Count Number of Possible Root Nodes](#p2581) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2646. Minimize the Total Price of the Trips](14-do-thi-bfs-dfs.md#p2646) (Array, Depth-First Search, Dynamic Programming, Tree)
+- [2846. Minimum Edge Weight Equilibrium Queries in a Tree](14-do-thi-bfs-dfs.md#p2846) (Array, Depth-First Search, Dynamic Programming, Tree)
+
+---
+
+## <a id="p3786"></a>3786. Total Sum of Interaction Cost in Tree Groups
+
+**Độ khó:** Khó · **Tag:** Array, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/total-sum-of-interaction-cost-in-tree-groups/) · [Lời giải 4 ngôn ngữ](../../hard/3786-total-sum-of-interaction-cost-in-tree-groups/)
+
+### Bài toán hỏi gì
+
+Mỗi đỉnh của một cây được gán một nhãn nhóm. Với mọi cặp đỉnh khác nhau có cùng nhãn, lấy số cạnh trên đường đi giữa chúng; trả về tổng của tất cả các khoảng cách đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS từ mỗi đỉnh để có khoảng cách tới mọi đỉnh khác, rồi cộng các cặp cùng nhóm: O(n²), quá chậm với n cỡ 10^5.
+- **Đổi thứ tự cộng: thay vì cộng theo cặp, cộng theo cạnh.** Khoảng cách giữa `u` và `v` chính là số cạnh nằm trên đường đi của chúng. Vậy tổng mọi khoảng cách = tổng, trên mọi cạnh, của *số cặp có đường đi đi qua cạnh đó*.
+- Một cạnh của cây chia cây thành hai phần. Cặp `(u, v)` đi qua cạnh khi và chỉ khi `u`, `v` nằm ở hai phía. Nếu cây con phía dưới chứa `c` đỉnh của nhóm `x` và cả cây có `total[x]` đỉnh nhóm `x`, thì số cặp nhóm `x` đi qua cạnh là `c · (total[x] - c)`.
+- Vậy ta chỉ cần biết **mỗi cây con chứa bao nhiêu đỉnh của từng nhóm**. Đó là phép cộng dồn từ dưới lên (post-order DFS).
+- Số nhóm khác nhau nhỏ (đề giới hạn nhãn trong một khoảng nhỏ), nên mỗi đỉnh giữ một mảng đếm cỡ `g` là chấp nhận được. Ta nén nhãn về `0..g-1` để mảng gọn.
+
+### Kiến thức cần có trước
+
+- Duyệt cây bằng DFS, thứ tự hậu tự (con trước cha), và cách viết DFS bằng ngăn xếp để tránh tràn đệ quy.
+- Kỹ thuật "đóng góp của cạnh": [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834).
+- Đếm cặp `c · (total - c)` khi chia tập thành hai phần.
+
+### Ý tưởng và sơ đồ
+
+Cây đường thẳng `0 - 1 - 2`, nhãn `[1, 1, 1]`, `total[1] = 3`:
+
+```mermaid
+flowchart TD
+    E1["Cạnh 1-2: cây con của 2 có c = 1<br/>đóng góp 1 · (3 - 1) = 2"] --> SUM["Tổng = 2 + 2 = 4"]
+    E0["Cạnh 0-1: cây con của 1 có c = 2<br/>đóng góp 2 · (3 - 2) = 2"] --> SUM
+    SUM --> CHK(["Kiểm tra: d(0,1) + d(1,2) + d(0,2) = 1 + 1 + 2 = 4"])
+```
+
+Luồng xử lý một đỉnh `v` khi đi ngược thứ tự DFS:
+
+```mermaid
+flowchart LR
+    A["Đỉnh v đã gom đủ đếm của các con"] --> B["Với mỗi nhóm x có c = cnt[v][x] > 0"]
+    B --> C["answer += c · (total[x] - c)"]
+    C --> D["cnt[cha của v][x] += c"]
+    D --> E(["Sang đỉnh trước đó trong thứ tự DFS"])
+```
+
+Vì ta đi thứ tự DFS từ cuối lên đầu, mọi con đều được xử lý trước cha, nên khi tới `v` thì `cnt[v]` đã đầy đủ.
+
+### Các bước giải
+
+1. Nén nhãn nhóm, đếm `total[x]`.
+2. Lập danh sách kề, chạy DFS lặp từ đỉnh 0 để có thứ tự duyệt và mảng cha.
+3. Khởi tạo `cnt[u][nhãn của u] = 1`.
+4. Duyệt thứ tự DFS từ cuối về (bỏ gốc): với đỉnh `v` và cha `p`, cộng `c · (total[x] - c)` cho từng nhóm rồi dồn `cnt[v]` vào `cnt[p]`.
+5. Trả về tổng (64-bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · g) với `g` là số nhóm khác nhau.
+- **Bộ nhớ:** O(n · g) cho các mảng đếm theo cây con.
+
+### Sau bài này bạn nên biết
+
+- "Tổng khoảng cách trên cây" gần như luôn được giải bằng **đóng góp của từng cạnh**: `(số đỉnh một phía) × (số đỉnh phía kia)`.
+- Khi có thêm điều kiện "cùng nhóm", chỉ cần tách phép đếm theo nhóm; số nhóm nhỏ thì mảng đếm theo nhóm là đủ.
+- Cây có thể là một đường thẳng dài 10^5: tránh đệ quy sâu, dùng ngăn xếp hoặc thứ tự BFS.
+- Kết quả có thể vượt 2^31, cần kiểu 64-bit.
+
+### Bài nâng cao gợi ý
+
+- [834. Sum of Distances in Tree](14-do-thi-bfs-dfs.md#p0834): tổng khoảng cách từ mỗi đỉnh tới mọi đỉnh, dùng đóng góp cạnh và đổi gốc (rerooting).
+- [2477. Minimum Fuel Cost to Report to the Capital](14-do-thi-bfs-dfs.md#p2477): số lượt đi qua mỗi cạnh phụ thuộc kích thước cây con.
+- [979. Distribute Coins in Binary Tree](#p0979): lượng xu chảy qua mỗi cạnh tính từ cây con, cùng tư duy cộng theo cạnh.
+
+### Bài liên quan (cùng tag)
+
+- [690. Employee Importance](14-do-thi-bfs-dfs.md#p0690) (Array, Depth-First Search, Tree)
+- [1110. Delete Nodes And Return Forest](#p1110) (Array, Depth-First Search, Tree)
+- [1766. Tree of Coprimes](#p1766) (Array, Depth-First Search, Tree)
+- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Tree)
+- [1932. Merge BSTs to Create Single BST](#p1932) (Array, Depth-First Search, Tree)
+- [1993. Operations on Tree](15-thiet-ke-cau-truc-du-lieu.md#p1993) (Array, Depth-First Search, Tree)

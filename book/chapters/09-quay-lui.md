@@ -97,6 +97,9 @@ flowchart TD
 | 2850 | [Minimum Moves to Spread Stones Over Grid](#p2850) | Trung bình | Backtracking assignment of surplus stones to empty cells |
 | 3211 | [Generate Binary Strings Without Adjacent Zeros](#p3211) | Trung bình | Backtracking that never places two zeros in a row |
 | 3483 | [Unique 3-Digit Even Numbers](#p3483) | Dễ | Enumerate candidates against digit counts |
+| 3646 | [Next Special Palindrome Number](#p3646) | Khó | Precompute all candidates + binary search |
+| 3669 | [Balanced K-Factor Decomposition](#p3669) | Trung bình | Backtracking over divisors |
+| 3799 | [Word Squares II](#p3799) | Trung bình | Enumerate ordered quadruples of distinct words |
 
 ---
 
@@ -704,10 +707,10 @@ flowchart LR
 
 - [2597. The Number of Beautiful Subsets](10-quy-hoach-dong.md#p2597) (Array, Backtracking, Sorting)
 - [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Array, Backtracking, Sorting)
+- [3799. Word Squares II](#p3799) (Array, Backtracking, Sorting)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting)
 - [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting)
 - [18. 4Sum](02-hai-con-tro.md#p0018) (Array, Sorting)
-- [37. Sudoku Solver](#p0037) (Array, Backtracking)
 
 ---
 
@@ -2272,12 +2275,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3799. Word Squares II](#p3799) (Array, Backtracking, Enumeration, String)
 - [79. Word Search](#p0079) (Array, Backtracking, String)
 - [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)
 - [212. Word Search II](16-cay-tien-to-trie.md#p0212) (Array, Backtracking, String)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Backtracking, String)
 - [816. Ambiguous Coordinates](04-xu-ly-chuoi.md#p0816) (Backtracking, Enumeration, String)
-- [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239) (Array, Backtracking, String)
 
 ---
 
@@ -3700,9 +3703,9 @@ flowchart TD
 - [816. Ambiguous Coordinates](04-xu-ly-chuoi.md#p0816) (Backtracking, Enumeration, String)
 - [949. Largest Time for Given Digits](#p0949) (Backtracking, Enumeration, String)
 - [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Backtracking, Enumeration, String)
+- [3799. Word Squares II](#p3799) (Backtracking, Enumeration, String)
 - [17. Letter Combinations of a Phone Number](#p0017) (Backtracking, String)
 - [22. Generate Parentheses](#p0022) (Backtracking, String)
-- [79. Word Search](#p0079) (Backtracking, String)
 
 ---
 
@@ -4737,3 +4740,255 @@ flowchart LR
 - [2122. Recover the Original Array](01-mang-va-bang-bam.md#p2122) (Array, Enumeration, Hash Table)
 - [2249. Count Lattice Points Inside a Circle](05-toan-va-bit.md#p2249) (Array, Enumeration, Hash Table)
 - [2261. K Divisible Elements Subarrays](16-cay-tien-to-trie.md#p2261) (Array, Enumeration, Hash Table)
+
+---
+
+## <a id="p3646"></a>3646. Next Special Palindrome Number
+
+**Độ khó:** Khó · **Tag:** Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/next-special-palindrome-number/) · [Lời giải 4 ngôn ngữ](../../hard/3646-next-special-palindrome-number/)
+
+### Bài toán hỏi gì
+
+Một số được gọi là "đặc biệt" nếu nó là số đối xứng (palindrome) và mỗi chữ số `d` có mặt trong nó xuất hiện đúng `d` lần. Cho `n`, tìm số đặc biệt nhỏ nhất lớn hơn hẳn `n`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tăng dần từ `n + 1` và kiểm tra từng số. Với `n` tới 10¹⁵, khoảng cách tới số đặc biệt kế tiếp có thể cực lớn, không thể đếm từng số.
+- **Đổi góc nhìn: đếm xem có bao nhiêu số đặc biệt.** Một số đặc biệt được quyết định bởi **tập chữ số** nó dùng: độ dài bằng tổng các chữ số trong tập. Chữ số 0 không thể dùng (phải xuất hiện 0 lần).
+- **Ràng buộc đối xứng:** trong số đối xứng, nhiều nhất một chữ số có số lần xuất hiện lẻ (nó nằm giữa). Chữ số `d` xuất hiện `d` lần, nên số lần lẻ khi `d` lẻ: tập chữ số chứa **tối đa một chữ số lẻ**.
+- **Giới hạn độ dài:** `n ≤ 10¹⁵` có tối đa 16 chữ số. Số 16 chữ số với tập `{2, 6, 8}` (tổng 16, toàn chữ số chẵn) là số đặc biệt và lớn hơn mọi `n` hợp lệ, nên chỉ cần xét độ dài tối đa 16.
+- **Sinh tất cả:** với mỗi tập hợp lệ, nửa trái gồm mỗi chữ số `d` lặp `d / 2` lần; sinh mọi hoán vị khác nhau của nửa trái bằng quay lui, ghép `nửa + giữa + đảo(nửa)`. Tổng cộng chỉ khoảng 2.300 số. Sắp xếp một lần, mỗi truy vấn tìm nhị phân.
+
+### Kiến thức cần có trước
+
+- Số đối xứng: [9. Palindrome Number](05-toan-va-bit.md#p0009).
+- Duyệt tập con bằng mặt nạ bit.
+- Quay lui sinh hoán vị của đa tập (tránh trùng).
+- Tìm kiếm nhị phân cận trên (upper bound).
+
+### Ý tưởng và sơ đồ
+
+Quy trình tiền xử lý:
+
+```mermaid
+flowchart TD
+    M["Mỗi tập con của chữ số 1..9"] --> C1{"Tổng ≤ 16?"}
+    C1 -- "Không" --> SKIP["Bỏ qua"]
+    C1 -- "Có" --> C2{"Tối đa một chữ số lẻ?"}
+    C2 -- "Không" --> SKIP
+    C2 -- "Có" --> H["Nửa trái: chữ số d lặp d/2 lần<br/>giữa: chữ số lẻ (nếu có)"]
+    H --> P["Quay lui: mọi hoán vị khác nhau của nửa trái"]
+    P --> NUM["Số = nửa + giữa + đảo(nửa)"]
+    NUM --> L["Danh sách đã sắp (≈ 2.300 số)"]
+```
+
+Ví dụ với tập `{1, 2}`: nửa trái là `"2"`, giữa là `"1"`, cho số `212`. Với `n = 33`, các số đặc biệt nhỏ nhất là `1, 22, 212, 333, ...`; số đầu tiên lớn hơn 33 là 212.
+
+```mermaid
+flowchart LR
+    A["1"] --> B["22"] --> C["212"] --> D["333"] --> E["4444"]
+    Q["n = 33"] -. "cận trên" .-> C
+```
+
+### Các bước giải
+
+1. Duyệt mọi mặt nạ tập chữ số 1..9; giữ tập có tổng ≤ 16 và tối đa một chữ số lẻ.
+2. Với mỗi tập, sinh mọi hoán vị khác nhau của nửa trái (chữ số `d` dùng `d / 2` lần) bằng quay lui với bảng đếm.
+3. Ghép thành số đối xứng, thêm vào tập kết quả.
+4. Sắp xếp; mỗi truy vấn trả về phần tử đầu tiên lớn hơn `n`.
+
+### Độ phức tạp
+
+- **Thời gian:** tiền xử lý tỉ lệ với số lượng số đặc biệt (khoảng 2.300) nhân độ dài; mỗi truy vấn O(log C).
+- **Bộ nhớ:** O(C) để lưu danh sách.
+
+### Sau bài này bạn nên biết
+
+- Khi đối tượng thỏa điều kiện rất "hiếm", hãy **sinh hết chúng** thay vì quét không gian số.
+- Phân tích tổ hợp trước (tập chữ số, tính chẵn lẻ) giúp cắt không gian tìm kiếm cực mạnh.
+- Sinh số đối xứng: chỉ sinh nửa trái rồi phản chiếu.
+- Lưu ý kiểu số: số 16 chữ số cần `long` trong C#; trong JS mọi số ở đây đều dưới 2⁵³ nên vẫn chính xác.
+
+### Bài nâng cao gợi ý
+
+- [9. Palindrome Number](05-toan-va-bit.md#p0009): kiểm tra số đối xứng, nền tảng.
+- [564. Find the Closest Palindrome](05-toan-va-bit.md#p0564): tìm số đối xứng gần nhất bằng cách thao tác nửa trái.
+- [906. Super Palindromes](05-toan-va-bit.md#p0906): sinh số đối xứng từ nửa trái thay vì quét cả dải số.
+- [2081. Sum of k-Mirror Numbers](05-toan-va-bit.md#p2081): sinh số đối xứng theo thứ tự tăng dần và kiểm tra ở cơ số khác.
+
+### Bài liên quan (cùng tag)
+
+- [78. Subsets](#p0078) (Backtracking, Bit Manipulation)
+- [89. Gray Code](05-toan-va-bit.md#p0089) (Backtracking, Bit Manipulation)
+- [90. Subsets II](#p0090) (Backtracking, Bit Manipulation)
+- [401. Binary Watch](05-toan-va-bit.md#p0401) (Backtracking, Bit Manipulation)
+- [473. Matchsticks to Square](#p0473) (Backtracking, Bit Manipulation)
+- [491. Non-decreasing Subsequences](#p0491) (Backtracking, Bit Manipulation)
+
+---
+
+## <a id="p3669"></a>3669. Balanced K-Factor Decomposition
+
+**Độ khó:** Trung bình · **Tag:** Math, Backtracking, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/balanced-k-factor-decomposition/) · [Lời giải 4 ngôn ngữ](../../medium/3669-balanced-k-factor-decomposition/)
+
+### Bài toán hỏi gì
+
+Viết `n` thành tích của đúng `k` số nguyên dương sao cho hiệu giữa số lớn nhất và số nhỏ nhất là nhỏ nhất. Trả về một bộ như vậy (bộ tối ưu nào cũng được chấp nhận).
+
+### Cách nghĩ
+
+- **Trực giác:** các thừa số càng gần `ⁿ√` (căn bậc k của n) càng tốt, nhưng chúng phải là ước của `n` nên không thể chọn tùy ý. Tham lam "lấy ước gần căn nhất" dễ sai.
+- **Ràng buộc nhỏ** (`k ≤ 5`, `n ≤ 10⁵`) gợi ý **liệt kê toàn bộ** cách phân tích bằng quay lui.
+- **Tránh trùng lặp:** sinh thừa số theo thứ tự **không giảm**. Mỗi bộ chỉ được sinh một lần, và ta biết ngay số nhỏ nhất (phần tử đầu) và lớn nhất (phần tử cuối).
+- **Cắt tỉa mạnh:** còn `parts` thừa số, thừa số tiếp theo ít nhất là `f`, thì tích còn lại ít nhất `f^parts`. Vậy dừng vòng lặp khi `f^parts > rem`. Thừa số cuối cùng là phần còn lại, hợp lệ nếu nó không nhỏ hơn thừa số trước.
+- Số thừa số được phép là 1, nên luôn có lời giải (ví dụ `n` nguyên tố cho `[1, ..., 1, n]`).
+
+### Kiến thức cần có trước
+
+- Quay lui sinh tổ hợp không giảm: [39. Combination Sum](#p0039), [77. Combinations](#p0077).
+- Liệt kê ước số và cắt tỉa theo chặn dưới.
+
+### Ý tưởng và sơ đồ
+
+Cây quay lui cho `n = 44`, `k = 3` (`44 = 2·2·11`):
+
+```mermaid
+flowchart TD
+    R["rem = 44, cần 3 số, f >= 1"] --> A["f = 1: rem = 44, cần 2"]
+    R --> B["f = 2: rem = 22, cần 2"]
+    A --> A1["[1, 1, 44]: hiệu 43"]
+    A --> A2["[1, 2, 22]: hiệu 21"]
+    A --> A3["[1, 4, 11]: hiệu 10"]
+    B --> B1["[2, 2, 11]: hiệu 9"]
+    B1 --> BEST(["Tốt nhất: [2, 2, 11]"])
+```
+
+Nhánh `f = 3` bị loại ngay vì 3 không chia hết 44; nhánh `f = 4` bị cắt vì `4³ = 64 > 44`.
+
+Điều kiện cắt tỉa tại mỗi nút:
+
+```mermaid
+flowchart LR
+    N["Nút (rem, parts, low)"] --> P{"parts = 1?"}
+    P -- "Có" --> L["Nếu rem >= low: ghi nhận bộ"]
+    P -- "Không" --> F["f chạy từ low khi f^parts <= rem"]
+    F --> D{"rem chia hết cho f?"}
+    D -- "Có" --> REC["Đệ quy (rem/f, parts-1, f)"]
+    D -- "Không" --> F
+```
+
+### Các bước giải
+
+1. Đệ quy `go(rem, parts, low)` với danh sách hiện tại `cur`.
+2. Khi `parts = 1`: nếu `rem ≥ low`, bộ `cur + [rem]` hoàn chỉnh; cập nhật đáp án nếu `rem − cur[0]` nhỏ hơn.
+3. Ngược lại, với `f` từ `low` trong khi `f^parts ≤ rem`: nếu `f` chia hết `rem`, thêm `f`, gọi `go(rem/f, parts−1, f)`, rồi bỏ `f`.
+4. Gọi `go(n, k, 1)` và trả về bộ tốt nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** nhỏ: số bộ phân tích không giảm của `n` thành `k` phần nhân với vòng quét ước, dưới một triệu bước với giới hạn đề.
+- **Bộ nhớ:** O(k) cho độ sâu đệ quy.
+
+### Sau bài này bạn nên biết
+
+- Sinh tổ hợp theo thứ tự không giảm vừa **tránh trùng** vừa cho **chặn dưới** để cắt tỉa.
+- Cắt tỉa kiểu `f^parts > rem` là công cụ chuẩn khi phân tích thành tích.
+- Bài có nhiều đáp án: kiểm thử phải chấp nhận mọi bộ tối ưu (ở repo dùng danh sách `accept` và so sánh không phân biệt thứ tự).
+
+### Bài nâng cao gợi ý
+
+- [254. Factor Combinations](https://leetcode.com/problems/factor-combinations/): liệt kê mọi cách phân tích thành tích, cùng kỹ thuật quay lui không giảm.
+- [1492. The kth Factor of n](05-toan-va-bit.md#p1492): liệt kê ước số hiệu quả.
+- [39. Combination Sum](#p0039): quay lui sinh tổ hợp không giảm, khuôn mẫu cho bài này.
+
+### Bài liên quan (cùng tag)
+
+- [1799. Maximize Score After N Operations](10-quy-hoach-dong.md#p1799) (Backtracking, Math, Number Theory)
+- [3348. Smallest Divisible Digit Product II](05-toan-va-bit.md#p3348) (Backtracking, Math, Number Theory)
+- [89. Gray Code](05-toan-va-bit.md#p0089) (Backtracking, Math)
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
+- [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
+- [282. Expression Add Operators](#p0282) (Backtracking, Math)
+
+---
+
+## <a id="p3799"></a>3799. Word Squares II
+
+**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/word-squares-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3799-word-squares-ii/)
+
+### Bài toán hỏi gì
+
+Từ một danh sách các từ khác nhau dài 4 chữ cái, chọn bốn từ khác nhau để làm khung của một hình vuông 4 × 4: một từ ở cạnh trên, một từ dọc cạnh trái, một từ dọc cạnh phải và một từ ở cạnh dưới, sao cho bốn góc khớp chữ cái. Trả về mọi khung hợp lệ dưới dạng `[trên, trái, phải, dưới]`, sắp xếp theo thứ tự từ điển.
+
+### Cách nghĩ
+
+- **Chỉ bốn góc là ràng buộc.** Viết rõ ra:
+  - góc trên trái: `top[0] == left[0]`;
+  - góc trên phải: `top[3] == right[0]`;
+  - góc dưới trái: `bottom[0] == left[3]`;
+  - góc dưới phải: `bottom[3] == right[3]`.
+- **Kích thước đầu vào rất nhỏ** (tối đa khoảng 15 từ), nên thử mọi bộ bốn có thứ tự gồm các từ phân biệt: nhiều nhất 15 · 14 · 13 · 12 = 32 760 bộ. Vét cạn là lựa chọn đúng; mọi cấu trúc phức tạp hơn (trie, bảng băm theo chữ cái đầu) đều không đáng.
+- **Cắt nhánh sớm:** kiểm tra góc trên trái ngay khi có `top` và `left`, góc trên phải ngay khi có `right`; vòng lặp trong cùng chỉ chạy với các bộ ba còn hy vọng.
+- **Không cần sắp xếp kết quả:** sắp xếp danh sách từ trước, rồi duyệt theo thứ tự đó. Các bộ bốn sinh ra theo đúng thứ tự từ điển của `(top, left, right, bottom)`, vì vòng ngoài cùng ứng với khóa so sánh đầu tiên.
+
+### Kiến thức cần có trước
+
+- Vét cạn có cắt nhánh, sinh hoán vị chập: [46. Permutations](#p0046).
+- So sánh từ điển của bộ nhiều thành phần.
+
+### Ý tưởng và sơ đồ
+
+Khung và bốn góc:
+
+```mermaid
+flowchart LR
+    TL["Góc trên trái<br/>top[0] = left[0]"] --- TR["Góc trên phải<br/>top[3] = right[0]"]
+    TL --- BL["Góc dưới trái<br/>left[3] = bottom[0]"]
+    TR --- BR["Góc dưới phải<br/>right[3] = bottom[3]"]
+    BL --- BR
+```
+
+Ví dụ với `able, area, echo, also`: chọn `top = able`, `left = area` (cùng chữ `a`), `right = echo` (bắt đầu bằng `e`, chữ cuối của `able`), `bottom = also` (bắt đầu bằng `a`, chữ cuối của `area`; kết thúc bằng `o`, chữ cuối của `echo`).
+
+```mermaid
+flowchart TD
+    A["Chọn top (theo thứ tự đã sắp)"] --> B["Chọn left ≠ top<br/>với left[0] = top[0]"]
+    B --> C["Chọn right khác hai từ trên<br/>với right[0] = top[3]"]
+    C --> D["Chọn bottom khác ba từ trên"]
+    D --> Q{"bottom[0] = left[3] và<br/>bottom[3] = right[3]?"}
+    Q -- "Có" --> R["Thêm [top, left, right, bottom]"]
+    Q -- "Không" --> S["Bỏ qua"]
+```
+
+### Các bước giải
+
+1. Sắp xếp các từ theo thứ tự từ điển (so sánh thứ tự mã ký tự).
+2. Bốn vòng lặp lồng nhau trên các chỉ số phân biệt cho `top`, `left`, `right`, `bottom`, cắt nhánh bằng hai góc trên.
+3. Giữ lại các bộ khớp cả hai góc dưới; kết quả đã đúng thứ tự.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n^4) trong trường hợp xấu nhất, với `n ≤ 15` chỉ vài chục nghìn bộ.
+- **Bộ nhớ:** O(1) ngoài kết quả.
+
+### Sau bài này bạn nên biết
+
+- Đọc giới hạn trước khi nghĩ thuật toán: `n ≤ 15` cho phép O(n^4) thoải mái.
+- Sắp xếp đầu vào rồi duyệt theo thứ tự là cách rẻ để có đầu ra đã sắp xếp.
+- Nhớ điều kiện "bốn từ phân biệt": không chỉ so sánh với từ ngay trước mà với mọi từ đã chọn.
+- C# nên sắp xếp bằng `string.CompareOrdinal` để khớp thứ tự của Python và JavaScript.
+
+### Bài nâng cao gợi ý
+
+- [425. Word Squares](https://leetcode.com/problems/word-squares/): hình vuông chữ đầy đủ, mọi hàng khớp mọi cột; cần trie để cắt nhánh theo tiền tố.
+- [212. Word Search II](16-cay-tien-to-trie.md#p0212): quay lui trên lưới với trie, khi vét cạn thô không còn đủ nhanh.
+- [46. Permutations](#p0046): khung sinh hoán vị, nền tảng của việc chọn các phần tử phân biệt có thứ tự.
+
+### Bài liên quan (cùng tag)
+
+- [949. Largest Time for Given Digits](#p0949) (Array, Backtracking, Enumeration, String)
+- [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Array, Backtracking, Enumeration, Sorting)
+- [47. Permutations II](#p0047) (Array, Backtracking, Sorting)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Sorting, String)
+- [79. Word Search](#p0079) (Array, Backtracking, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Backtracking, String)

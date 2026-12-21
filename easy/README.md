@@ -1,6 +1,6 @@
 # Easy problems
 
-663 solved. Back to the [main index](../README.md).
+695 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -667,3 +667,35 @@
 | 3560 | [Find Minimum Log Transportation Cost](3560-find-minimum-log-transportation-cost/solution.md) | Easy | Math | Case analysis: cut the long log into k and the rest |
 | 3582 | [Generate Tag for Video Caption](3582-generate-tag-for-video-caption/solution.md) | Easy | String, Simulation | String building and filtering |
 | 3591 | [Check if Any Element Has Prime Frequency](3591-check-if-any-element-has-prime-frequency/solution.md) | Easy | Array, Hash Table, Math, Counting, Number Theory | Frequency count plus trial-division primality |
+| 3602 | [Hexadecimal and Hexatrigesimal Conversion](3602-hexadecimal-and-hexatrigesimal-conversion/solution.md) | Easy | Math, String | Base conversion by repeated division |
+| 3606 | [Coupon Code Validator](3606-coupon-code-validator/solution.md) | Easy | Array, Hash Table, String, Sorting | Filter then sort by (category rank, code) |
+| 3622 | [Check Divisibility by Digit Sum and Product](3622-check-divisibility-by-digit-sum-and-product/solution.md) | Easy | Math | Digit extraction |
+| 3633 | [Earliest Finish Time for Land and Water Rides I](3633-earliest-finish-time-for-land-and-water-rides-i/solution.md) | Easy | Array, Two Pointers, Binary Search, Greedy, Sorting | Greedy: earliest finish of the first kind, then scan the second |
+| 3637 | [Trionic Array I](3637-trionic-array-i/solution.md) | Easy | Array | Walk the three runs |
+| 3643 | [Flip Square Submatrix Vertically](3643-flip-square-submatrix-vertically/solution.md) | Easy | Array, Two Pointers, Matrix | Two pointers on rows |
+| 3658 | [GCD of Odd and Even Sums](3658-gcd-of-odd-and-even-sums/solution.md) | Easy | Math, Number Theory | Closed-form sums |
+| 3663 | [Find The Least Frequent Digit](3663-find-the-least-frequent-digit/solution.md) | Easy | Array, Hash Table, Math, Counting | Digit counting |
+| 3668 | [Restore Finishing Order](3668-restore-finishing-order/solution.md) | Easy | Array, Hash Table | Hash set filter |
+| 3674 | [Minimum Operations to Equalize Array](3674-minimum-operations-to-equalize-array/solution.md) | Easy | Array, Bit Manipulation, Brainteaser | Observation: one whole-array AND suffices |
+| 3678 | [Smallest Absent Positive Greater Than Average](3678-smallest-absent-positive-greater-than-average/solution.md) | Easy | Array, Hash Table | Hash set and a scan upward from floor(average) + 1 |
+| 3683 | [Earliest Time to Finish One Task](3683-earliest-time-to-finish-one-task/solution.md) | Easy | Array | Minimum of start plus duration |
+| 3684 | [Maximize Sum of At Most K Distinct Elements](3684-maximize-sum-of-at-most-k-distinct-elements/solution.md) | Easy | Array, Hash Table, Greedy, Sorting | Deduplicate, sort descending, take k |
+| 3688 | [Bitwise OR of Even Numbers in an Array](3688-bitwise-or-of-even-numbers-in-an-array/solution.md) | Easy | Array, Bit Manipulation, Simulation | Single pass with a running OR |
+| 3692 | [Majority Frequency Characters](3692-majority-frequency-characters/solution.md) | Easy | Hash Table, String, Counting | Count letters, then group letters by count |
+| 3697 | [Compute Decimal Representation](3697-compute-decimal-representation/solution.md) | Easy | Array, Math | Digit extraction with a place value |
+| 3701 | [Compute Alternating Sum](3701-compute-alternating-sum/solution.md) | Easy | Array, Simulation | Single pass with a sign by index parity |
+| 3707 | [Equal Score Substrings](3707-equal-score-substrings/solution.md) | Easy | String, Prefix Sum | Prefix sum split |
+| 3712 | [Sum of Elements With Frequency Divisible by K](3712-sum-of-elements-with-frequency-divisible-by-k/solution.md) | Easy | Array, Hash Table, Counting | Frequency counting |
+| 3718 | [Smallest Missing Multiple of K](3718-smallest-missing-multiple-of-k/solution.md) | Easy | Array, Hash Table | Hash set scan of multiples |
+| 3726 | [Remove Zeros in Decimal Representation](3726-remove-zeros-in-decimal-representation/solution.md) | Easy | Math, Simulation | Digit-by-digit rebuild |
+| 3731 | [Find Missing Elements](3731-find-missing-elements/solution.md) | Easy | Array, Hash Table, Sorting | Hash set scan between min and max |
+| 3736 | [Minimum Moves to Equal Array Elements III](3736-minimum-moves-to-equal-array-elements-iii/solution.md) | Easy | Array, Math | Sum of gaps to the maximum |
+| 3740 | [Minimum Distance Between Three Equal Elements I](3740-minimum-distance-between-three-equal-elements-i/solution.md) | Easy | Array, Hash Table | Group indices by value, consecutive triples |
+| 3745 | [Maximize Expression of Three Elements](3745-maximize-expression-of-three-elements/solution.md) | Easy | Array, Greedy, Sorting, Enumeration | Two largest minus the smallest |
+| 3750 | [Minimum Number of Flips to Reverse Binary String](3750-minimum-number-of-flips-to-reverse-binary-string/solution.md) | Easy | Math, Two Pointers, String, Bit Manipulation | Compare mirrored bits |
+| 3754 | [Concatenate Non-Zero Digits and Multiply by Sum I](3754-concatenate-non-zero-digits-and-multiply-by-sum-i/solution.md) | Easy | Math | Digit scan |
+| 3769 | [Sort Integers by Binary Reflection](3769-sort-integers-by-binary-reflection/solution.md) | Easy | Array, Sorting | Sort by a computed key (reversed bits) |
+| 3774 | [Absolute Difference Between Maximum and Minimum K Elements](3774-absolute-difference-between-maximum-and-minimum-k-elements/solution.md) | Easy | Array, Sorting | Sort, then sum both ends |
+| 3783 | [Mirror Distance of an Integer](3783-mirror-distance-of-an-integer/solution.md) | Easy | Math | Reverse the digits |
+| 3794 | [Reverse String Prefix](3794-reverse-string-prefix/solution.md) | Easy | Two Pointers, String | Two-pointer reversal of a prefix |
+| 3798 | [Largest Even Number](3798-largest-even-number/solution.md) | Easy | String | Cut after the last even digit |

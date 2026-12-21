@@ -137,6 +137,8 @@ flowchart TD
 | 3546 | [Equal Sum Grid Partition I](#p3546) | Trung bình | Prefix sums over rows and columns |
 | 3548 | [Equal Sum Grid Partition II](#p3548) | Khó | Prefix sums with value counts and connectivity cases |
 | 3567 | [Minimum Absolute Difference in Sliding Submatrix](#p3567) | Trung bình | Brute force each window, sort and compare neighbours |
+| 3643 | [Flip Square Submatrix Vertically](#p3643) | Dễ | Two pointers on rows |
+| 3701 | [Compute Alternating Sum](#p3701) | Dễ | Single pass with a sign by index parity |
 
 ---
 
@@ -907,7 +909,7 @@ flowchart TD
 - [963. Minimum Area Rectangle II](05-toan-va-bit.md#p0963) (Array, Geometry, Hash Table, Math)
 - [2249. Count Lattice Points Inside a Circle](05-toan-va-bit.md#p2249) (Array, Geometry, Hash Table, Math)
 - [3588. Find Maximum Area of a Triangle](01-mang-va-bang-bam.md#p3588) (Array, Geometry, Hash Table, Math)
-- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+- [3623. Count Number of Trapezoids I](05-toan-va-bit.md#p3623) (Array, Geometry, Hash Table, Math)
 
 ---
 
@@ -4336,8 +4338,8 @@ flowchart TD
 - [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
 - [3239. Minimum Number of Flips to Make Binary Grid Palindromic I](02-hai-con-tro.md#p3239) (Array, Matrix, Two Pointers)
 - [3240. Minimum Number of Flips to Make Binary Grid Palindromic II](02-hai-con-tro.md#p3240) (Array, Matrix, Two Pointers)
+- [3643. Flip Square Submatrix Vertically](#p3643) (Array, Matrix, Two Pointers)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
-- [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Two Pointers)
 
 ---
 
@@ -7352,7 +7354,7 @@ sequenceDiagram
 - [3028. Ant on the Boundary](01-mang-va-bang-bam.md#p3028) (Array, Prefix Sum, Simulation)
 - [3179. Find the N-th Value After K Seconds](05-toan-va-bit.md#p3179) (Array, Prefix Sum, Simulation)
 - [3354. Make Array Elements Equal to Zero](18-mang-cong-don-va-cay-fenwick.md#p3354) (Array, Prefix Sum, Simulation)
-- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [3653. XOR After Range Multiplication Queries I](18-mang-cong-don-va-cay-fenwick.md#p3653) (Array, Prefix Sum, Simulation)
 
 ---
 
@@ -7750,3 +7752,153 @@ flowchart TD
 - [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Matrix, Sorting)
 - [1632. Rank Transform of a Matrix](14-do-thi-bfs-dfs.md#p1632) (Array, Matrix, Sorting)
 - [1727. Largest Submatrix With Rearrangements](#p1727) (Array, Matrix, Sorting)
+
+---
+
+## <a id="p3643"></a>3643. Flip Square Submatrix Vertically
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/flip-square-submatrix-vertically/) · [Lời giải 4 ngôn ngữ](../../easy/3643-flip-square-submatrix-vertically/)
+
+### Bài toán hỏi gì
+
+Cho một lưới số, một góc trên trái `(x, y)` và cạnh `k`. Lật ngược theo chiều dọc ô vuông `k × k` đó (hàng trên cùng đổi chỗ với hàng dưới cùng, và cứ thế vào trong), phần còn lại của lưới giữ nguyên.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sao chép ô vuông ra một mảng tạm, rồi ghi ngược lại. Đúng, nhưng tốn thêm O(k²) bộ nhớ.
+- **Quan sát:** lật dọc chỉ là **đảo thứ tự các hàng** trong ô vuông. Đảo một dãy tại chỗ là bài hai con trỏ kinh điển: một con trỏ từ trên, một từ dưới, đổi chỗ rồi tiến vào giữa.
+- Mỗi "phần tử" ở đây là một hàng con gồm các cột `y..y+k−1`, nên đổi chỗ từng ô trong khoảng cột đó (không đổi cả hàng của lưới, vì các cột ngoài ô vuông phải giữ nguyên).
+
+### Kiến thức cần có trước
+
+- Mảng hai chiều và chỉ số hàng, cột.
+- Đảo mảng bằng hai con trỏ: [344. Reverse String](02-hai-con-tro.md#p0344).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới 4 × 4, `x = 1`, `y = 0`, `k = 3`: các hàng 1..3, cột 0..2 bị lật.
+
+```mermaid
+flowchart LR
+    A["top = 1, bottom = 3<br/>đổi [5,6,7] với [13,14,15]"] --> B["top = 2, bottom = 2<br/>gặp nhau: dừng"]
+    B --> R(["Hàng 1: 13 14 15 8<br/>Hàng 3: 5 6 7 16"])
+```
+
+Vòng lặp hai con trỏ:
+
+```mermaid
+flowchart TD
+    S["top = x, bottom = x + k - 1"] --> C{"top < bottom?"}
+    C -- "Có" --> SW["Đổi grid[top][c] với grid[bottom][c]<br/>cho mọi c từ y tới y + k - 1"]
+    SW --> MV["top += 1, bottom -= 1"] --> C
+    C -- "Không" --> R(["Trả về grid"])
+```
+
+Cột 3 (giá trị 8 và 16) nằm ngoài ô vuông nên không đổi.
+
+### Các bước giải
+
+1. `top = x`, `bottom = x + k − 1`.
+2. Khi `top < bottom`: với mỗi cột `c` từ `y` tới `y + k − 1`, đổi chỗ `grid[top][c]` và `grid[bottom][c]`; rồi `top += 1`, `bottom −= 1`.
+3. Trả về lưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(k²), mỗi ô trong ô vuông được chạm tối đa một lần.
+- **Bộ nhớ:** O(1), đổi chỗ tại chỗ.
+
+### Sau bài này bạn nên biết
+
+- Nhiều phép biến đổi ma trận (lật, xoay, chuyển vị) quy về **đổi chỗ có cấu trúc** của các cặp ô.
+- Khi chỉ biến đổi một vùng con, giới hạn vòng lặp cột trong vùng đó; đừng đổi cả hàng.
+- Với số hàng lẻ, hàng giữa tự đứng yên, điều kiện `top < bottom` xử lý tự nhiên.
+
+### Bài nâng cao gợi ý
+
+- [48. Rotate Image](#p0048): xoay ma trận 90 độ tại chỗ, kết hợp chuyển vị và lật.
+- [832. Flipping an Image](02-hai-con-tro.md#p0832): lật ngang từng hàng rồi đảo bit, cùng kỹ thuật hai con trỏ.
+- [867. Transpose Matrix](#p0867): một phép biến đổi ma trận cơ bản khác.
+
+### Bài liên quan (cùng tag)
+
+- [832. Flipping an Image](02-hai-con-tro.md#p0832) (Array, Matrix, Two Pointers)
+- [1861. Rotating the Box](#p1861) (Array, Matrix, Two Pointers)
+- [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
+- [3239. Minimum Number of Flips to Make Binary Grid Palindromic I](02-hai-con-tro.md#p3239) (Array, Matrix, Two Pointers)
+- [3240. Minimum Number of Flips to Make Binary Grid Palindromic II](02-hai-con-tro.md#p3240) (Array, Matrix, Two Pointers)
+- [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Two Pointers)
+
+---
+
+## <a id="p3701"></a>3701. Compute Alternating Sum
+
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/compute-alternating-sum/) · [Lời giải 4 ngôn ngữ](../../easy/3701-compute-alternating-sum/)
+
+### Bài toán hỏi gì
+
+Tính tổng xen kẽ của mảng: cộng phần tử ở chỉ số chẵn, trừ phần tử ở chỉ số lẻ.
+
+### Cách nghĩ
+
+- Dấu của mỗi phần tử chỉ phụ thuộc vào **tính chẵn lẻ của chỉ số**, không phụ thuộc vào giá trị hay các phần tử khác. Vậy chỉ cần một lượt duyệt, cộng hoặc trừ tùy chỉ số.
+- Một cách nhìn khác: giữ biến dấu `sign` bắt đầu từ `+1` và đổi dấu sau mỗi phần tử. Hai cách tương đương; dùng `i % 2` gọn hơn.
+- Bài dễ nhưng là "viên gạch" cho các bài khó hơn, nơi ta được **sắp xếp lại** hoặc **chọn dãy con** để tổng xen kẽ lớn nhất.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng theo chỉ số.
+- Kiểm tra chẵn lẻ bằng `i % 2`.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 3, 5, 7]`:
+
+```mermaid
+flowchart LR
+    S["tổng = 0"] --> A["i = 0 (chẵn): +1<br/>tổng = 1"]
+    A --> B["i = 1 (lẻ): −3<br/>tổng = −2"]
+    B --> C["i = 2 (chẵn): +5<br/>tổng = 3"]
+    C --> D["i = 3 (lẻ): −7<br/>tổng = −4"]
+    D --> R(["Kết quả −4"])
+```
+
+Quyết định cho mỗi chỉ số:
+
+```mermaid
+flowchart TD
+    X["Phần tử nums[i]"] --> Q{"i chẵn?"}
+    Q -- "Có" --> P["tổng += nums[i]"]
+    Q -- "Không" --> M["tổng −= nums[i]"]
+```
+
+### Các bước giải
+
+1. `tổng = 0`.
+2. Với mỗi chỉ số `i`: nếu `i` chẵn thì cộng `nums[i]`, ngược lại trừ.
+3. Trả về `tổng`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi dấu hoặc trọng số chỉ phụ thuộc vào vị trí, một lượt duyệt là đủ.
+- Biến dấu luân phiên (`sign = −sign`) là thủ thuật hữu ích cho nhiều bài "xen kẽ".
+- Nếu được hoán đổi phần tử giữa các vị trí, câu hỏi chuyển thành phân bổ giá trị lớn vào ô dấu cộng.
+
+### Bài nâng cao gợi ý
+
+- [2544. Alternating Digit Sum](05-toan-va-bit.md#p2544): cùng ý tưởng nhưng trên các chữ số của một số.
+- [3695. Maximize Alternating Sum Using Swaps](11-tham-lam.md#p3695): được hoán đổi theo cặp, dùng Union-Find và tham lam.
+- [1911. Maximum Alternating Subsequence Sum](10-quy-hoach-dong.md#p1911): chọn dãy con để tổng xen kẽ lớn nhất, quy hoạch động hai trạng thái.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Simulation)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation)
+- [289. Game of Life](#p0289) (Array, Simulation)
+- [495. Teemo Attacking](#p0495) (Array, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Simulation)

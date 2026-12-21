@@ -146,6 +146,20 @@ flowchart TD
 | 3515 | [Shortest Path in a Weighted Tree](#p3515) | Khó | Euler tour + Fenwick tree (range add, point query) |
 | 3525 | [Find X Value of Array II](#p3525) | Khó | Segment tree storing prefix-product remainder counts |
 | 3569 | [Maximize Count of Distinct Primes After Split](#p3569) | Khó | Segment tree with range add over split points, lazy heaps per prime |
+| 3624 | [Number of Integers With Popcount-Depth Equal to K II](#p3624) | Khó | Precomputed depths + one Fenwick tree per depth |
+| 3653 | [XOR After Range Multiplication Queries I](#p3653) | Trung bình | Direct simulation |
+| 3655 | [XOR After Range Multiplication Queries II](#p3655) | Khó | Square-root decomposition with multiplicative difference arrays |
+| 3671 | [Sum of Beautiful Subsequences](#p3671) | Khó | Count per divisor with a Fenwick tree, then inclusion-exclusion over multiples |
+| 3691 | [Maximum Total Subarray Value II](#p3691) | Khó | Max-heap over sorted lists per left end with sparse tables |
+| 3719 | [Longest Balanced Subarray I](#p3719) | Trung bình | Enumerate start with distinct-value sets |
+| 3721 | [Longest Balanced Subarray II](#p3721) | Khó | Segment tree over left ends with range add and leftmost-zero search |
+| 3728 | [Stable Subarrays With Equal Boundary and Interior Sum](#p3728) | Trung bình | Prefix sums with a hash map keyed by (value, needed prefix) |
+| 3729 | [Count Distinct Subarrays Divisible by K in Sorted Array](#p3729) | Khó | Prefix-sum remainders minus duplicates from equal-value runs |
+| 3737 | [Count Subarrays With Majority Element I](#p3737) | Trung bình | Enumerate subarrays with a running count |
+| 3739 | [Count Subarrays With Majority Element II](#p3739) | Khó | Prefix balance with incremental counting |
+| 3762 | [Minimum Operations to Equalize Subarrays](#p3762) | Khó | Persistent segment tree for range median |
+| 3768 | [Minimum Inversion Count in Subarrays of Fixed Length](#p3768) | Khó | Sliding window with a Fenwick tree over value ranks |
+| 3777 | [Minimum Deletions to Make Alternating Substring](#p3777) | Khó | Fenwick tree over equal adjacent pairs |
 
 ---
 
@@ -213,9 +227,9 @@ flowchart LR
 - [304. Range Sum Query 2D - Immutable](#p0304) (Array, Design, Prefix Sum)
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Design, Prefix Sum)
 - [1352. Product of the Last K Numbers](15-thiet-ke-cau-truc-du-lieu.md#p1352) (Array, Design, Prefix Sum)
+- [3709. Design Exam Scores Tracker](15-thiet-ke-cau-truc-du-lieu.md#p3709) (Array, Design, Prefix Sum)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
 - [238. Product of Array Except Self](01-mang-va-bang-bam.md#p0238) (Array, Prefix Sum)
-- [284. Peeking Iterator](15-thiet-ke-cau-truc-du-lieu.md#p0284) (Array, Design)
 
 ---
 
@@ -3630,9 +3644,9 @@ flowchart TD
 - [1862. Sum of Floored Pairs](#p1862) (Array, Counting, Prefix Sum)
 - [2025. Maximum Number of Ways to Partition an Array](#p2025) (Array, Counting, Prefix Sum)
 - [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Counting, Prefix Sum)
+- [3636. Threshold Majority Queries](15-thiet-ke-cau-truc-du-lieu.md#p3636) (Array, Counting, Prefix Sum)
+- [3737. Count Subarrays With Majority Element I](#p3737) (Array, Counting, Prefix Sum)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting)
-- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Prefix Sum)
-- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting)
 
 ---
 
@@ -5328,7 +5342,7 @@ flowchart TD
 - [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Ordered Set, Prefix Sum)
 - [2251. Number of Flowers in Full Bloom](#p2251) (Array, Ordered Set, Prefix Sum)
 - [2612. Minimum Reverse Operations](14-do-thi-bfs-dfs.md#p2612) (Array, Ordered Set, Union-Find)
-- [128. Longest Consecutive Sequence](01-mang-va-bang-bam.md#p0128) (Array, Union-Find)
+- [3607. Power Grid Maintenance](14-do-thi-bfs-dfs.md#p3607) (Array, Ordered Set, Union-Find)
 
 ---
 
@@ -6152,10 +6166,10 @@ Hai mảng con đẹp tương ứng là `[3, 1, 2]` (giữa hai lần prefix = 4
 
 - [1177. Can Make Palindrome from Substring](05-toan-va-bit.md#p1177) (Array, Bit Manipulation, Hash Table, Prefix Sum)
 - [1442. Count Triplets That Can Form Two Arrays of Equal XOR](05-toan-va-bit.md#p1442) (Array, Bit Manipulation, Hash Table, Prefix Sum)
+- [3755. Find Maximum Balanced XOR Subarray Length](05-toan-va-bit.md#p3755) (Array, Bit Manipulation, Hash Table, Prefix Sum)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
 - [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421) (Array, Bit Manipulation, Hash Table)
 - [491. Non-decreasing Subsequences](09-quay-lui.md#p0491) (Array, Bit Manipulation, Hash Table)
-- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
 
 ---
 
@@ -8127,7 +8141,7 @@ flowchart LR
 - [3028. Ant on the Boundary](01-mang-va-bang-bam.md#p3028) (Array, Prefix Sum, Simulation)
 - [3179. Find the N-th Value After K Seconds](05-toan-va-bit.md#p3179) (Array, Prefix Sum, Simulation)
 - [3494. Find the Minimum Amount of Time to Brew Potions](12-ma-tran-khoang-mo-phong.md#p3494) (Array, Prefix Sum, Simulation)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Simulation)
+- [3653. XOR After Range Multiplication Queries I](#p3653) (Array, Prefix Sum, Simulation)
 
 ---
 
@@ -9085,9 +9099,9 @@ flowchart LR
 - [3380. Maximum Area Rectangle With Point Constraints I](05-toan-va-bit.md#p3380) (Array, Math, Segment Tree)
 - [3382. Maximum Area Rectangle With Point Constraints II](05-toan-va-bit.md#p3382) (Array, Math, Segment Tree)
 - [3569. Maximize Count of Distinct Primes After Split](#p3569) (Array, Math, Segment Tree)
+- [3605. Minimum Stability Factor of Array](08-tim-kiem-nhi-phan.md#p3605) (Array, Math, Segment Tree)
+- [3762. Minimum Operations to Equalize Subarrays](#p3762) (Array, Math, Segment Tree)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
-- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
-- [149. Max Points on a Line](05-toan-va-bit.md#p0149) (Array, Math)
 
 ---
 
@@ -9178,3 +9192,1150 @@ Mẹo cài đặt: trong lúc gỡ `i` khỏi giá trị cũ, đặt tạm `nums
 - [2001. Number of Pairs of Interchangeable Rectangles](01-mang-va-bang-bam.md#p2001) (Array, Hash Table, Math, Number Theory)
 - [2183. Count Array Pairs Divisible by K](05-toan-va-bit.md#p2183) (Array, Hash Table, Math, Number Theory)
 - [2521. Distinct Prime Factors of Product of Array](05-toan-va-bit.md#p2521) (Array, Hash Table, Math, Number Theory)
+
+---
+
+## <a id="p3624"></a>3624. Number of Integers With Popcount-Depth Equal to K II
+
+**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3624-number-of-integers-with-popcount-depth-equal-to-k-ii/)
+
+### Bài toán hỏi gì
+
+Mỗi số trong mảng có một **độ sâu popcount** (số lần thay số bằng số bit 1 của nó cho tới khi được 1). Cần xử lý xen kẽ hai loại truy vấn: đếm trong đoạn `[l, r]` có bao nhiêu vị trí có độ sâu bằng `k`, và gán lại giá trị tại một vị trí.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn đếm duyệt cả đoạn, O(n) mỗi lần; với 10^5 truy vấn là 10^10. Quá chậm.
+- **Quan sát 1:** độ sâu chỉ phụ thuộc vào giá trị, và với giá trị tới 10^15 thì độ sâu **không quá 5**: sau một bước số chỉ còn ≤ 50, và mọi số ≤ 50 về 1 trong tối đa 4 bước nữa. Vậy mỗi phần tử chỉ mang một **nhãn nhỏ** trong {0, 1, ..., 5}.
+- **Quan sát 2:** bài trở thành "đếm số phần tử mang nhãn `k` trong một đoạn, có cập nhật điểm". Với số nhãn nhỏ, cách gọn nhất là **một cây Fenwick cho mỗi nhãn**: cây thứ `d` có giá trị 1 tại vị trí `i` nếu `nums[i]` có độ sâu `d`.
+- **Truy vấn đếm** = hiệu hai tổng tiền tố trên cây `k`. **Cập nhật** = rút vị trí khỏi cây của độ sâu cũ, thêm vào cây của độ sâu mới (bỏ qua nếu độ sâu không đổi).
+- Cây phân đoạn lưu mảng đếm 6 phần tử ở mỗi nút cũng làm được, nhưng sáu cây Fenwick ngắn hơn nhiều.
+
+### Kiến thức cần có trước
+
+- Cây Fenwick (BIT): cộng điểm và tổng tiền tố O(log n): [307. Range Sum Query - Mutable](#p0307).
+- Độ sâu popcount: [3621. Number of Integers With Popcount-Depth Equal to K I](05-toan-va-bit.md#p3621).
+
+### Ý tưởng và sơ đồ
+
+Cấu trúc dữ liệu: sáu cây, mỗi vị trí nằm trong đúng một cây.
+
+```mermaid
+flowchart TD
+    V["nums[i]"] -- "depth(nums[i]) = d" --> T["Cây Fenwick số d<br/>cộng 1 tại i"]
+    Q1["Truy vấn [1, l, r, k]"] --> S["prefix_k(r + 1) − prefix_k(l)"]
+    Q2["Truy vấn [2, i, val]"] --> U{"depth(val) khác depth cũ?"}
+    U -- "Có" --> M["Cây cũ: −1 tại i<br/>Cây mới: +1 tại i"]
+    U -- "Không" --> K["Không làm gì"]
+```
+
+Lần theo ví dụ `nums = [3, 5, 6]` (độ sâu đều là 2):
+
+```mermaid
+flowchart LR
+    A["Ban đầu: cây 2 có 1 ở cả 3 vị trí"] --> B["Đếm [0, 2], k = 2<br/>kết quả 3"]
+    B --> C["Gán nums[1] = 4 (độ sâu 1)<br/>cây 2: −1 tại 1; cây 1: +1 tại 1"]
+    C --> D["Đếm [1, 2], k = 1<br/>kết quả 1"]
+    D --> E["Đếm [0, 1], k = 0<br/>kết quả 0"]
+```
+
+### Các bước giải
+
+1. Viết hàm `depth(x)`: lặp `x = popcount(x)` tới khi `x == 1`, đếm số bước.
+2. Tạo 6 cây Fenwick kích thước `n`; với mỗi `i`, cộng 1 tại `i` vào cây `depth(nums[i])`; lưu `cur[i]`.
+3. Truy vấn loại 1: nếu `k > 5` trả 0, ngược lại trả hiệu hai tổng tiền tố trên cây `k`.
+4. Truy vấn loại 2: tính độ sâu mới; nếu khác `cur[i]` thì chuyển vị trí giữa hai cây và cập nhật `cur[i]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q)·log n), cộng chi phí tính độ sâu gần như hằng số cho mỗi giá trị.
+- **Bộ nhớ:** O(n) cho sáu cây.
+
+### Sau bài này bạn nên biết
+
+- Khi thuộc tính của phần tử chỉ có **ít giá trị khả dĩ**, hãy dùng một cấu trúc đếm riêng cho mỗi giá trị.
+- Cập nhật điểm "đổi nhãn" = trừ ở cấu trúc cũ, cộng ở cấu trúc mới.
+- Giá trị tới 10^15 vượt 32 bit: JavaScript phải đếm bit bằng phép chia thay cho toán tử bit; C# dùng `long`.
+- Đừng quên trường hợp `k` lớn hơn mọi độ sâu có thể: trả về 0 thay vì truy cập ngoài mảng.
+
+### Bài nâng cao gợi ý
+
+- [307. Range Sum Query - Mutable](#p0307): nền tảng cộng điểm và truy vấn đoạn.
+- [3187. Peaks in Array](#p3187): đếm phần tử có tính chất trong đoạn, với cập nhật điểm làm đổi tính chất.
+- [3621. Number of Integers With Popcount-Depth Equal to K I](05-toan-va-bit.md#p3621): cùng khái niệm độ sâu, đếm trên đoạn [1, n] bằng tổ hợp.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [307. Range Sum Query - Mutable](#p0307) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+- [1649. Create Sorted Array through Instructions](#p1649) (Array, Binary Indexed Tree, Divide and Conquer, Segment Tree)
+
+---
+
+## <a id="p3653"></a>3653. XOR After Range Multiplication Queries I
+
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/xor-after-range-multiplication-queries-i/) · [Lời giải 4 ngôn ngữ](../../medium/3653-xor-after-range-multiplication-queries-i/)
+
+### Bài toán hỏi gì
+
+Mỗi truy vấn nhân các phần tử cách đều nhau một bước `k` trong một đoạn (bắt đầu từ đầu trái của đoạn) với `v`, lấy modulo 1e9+7. Sau khi áp dụng hết các truy vấn, trả về XOR của toàn bộ mảng. Ở phiên bản này kích thước nhỏ.
+
+### Cách nghĩ
+
+- **Đọc ràng buộc trước khi nghĩ thuật toán:** n và số truy vấn chỉ cỡ một nghìn. Mỗi truy vấn chạm tối đa n phần tử, nên làm đúng như mô tả tốn cỡ 10⁶ phép tính, hoàn toàn ổn.
+- Vì vậy cách tốt nhất ở đây là **mô phỏng trực tiếp**, viết cẩn thận: đi `idx = l, l+k, ...` cho đến khi vượt `r`.
+- Điểm cần để ý là số học: tích trước khi lấy modulo có thể lớn. Trong Python không sao; trong JS, giá trị nhỏ hơn 2³⁰ nhân với `v ≤ 10⁵` vẫn dưới 2⁵³ nên vẫn chính xác; trong C# dùng `long`.
+- Một quan sát quan trọng cho bài nâng cao: phép nhân modulo **giao hoán**, nên thứ tự áp dụng truy vấn không ảnh hưởng kết quả cuối. Đây là chìa khóa để tăng tốc ở phiên bản II.
+
+### Kiến thức cần có trước
+
+- Vòng lặp với bước nhảy `k`.
+- Số học modulo: `(a·b) mod p` và nguy cơ tràn số.
+- XOR và tính chất kết hợp, giao hoán của nó.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 3, 1, 5, 4]`, truy vấn `[1, 4, 2, 3]` rồi `[0, 2, 1, 2]`:
+
+```mermaid
+flowchart TD
+    A["Ban đầu: [2, 3, 1, 5, 4]"] --> B["Truy vấn 1: chỉ số 1, 3 nhân 3<br/>[2, 9, 1, 15, 4]"]
+    B --> C["Truy vấn 2: chỉ số 0, 1, 2 nhân 2<br/>[4, 18, 2, 15, 4]"]
+    C --> D(["XOR = 4 ^ 18 ^ 2 ^ 15 ^ 4 = 31"])
+```
+
+Vòng lặp cho một truy vấn:
+
+```mermaid
+flowchart LR
+    S["idx = l"] --> Q{"idx <= r?"}
+    Q -- "Có" --> M["nums[idx] = nums[idx]·v mod p"] --> N["idx += k"] --> Q
+    Q -- "Không" --> E(["Xong truy vấn"])
+```
+
+### Các bước giải
+
+1. Sao chép `nums` (không sửa dữ liệu đầu vào).
+2. Với mỗi truy vấn `[l, r, k, v]`, nhân từng `nums[idx]` với `v` modulo p cho `idx = l, l+k, ...` không vượt `r`.
+3. XOR tất cả phần tử và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(q·n) trong trường hợp xấu nhất (bước k = 1).
+- **Bộ nhớ:** O(n) cho bản sao.
+
+### Sau bài này bạn nên biết
+
+- Luôn đọc ràng buộc: nhiều bài "phiên bản I" cố ý cho phép mô phỏng trực tiếp.
+- Kiểm tra tràn số theo từng ngôn ngữ, đặc biệt JS với số thực 53 bit.
+- Phép nhân modulo giao hoán và kết hợp, nên có thể gom và sắp xếp lại các truy vấn tùy ý.
+
+### Bài nâng cao gợi ý
+
+- [3655. XOR After Range Multiplication Queries II](#p3655): cùng bài nhưng n, q tới 10⁵, cần chia căn và mảng hiệu nhân.
+- [1109. Corporate Flight Bookings](#p1109): cập nhật nhiều đoạn bằng mảng hiệu, ý tưởng nền cho phiên bản II.
+- [1480. Running Sum of 1d Array](01-mang-va-bang-bam.md#p1480): tổng tiền tố cơ bản, nền của kỹ thuật mảng hiệu.
+
+### Bài liên quan (cùng tag)
+
+- [1094. Car Pooling](#p1094) (Array, Prefix Sum, Simulation)
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Divide and Conquer, Prefix Sum)
+- [1894. Find the Student that Will Replace the Chalk](11-tham-lam.md#p1894) (Array, Prefix Sum, Simulation)
+- [3028. Ant on the Boundary](01-mang-va-bang-bam.md#p3028) (Array, Prefix Sum, Simulation)
+- [3179. Find the N-th Value After K Seconds](05-toan-va-bit.md#p3179) (Array, Prefix Sum, Simulation)
+- [3354. Make Array Elements Equal to Zero](#p3354) (Array, Prefix Sum, Simulation)
+
+---
+
+## <a id="p3655"></a>3655. XOR After Range Multiplication Queries II
+
+**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/xor-after-range-multiplication-queries-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3655-xor-after-range-multiplication-queries-ii/)
+
+### Bài toán hỏi gì
+
+Giống phiên bản I: mỗi truy vấn nhân các phần tử cách nhau bước `k` trong đoạn `[l, r]` (bắt đầu từ `l`) với `v` modulo 1e9+7, cuối cùng trả về XOR của mảng. Khác biệt: n và số truy vấn đều tới 10⁵, nên mô phỏng trực tiếp có thể quá chậm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng như phiên bản I tốn O(n/k) cho mỗi truy vấn. Với `k` lớn thì rẻ, nhưng `k = 1` khiến mỗi truy vấn tốn O(n), tổng O(n·q) = 10¹⁰.
+- **Nhận xét 1, chi phí phụ thuộc k:** truy vấn có bước lớn chỉ chạm ít phần tử; truy vấn có bước nhỏ chạm nhiều phần tử nhưng **chỉ có ít giá trị k nhỏ khác nhau**. Hai trường hợp yếu ở hai phía ngược nhau, gợi ý ngay **chia căn (sqrt decomposition)** với ngưỡng `B ≈ √n`.
+- **Nhận xét 2, mảng hiệu cho phép nhân:** với một `k` cố định, các chỉ số `i, i+k, i+2k, ...` tạo thành một "chuỗi". Một truy vấn là một **đoạn liên tiếp** trên chuỗi đó. Cập nhật đoạn bằng mảng hiệu cổ điển dùng cộng/trừ; ở đây dùng **nhân và nghịch đảo modulo**: nhân `diff[l]` với `v`, nhân `diff[last + k]` với `v⁻¹`, rồi lấy tích tiền tố theo bước `k`.
+- `v ≥ 1` và modulo là số nguyên tố nên luôn có nghịch đảo (định lý Fermat nhỏ: `v⁻¹ = v^(p−2)`).
+- Phép nhân giao hoán, nên áp dụng nhóm "bước lớn" trước hay sau nhóm "bước nhỏ" đều cho cùng kết quả.
+
+### Kiến thức cần có trước
+
+- Phiên bản đơn giản: [3653. XOR After Range Multiplication Queries I](#p3653).
+- Mảng hiệu cho cập nhật đoạn: [1109. Corporate Flight Bookings](#p1109).
+- Lũy thừa nhanh và nghịch đảo modulo theo định lý Fermat nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Phân loại truy vấn theo ngưỡng `B`:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn [l, r, k, v]"] --> C{"k >= B?"}
+    C -- "Có" --> BF["Mô phỏng trực tiếp<br/>tối đa n/B bước"]
+    C -- "Không" --> G["Gom vào nhóm theo k"]
+    G --> D["Với mỗi k: mảng hiệu nhân<br/>diff[l] *= v<br/>diff[last + k] *= nghịch đảo v"]
+    D --> P["Tích tiền tố bước k:<br/>diff[i] *= diff[i - k]"]
+    P --> A["nums[i] *= diff[i]"]
+    BF --> X(["XOR toàn mảng"])
+    A --> X
+```
+
+Mảng hiệu nhân trên một chuỗi với `k = 2`, truy vấn `[0, 4, 2, 3]` trên `n = 7` (chạm chỉ số 0, 2, 4, phần tử cuối là 4):
+
+```mermaid
+flowchart LR
+    I0["Ghi: diff[0] = 3<br/>diff[6] = nghịch đảo 3"] --> I2["Tích bước 2:<br/>diff[2] = 1 · diff[0] = 3"]
+    I2 --> I4["diff[4] = 1 · diff[2] = 3"]
+    I4 --> I6["diff[6] = nghịch đảo 3 · diff[4] = 1"]
+```
+
+Sau tích tiền tố bước 2, chỉ các chỉ số 0, 2, 4 có hệ số 3; từ chỉ số 6 trở đi hệ số trở về 1. Chuỗi lẻ (1, 3, 5) không bị ảnh hưởng.
+
+### Các bước giải
+
+1. `B = max(1, ⌊√n⌋)`.
+2. Duyệt truy vấn: nếu `k ≥ B` thì mô phỏng; ngược lại lưu `(l, r, v)` vào nhóm của `k`.
+3. Với mỗi `k` trong nhóm: tạo `diff` toàn số 1; với mỗi truy vấn tính `last = l + ⌊(r−l)/k⌋·k`, nhân `diff[l]` với `v` và, nếu `last + k < n`, nhân `diff[last + k]` với `v⁻¹`.
+4. Chạy `diff[i] *= diff[i − k]` với `i ≥ k`, rồi nhân `nums[i]` với `diff[i]`.
+5. XOR tất cả và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q)·√n + q·log p): mỗi truy vấn bước lớn tốn O(√n), mỗi giá trị `k` nhỏ tốn O(n) và có ít hơn √n giá trị như vậy.
+- **Bộ nhớ:** O(n + q).
+
+### Sau bài này bạn nên biết
+
+- **Chia căn theo tham số:** khi một tham số làm thuật toán A nhanh lúc lớn và thuật toán B nhanh lúc nhỏ, cắt tại √n để cả hai cùng bị chặn.
+- **Mảng hiệu tổng quát hóa** cho mọi phép toán có nghịch đảo: cộng/trừ, XOR/XOR, nhân/nghịch đảo modulo.
+- Bẫy: JS cần nhân modulo an toàn (tách số thành hai nửa 16 bit) vì tích hai số gần 10⁹ vượt 2⁵³.
+
+### Bài nâng cao gợi ý
+
+- [3653. XOR After Range Multiplication Queries I](#p3653): phiên bản mô phỏng để kiểm tra lời giải.
+- [1109. Corporate Flight Bookings](#p1109): mảng hiệu cộng cơ bản cho nhiều đoạn.
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526): tư duy mảng hiệu theo chiều ngược lại.
+
+### Bài liên quan (cùng tag)
+
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Divide and Conquer, Prefix Sum)
+- [3410. Maximize Subarray Sum After Removing All Occurrences of One Element](10-quy-hoach-dong.md#p3410) (Array, Divide and Conquer, Prefix Sum)
+- [3636. Threshold Majority Queries](15-thiet-ke-cau-truc-du-lieu.md#p3636) (Array, Divide and Conquer, Prefix Sum)
+- [3653. XOR After Range Multiplication Queries I](#p3653) (Array, Divide and Conquer, Prefix Sum)
+- [3719. Longest Balanced Subarray I](#p3719) (Array, Divide and Conquer, Prefix Sum)
+- [3721. Longest Balanced Subarray II](#p3721) (Array, Divide and Conquer, Prefix Sum)
+
+---
+
+## <a id="p3671"></a>3671. Sum of Beautiful Subsequences
+
+**Độ khó:** Khó · **Tag:** Array, Math, Binary Indexed Tree, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-beautiful-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/3671-sum-of-beautiful-subsequences/)
+
+### Bài toán hỏi gì
+
+Xét mọi dãy con **tăng ngặt** khác rỗng của mảng. Mỗi dãy con đóng góp đúng bằng ước chung lớn nhất (GCD) của nó. Tính tổng mọi đóng góp đó, lấy theo modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi dãy con tăng: số lượng có thể là hàm mũ. Không khả thi.
+- Gom theo GCD: tổng cần tính là `Σ g · (số dãy con tăng có GCD đúng bằng g)`. Đếm "GCD **đúng bằng** g" rất khó trực tiếp.
+- **Câu hỏi mở khóa:** đếm "GCD là **bội** của d" thì sao? Một dãy có GCD chia hết cho `d` khi và chỉ khi **mọi** phần tử chia hết cho `d`. Vậy chỉ cần lọc ra các phần tử chia hết cho `d` (giữ nguyên thứ tự) và đếm số dãy con tăng ngặt của dãy đã lọc.
+- Đếm số dãy con tăng là bài quen thuộc: số dãy kết thúc tại giá trị `w` bằng `1 +` tổng số dãy kết thúc tại các giá trị nhỏ hơn đã gặp. Tổng tiền tố theo giá trị, có cập nhật, chính là **cây Fenwick (BIT)**.
+- Từ "bội của d" về "đúng bằng d": **bao hàm - loại trừ** từ lớn xuống nhỏ, `exact[d] = cnt[d] - Σ exact[k·d]` với k ≥ 2.
+- Chi phí có ổn không? Mỗi phần tử chỉ xuất hiện trong dãy lọc của các **ước** của nó, với giá trị tới 7·10^4 thì mỗi số có không quá khoảng một trăm ước. Chia giá trị cho `d` trước khi đưa vào cây giúp cây chỉ cần kích thước `max / d`.
+
+### Kiến thức cần có trước
+
+- Cây Fenwick: cộng điểm, truy vấn tổng tiền tố trong O(log n).
+- Đếm dãy con tăng bằng DP: liên hệ [300. Longest Increasing Subsequence](10-quy-hoach-dong.md#p0300).
+- GCD, ước số, nguyên lý bao hàm - loại trừ trên bội số (ý tưởng gần với hàm Möbius).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [4, 6]`: dãy con tăng là `[4]`, `[6]`, `[4, 6]` với GCD lần lượt 4, 6, 2, tổng 12.
+
+```mermaid
+flowchart TD
+    N["nums = [4, 6]"] --> D1["d = 1: dãy lọc [4, 6]<br/>cnt[1] = 3"]
+    N --> D2["d = 2: dãy lọc [2, 3] (đã chia 2)<br/>cnt[2] = 3"]
+    N --> D3["d = 3: [2] → cnt[3] = 1<br/>d = 4: [1] → cnt[4] = 1<br/>d = 6: [1] → cnt[6] = 1"]
+    D3 --> E["Từ trên xuống:<br/>exact[6]=1, exact[4]=1, exact[3]=1-1=0<br/>exact[2]=3-1-1=1, exact[1]=3-1-0-1-1=0"]
+    D1 --> E
+    D2 --> E
+    E --> R(["Tổng d · exact[d] = 6 + 4 + 2 = 12"])
+```
+
+Đếm số dãy con tăng ngặt của một dãy lọc bằng Fenwick, ví dụ dãy `[2, 1, 3]`:
+
+```mermaid
+flowchart LR
+    A["w = 2<br/>c = 1 + tổng(≤1) = 1"] --> B["w = 1<br/>c = 1 + tổng(≤0) = 1"]
+    B --> C["w = 3<br/>c = 1 + tổng(≤2) = 1 + 1 + 1 = 3"]
+    C --> T(["cnt = 1 + 1 + 3 = 5"])
+```
+
+Truy vấn dùng `w - 1` (chứ không phải `w`) để giữ điều kiện **tăng ngặt**: hai giá trị bằng nhau không được nối với nhau.
+
+### Các bước giải
+
+1. Tìm các ước của mỗi giá trị phân biệt (thử chia tới căn bậc hai).
+2. Duyệt mảng theo thứ tự; với mỗi ước `d` của phần tử `v`, thêm `v / d` vào `seq[d]`.
+3. Với mỗi `d` có `seq[d]` khác rỗng: dùng Fenwick kích thước `max / d` để đếm số dãy con tăng ngặt, được `cnt[d]`.
+4. Duyệt `d` từ `max` xuống 1: `exact[d] = cnt[d] - Σ exact[bội của d lớn hơn d]`; cộng `d · exact[d]` vào đáp án (mọi phép tính theo modulo).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · D · log M + M log M), với D là số ước tối đa của một giá trị và M là giá trị lớn nhất.
+- **Bộ nhớ:** O(n · D + M) cho các dãy lọc và mảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"đếm theo bội rồi bao hàm - loại trừ"**: khi điều kiện "GCD đúng bằng g" khó, hãy đếm "GCD chia hết cho g" rồi trừ dần từ lớn xuống.
+- Đếm dãy con tăng ngặt = DP + Fenwick theo giá trị; truy vấn `w - 1` để loại phần tử bằng nhau.
+- Chia giá trị cho `d` để thu nhỏ miền giá trị, giúp tổng kích thước các cây chỉ là O(M log M).
+- Phép trừ theo modulo phải cộng lại MOD để không ra số âm.
+
+### Bài nâng cao gợi ý
+
+- [673. Number of Longest Increasing Subsequence](10-quy-hoach-dong.md#p0673): đếm dãy con tăng kèm điều kiện độ dài.
+- [1819. Number of Different Subsequences GCDs](05-toan-va-bit.md#p1819): lập luận theo bội số để biết GCD nào đạt được.
+- [315. Count of Smaller Numbers After Self](#p0315): luyện cây Fenwick trên giá trị.
+- [1994. The Number of Good Subsets](05-toan-va-bit.md#p1994): đếm tập con với ràng buộc số học, cũng cần tư duy theo ước.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Math, Number Theory)
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
+- [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Math, Number Theory)
+- [1250. Check If It Is a Good Array](05-toan-va-bit.md#p1250) (Array, Math, Number Theory)
+- [1627. Graph Connectivity With Threshold](14-do-thi-bfs-dfs.md#p1627) (Array, Math, Number Theory)
+- [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Array, Math, Number Theory)
+
+---
+
+## <a id="p3691"></a>3691. Maximum Total Subarray Value II
+
+**Độ khó:** Khó · **Tag:** Array, Greedy, Segment Tree, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-subarray-value-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3691-maximum-total-subarray-value-ii/)
+
+### Bài toán hỏi gì
+
+Giá trị của một mảng con là phần tử lớn nhất trừ phần tử nhỏ nhất. Chọn đúng `k` mảng con **khác nhau** (khác điểm đầu hoặc điểm cuối) để tổng giá trị lớn nhất.
+
+### Cách nghĩ
+
+- **So với phiên bản I:** không được chọn lặp nữa, nên đáp án là tổng của `k` giá trị lớn nhất trong số mọi mảng con. Bài toán trở thành **"tìm k phần tử lớn nhất trong một tập rất lớn"**.
+- **Ngây thơ:** liệt kê đủ n(n+1)/2 mảng con rồi sắp xếp, O(n² log n), quá chậm với n tới 5·10⁴.
+- **Câu hỏi then chốt:** tập giá trị này có cấu trúc gì? Cố định điểm đầu `l`. Khi điểm cuối lùi từ `n − 1` về `l`, max chỉ có thể giảm và min chỉ có thể tăng, nên giá trị **không tăng**. Vậy với mỗi `l`, dãy giá trị của `[l, n−1], [l, n−2], ..., [l, l]` đã **sắp xếp giảm dần sẵn**.
+- Ta có `n` danh sách đã sắp xếp và cần `k` phần tử lớn nhất của hợp chúng: đây đúng là bài **trộn k danh sách bằng heap**. Đặt phần tử đầu của mỗi danh sách vào max-heap; mỗi lần lấy ra phần tử lớn nhất `(l, r)`, ta đẩy phần tử kế tiếp trong cùng danh sách là `(l, r − 1)`.
+- Để tính giá trị một đoạn trong O(1), dùng **bảng thưa (sparse table)** cho max và min trên đoạn: mảng không đổi nên tiền xử lý O(n log n) là đủ.
+
+### Kiến thức cần có trước
+
+- Heap (hàng đợi ưu tiên) và kỹ thuật trộn nhiều danh sách đã sắp xếp: [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373).
+- Bảng thưa: truy vấn max/min trên đoạn trong O(1) nhờ hai khối lũy thừa 2 chồng lên nhau.
+- Phiên bản dễ: [3689. Maximum Total Subarray Value I](11-tham-lam.md#p3689).
+
+### Ý tưởng và sơ đồ
+
+Coi mỗi điểm đầu `l` là một hàng của một "ma trận" mà mỗi hàng giảm dần từ trái sang phải (từ đoạn dài nhất đến đoạn ngắn nhất):
+
+```mermaid
+flowchart LR
+    subgraph L0["l = 0"]
+        A1["[0..3] = 4"] --> A2["[0..2] = 3"] --> A3["[0..1] = 2"] --> A4["[0..0] = 0"]
+    end
+    subgraph L1["l = 1"]
+        B1["[1..3] = 4"] --> B2["[1..2] = 3"] --> B3["[1..1] = 0"]
+    end
+    subgraph L2["l = 2"]
+        C1["[2..3] = 4"] --> C2["[2..2] = 0"]
+    end
+```
+
+(ví dụ `nums = [4, 2, 5, 1]`). Heap luôn giữ "đầu hàng" của mỗi hàng; lấy `k = 3` lần:
+
+```mermaid
+flowchart TD
+    H0["Heap: 4 (l=0), 4 (l=1), 4 (l=2), 0 (l=3)"] --> P1["Lấy 4 (l=0, r=3)<br/>đẩy [0..2] = 3"]
+    P1 --> P2["Lấy 4 (l=1, r=3)<br/>đẩy [1..2] = 3"]
+    P2 --> P3["Lấy 4 (l=2, r=3)<br/>đẩy [2..2] = 0"]
+    P3 --> R(["Tổng = 12"])
+```
+
+Bảng thưa: `hi[j][i]` là max của đoạn dài `2^j` bắt đầu tại `i`. Một đoạn `[l, r]` dài `len` được phủ bởi hai khối dài `2^b` với `b = floor(log2(len))`, một khối bắt đầu tại `l`, một khối kết thúc tại `r`.
+
+### Các bước giải
+
+1. Dựng hai bảng thưa cho max và min.
+2. Đẩy `(giá trị(l, n−1), l, n−1)` vào max-heap cho mọi `l`.
+3. Lặp `k` lần: lấy đỉnh heap, cộng giá trị; nếu `r > l` thì đẩy `(giá trị(l, r−1), l, r−1)`.
+4. Trả về tổng (số 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n + k log n): dựng bảng, rồi `k` lần lấy/đẩy heap.
+- **Bộ nhớ:** O(n log n) cho bảng thưa, O(n) cho heap.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"k phần tử lớn nhất của một tập có cấu trúc"**: tìm cách chia tập thành nhiều dãy đã sắp xếp rồi trộn bằng heap, chỉ sinh phần tử khi cần.
+- Tính đơn điệu của max/min khi thu hẹp đoạn là chìa khóa để thấy các dãy đã sắp xếp.
+- Bảng thưa phù hợp khi mảng không đổi và cần rất nhiều truy vấn max/min; nếu mảng thay đổi thì dùng cây phân đoạn.
+- Mỗi cặp `(l, r)` được sinh đúng một lần, nên không lo chọn trùng mảng con.
+
+### Bài nâng cao gợi ý
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378): cùng mẫu trộn các hàng đã sắp xếp bằng heap.
+- [1508. Range Sum of Sorted Subarray Sums](08-tim-kiem-nhi-phan.md#p1508): lấy các tổng mảng con theo thứ tự, có thể dùng heap theo điểm đầu.
+- [2386. Find the K-Sum of an Array](17-sap-xep-heap-chia-de-tri.md#p2386): k tổng lớn nhất của dãy con, sinh trạng thái lần lượt bằng heap.
+- [2104. Sum of Subarray Ranges](07-ngan-xep.md#p2104): tổng `max − min` của mọi mảng con bằng ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Heap (Priority Queue), Segment Tree)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue))
+- [621. Task Scheduler](11-tham-lam.md#p0621) (Array, Greedy, Heap (Priority Queue))
+- [630. Course Schedule III](11-tham-lam.md#p0630) (Array, Greedy, Heap (Priority Queue))
+- [632. Smallest Range Covering Elements from K Lists](03-cua-so-truot.md#p0632) (Array, Greedy, Heap (Priority Queue))
+- [659. Split Array into Consecutive Subsequences](11-tham-lam.md#p0659) (Array, Greedy, Heap (Priority Queue))
+
+---
+
+## <a id="p3719"></a>3719. Longest Balanced Subarray I
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-subarray-i/) · [Lời giải 4 ngôn ngữ](../../medium/3719-longest-balanced-subarray-i/)
+
+### Bài toán hỏi gì
+
+Một đoạn con liên tiếp được gọi là cân bằng nếu số giá trị chẵn **khác nhau** trong nó bằng số giá trị lẻ **khác nhau**. Tìm độ dài đoạn cân bằng dài nhất (0 nếu không có). Mảng dài tối đa khoảng 1500.
+
+### Cách nghĩ
+
+- **Phản xạ đầu tiên** với "đoạn dài nhất có số chẵn bằng số lẻ" là tổng tiền tố với +1/−1, như bài số 0 bằng số 1. Nhưng chữ **"khác nhau"** phá vỡ cách đó: một giá trị lặp lại không được tính lần thứ hai, mà "đã xuất hiện trong đoạn chưa" lại phụ thuộc vào điểm đầu của đoạn.
+- **Ràng buộc nhỏ** (n ≈ 1500) cho phép duyệt O(n²) đoạn, khoảng một triệu đoạn, miễn mỗi bước kéo dài là O(1).
+- **Cố định điểm đầu `i`, kéo dài `j`:** giữ một tập hợp các giá trị đã có trong đoạn và một số `diff` = (số chẵn khác nhau) − (số lẻ khác nhau). Một giá trị chỉ thay đổi `diff` **lần đầu tiên** nó vào đoạn: +1 nếu chẵn, −1 nếu lẻ. Đoạn cân bằng khi `diff = 0`.
+- Phiên bản lớn hơn của bài (mảng tới 10^5) cần cây phân đoạn trên các điểm đầu; ở đây vòng lặp đôi là đủ.
+
+### Kiến thức cần có trước
+
+- Tập hợp băm để kiểm tra "đã gặp chưa".
+- Mẹo +1/−1 cho bài "số lượng hai loại bằng nhau": [525. Contiguous Array](#p0525).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 2, 2, 5, 4]`, điểm đầu `i = 0`:
+
+```mermaid
+flowchart LR
+    A["3 lẻ, mới<br/>diff = -1"] --> B["2 chẵn, mới<br/>diff = 0 ✓ dài 2"]
+    B --> C["2 đã có<br/>diff = 0 ✓ dài 3"]
+    C --> D["5 lẻ, mới<br/>diff = -1"]
+    D --> E["4 chẵn, mới<br/>diff = 0 ✓ dài 5"]
+```
+
+Đáp án 5: hai số chẵn `{2, 4}` và hai số lẻ `{3, 5}`. Chú ý số `2` lặp lại không làm `diff` thay đổi.
+
+Một bước kéo dài:
+
+```mermaid
+flowchart TD
+    S["Thêm nums[j]"] --> Q{"Đã có trong tập ?"}
+    Q -- "Có" --> K["diff giữ nguyên"]
+    Q -- "Chưa" --> P{"Chẵn ?"}
+    P -- "Có" --> U["diff += 1"]
+    P -- "Không" --> V["diff -= 1"]
+    U --> Z{"diff = 0 ?"}
+    V --> Z
+    K --> Z
+    Z -- "Có" --> R(["Cập nhật đáp án j - i + 1"])
+```
+
+### Các bước giải
+
+1. Với mỗi điểm đầu `i`: tập hợp rỗng, `diff = 0`.
+2. Với mỗi `j ≥ i`: nếu `nums[j]` mới, thêm vào tập và cộng +1 (chẵn) hoặc −1 (lẻ) vào `diff`.
+3. Nếu `diff = 0`, cập nhật đáp án bằng `j − i + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²) trung bình (thao tác tập hợp băm O(1)).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Chữ "khác nhau" thường làm hỏng mẹo tổng tiền tố, vì đóng góp của một phần tử phụ thuộc điểm đầu đoạn.
+- Khi n nhỏ, cố định một đầu và cập nhật tăng dần là lời giải đơn giản và chắc chắn.
+- Gộp hai bộ đếm thành một hiệu số `diff` giúp điều kiện "bằng nhau" thành "bằng 0".
+
+### Bài nâng cao gợi ý
+
+- [992. Subarrays with K Different Integers](03-cua-so-truot.md#p0992): đếm đoạn theo số giá trị khác nhau bằng hai con trỏ.
+- [2461. Maximum Sum of Distinct Subarrays With Length K](03-cua-so-truot.md#p2461): cửa sổ trượt với ràng buộc các giá trị khác nhau.
+- [3713. Longest Balanced Substring I](04-xu-ly-chuoi.md#p3713): cùng kiểu cố định điểm đầu, kiểm tra cân bằng O(1) khi kéo dài.
+
+### Bài liên quan (cùng tag)
+
+- [3410. Maximize Subarray Sum After Removing All Occurrences of One Element](10-quy-hoach-dong.md#p3410) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3721. Longest Balanced Subarray II](#p3721) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3737. Count Subarrays With Majority Element I](#p3737) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3739. Count Subarrays With Majority Element II](#p3739) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3636. Threshold Majority Queries](15-thiet-ke-cau-truc-du-lieu.md#p3636) (Array, Divide and Conquer, Hash Table, Prefix Sum)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Divide and Conquer, Hash Table)
+
+---
+
+## <a id="p3721"></a>3721. Longest Balanced Subarray II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-subarray-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3721-longest-balanced-subarray-ii/)
+
+### Bài toán hỏi gì
+
+Tìm đoạn con liên tiếp dài nhất mà số **giá trị chẵn khác nhau** bằng số **giá trị lẻ khác nhau** trong đoạn đó. Không có đoạn nào như vậy thì trả về 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi đầu trái, mở rộng sang phải và đếm số giá trị chẵn/lẻ khác nhau bằng một tập hợp. Mất O(n²), đủ cho phiên bản I nhưng quá chậm với n = 10^5.
+- **Đổi góc nhìn:** cố định đầu phải `r` và xét **mọi đầu trái cùng lúc**. Gọi `f[l]` = (số giá trị chẵn khác nhau) − (số giá trị lẻ khác nhau) trong `nums[l..r]`. Ta cần `l` nhỏ nhất với `f[l] = 0`.
+- **Câu hỏi then chốt:** khi `r` tiến thêm một bước tới giá trị `x`, những `f[l]` nào thay đổi? Gọi `p` là lần xuất hiện trước đó của `x`. Với `l ≤ p`, `x` đã có trong đoạn nên không đổi gì; với `l` trong `(p, r]`, `x` là giá trị mới. Vậy chỉ cần **cộng +1 (x chẵn) hoặc −1 (x lẻ) trên một khoảng**: đúng sở trường của cây phân đoạn lười (lazy segment tree).
+- **Tìm số 0 trái nhất:** cây phân đoạn thường chỉ tìm được min/max, không tìm được "giá trị bằng 0". Mấu chốt là tính **liên tục**: đi từ `l+1` sang `l` chỉ thêm một phần tử, nên `f` thay đổi tối đa 1 đơn vị. Một dãy nhảy từng bước ±1 không thể "nhảy qua" số 0, nên một nút nằm gọn trong `[0, r]` chứa số 0 **khi và chỉ khi** `min ≤ 0 ≤ max`. Nhờ đó ta đi xuống cây như tìm kiếm nhị phân.
+
+### Kiến thức cần có trước
+
+- Cây phân đoạn với cập nhật khoảng và lan truyền lười.
+- Kỹ thuật "lần xuất hiện trước" khi đếm giá trị khác nhau: [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262).
+- Biến bài "cân bằng" thành "hiệu bằng 0": [525. Contiguous Array](#p0525).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 2, 2, 5, 4]`. Mảng `f` sau mỗi bước (chỉ xét `l ≤ r`):
+
+```mermaid
+flowchart TD
+    A["r = 0, x = 3 lẻ, p = -1<br/>cộng -1 trên [0,0]<br/>f = [-1]"] --> B["r = 1, x = 2 chẵn, p = -1<br/>cộng +1 trên [0,1]<br/>f = [0, 1] → l = 0, dài 2"]
+    B --> C["r = 2, x = 2, p = 1<br/>cộng +1 trên [2,2]<br/>f = [0, 1, 1] → dài 3"]
+    C --> D["r = 3, x = 5 lẻ, p = -1<br/>cộng -1 trên [0,3]<br/>f = [-1, 0, 0, -1] → l = 1, dài 3"]
+    D --> E["r = 4, x = 4 chẵn, p = -1<br/>cộng +1 trên [0,4]<br/>f = [0, 1, 1, 0, 1] → l = 0, dài 5"]
+```
+
+Cách đi xuống cây để tìm số 0 trái nhất:
+
+```mermaid
+flowchart TD
+    N{"Nút [lo, hi]"} -- "lo > r" --> X(["Bỏ qua"])
+    N -- "hi ≤ r và 0 ngoài [min, max]" --> X
+    N -- "lo = hi" --> L(["Trả về lo"])
+    N -- "còn lại" --> T["Đẩy lazy xuống,<br/>thử con trái trước"]
+    T -- "con trái không có" --> P["Thử con phải"]
+```
+
+Những nút vắt qua `r` không cắt tỉa được (phần sau `r` toàn số 0 giả), nhưng chỉ có O(log n) nút như vậy, nên mỗi truy vấn vẫn O(log n).
+
+### Các bước giải
+
+1. Tạo cây phân đoạn kích thước `n` lưu `min`, `max`, `lazy`, ban đầu toàn 0.
+2. Duyệt `r` từ 0 đến `n−1`: lấy `p` = vị trí cũ của `nums[r]` (hoặc −1), cập nhật vị trí mới.
+3. Cộng `+1` nếu `nums[r]` chẵn, `−1` nếu lẻ, trên khoảng `[p+1, r]`.
+4. Tìm `l` trái nhất trong `[0, r]` có `f[l] = 0`; nếu có, cập nhật đáp án bằng `r − l + 1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi bước một cập nhật khoảng và một lần tìm kiếm, đều O(log n).
+- **Bộ nhớ:** O(n) cho cây và bảng vị trí cuối.
+
+### Sau bài này bạn nên biết
+
+- "Cố định đầu phải, duy trì đại lượng cho mọi đầu trái" là khuôn mẫu mạnh cho các bài đếm giá trị khác nhau trên đoạn con.
+- Một giá trị mới chỉ ảnh hưởng tới các đầu trái nằm sau lần xuất hiện trước của nó.
+- Hàm thay đổi từng bước ±1 có tính "giá trị trung gian": `min ≤ 0 ≤ max` bảo đảm có số 0, nhờ đó cây min/max trả lời được câu hỏi "tìm giá trị bằng 0".
+- Cẩn thận phần chưa dùng của cây (sau `r`) mang giá trị 0 giả, phải loại khỏi truy vấn.
+
+### Bài nâng cao gợi ý
+
+- [3719. Longest Balanced Subarray I](#p3719): cùng định nghĩa với ràng buộc nhỏ, giải bằng O(n²).
+- [525. Contiguous Array](#p0525): phiên bản đơn giản khi đếm phần tử chứ không đếm giá trị khác nhau, chỉ cần tổng tiền tố và bảng băm.
+- [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262): đếm giá trị khác nhau trên mọi đoạn con bằng vị trí xuất hiện trước.
+- [2916. Subarrays Distinct Element Sum of Squares II](#p2916): cây phân đoạn cộng khoảng theo lần xuất hiện trước, khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [3410. Maximize Subarray Sum After Removing All Occurrences of One Element](10-quy-hoach-dong.md#p3410) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3719. Longest Balanced Subarray I](#p3719) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3737. Count Subarrays With Majority Element I](#p3737) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3739. Count Subarrays With Majority Element II](#p3739) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3636. Threshold Majority Queries](15-thiet-ke-cau-truc-du-lieu.md#p3636) (Array, Divide and Conquer, Hash Table, Prefix Sum)
+- [105. Construct Binary Tree from Preorder and Inorder Traversal](13-cay-nhi-phan.md#p0105) (Array, Divide and Conquer, Hash Table)
+
+---
+
+## <a id="p3728"></a>3728. Stable Subarrays With Equal Boundary and Interior Sum
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/stable-subarrays-with-equal-boundary-and-interior-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3728-stable-subarrays-with-equal-boundary-and-interior-sum/)
+
+### Bài toán hỏi gì
+
+Đếm số đoạn con dài ít nhất 3 mà phần tử đầu bằng phần tử cuối, và cả hai cùng bằng tổng các phần tử nằm giữa.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp `(l, r)` và tính tổng phần giữa, O(n²) ngay cả khi dùng tổng tiền tố. Quá chậm với n = 10^5.
+- **Viết điều kiện bằng tổng tiền tố:** với `pre[i]` là tổng `i` phần tử đầu, tổng phần giữa của `nums[l..r]` là `pre[r] − pre[l+1]`. Điều kiện thành:
+  - `nums[r] = nums[l]`, và
+  - `pre[r] = pre[l+1] + nums[l]`.
+- **Tách biến:** vế trái chỉ phụ thuộc `r`, vế phải chỉ phụ thuộc `l`. Mỗi đầu trái `l` được mô tả bằng cặp khóa `(nums[l], pre[l+1] + nums[l])`; đầu phải `r` khớp với mọi `l` trước đó có khóa đúng bằng `(nums[r], pre[r])`. Đây là khuôn "đếm cặp bằng bảng băm" giống bài tổng đoạn con bằng k.
+- **Độ dài ≥ 3:** chỉ thêm `l = r − 2` vào bảng ngay trước khi xử lý `r`, nên mọi `l` trong bảng đều thỏa `l ≤ r − 2`.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và tổng một đoạn bằng hiệu hai tổng tiền tố.
+- Đếm cặp chỉ số bằng bảng băm: [560. Subarray Sum Equals K](#p0560).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [9, 3, 3, 3, 9]`, `pre = [0, 9, 12, 15, 18, 27]`:
+
+```mermaid
+flowchart TD
+    A["r = 2: thêm khóa của l=0: (9, 18)<br/>tra (3, 12): 0"] --> B["r = 3: thêm l=1: (3, 15)<br/>tra (3, 15): 1"]
+    B --> C["r = 4: thêm l=2: (3, 18)<br/>tra (9, 18): 1"]
+    C --> R(["Tổng 2: [3,3,3] và [9,3,3,3,9]"])
+```
+
+Từ điều kiện tới khóa băm:
+
+```mermaid
+flowchart LR
+    E["nums[l] = nums[r] = pre[r] − pre[l+1]"] --> F["Khóa của l:<br/>(nums[l], pre[l+1] + nums[l])"]
+    E --> G["Khóa của r:<br/>(nums[r], pre[r])"]
+    F --> H{"Hai khóa bằng nhau?"}
+    G --> H
+    H -- "có" --> I(["Một đoạn ổn định"])
+```
+
+### Các bước giải
+
+1. Tính `pre`.
+2. Với `r` từ 2 đến `n − 1`: tăng đếm cho khóa của `l = r − 2`, rồi cộng vào đáp án số đếm của khóa `(nums[r], pre[r])`.
+3. Trả về đáp án (số nguyên 64 bit, vì mảng toàn 0 cho khoảng n²/2 đoạn).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trung bình.
+- **Bộ nhớ:** O(n) cho tổng tiền tố và bảng băm.
+
+### Sau bài này bạn nên biết
+
+- Biến đổi điều kiện về dạng `F(r) = G(l)` rồi đếm bằng bảng băm là kỹ thuật cốt lõi của các bài đếm đoạn con.
+- Ràng buộc độ dài tối thiểu được xử lý bằng cách **trì hoãn** việc thêm đầu trái vào bảng.
+- Khóa gồm hai thành phần: dùng tuple (Python, C#) hoặc ghép chuỗi (JS/TS).
+- Giá trị âm và số 0 không gây vấn đề vì ta so sánh đẳng thức, không dùng tính đơn điệu.
+
+### Bài nâng cao gợi ý
+
+- [560. Subarray Sum Equals K](#p0560): khuôn mẫu gốc của tổng tiền tố cộng bảng băm.
+- [974. Subarray Sums Divisible by K](#p0974): cùng ý tưởng, khóa là phần dư.
+- [3026. Maximum Good Subarray Sum](#p3026): điều kiện trên hai phần tử đầu mút kết hợp tổng tiền tố trong bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p3729"></a>3729. Count Distinct Subarrays Divisible by K in Sorted Array
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-distinct-subarrays-divisible-by-k-in-sorted-array/) · [Lời giải 4 ngôn ngữ](../../hard/3729-count-distinct-subarrays-divisible-by-k-in-sorted-array/)
+
+### Bài toán hỏi gì
+
+Cho mảng đã sắp xếp không giảm và số `k`. Đếm số **dãy giá trị khác nhau** trong các đoạn con có tổng chia hết cho `k`: hai đoạn ở vị trí khác nhau nhưng giống hệt nhau về giá trị chỉ tính một lần.
+
+### Cách nghĩ
+
+- **Bước 1, quen thuộc:** đếm mọi đoạn con có tổng chia hết cho `k` theo vị trí. Hai tổng tiền tố cùng phần dư modulo `k` cho một đoạn tốt, nên đếm số cặp tiền tố cùng phần dư.
+- **Bước 2, câu hỏi then chốt:** khi nào hai đoạn ở vị trí khác nhau lại giống hệt nhau? Mảng đã sắp xếp nên mỗi giá trị chiếm **một khối liên tiếp**. Một đoạn chứa ít nhất hai giá trị khác nhau phải bắt đầu ở cuối khối của giá trị đầu và kết thúc ở đầu khối của giá trị cuối, các khối giữa bị lấy trọn. Vị trí của nó bị dãy giá trị xác định duy nhất.
+- Vậy trùng lặp chỉ đến từ các đoạn **toàn một giá trị** `v` lặp `L` lần. Trong một khối `c` phần tử, dãy đó xuất hiện `c − L + 1` lần nhưng chỉ được tính 1, nên trừ đi `c − L` nếu `v · L` chia hết cho `k`.
+- Tổng số phép kiểm tra ở bước 2 bằng tổng kích thước các khối, tức O(n).
+
+### Kiến thức cần có trước
+
+- Đếm đoạn con có tổng chia hết cho `k`: [974. Subarray Sums Divisible by K](#p0974).
+- Tách mảng đã sắp xếp thành các khối giá trị bằng nhau.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 2, 2, 2, 2, 2]`, `k = 6`:
+
+```mermaid
+flowchart TD
+    A["Phần dư tiền tố: 0, 2, 4, 0, 2, 4, 0"] --> B["Cặp cùng dư: 3 + 1 + 1 = 5 đoạn theo vị trí"]
+    B --> C["Một khối v = 2, c = 6"]
+    C --> D["L = 3: 2·3 = 6 chia hết, trừ 6 − 3 = 3"]
+    C --> E["L = 6: 12 chia hết, trừ 0"]
+    D --> R(["5 − 3 = 2 dãy khác nhau"])
+    E --> R
+```
+
+Vì sao chỉ khối một giá trị mới gây trùng:
+
+```mermaid
+flowchart LR
+    Q{"Đoạn có ≥ 2 giá trị khác nhau?"} -- "có" --> U["Đầu đoạn dính cuối khối đầu,<br/>cuối đoạn dính đầu khối cuối<br/>→ vị trí duy nhất"]
+    Q -- "không" --> V["Dãy v lặp L lần<br/>xuất hiện c − L + 1 lần<br/>→ trừ c − L"]
+```
+
+### Các bước giải
+
+1. Duyệt mảng, giữ `pre = tổng tiền tố mod k` và bảng đếm phần dư (khởi tạo phần dư 0 một lần); cộng số lần gặp trước đó của `pre` vào đáp án.
+2. Tách mảng thành các khối giá trị bằng nhau.
+3. Với khối giá trị `v`, kích thước `c`: với mỗi `L` từ 1 đến `c`, nếu `(v · L) mod k = 0` thì trừ `c − L`.
+4. Trả về đáp án (số nguyên 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) trung bình.
+- **Bộ nhớ:** O(n) cho bảng phần dư.
+
+### Sau bài này bạn nên biết
+
+- Đếm "khác nhau" thường làm theo hai bước: đếm theo vị trí, rồi trừ phần trùng. Cái khó là chỉ ra chính xác trùng xảy ra ở đâu.
+- Tính sắp xếp của mảng làm cấu trúc đoạn con trở nên cứng nhắc, rất có ích cho lập luận duy nhất.
+- `v · L` có thể tới 10^14: dùng số nguyên 64 bit (trong JS vẫn chính xác vì nhỏ hơn 2^53).
+
+### Bài nâng cao gợi ý
+
+- [974. Subarray Sums Divisible by K](#p0974): phần đếm theo vị trí.
+- [2261. K Divisible Elements Subarrays](16-cay-tien-to-trie.md#p2261): đếm đoạn con khác nhau theo giá trị khi mảng không sắp xếp, cần băm hoặc trie.
+- [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044): phát hiện đoạn trùng lặp tổng quát bằng băm và tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [523. Continuous Subarray Sum](#p0523) (Array, Hash Table, Prefix Sum)
+- [525. Contiguous Array](#p0525) (Array, Hash Table, Prefix Sum)
+- [560. Subarray Sum Equals K](#p0560) (Array, Hash Table, Prefix Sum)
+- [930. Binary Subarrays With Sum](03-cua-so-truot.md#p0930) (Array, Hash Table, Prefix Sum)
+- [974. Subarray Sums Divisible by K](#p0974) (Array, Hash Table, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](#p1074) (Array, Hash Table, Prefix Sum)
+
+---
+
+## <a id="p3737"></a>3737. Count Subarrays With Majority Element I
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Merge Sort, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-majority-element-i/) · [Lời giải 4 ngôn ngữ](../../medium/3737-count-subarrays-with-majority-element-i/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con liên tiếp mà giá trị `target` chiếm **quá nửa** số phần tử (nhiều hơn một nửa, không tính trường hợp đúng một nửa).
+
+### Cách nghĩ
+
+- **Ngây thơ nhất:** liệt kê mọi mảng con rồi đếm lại `target` trong từng mảng con: O(n³).
+- **Cải tiến tự nhiên:** cố định đầu trái `i`, kéo đầu phải `j` từng bước và **cộng dồn** số lần gặp `target`. Mỗi mảng con kiểm tra trong O(1), tổng O(n²).
+- Với n ≤ 1000, O(n²) khoảng 500 nghìn phép kiểm tra là quá đủ. Biết dừng đúng lúc cũng là một kỹ năng: ràng buộc nhỏ cho phép lời giải đơn giản, dễ đúng.
+- **Điều kiện "quá nửa"** viết bằng số nguyên: `2·hits > độ dài`, tránh chia và tránh nhầm khi độ dài lẻ.
+- Bản II (n tới 10^5) sẽ cần ý tưởng khác: đổi phần tử thành ±1 và đếm cặp tổng tiền tố.
+
+### Kiến thức cần có trước
+
+- Duyệt mọi mảng con bằng hai vòng lặp và cộng dồn.
+- Khái niệm phần tử đa số (majority), như [169. Majority Element](01-mang-va-bang-bam.md#p0169).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 2, 3]`, `target = 2`, các mảng con thỏa mãn:
+
+```mermaid
+flowchart TD
+    R["Mảng con hợp lệ"] --> A["[2] tại 1"]
+    R --> B["[2] tại 2"]
+    R --> C["[2, 2]"]
+    R --> D["[1, 2, 2]: 2 trên 3"]
+    R --> E["[2, 2, 3]: 2 trên 3"]
+    X["[1, 2, 2, 3]: 2 trên 4<br/>không quá nửa"]
+```
+
+Vòng lặp với đầu trái cố định:
+
+```mermaid
+flowchart LR
+    I["Cố định i, hits = 0"] --> J["Tăng j"]
+    J --> U["Nếu nums[j] == target: hits++"]
+    U --> Q{"2·hits > j − i + 1?"}
+    Q -- "Có" --> C["Đếm +1"] --> J
+    Q -- "Không" --> J
+```
+
+### Các bước giải
+
+1. Với mỗi `i`, đặt `hits = 0`.
+2. Với mỗi `j ≥ i`, cập nhật `hits`, nếu `2·hits > j − i + 1` thì tăng đáp án.
+3. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu "cố định đầu trái, kéo đầu phải, cộng dồn" giảm một bậc so với đếm lại từ đầu.
+- Luôn viết điều kiện "quá nửa" bằng nhân thay vì chia.
+- Đọc ràng buộc để chọn mức độ phức tạp phù hợp; bản I và bản II của cùng một bài thường chỉ khác nhau ở đó.
+
+### Bài nâng cao gợi ý
+
+- [3739. Count Subarrays With Majority Element II](#p3739): cùng bài, n tới 10^5, cần tổng tiền tố ±1.
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169): tìm phần tử đa số của cả mảng bằng thuật toán bỏ phiếu Boyer-Moore.
+- [525. Contiguous Array](#p0525): đổi 0/1 thành ±1 và dùng tổng tiền tố, bước đệm cho bản II.
+
+### Bài liên quan (cùng tag)
+
+- [3739. Count Subarrays With Majority Element II](#p3739) (Array, Divide and Conquer, Hash Table, Merge Sort, Prefix Sum, Segment Tree)
+- [3410. Maximize Subarray Sum After Removing All Occurrences of One Element](10-quy-hoach-dong.md#p3410) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3636. Threshold Majority Queries](15-thiet-ke-cau-truc-du-lieu.md#p3636) (Array, Counting, Divide and Conquer, Hash Table, Prefix Sum)
+- [3719. Longest Balanced Subarray I](#p3719) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3721. Longest Balanced Subarray II](#p3721) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Divide and Conquer, Hash Table)
+
+---
+
+## <a id="p3739"></a>3739. Count Subarrays With Majority Element II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Merge Sort, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-majority-element-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3739-count-subarrays-with-majority-element-ii/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con mà `target` chiếm quá nửa số phần tử, với mảng dài tới 10^5 nên đáp án có thể vượt 32 bit.
+
+### Cách nghĩ
+
+- **Ngây thơ:** O(n²) như bản I, khoảng 5·10^9 phép tính, quá chậm.
+- **Đổi góc nhìn:** thay mỗi phần tử bằng `+1` nếu là `target`, `−1` nếu không. "Target chiếm quá nửa" ⇔ **tổng mảng con > 0**.
+- **Tổng tiền tố:** với `P[0] = 0, P[1], ..., P[n]`, mảng con `(i, j]` hợp lệ ⇔ `P[j] > P[i]`. Bài thành: với mỗi `j`, đếm số `i < j` có `P[i] < P[j]`, tức đếm "cặp nghịch thế ngược", làm được bằng cây Fenwick hoặc sắp xếp trộn trong O(n log n).
+- **Quan sát mạnh hơn:** hai tiền tố liên tiếp chỉ chênh nhau **đúng 1**. Nên số tiền tố "nhỏ hơn số dư hiện tại" (gọi là `below`) thay đổi rất ít mỗi bước:
+  - đi lên từ `b` lên `b+1`: những tiền tố bằng `b` giờ trở thành nhỏ hơn, `below += cnt[b]`;
+  - đi xuống từ `b` xuống `b−1`: những tiền tố bằng `b−1` không còn nhỏ hơn, `below −= cnt[b−1]`.
+- Nhờ vậy cả bài chạy O(n) chỉ với một mảng đếm.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và mẹo đổi phần tử thành ±1 ([525. Contiguous Array](#p0525)).
+- Đếm cặp `P[i] < P[j]` bằng Fenwick hoặc merge sort ([315. Count of Smaller Numbers After Self](#p0315)).
+- Lời giải O(n²) của [3737. Count Subarrays With Majority Element I](#p3737).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 2, 3]`, `target = 2`, dãy ±1 là `[−1, +1, +1, −1]`:
+
+```mermaid
+flowchart LR
+    P0["P = 0<br/>below = 0"] --> P1["−1: P = −1<br/>below = 0<br/>cộng 0"]
+    P1 --> P2["+1: P = 0<br/>below += cnt[−1] = 1<br/>cộng 1"]
+    P2 --> P3["+1: P = 1<br/>below += cnt[0] = 2 → 3<br/>cộng 3"]
+    P3 --> P4["−1: P = 0<br/>below −= cnt[0] = 2 → 1<br/>cộng 1"]
+    P4 --> R(["Tổng 0 + 1 + 3 + 1 = 5"])
+```
+
+Quy tắc cập nhật `below` khi số dư thay đổi đúng một đơn vị:
+
+```mermaid
+flowchart TD
+    X["Phần tử mới"] --> Q{"Là target?"}
+    Q -- "Có: đi lên" --> U["below += cnt[bal]<br/>bal = bal + 1"]
+    Q -- "Không: đi xuống" --> D["bal = bal − 1<br/>below −= cnt[bal]"]
+    U --> A["ans += below<br/>cnt[bal]++"]
+    D --> A
+```
+
+### Các bước giải
+
+1. Mảng `cnt` kích thước `2n + 2`, dịch chỉ số thêm `n` vì số dư nằm trong `[−n, n]`; `cnt[0] = 1` cho tiền tố rỗng.
+2. Duyệt phần tử, cập nhật `bal` và `below` theo quy tắc trên.
+3. Cộng `below` vào đáp án, rồi tăng `cnt[bal]`.
+4. Trả về đáp án kiểu 64 bit.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho mảng đếm.
+
+### Sau bài này bạn nên biết
+
+- "Phần tử chiếm đa số trong đoạn" ⇔ "tổng ±1 dương": một phép biến đổi rất hay gặp.
+- Đếm cặp tiền tố `P[i] < P[j]` tổng quát cần Fenwick/merge sort; nhưng khi tiền tố **chỉ thay đổi ±1**, có thể cập nhật số đếm trong O(1).
+- Nhớ dùng kiểu 64 bit cho đáp án (tới khoảng 5·10^9) và dịch chỉ số cho giá trị âm.
+
+### Bài nâng cao gợi ý
+
+- [525. Contiguous Array](#p0525): tổng ±1 bằng 0, dùng bảng băm vị trí đầu tiên.
+- [560. Subarray Sum Equals K](#p0560): đếm mảng con theo tổng tiền tố với bảng băm.
+- [327. Count of Range Sum](#p0327): đếm tổng đoạn trong một khoảng, cần merge sort hoặc Fenwick.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp theo bất đẳng thức, luyện kỹ thuật chia để trị.
+
+### Bài liên quan (cùng tag)
+
+- [3737. Count Subarrays With Majority Element I](#p3737) (Array, Divide and Conquer, Hash Table, Merge Sort, Prefix Sum, Segment Tree)
+- [3410. Maximize Subarray Sum After Removing All Occurrences of One Element](10-quy-hoach-dong.md#p3410) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3719. Longest Balanced Subarray I](#p3719) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [3721. Longest Balanced Subarray II](#p3721) (Array, Divide and Conquer, Hash Table, Prefix Sum, Segment Tree)
+- [315. Count of Smaller Numbers After Self](#p0315) (Array, Divide and Conquer, Merge Sort, Segment Tree)
+- [327. Count of Range Sum](#p0327) (Array, Divide and Conquer, Merge Sort, Segment Tree)
+
+---
+
+## <a id="p3762"></a>3762. Minimum Operations to Equalize Subarrays
+
+**Độ khó:** Khó · **Tag:** Array, Math, Binary Search, Binary Indexed Tree, Segment Tree, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-equalize-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3762-minimum-operations-to-equalize-subarrays/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác cộng hoặc trừ `k` vào một phần tử. Với mỗi truy vấn `[l, r]`, cho biết số thao tác ít nhất để mọi phần tử của `nums[l..r]` bằng nhau, hoặc `−1` nếu không làm được.
+
+### Cách nghĩ
+
+- **Khả thi hay không:** cộng/trừ `k` không đổi số dư modulo `k`. Mọi phần tử trong đoạn phải **cùng số dư**; nếu không, đáp án là `−1`. Đếm tiền tố số cặp kề nhau khác số dư cho phép kiểm tra trong O(1).
+- **Chi phí khi khả thi:** đưa `x` về `t` tốn `|x − t| / k` thao tác. Bài toán trở thành: tối thiểu hóa tổng khoảng cách tuyệt đối, đáp án kinh điển là chọn `t` = **trung vị** (xem [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462)).
+- **Khó khăn thật sự:** cần trung vị và tổng hai phía của nó trên **đoạn bất kỳ**, với nhiều truy vấn. Sắp xếp lại mỗi đoạn là O(n log n) mỗi truy vấn, quá chậm.
+- **Ý tưởng then chốt:** cây phân đoạn **bền vững** (persistent segment tree) trên thứ hạng giá trị. Phiên bản `i` chứa `i` phần tử đầu. Hiệu của phiên bản `r+1` và `l` mô tả đúng tập giá trị của đoạn, nên có thể đi xuống đồng thời hai cây để tìm phần tử nhỏ thứ `size/2` và cộng dồn số lượng, tổng của các giá trị nhỏ hơn nó.
+- Công thức chi phí: `(med·cntDưới − sumDưới) + (sumTrên − med·cntTrên)`, rồi chia cho `k` (chia hết vì cùng số dư).
+
+### Kiến thức cần có trước
+
+- Trung vị tối thiểu hóa tổng khoảng cách tuyệt đối: [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462), [2033. Minimum Operations to Make a Uni-Value Grid](11-tham-lam.md#p2033).
+- Cây phân đoạn, nén tọa độ.
+- Cây phân đoạn bền vững: mỗi lần chèn chỉ tạo O(log n) nút mới, chia sẻ phần còn lại.
+
+### Ý tưởng và sơ đồ
+
+Quy trình xử lý một truy vấn:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn [l, r]"] --> M{"brk[r] - brk[l] > 0?<br/>(có hai phần tử khác số dư)"}
+    M -- "Có" --> N(["-1"])
+    M -- "Không" --> W["Đi xuống hai phiên bản<br/>roots[r+1] và roots[l]"]
+    W --> MED["Tìm trung vị, cộng dồn<br/>cntDưới, sumDưới"]
+    MED --> C["chi phí = (med·cntDưới - sumDưới)<br/>+ (sumTrên - med·cntTrên)"]
+    C --> R(["chi phí / k"])
+```
+
+Một bước đi xuống: so sánh số phần tử của đoạn trong cây con trái với vị trí cần tìm.
+
+```mermaid
+flowchart LR
+    S["Nút hiện tại<br/>cần phần tử thứ want"] --> Q{"want < c?<br/>c = cnt trái(r+1) - cnt trái(l)"}
+    Q -- "Có" --> L["Sang con trái"]
+    Q -- "Không" --> R["want -= c<br/>cộng c và tổng trái vào phần dưới<br/>sang con phải"]
+```
+
+Ví dụ `nums = [1, 4, 7]`, `k = 3`, truy vấn `[0, 2]`: cùng số dư 1, trung vị 4, chi phí `(4 − 1) + (7 − 4) = 6`, chia 3 được **2** thao tác.
+
+### Các bước giải
+
+1. Tính `brk[i]`: số cặp kề `(j−1, j)` với `j ≤ i` có số dư khác nhau.
+2. Nén giá trị, xây cây phân đoạn bền vững với mỗi phiên bản thêm một phần tử; mỗi nút lưu số lượng và tổng.
+3. Với truy vấn không khả thi, trả về `−1`.
+4. Ngược lại, tìm trung vị và phần dưới bằng cách đi xuống hai phiên bản; tính chi phí rồi chia `k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) log n): mỗi lần chèn và mỗi truy vấn đi một đường từ gốc tới lá.
+- **Bộ nhớ:** O(n log n) cho các nút của cây bền vững.
+
+### Sau bài này bạn nên biết
+
+- Thao tác "cộng/trừ k" giữ nguyên số dư modulo k: luôn kiểm tra **bất biến** trước.
+- Tổng khoảng cách tuyệt đối nhỏ nhất đạt tại trung vị; tính nhanh nhờ số lượng và tổng của phần dưới.
+- Cây bền vững cho phép truy vấn "phần tử nhỏ thứ k trong đoạn" bằng **hiệu hai phiên bản**, giống tổng tiền tố.
+- Tổng có thể tới 4·10^13: dùng số nguyên 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462): phiên bản một mảng, nền tảng trung vị.
+- [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448): có trọng số, trung vị có trọng số.
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480): trung vị trên cửa sổ trượt bằng hai heap.
+- [2602. Minimum Operations to Make All Array Elements Equal](08-tim-kiem-nhi-phan.md#p2602): nhiều truy vấn đích, dùng sắp xếp và tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [2659. Make Array Empty](#p2659) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
+- [2736. Maximum Sum Queries](07-ngan-xep.md#p2736) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
+- [3380. Maximum Area Rectangle With Point Constraints I](05-toan-va-bit.md#p3380) (Array, Binary Indexed Tree, Math, Segment Tree, Sorting)
+- [3382. Maximum Area Rectangle With Point Constraints II](05-toan-va-bit.md#p3382) (Array, Binary Indexed Tree, Math, Segment Tree, Sorting)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree, Sorting)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
+
+---
+
+## <a id="p3768"></a>3768. Minimum Inversion Count in Subarrays of Fixed Length
+
+**Độ khó:** Khó · **Tag:** Array, Segment Tree, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-inversion-count-in-subarrays-of-fixed-length/) · [Lời giải 4 ngôn ngữ](../../hard/3768-minimum-inversion-count-in-subarrays-of-fixed-length/)
+
+### Bài toán hỏi gì
+
+Cho một mảng và độ dài `k`. Trong tất cả các đoạn con liên tiếp dài đúng `k`, tìm đoạn có ít **nghịch thế** nhất (cặp vị trí `i < j` mà phần tử đứng trước lớn hơn phần tử đứng sau) và trả về số nghịch thế đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi cửa sổ, đếm lại nghịch thế bằng hai vòng lặp (O(k²)) hoặc sắp xếp trộn (O(k log k)). Có `n - k + 1` cửa sổ nên tổng cộng quá chậm khi `n` tới 10^5.
+- **Câu hỏi then chốt:** hai cửa sổ liền nhau chỉ khác nhau **một phần tử ra** ở bên trái và **một phần tử vào** ở bên phải. Vậy số nghịch thế thay đổi thế nào khi chỉ một phần tử rời đi và một phần tử đến?
+  - Phần tử `x` rời đi ở đầu cửa sổ: nó là phần tử *đứng trước* mọi phần tử còn lại, nên nó chỉ góp các cặp `(x, y)` với `y < x`. Mất đúng **số phần tử nhỏ hơn `x`** trong cửa sổ.
+  - Phần tử `y` đi vào ở cuối: nó *đứng sau* mọi phần tử, nên tạo thêm đúng **số phần tử lớn hơn `y`** trong cửa sổ.
+- Cả hai câu hỏi đều là "có bao nhiêu giá trị trong tập hiện tại nhỏ hơn / lớn hơn v", tức **đếm theo thứ hạng** trên một tập có thêm và xóa. Đó là việc của **cây Fenwick (BIT)** đánh chỉ số theo giá trị.
+- Giá trị lên tới 10^9 nên phải **nén tọa độ** về thứ hạng `1..m` trước.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định: [239. Sliding Window Maximum](03-cua-so-truot.md#p0239).
+- Cây Fenwick: cập nhật điểm và truy vấn tổng tiền tố trong O(log n).
+- Nén tọa độ (sắp xếp giá trị khác nhau, ánh xạ sang thứ hạng).
+- Đếm nghịch thế bằng BIT: [315. Count of Smaller Numbers After Self](#p0315).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 1, 2, 5, 4]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    W1["Cửa sổ [3, 1, 2]<br/>nghịch thế = 2"] -- "3 ra: mất 2 cặp<br/>(1 và 2 nhỏ hơn 3)<br/>5 vào: thêm 0 cặp" --> W2["Cửa sổ [1, 2, 5]<br/>nghịch thế = 0"]
+    W2 -- "1 ra: mất 0 cặp<br/>4 vào: thêm 1 cặp (5 > 4)" --> W3["Cửa sổ [2, 5, 4]<br/>nghịch thế = 1"]
+    W3 --> R(["Nhỏ nhất = 0"])
+```
+
+Mỗi bước trượt chỉ cần hai truy vấn trên BIT:
+
+```mermaid
+flowchart TD
+    S["Bước j: x = a[j - k] ra, y = a[j] vào"] --> A["Xóa x khỏi BIT"]
+    A --> B["inv -= số phần tử có hạng < x<br/>(query(x - 1))"]
+    B --> C["inv += (k - 1) - số phần tử có hạng ≤ y"]
+    C --> D["Thêm y vào BIT"]
+    D --> E["best = min(best, inv)"]
+```
+
+Lưu ý thứ tự: xóa `x` **trước** khi đếm, để `x` không tự đếm chính nó; đếm "lớn hơn `y`" bằng cách lấy `k - 1` (số phần tử còn lại) trừ số phần tử `≤ y`, nên các giá trị bằng nhau không bị tính là nghịch thế.
+
+### Các bước giải
+
+1. Nén giá trị về thứ hạng `1..m`.
+2. Thêm lần lượt `k` phần tử đầu vào BIT; mỗi phần tử mới cộng thêm số phần tử đã có lớn hơn nó.
+3. Với mỗi `j` từ `k` đến `n - 1`: xóa phần tử ra, trừ số phần tử nhỏ hơn nó; cộng số phần tử lớn hơn phần tử vào, rồi thêm nó vào BIT.
+4. Ghi nhận giá trị nhỏ nhất qua mọi cửa sổ.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): sắp xếp để nén, mỗi bước trượt vài thao tác BIT.
+- **Bộ nhớ:** O(n) cho thứ hạng và cây.
+
+### Sau bài này bạn nên biết
+
+- **Cập nhật gia số khi trượt cửa sổ:** đừng tính lại từ đầu; hỏi "phần tử ra mất gì, phần tử vào thêm gì".
+- Vị trí của phần tử ra/vào (đầu hay cuối cửa sổ) quyết định nó đóng vai trò "đứng trước" hay "đứng sau" trong mọi cặp.
+- Số nghịch thế có thể tới khoảng k²/2 ≈ 5·10^9: cần số nguyên 64 bit trong C#.
+- Cẩn thận với giá trị bằng nhau: chúng không phải nghịch thế.
+
+### Bài nâng cao gợi ý
+
+- [315. Count of Smaller Numbers After Self](#p0315): đếm phần tử nhỏ hơn ở bên phải bằng BIT, nền tảng của bài này.
+- [493. Reverse Pairs](17-sap-xep-heap-chia-de-tri.md#p0493): đếm cặp với điều kiện `a[i] > 2·a[j]`, luyện BIT hoặc sắp xếp trộn.
+- [480. Sliding Window Median](03-cua-so-truot.md#p0480): một thống kê khác trên cửa sổ trượt, cần cấu trúc dữ liệu có thêm/xóa.
+
+### Bài liên quan (cùng tag)
+
+- [3420. Count Non-Decreasing Subarrays After K Operations](07-ngan-xep.md#p3420) (Array, Segment Tree, Sliding Window)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Sliding Window)
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Segment Tree)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Sliding Window)
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220) (Array, Sliding Window)
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Sliding Window)
+
+---
+
+## <a id="p3777"></a>3777. Minimum Deletions to Make Alternating Substring
+
+**Độ khó:** Khó · **Tag:** String, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-alternating-substring/) · [Lời giải 4 ngôn ngữ](../../hard/3777-minimum-deletions-to-make-alternating-substring/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi chỉ gồm `A` và `B`, cùng hai loại truy vấn: đổi chữ tại một vị trí (`A` thành `B` và ngược lại), hoặc hỏi cần xóa ít nhất bao nhiêu ký tự để đoạn con `[l, r]` trở thành xen kẽ (không có hai ký tự kề nhau giống nhau).
+
+### Cách nghĩ
+
+- **Trước hết giải một truy vấn tĩnh:** chuỗi xen kẽ nghĩa là mọi "khối" ký tự giống nhau chỉ còn một ký tự. Một khối dài `t` phải xóa đúng `t - 1` ký tự, và xóa như vậy là đủ.
+- Cộng trên mọi khối: số ký tự cần xóa = **số cặp kề nhau bằng nhau** `(i, i+1)` nằm trọn trong đoạn. Bài toán trở thành **đếm trên đoạn**.
+- Đặt `bad[i] = 1` nếu `s[i] = s[i+1]`. Truy vấn hỏi là tổng `bad[l..r-1]`.
+- **Thêm cập nhật:** đổi chữ ở `j` chỉ ảnh hưởng hai cặp `(j-1, j)` và `(j, j+1)`, tức chỉ `bad[j-1]` và `bad[j]`. Cập nhật điểm + tổng đoạn là việc của **cây Fenwick** (hoặc cây phân đoạn).
+- Ngây thơ đếm lại mỗi truy vấn tốn O(n), với 10^5 truy vấn là quá chậm; Fenwick đưa mỗi thao tác về O(log n).
+
+### Kiến thức cần có trước
+
+- Cây Fenwick: cập nhật điểm, tổng tiền tố.
+- Biến đổi bài toán về mảng chỉ thị trên các cặp kề nhau.
+- [307. Range Sum Query - Mutable](#p0307): khuôn mẫu cập nhật điểm và tổng đoạn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "AAAA"`:
+
+```mermaid
+flowchart LR
+    S["AAAA<br/>bad = [1, 1, 1]"] -- "hỏi [0, 3]" --> Q1(["3"])
+    S -- "đổi vị trí 1" --> T["ABAA<br/>bad = [0, 0, 1]"]
+    T -- "hỏi [0, 3]" --> Q2(["1"])
+    T -- "hỏi [1, 1]: đoạn một ký tự" --> Q3(["0"])
+```
+
+Xử lý một truy vấn:
+
+```mermaid
+flowchart TD
+    Q{"Loại truy vấn?"} -- "1: đổi j" --> A["Ghi lại bad[j-1], bad[j] cũ"]
+    A --> B["Đổi chữ s[j]"]
+    B --> C["Tính lại bad[j-1], bad[j]<br/>cập nhật BIT theo độ chênh"]
+    Q -- "2: hỏi [l, r]" --> D["Trả về prefix(r) - prefix(l)<br/>(tổng bad[l..r-1])"]
+```
+
+### Các bước giải
+
+1. Dựng `bad[i]` cho `0 ≤ i < n - 1` và nạp vào cây Fenwick.
+2. Truy vấn đổi `j`: lưu giá trị cũ của `bad[j-1]` và `bad[j]` (nếu tồn tại), đổi chữ, tính lại, cập nhật cây bằng độ chênh.
+3. Truy vấn hỏi `[l, r]`: trả về tổng `bad[l..r-1]` (bằng `0` khi `l = r`).
+4. Gom các đáp án loại 2 theo thứ tự.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q) log n).
+- **Bộ nhớ:** O(n) cho cây và mảng ký tự.
+
+### Sau bài này bạn nên biết
+
+- Nhiều câu hỏi về chuỗi "xen kẽ", "khối", "đoạn đồng nhất" quy về **đếm cặp kề nhau bằng nhau**.
+- Khi một thao tác chỉ làm thay đổi vài phần tử của mảng chỉ thị, cập nhật **theo độ chênh** thay vì dựng lại.
+- Cẩn thận biên: `bad` chỉ có `n - 1` phần tử; `j - 1` có thể âm, `j` có thể là vị trí cuối.
+
+### Bài nâng cao gợi ý
+
+- [307. Range Sum Query - Mutable](#p0307): cấu trúc Fenwick/cây phân đoạn nền tảng.
+- [1758. Minimum Changes To Make Alternating Binary String](04-xu-ly-chuoi.md#p1758): biến thể tĩnh, đổi thay vì xóa.
+- [2213. Longest Substring of One Repeating Character](#p2213): cập nhật ký tự và hỏi về khối, cần cây phân đoạn lưu nhiều thông tin hơn.
+
+### Bài liên quan (cùng tag)
+
+- [1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits](11-tham-lam.md#p1505) (Segment Tree, String)
+- [2213. Longest Substring of One Repeating Character](#p2213) (Segment Tree, String)
+- [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Segment Tree, String)
+- [3292. Minimum Number of Valid Strings to Form Target II](04-xu-ly-chuoi.md#p3292) (Segment Tree, String)
+- [3501. Maximize Active Section with Trade II](#p3501) (Segment Tree, String)
+- [3. Longest Substring Without Repeating Characters](03-cua-so-truot.md#p0003) (String)

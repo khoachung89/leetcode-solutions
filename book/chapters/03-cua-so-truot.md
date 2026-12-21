@@ -146,6 +146,11 @@ flowchart TD
 | 3445 | [Maximum Difference Between Even and Odd Frequency II](#p3445) | Khó | Prefix sums with parity states and two pointers |
 | 3578 | [Count Partitions With Max-Min Difference at Most K](#p3578) | Trung bình | Prefix-sum DP with monotonic deques |
 | 3589 | [Count Prime-Gap Balanced Subarrays](#p3589) | Trung bình | Sieve plus sliding window with monotonic deques |
+| 3634 | [Minimum Removals to Balance Array](#p3634) | Trung bình | Sort + sliding window |
+| 3652 | [Best Time to Buy and Sell Stock using Strategy](#p3652) | Trung bình | Prefix sums over every fixed-size window |
+| 3679 | [Minimum Discards to Balance Inventory](#p3679) | Trung bình | Greedy sliding window over kept items |
+| 3694 | [Distinct Points Reachable After Substring Removal](#p3694) | Trung bình | Fixed-size sliding window with a set of displacements |
+| 3795 | [Minimum Subarray Length With Distinct Sum At Least K](#p3795) | Trung bình | Sliding window with value counts |
 
 ---
 
@@ -1858,11 +1863,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sliding Window)
+- [3679. Minimum Discards to Balance Inventory](#p3679) (Array, Counting, Hash Table, Sliding Window)
 - [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
 - [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table)
-- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
 
 ---
 
@@ -9088,7 +9093,7 @@ Vì sao chỉ cần min trong từng ngăn? Các `l` trong cùng ngăn đều th
 - [2024. Maximize the Confusion of an Exam](#p2024) (Prefix Sum, Sliding Window, String)
 - [2947. Count Beautiful Substrings I](04-xu-ly-chuoi.md#p2947) (Enumeration, Prefix Sum, String)
 - [3261. Count Substrings That Satisfy K-Constraint II](#p3261) (Prefix Sum, Sliding Window, String)
-- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+- [3694. Distinct Points Reachable After Substring Removal](#p3694) (Prefix Sum, Sliding Window, String)
 
 ---
 
@@ -9256,3 +9261,397 @@ flowchart TD
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Monotonic Queue, Queue, Sliding Window)
 - [1499. Max Value of Equation](#p1499) (Array, Monotonic Queue, Queue, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Monotonic Queue, Queue, Sliding Window)
+
+---
+
+## <a id="p3634"></a>3634. Minimum Removals to Balance Array
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-removals-to-balance-array/) · [Lời giải 4 ngôn ngữ](../../medium/3634-minimum-removals-to-balance-array/)
+
+### Bài toán hỏi gì
+
+Một mảng được gọi là cân bằng khi phần tử lớn nhất không vượt quá `k` lần phần tử nhỏ nhất. Hãy xóa ít phần tử nhất để phần còn lại cân bằng và trả về số phần tử phải xóa.
+
+### Cách nghĩ
+
+- **Đổi mục tiêu:** xóa ít nhất ⇔ **giữ nhiều nhất**.
+- **Ngây thơ:** thử mọi tập con, 2^n. Hoặc thử mọi cặp (nhỏ nhất, lớn nhất) rồi đếm phần tử nằm giữa, O(n²) hoặc hơn.
+- **Quan sát 1:** điều kiện chỉ phụ thuộc vào min và max của tập giữ lại. Nếu đã giữ min `a` và max `b`, thì giữ thêm mọi phần tử nằm giữa `a` và `b` không làm hỏng điều kiện. Vì vậy sau khi **sắp xếp**, tập giữ lại tối ưu là một **đoạn liên tiếp**.
+- **Quan sát 2:** cần đoạn dài nhất `[l, r)` với `a[r − 1] ≤ k · a[l]`. Khi `l` tăng, `a[l]` tăng nên giới hạn `k · a[l]` tăng, đầu phải `r` không bao giờ lùi. Đó chính là **cửa sổ trượt hai con trỏ**, tổng cộng O(n).
+
+### Kiến thức cần có trước
+
+- Sắp xếp.
+- Cửa sổ trượt với hai con trỏ đơn điệu: [1838. Frequency of the Most Frequent Element](#p1838).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 6, 2, 9]`, `k = 3`, sắp thành `[1, 2, 6, 9]`:
+
+```mermaid
+flowchart LR
+    L0["l = 0 (1): giới hạn 3<br/>r đi tới 2, giữ [1, 2]"] --> L1["l = 1 (2): giới hạn 6<br/>r đi tới 3, giữ [2, 6]"]
+    L1 --> L2["l = 2 (6): giới hạn 18<br/>r đi tới 4, giữ [6, 9]"]
+    L2 --> R(["Giữ tối đa 2, xóa 4 − 2 = 2"])
+```
+
+Vì sao đoạn liên tiếp là đủ:
+
+```mermaid
+flowchart TD
+    A["Tập giữ có min a, max b<br/>thỏa b ≤ k·a"] --> B{"Phần tử x với a ≤ x ≤ b<br/>có làm hỏng điều kiện?"}
+    B -- "Không: min, max giữ nguyên" --> C["Luôn nên giữ x"]
+    C --> D(["Tập tối ưu là một đoạn của mảng đã sắp"])
+```
+
+### Các bước giải
+
+1. Sắp xếp mảng tăng dần.
+2. Với `l` từ 0 tới `n − 1`: đẩy `r` (không bao giờ lùi, ít nhất bằng `l`) trong khi `a[r] ≤ k · a[l]`.
+3. Cập nhật `best = max(best, r − l)`.
+4. Trả về `n − best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; cửa sổ trượt chỉ O(n).
+- **Bộ nhớ:** O(n) cho bản sao đã sắp.
+
+### Sau bài này bạn nên biết
+
+- Khi điều kiện chỉ phụ thuộc vào **min và max**, sắp xếp biến tập con thành **đoạn liên tiếp**.
+- "Xóa ít nhất" thường dễ nghĩ hơn dưới dạng "giữ nhiều nhất".
+- Tích `k · a[l]` có thể tới 10^14: dùng 64 bit trong C# (và Java).
+
+### Bài nâng cao gợi ý
+
+- [2779. Maximum Beauty of an Array After Applying Operation](#p2779): sắp xếp rồi tìm cửa sổ dài nhất có max − min trong ngưỡng.
+- [1838. Frequency of the Most Frequent Element](#p1838): cửa sổ trượt trên mảng đã sắp với ràng buộc tổng.
+- [2009. Minimum Number of Operations to Make Array Continuous](#p2009): "thay ít nhất" quy về "giữ nhiều nhất" trong một cửa sổ giá trị.
+
+### Bài liên quan (cùng tag)
+
+- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window, Sorting)
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Sliding Window, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Sliding Window, Sorting)
+- [2779. Maximum Beauty of an Array After Applying Operation](#p2779) (Array, Binary Search, Sliding Window, Sorting)
+- [2968. Apply Operations to Maximize Frequency Score](#p2968) (Array, Binary Search, Sliding Window, Sorting)
+- [3346. Maximum Frequency of an Element After Performing Operations I](#p3346) (Array, Binary Search, Sliding Window, Sorting)
+
+---
+
+## <a id="p3652"></a>3652. Best Time to Buy and Sell Stock using Strategy
+
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/) · [Lời giải 4 ngôn ngữ](../../medium/3652-best-time-to-buy-and-sell-stock-using-strategy/)
+
+### Bài toán hỏi gì
+
+Mỗi ngày có một giá và một hành động: mua (-1), giữ (0) hoặc bán (1); lợi nhuận là tổng của hành động nhân giá. Bạn được phép sửa **một** khối đúng `k` ngày liên tiếp (k chẵn) sao cho nửa đầu thành "giữ" và nửa sau thành "bán", hoặc không sửa gì. Hãy tìm lợi nhuận lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử từng vị trí bắt đầu của khối, sửa mảng rồi tính lại toàn bộ lợi nhuận: O(n) cho mỗi vị trí, tổng O(n·k) hoặc O(n²). Quá chậm khi n tới 10⁵.
+- **Câu hỏi đúng:** khi sửa khối `[l, l+k)`, phần ngoài khối **không đổi**. Vậy chỉ cần biết sửa khối làm lợi nhuận *tăng thêm bao nhiêu*.
+- Phần tăng thêm = (lợi nhuận mới trong khối) − (lợi nhuận cũ trong khối). Lợi nhuận mới chỉ là **tổng giá của nửa sau** (vì nửa đầu là 0, nửa sau là 1). Lợi nhuận cũ là tổng `strategy[i]·prices[i]` trên khối.
+- Cả hai đều là **tổng trên một đoạn**, nên tổng tiền tố cho mỗi khối trong O(1). Đây đúng là mẫu "cửa sổ kích thước cố định + tổng tiền tố".
+- Đừng quên lựa chọn "không sửa": phần tăng thêm tốt nhất ít nhất là 0.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng đoạn `[a, b)` là `P[b] − P[a]`.
+- Cửa sổ trượt kích thước cố định, như [643. Maximum Average Subarray I](#p0643).
+- Kiểu `long`: lợi nhuận có thể vượt 2³¹.
+
+### Ý tưởng và sơ đồ
+
+Gọi `pp` là tổng tiền tố của giá, `ps` là tổng tiền tố của `strategy[i]·prices[i]`. Với khối bắt đầu tại `l`:
+
+`gain(l) = (pp[l+k] − pp[l+k/2]) − (ps[l+k] − ps[l])`
+
+```mermaid
+flowchart LR
+    A["Khối [l, l+k)"] --> B["Nửa đầu [l, l+k/2)<br/>thành giữ: đóng góp 0"]
+    A --> C["Nửa sau [l+k/2, l+k)<br/>thành bán: + tổng giá"]
+    A --> D["Bỏ đóng góp cũ:<br/>− tổng strategy·price"]
+    B --> G(["gain(l) tính trong O(1)"])
+    C --> G
+    D --> G
+```
+
+Ví dụ `prices = [4, 2, 8]`, `strategy = [-1, 0, 1]`, `k = 2`. Lợi nhuận gốc là `-4 + 0 + 8 = 4`.
+
+```mermaid
+flowchart TD
+    S["Lợi nhuận gốc = 4"] --> L0["l = 0: mới = giá[1] = 2<br/>cũ = -4 + 0 = -4<br/>gain = 6"]
+    S --> L1["l = 1: mới = giá[2] = 8<br/>cũ = 0 + 8 = 8<br/>gain = 0"]
+    L0 --> R(["Đáp án = 4 + max(0, 6, 0) = 10"])
+    L1 --> R
+```
+
+### Các bước giải
+
+1. Dựng `pp` (tổng giá) và `ps` (tổng `strategy[i]·prices[i]`), mỗi mảng dài `n + 1`.
+2. `best = 0` (ứng với không sửa).
+3. Với mỗi `l` từ 0 đến `n − k`: tính `gain(l)` theo công thức, cập nhật `best`.
+4. Trả về `ps[n] + best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi khối tính trong O(1).
+- **Bộ nhớ:** O(n) cho hai mảng tiền tố (có thể giảm còn O(1) bằng cửa sổ trượt thật sự).
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác chỉ thay đổi **một đoạn**, hãy tính *độ chênh lệch* do thao tác gây ra thay vì tính lại toàn bộ.
+- Mọi đại lượng "tổng trên đoạn" đều quy về hiệu hai tổng tiền tố; có thể dùng nhiều mảng tiền tố song song cho nhiều đại lượng.
+- Bẫy thường gặp: quên lựa chọn "không làm gì" (gain = 0), và tràn số khi giá và n đều lớn.
+
+### Bài nâng cao gợi ý
+
+- [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121): bài gốc của chuỗi bài mua bán cổ phiếu, tư duy "giá trị tốt nhất đến hiện tại".
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): cũng là chọn một cửa sổ kích thước cố định tối ưu bằng tổng tiền tố.
+- [643. Maximum Average Subarray I](#p0643): bài nhập môn về cửa sổ trượt kích thước cố định.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
+- [689. Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) (Array, Prefix Sum, Sliding Window)
+- [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Prefix Sum, Sliding Window)
+- [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p3679"></a>3679. Minimum Discards to Balance Inventory
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Simulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-discards-to-balance-inventory/) · [Lời giải 4 ngôn ngữ](../../medium/3679-minimum-discards-to-balance-inventory/)
+
+### Bài toán hỏi gì
+
+Mỗi ngày có đúng một món hàng đến, mang một loại nào đó. Trong số hàng được **giữ lại**, mọi cửa sổ gồm `w` ngày liên tiếp không được chứa quá `m` món cùng loại. Món hàng chỉ có thể bị loại bỏ ngay ngày nó đến. Tìm số món phải loại ít nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn giữ/loại: 2^n khả năng, không khả thi.
+- **Câu hỏi then chốt:** khi một món đến và việc giữ nó **không** vi phạm giới hạn, có lý do gì để loại nó không? Không: một món giữ sớm hơn sẽ **rời cửa sổ sớm hơn** một món cùng loại đến sau. Giả sử một phương án tối ưu giống tham lam tới hôm qua nhưng loại món hôm nay. Gọi `j` là món cùng loại **đầu tiên** mà phương án đó giữ sau hôm nay (nếu có). Đổi chỗ (giữ hôm nay, loại `j`): các cửa sổ chứa cả hai không đổi, cửa sổ chỉ chứa `j` bớt đi một, còn cửa sổ chỉ chứa món hôm nay thì số món cùng loại trong đó không vượt quá số trong cửa sổ kết thúc hôm nay, vốn nhỏ hơn `m`. Mọi cửa sổ vẫn hợp lệ và số món loại không tăng.
+- Vậy **tham lam**: giữ nếu được, chỉ loại khi bắt buộc.
+- Để kiểm tra "được hay không" nhanh, cần biết trong cửa sổ `[i - w + 1, i]` mỗi loại có bao nhiêu món **đang được giữ**: đây là **cửa sổ trượt** với bảng đếm. Khi ngày `i - w` rời cửa sổ, chỉ trừ đếm nếu món ngày đó đã được giữ.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt độ dài cố định với bảng đếm: [3. Longest Substring Without Repeating Characters](#p0003) là bài khởi động tốt.
+- Bảng băm đếm tần suất.
+- Lập luận đổi chỗ (exchange argument) để chứng minh tham lam.
+
+### Ý tưởng và sơ đồ
+
+Với `arrivals = [1, 2, 3, 3, 3, 4]`, `w = 3`, `m = 2`:
+
+```mermaid
+flowchart TD
+    A["Ngày 1..3: giữ 1, 2, 3"] --> B["Ngày 4 (3): ngày 1 rời cửa sổ<br/>đếm[3] = 1 nhỏ hơn 2 → giữ"]
+    B --> C["Ngày 5 (3): ngày 2 rời cửa sổ<br/>đếm[3] = 2 → phải loại"]
+    C --> D["Ngày 6 (4): ngày 3 rời, đếm[3] = 1<br/>đếm[4] = 0 → giữ"]
+    D --> R(["Đáp án 1"])
+```
+
+Quy trình cho mỗi ngày:
+
+```mermaid
+flowchart LR
+    S["Ngày i, loại t"] --> O{"i ≥ w và ngày i - w<br/>đã được giữ?"}
+    O -- "Có" --> DEC["giảm đếm loại của ngày i - w"] --> CHK
+    O -- "Không" --> CHK{"đếm[t] ≥ m ?"}
+    CHK -- "Có" --> DIS["loại, ans + 1"]
+    CHK -- "Không" --> KEEP["giữ, đếm[t] + 1"]
+```
+
+### Các bước giải
+
+1. Chuẩn bị bảng đếm `count` và mảng cờ `kept`.
+2. Với mỗi ngày `i` (đánh số từ 0): nếu `i ≥ w` và `kept[i - w]`, giảm `count` của loại ngày `i - w`.
+3. Nếu `count[t] ≥ m` thì tăng số món loại; ngược lại giữ: `count[t] += 1`, `kept[i] = true`.
+4. Trả về số món loại.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ngày vào và ra cửa sổ một lần.
+- **Bộ nhớ:** O(n) cho cờ và bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Trong cửa sổ trượt có loại bỏ, chỉ những phần tử **được giữ** mới tính; cần nhớ trạng thái từng phần tử để trừ đúng khi nó rời cửa sổ.
+- Lập luận đổi chỗ là cách chuẩn để chứng minh "giữ sớm luôn tốt hơn giữ muộn".
+- Chú ý chỉ số: cửa sổ ngày `i` là `[i - w + 1, i]`, nên phần tử rời đi là `i - w`.
+
+### Bài nâng cao gợi ý
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219): cửa sổ trượt với tập hợp, giới hạn một lần xuất hiện.
+- [220. Contains Duplicate III](#p0220): cửa sổ trượt kèm điều kiện giá trị gần nhau.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt với ngân sách "được phép vi phạm".
+
+### Bài liên quan (cùng tag)
+
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Counting, Hash Table, Sliding Window)
+- [992. Subarrays with K Different Integers](#p0992) (Array, Counting, Hash Table, Sliding Window)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Hash Table)
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229) (Array, Counting, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Hash Table)
+
+---
+
+## <a id="p3694"></a>3694. Distinct Points Reachable After Substring Removal
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-points-reachable-after-substring-removal/) · [Lời giải 4 ngôn ngữ](../../medium/3694-distinct-points-reachable-after-substring-removal/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi lệnh di chuyển `U`, `D`, `L`, `R` xuất phát từ gốc tọa độ. Bắt buộc xóa đúng một đoạn liên tiếp dài `k`, rồi đi theo các lệnh còn lại. Hỏi có bao nhiêu điểm kết thúc khác nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí xóa, mô phỏng lại toàn bộ đường đi: O(n · (n − k)), quá chậm khi n tới 10⁵.
+- **Câu hỏi then chốt:** điểm kết thúc phụ thuộc vào đoạn bị xóa như thế nào? Các lệnh di chuyển cộng với nhau như **vectơ**, thứ tự không quan trọng. Nên điểm cuối = (tổng dịch chuyển của cả chuỗi) − (dịch chuyển của đoạn bị xóa).
+- Phần "tổng cả chuỗi" giống nhau cho mọi lựa chọn. Vậy hai cách xóa cho cùng điểm cuối **khi và chỉ khi** hai đoạn bị xóa có cùng dịch chuyển. Bài toán trở thành: đếm số **dịch chuyển khác nhau** của các cửa sổ độ dài `k`.
+- Các cửa sổ cùng độ dài nối tiếp nhau chỉ khác một lệnh vào và một lệnh ra: **cửa sổ trượt cố định** cập nhật dịch chuyển trong O(1). Bỏ mỗi dịch chuyển vào một tập hợp để đếm giá trị khác nhau.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định: [643. Maximum Average Subarray I](#p0643).
+- Tổng tiền tố trên vectơ (mỗi lệnh là một vectơ `(dx, dy)`).
+- Tập hợp (set) để đếm giá trị khác nhau; mã hóa cặp số thành một khóa.
+
+### Ý tưởng và sơ đồ
+
+Chuyển bài toán từ "điểm cuối" sang "dịch chuyển của cửa sổ":
+
+```mermaid
+flowchart LR
+    A["Điểm cuối"] --> B["= Tổng cả chuỗi − dịch chuyển đoạn xóa"]
+    B --> C["Tổng cả chuỗi cố định"]
+    C --> D(["Đếm dịch chuyển khác nhau<br/>của các cửa sổ dài k"])
+```
+
+Lần theo `s = "LUL"`, `k = 1` (mỗi cửa sổ là một lệnh):
+
+```mermaid
+flowchart TD
+    W0["Cửa sổ 'L' → (−1, 0)<br/>tập = {(−1,0)}"] --> W1["Trượt: ra 'L', vào 'U'<br/>→ (0, 1), tập thêm (0,1)"]
+    W1 --> W2["Trượt: ra 'U', vào 'L'<br/>→ (−1, 0), đã có"]
+    W2 --> R(["Kích thước tập = 2"])
+```
+
+Trong JS/TS/C#, cặp `(dx, dy)` được gói thành một số: `(dx + k) · (2k + 1) + (dy + k)`, vì mỗi thành phần nằm trong `[−k, k]`.
+
+### Các bước giải
+
+1. Tính dịch chuyển `(dx, dy)` của `k` lệnh đầu, đưa vào tập.
+2. Với `i` từ `k` đến `n − 1`: cộng vectơ của `s[i]`, trừ vectơ của `s[i − k]`, đưa `(dx, dy)` mới vào tập.
+3. Trả về kích thước tập.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi bước trượt O(1) trung bình.
+- **Bộ nhớ:** O(n) cho tập hợp.
+
+### Sau bài này bạn nên biết
+
+- Khi kết quả là "toàn bộ trừ một phần", hãy tập trung vào phần bị bỏ: phần cố định không ảnh hưởng việc so sánh.
+- Phép cộng vectơ không phụ thuộc thứ tự, nên xóa một đoạn ở giữa chỉ trừ đi tổng của đoạn đó.
+- Mã hóa cặp số thành một số nguyên giúp set/hash nhanh và tránh tạo đối tượng.
+
+### Bài nâng cao gợi ý
+
+- [657. Robot Return to Origin](04-xu-ly-chuoi.md#p0657): nền tảng, cộng các vectơ di chuyển.
+- [1496. Path Crossing](01-mang-va-bang-bam.md#p1496): theo dõi tập điểm đã đi qua bằng bảng băm.
+- [1658. Minimum Operations to Reduce X to Zero](#p1658): "bỏ hai đầu" được chuyển thành "giữ một đoạn giữa", cùng kiểu lật góc nhìn.
+- [438. Find All Anagrams in a String](#p0438): cửa sổ trượt cố định kèm so sánh trạng thái cửa sổ.
+
+### Bài liên quan (cùng tag)
+
+- [3. Longest Substring Without Repeating Characters](#p0003) (Hash Table, Sliding Window, String)
+- [30. Substring with Concatenation of All Words](#p0030) (Hash Table, Sliding Window, String)
+- [76. Minimum Window Substring](#p0076) (Hash Table, Sliding Window, String)
+- [187. Repeated DNA Sequences](01-mang-va-bang-bam.md#p0187) (Hash Table, Sliding Window, String)
+- [395. Longest Substring with At Least K Repeating Characters](17-sap-xep-heap-chia-de-tri.md#p0395) (Hash Table, Sliding Window, String)
+- [424. Longest Repeating Character Replacement](#p0424) (Hash Table, Sliding Window, String)
+
+---
+
+## <a id="p3795"></a>3795. Minimum Subarray Length With Distinct Sum At Least K
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-subarray-length-with-distinct-sum-at-least-k/) · [Lời giải 4 ngôn ngữ](../../medium/3795-minimum-subarray-length-with-distinct-sum-at-least-k/)
+
+### Bài toán hỏi gì
+
+Với một đoạn con liên tiếp của mảng, cộng các giá trị nhưng mỗi giá trị khác nhau chỉ tính một lần. Tìm độ dài ngắn nhất của đoạn con có tổng như vậy đạt ít nhất `k`, hoặc `-1` nếu không có.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đoạn `[i, j]` và tính tổng giá trị phân biệt: O(n²) đoạn, quá chậm với n = 10^5.
+- **Câu hỏi then chốt: tổng có đơn điệu theo độ rộng cửa sổ không?** Mọi giá trị đều dương. Mở rộng cửa sổ chỉ có thể thêm giá trị mới (tổng tăng) hoặc thêm giá trị đã có (tổng giữ nguyên); thu hẹp thì ngược lại. Vậy tổng phân biệt **không giảm khi mở rộng, không tăng khi thu hẹp**.
+- Tính đơn điệu đó đúng là điều kiện để dùng **cửa sổ trượt**: với mỗi đầu phải, đẩy đầu trái lên chừng nào cửa sổ vẫn còn đạt `k`, ghi lại độ dài mỗi lần.
+- **Duy trì tổng phân biệt:** giữ bảng đếm số lần mỗi giá trị nằm trong cửa sổ. Giá trị được cộng vào tổng khi đếm của nó từ 0 lên 1, bị trừ ra khi đếm về 0.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt tìm đoạn ngắn nhất: [209. Minimum Size Subarray Sum](#p0209).
+- Bảng đếm tần suất trong cửa sổ: [3. Longest Substring Without Repeating Characters](#p0003).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 2, 3, 1]`, `k = 4`:
+
+```mermaid
+flowchart LR
+    A["r = 0: {2}<br/>tổng 2"] --> B["r = 1: {2, 2}<br/>tổng 2"]
+    B --> C["r = 2: {2, 2, 3}<br/>tổng 5 ≥ 4, ghi 3<br/>bỏ 2: {2, 3} tổng 5, ghi 2<br/>bỏ 2: {3} tổng 3"]
+    C --> D["r = 3: {3, 1}<br/>tổng 4 ≥ 4, ghi 2<br/>bỏ 3: {1} tổng 1"]
+    D --> R(["Ngắn nhất: 2"])
+```
+
+Để ý ở bước `r = 2`: bỏ một số 2 đầu tiên **không** làm tổng giảm, vì trong cửa sổ vẫn còn một số 2 khác. Bảng đếm chính là thứ phân biệt hai tình huống đó.
+
+```mermaid
+flowchart TD
+    X["Thêm nums[r]: count[x]++"] --> Y{"count[x] vừa thành 1?"}
+    Y -- "Có" --> Z["distinctSum += x"]
+    Y -- "Không" --> W
+    Z --> W{"distinctSum ≥ k?"}
+    W -- "Có" --> V["Ghi r - l + 1<br/>bỏ nums[l]: nếu đếm về 0 thì trừ khỏi tổng<br/>l++"] --> W
+    W -- "Không" --> N(["Sang r tiếp theo"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `count` rỗng, `distinctSum = 0`, `left = 0`, `best = vô cực`.
+2. Với mỗi `right`: thêm `nums[right]`, cập nhật tổng nếu đó là giá trị mới trong cửa sổ.
+3. Trong khi `distinctSum ≥ k`: cập nhật `best`, gỡ `nums[left]` (trừ khỏi tổng nếu đếm về 0), tăng `left`.
+4. Trả `best`, hoặc `-1` nếu chưa từng ghi nhận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra khỏi cửa sổ đúng một lần.
+- **Bộ nhớ:** O(n) cho bảng đếm.
+
+### Sau bài này bạn nên biết
+
+- Trước khi dùng cửa sổ trượt, hãy kiểm tra **tính đơn điệu**: điều kiện phải "giữ nguyên khi mở rộng" hoặc "giữ nguyên khi thu hẹp".
+- Các đại lượng "phân biệt" (số giá trị khác nhau, tổng giá trị khác nhau) được duy trì bằng bảng đếm với hai sự kiện 0 → 1 và 1 → 0.
+- Nếu mảng có số âm, tính đơn điệu mất và cửa sổ trượt không còn đúng; khi đó phải nghĩ tới tổng tiền tố với hàng đợi đơn điệu.
+
+### Bài nâng cao gợi ý
+
+- [209. Minimum Size Subarray Sum](#p0209): cùng khung cửa sổ ngắn nhất, với tổng thường.
+- [2461. Maximum Sum of Distinct Subarrays With Length K](#p2461): cửa sổ cố định độ dài, cần bảng đếm để biết các phần tử có phân biệt không.
+- [862. Shortest Subarray with Sum at Least K](#p0862): khi có số âm, cửa sổ trượt thất bại và phải dùng deque đơn điệu trên tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
+- [480. Sliding Window Median](#p0480) (Array, Hash Table, Sliding Window)
+- [594. Longest Harmonious Subsequence](01-mang-va-bang-bam.md#p0594) (Array, Hash Table, Sliding Window)
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Sliding Window)
+- [904. Fruit Into Baskets](#p0904) (Array, Hash Table, Sliding Window)
+- [930. Binary Subarrays With Sum](#p0930) (Array, Hash Table, Sliding Window)

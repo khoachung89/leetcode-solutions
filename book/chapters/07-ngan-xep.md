@@ -116,6 +116,9 @@ flowchart TD
 | 3523 | [Make Array Non-decreasing](#p3523) | Trung bình | Greedy: count prefix-maximum elements |
 | 3542 | [Minimum Operations to Convert All Elements to Zero](#p3542) | Trung bình | Monotonic stack |
 | 3561 | [Resulting String After Adjacent Removals](#p3561) | Trung bình | Stack cancellation |
+| 3676 | [Count Bowl Subarrays](#p3676) | Trung bình | Monotonic decreasing stack (pairs that see each other) |
+| 3703 | [Remove K-Balanced Substrings](#p3703) | Trung bình | Stack of character runs |
+| 3746 | [Minimum String Length After Balanced Removals](#p3746) | Trung bình | Counting: balanced removals cancel a/b pairs |
 
 ---
 
@@ -3243,10 +3246,10 @@ flowchart LR
 
 - [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
 - [3229. Minimum Operations to Make Array Equal to Target](#p3229) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
+- [3638. Maximum Balanced Shipments](11-tham-lam.md#p3638) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
-- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -5555,9 +5558,9 @@ flowchart TD
 - [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Binary Indexed Tree, Binary Search, Monotonic Stack, Segment Tree, Stack)
 - [2454. Next Greater Element IV](#p2454) (Array, Binary Search, Monotonic Stack, Sorting, Stack)
 - [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
+- [3762. Minimum Operations to Equalize Subarrays](18-mang-cong-don-va-cay-fenwick.md#p3762) (Array, Binary Indexed Tree, Binary Search, Segment Tree, Sorting)
 - [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218) (Array, Binary Indexed Tree, Segment Tree, Sorting)
 - [315. Count of Smaller Numbers After Self](18-mang-cong-don-va-cay-fenwick.md#p0315) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
-- [327. Count of Range Sum](18-mang-cong-don-va-cay-fenwick.md#p0327) (Array, Binary Indexed Tree, Binary Search, Segment Tree)
 
 ---
 
@@ -6310,10 +6313,10 @@ flowchart TD
 
 - [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
 - [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
+- [3638. Maximum Balanced Shipments](11-tham-lam.md#p3638) (Array, Dynamic Programming, Greedy, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
-- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
 
 ---
 
@@ -6788,3 +6791,244 @@ flowchart TD
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
 - [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
 - [2696. Minimum String Length After Removing Substrings](#p2696) (Simulation, Stack, String)
+
+---
+
+## <a id="p3676"></a>3676. Count Bowl Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-bowl-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/3676-count-bowl-subarrays/)
+
+### Bài toán hỏi gì
+
+Mảng gồm các giá trị đôi một khác nhau. Một đoạn con dài ít nhất 3 được gọi là "cái bát" nếu cả hai phần tử ở hai đầu đều lớn hơn mọi phần tử nằm giữa. Đếm số đoạn con như vậy.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cặp đầu `(l, r)` và kiểm tra phần giữa: O(n²) hoặc O(n³). Quá chậm với n tới 10^5.
+- **Diễn đạt lại:** cặp `(l, r)` là cái bát khi mọi giá trị ở giữa nhỏ hơn **cả hai** đầu. Nói hình ảnh: đứng ở `l` và `r` thì hai người "nhìn thấy nhau" qua những người thấp hơn ở giữa.
+- Câu hỏi "ai nhìn thấy ai" là địa bàn của **ngăn xếp đơn điệu giảm**. Khi xét `r` từ trái sang phải:
+  - mọi chỉ số bị **pop** (giá trị nhỏ hơn `nums[r]`) đều nhìn thấy `r`: giữa chúng chỉ có các giá trị nhỏ hơn giá trị bị pop;
+  - sau khi pop xong, phần tử còn ở **đỉnh** ngăn xếp là phần tử lớn hơn gần nhất bên trái, cũng nhìn thấy `r`;
+  - mọi `l` khác đều bị một phần tử ở giữa che khuất.
+- Vậy mỗi cặp nhìn thấy nhau được phát hiện đúng một lần. Chỉ cần loại các cặp kề nhau (`r - l = 1`) vì đoạn phải dài ít nhất 3.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu và bài "phần tử lớn hơn tiếp theo": [496. Next Greater Element I](#p0496).
+- Phân tích amortized: mỗi phần tử vào và ra ngăn xếp một lần.
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [2, 5, 3, 1, 4]`, ngăn xếp lưu chỉ số, giá trị giảm dần từ đáy lên đỉnh:
+
+```mermaid
+flowchart TD
+    A["r=0 (2): đẩy → [2]"] --> B["r=1 (5): pop 2 (kề nhau, bỏ)<br/>→ [5]"]
+    B --> C["r=2 (3): đỉnh 5 kề nhau, bỏ<br/>→ [5, 3]"]
+    C --> D["r=3 (1): đỉnh 3 kề nhau, bỏ<br/>→ [5, 3, 1]"]
+    D --> E["r=4 (4): pop 1 (kề, bỏ), pop 3 → bát [3,1,4]<br/>đỉnh 5 → bát [5,3,1,4]"]
+    E --> R(["Đáp án 2"])
+```
+
+Quy tắc xử lý mỗi `r`:
+
+```mermaid
+flowchart TD
+    S["Xét r"] --> Q{"Đỉnh có giá trị nhỏ hơn nums[r]?"}
+    Q -- "Có" --> P["pop l; nếu r - l ≥ 2 thì đếm 1"] --> Q
+    Q -- "Không" --> T{"Ngăn xếp khác rỗng<br/>và r - đỉnh ≥ 2?"}
+    T -- "Có" --> C1["đếm 1"] --> PUSH["đẩy r"]
+    T -- "Không" --> PUSH
+```
+
+### Các bước giải
+
+1. Khởi tạo ngăn xếp rỗng (chứa chỉ số) và `ans = 0`.
+2. Với mỗi `r`: trong khi đỉnh có giá trị nhỏ hơn `nums[r]`, pop `l` và đếm nếu `r - l ≥ 2`.
+3. Nếu ngăn xếp còn phần tử và `r - đỉnh ≥ 2`, đếm thêm 1.
+4. Đẩy `r` vào ngăn xếp. Kết thúc trả về `ans` (dùng kiểu 64 bit trong C#).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào và ra ngăn xếp tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Mẫu **"cặp nhìn thấy nhau"**: số cặp như vậy chỉ là O(n), và ngăn xếp đơn điệu liệt kê hết chúng.
+- Phần tử bị pop và phần tử còn lại ở đỉnh đều tạo cặp với phần tử mới, đừng quên vế thứ hai.
+- Đề cho giá trị phân biệt nên không phải xử lý trường hợp bằng nhau; nếu có giá trị trùng, cần suy nghĩ kỹ dùng `<` hay `≤` khi pop.
+
+### Bài nâng cao gợi ý
+
+- [1944. Number of Visible People in a Queue](#p1944): gần như cùng cấu trúc "ai nhìn thấy ai" bằng ngăn xếp đơn điệu.
+- [84. Largest Rectangle in Histogram](#p0084): ngăn xếp đơn điệu để tìm biên trái phải của mỗi cột.
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042): nước đọng giữa hai bức tường cao hơn, một dạng "cái bát" khác.
+
+### Bài liên quan (cùng tag)
+
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
+- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Monotonic Stack, Stack)
+
+---
+
+## <a id="p3703"></a>3703. Remove K-Balanced Substrings
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-k-balanced-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3703-remove-k-balanced-substrings/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi chỉ gồm ngoặc mở và ngoặc đóng cùng số `k`. Một khối gồm đúng `k` ngoặc mở liền nhau rồi đúng `k` ngoặc đóng liền nhau bị cắt khỏi chuỗi, hai phần hai bên ghép lại; lặp lại cho tới khi không còn khối nào. Trả về chuỗi còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tìm khối, cắt, ghép, rồi tìm lại từ đầu. Mỗi lần cắt tốn O(n), có thể phải cắt O(n/k) lần, tổng O(n²/k): chậm khi `k` nhỏ.
+- **Nhận dạng:** "xóa một mẫu rồi để hai bên chạm nhau, có thể tạo ra mẫu mới" là dấu hiệu kinh điển của **ngăn xếp**, giống bài xóa các ký tự trùng kề nhau. Phần đã xử lý nằm trên ngăn xếp ở trạng thái "đã sạch", ký tự mới chỉ có thể tạo khối với phần đỉnh.
+- **Nén theo dãy ký tự giống nhau (run):** thay vì đẩy từng ký tự, lưu cặp `(ký tự, số lượng)`. Khối `k` mở + `k` đóng chỉ có thể xuất hiện đúng **lúc một run ngoặc đóng vừa đạt `k`**, và chỉ xóa được khi run ngay dưới là ngoặc mở với ít nhất `k` ký tự.
+- **Vì sao chỉ kiểm tra lúc đạt đúng `k`?** Nếu lúc đó run ngoặc mở bên dưới chưa đủ `k`, nó sẽ không bao giờ lớn thêm (đã bị đè), nên run ngoặc đóng này vĩnh viễn không xóa được.
+- Sau khi xóa, phần lộ ra vẫn là một run hợp lệ; ký tự kế tiếp tự gộp vào nó.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài ngoặc hợp lệ: [20. Valid Parentheses](#p0020).
+- Kỹ thuật nén run `(ký tự, số lượng)` trên ngăn xếp.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "((()))()()()"`, `k = 3`. Trạng thái ngăn xếp run:
+
+```mermaid
+flowchart TD
+    A["Đọc '(((' :<br/>[( ×3]"] --> B["Đọc ')))' :<br/>[( ×3, ) ×3]"]
+    B --> C{"Run ')' đạt k = 3<br/>và run dưới có ≥ 3 '(' ?"}
+    C -- "Có: xóa" --> D["Ngăn xếp rỗng"]
+    D --> E["Đọc '()()()':<br/>các run chỉ dài 1, chưa đủ 3"]
+    E --> R(["Kết quả '()()()'"])
+```
+
+Quy tắc xử lý một ký tự:
+
+```mermaid
+flowchart TD
+    S["Ký tự c"] --> M{"Đỉnh cùng ký tự c ?"}
+    M -- "Có" --> I["Tăng số lượng đỉnh"]
+    M -- "Không" --> P["Đẩy run (c, 1)"]
+    I --> Q{"c là ')' , đỉnh = k<br/>và run dưới ≥ k ?"}
+    P --> Q
+    Q -- "Có" --> X["Bỏ run đỉnh<br/>run dưới trừ k<br/>bằng 0 thì bỏ luôn"]
+    Q -- "Không" --> N(["Đọc ký tự tiếp"])
+    X --> N
+```
+
+Ví dụ `"(()(", k = 1`: đọc `((` rồi `)` tạo khối `()` (run dưới có 2 ≥ 1), xóa còn `(`; đọc `(` gộp thành `((`.
+
+### Các bước giải
+
+1. Duyệt từng ký tự; gộp vào run đỉnh nếu cùng ký tự, ngược lại đẩy run mới.
+2. Nếu ký tự là `)`, run đỉnh có đúng `k` và run dưới có ít nhất `k`: bỏ run đỉnh, trừ `k` khỏi run dưới, bỏ nó nếu còn 0.
+3. Ghép các run còn lại thành chuỗi kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi ký tự được đẩy/xóa không quá một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- "Xóa mẫu rồi ghép lại, lặp tới khi hết" gần như luôn giải bằng ngăn xếp một lượt.
+- Nén run giúp kiểm tra "đủ `k` ký tự liên tiếp" trong O(1).
+- Cẩn thận khi run dưới bị trừ về 0: phải bỏ nó để run bên dưới nữa lộ ra đúng.
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): phiên bản đơn giản nhất của "xóa rồi ghép".
+- [1209. Remove All Adjacent Duplicates in String II](#p1209): ngăn xếp run với ngưỡng `k`, rất giống bài này.
+- [1003. Check If Word Is Valid After Substitutions](#p1003): xóa mẫu "abc" lặp lại bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [1910. Remove All Occurrences of a Substring](#p1910) (Simulation, Stack, String)
+- [2211. Count Collisions on a Road](#p2211) (Simulation, Stack, String)
+- [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
+- [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
+- [2696. Minimum String Length After Removing Substrings](#p2696) (Simulation, Stack, String)
+
+---
+
+## <a id="p3746"></a>3746. Minimum String Length After Balanced Removals
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-string-length-after-balanced-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3746-minimum-string-length-after-balanced-removals/)
+
+### Bài toán hỏi gì
+
+Chuỗi chỉ gồm `'a'` và `'b'`. Ta được xóa nhiều lần, mỗi lần xóa một đoạn liên tiếp có số `'a'` bằng số `'b'`. Hỏi độ dài nhỏ nhất của chuỗi còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự xóa bằng tìm kiếm, số trạng thái bùng nổ.
+- **Tìm bất biến:** mỗi lần xóa bỏ đi số `'a'` bằng số `'b'`, nên hiệu `#a − #b` **không đổi**. Chuỗi cuối có độ dài ít nhất là `|#a − #b|` (vì nó vẫn phải chứa phần chênh lệch đó).
+- **Có đạt được không?** Chừng nào còn cả hai chữ, chắc chắn có một chỗ `'a'` đứng cạnh `'b'`; đoạn hai ký tự đó cân bằng, xóa được. Mỗi lần xóa giảm 2 ký tự mà hiệu không đổi, lặp đến khi chỉ còn một loại chữ, lúc đó độ dài đúng bằng `|#a − #b|`.
+- Cận dưới bằng cận trên, nên đáp án chỉ là phép đếm. Đây là mẫu tư duy "bất biến + xây dựng".
+
+### Kiến thức cần có trước
+
+- Đếm ký tự trong chuỗi.
+- Ý niệm **bất biến** (invariant): đại lượng không đổi qua mọi thao tác.
+- Ngăn xếp triệt tiêu cặp, như [20. Valid Parentheses](#p0020) hay bài xóa ký tự kề nhau.
+
+### Ý tưởng và sơ đồ
+
+Mô phỏng `"aaabb"` bằng cách luôn xóa một cặp kề nhau khác chữ:
+
+```mermaid
+flowchart LR
+    A["aaabb<br/>#a-#b = 1"] -- "xóa 'ab' ở giữa" --> B["aab<br/>#a-#b = 1"]
+    B -- "xóa 'ab'" --> C["a<br/>#a-#b = 1"]
+    C --> R(["Độ dài 1"])
+```
+
+Lập luận hai chiều:
+
+```mermaid
+flowchart TD
+    I["Bất biến: #a - #b không đổi"] --> LB["Cận dưới: độ dài cuối >= |#a - #b|"]
+    K["Còn cả hai chữ thì có cặp kề 'ab' hoặc 'ba'"] --> UB["Luôn xóa tiếp được đến khi còn một loại chữ"]
+    LB --> ANS(["Đáp án = |#a - #b|"])
+    UB --> ANS
+```
+
+### Các bước giải
+
+1. Đếm số chữ `'a'`, suy ra số `'b'` = `n − #a`.
+2. Trả về `|#a − #b|`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt đếm.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Với bài "thực hiện thao tác tùy ý, hỏi kết quả tốt nhất", hãy tìm **bất biến** để có cận, rồi chỉ ra một chiến lược đạt cận đó.
+- Thao tác "xóa đoạn cân bằng" mạnh hơn nhiều so với "xóa cặp kề nhau", nhưng ở đây hai thứ cho cùng kết quả; điều kiện bài lớn không có nghĩa lời giải phải phức tạp.
+- Cách dùng ngăn xếp (gặp chữ khác loại với đỉnh thì bỏ cả hai) cũng cho cùng đáp án và minh họa quá trình.
+
+### Bài nâng cao gợi ý
+
+- [2696. Minimum String Length After Removing Substrings](#p2696): chỉ được xóa "AB" hoặc "CD", cần ngăn xếp thật sự.
+- [1047. Remove All Adjacent Duplicates In String](#p1047): mẫu ngăn xếp triệt tiêu cặp kề nhau.
+- [1653. Minimum Deletions to Make String Balanced](11-tham-lam.md#p1653): chuỗi a/b với định nghĩa "cân bằng" khác, giải bằng đếm tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [20. Valid Parentheses](#p0020) (Stack, String)
+- [32. Longest Valid Parentheses](#p0032) (Stack, String)
+- [71. Simplify Path](#p0071) (Stack, String)
+- [224. Basic Calculator](#p0224) (Stack, String)
+- [227. Basic Calculator II](#p0227) (Stack, String)
+- [299. Bulls and Cows](01-mang-va-bang-bam.md#p0299) (Counting, String)

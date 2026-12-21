@@ -101,6 +101,8 @@ flowchart TD
 | 3275 | [K-th Nearest Obstacle Queries](#p3275) | Trung bình | Max-heap of the k smallest distances |
 | 3408 | [Design Task Manager](#p3408) | Trung bình | Max-heap with lazy deletion checked against a hash map |
 | 3484 | [Design Spreadsheet](#p3484) | Trung bình | Hash map of set cells and formula parsing |
+| 3636 | [Threshold Majority Queries](#p3636) | Khó | Rollback Mo's algorithm |
+| 3709 | [Design Exam Scores Tracker](#p3709) | Trung bình | Prefix sums with binary search |
 
 ---
 
@@ -3362,9 +3364,9 @@ Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó số
 - [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Fermat's Little Theorem, Math, Number Theory)
 - [2338. Count the Number of Ideal Arrays](05-toan-va-bit.md#p2338) (Fermat's Little Theorem, Math, Number Theory)
 - [3569. Maximize Count of Distinct Primes After Split](18-mang-cong-don-va-cay-fenwick.md#p3569) (Math, Number Theory, Segment Tree)
+- [3605. Minimum Stability Factor of Array](08-tim-kiem-nhi-phan.md#p3605) (Math, Number Theory, Segment Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
 - [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
-- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
 
 ---
 
@@ -5681,3 +5683,172 @@ flowchart TD
 - [2353. Design a Food Rating System](#p2353) (Array, Design, Hash Table, String)
 - [2408. Design SQL](#p2408) (Array, Design, Hash Table, String)
 - [3242. Design Neighbor Sum Service](#p3242) (Array, Design, Hash Table, Matrix)
+
+---
+
+## <a id="p3636"></a>3636. Threshold Majority Queries
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Divide and Conquer, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/threshold-majority-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3636-threshold-majority-queries/)
+
+### Bài toán hỏi gì
+
+Cho một mảng và rất nhiều truy vấn, mỗi truy vấn gồm một đoạn chỉ số `[l, r]` và một ngưỡng. Với mỗi truy vấn, cần tìm giá trị xuất hiện nhiều lần nhất trong đoạn (nếu hòa thì lấy giá trị nhỏ nhất); nếu số lần xuất hiện của nó đạt ngưỡng thì trả về giá trị đó, ngược lại trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, đếm tần suất cả đoạn bằng bảng băm: O(n) mỗi truy vấn, tổng O(n·q). Với n = 10⁴ và q = 5·10⁴ là khoảng 5·10⁸ thao tác, quá chậm.
+- **Bóc lớp ngưỡng ra trước:** ngưỡng không làm thay đổi "ai thắng". Giá trị cần trả về luôn là **yếu vị** (mode) của đoạn, ngưỡng chỉ quyết định trả yếu vị hay `-1`. Vậy bài thực chất là "truy vấn yếu vị trên đoạn".
+- **Vì sao cây phân đoạn không giúp được:** yếu vị của hai nửa không cho ta yếu vị của cả đoạn (giá trị đứng thứ hai ở mỗi nửa có thể cộng lại thành thứ nhất). Không có phép gộp gọn, nên ta nghĩ tới xử lý **ngoại tuyến** (offline).
+- **Thuật toán Mo:** sắp xếp truy vấn sao cho hai đầu `L`, `R` chỉ dịch chuyển tổng cộng O((n + q)·√n) bước, và duy trì bảng đếm khi thêm/bớt từng phần tử.
+- **Vướng mắc:** *thêm* một phần tử thì cập nhật cặp (tần suất, giá trị) tốt nhất trong O(1); nhưng *bớt* một phần tử thì không biết ai trở thành tốt nhất. Lời giải là **Mo có hoàn tác (rollback Mo)**: chỉ cho phép thêm. Các truy vấn có `l` cùng khối dùng chung một con trỏ phải chỉ tăng; phần bên trái (ngắn hơn một khối) được thêm tạm, đọc đáp án, rồi trừ lại bảng đếm mà không cần biết "tốt nhất mới" là ai, vì ta đã lưu bản sao trước khi thêm.
+- **Nén giá trị:** đổi giá trị thành thứ hạng `0..d−1` để bảng đếm là mảng, và thứ hạng nhỏ hơn đồng nghĩa giá trị nhỏ hơn, nên quy tắc hòa vẫn đúng.
+
+### Kiến thức cần có trước
+
+- Bảng băm đếm tần suất, nén tọa độ.
+- Chia căn (sqrt decomposition) và ý tưởng xử lý truy vấn ngoại tuyến.
+- Bài phần tử đa số kinh điển: [169. Majority Element](01-mang-va-bang-bam.md#p0169).
+
+### Ý tưởng và sơ đồ
+
+Chia mảng thành các khối dài khoảng √n. Truy vấn nằm gọn trong một khối thì đếm trực tiếp (ngắn). Các truy vấn còn lại được gom theo khối chứa `l` và sắp theo `r` tăng dần.
+
+```mermaid
+flowchart TD
+    Q["Truy vấn (l, r, ngưỡng)"] --> S{"l và r cùng một khối?"}
+    S -- "Có" --> D["Đếm trực tiếp đoạn ngắn<br/>rồi trừ lại bảng đếm"]
+    S -- "Không" --> G["Đưa vào nhóm của khối chứa l"]
+    G --> SORT["Trong nhóm: sắp theo r tăng dần"]
+    SORT --> MO["Mo có hoàn tác cho từng nhóm"]
+```
+
+Trong một nhóm, con trỏ phải bắt đầu ngay trước khối kế tiếp và chỉ đi tới. Phần bên trái được thêm tạm thời:
+
+```mermaid
+flowchart LR
+    A["Mở rộng R tới r<br/>cập nhật best = (tần suất, giá trị)"] --> B["Sao chép best thành tạm"]
+    B --> C["Thêm tạm nums[l .. cuối khối]<br/>cập nhật bản tạm"]
+    C --> E["Đáp án: tần suất tạm ≥ ngưỡng ?<br/>giá trị tạm : -1"]
+    E --> F["Trừ lại các phần tử vừa thêm tạm<br/>best gốc vẫn còn nguyên"]
+    F --> A
+```
+
+Ví dụ `nums = [1,1,2,2,1,1]`, truy vấn `[0,5,4]`: yếu vị là 1 với 4 lần, đạt ngưỡng 4, trả về 1. Truy vấn `[0,3,3]`: 1 và 2 cùng 2 lần, yếu vị là 1 nhưng 2 < 3 nên trả về `-1`.
+
+### Các bước giải
+
+1. Nén giá trị thành thứ hạng (giữ thứ tự).
+2. Chọn kích thước khối `B ≈ √n`.
+3. Truy vấn nằm trong một khối: đếm trực tiếp, đọc đáp án, trừ lại bảng đếm.
+4. Truy vấn khác: gom theo `l / B`, sắp theo `r`.
+5. Mỗi nhóm: `R` bắt đầu ở cuối khối; với từng truy vấn, mở rộng `R`, sao chép cặp tốt nhất, thêm tạm phần trái, ghi đáp án, rồi trừ phần trái.
+6. Hết nhóm thì xóa các đếm do `R` thêm vào.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q)·√n): mỗi nhóm con trỏ phải đi tối đa n bước, mỗi truy vấn thêm tạm tối đa √n phần tử.
+- **Bộ nhớ:** O(n + q) cho bảng đếm, mảng nén và nhóm truy vấn.
+
+### Sau bài này bạn nên biết
+
+- Khi đáp án có điều kiện kèm (ngưỡng), hãy tách: tìm "ứng viên duy nhất" trước, kiểm tra điều kiện sau.
+- Đại lượng **chỉ thêm được, khó bớt** (max, yếu vị) là dấu hiệu dùng Mo có hoàn tác thay vì Mo thường.
+- Kỹ thuật "sao chép trạng thái, thêm tạm, rồi hoàn tác" là mẫu chung cho nhiều cấu trúc không hỗ trợ xóa.
+- Nhớ xử lý riêng truy vấn nằm trong một khối, nếu không con trỏ phải sẽ đứng sau con trỏ trái.
+
+### Bài nâng cao gợi ý
+
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169): phần tử đa số trên cả mảng, nền tảng của khái niệm "xuất hiện đủ nhiều".
+- [229. Majority Element II](01-mang-va-bang-bam.md#p0229): mở rộng sang ngưỡng n/3 với thuật toán bỏ phiếu Boyer-Moore.
+- [1157. Online Majority Element In Subarray](18-mang-cong-don-va-cay-fenwick.md#p1157): truy vấn đa số trên đoạn nhưng trực tuyến, dùng chọn ngẫu nhiên hoặc cây phân đoạn kết hợp tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Binary Search, Counting, Hash Table, Prefix Sum)
+- [3737. Count Subarrays With Majority Element I](18-mang-cong-don-va-cay-fenwick.md#p3737) (Array, Counting, Divide and Conquer, Hash Table, Prefix Sum)
+- [169. Majority Element](01-mang-va-bang-bam.md#p0169) (Array, Counting, Divide and Conquer, Hash Table)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Counting, Divide and Conquer, Hash Table)
+- [1658. Minimum Operations to Reduce X to Zero](03-cua-so-truot.md#p1658) (Array, Binary Search, Hash Table, Prefix Sum)
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Counting, Hash Table)
+
+---
+
+## <a id="p3709"></a>3709. Design Exam Scores Tracker
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Design, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/design-exam-scores-tracker/) · [Lời giải 4 ngôn ngữ](../../medium/3709-design-exam-scores-tracker/)
+
+### Bài toán hỏi gì
+
+Thiết kế một lớp ghi lại điểm các bài thi kèm thời điểm (thời điểm tăng dần qua các lần ghi), và trả lời truy vấn: tổng điểm của các bài thi có thời điểm nằm trong một khoảng `[startTime, endTime]`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** lưu danh sách, mỗi truy vấn duyệt toàn bộ: O(m) mỗi truy vấn, với 10^5 thao tác thì có thể tới 10^10 bước.
+- **Tổng một khoảng** gợi ý ngay **tổng tiền tố**: `tổng(l..r) = prefix[r+1] − prefix[l]`. Nhưng khoảng ở đây cho theo **thời điểm**, không theo chỉ số.
+- **Chìa khóa:** thời điểm được ghi theo thứ tự tăng dần, nên danh sách thời điểm **tự động đã sắp xếp** khi ta chỉ việc thêm vào cuối. Danh sách có thứ tự thì đổi "thời điểm" sang "chỉ số" bằng **tìm kiếm nhị phân**.
+- Mảng tiền tố cũng chỉ cần thêm vào cuối, nên ghi điểm là O(1), truy vấn là O(log m).
+- Tổng có thể tới 10^5 × 10^9 = 10^14, cần `long` trong C#.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố cho truy vấn tổng đoạn: [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303).
+- Tìm kiếm nhị phân cận dưới và cận trên (`bisect_left`, `bisect_right`): [35. Search Insert Position](08-tim-kiem-nhi-phan.md#p0035).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ghi `(1, 98)` rồi `(5, 99)`: `times = [1, 5]`, `prefix = [0, 98, 197]`. Truy vấn `[2, 5]`:
+
+```mermaid
+flowchart LR
+    Q["Truy vấn [2, 5]"] --> L["lo = vị trí đầu tiên<br/>có time ≥ 2 → 1"]
+    Q --> H["hi = vị trí đầu tiên<br/>có time lớn hơn 5 → 2"]
+    L --> R["prefix[2] - prefix[1]<br/>= 197 - 98 = 99"]
+    H --> R
+```
+
+Hai thao tác của lớp:
+
+```mermaid
+flowchart TD
+    A["record(time, score)"] --> A1["times thêm time"]
+    A1 --> A2["prefix thêm prefix cuối + score"]
+    B["totalScore(start, end)"] --> B1["lo = bisect_left(times, start)"]
+    B1 --> B2["hi = bisect_right(times, end)"]
+    B2 --> B3{"lo nhỏ hơn hi ?"}
+    B3 -- "Có" --> B4(["prefix[hi] - prefix[lo]"])
+    B3 -- "Không" --> B5(["0"])
+```
+
+Truy vấn `[3, 4]` cho `lo = hi = 1`: không có bài thi nào, kết quả 0.
+
+### Các bước giải
+
+1. Giữ hai mảng `times` và `prefix` (bắt đầu bằng `[0]`).
+2. `record`: thêm `time` vào `times`, thêm `prefix[-1] + score` vào `prefix`.
+3. `totalScore`: tìm `lo` (vị trí đầu tiên `≥ start`) và `hi` (vị trí đầu tiên `> end`) bằng tìm kiếm nhị phân, trả về `prefix[hi] − prefix[lo]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) cho mỗi `record`, O(log m) cho mỗi `totalScore`.
+- **Bộ nhớ:** O(m).
+
+### Sau bài này bạn nên biết
+
+- Dữ liệu đến theo thứ tự tăng dần là một "món quà": mảng thêm cuối vẫn luôn sắp xếp, không cần cây cân bằng.
+- Đổi khoảng giá trị sang khoảng chỉ số bằng hai lần tìm kiếm nhị phân (cận dưới và cận trên).
+- Nếu dữ liệu có thể bị sửa, tổng tiền tố không còn đủ và cần cây Fenwick hoặc cây phân đoạn.
+
+### Bài nâng cao gợi ý
+
+- [981. Time Based Key-Value Store](08-tim-kiem-nhi-phan.md#p0981): cũng dựa vào thời điểm tăng dần và tìm kiếm nhị phân.
+- [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307): khi phần tử bị cập nhật, cần cây Fenwick.
+- [1146. Snapshot Array](#p1146): lưu lịch sử theo thời điểm, truy vấn bằng tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Design, Prefix Sum)
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303) (Array, Design, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Prefix Sum)

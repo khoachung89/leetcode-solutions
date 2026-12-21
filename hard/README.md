@@ -1,6 +1,6 @@
 # Hard problems
 
-665 solved. Back to the [main index](../README.md).
+709 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -669,3 +669,47 @@
 | 3590 | [Kth Smallest Path XOR Sum](3590-kth-smallest-path-xor-sum/solution.md) | Hard | Array, Tree, Depth-First Search, Ordered Set | Small-to-large (sack) with a Fenwick tree for k-th order |
 | 3594 | [Minimum Time to Transport All Individuals](3594-minimum-time-to-transport-all-individuals/solution.md) | Hard | Array, Bit Manipulation, Graph Theory, Heap (Priority Queue), Shortest Path, Bitmask | Dijkstra over (bitmask, stage, boat side) states |
 | 3600 | [Maximize Spanning Tree Stability with Upgrades](3600-maximize-spanning-tree-stability-with-upgrades/solution.md) | Hard | Binary Search, Greedy, Union-Find, Graph Theory, Minimum Spanning Tree | Binary search on the answer with a greedy union-find check |
+| 3605 | [Minimum Stability Factor of Array](3605-minimum-stability-factor-of-array/solution.md) | Hard | Array, Math, Binary Search, Greedy, Segment Tree, Number Theory | Binary search on answer + greedy interval stabbing with GCD sparse table |
+| 3609 | [Minimum Moves to Reach Target in Grid](3609-minimum-moves-to-reach-target-in-grid/solution.md) | Hard | Math | Work backwards from the target (forced reverse moves) |
+| 3614 | [Process String with Special Operations II](3614-process-string-with-special-operations-ii/solution.md) | Hard | String, Simulation | Track lengths forward, map the index backward |
+| 3615 | [Longest Palindromic Path in Graph](3615-longest-palindromic-path-in-graph/solution.md) | Hard | String, Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask | Bitmask state search growing the palindrome from its centre |
+| 3620 | [Network Recovery Pathways](3620-network-recovery-pathways/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path | Binary search on the answer + DAG shortest path in topological order |
+| 3621 | [Number of Integers With Popcount-Depth Equal to K I](3621-number-of-integers-with-popcount-depth-equal-to-k-i/solution.md) | Hard | Math, Dynamic Programming, Bit Manipulation, Combinatorics | Popcount of the popcount + combinatorial bit counting |
+| 3624 | [Number of Integers With Popcount-Depth Equal to K II](3624-number-of-integers-with-popcount-depth-equal-to-k-ii/solution.md) | Hard | Array, Divide and Conquer, Binary Indexed Tree, Segment Tree | Precomputed depths + one Fenwick tree per depth |
+| 3625 | [Count Number of Trapezoids II](3625-count-number-of-trapezoids-ii/solution.md) | Hard | Array, Hash Table, Math, Geometry | Count parallel segment pairs by slope, subtract parallelograms by midpoint |
+| 3630 | [Partition Array for Maximum XOR and AND](3630-partition-array-for-maximum-xor-and-and/solution.md) | Hard | Array, Math, Greedy, Bit Manipulation, Enumeration | Enumerate the AND group + XOR linear basis on the free bits |
+| 3636 | [Threshold Majority Queries](3636-threshold-majority-queries/solution.md) | Hard | Array, Hash Table, Binary Search, Divide and Conquer, Counting, Prefix Sum | Rollback Mo's algorithm |
+| 3640 | [Trionic Array II](3640-trionic-array-ii/solution.md) | Hard | Array, Dynamic Programming | Three-phase state DP |
+| 3646 | [Next Special Palindrome Number](3646-next-special-palindrome-number/solution.md) | Hard | Backtracking, Bit Manipulation | Precompute all candidates + binary search |
+| 3651 | [Minimum Cost Path with Teleportations](3651-minimum-cost-path-with-teleportations/solution.md) | Hard | Array, Dynamic Programming, Matrix | Layered DP with value-sorted prefix minimum |
+| 3655 | [XOR After Range Multiplication Queries II](3655-xor-after-range-multiplication-queries-ii/solution.md) | Hard | Array, Divide and Conquer, Prefix Sum | Square-root decomposition with multiplicative difference arrays |
+| 3661 | [Maximum Walls Destroyed by Robots](3661-maximum-walls-destroyed-by-robots/solution.md) | Hard | Array, Binary Search, Dynamic Programming, Sorting | DP over sorted robots with binary search |
+| 3666 | [Minimum Operations to Equalize Binary String](3666-minimum-operations-to-equalize-binary-string/solution.md) | Hard | Math, String, Breadth-First Search, Union-Find, Ordered Set | Counting argument on flip totals |
+| 3671 | [Sum of Beautiful Subsequences](3671-sum-of-beautiful-subsequences/solution.md) | Hard | Array, Math, Binary Indexed Tree, Number Theory | Count per divisor with a Fenwick tree, then inclusion-exclusion over multiples |
+| 3677 | [Count Binary Palindromic Numbers](3677-count-binary-palindromic-numbers/solution.md) | Hard | Math, Bit Manipulation | Count by length, then mirror the first half of n |
+| 3681 | [Maximum XOR of Subsequences](3681-maximum-xor-of-subsequences/solution.md) | Hard | Array, Math, Greedy, Bit Manipulation | XOR linear basis (Gaussian elimination over GF(2)) |
+| 3686 | [Number of Stable Subsequences](3686-number-of-stable-subsequences/solution.md) | Hard | Array, Dynamic Programming | Counting DP on last parity and run length |
+| 3691 | [Maximum Total Subarray Value II](3691-maximum-total-subarray-value-ii/solution.md) | Hard | Array, Greedy, Segment Tree, Heap (Priority Queue) | Max-heap over sorted lists per left end with sparse tables |
+| 3695 | [Maximize Alternating Sum Using Swaps](3695-maximize-alternating-sum-using-swaps/solution.md) | Hard | Array, Greedy, Union-Find, Sorting | Union-Find components, largest values to even slots |
+| 3699 | [Number of ZigZag Arrays I](3699-number-of-zigzag-arrays-i/solution.md) | Hard | Dynamic Programming, Prefix Sum | Up/down DP with suffix sums and mirror symmetry |
+| 3700 | [Number of ZigZag Arrays II](3700-number-of-zigzag-arrays-ii/solution.md) | Hard | Math, Dynamic Programming | Linear DP lifted to matrix exponentiation |
+| 3704 | [Count No-Zero Pairs That Sum to N](3704-count-no-zero-pairs-that-sum-to-n/solution.md) | Hard | Math, Dynamic Programming | Digit DP over fixed lengths with carry |
+| 3710 | [Maximum Partition Factor](3710-maximum-partition-factor/solution.md) | Hard | Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Binary search on the answer with a bipartite check |
+| 3715 | [Sum of Perfect Square Ancestors](3715-sum-of-perfect-square-ancestors/solution.md) | Hard | Array, Hash Table, Math, Tree, Depth-First Search, Counting, Number Theory | Square-free kernel counting during DFS |
+| 3721 | [Longest Balanced Subarray II](3721-longest-balanced-subarray-ii/solution.md) | Hard | Array, Hash Table, Divide and Conquer, Segment Tree, Prefix Sum | Segment tree over left ends with range add and leftmost-zero search |
+| 3725 | [Count Ways to Choose Coprime Integers from Rows](3725-count-ways-to-choose-coprime-integers-from-rows/solution.md) | Hard | Array, Math, Dynamic Programming, Matrix, Combinatorics, Number Theory | DP over the gcd of the chosen values |
+| 3729 | [Count Distinct Subarrays Divisible by K in Sorted Array](3729-count-distinct-subarrays-divisible-by-k-in-sorted-array/solution.md) | Hard | Array, Hash Table, Prefix Sum | Prefix-sum remainders minus duplicates from equal-value runs |
+| 3734 | [Lexicographically Smallest Palindromic Permutation Greater Than Target](3734-lexicographically-smallest-palindromic-permutation-greater-than-target/solution.md) | Hard | Two Pointers, String, Enumeration | Enumerate the first position that exceeds target in the first half |
+| 3739 | [Count Subarrays With Majority Element II](3739-count-subarrays-with-majority-element-ii/solution.md) | Hard | Array, Hash Table, Divide and Conquer, Segment Tree, Merge Sort, Prefix Sum | Prefix balance with incremental counting |
+| 3743 | [Maximize Cyclic Partition Score](3743-maximize-cyclic-partition-score/solution.md) | Hard | Array, Dynamic Programming | Rotate at the minimum + k-transaction DP |
+| 3748 | [Count Stable Subarrays](3748-count-stable-subarrays/solution.md) | Hard | Array, Binary Search, Prefix Sum | Non-decreasing runs + prefix sums |
+| 3753 | [Total Waviness of Numbers in Range II](3753-total-waviness-of-numbers-in-range-ii/solution.md) | Hard | Math, Dynamic Programming | Digit DP with the last two digits |
+| 3757 | [Number of Effective Subsequences](3757-number-of-effective-subsequences/solution.md) | Hard | Array, Math, Dynamic Programming, Bit Manipulation, Combinatorics | Inclusion-exclusion with sum over subsets |
+| 3762 | [Minimum Operations to Equalize Subarrays](3762-minimum-operations-to-equalize-subarrays/solution.md) | Hard | Array, Math, Binary Search, Binary Indexed Tree, Segment Tree, Sorting | Persistent segment tree for range median |
+| 3768 | [Minimum Inversion Count in Subarrays of Fixed Length](3768-minimum-inversion-count-in-subarrays-of-fixed-length/solution.md) | Hard | Array, Segment Tree, Sliding Window | Sliding window with a Fenwick tree over value ranks |
+| 3772 | [Maximum Subgraph Score in a Tree](3772-maximum-subgraph-score-in-a-tree/solution.md) | Hard | Array, Dynamic Programming, Tree, Depth-First Search | Tree DP with rerooting |
+| 3777 | [Minimum Deletions to Make Alternating Substring](3777-minimum-deletions-to-make-alternating-substring/solution.md) | Hard | String, Segment Tree | Fenwick tree over equal adjacent pairs |
+| 3782 | [Last Remaining Integer After Alternating Deletion Operations](3782-last-remaining-integer-after-alternating-deletion-operations/solution.md) | Hard | Math, Recursion | Track the survivors as an arithmetic progression |
+| 3785 | [Minimum Swaps to Avoid Forbidden Values](3785-minimum-swaps-to-avoid-forbidden-values/solution.md) | Hard | Array, Hash Table, Greedy, Counting | Hall-type feasibility check plus pairing of fixed points |
+| 3786 | [Total Sum of Interaction Cost in Tree Groups](3786-total-sum-of-interaction-cost-in-tree-groups/solution.md) | Hard | Array, Tree, Depth-First Search | Edge contribution with per-group subtree counts |
+| 3791 | [Number of Balanced Integers in a Range](3791-number-of-balanced-integers-in-a-range/solution.md) | Hard | Dynamic Programming | Digit DP on alternating digit sum |

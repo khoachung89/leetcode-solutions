@@ -131,6 +131,14 @@ flowchart TD
 | 3508 | [Implement Router](#p3508) | Trung bình | Queue + per-destination timestamp lists with binary search |
 | 3532 | [Path Existence Queries in a Graph I](#p3532) | Trung bình | Component labels from gaps in a sorted array |
 | 3534 | [Path Existence Queries in a Graph II](#p3534) | Khó | Sort, two-pointer reach, binary lifting over greedy jumps |
+| 3605 | [Minimum Stability Factor of Array](#p3605) | Khó | Binary search on answer + greedy interval stabbing with GCD sparse table |
+| 3639 | [Minimum Time to Activate String](#p3639) | Trung bình | Binary search on time |
+| 3661 | [Maximum Walls Destroyed by Robots](#p3661) | Khó | DP over sorted robots with binary search |
+| 3710 | [Maximum Partition Factor](#p3710) | Khó | Binary search on the answer with a bipartite check |
+| 3748 | [Count Stable Subarrays](#p3748) | Khó | Non-decreasing runs + prefix sums |
+| 3759 | [Count Elements With at Least K Greater Values](#p3759) | Trung bình | Sorting and the k-th largest value |
+| 3766 | [Minimum Operations to Make Binary Palindrome](#p3766) | Trung bình | Precomputed binary palindromes and binary search |
+| 3771 | [Total Score of Dungeon Runs](#p3771) | Trung bình | Prefix sums and binary search per room |
 
 ---
 
@@ -4655,7 +4663,7 @@ Ví dụ `tasks = [5, 9, 8, 5, 9]`, `workers = [1, 6, 4, 2, 6]`, 1 viên thuốc
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [3534. Path Existence Queries in a Graph II](#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [3633. Earliest Finish Time for Land and Water Rides I](02-hai-con-tro.md#p3633) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -5642,7 +5650,7 @@ flowchart TD
 - [2856. Minimum Array Length After Pair Removals](02-hai-con-tro.md#p2856) (Array, Binary Search, Counting)
 - [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Counting)
 - [3312. Sorted GCD Pair Queries](05-toan-va-bit.md#p3312) (Array, Binary Search, Counting)
-- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [3636. Threshold Majority Queries](15-thiet-ke-cau-truc-du-lieu.md#p3636) (Array, Binary Search, Counting)
 
 ---
 
@@ -5971,12 +5979,12 @@ Lưu ý: khi đã trừ số nguyên tố lớn nhất `p < x - prev` thì chắ
 
 ### Bài liên quan (cùng tag)
 
+- [3605. Minimum Stability Factor of Array](#p3605) (Array, Binary Search, Greedy, Math, Number Theory)
 - [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Math)
 - [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Array, Binary Search, Greedy, Math)
 - [2607. Make K-Subarray Sums Equal](11-tham-lam.md#p2607) (Array, Greedy, Math, Number Theory)
 - [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math)
 - [2818. Apply Operations to Maximize Score](07-ngan-xep.md#p2818) (Array, Greedy, Math, Number Theory)
-- [2967. Minimum Cost to Make Array Equalindromic](#p2967) (Array, Binary Search, Greedy, Math)
 
 ---
 
@@ -7833,3 +7841,659 @@ flowchart TD
 - [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Bit Manipulation, Dynamic Programming, Sorting, Two Pointers)
 - [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Graph Theory, Sorting, Two Pointers)
 - [2071. Maximum Number of Tasks You Can Assign](#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p3605"></a>3605. Minimum Stability Factor of Array
+
+**Độ khó:** Khó · **Tag:** Array, Math, Binary Search, Greedy, Segment Tree, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-stability-factor-of-array/) · [Lời giải 4 ngôn ngữ](../../hard/3605-minimum-stability-factor-of-array/)
+
+### Bài toán hỏi gì
+
+Một đoạn con gọi là ổn định nếu ước chung lớn nhất (GCD) của nó ít nhất bằng 2; hệ số ổn định của mảng là độ dài đoạn con ổn định dài nhất. Được sửa tối đa `maxC` phần tử thành số tùy ý, hãy làm hệ số ổn định nhỏ nhất có thể và trả về giá trị đó.
+
+### Cách nghĩ
+
+- **"Tối thiểu hóa giá trị lớn nhất"** gợi ý tìm kiếm nhị phân trên đáp án. Nếu làm được hệ số `≤ L` thì cũng làm được `≤ L + 1`, nên câu hỏi có/không "đạt được `L` với tối đa `maxC` lần sửa không?" là đơn điệu.
+- **Thu hẹp điều cần kiểm tra:** GCD của một đoạn con là bội của GCD đoạn lớn chứa nó. Nên mọi đoạn ổn định dài hơn `L` đều chứa một **cửa sổ ổn định độ dài đúng `L + 1`**. Chỉ cần phá hết các cửa sổ độ dài `L + 1`.
+- **Sửa thành gì?** Sửa thành `1` là tốt nhất: mọi đoạn chứa số 1 đều có GCD bằng 1. Vậy mỗi lần sửa "đâm thủng" mọi cửa sổ chứa vị trí đó.
+- Đến đây là bài **đâm thủng khoảng** kinh điển: mỗi cửa sổ ổn định là một khoảng cần ít nhất một điểm. Quét trái sang phải, gặp cửa sổ ổn định chưa bị đâm thì đâm vào **phần tử cuối** của nó, vì điểm đó phủ được nhiều cửa sổ phía sau nhất. Tham lam này cho số lần sửa nhỏ nhất.
+- **GCD một cửa sổ trong O(1):** GCD có tính lũy đẳng (`gcd(x, x) = x`) nên bảng thưa (sparse table) trả lời bằng hai khối chồng nhau, như truy vấn min.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án: [410. Split Array Largest Sum](#p0410).
+- Tham lam đâm thủng khoảng: [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452).
+- Sparse table cho phép toán lũy đẳng (min, max, gcd).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 4, 9, 6]`, `maxC = 1`.
+
+```mermaid
+flowchart TD
+    A["Thử L = 1: cửa sổ độ dài 2"] --> B["[2,4] gcd 2: sửa vị trí 1 thành 1"]
+    B --> C["[4,9] chứa vị trí đã sửa: bỏ qua"]
+    C --> D["[9,6] gcd 3: sửa vị trí 3"]
+    D --> E["Cần 2 lần sửa > 1: L = 1 không đạt"]
+    F["Thử L = 2: cửa sổ độ dài 3"] --> G["[2,4,9] gcd 1, [4,9,6] gcd 1"]
+    G --> H["Cần 0 lần sửa: đạt"]
+    E --> R(["Đáp án 2"])
+    H --> R
+```
+
+Khung tìm kiếm nhị phân:
+
+```mermaid
+flowchart LR
+    S["lo = 0, hi = n"] --> Q{"lo < hi?"}
+    Q -- "Không" --> O(["Trả về lo"])
+    Q -- "Có" --> M["mid = (lo + hi) / 2<br/>đếm số sửa cho cửa sổ mid + 1"]
+    M --> C{"Số sửa ≤ maxC?"}
+    C -- "Có" --> H["hi = mid"] --> Q
+    C -- "Không" --> L["lo = mid + 1"] --> Q
+```
+
+### Các bước giải
+
+1. Dựng bảng thưa GCD: `table[k][i] = gcd(nums[i .. i + 2^k − 1])`.
+2. Hàm `need(len)`: `last = −1`; với mỗi cửa sổ `[l, r]` độ dài `len`, nếu `l > last` và GCD của nó ≥ 2 thì tăng đếm và đặt `last = r`.
+3. Tìm kiếm nhị phân `L` nhỏ nhất trong `[0, n]` sao cho `need(L + 1) ≤ maxC` (`L = n` luôn đạt).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n · log V): dựng bảng, cộng O(n) phép GCD cho mỗi bước tìm kiếm nhị phân.
+- **Bộ nhớ:** O(n log n) cho bảng thưa.
+
+### Sau bài này bạn nên biết
+
+- Biến "đoạn dài nhất có tính chất P" thành "phá mọi cửa sổ độ dài cố định" khi P đóng với việc lấy đoạn con.
+- Tham lam đâm thủng khoảng: luôn chọn điểm ở **đầu mút phải** của khoảng chưa bị phủ.
+- Sparse table dùng được cho GCD vì GCD lũy đẳng; với phép tổng thì không.
+
+### Bài nâng cao gợi ý
+
+- [2447. Number of Subarrays With GCD Equal to K](05-toan-va-bit.md#p2447): làm quen với GCD của đoạn con.
+- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452): bài gốc của tham lam đâm thủng khoảng.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): thêm một ví dụ tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+
+### Bài liên quan (cùng tag)
+
+- [2601. Prime Subtraction Operation](#p2601) (Array, Binary Search, Greedy, Math, Number Theory)
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy, Math)
+- [2358. Maximum Number of Groups Entering a Competition](05-toan-va-bit.md#p2358) (Array, Binary Search, Greedy, Math)
+- [2607. Make K-Subarray Sums Equal](11-tham-lam.md#p2607) (Array, Greedy, Math, Number Theory)
+- [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Binary Search, Greedy, Segment Tree)
+- [2790. Maximum Number of Groups With Increasing Length](#p2790) (Array, Binary Search, Greedy, Math)
+
+---
+
+## <a id="p3639"></a>3639. Minimum Time to Activate String
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-activate-string/) · [Lời giải 4 ngôn ngữ](../../medium/3639-minimum-time-to-activate-string/)
+
+### Bài toán hỏi gì
+
+Mỗi giây, một vị trí của chuỗi (theo một thứ tự cho trước) bị thay bằng dấu `*`. Tìm giây sớm nhất mà số chuỗi con chứa ít nhất một dấu `*` đạt tối thiểu `k`; nếu không bao giờ đạt thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng giây và đếm lại mọi chuỗi con: O(n²) mỗi giây, O(n³) tổng cộng. Không khả thi.
+- **Tính đơn điệu:** dấu `*` chỉ được thêm vào, không bao giờ mất. Vậy số chuỗi con "hợp lệ" **không giảm theo thời gian**. Câu hỏi "thời điểm sớm nhất đạt ngưỡng" trên một hàm đơn điệu chính là dấu hiệu của **tìm kiếm nhị phân trên đáp án**.
+- **Đếm nhanh tại một thời điểm:** đếm phần bù dễ hơn. Chuỗi con **không** chứa `*` phải nằm trọn trong một khối liền các vị trí chưa bị thay. Một khối dài `L` có `L(L+1)/2` chuỗi con. Lấy tổng `n(n+1)/2` trừ đi là xong, O(n).
+- **Trường hợp không bao giờ đạt:** ngay cả khi mọi vị trí là `*`, số chuỗi con cũng chỉ là `n(n+1)/2`. Nếu nhỏ hơn `k` thì trả `-1` ngay.
+- Nội dung ký tự của chuỗi hoàn toàn không ảnh hưởng.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án với vị từ đơn điệu: [1482. Minimum Number of Days to Make m Bouquets](#p1482).
+- Đếm chuỗi con trong một khối dài `L`: `L(L+1)/2`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "cat"`, `order = [0, 2, 1]`, `k = 6` (tổng số chuỗi con là 6):
+
+```mermaid
+flowchart LR
+    T0["t = 0: '*at'<br/>khối trống dài 2: 3 chuỗi<br/>hợp lệ = 6 - 3 = 3"] --> T1["t = 1: '*a*'<br/>khối dài 1: 1 chuỗi<br/>hợp lệ = 5"]
+    T1 --> T2["t = 2: '***'<br/>hợp lệ = 6 ≥ 6"]
+    T2 --> R(["Đáp án 2"])
+```
+
+Khung tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    A{"n(n+1)/2 < k?"} -- "Có" --> NO(["-1"])
+    A -- "Không" --> B["lo = 0, hi = n - 1"]
+    B --> C{"lo < hi?"}
+    C -- "Có" --> M["mid = (lo + hi) / 2<br/>đếm hợp lệ tại mid"]
+    M --> D{"đếm ≥ k?"}
+    D -- "Có" --> H["hi = mid"] --> C
+    D -- "Không" --> L["lo = mid + 1"] --> C
+    C -- "Không" --> R(["Trả về lo"])
+```
+
+### Các bước giải
+
+1. Nếu `n(n+1)/2 < k`, trả về `-1`.
+2. Tìm nhị phân `t` trong `[0, n−1]`.
+3. Với mỗi `t`: đánh dấu `order[0..t]`, cộng `L(L+1)/2` của các khối chưa đánh dấu (cộng dồn độ dài chạy), lấy tổng trừ đi.
+4. Nếu kết quả ≥ `k` thì thu hẹp về nửa trái, ngược lại sang nửa phải.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): log n lần kiểm tra, mỗi lần O(n).
+- **Bộ nhớ:** O(n) cho mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- "Sớm nhất thỏa điều kiện" + "điều kiện đơn điệu theo thời gian" = tìm kiếm nhị phân trên thời gian.
+- **Đếm phần bù** khi điều kiện "chứa ít nhất một" khó đếm trực tiếp.
+- Cộng dồn `run` khi duyệt cho đúng `L(L+1)/2` mà không cần công thức riêng.
+- Tổng số chuỗi con có thể vượt 32 bit (n = 10⁵ cho khoảng 5·10⁹), dùng số 64 bit.
+- Cách khác: duyệt ngược thời gian, gỡ dần dấu `*` và gộp khối bằng danh sách liên kết hoặc DSU, đạt O(n).
+
+### Bài nâng cao gợi ý
+
+- [1482. Minimum Number of Days to Make m Bouquets](#p1482): tìm ngày sớm nhất bằng tìm kiếm nhị phân, đếm theo khối liên tiếp.
+- [1513. Number of Substrings With Only 1s](05-toan-va-bit.md#p1513): luyện công thức `L(L+1)/2` cho các khối liên tiếp.
+- [2262. Total Appeal of A String](10-quy-hoach-dong.md#p2262): đếm đóng góp của từng vị trí vào mọi chuỗi con.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p3661"></a>3661. Maximum Walls Destroyed by Robots
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-walls-destroyed-by-robots/) · [Lời giải 4 ngôn ngữ](../../hard/3661-maximum-walls-destroyed-by-robots/)
+
+### Bài toán hỏi gì
+
+Các robot đứng ở những vị trí khác nhau trên một trục, mỗi robot có tầm bắn riêng. Mỗi robot bắn đúng một phát, sang trái hoặc sang phải; viên đạn phá mọi bức tường trong tầm nhưng dừng lại khi gặp robot kế bên. Hãy chọn hướng bắn để phá được nhiều bức tường khác nhau nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tổ hợp hướng, 2ⁿ khả năng. Không khả thi.
+- **Quan sát 1, tường trên robot:** bức tường nằm đúng vị trí một robot luôn bị phá (robot bắn từ chính chỗ đó), bất kể hướng. Đếm riêng chúng.
+- **Quan sát 2, đạn không xuyên robot:** sau khi sắp xếp robot, mỗi bức tường còn lại nằm trong một **khe** giữa hai robot liền kề (hoặc ngoài hai đầu). Khe giữa robot `i−1` và `i` chỉ có thể bị phá bởi `i−1` bắn phải (phủ một **đoạn đầu** của khe) hoặc `i` bắn trái (phủ một **đoạn cuối** của khe).
+- Vậy đóng góp của mỗi khe chỉ phụ thuộc hướng của **hai robot hai bên**. Đây là cấu trúc chuỗi, hợp với **quy hoạch động** có trạng thái là hướng của robot hiện tại, giống House Robber.
+- Khi cả hai cùng bắn vào khe, hai đoạn có thể chồng nhau; đếm hợp bằng `|A| + |B| − |A ∩ B|`.
+- Đếm số tường trong một đoạn bằng hai lần tìm kiếm nhị phân trên mảng tường đã sắp xếp.
+
+### Kiến thức cần có trước
+
+- Sắp xếp kèm chỉ số, tìm kiếm nhị phân `lower_bound`/`upper_bound`.
+- Quy hoạch động trên chuỗi với trạng thái nhỏ: [198. House Robber](10-quy-hoach-dong.md#p0198).
+- Nguyên lý bao hàm loại trừ cho hai tập.
+
+### Ý tưởng và sơ đồ
+
+Phạm vi bắn đã cắt theo robot kề bên (không tính vị trí robot):
+- trái: `[max(p − d, p_trước + 1), p − 1]`
+- phải: `[p + 1, min(p + d, p_sau − 1)]`
+
+Chuyển trạng thái giữa robot `i−1` và `i` qua khe chung:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    L1: i-1 bắn trái
+    R1: i-1 bắn phải
+    L2: i bắn trái
+    R2: i bắn phải
+    L1 --> L2: cộng tường trong trái(i)
+    R1 --> L2: cộng hợp phải(i-1) và trái(i)
+    L1 --> R2: khe không bị bắn
+    R1 --> R2: cộng tường trong phải(i-1)
+```
+
+Ví dụ robot ở 2 (tầm 1) và 10 (tầm 5), tường ở 2, 5, 7:
+
+```mermaid
+flowchart TD
+    W["Tường 2 trùng robot: luôn bị phá, +1"] --> A["Robot 2: trái [1,1] có 0 tường<br/>phải [3,3] có 0 tường"]
+    A --> B["Robot 10 bắn trái: [5,9] có 2 tường<br/>bắn phải: [11,15] có 0 tường"]
+    B --> C["Tốt nhất: robot 10 bắn trái, +2"]
+    C --> R(["Tổng 3"])
+```
+
+### Các bước giải
+
+1. Sắp xếp robot theo vị trí (giữ tầm bắn tương ứng), sắp xếp tường.
+2. Đếm tường trùng vị trí robot.
+3. Tính đoạn bắn trái và phải đã cắt cho từng robot.
+4. Khởi tạo `L = đếm(trái của robot 0)`, `R = 0`.
+5. Với `i = 1..n−1`: `L' = max(L + đếm(trái_i), R + đếm(phải_{i−1} ∪ trái_i))`, `R' = max(L, R + đếm(phải_{i−1}))`.
+6. Trả về `max(L, R + đếm(phải của robot cuối)) + số tường trùng robot`.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + w)·log(n + w)) cho sắp xếp và tìm kiếm nhị phân.
+- **Bộ nhớ:** O(n + w).
+
+### Sau bài này bạn nên biết
+
+- Khi các lựa chọn chỉ tương tác qua **phần tử kề bên**, hãy sắp xếp rồi làm quy hoạch động với trạng thái là lựa chọn của phần tử cuối.
+- Tách riêng các trường hợp "luôn xảy ra" (tường trùng robot) để quy hoạch động gọn hơn.
+- Bẫy: đếm trùng khi hai phát bắn chồng nhau trong cùng một khe; dùng bao hàm loại trừ. Cũng cẩn thận biên khi robot ở rìa không có hàng xóm.
+
+### Bài nâng cao gợi ý
+
+- [198. House Robber](10-quy-hoach-dong.md#p0198): quy hoạch động chuỗi với lựa chọn phụ thuộc phần tử kề, nền tảng của bài này.
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): sắp xếp, tìm kiếm nhị phân và quy hoạch động kết hợp.
+- [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): sắp xếp theo vị trí và tìm kiếm nhị phân để ghép lựa chọn.
+
+### Bài liên quan (cùng tag)
+
+- [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming, Sorting)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
+- [1187. Make Array Strictly Increasing](10-quy-hoach-dong.md#p1187) (Array, Binary Search, Dynamic Programming, Sorting)
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235) (Array, Binary Search, Dynamic Programming, Sorting)
+- [1751. Maximum Number of Events That Can Be Attended II](10-quy-hoach-dong.md#p1751) (Array, Binary Search, Dynamic Programming, Sorting)
+- [2008. Maximum Earnings From Taxi](10-quy-hoach-dong.md#p2008) (Array, Binary Search, Dynamic Programming, Sorting)
+
+---
+
+## <a id="p3710"></a>3710. Maximum Partition Factor
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-partition-factor/) · [Lời giải 4 ngôn ngữ](../../hard/3710-maximum-partition-factor/)
+
+### Bài toán hỏi gì
+
+Chia một tập điểm trên mặt phẳng thành hai nhóm khác rỗng. Chất lượng của cách chia là khoảng cách Manhattan nhỏ nhất giữa hai điểm **cùng nhóm**. Tìm chất lượng lớn nhất có thể; riêng trường hợp chỉ có hai điểm (mỗi nhóm một điểm, không có cặp cùng nhóm) thì đáp án quy ước là `0`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chia là 2^n, vô vọng với n tới 500.
+- **"Tối đa hóa giá trị nhỏ nhất"** là tín hiệu của **tìm kiếm nhị phân trên đáp án**. Thay vì hỏi "tốt nhất là bao nhiêu", hỏi câu có/không: *có cách chia nào để mọi cặp cùng nhóm cách nhau ít nhất `d` không?*
+- **Dịch câu hỏi sang đồ thị:** "mọi cặp cùng nhóm cách nhau ≥ d" nghĩa là **mọi cặp gần hơn `d` phải khác nhóm**. Nối cạnh giữa mọi cặp điểm có khoảng cách `< d`; câu hỏi trở thành *đồ thị này có tô được bằng hai màu sao cho hai đầu mỗi cạnh khác màu không*, tức **đồ thị hai phía** (bipartite). Kiểm tra bằng DFS/BFS tô màu trong O(n²).
+- **Tính đơn điệu:** `d` nhỏ hơn thì ít cạnh hơn, đồ thị con của một đồ thị hai phía vẫn hai phía. Nên tập `d` khả thi là một đoạn đầu, tìm kiếm nhị phân được.
+- **Ứng viên đáp án:** đáp án luôn là một khoảng cách giữa hai điểm, nên chỉ tìm trên danh sách các khoảng cách khác nhau đã sắp xếp. Ứng viên nhỏ nhất luôn khả thi (không có cạnh nào).
+- **Hai nhóm khác rỗng:** với n ≥ 3, nếu cách tô dồn hết vào một màu, chuyển một điểm sang nhóm kia chỉ làm chất lượng tăng, nên kiểm tra hai phía là đủ.
+
+### Kiến thức cần có trước
+
+- Kiểm tra đồ thị hai phía bằng tô màu: [785. Is Graph Bipartite?](14-do-thi-bfs-dfs.md#p0785).
+- Tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
+- Khoảng cách Manhattan `|x1 − x2| + |y1 − y2|`.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[(0,0), (0,1), (10,0)]`. Các khoảng cách: `1` (A–B), `10` (A–C), `11` (B–C). Thử `d = 11`: cạnh là các cặp gần hơn 11, tức A–B và A–C.
+
+```mermaid
+flowchart LR
+    A["A (0,0)<br/>màu 0"] -- "1 nhỏ hơn 11" --- B["B (0,1)<br/>màu 1"]
+    A -- "10 nhỏ hơn 11" --- C["C (10,0)<br/>màu 1"]
+    B -. "11: không phải cạnh" .- C
+```
+
+Tô được hai màu: nhóm `{A}` và `{B, C}`, chất lượng 11. Không còn ứng viên lớn hơn, nên đáp án là 11.
+
+Vòng tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp các khoảng cách khác nhau: cands"] --> M["mid giữa lo và hi"]
+    M --> G["Dựng đồ thị: cạnh nếu khoảng cách nhỏ hơn cands[mid]"]
+    G --> Q{"Tô được hai màu ?"}
+    Q -- "Có" --> L["lo = mid (thử lớn hơn)"]
+    Q -- "Không" --> H["hi = mid - 1"]
+    L --> C{"lo = hi ?"}
+    H --> C
+    C -- "Chưa" --> M
+    C -- "Rồi" --> R(["Trả về cands[lo]"])
+```
+
+Không cần dựng danh sách kề: duyệt thẳng hàng `dist[u]` của ma trận khoảng cách và bỏ qua các ô `≥ d`.
+
+### Các bước giải
+
+1. Nếu chỉ có hai điểm, trả về 0.
+2. Tính ma trận khoảng cách Manhattan, lấy các giá trị khác nhau và sắp xếp thành `cands`.
+3. Tìm kiếm nhị phân chỉ số lớn nhất `lo` sao cho đồ thị "khoảng cách < cands[lo]" là hai phía (tô màu bằng DFS dùng ngăn xếp).
+4. Trả về `cands[lo]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² log n): mỗi lần kiểm tra O(n²), khoảng log(n²) lần, cộng chi phí sắp xếp O(n²) khoảng cách.
+- **Bộ nhớ:** O(n²) cho ma trận khoảng cách.
+
+### Sau bài này bạn nên biết
+
+- "Max của min" về khoảng cách giữa các phần tử cùng nhóm: tìm kiếm nhị phân + điều kiện "các cặp gần phải tách nhóm".
+- "Chia thành hai nhóm sao cho một số cặp phải khác nhóm" chính là bài đồ thị hai phía.
+- Khi đáp án chắc chắn nằm trong một tập giá trị hữu hạn, tìm kiếm nhị phân trên tập đó thay vì trên khoảng số nguyên.
+
+### Bài nâng cao gợi ý
+
+- [886. Possible Bipartition](14-do-thi-bfs-dfs.md#p0886): chia hai nhóm với danh sách cặp "không ưa nhau", kiểm tra hai phía trực tiếp.
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631): tìm kiếm nhị phân trên đáp án kết hợp kiểm tra trên đồ thị.
+- [1584. Min Cost to Connect All Points](14-do-thi-bfs-dfs.md#p1584): đồ thị đầy đủ theo khoảng cách Manhattan giữa các điểm.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](14-do-thi-bfs-dfs.md#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [778. Swim in Rising Water](14-do-thi-bfs-dfs.md#p0778) (Array, Binary Search, Breadth-First Search, Depth-First Search, Union-Find)
+- [924. Minimize Malware Spread](14-do-thi-bfs-dfs.md#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [928. Minimize Malware Spread II](14-do-thi-bfs-dfs.md#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [1631. Path With Minimum Effort](14-do-thi-bfs-dfs.md#p1631) (Array, Binary Search, Breadth-First Search, Depth-First Search, Union-Find)
+- [1970. Last Day Where You Can Still Cross](14-do-thi-bfs-dfs.md#p1970) (Array, Binary Search, Breadth-First Search, Depth-First Search, Union-Find)
+
+---
+
+## <a id="p3748"></a>3748. Count Stable Subarrays
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-stable-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3748-count-stable-subarrays/)
+
+### Bài toán hỏi gì
+
+Một mảng con gọi là "ổn định" nếu nó không chứa nghịch thế, tức là không giảm. Với mỗi truy vấn `[l, r]`, đếm số mảng con ổn định nằm trọn trong đoạn `nums[l..r]`. Có tới 10^5 phần tử và 10^5 truy vấn, đáp án có thể vượt 32 bit.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi truy vấn duyệt đoạn và đếm theo các khúc không giảm, O(n) mỗi truy vấn, tổng O(n·q) = 10^10. Quá chậm, cần trả lời mỗi truy vấn trong O(1) hoặc O(log n).
+- **Cấu trúc của mảng con ổn định:** một mảng con không giảm khi và chỉ khi nó nằm gọn trong **một khúc không giảm tối đại** (run). Cắt mảng thành các run một lần là xong phần cấu trúc.
+- **Đếm theo đầu phải:** số mảng con ổn định kết thúc tại `j` (trong cả mảng) là `j − start[j] + 1`, với `start[j]` là đầu run chứa `j`. Cộng dồn thành mảng tiền tố `pre`.
+- **Biên của truy vấn ảnh hưởng gì?** Đầu phải `r` không gây sai, vì ta đếm theo đầu phải. Đầu trái `l` chỉ "cắt cụt" **đúng một run**: run chứa `l`. Mọi run sau nó bắt đầu sau `l` nên được tính nguyên vẹn.
+- Vậy: run chứa `l` bị cắt còn khúc `l..m` với `m = min(r, end[l])`, đóng góp `len·(len+1)/2`; phần còn lại `m+1..r` lấy từ tổng tiền tố. Mỗi truy vấn O(1). (Có thể tìm `m` bằng tìm kiếm nhị phân trên danh sách run, nhưng mảng `end` cho thẳng O(1).)
+
+### Kiến thức cần có trước
+
+- Đếm mảng con theo đầu phải: một khúc độ dài `L` có `L·(L+1)/2` mảng con ([413. Arithmetic Slices](10-quy-hoach-dong.md#p0413), [2110. Number of Smooth Descent Periods of a Stock](01-mang-va-bang-bam.md#p2110)).
+- Tổng tiền tố cho truy vấn đoạn: [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303).
+
+### Ý tưởng và sơ đồ
+
+Với `nums = [1, 2, 2, 3, 1, 4, 5, 0]`: các run là `[1,2,2,3]`, `[1,4,5]`, `[0]`.
+
+```mermaid
+flowchart LR
+    R1["Run 1: chỉ số 0..3<br/>đóng góp 1,2,3,4"] --> R2["Run 2: chỉ số 4..6<br/>đóng góp 1,2,3"]
+    R2 --> R3["Run 3: chỉ số 7<br/>đóng góp 1"]
+```
+
+Truy vấn `[2, 5]`:
+
+```mermaid
+flowchart TD
+    Q["Truy vấn l = 2, r = 5"] --> M["Run chứa l kết thúc tại 3<br/>m = min(5, 3) = 3"]
+    M --> A["Khúc bị cắt 2..3: len = 2<br/>2·3/2 = 3"]
+    M --> B["Phần sau 4..5 từ tiền tố:<br/>1 + 2 = 3"]
+    A --> R(["Đáp án 3 + 3 = 6"])
+    B --> R
+```
+
+### Các bước giải
+
+1. Tính `start[j]` từ trái sang (`start[j] = start[j−1]` nếu `nums[j−1] ≤ nums[j]`, ngược lại `j`) và `end[j]` từ phải sang.
+2. `pre[j+1] = pre[j] + (j − start[j] + 1)`.
+3. Với mỗi truy vấn: `m = min(r, end[l])`, `len = m − l + 1`, đáp án `len·(len+1)/2 + pre[r+1] − pre[m+1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Đếm mảng con thỏa tính chất "di truyền" (đoạn con của đoạn tốt cũng tốt) thường quy về các khúc tối đại.
+- Đếm theo đầu phải giúp chỉ một phía biên truy vấn cần sửa.
+- Truy vấn đoạn trên đại lượng cộng được: tiền tố + xử lý riêng phần biên.
+- Dùng 64 bit cho tổng và cho `len·(len+1)/2`.
+
+### Bài nâng cao gợi ý
+
+- [2110. Number of Smooth Descent Periods of a Stock](01-mang-va-bang-bam.md#p2110): đếm mảng con theo khúc, không có truy vấn.
+- [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413): cùng mẫu đếm theo khúc với điều kiện cấp số cộng.
+- [303. Range Sum Query - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0303): nền tảng tổng tiền tố cho truy vấn đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
+- [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713) (Array, Binary Search, Prefix Sum)
+
+---
+
+## <a id="p3759"></a>3759. Count Elements With at Least K Greater Values
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Divide and Conquer, Sorting, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/count-elements-with-at-least-k-greater-values/) · [Lời giải 4 ngôn ngữ](../../medium/3759-count-elements-with-at-least-k-greater-values/)
+
+### Bài toán hỏi gì
+
+Đếm số phần tử của mảng mà có ít nhất `k` phần tử khác **lớn hơn hẳn** nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi phần tử, đếm số phần tử lớn hơn: O(n²).
+- **Sắp xếp giúp gì:** sau khi sắp tăng, "số phần tử lớn hơn `x`" chỉ phụ thuộc vào vị trí của `x`, nên có thể đếm bằng tìm kiếm nhị phân. Nhưng còn có cách nhìn gọn hơn.
+- **Câu hỏi then chốt:** ranh giới giữa "đủ điều kiện" và "không đủ" nằm ở đâu? Gọi `p` là **giá trị lớn thứ k**.
+  - Nếu `x < p`: cả `k` phần tử lớn nhất đều `≥ p > x`, nên `x` đủ điều kiện.
+  - Nếu `x ≥ p`: mọi giá trị lớn hơn hẳn `x` cũng lớn hơn hẳn `p`, mà chỉ có tối đa `k − 1` giá trị như vậy (vì `p` đứng thứ `k` từ trên xuống). Nên `x` không đủ điều kiện.
+- Vậy đáp án = **số phần tử nhỏ hơn hẳn giá trị lớn thứ k**. Cách này tự xử lý các giá trị trùng nhau.
+- Trường hợp `k = 0`: mọi phần tử đều thỏa.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và chỉ số của phần tử lớn thứ k: [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215).
+- Xử lý giá trị trùng: phân biệt "lớn hơn hẳn" với "lớn hơn hoặc bằng".
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A{"k = 0?"} -- "Có" --> N(["Trả về n"])
+    A -- "Không" --> S["Sắp tăng a<br/>p = a[n - k]"]
+    S --> C["Đếm x < p"]
+    C --> R(["Đáp án"])
+```
+
+Ví dụ `nums = [4, 4, 1, 1, 2]`, `k = 2`: sắp xếp được `[1, 1, 2, 4, 4]`, giá trị lớn thứ 2 là `4`.
+
+```mermaid
+flowchart LR
+    A["1, 1, 2<br/>đều < 4: đủ điều kiện"] --> R(["Đáp án 3"])
+    B["4, 4<br/>không < 4: loại<br/>(chỉ có 0 số lớn hơn)"] --> R
+```
+
+Nếu `k = 3` thì `p = 2`, chỉ hai số `1` đủ điều kiện: mỗi số có ba số `2, 4, 4` lớn hơn.
+
+### Các bước giải
+
+1. Nếu `k = 0`, trả về `n`.
+2. Sắp xếp bản sao của mảng, lấy `p = a[n − k]`.
+3. Đếm số phần tử nhỏ hơn hẳn `p`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho việc sắp xếp; dùng quickselect để tìm `p` thì trung bình O(n).
+- **Bộ nhớ:** O(n) cho bản sao (hoặc O(1) nếu được sắp trực tiếp).
+
+### Sau bài này bạn nên biết
+
+- Nhiều câu hỏi "có ít nhất k phần tử lớn hơn" quy về một **ngưỡng** duy nhất: giá trị lớn thứ k.
+- Phân biệt "lớn hơn hẳn" với "lớn hơn hoặc bằng" để không sai khi có giá trị trùng.
+- Thẻ "Quickselect" gợi ý rằng không cần sắp xếp toàn bộ, chỉ cần phần tử thứ k.
+
+### Bài nâng cao gợi ý
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215): tìm phần tử lớn thứ k bằng quickselect hoặc heap.
+- [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985): cùng ý tưởng nhưng so sánh số dạng chuỗi.
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347): chọn k phần tử đứng đầu theo tần suất.
+
+### Bài liên quan (cùng tag)
+
+- [215. Kth Largest Element in an Array](17-sap-xep-heap-chia-de-tri.md#p0215) (Array, Divide and Conquer, Quickselect, Sorting)
+- [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Divide and Conquer, Quickselect, Sorting)
+- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Divide and Conquer, Quickselect, Sorting)
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973) (Array, Divide and Conquer, Quickselect, Sorting)
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Divide and Conquer, Quickselect, Sorting)
+- [1985. Find the Kth Largest Integer in the Array](04-xu-ly-chuoi.md#p1985) (Array, Divide and Conquer, Quickselect, Sorting)
+
+---
+
+## <a id="p3766"></a>3766. Minimum Operations to Make Binary Palindrome
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-palindrome/) · [Lời giải 4 ngôn ngữ](../../medium/3766-minimum-operations-to-make-binary-palindrome/)
+
+### Bài toán hỏi gì
+
+Với mỗi số trong mảng, tìm số bước tăng hoặc giảm 1 ít nhất để biến nó thành một số có biểu diễn nhị phân (không có số 0 đứng đầu) đọc xuôi ngược như nhau.
+
+### Cách nghĩ
+
+- **Ngây thơ:** từ `x` đi ra hai phía, thử `x, x±1, x±2, ...` cho đến khi gặp số đối xứng nhị phân. Khoảng cách tới số đối xứng gần nhất có thể khá lớn (với số `L` bit, các số đối xứng cách nhau cỡ `2^(L/2)`), nên mỗi truy vấn có thể tốn nhiều bước.
+- **Quan sát then chốt:** số đối xứng nhị phân rất **hiếm**. Một số đối xứng `L` bit được xác định hoàn toàn bởi nửa đầu của nó, nên chỉ có khoảng `2^(L/2)` số như vậy. Dưới 2^32 chỉ có khoảng 1,3·10^5 số.
+- Vậy **sinh trước** toàn bộ, theo thứ tự tăng dần (theo độ dài, rồi theo nửa đầu). Với mỗi `x`, đáp án là khoảng cách tới số đối xứng gần nhất bên trên hoặc bên dưới, tìm bằng **tìm kiếm nhị phân**.
+- **Cách sinh:** với độ dài `L`, nửa đầu `h` có `⌈L/2⌉` bit và bắt đầu bằng 1; ghép `h` với phần đảo của nó (bỏ bit cuối của `h` khi `L` lẻ).
+
+### Kiến thức cần có trước
+
+- Biểu diễn nhị phân và phép dịch bit: [190. Reverse Bits](05-toan-va-bit.md#p0190).
+- Sinh số đối xứng từ nửa đầu: [2217. Find Palindrome With Fixed Length](05-toan-va-bit.md#p2217).
+- Tìm kiếm nhị phân "phần tử đầu tiên ≥ x".
+
+### Ý tưởng và sơ đồ
+
+Sinh số đối xứng độ dài 4 và 5 từ nửa đầu:
+
+```mermaid
+flowchart LR
+    H1["L = 4, h = 10"] --> P1["10 + 01 = 1001 (9)"]
+    H2["L = 4, h = 11"] --> P2["11 + 11 = 1111 (15)"]
+    H3["L = 5, h = 100"] --> P3["100 + 01 = 10001 (17)"]
+    H4["L = 5, h = 101"] --> P4["101 + 01 = 10101 (21)"]
+```
+
+Trả lời một truy vấn, ví dụ `x = 12` (nhị phân `1100`):
+
+```mermaid
+flowchart TD
+    X["x = 12"] --> B["Tìm kiếm nhị phân:<br/>số đối xứng đầu tiên ≥ 12 là 15"]
+    B --> U["Trên: 15 - 12 = 3"]
+    B --> D["Dưới: số liền trước là 9<br/>12 - 9 = 3"]
+    U --> R(["min = 3"])
+    D --> R
+```
+
+### Các bước giải
+
+1. Sinh mọi số đối xứng nhị phân dưới 2^32 (kèm 0) bằng cách phản chiếu nửa đầu, theo thứ tự tăng.
+2. Với mỗi `x`, tìm kiếm nhị phân vị trí số đối xứng đầu tiên `≥ x`.
+3. Đáp án là min của khoảng cách tới số đó và tới số ngay trước nó.
+
+### Độ phức tạp
+
+- **Thời gian:** O(P + q·log P), với P ≈ 1,3·10^5 số đối xứng và q truy vấn.
+- **Bộ nhớ:** O(P) cho danh sách.
+
+### Sau bài này bạn nên biết
+
+- Khi các đối tượng "đẹp" (đối xứng, lũy thừa...) thưa thớt, hãy **liệt kê hết** rồi tìm kiếm thay vì dò từng giá trị.
+- Số đối xứng sinh từ nửa đầu: thứ tự tăng của nửa đầu cho thứ tự tăng của số đối xứng cùng độ dài.
+- Kiểm tra cả hai phía (trên và dưới) khi tìm giá trị gần nhất.
+
+### Bài nâng cao gợi ý
+
+- [2217. Find Palindrome With Fixed Length](05-toan-va-bit.md#p2217): sinh số đối xứng thập phân thứ k từ nửa đầu.
+- [564. Find the Closest Palindrome](05-toan-va-bit.md#p0564): tìm số đối xứng thập phân gần nhất, cần xét các ứng viên quanh nửa đầu.
+- [866. Prime Palindrome](05-toan-va-bit.md#p0866): duyệt số đối xứng theo thứ tự thay vì duyệt mọi số.
+
+### Bài liên quan (cùng tag)
+
+- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](#p3534) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [167. Two Sum II - Input Array Is Sorted](02-hai-con-tro.md#p0167) (Array, Binary Search, Two Pointers)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
+
+---
+
+## <a id="p3771"></a>3771. Total Score of Dungeon Runs
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/total-score-of-dungeon-runs/) · [Lời giải 4 ngôn ngữ](../../medium/3771-total-score-of-dungeon-runs/)
+
+### Bài toán hỏi gì
+
+Một người chơi có `hp` máu, có thể bắt đầu ở bất kỳ phòng `i` nào rồi đi lần lượt qua các phòng `i..n-1`. Vào phòng `j` bị trừ `damage[j]` máu; nếu máu còn lại ít nhất `requirement[j]` thì phòng đó cho 1 điểm. Tính tổng điểm của mọi điểm xuất phát.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng điểm xuất phát, mỗi lần đi tới cuối: O(n²), quá chậm với `n` cỡ 10^5.
+- **Đổi góc nhìn:** thay vì hỏi "xuất phát ở `i` được bao nhiêu điểm", hãy hỏi "**phòng `j` được tính điểm bởi bao nhiêu điểm xuất phát**". Tổng hai cách đếm là như nhau (đếm cặp `(i, j)` theo cột thay vì theo hàng).
+- Với tổng tiền tố `pre`, máu sau phòng `j` khi xuất phát ở `i` là `hp - (pre[j+1] - pre[i])`. Điều kiện ghi điểm biến đổi thành:
+  `pre[i] ≥ pre[j+1] + requirement[j] - hp`.
+  Vế phải chỉ phụ thuộc `j`: một **ngưỡng** cố định.
+- Sát thương luôn dương nên `pre` **tăng dần**. Các `i ≤ j` thỏa ngưỡng vì thế là một **đoạn cuối** của `0..j`, tìm điểm bắt đầu bằng **tìm kiếm nhị phân**.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố: tổng một đoạn là hiệu hai giá trị tiền tố.
+- Tìm kiếm nhị phân "vị trí đầu tiên ≥ ngưỡng" (lower bound).
+- Kỹ thuật đổi thứ tự tổng: đếm theo phần tử bị đóng góp thay vì theo phần tử đóng góp.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `hp = 11`, `damage = [3, 6, 7]`, `requirement = [4, 2, 5]`, `pre = [0, 3, 9, 16]`:
+
+```mermaid
+flowchart TD
+    J0["Phòng 0: ngưỡng = 3 + 4 - 11 = -4<br/>pre[0] = 0 ≥ -4: 1 điểm xuất phát"]
+    J1["Phòng 1: ngưỡng = 9 + 2 - 11 = 0<br/>pre[0..1] = 0, 3 đều ≥ 0: 2"]
+    J2["Phòng 2: ngưỡng = 16 + 5 - 11 = 10<br/>pre[0..2] = 0, 3, 9 đều < 10: 0"]
+    J0 --> J1 --> J2 --> R(["Tổng = 1 + 2 + 0 = 3"])
+```
+
+Vì `pre` tăng, các điểm xuất phát hợp lệ cho phòng `j` luôn nằm dồn về phía phải:
+
+```mermaid
+flowchart LR
+    A["pre[0] ... pre[p-1]<br/>nhỏ hơn ngưỡng"] -- "tìm nhị phân p" --> B["pre[p] ... pre[j]<br/>≥ ngưỡng: j + 1 - p điểm"]
+```
+
+### Các bước giải
+
+1. Dựng `pre` với `pre[0] = 0`, `pre[i+1] = pre[i] + damage[i]`.
+2. Với mỗi phòng `j`, tính ngưỡng `pre[j+1] + requirement[j] - hp`.
+3. Tìm nhị phân chỉ số đầu tiên `p` trong `0..j` có `pre[p] ≥` ngưỡng; cộng `j + 1 - p`.
+4. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): một lần tìm nhị phân cho mỗi phòng.
+- **Bộ nhớ:** O(n) cho mảng tiền tố.
+
+### Sau bài này bạn nên biết
+
+- **Đếm theo chiều ngược lại** thường biến O(n²) thành bài toán "với mỗi `j`, có bao nhiêu `i` thỏa", rất hợp với tiền tố và tìm nhị phân.
+- Tách điều kiện thành "phần chỉ theo `i`" và "phần chỉ theo `j`" là bước then chốt.
+- Đáp án có thể tới khoảng n²/2 ≈ 5·10^9: dùng `long` trong C#.
+- Tính đơn điệu của `pre` dựa trên sát thương dương; nếu sát thương có thể âm thì cần cấu trúc khác (ví dụ BIT trên giá trị).
+
+### Bài nâng cao gợi ý
+
+- [2602. Minimum Operations to Make All Array Elements Equal](#p2602): tiền tố kết hợp tìm nhị phân để trả lời nhiều truy vấn.
+- [2563. Count the Number of Fair Pairs](#p2563): đếm cặp thỏa ngưỡng bằng sắp xếp và tìm nhị phân.
+- [174. Dungeon Game](10-quy-hoach-dong.md#p0174): cũng là bài "đi qua hầm ngục với máu", nhưng giải bằng quy hoạch động ngược.
+
+### Bài liên quan (cùng tag)
+
+- [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](12-ma-tran-khoang-mo-phong.md#p0363) (Array, Binary Search, Prefix Sum)
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Prefix Sum)
+- [497. Random Point in Non-overlapping Rectangles](19-ngau-nhien-va-lay-mau.md#p0497) (Array, Binary Search, Prefix Sum)
+- [528. Random Pick with Weight](19-ngau-nhien-va-lay-mau.md#p0528) (Array, Binary Search, Prefix Sum)
+- [713. Subarray Product Less Than K](03-cua-so-truot.md#p0713) (Array, Binary Search, Prefix Sum)

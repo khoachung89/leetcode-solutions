@@ -147,6 +147,14 @@ flowchart TD
 | 3403 | [Find the Lexicographically Largest String From the Box I](#p3403) | Trung bình | Longest allowed piece from every start, keep the maximum |
 | 3455 | [Shortest Matching Substring](#p3455) | Khó | KMP occurrence lists and two pointers around the middle part |
 | 3584 | [Maximum Product of First and Last Elements of a Subsequence](#p3584) | Trung bình | Prefix min and max at distance m - 1 |
+| 3633 | [Earliest Finish Time for Land and Water Rides I](#p3633) | Dễ | Greedy: earliest finish of the first kind, then scan the second |
+| 3635 | [Earliest Finish Time for Land and Water Rides II](#p3635) | Trung bình | Greedy: earliest finish of the first kind, then scan the second |
+| 3645 | [Maximum Total from Optimal Activation Order](#p3645) | Trung bình | Group by limit, take top values |
+| 3649 | [Number of Perfect Pairs](#p3649) | Trung bình | Sort absolute values + two pointers |
+| 3722 | [Lexicographically Smallest String After Reverse](#p3722) | Trung bình | Enumerate every prefix and suffix reversal |
+| 3752 | [Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) | Trung bình | Greedy: negate the largest values first |
+| 3775 | [Reverse Words With Same Vowel Count](#p3775) | Trung bình | Count vowels and reverse matching words |
+| 3794 | [Reverse String Prefix](#p3794) | Dễ | Two-pointer reversal of a prefix |
 
 ---
 
@@ -1486,10 +1494,10 @@ Khi `k mod n = 0`, lần đảo thứ hai rỗng và lần thứ ba đảo lại
 
 - [1577. Number of Ways Where Square of Number Is Equal to Product of Two Numbers](18-mang-cong-don-va-cay-fenwick.md#p1577) (Array, Math, Two Pointers)
 - [2110. Number of Smooth Descent Periods of a Stock](01-mang-va-bang-bam.md#p2110) (Array, Math, Two Pointers)
+- [3649. Number of Perfect Pairs](#p3649) (Array, Math, Two Pointers)
+- [3752. Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) (Array, Math, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
 - [15. 3Sum](#p0015) (Array, Two Pointers)
-- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
-- [18. 4Sum](#p0018) (Array, Two Pointers)
 
 ---
 
@@ -1645,10 +1653,10 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [3766. Minimum Operations to Make Binary Palindrome](08-tim-kiem-nhi-phan.md#p3766) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
 
 ---
 
@@ -2845,7 +2853,7 @@ flowchart LR
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [3633. Earliest Finish Time for Land and Water Rides I](#p3633) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -3837,7 +3845,7 @@ flowchart TD
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
-- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
+- [3633. Earliest Finish Time for Land and Water Rides I](#p3633) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 
 ---
 
@@ -8351,8 +8359,8 @@ flowchart TD
 - [1861. Rotating the Box](12-ma-tran-khoang-mo-phong.md#p1861) (Array, Matrix, Two Pointers)
 - [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
 - [3240. Minimum Number of Flips to Make Binary Grid Palindromic II](#p3240) (Array, Matrix, Two Pointers)
+- [3643. Flip Square Submatrix Vertically](12-ma-tran-khoang-mo-phong.md#p3643) (Array, Matrix, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
 
 ---
 
@@ -8436,8 +8444,8 @@ flowchart TD
 - [1861. Rotating the Box](12-ma-tran-khoang-mo-phong.md#p1861) (Array, Matrix, Two Pointers)
 - [2503. Maximum Number of Points From Grid Queries](14-do-thi-bfs-dfs.md#p2503) (Array, Matrix, Two Pointers)
 - [3239. Minimum Number of Flips to Make Binary Grid Palindromic I](#p3239) (Array, Matrix, Two Pointers)
+- [3643. Flip Square Submatrix Vertically](12-ma-tran-khoang-mo-phong.md#p3643) (Array, Matrix, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Two Pointers)
-- [15. 3Sum](#p0015) (Array, Two Pointers)
 
 ---
 
@@ -8686,10 +8694,10 @@ flowchart TD
 
 - [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Enumeration, String, Two Pointers)
 - [3503. Longest Palindrome After Substring Concatenation I](04-xu-ly-chuoi.md#p3503) (Enumeration, String, Two Pointers)
+- [3734. Lexicographically Smallest Palindromic Permutation Greater Than Target](04-xu-ly-chuoi.md#p3734) (Enumeration, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
 - [125. Valid Palindrome](#p0125) (String, Two Pointers)
-- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
 
 ---
 
@@ -8856,3 +8864,630 @@ flowchart TD
 - [18. 4Sum](#p0018) (Array, Two Pointers)
 - [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
 - [27. Remove Element](#p0027) (Array, Two Pointers)
+
+---
+
+## <a id="p3633"></a>3633. Earliest Finish Time for Land and Water Rides I
+
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-i/) · [Lời giải 4 ngôn ngữ](../../easy/3633-earliest-finish-time-for-land-and-water-rides-i/)
+
+### Bài toán hỏi gì
+
+Có các trò chơi trên cạn và dưới nước; mỗi trò mở cửa từ một thời điểm và kéo dài một khoảng thời gian. Phải chơi đúng một trò mỗi loại, theo thứ tự nào cũng được; mỗi trò bắt đầu khi nó đã mở và trò trước đã xong. Trả về thời điểm sớm nhất có thể hoàn thành cả hai.
+
+### Cách nghĩ
+
+- **Ngây thơ:** Với dữ liệu nhỏ, thử mọi cặp (trò chơi cạn, trò chơi nước) theo hai thứ tự là đủ, O(n·m). Nhưng có một cách gọn hơn và cũng là cách cần cho phiên bản lớn.
+- **Cố định thứ tự**, chẳng hạn cạn trước. Nếu trò cạn kết thúc ở `landEnd`, trò nước `j` kết thúc ở `max(landEnd, waterStart[j]) + waterDuration[j]`.
+- **Quan sát then chốt:** biểu thức trên **không giảm** theo `landEnd`. Vậy dù chọn trò nước nào, kết thúc trò cạn càng sớm càng tốt. Trò cạn tối ưu chỉ là trò có `start + duration` nhỏ nhất, **không phụ thuộc** vào trò nước.
+- Hai lựa chọn tách rời: tìm `landEnd` nhỏ nhất (một lượt), rồi quét các trò nước (một lượt). Làm tương tự với thứ tự nước trước, lấy kết quả nhỏ hơn.
+
+### Kiến thức cần có trước
+
+- Tham lam dựa trên tính đơn điệu của hàm mục tiêu.
+- Duyệt mảng tìm giá trị nhỏ nhất.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Hai thứ tự: cạn → nước, nước → cạn"] --> A["Thứ tự cạn trước:<br/>landEnd = min(start + duration)"]
+    A --> B["Với mỗi trò nước j:<br/>max(landEnd, start_j) + duration_j"]
+    B --> C["Lấy nhỏ nhất"]
+    S --> D["Thứ tự nước trước: làm đối xứng"]
+    C --> R(["Đáp án = min của hai thứ tự"])
+    D --> R
+```
+
+Ví dụ: cạn có một trò mở lúc 5, dài 3; nước có một trò mở lúc 1, dài 10.
+
+```mermaid
+flowchart LR
+    L1["Cạn trước: xong lúc 8"] --> W1["Nước bắt đầu 8, xong 18"]
+    W2["Nước trước: xong lúc 11"] --> L2["Cạn bắt đầu 11, xong 14"]
+    W1 --> R(["min(18, 14) = 14"])
+    L2 --> R
+```
+
+Thứ tự ngược lại thắng vì trò nước mở sớm, còn trò cạn phải chờ tới 5 mới mở.
+
+### Các bước giải
+
+1. Tính `landEnd = min(landStart[i] + landDuration[i])`.
+2. `best1 = min(max(landEnd, waterStart[j]) + waterDuration[j])` trên mọi `j`.
+3. Làm đối xứng: `waterEnd` nhỏ nhất, rồi `best2` trên các trò cạn.
+4. Trả về `min(best1, best2)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi chi phí bước sau **đơn điệu** theo kết quả bước trước, có thể tối ưu bước trước một cách độc lập: tách bài hai chiều thành hai lượt một chiều.
+- Đừng quên xét **cả hai thứ tự** khi đề cho phép tự chọn.
+- Thời điểm bắt đầu thực tế là `max(lúc mở, lúc rảnh)`, mẫu thường gặp trong bài lập lịch.
+
+### Bài nâng cao gợi ý
+
+- [3635. Earliest Finish Time for Land and Water Rides II](#p3635): cùng bài với dữ liệu lớn, nơi cách O(n·m) không còn chạy kịp.
+- [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): chọn hai sự kiện không chồng nhau, dùng giá trị tốt nhất của phần trước.
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): lập lịch nhiều việc với quy hoạch động và tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p3635"></a>3635. Earliest Finish Time for Land and Water Rides II
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3635-earliest-finish-time-for-land-and-water-rides-ii/)
+
+### Bài toán hỏi gì
+
+Có các trò chơi trên cạn và dưới nước; mỗi trò mở cửa từ một thời điểm và kéo dài một khoảng thời gian. Phải chơi đúng một trò mỗi loại, theo thứ tự nào cũng được; mỗi trò bắt đầu khi nó đã mở và trò trước đã xong. Trả về thời điểm sớm nhất có thể hoàn thành cả hai.
+
+### Cách nghĩ
+
+- **Ngây thơ:** Thử mọi cặp (trò chơi cạn, trò chơi nước) theo hai thứ tự tốn O(n·m), cỡ 2,5·10^9 khi mỗi loại có 5·10^4 trò. Quá chậm.
+- **Cố định thứ tự**, chẳng hạn cạn trước. Nếu trò cạn kết thúc ở `landEnd`, trò nước `j` kết thúc ở `max(landEnd, waterStart[j]) + waterDuration[j]`.
+- **Quan sát then chốt:** biểu thức trên **không giảm** theo `landEnd`. Vậy dù chọn trò nước nào, kết thúc trò cạn càng sớm càng tốt. Trò cạn tối ưu chỉ là trò có `start + duration` nhỏ nhất, **không phụ thuộc** vào trò nước.
+- Hai lựa chọn tách rời: tìm `landEnd` nhỏ nhất (một lượt), rồi quét các trò nước (một lượt). Làm tương tự với thứ tự nước trước, lấy kết quả nhỏ hơn.
+
+### Kiến thức cần có trước
+
+- Tham lam dựa trên tính đơn điệu của hàm mục tiêu.
+- Duyệt mảng tìm giá trị nhỏ nhất.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Hai thứ tự: cạn → nước, nước → cạn"] --> A["Thứ tự cạn trước:<br/>landEnd = min(start + duration)"]
+    A --> B["Với mỗi trò nước j:<br/>max(landEnd, start_j) + duration_j"]
+    B --> C["Lấy nhỏ nhất"]
+    S --> D["Thứ tự nước trước: làm đối xứng"]
+    C --> R(["Đáp án = min của hai thứ tự"])
+    D --> R
+```
+
+Ví dụ: cạn có một trò mở lúc 5, dài 3; nước có một trò mở lúc 1, dài 10.
+
+```mermaid
+flowchart LR
+    L1["Cạn trước: xong lúc 8"] --> W1["Nước bắt đầu 8, xong 18"]
+    W2["Nước trước: xong lúc 11"] --> L2["Cạn bắt đầu 11, xong 14"]
+    W1 --> R(["min(18, 14) = 14"])
+    L2 --> R
+```
+
+Thứ tự ngược lại thắng vì trò nước mở sớm, còn trò cạn phải chờ tới 5 mới mở.
+
+### Các bước giải
+
+1. Tính `landEnd = min(landStart[i] + landDuration[i])`.
+2. `best1 = min(max(landEnd, waterStart[j]) + waterDuration[j])` trên mọi `j`.
+3. Làm đối xứng: `waterEnd` nhỏ nhất, rồi `best2` trên các trò cạn.
+4. Trả về `min(best1, best2)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi chi phí bước sau **đơn điệu** theo kết quả bước trước, có thể tối ưu bước trước một cách độc lập: tách bài hai chiều thành hai lượt một chiều.
+- Đừng quên xét **cả hai thứ tự** khi đề cho phép tự chọn.
+- Thời điểm bắt đầu thực tế là `max(lúc mở, lúc rảnh)`, mẫu thường gặp trong bài lập lịch.
+
+### Bài nâng cao gợi ý
+
+- [3633. Earliest Finish Time for Land and Water Rides I](#p3633): cùng bài với dữ liệu nhỏ, có thể thử mọi cặp.
+- [2054. Two Best Non-Overlapping Events](17-sap-xep-heap-chia-de-tri.md#p2054): chọn hai sự kiện không chồng nhau, dùng giá trị tốt nhất của phần trước.
+- [1235. Maximum Profit in Job Scheduling](10-quy-hoach-dong.md#p1235): lập lịch nhiều việc với quy hoạch động và tìm kiếm nhị phân.
+
+### Bài liên quan (cùng tag)
+
+- [611. Valid Triangle Number](#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p3645"></a>3645. Maximum Total from Optimal Activation Order
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-from-optimal-activation-order/) · [Lời giải 4 ngôn ngữ](../../medium/3645-maximum-total-from-optimal-activation-order/)
+
+### Bài toán hỏi gì
+
+Mỗi phần tử có một giá trị và một giới hạn. Chỉ bật được một phần tử khi số phần tử đang bật **ít hơn** giới hạn của nó; bật xong thì được cộng giá trị. Mỗi khi số phần tử đang bật đạt `x`, mọi phần tử có giới hạn không vượt quá `x` bị loại vĩnh viễn (kể cả đang bật). Tìm tổng giá trị lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi thứ tự bật, O(n!). Vô vọng.
+- **Nhìn theo từng mức giới hạn:** xét các phần tử có cùng giới hạn `L`. Muốn bật một phần tử như vậy, số đang bật phải dưới `L`. Ngay khi số đang bật chạm `L`, **cả nhóm** giới hạn `L` bị loại. Vậy từ một nhóm, ta thu được **nhiều nhất `L` phần tử**.
+- **Các nhóm có cản nhau không?** Xử lý nhóm theo giới hạn tăng dần. Những phần tử còn bật từ nhóm nhỏ hơn sẽ tự bị loại ngay khi số đang bật chạm giới hạn của chúng, nên chúng không bao giờ chiếm chỗ lâu của nhóm có giới hạn lớn hơn. Mỗi nhóm `L` thực sự lấy được đủ `L` phần tử (nếu có đủ).
+- **Kết luận:** với mỗi giới hạn `L`, cộng `L` giá trị lớn nhất có giới hạn đó. Bài toán tưởng là sắp lịch phức tạp hóa ra là gom nhóm và chọn top.
+
+### Kiến thức cần có trước
+
+- Gom nhóm bằng bảng băm, sắp xếp.
+- Tư duy tham lam: tìm cận trên cho từng phần rồi chỉ ra cách đạt đồng thời mọi cận.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `value = [4, 1, 5, 2]`, `limit = [3, 3, 2, 3]`:
+
+```mermaid
+flowchart LR
+    G2["Giới hạn 2: [5]<br/>lấy tối đa 2: 5"] --> S["Tổng = 5 + 7 = 12"]
+    G3["Giới hạn 3: [4, 2, 1]<br/>lấy tối đa 3: 7"] --> S
+```
+
+Vì sao mỗi nhóm lấy được tới `L` phần tử khi xử lý theo giới hạn tăng dần:
+
+```mermaid
+flowchart TD
+    A["Xử lý nhóm L nhỏ trước"] --> B["Bật lần lượt các phần tử của nhóm"]
+    B --> C{"Số đang bật chạm L?"}
+    C -- "Có" --> D["Cả nhóm L bị loại<br/>số đang bật giảm"]
+    C -- "Chưa, hết phần tử" --> E["Phần tử còn bật sẽ bị loại<br/>khi số đang bật chạm L"]
+    D --> F["Sang nhóm giới hạn lớn hơn"]
+    E --> F
+```
+
+### Các bước giải
+
+1. Gom giá trị theo giới hạn.
+2. Với mỗi nhóm giới hạn `L`: sắp giảm dần và cộng tối đa `L` giá trị đầu.
+3. Trả về tổng (dùng số 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp trong các nhóm.
+- **Bộ nhớ:** O(n) cho các nhóm.
+
+### Sau bài này bạn nên biết
+
+- Khi luật chơi có "ngưỡng kích hoạt", hãy xem các phần tử cùng ngưỡng như **một nhóm** và tìm giới hạn của nhóm.
+- Mẫu "cận trên từng nhóm + chỉ ra thứ tự đạt mọi cận cùng lúc" là cách chứng minh tham lam gọn gàng.
+- Có thể dùng heap thay cho sắp xếp toàn bộ nhóm, nhưng sắp xếp là đủ.
+- Tổng có thể lớn: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [502. IPO](11-tham-lam.md#p0502): chọn dự án theo điều kiện vốn, tham lam với heap.
+- [630. Course Schedule III](11-tham-lam.md#p0630): chọn tối đa việc dưới ràng buộc hạn chót, tham lam theo thứ tự hạn.
+- [1383. Maximum Performance of a Team](11-tham-lam.md#p1383): sắp theo một tiêu chí, giữ top bằng heap theo tiêu chí khác.
+
+### Bài liên quan (cùng tag)
+
+- [2406. Divide Intervals Into Minimum Number of Groups](17-sap-xep-heap-chia-de-tri.md#p2406) (Array, Greedy, Heap (Priority Queue), Sorting, Two Pointers)
+- [3362. Zero Array Transformation III](11-tham-lam.md#p3362) (Array, Greedy, Heap (Priority Queue), Sorting, Two Pointers)
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [502. IPO](11-tham-lam.md#p0502) (Array, Greedy, Heap (Priority Queue), Sorting)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p3649"></a>3649. Number of Perfect Pairs
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-perfect-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/3649-number-of-perfect-pairs/)
+
+### Bài toán hỏi gì
+
+Đếm số cặp vị trí mà hai giá trị `a`, `b` thỏa hai điều kiện so sánh giữa `|a − b|`, `|a + b|` với `|a|`, `|b|` (giá trị nhỏ của cặp đầu không vượt giá trị nhỏ của cặp sau, và giá trị lớn của cặp đầu không nhỏ hơn giá trị lớn của cặp sau).
+
+### Cách nghĩ
+
+- **Ngây thơ:** xét mọi cặp: O(n²), quá chậm với n tới 10⁵.
+- **Rút gọn điều kiện:** đặt `x = |a|`, `y = |b|`, giả sử `x ≤ y`. Bất kể dấu, hai số `|a − b|` và `|a + b|` luôn là `y − x` và `x + y` (dấu chỉ đổi vai trò cho nhau). Vậy:
+  - điều kiện về giá trị lớn: `x + y ≥ y`, **luôn đúng**;
+  - điều kiện về giá trị nhỏ: `y − x ≤ x`, tức là **`y ≤ 2x`**.
+- Bài toán thành: đếm cặp trị tuyệt đối mà số lớn không quá gấp đôi số nhỏ. Dấu ban đầu không còn quan trọng.
+- **Sắp xếp + hai con trỏ:** sau khi sắp các trị tuyệt đối, với mỗi phần tử làm "số lớn", các "số nhỏ" hợp lệ là một **cửa sổ liên tiếp** ngay trước nó. Khi số lớn tăng, mép trái cửa sổ chỉ tiến lên, nên hai con trỏ cho O(n).
+
+### Kiến thức cần có trước
+
+- Trị tuyệt đối và biến đổi bất đẳng thức.
+- Sắp xếp và kỹ thuật hai con trỏ đếm cặp: [881. Boats to Save People](#p0881).
+
+### Ý tưởng và sơ đồ
+
+Rút gọn điều kiện:
+
+```mermaid
+flowchart TD
+    A["a, b bất kỳ"] --> B["x = |a| ≤ y = |b|"]
+    B --> C["{|a-b|, |a+b|} = {y - x, x + y}"]
+    C --> D["max: x + y ≥ y luôn đúng"]
+    C --> E["min: y - x ≤ x"]
+    E --> F(["Điều kiện: y ≤ 2x"])
+```
+
+Ví dụ `nums = [-3, 2, -1, 4]`: trị tuyệt đối đã sắp là `[1, 2, 3, 4]`.
+
+```mermaid
+flowchart LR
+    R1["right = 1 (2)<br/>left = 0: 2 ≤ 2·1<br/>+1"] --> R2["right = 2 (3)<br/>left lên 1: 3 ≤ 2·2<br/>+1"]
+    R2 --> R3["right = 3 (4)<br/>left = 1: 4 ≤ 2·2<br/>+2"]
+    R3 --> T(["Tổng 4 cặp"])
+```
+
+### Các bước giải
+
+1. Lấy trị tuyệt đối của mọi phần tử và sắp tăng dần.
+2. Với mỗi `right`: tiến `left` khi `2 · a[left] < a[right]`.
+3. Cộng `right − left` vào đáp án (số 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) do sắp xếp; phần hai con trỏ là O(n).
+- **Bộ nhớ:** O(n) cho mảng trị tuyệt đối.
+
+### Sau bài này bạn nên biết
+
+- Trước khi viết code, hãy **đơn giản hóa điều kiện bằng đại số**; ở đây một điều kiện biến mất hoàn toàn.
+- Điều kiện kiểu "y ≤ 2x" trên mảng đã sắp cho cửa sổ liên tiếp, đếm bằng hai con trỏ.
+- Số cặp tới khoảng 5·10⁹, cần kiểu 64 bit. Trong C#, lấy trị tuyệt đối dưới dạng `long` để `2 · a` không tràn.
+- Số 0 chỉ ghép được với số 0 khác (vì `y ≤ 0`).
+
+### Bài nâng cao gợi ý
+
+- [611. Valid Triangle Number](#p0611): đếm bộ ba theo bất đẳng thức sau khi sắp xếp, hai con trỏ.
+- [881. Boats to Save People](#p0881): ghép cặp trên mảng đã sắp bằng hai con trỏ.
+- [2563. Count the Number of Fair Pairs](08-tim-kiem-nhi-phan.md#p2563): đếm cặp có tổng nằm trong khoảng, sắp xếp rồi tìm cửa sổ.
+
+### Bài liên quan (cùng tag)
+
+- [3752. Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) (Array, Math, Sorting, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Sorting, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Sorting, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Sorting, Two Pointers)
+- [75. Sort Colors](#p0075) (Array, Sorting, Two Pointers)
+- [88. Merge Sorted Array](#p0088) (Array, Sorting, Two Pointers)
+
+---
+
+## <a id="p3722"></a>3722. Lexicographically Smallest String After Reverse
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, Binary Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-reverse/) · [Lời giải 4 ngôn ngữ](../../medium/3722-lexicographically-smallest-string-after-reverse/)
+
+### Bài toán hỏi gì
+
+Được làm đúng một thao tác: chọn `k` rồi đảo ngược `k` ký tự đầu hoặc `k` ký tự cuối của chuỗi. Trả về chuỗi nhỏ nhất theo thứ tự từ điển có thể thu được.
+
+### Cách nghĩ
+
+- **Đếm số khả năng trước khi nghĩ thuật toán:** chỉ có `n` cách đảo tiền tố và `n` cách đảo hậu tố, tổng cộng `2n` chuỗi kết quả. Với `k = 1`, đảo một ký tự không đổi gì, nên chuỗi gốc cũng nằm trong tập ứng viên.
+- Với `n ≤ 1000`, dựng từng ứng viên (O(n)) và so sánh (O(n)) cho tổng O(n²) ≈ 2·10^6 phép, rất nhanh. Không cần tham lam phức tạp.
+- **Vì sao không tham lam ngay?** Ta có thể muốn đưa ký tự nhỏ nhất lên đầu, nhưng ký tự nhỏ nhất có thể xuất hiện nhiều lần, và phần còn lại sau khi đảo quyết định thứ tự. Phân tích các trường hợp hòa rất dễ sai; liệt kê vét cạn vừa đúng vừa đơn giản khi không gian nhỏ.
+- Bài học: luôn ước lượng **kích thước không gian tìm kiếm** trước. Khi nó chỉ là O(n), vét cạn thường là lời giải tốt nhất.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi theo thứ tự từ điển.
+- Cắt chuỗi và đảo ngược chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "dcab"`:
+
+```mermaid
+flowchart TD
+    S["s = dcab"] --> P["Đảo tiền tố"]
+    S --> Q["Đảo hậu tố"]
+    P --> P2["k=2: cdab"]
+    P --> P3["k=3: acdb"]
+    P --> P4["k=4: bacd"]
+    Q --> Q2["k=2: dcba"]
+    Q --> Q3["k=3: dbac"]
+    Q --> Q4["k=4: bacd"]
+    P3 --> R(["Nhỏ nhất: acdb"])
+```
+
+Vòng lặp chỉ cần giữ ứng viên tốt nhất:
+
+```mermaid
+flowchart LR
+    A["best = s"] --> B["k = 1..n"]
+    B --> C["dựng 2 ứng viên"]
+    C --> D{"ứng viên < best?"}
+    D -- "có" --> E["best = ứng viên"]
+    D -- "không" --> B
+    E --> B
+```
+
+### Các bước giải
+
+1. Gán `best = s`.
+2. Với mỗi `k` từ 1 đến `n`: dựng `đảo(s[0..k)) + s[k..]` và `s[0..n−k) + đảo(s[n−k..])`.
+3. Nếu ứng viên nhỏ hơn `best` thì cập nhật.
+4. Trả về `best`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): `2n` ứng viên, mỗi ứng viên dựng và so sánh trong O(n).
+- **Bộ nhớ:** O(n) cho ứng viên đang xét.
+
+### Sau bài này bạn nên biết
+
+- Đếm số kết quả khả dĩ trước khi tối ưu; nếu chỉ có O(n) kết quả thì vét cạn thường đủ.
+- Trong C#, so sánh chuỗi theo mã ký tự bằng `string.CompareOrdinal`, tránh phép so sánh theo văn hóa.
+- Nếu ràng buộc lớn hơn nhiều, có thể so sánh hai ứng viên nhanh bằng băm chuỗi và tìm kiếm nhị phân trên tiền tố chung dài nhất.
+
+### Bài nâng cao gợi ý
+
+- [2000. Reverse Prefix of Word](01-mang-va-bang-bam.md#p2000): thao tác đảo tiền tố ở dạng cơ bản nhất.
+- [899. Orderly Queue](04-xu-ly-chuoi.md#p0899): chuỗi nhỏ nhất theo từ điển sau các thao tác xoay, cần nhìn ra cấu trúc của tập kết quả.
+- [1163. Last Substring in Lexicographical Order](04-xu-ly-chuoi.md#p1163): so sánh chuỗi con theo từ điển hiệu quả, nền tảng nếu muốn vượt O(n²).
+
+### Bài liên quan (cùng tag)
+
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Binary Search, Enumeration, Two Pointers)
+- [2970. Count the Number of Incremovable Subarrays I](#p2970) (Binary Search, Enumeration, Two Pointers)
+- [167. Two Sum II - Input Array Is Sorted](#p0167) (Binary Search, Two Pointers)
+- [287. Find the Duplicate Number](#p0287) (Binary Search, Two Pointers)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Binary Search, Two Pointers)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Binary Search, Two Pointers)
+
+---
+
+## <a id="p3752"></a>3752. Lexicographically Smallest Negated Permutation that Sums to Target
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-negated-permutation-that-sums-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/3752-lexicographically-smallest-negated-permutation-that-sums-to-target/)
+
+### Bài toán hỏi gì
+
+Dùng mỗi số từ 1 đến `n` đúng một lần, mỗi số được giữ dấu dương hoặc đổi thành âm, sao cho tổng bằng `target`. Trong mọi mảng thỏa mãn, trả về mảng nhỏ nhất theo thứ tự từ điển; nếu không có cách đặt dấu nào đạt `target` thì trả về mảng rỗng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách đặt dấu là 2^n trường hợp, rồi với mỗi cách còn phải xét thứ tự sắp xếp. Hoàn toàn không khả thi khi `n` lên tới hàng chục nghìn.
+- **Tách hai quyết định:** thứ tự các phần tử do ta chọn. Với một tập giá trị cố định, mảng nhỏ nhất theo từ điển chính là tập đó **sắp tăng dần**. Vậy bài toán chỉ còn: chọn tập `N` các số bị đổi dấu.
+- **Biến đổi đại số:** gọi `S = n(n+1)/2`. Đổi dấu tập `N` làm tổng giảm `2·sum(N)`, nên cần `sum(N) = (S − target) / 2`. Điều kiện có nghiệm: `S − target` chẵn và nằm trong `[0, 2S]`.
+- **Câu hỏi then chốt:** mảng sắp tăng bắt đầu bằng số âm nhất, tức `−max(N)`. Muốn phần tử đầu nhỏ nhất, ta cần **số lớn nhất có thể** trong `N`; rồi phần tử thứ hai là số lớn thứ hai trong `N`, cứ thế. Đây là tín hiệu của **tham lam từ trên xuống**.
+- **Vì sao tham lam luôn thành công:** từ tập `{1..v}` có thể tạo **mọi** tổng từ 0 đến `v(v+1)/2`. Duyệt `v` từ `n` xuống, lấy `v` nếu `v ≤ rem`; phần còn lại `rem − v` vẫn không vượt quá tổng của `{1..v−1}`, nên không bao giờ bị kẹt.
+
+### Kiến thức cần có trước
+
+- Thứ tự từ điển và nhận xét "mảng sắp tăng là hoán vị nhỏ nhất".
+- Bài toán đặt dấu cộng/trừ: [494. Target Sum](10-quy-hoach-dong.md#p0494).
+- Tính chất tổng con của dãy `1..v` phủ kín mọi giá trị từ 0 đến `v(v+1)/2`.
+
+### Ý tưởng và sơ đồ
+
+Quy trình quyết định tổng quát:
+
+```mermaid
+flowchart TD
+    A["S = n(n+1)/2<br/>diff = S - target"] --> Q{"diff < 0, diff > 2S<br/>hoặc diff lẻ?"}
+    Q -- "Có" --> E(["Trả về []"])
+    Q -- "Không" --> R["rem = diff / 2"]
+    R --> L["Duyệt v = n xuống 1"]
+    L --> C{"v ≤ rem?"}
+    C -- "Có" --> T["Đổi dấu v, rem -= v"] --> L
+    C -- "Không" --> L
+    L -- "rem = 0" --> O(["Âm (giảm dần trị tuyệt đối)<br/>rồi các số dương tăng dần"])
+```
+
+Ví dụ `n = 5`, `target = 3`: `S = 15`, `diff = 12`, `rem = 6`.
+
+```mermaid
+flowchart LR
+    A["v = 5 ≤ 6<br/>đổi dấu, rem = 1"] --> B["v = 4, 3, 2 > 1<br/>bỏ qua"]
+    B --> C["v = 1 ≤ 1<br/>đổi dấu, rem = 0"]
+    C --> D(["[-5, -1, 2, 3, 4]<br/>tổng = 3"])
+```
+
+So với lựa chọn khác như `N = {4, 2}` cho `[-4, -2, 1, 3, 5]`, mảng của ta bắt đầu bằng `−5 < −4` nên nhỏ hơn.
+
+### Các bước giải
+
+1. Tính `S` và `diff = S − target`; nếu `diff < 0`, `diff > 2S` hoặc lẻ thì trả về `[]`.
+2. `rem = diff / 2`. Duyệt `v` từ `n` xuống 1 khi `rem > 0`: nếu `v ≤ rem` thì thêm `−v` vào kết quả và trừ `rem`.
+3. Thêm các số chưa bị đổi dấu theo thứ tự tăng dần.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi số được xét một lần khi chọn và một lần khi ghép kết quả.
+- **Bộ nhớ:** O(n) cho mảng đánh dấu và kết quả.
+
+### Sau bài này bạn nên biết
+
+- Khi thứ tự là tự do, hãy tách "chọn tập" khỏi "sắp xếp": thứ tự tốt nhất thường là sắp tăng.
+- Đổi dấu một tập con quy về bài toán tổng con: `sum(N) = (S − target)/2`. Nhớ kiểm tra **tính chẵn lẻ** và **biên**.
+- Tổng con của `1..v` liên tục, nên tham lam từ số lớn nhất là đúng; với tập số bất kỳ thì không có tính chất này.
+- `target` có thể tới 10^10: dùng số nguyên 64 bit cho `S` và `diff`.
+
+### Bài nâng cao gợi ý
+
+- [494. Target Sum](10-quy-hoach-dong.md#p0494): đếm số cách đặt dấu với tập số bất kỳ, cần quy hoạch động.
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): cùng phép biến đổi về tổng con, nhưng với dữ liệu tùy ý.
+- [1005. Maximize Sum Of Array After K Negations](11-tham-lam.md#p1005): tham lam về việc đổi dấu số nào trước.
+
+### Bài liên quan (cùng tag)
+
+- [455. Assign Cookies](#p0455) (Array, Greedy, Sorting, Two Pointers)
+- [581. Shortest Unsorted Continuous Subarray](#p0581) (Array, Greedy, Sorting, Two Pointers)
+- [611. Valid Triangle Number](#p0611) (Array, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](#p0826) (Array, Greedy, Sorting, Two Pointers)
+- [870. Advantage Shuffle](11-tham-lam.md#p0870) (Array, Greedy, Sorting, Two Pointers)
+- [881. Boats to Save People](#p0881) (Array, Greedy, Sorting, Two Pointers)
+
+---
+
+## <a id="p3775"></a>3775. Reverse Words With Same Vowel Count
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-words-with-same-vowel-count/) · [Lời giải 4 ngôn ngữ](../../medium/3775-reverse-words-with-same-vowel-count/)
+
+### Bài toán hỏi gì
+
+Cho một câu gồm các từ chữ thường cách nhau đúng một dấu cách. Đếm số nguyên âm của từ đầu tiên; sau đó mỗi từ phía sau có cùng số nguyên âm sẽ bị đảo ngược. Từ đầu tiên giữ nguyên. Trả về câu mới.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng** thuần túy: làm đúng những gì mô tả, không có mẹo thuật toán.
+- Điều cần chú ý là chi tiết: từ đầu tiên **không** bị đảo dù hiển nhiên nó có cùng số nguyên âm với chính nó; nguyên âm chỉ gồm `a, e, i, o, u`.
+- Tách từ, xử lý độc lập từng từ, ghép lại: tổng chi phí tuyến tính theo độ dài chuỗi. Đảo một từ có thể dùng hai con trỏ đổi chỗ hai đầu, hoặc hàm đảo có sẵn.
+
+### Kiến thức cần có trước
+
+- Tách và ghép chuỗi theo dấu cách.
+- Đảo một chuỗi (hai con trỏ hoặc hàm thư viện).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `"cat and mice"`:
+
+```mermaid
+flowchart LR
+    A["cat: 1 nguyên âm<br/>(mốc, giữ nguyên)"] --> B["and: 1 nguyên âm<br/>bằng mốc: đảo thành dna"]
+    B --> C["mice: 2 nguyên âm<br/>khác mốc: giữ nguyên"]
+    C --> R(["cat dna mice"])
+```
+
+```mermaid
+flowchart TD
+    S["Từ thứ i (i ≥ 1)"] --> Q{"Số nguyên âm bằng mốc?"}
+    Q -- "Có" --> R["Đảo ngược từ"]
+    Q -- "Không" --> K["Giữ nguyên"]
+    R --> N["Sang từ tiếp theo"]
+    K --> N
+```
+
+### Các bước giải
+
+1. Tách chuỗi thành danh sách từ.
+2. Đếm nguyên âm của từ đầu tiên làm mốc.
+3. Với mỗi từ từ vị trí 1 trở đi, nếu số nguyên âm bằng mốc thì đảo ngược nó.
+4. Ghép các từ bằng một dấu cách.
+
+### Độ phức tạp
+
+- **Thời gian:** O(L), L là độ dài chuỗi.
+- **Bộ nhớ:** O(L) cho danh sách từ.
+
+### Sau bài này bạn nên biết
+
+- Với bài mô phỏng, phần dễ sai là **điều kiện biên** trong đề (ở đây là từ đầu tiên), không phải thuật toán.
+- Trong JS/TS, chuỗi là bất biến: đảo bằng `split("").reverse().join("")`; trong C# dùng `ToCharArray` rồi `Array.Reverse`.
+- Ghép chuỗi trong vòng lặp nên dùng danh sách rồi `join` để tránh chi phí bình phương.
+
+### Bài nâng cao gợi ý
+
+- [151. Reverse Words in a String](#p0151): đảo thứ tự các từ, xử lý thêm dấu cách thừa.
+- [557. Reverse Words in a String III](#p0557): đảo từng từ, gần như cùng khung với bài này.
+- [1704. Determine if String Halves Are Alike](04-xu-ly-chuoi.md#p1704): cũng là bài đếm nguyên âm và so sánh.
+
+### Bài liên quan (cùng tag)
+
+- [844. Backspace String Compare](#p0844) (Simulation, String, Two Pointers)
+- [2109. Adding Spaces to a String](04-xu-ly-chuoi.md#p2109) (Simulation, String, Two Pointers)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Simulation, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Simulation, String)
+
+---
+
+## <a id="p3794"></a>3794. Reverse String Prefix
+
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-string-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/3794-reverse-string-prefix/)
+
+### Bài toán hỏi gì
+
+Đảo ngược `k` ký tự đầu tiên của một chuỗi, phần còn lại giữ nguyên.
+
+### Cách nghĩ
+
+- Có thể cắt chuỗi, đảo đoạn đầu rồi nối lại, nhưng đây là cơ hội tốt để luyện mẫu **hai con trỏ đảo đoạn tại chỗ**: một con trỏ ở đầu đoạn, một ở cuối đoạn (`k - 1`), đổi chỗ rồi tiến vào giữa cho tới khi gặp nhau.
+- Chuỗi bất biến trong cả bốn ngôn ngữ, nên ta chuyển sang mảng ký tự trước khi đổi chỗ.
+- Mỗi phép đổi đặt đúng hai ký tự vào vị trí cuối cùng, nên chỉ cần `k / 2` phép đổi.
+
+### Kiến thức cần có trước
+
+- Mảng ký tự và phép đổi chỗ hai phần tử.
+- Mẫu hai con trỏ đi ngược chiều: [344. Reverse String](#p0344).
+
+### Ý tưởng và sơ đồ
+
+Với `s = "abcdef"`, `k = 5`:
+
+```mermaid
+flowchart LR
+    A["abcdef<br/>i = 0, j = 4"] -- "đổi a và e" --> B["ebcdaf<br/>i = 1, j = 3"]
+    B -- "đổi b và d" --> C["edcbaf<br/>i = 2, j = 2"]
+    C --> R(["i = j: dừng, kết quả edcbaf"])
+```
+
+```mermaid
+flowchart TD
+    S["i = 0, j = k - 1"] --> Q{"i < j?"}
+    Q -- "Có" --> W["đổi chars[i] và chars[j]<br/>i++, j--"] --> Q
+    Q -- "Không" --> D(["Ghép mảng thành chuỗi"])
+```
+
+### Các bước giải
+
+1. Chuyển chuỗi thành mảng ký tự.
+2. Với `i = 0`, `j = k - 1`, đổi chỗ khi `i < j`, rồi tiến cả hai vào giữa.
+3. Ghép mảng lại thành chuỗi và trả về.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để sao chép chuỗi; phần đổi chỗ chỉ O(k).
+- **Bộ nhớ:** O(n) cho mảng ký tự.
+
+### Sau bài này bạn nên biết
+
+- Đảo một đoạn `[l, r]` tại chỗ bằng hai con trỏ là viên gạch cơ bản cho nhiều bài: xoay mảng, đảo từ, đảo danh sách theo nhóm.
+- Cẩn thận chỉ số cuối là `k - 1`, không phải `k`.
+- Khi `k = 1` hoặc chuỗi đối xứng, kết quả không đổi; hãy thử các trường hợp biên đó.
+
+### Bài nâng cao gợi ý
+
+- [2000. Reverse Prefix of Word](01-mang-va-bang-bam.md#p2000): đảo tiền tố kết thúc tại lần xuất hiện đầu tiên của một ký tự.
+- [541. Reverse String II](#p0541): đảo nhiều đoạn dài `k` xen kẽ.
+- [189. Rotate Array](#p0189): xoay mảng bằng ba lần đảo đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+- [165. Compare Version Numbers](#p0165) (String, Two Pointers)
+- [344. Reverse String](#p0344) (String, Two Pointers)
