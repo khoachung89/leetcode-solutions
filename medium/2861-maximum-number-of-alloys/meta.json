@@ -1,0 +1,8 @@
+{
+  "id": 2861,
+  "title": "Maximum Number of Alloys",
+  "slug": "maximum-number-of-alloys",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Binary search on the answer for each machine"
+}

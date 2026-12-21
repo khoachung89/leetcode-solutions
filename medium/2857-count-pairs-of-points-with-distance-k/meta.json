@@ -1,0 +1,8 @@
+{
+  "id": 2857,
+  "title": "Count Pairs of Points With Distance k",
+  "slug": "count-pairs-of-points-with-distance-k",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Bit Manipulation"],
+  "technique": "Enumerate the split of k and look up the partner in a hash map"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2866,
+  "title": "Beautiful Towers II",
+  "slug": "beautiful-towers-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Monotonic Stack"],
+  "technique": "Monotonic stack for prefix and suffix mountain sums"
+}

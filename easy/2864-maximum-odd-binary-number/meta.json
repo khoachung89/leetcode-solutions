@@ -1,0 +1,8 @@
+{
+  "id": 2864,
+  "title": "Maximum Odd Binary Number",
+  "slug": "maximum-odd-binary-number",
+  "difficulty": "Easy",
+  "tags": ["Math", "String", "Greedy"],
+  "technique": "Greedy: count the ones, keep one for the last bit"
+}

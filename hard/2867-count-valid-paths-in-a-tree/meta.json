@@ -1,0 +1,8 @@
+{
+  "id": 2867,
+  "title": "Count Valid Paths in a Tree",
+  "slug": "count-valid-paths-in-a-tree",
+  "difficulty": "Hard",
+  "tags": ["Math", "Dynamic Programming", "Tree", "Depth-First Search", "Number Theory", "Primality Test", "Sieve Theory", "Prime Number Sieve"],
+  "technique": "Sieve + union-find of non-prime components, count around each prime"
+}
