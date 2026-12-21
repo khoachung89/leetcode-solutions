@@ -1,0 +1,8 @@
+{
+  "id": 3775,
+  "title": "Reverse Words With Same Vowel Count",
+  "slug": "reverse-words-with-same-vowel-count",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String", "Simulation"],
+  "technique": "Count vowels and reverse matching words"
+}

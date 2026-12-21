@@ -1,0 +1,11 @@
+{
+  "function": "reverseWords",
+  "cases": [
+    {"input": ["cat and mice"], "output": "cat dna mice"},
+    {"input": ["book is nice"], "output": "book is ecin"},
+    {"input": ["banana healthy"], "output": "banana healthy"},
+    {"input": ["single"], "output": "single"},
+    {"input": ["xyz bcd tt aa"], "output": "xyz dcb tt aa"},
+    {"input": ["aeiou aeiou ab"], "output": "aeiou uoiea ab"}
+  ]
+}

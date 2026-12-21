@@ -1,0 +1,12 @@
+{
+  "function": "lastInteger",
+  "cases": [
+    {"input": [8], "output": 3},
+    {"input": [5], "output": 1},
+    {"input": [1], "output": 1},
+    {"input": [2], "output": 1},
+    {"input": [3], "output": 3},
+    {"input": [1000], "output": 675},
+    {"input": [1000000000000000], "output": 712666616310443}
+  ]
+}

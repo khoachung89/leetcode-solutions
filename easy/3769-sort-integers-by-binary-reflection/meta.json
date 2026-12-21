@@ -1,0 +1,8 @@
+{
+  "id": 3769,
+  "title": "Sort Integers by Binary Reflection",
+  "slug": "sort-integers-by-binary-reflection",
+  "difficulty": "Easy",
+  "tags": ["Array", "Sorting"],
+  "technique": "Sort by a computed key (reversed bits)"
+}

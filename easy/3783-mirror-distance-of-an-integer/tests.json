@@ -1,0 +1,12 @@
+{
+  "function": "mirrorDistance",
+  "cases": [
+    {"input": [25], "output": 27},
+    {"input": [10], "output": 9},
+    {"input": [7], "output": 0},
+    {"input": [121], "output": 0},
+    {"input": [1000000000], "output": 999999999},
+    {"input": [1234], "output": 3087},
+    {"input": [90], "output": 81}
+  ]
+}

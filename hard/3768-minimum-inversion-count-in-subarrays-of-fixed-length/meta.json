@@ -1,0 +1,8 @@
+{
+  "id": 3768,
+  "title": "Minimum Inversion Count in Subarrays of Fixed Length",
+  "slug": "minimum-inversion-count-in-subarrays-of-fixed-length",
+  "difficulty": "Hard",
+  "tags": ["Array", "Segment Tree", "Sliding Window"],
+  "technique": "Sliding window with a Fenwick tree over value ranks"
+}

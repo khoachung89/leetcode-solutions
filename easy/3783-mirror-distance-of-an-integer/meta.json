@@ -1,0 +1,8 @@
+{
+  "id": 3783,
+  "title": "Mirror Distance of an Integer",
+  "slug": "mirror-distance-of-an-integer",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Reverse the digits"
+}

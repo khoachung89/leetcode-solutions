@@ -1,0 +1,8 @@
+{
+  "id": 3777,
+  "title": "Minimum Deletions to Make Alternating Substring",
+  "slug": "minimum-deletions-to-make-alternating-substring",
+  "difficulty": "Hard",
+  "tags": ["String", "Segment Tree"],
+  "technique": "Fenwick tree over equal adjacent pairs"
+}
