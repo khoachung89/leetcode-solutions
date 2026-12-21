@@ -1,0 +1,11 @@
+{
+  "function": "finalElement",
+  "cases": [
+    {"input": [[1, 5, 2]], "output": 2},
+    {"input": [[3, 7]], "output": 7},
+    {"input": [[42]], "output": 42},
+    {"input": [[9, 1, 1, 9, 2]], "output": 9},
+    {"input": [[2, 9, 9, 1]], "output": 2},
+    {"input": [[100000, 1, 100000]], "output": 100000}
+  ]
+}

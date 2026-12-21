@@ -1,0 +1,8 @@
+{
+  "id": 3797,
+  "title": "Count Routes to Climb a Rectangular Grid",
+  "slug": "count-routes-to-climb-a-rectangular-grid",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Matrix", "Prefix Sum"],
+  "technique": "Row-by-row DP with prefix-sum windows"
+}

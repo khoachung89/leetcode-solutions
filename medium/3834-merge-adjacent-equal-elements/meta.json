@@ -1,0 +1,8 @@
+{
+  "id": 3834,
+  "title": "Merge Adjacent Equal Elements",
+  "slug": "merge-adjacent-equal-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack", "Simulation"],
+  "technique": "Stack that merges the top pair while equal"
+}

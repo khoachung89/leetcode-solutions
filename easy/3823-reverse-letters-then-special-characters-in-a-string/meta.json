@@ -1,0 +1,8 @@
+{
+  "id": 3823,
+  "title": "Reverse Letters Then Special Characters in a String",
+  "slug": "reverse-letters-then-special-characters-in-a-string",
+  "difficulty": "Easy",
+  "tags": ["Two Pointers", "String", "Simulation"],
+  "technique": "Split by type, refill each slot from the end of its group"
+}

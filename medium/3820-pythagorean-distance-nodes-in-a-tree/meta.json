@@ -1,0 +1,8 @@
+{
+  "id": 3820,
+  "title": "Pythagorean Distance Nodes in a Tree",
+  "slug": "pythagorean-distance-nodes-in-a-tree",
+  "difficulty": "Medium",
+  "tags": ["Tree", "Breadth-First Search"],
+  "technique": "Three BFS runs, then check each node"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3829,
+  "title": "Design Ride Sharing System",
+  "slug": "design-ride-sharing-system",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Design", "Queue", "Data Stream"],
+  "technique": "Two FIFO queues with lazy deletion of cancelled riders"
+}

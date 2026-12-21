@@ -1,0 +1,12 @@
+{
+  "function": "reverseByType",
+  "cases": [
+    {"input": [")ebc#da@f("], "output": "(fad@cb#e)"},
+    {"input": ["z"], "output": "z"},
+    {"input": ["!@#$%^&*()"], "output": ")(*&^%$#@!"},
+    {"input": ["abc"], "output": "cba"},
+    {"input": ["a!b@"], "output": "b@a!"},
+    {"input": ["!"], "output": "!"},
+    {"input": ["ab##cd"], "output": "dc##ba"}
+  ]
+}

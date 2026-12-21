@@ -1,0 +1,20 @@
+{
+  "design": true,
+  "cases": [
+    {"ops": ["RideSharingSystem", "addRider", "addDriver", "addRider", "matchDriverWithRider", "addDriver", "cancelRider", "matchDriverWithRider", "matchDriverWithRider"],
+     "args": [[], [3], [2], [1], [], [5], [3], [], []],
+     "output": [null, null, null, null, [2, 3], null, null, [5, 1], [-1, -1]]},
+    {"ops": ["RideSharingSystem", "addRider", "addDriver", "addDriver", "matchDriverWithRider", "addRider", "cancelRider", "matchDriverWithRider"],
+     "args": [[], [8], [8], [6], [], [2], [2], []],
+     "output": [null, null, null, null, [8, 8], null, null, [-1, -1]]},
+    {"ops": ["RideSharingSystem", "matchDriverWithRider", "addDriver", "matchDriverWithRider", "cancelRider", "addRider", "matchDriverWithRider"],
+     "args": [[], [], [4], [], [9], [9], []],
+     "output": [null, [-1, -1], null, [-1, -1], null, null, [4, 9]]},
+    {"ops": ["RideSharingSystem", "addRider", "addRider", "addRider", "cancelRider", "cancelRider", "addDriver", "addDriver", "matchDriverWithRider", "matchDriverWithRider"],
+     "args": [[], [1], [2], [3], [1], [2], [10], [20], [], []],
+     "output": [null, null, null, null, null, null, null, null, [10, 3], [-1, -1]]},
+    {"ops": ["RideSharingSystem", "addDriver", "addDriver", "addRider", "addRider", "cancelRider", "cancelRider", "matchDriverWithRider", "addRider", "matchDriverWithRider", "matchDriverWithRider"],
+     "args": [[], [1], [2], [5], [6], [6], [1000], [], [7], [], []],
+     "output": [null, null, null, null, null, null, null, [1, 5], null, [2, 7], [-1, -1]]}
+  ]
+}
