@@ -1,0 +1,8 @@
+{
+  "id": 3473,
+  "title": "Sum of K Subarrays With Length at Least M",
+  "slug": "sum-of-k-subarrays-with-length-at-least-m",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Prefix Sum"],
+  "technique": "Layered DP with running prefix-sum maximum"
+}

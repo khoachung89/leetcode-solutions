@@ -1,0 +1,8 @@
+{
+  "id": 3487,
+  "title": "Maximum Unique Subarray Sum After Deletion",
+  "slug": "maximum-unique-subarray-sum-after-deletion",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Greedy"],
+  "technique": "Greedy sum of distinct positives"
+}

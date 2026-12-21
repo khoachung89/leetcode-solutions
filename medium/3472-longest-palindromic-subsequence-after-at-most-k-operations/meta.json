@@ -1,0 +1,8 @@
+{
+  "id": 3472,
+  "title": "Longest Palindromic Subsequence After at Most K Operations",
+  "slug": "longest-palindromic-subsequence-after-at-most-k-operations",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Interval DP with an operation budget"
+}

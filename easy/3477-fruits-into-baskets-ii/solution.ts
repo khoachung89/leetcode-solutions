@@ -1,0 +1,16 @@
+export function numOfUnplacedFruits(fruits: number[], baskets: number[]): number {
+  const used: boolean[] = new Array(baskets.length).fill(false);
+  let unplaced = 0;
+  for (const f of fruits) {
+    let placed = false;
+    for (let j = 0; j < baskets.length; j++) {
+      if (!used[j] && baskets[j] >= f) {
+        used[j] = true;
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) unplaced++;
+  }
+  return unplaced;
+}

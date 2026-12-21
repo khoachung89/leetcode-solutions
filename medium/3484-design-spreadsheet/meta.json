@@ -1,0 +1,8 @@
+{
+  "id": 3484,
+  "title": "Design Spreadsheet",
+  "slug": "design-spreadsheet",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Design", "Matrix"],
+  "technique": "Hash map of set cells and formula parsing"
+}

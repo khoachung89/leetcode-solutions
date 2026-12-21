@@ -1,0 +1,8 @@
+{
+  "id": 3486,
+  "title": "Longest Special Path II",
+  "slug": "longest-special-path-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Tree", "Depth-First Search", "Prefix Sum"],
+  "technique": "DFS with a two-largest-repeat sliding window"
+}

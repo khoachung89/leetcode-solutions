@@ -1,0 +1,8 @@
+{
+  "id": 3478,
+  "title": "Choose K Elements With Maximum Sum",
+  "slug": "choose-k-elements-with-maximum-sum",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Sort by key and keep top k in a min-heap"
+}
