@@ -1,0 +1,8 @@
+{
+  "id": 3946,
+  "title": "Maximum Number of Items From Sale I",
+  "slug": "maximum-number-of-items-from-sale-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy"],
+  "technique": "0/1 knapsack on first copies + greedy cheapest refill"
+}

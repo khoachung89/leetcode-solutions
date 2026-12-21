@@ -1,0 +1,8 @@
+{
+  "id": 3950,
+  "title": "Exactly One Consecutive Set Bits Pair",
+  "slug": "exactly-one-consecutive-set-bits-pair",
+  "difficulty": "Easy",
+  "tags": ["Bit Manipulation"],
+  "technique": "n & (n >> 1), then power-of-two test"
+}

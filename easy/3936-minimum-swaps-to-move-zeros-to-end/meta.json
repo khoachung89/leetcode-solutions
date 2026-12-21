@@ -1,0 +1,8 @@
+{
+  "id": 3936,
+  "title": "Minimum Swaps to Move Zeros to End",
+  "slug": "minimum-swaps-to-move-zeros-to-end",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "Count zeros in the target prefix"
+}

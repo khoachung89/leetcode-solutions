@@ -1,0 +1,8 @@
+{
+  "id": 3945,
+  "title": "Digit Frequency Score",
+  "slug": "digit-frequency-score",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "Math"],
+  "technique": "Digit sum"
+}

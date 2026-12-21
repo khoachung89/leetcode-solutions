@@ -1,0 +1,8 @@
+{
+  "id": 3938,
+  "title": "Maximum Path Intersection Sum in a Grid",
+  "slug": "maximum-path-intersection-sum-in-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix", "Prefix Sum"],
+  "technique": "Shape of the intersection + max run sum per row/column"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3939,
+  "title": "Count Non Adjacent Subsets in a Rooted Tree",
+  "slug": "count-non-adjacent-subsets-in-a-rooted-tree",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Tree", "Depth-First Search"],
+  "technique": "Tree DP (take / skip) over sums modulo k"
+}

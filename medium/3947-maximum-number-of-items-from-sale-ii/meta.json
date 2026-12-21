@@ -1,0 +1,8 @@
+{
+  "id": 3947,
+  "title": "Maximum Number of Items From Sale II",
+  "slug": "maximum-number-of-items-from-sale-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Exchange argument: cheapest doubles, then cheapest singles"
+}
