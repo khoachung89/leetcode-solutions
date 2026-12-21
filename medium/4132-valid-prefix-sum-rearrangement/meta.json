@@ -1,0 +1,8 @@
+{
+  "id": 4132,
+  "title": "Valid Prefix Sum Rearrangement",
+  "slug": "valid-prefix-sum-rearrangement",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting", "Prefix Sum"],
+  "technique": "Sort ascending, then fix the one prefix that hits k with a swap"
+}
