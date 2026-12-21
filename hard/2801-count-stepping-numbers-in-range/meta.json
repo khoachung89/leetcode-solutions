@@ -1,0 +1,8 @@
+{
+  "id": 2801,
+  "title": "Count Stepping Numbers in Range",
+  "slug": "count-stepping-numbers-in-range",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "Digit DP on (previous digit, tight, started), count(high) - count(low)"
+}

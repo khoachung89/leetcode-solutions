@@ -1,0 +1,8 @@
+{
+  "id": 2813,
+  "title": "Maximum Elegance of a K-Length Subsequence",
+  "slug": "maximum-elegance-of-a-k-length-subsequence",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Stack", "Greedy", "Sorting", "Heap (Priority Queue)"],
+  "technique": "Greedy top-k by profit, then swap cheapest duplicates for new categories"
+}

@@ -1,0 +1,12 @@
+{
+  "function": "finalString",
+  "cases": [
+    {"input": ["string"], "output": "rtsng"},
+    {"input": ["poiinter"], "output": "ponter"},
+    {"input": ["a"], "output": "a"},
+    {"input": ["abi"], "output": "ba"},
+    {"input": ["abic"], "output": "bac"},
+    {"input": ["aiib"], "output": "ab"},
+    {"input": ["abcdiefgih"], "output": "gfeabcdh"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2807,
+  "title": "Insert Greatest Common Divisors in Linked List",
+  "slug": "insert-greatest-common-divisors-in-linked-list",
+  "difficulty": "Medium",
+  "tags": ["Linked List", "Math", "Number Theory"],
+  "technique": "Single pass splicing a GCD node between neighbours"
+}

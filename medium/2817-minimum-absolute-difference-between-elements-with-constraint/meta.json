@@ -1,0 +1,8 @@
+{
+  "id": 2817,
+  "title": "Minimum Absolute Difference Between Elements With Constraint",
+  "slug": "minimum-absolute-difference-between-elements-with-constraint",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search", "Ordered Set"],
+  "technique": "Ordered set (Fenwick tree over ranks) with predecessor/successor queries"
+}

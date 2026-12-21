@@ -1,0 +1,8 @@
+{
+  "id": 2806,
+  "title": "Account Balance After Rounded Purchase",
+  "slug": "account-balance-after-rounded-purchase",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Round half up to a multiple of 10 with integer division"
+}
