@@ -1,0 +1,8 @@
+{
+  "id": 4126,
+  "title": "Count Valid K-Distance Strings",
+  "slug": "count-valid-k-distance-strings",
+  "difficulty": "Medium",
+  "tags": ["Math", "Combinatorics"],
+  "technique": "Product rule: 26^k * 25^(n-k) with fast power"
+}

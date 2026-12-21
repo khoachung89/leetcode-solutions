@@ -1,0 +1,8 @@
+{
+  "id": 4131,
+  "title": "Decrypt the Message",
+  "slug": "decrypt-the-message",
+  "difficulty": "Medium",
+  "tags": ["String"],
+  "technique": "Split tokens, shift letters back by key mod 26"
+}

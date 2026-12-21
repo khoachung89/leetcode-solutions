@@ -1,0 +1,11 @@
+{
+  "function": "countValidStrings",
+  "cases": [
+    {"input": [3, 1], "output": 16250},
+    {"input": [3, 2], "output": 16900},
+    {"input": [2, 1], "output": 650},
+    {"input": [100000, 1], "output": 888929126},
+    {"input": [100000, 99999], "output": 32975285},
+    {"input": [100000, 50000], "output": 166902694}
+  ]
+}

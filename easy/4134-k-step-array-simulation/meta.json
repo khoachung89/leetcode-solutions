@@ -1,0 +1,8 @@
+{
+  "id": 4134,
+  "title": "K-Step Array Simulation",
+  "slug": "k-step-array-simulation",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation"],
+  "technique": "Step-by-step simulation with a fresh copy per step"
+}
