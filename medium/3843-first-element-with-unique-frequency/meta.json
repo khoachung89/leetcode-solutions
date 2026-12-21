@@ -1,0 +1,8 @@
+{
+  "id": 3843,
+  "title": "First Element with Unique Frequency",
+  "slug": "first-element-with-unique-frequency",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Frequency of frequencies"
+}

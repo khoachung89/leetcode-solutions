@@ -1,0 +1,12 @@
+{
+  "function": "minDistinctFreqPair",
+  "cases": [
+    {"input": [[1, 1, 2, 2, 3, 4]], "output": [1, 3]},
+    {"input": [[1, 5]], "output": [-1, -1]},
+    {"input": [[7]], "output": [-1, -1]},
+    {"input": [[2, 2, 1, 1]], "output": [-1, -1]},
+    {"input": [[3, 1, 2]], "output": [-1, -1]},
+    {"input": [[5, 5, 5, 3, 4, 4]], "output": [3, 4]},
+    {"input": [[100, 1, 100]], "output": [1, 100]}
+  ]
+}

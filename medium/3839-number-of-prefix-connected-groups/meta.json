@@ -1,0 +1,8 @@
+{
+  "id": 3839,
+  "title": "Number of Prefix Connected Groups",
+  "slug": "number-of-prefix-connected-groups",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "String", "Counting"],
+  "technique": "Hash map counting of length-k prefixes"
+}

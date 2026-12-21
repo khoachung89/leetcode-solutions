@@ -1,0 +1,15 @@
+{
+  "function": "isDigitorialPermutation",
+  "cases": [
+    {"input": [145], "output": true},
+    {"input": [10], "output": false},
+    {"input": [1], "output": true},
+    {"input": [2], "output": true},
+    {"input": [3], "output": false},
+    {"input": [40585], "output": true},
+    {"input": [58504], "output": true},
+    {"input": [514], "output": true},
+    {"input": [1000000000], "output": false},
+    {"input": [999999999], "output": false}
+  ]
+}

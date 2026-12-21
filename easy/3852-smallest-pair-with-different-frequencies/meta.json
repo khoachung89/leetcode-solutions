@@ -1,0 +1,8 @@
+{
+  "id": 3852,
+  "title": "Smallest Pair With Different Frequencies",
+  "slug": "smallest-pair-with-different-frequencies",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Counting"],
+  "technique": "Frequency count and sorted scan"
+}

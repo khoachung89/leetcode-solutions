@@ -1,0 +1,8 @@
+{
+  "id": 3840,
+  "title": "House Robber V",
+  "slug": "house-robber-v",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Take/skip DP with a color check"
+}
