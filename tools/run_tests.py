@@ -287,6 +287,18 @@ these objects instead of a plain value; a dict with exactly one of these keys, p
       ["goodSubset", grid]         a non-empty strictly increasing list of row indexes whose column sums
                                    are each at most floor(size / 2); [] exactly when none exists (for at
                                    most 5 columns: no all-zero row and no two rows with AND 0) (2732)
+      ["unequalGroups", words, groups]  a subsequence of the distinct words (original order) whose
+                                   neighbours have different groups, as long as possible: the number
+                                   of runs of equal neighbouring groups (2900)
+      ["hammingGroups", words, groups]  a subsequence of the distinct words (original order) whose
+                                   neighbours have equal length, Hamming distance 1 and different
+                                   groups, as long as possible (the validator's O(n^2) DP) (2901)
+      ["indexValueGap", nums, indexDifference, valueDifference]  a pair [i, j] with |i - j| >=
+                                   indexDifference and |nums[i] - nums[j]| >= valueDifference; [-1, -1]
+                                   exactly when none exists (decided with a running min / max) (2903, 2905)
+      ["tripleGroups", nums, k]    groups of 3 that together hold exactly the multiset nums, each with
+                                   max - min <= k, in any order; [] exactly when none exists (decided by
+                                   the sorted greedy, which is exact) (2966)
   Distribution checks fail when a value outside the support appears, or when a value's (or cell's) count
   is more than "sigmas" (default 7) standard deviations from n * p. "sigmas": 0 demands the exact count
   n * p: a $sample of as many calls as there are values must then hit every value exactly once (all
@@ -2225,6 +2237,139 @@ def _v_good_subset(got, params, sigmas):
     return None
 
 
+def _word_indices(got, words):
+    """Indexes of the words of got in words (distinct strings), strictly increasing; (indexes, None)
+    or (None, reason)."""
+    if len(set(words)) != len(words):
+        raise ValueError("words must be distinct strings")
+    if not (isinstance(got, list) and all(isinstance(w, str) for w in got)):
+        return None, f"got {_short(got)}, want a list of strings"
+    pos = {w: i for i, w in enumerate(words)}
+    idx = []
+    for w in got:
+        if w not in pos:
+            return None, f"got {_short(got)}: {w!r} is not one of the words"
+        if idx and pos[w] <= idx[-1]:
+            return None, (f"got {_short(got)}: {w!r} (index {pos[w]}) does not come after "
+                          f"{words[idx[-1]]!r} (index {idx[-1]}), so this is not a subsequence")
+        idx.append(pos[w])
+    return idx, None
+
+
+def _v_unequal_groups(got, params, sigmas):
+    """[words, groups]: a subsequence of the distinct words (original order) in which every two
+    neighbours have different groups, as long as possible: the number of runs of equal neighbouring
+    groups, since one word per run is the best any subsequence can do (2900)."""
+    words, groups = params
+    if len(words) != len(groups):
+        raise ValueError("words and groups must have the same length")
+    idx, why = _word_indices(got, words)
+    if why:
+        return why
+    for a, b in zip(idx, idx[1:]):
+        if groups[a] == groups[b]:
+            return f"got {_short(got)}: {words[a]!r} and {words[b]!r} are neighbours but both in group {groups[a]}"
+    best = sum(1 for i in range(len(groups)) if i == 0 or groups[i] != groups[i - 1])
+    if len(idx) != best:
+        return f"got {_short(got)}: {len(idx)} words, but the longest such subsequence has {best}"
+    return None
+
+
+def _hamming_one(a, b):
+    return len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
+
+
+def _v_hamming_groups(got, params, sigmas):
+    """[words, groups]: a subsequence of the distinct words (original order) in which every two
+    neighbours have equal length, Hamming distance exactly 1 and different groups, as long as
+    possible; the maximum comes from an O(n^2) DP over the last word taken (2901)."""
+    words, groups = params
+    if len(words) != len(groups):
+        raise ValueError("words and groups must have the same length")
+    idx, why = _word_indices(got, words)
+    if why:
+        return why
+    for a, b in zip(idx, idx[1:]):
+        if groups[a] == groups[b]:
+            return f"got {_short(got)}: {words[a]!r} and {words[b]!r} are neighbours but both in group {groups[a]}"
+        if not _hamming_one(words[a], words[b]):
+            return (f"got {_short(got)}: neighbours {words[a]!r} and {words[b]!r} do not have equal length "
+                    f"and Hamming distance 1")
+    n = len(words)
+    dp = [1] * n
+    for i in range(n):
+        for j in range(i):
+            if groups[i] != groups[j] and dp[j] + 1 > dp[i] and _hamming_one(words[i], words[j]):
+                dp[i] = dp[j] + 1
+    best = max(dp, default=0)
+    if len(idx) != best:
+        return f"got {_short(got)}: {len(idx)} words, but the longest such subsequence has {best}"
+    return None
+
+
+def _v_index_value_gap(got, params, sigmas):
+    """[nums, indexDifference, valueDifference]: a pair [i, j] of indexes with |i - j| >=
+    indexDifference and |nums[i] - nums[j]| >= valueDifference; [-1, -1] exactly when no such pair
+    exists, which the validator decides in O(n) with the running min and max of nums[0..j - d]
+    (2903, 2905)."""
+    nums, d, v = params
+    why = _int_list(got, "a pair [i, j] of integers")
+    if why or len(got) != 2:
+        return why or f"got {_short(got)}, want a pair [i, j]"
+    exists = False
+    lo = hi = None
+    for j in range(d, len(nums)):
+        x = nums[j - d]
+        lo = x if lo is None else min(lo, x)
+        hi = x if hi is None else max(hi, x)
+        if abs(nums[j] - lo) >= v or abs(nums[j] - hi) >= v:
+            exists = True
+            break
+    if got == [-1, -1]:
+        return None if not exists else "got [-1, -1], but a valid pair of indexes exists"
+    if not exists:
+        return f"got {_short(got)}, want [-1, -1]: no pair of indexes meets both differences"
+    i, j = got
+    n = len(nums)
+    if not (0 <= i < n and 0 <= j < n):
+        return f"got {_short(got)}: indexes must be in 0..{n - 1}"
+    if abs(i - j) < d:
+        return f"got {_short(got)}: |i - j| = {abs(i - j)}, less than indexDifference {d}"
+    if abs(nums[i] - nums[j]) < v:
+        return (f"got {_short(got)}: |nums[i] - nums[j]| = |{nums[i]} - {nums[j]}| = "
+                f"{abs(nums[i] - nums[j])}, less than valueDifference {v}")
+    return None
+
+
+def _v_triple_groups(got, params, sigmas):
+    """[nums, k]: a list of groups of 3 integers that together hold exactly the multiset nums, every
+    group's max - min at most k (groups and their inner order free); [] exactly when no such
+    division exists, which the sorted greedy (consecutive triples of the sorted values) decides
+    exactly (2966)."""
+    nums, k = params
+    if len(nums) % 3:
+        raise ValueError("len(nums) must be a multiple of 3")
+    s = sorted(nums)
+    exists = all(s[i + 2] - s[i] <= k for i in range(0, len(s), 3))
+    if not (isinstance(got, list) and all(_int_list(g) is None for g in got)):
+        return f"got {_short(got)}, want a list of groups of integers"
+    if got == [] and nums:
+        return None if not exists else "got [], but a division into groups of 3 exists"
+    if not exists:
+        return f"got {_short(got)}, want []: the sorted triples already break the limit k = {k}"
+    from collections import Counter
+    for g in got:
+        if len(g) != 3:
+            return f"got {_short(got)}: group {_short(g)} does not hold exactly 3 values"
+        if max(g) - min(g) > k:
+            return f"got {_short(got)}: group {_short(g)} spans {max(g) - min(g)}, more than k = {k}"
+    have, want = Counter(x for g in got for x in g), Counter(nums)
+    if have != want:
+        x = min(y for y in set(have) | set(want) if have[y] != want[y])
+        return f"got {_short(got)}: the groups hold {x} {have[x]} time(s), but nums holds it {want[x]} time(s)"
+    return None
+
+
 VALIDATORS = {  # name -> (function, number of params)
     "deBruijn": (_v_de_bruijn, 2),
     "noAdjacentEqual": (_v_no_adjacent_equal, 1),
@@ -2276,6 +2421,10 @@ VALIDATORS = {  # name -> (function, number of params)
     "distinctRows": (_v_distinct_rows, 1),
     "modifiedEdges": (_v_modified_edges, 5),
     "goodSubset": (_v_good_subset, 1),
+    "unequalGroups": (_v_unequal_groups, 2),
+    "hammingGroups": (_v_hamming_groups, 2),
+    "indexValueGap": (_v_index_value_gap, 3),
+    "tripleGroups": (_v_triple_groups, 2),
 }
 
 

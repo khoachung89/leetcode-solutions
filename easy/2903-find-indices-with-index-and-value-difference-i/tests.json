@@ -1,0 +1,14 @@
+{
+  "function": "findIndices",
+  "cases": [
+    {"input": [[5, 1, 4, 1], 2, 4], "output": {"$check": ["indexValueGap", [5, 1, 4, 1], 2, 4]}},
+    {"input": [[2, 1], 0, 0], "output": {"$check": ["indexValueGap", [2, 1], 0, 0]}},
+    {"input": [[1, 2, 3], 2, 4], "output": {"$check": ["indexValueGap", [1, 2, 3], 2, 4]}},
+    {"input": [[7], 0, 0], "output": {"$check": ["indexValueGap", [7], 0, 0]}},
+    {"input": [[7], 0, 1], "output": {"$check": ["indexValueGap", [7], 0, 1]}},
+    {"input": [[3, 3, 3, 3], 1, 1], "output": {"$check": ["indexValueGap", [3, 3, 3, 3], 1, 1]}},
+    {"input": [[1, 10, 1, 10, 1], 3, 9], "output": {"$check": ["indexValueGap", [1, 10, 1, 10, 1], 3, 9]}},
+    {"input": [[0, 1000000000, 5], 1, 1000000000], "output": {"$check": ["indexValueGap", [0, 1000000000, 5], 1, 1000000000]}},
+    {"input": [[4, 9, 2, 8, 1], 4, 3], "output": {"$check": ["indexValueGap", [4, 9, 2, 8, 1], 4, 3]}}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 2901,
+  "title": "Longest Unequal Adjacent Groups Subsequence II",
+  "slug": "longest-unequal-adjacent-groups-subsequence-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "String", "Dynamic Programming"],
+  "technique": "LIS-style DP with parent pointers"
+}

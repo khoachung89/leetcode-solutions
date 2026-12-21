@@ -1,0 +1,8 @@
+{
+  "id": 2900,
+  "title": "Longest Unequal Adjacent Groups Subsequence I",
+  "slug": "longest-unequal-adjacent-groups-subsequence-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "String", "Dynamic Programming", "Greedy"],
+  "technique": "Greedy: one word per run of equal groups"
+}

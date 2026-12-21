@@ -1,0 +1,13 @@
+{
+  "function": "getWordsInLongestSubsequence",
+  "cases": [
+    {"input": [["bab", "dab", "cab"], [1, 2, 2]], "output": {"$check": ["hammingGroups", ["bab", "dab", "cab"], [1, 2, 2]]}},
+    {"input": [["a", "b", "c", "d"], [1, 2, 3, 4]], "output": {"$check": ["hammingGroups", ["a", "b", "c", "d"], [1, 2, 3, 4]]}},
+    {"input": [["abc"], [7]], "output": {"$check": ["hammingGroups", ["abc"], [7]]}},
+    {"input": [["ab", "cd", "ef"], [1, 2, 3]], "output": {"$check": ["hammingGroups", ["ab", "cd", "ef"], [1, 2, 3]]}},
+    {"input": [["aa", "ab", "bb", "ba"], [1, 1, 1, 1]], "output": {"$check": ["hammingGroups", ["aa", "ab", "bb", "ba"], [1, 1, 1, 1]]}},
+    {"input": [["abc", "abd", "xbd", "xyd", "xyz"], [1, 2, 1, 2, 1]], "output": {"$check": ["hammingGroups", ["abc", "abd", "xbd", "xyd", "xyz"], [1, 2, 1, 2, 1]]}},
+    {"input": [["ca", "cb", "bcd", "bb", "ddc"], [2, 4, 2, 3, 1]], "output": {"$check": ["hammingGroups", ["ca", "cb", "bcd", "bb", "ddc"], [2, 4, 2, 3, 1]]}},
+    {"input": [["aaa", "aab", "ab", "aac", "bab"], [1, 2, 3, 1, 2]], "output": {"$check": ["hammingGroups", ["aaa", "aab", "ab", "aac", "bab"], [1, 2, 3, 1, 2]]}}
+  ]
+}

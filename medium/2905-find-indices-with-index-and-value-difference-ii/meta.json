@@ -1,0 +1,8 @@
+{
+  "id": 2905,
+  "title": "Find Indices With Index and Value Difference II",
+  "slug": "find-indices-with-index-and-value-difference-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Two Pointers"],
+  "technique": "Sliding gap with running min/max index"
+}

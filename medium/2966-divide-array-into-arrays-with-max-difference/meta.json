@@ -1,0 +1,8 @@
+{
+  "id": 2966,
+  "title": "Divide Array Into Arrays With Max Difference",
+  "slug": "divide-array-into-arrays-with-max-difference",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort, then cut into consecutive triples"
+}
