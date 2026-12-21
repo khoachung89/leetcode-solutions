@@ -1,0 +1,8 @@
+{
+  "id": 3974,
+  "title": "Maximum Total Sum of K Selected Elements",
+  "slug": "maximum-total-sum-of-k-selected-elements",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Sort and pair largest values with largest multipliers"
+}

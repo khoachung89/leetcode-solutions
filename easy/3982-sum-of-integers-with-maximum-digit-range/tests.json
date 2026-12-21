@@ -1,0 +1,11 @@
+{
+  "function": "maxDigitRange",
+  "cases": [
+    {"input": [[5724, 111, 350]], "output": 6074},
+    {"input": [[90, 900]], "output": 990},
+    {"input": [[11]], "output": 11},
+    {"input": [[22, 33, 44]], "output": 99},
+    {"input": [[100000, 99999, 12]], "output": 100012},
+    {"input": [[19, 91, 55, 10]], "output": 110}
+  ]
+}

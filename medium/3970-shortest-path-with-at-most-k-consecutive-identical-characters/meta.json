@@ -1,0 +1,8 @@
+{
+  "id": 3970,
+  "title": "Shortest Path With At Most K Consecutive Identical Characters",
+  "slug": "shortest-path-with-at-most-k-consecutive-identical-characters",
+  "difficulty": "Medium",
+  "tags": ["String", "Graph Theory", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Dijkstra on (node, current run length) states"
+}

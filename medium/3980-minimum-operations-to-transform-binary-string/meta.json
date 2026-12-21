@@ -1,0 +1,8 @@
+{
+  "id": 3980,
+  "title": "Minimum Operations to Transform Binary String",
+  "slug": "minimum-operations-to-transform-binary-string",
+  "difficulty": "Medium",
+  "tags": ["String", "Dynamic Programming", "Greedy"],
+  "technique": "Cost formula 3·pairs + Δones, greedy interval cover"
+}

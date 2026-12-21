@@ -1,0 +1,8 @@
+{
+  "id": 3968,
+  "title": "Maximum Manhattan Distance After All Moves",
+  "slug": "maximum-manhattan-distance-after-all-moves",
+  "difficulty": "Medium",
+  "tags": ["Math", "String", "Counting"],
+  "technique": "Count moves; every wildcard adds one unit"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3975,
+  "title": "Filter Occupied Intervals",
+  "slug": "filter-occupied-intervals",
+  "difficulty": "Medium",
+  "tags": ["Array", "Sorting"],
+  "technique": "Sort and merge intervals, then cut out one window"
+}

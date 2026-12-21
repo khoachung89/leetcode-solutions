@@ -1,0 +1,14 @@
+{
+  "function": "interleaveCharacters",
+  "cases": [
+    {"input": ["abc", "bac", "abc"], "output": 5},
+    {"input": ["cd", "cd", "ccd"], "output": 4},
+    {"input": ["xy", "xy", "xyxy"], "output": 2},
+    {"input": ["ab", "cde", "ace"], "output": 1},
+    {"input": ["a", "a", "a"], "output": 0},
+    {"input": ["a", "b", "ab"], "output": 1},
+    {"input": ["abc", "def", "z"], "output": 0},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "output": 620882783},
+    {"input": ["abababababababababababababababababababababababababababababababababababababababababababababababababab", "babababababababababababababababababababababababababababababababababababababababababababababababababa", "abababababababababababababababababababab"], "output": 945025067}
+  ]
+}

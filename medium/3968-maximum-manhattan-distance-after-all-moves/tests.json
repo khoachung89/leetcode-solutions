@@ -1,0 +1,11 @@
+{
+  "function": "maxDistance",
+  "cases": [
+    {"input": ["L_D_"], "output": 4},
+    {"input": ["U_R"], "output": 3},
+    {"input": ["_"], "output": 1},
+    {"input": ["UDLR"], "output": 0},
+    {"input": ["UUDD__"], "output": 2},
+    {"input": ["RRRL_U"], "output": 4}
+  ]
+}

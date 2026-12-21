@@ -1,0 +1,8 @@
+{
+  "id": 3969,
+  "title": "Valid Subarrays With Matching Sum Digits I",
+  "slug": "valid-subarrays-with-matching-sum-digits-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Sliding Window", "Enumeration", "Prefix Sum"],
+  "technique": "Enumerate all subarrays with running sums"
+}
