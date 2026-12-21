@@ -1,0 +1,8 @@
+{
+  "id": 3069,
+  "title": "Distribute Elements Into Two Arrays I",
+  "slug": "distribute-elements-into-two-arrays-i",
+  "difficulty": "Easy",
+  "tags": ["Array", "Two Pointers", "Simulation"],
+  "technique": "Direct simulation"
+}

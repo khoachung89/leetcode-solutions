@@ -1,0 +1,8 @@
+{
+  "id": 3068,
+  "title": "Find the Maximum Sum of Node Values",
+  "slug": "find-the-maximum-sum-of-node-values",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Bit Manipulation", "Tree", "Sorting"],
+  "technique": "Greedy XOR with parity fix-up"
+}

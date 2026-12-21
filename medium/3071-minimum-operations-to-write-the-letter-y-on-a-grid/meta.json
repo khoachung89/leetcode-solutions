@@ -1,0 +1,8 @@
+{
+  "id": 3071,
+  "title": "Minimum Operations to Write the Letter Y on a Grid",
+  "slug": "minimum-operations-to-write-the-letter-y-on-a-grid",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Matrix", "Counting"],
+  "technique": "Count values on and off the Y, try every color pair"
+}

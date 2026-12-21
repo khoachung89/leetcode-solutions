@@ -1,0 +1,8 @@
+{
+  "id": 3074,
+  "title": "Apple Redistribution into Boxes",
+  "slug": "apple-redistribution-into-boxes",
+  "difficulty": "Easy",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy: largest boxes first"
+}

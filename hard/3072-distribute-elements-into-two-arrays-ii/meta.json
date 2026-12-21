@@ -1,0 +1,8 @@
+{
+  "id": 3072,
+  "title": "Distribute Elements Into Two Arrays II",
+  "slug": "distribute-elements-into-two-arrays-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Indexed Tree", "Segment Tree", "Simulation"],
+  "technique": "Simulation with Fenwick trees over compressed values"
+}
