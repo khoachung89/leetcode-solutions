@@ -1,0 +1,8 @@
+{
+  "id": 3738,
+  "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+  "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Prefix/suffix run lengths around one replaced cell"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3743,
+  "title": "Maximize Cyclic Partition Score",
+  "slug": "maximize-cyclic-partition-score",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Rotate at the minimum + k-transaction DP"
+}

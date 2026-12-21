@@ -1,0 +1,8 @@
+{
+  "id": 3736,
+  "title": "Minimum Moves to Equal Array Elements III",
+  "slug": "minimum-moves-to-equal-array-elements-iii",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math"],
+  "technique": "Sum of gaps to the maximum"
+}
