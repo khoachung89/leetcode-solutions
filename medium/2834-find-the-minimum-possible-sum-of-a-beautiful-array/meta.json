@@ -1,0 +1,8 @@
+{
+  "id": 2834,
+  "title": "Find the Minimum Possible Sum of a Beautiful Array",
+  "slug": "find-the-minimum-possible-sum-of-a-beautiful-array",
+  "difficulty": "Medium",
+  "tags": ["Math", "Greedy"],
+  "technique": "Greedy smallest values, closed-form sum modulo 1e9+7"
+}

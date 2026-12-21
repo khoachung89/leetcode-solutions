@@ -1,0 +1,12 @@
+{
+  "function": "furthestDistanceFromOrigin",
+  "cases": [
+    {"input": ["L_RL__R"], "output": 3},
+    {"input": ["_R__LL_"], "output": 5},
+    {"input": ["_______"], "output": 7},
+    {"input": ["L"], "output": 1},
+    {"input": ["LR"], "output": 0},
+    {"input": ["RRR_"], "output": 4},
+    {"input": ["LLRRRL_"], "output": 1}
+  ]
+}

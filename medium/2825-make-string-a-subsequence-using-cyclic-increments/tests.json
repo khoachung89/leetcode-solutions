@@ -1,0 +1,13 @@
+{
+  "function": "canMakeSubsequence",
+  "cases": [
+    {"input": ["abc", "ad"], "output": true},
+    {"input": ["zc", "ad"], "output": true},
+    {"input": ["ab", "d"], "output": false},
+    {"input": ["a", "a"], "output": true},
+    {"input": ["z", "a"], "output": true},
+    {"input": ["a", "z"], "output": false},
+    {"input": ["ab", "abc"], "output": false},
+    {"input": ["xyz", "yza"], "output": true}
+  ]
+}

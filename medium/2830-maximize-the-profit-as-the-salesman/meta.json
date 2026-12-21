@@ -1,0 +1,8 @@
+{
+  "id": 2830,
+  "title": "Maximize the Profit as the Salesman",
+  "slug": "maximize-the-profit-as-the-salesman",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Binary Search", "Dynamic Programming", "Sorting"],
+  "technique": "Weighted interval scheduling DP, offers grouped by end"
+}

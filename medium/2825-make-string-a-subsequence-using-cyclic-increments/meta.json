@@ -1,0 +1,8 @@
+{
+  "id": 2825,
+  "title": "Make String a Subsequence Using Cyclic Increments",
+  "slug": "make-string-a-subsequence-using-cyclic-increments",
+  "difficulty": "Medium",
+  "tags": ["Two Pointers", "String"],
+  "technique": "Greedy two-pointer subsequence matching"
+}

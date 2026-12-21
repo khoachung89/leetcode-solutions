@@ -1,0 +1,8 @@
+{
+  "id": 2835,
+  "title": "Minimum Operations to Form Subsequence With Target Sum",
+  "slug": "minimum-operations-to-form-subsequence-with-target-sum",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Bit Manipulation"],
+  "technique": "Greedy over target bits from low to high, carrying spare powers up"
+}
