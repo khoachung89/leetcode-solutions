@@ -1,0 +1,8 @@
+{
+  "id": 3019,
+  "title": "Number of Changing Keys",
+  "slug": "number-of-changing-keys",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Compare case-folded neighbours"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "minimumPushes",
+  "cases": [
+    {"input": ["abcde"], "output": 5},
+    {"input": ["xyzxyzxyzxyz"], "output": 12},
+    {"input": ["aabbccddeeffgghhiiiiii"], "output": 24},
+    {"input": ["a"], "output": 1},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": 56},
+    {"input": ["zzzzzzzzzz"], "output": 10},
+    {"input": ["wjbnchtmjoskdtueqoefpbiphcyhrfbeufxudifzcmoiwybkhsopknsvsxaljwtxcgfmbdyutcpbpywwdpfsxtlnrememwmgkcfbdugspermtkepmcvahbmrnbljpyednqdsttjkkbgccirfbdqjfeepowpwhhbyvlqnasntolcsefbgzmbbyflmzbsdynqyjahlyflbgvadazczmkpgkbtzrwnaxfoanamfcvhyzpjeeffeqbkiumhstmdeahklrgadxvjxmoseqggqpsvtarwvpggkjhhznxnkoevbgtqf"], "output": 568},
+    {"input": ["abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzaaaa"], "output": 172}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3028,
+  "title": "Ant on the Boundary",
+  "slug": "ant-on-the-boundary",
+  "difficulty": "Easy",
+  "tags": ["Array", "Simulation", "Prefix Sum"],
+  "technique": "Running prefix sum, count zeros"
+}

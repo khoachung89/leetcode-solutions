@@ -1,0 +1,8 @@
+{
+  "id": 3024,
+  "title": "Type of Triangle",
+  "slug": "type-of-triangle",
+  "difficulty": "Easy",
+  "tags": ["Array", "Math", "Sorting", "Polygons"],
+  "technique": "Sort the sides, triangle inequality, compare equal sides"
+}

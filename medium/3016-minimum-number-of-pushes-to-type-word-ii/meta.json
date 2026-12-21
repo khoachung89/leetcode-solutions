@@ -1,0 +1,8 @@
+{
+  "id": 3016,
+  "title": "Minimum Number of Pushes to Type Word II",
+  "slug": "minimum-number-of-pushes-to-type-word-ii",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Greedy", "Sorting", "Counting"],
+  "technique": "Greedy: most frequent letters get the cheapest key slots"
+}

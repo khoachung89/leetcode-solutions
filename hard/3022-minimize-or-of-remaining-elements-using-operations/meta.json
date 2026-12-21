@@ -1,0 +1,8 @@
+{
+  "id": 3022,
+  "title": "Minimize OR of Remaining Elements Using Operations",
+  "slug": "minimize-or-of-remaining-elements-using-operations",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Bit Manipulation"],
+  "technique": "Bit-by-bit greedy from the top bit with a greedy grouping check"
+}

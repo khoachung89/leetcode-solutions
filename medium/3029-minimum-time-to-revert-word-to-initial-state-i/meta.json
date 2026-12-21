@@ -1,0 +1,8 @@
+{
+  "id": 3029,
+  "title": "Minimum Time to Revert Word to Initial State I",
+  "slug": "minimum-time-to-revert-word-to-initial-state-i",
+  "difficulty": "Medium",
+  "tags": ["String", "Rolling Hash", "String Matching", "Hash Function"],
+  "technique": "Try each shift: is the suffix at t*k a prefix of the word?"
+}

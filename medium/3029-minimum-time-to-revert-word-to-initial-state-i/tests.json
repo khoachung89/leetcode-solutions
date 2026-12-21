@@ -1,0 +1,14 @@
+{
+  "function": "minimumTimeToInitialState",
+  "cases": [
+    {"input": ["abacaba", 3], "output": 2},
+    {"input": ["abacaba", 4], "output": 1},
+    {"input": ["abcbabcd", 2], "output": 4},
+    {"input": ["a", 1], "output": 1},
+    {"input": ["aaaa", 1], "output": 1},
+    {"input": ["abcd", 1], "output": 4},
+    {"input": ["abcd", 4], "output": 1},
+    {"input": ["ababab", 2], "output": 1},
+    {"input": ["abcabcab", 3], "output": 1}
+  ]
+}

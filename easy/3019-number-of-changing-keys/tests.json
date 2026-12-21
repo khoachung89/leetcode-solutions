@@ -1,0 +1,12 @@
+{
+  "function": "countKeyChanges",
+  "cases": [
+    {"input": ["aAbBcC"], "output": 2},
+    {"input": ["AaAaAaaA"], "output": 0},
+    {"input": ["a"], "output": 0},
+    {"input": ["ab"], "output": 1},
+    {"input": ["Zz"], "output": 0},
+    {"input": ["abcABC"], "output": 5},
+    {"input": ["aaBBccDDee"], "output": 4}
+  ]
+}

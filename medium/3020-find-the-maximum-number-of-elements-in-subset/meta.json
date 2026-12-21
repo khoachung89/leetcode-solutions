@@ -1,0 +1,8 @@
+{
+  "id": 3020,
+  "title": "Find the Maximum Number of Elements in Subset",
+  "slug": "find-the-maximum-number-of-elements-in-subset",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Enumeration"],
+  "technique": "Count values, climb the chain of squares from each start"
+}
