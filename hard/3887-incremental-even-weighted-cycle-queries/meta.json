@@ -1,0 +1,8 @@
+{
+  "id": 3887,
+  "title": "Incremental Even-Weighted Cycle Queries",
+  "slug": "incremental-even-weighted-cycle-queries",
+  "difficulty": "Hard",
+  "tags": ["Union-Find", "Graph Theory"],
+  "technique": "Union-Find with parity"
+}

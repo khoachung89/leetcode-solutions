@@ -1,0 +1,16 @@
+{
+  "function": "mirrorFrequency",
+  "cases": [
+    {"input": ["ab1z9"], "output": 3},
+    {"input": ["4m7n"], "output": 2},
+    {"input": ["byby"], "output": 0},
+    {"input": ["a"], "output": 1},
+    {"input": ["0"], "output": 1},
+    {"input": ["aaaz"], "output": 2},
+    {"input": ["mnmn"], "output": 0},
+    {"input": ["az09az09"], "output": 0},
+    {"input": ["abcdefghijklmnopqrstuvwxyz0123456789"], "output": 0},
+    {"input": ["555554"], "output": 4},
+    {"input": ["zzzz9999"], "output": 8}
+  ]
+}

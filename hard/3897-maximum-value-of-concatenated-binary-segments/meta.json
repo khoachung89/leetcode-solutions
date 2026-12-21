@@ -1,0 +1,8 @@
+{
+  "id": 3897,
+  "title": "Maximum Value of Concatenated Binary Segments",
+  "slug": "maximum-value-of-concatenated-binary-segments",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Sorting"],
+  "technique": "Greedy ordering of segments"
+}

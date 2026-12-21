@@ -1,0 +1,8 @@
+{
+  "id": 3899,
+  "title": "Angles of a Triangle",
+  "slug": "angles-of-a-triangle",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Geometry"],
+  "technique": "Law of cosines"
+}

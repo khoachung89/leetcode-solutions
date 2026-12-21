@@ -1,0 +1,8 @@
+{
+  "id": 3891,
+  "title": "Minimum Increase to Maximize Special Indices",
+  "slug": "minimum-increase-to-maximize-special-indices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Greedy", "Prefix Sum"],
+  "technique": "Parity pattern with prefix and suffix sums"
+}

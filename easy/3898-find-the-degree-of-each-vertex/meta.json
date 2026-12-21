@@ -1,0 +1,8 @@
+{
+  "id": 3898,
+  "title": "Find the Degree of Each Vertex",
+  "slug": "find-the-degree-of-each-vertex",
+  "difficulty": "Easy",
+  "tags": ["Array", "Graph Theory", "Matrix"],
+  "technique": "Row sums of the adjacency matrix"
+}

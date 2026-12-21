@@ -1,0 +1,14 @@
+{
+  "function": "trafficSignal",
+  "cases": [
+    {"input": [60], "output": "Red"},
+    {"input": [5], "output": "Invalid"},
+    {"input": [0], "output": "Green"},
+    {"input": [30], "output": "Orange"},
+    {"input": [31], "output": "Red"},
+    {"input": [90], "output": "Red"},
+    {"input": [91], "output": "Invalid"},
+    {"input": [29], "output": "Invalid"},
+    {"input": [1000], "output": "Invalid"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3889,
+  "title": "Mirror Frequency Distance",
+  "slug": "mirror-frequency-distance",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Frequency counting over mirror pairs"
+}

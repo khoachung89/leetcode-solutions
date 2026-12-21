@@ -1,0 +1,8 @@
+{
+  "id": 3895,
+  "title": "Count Digit Appearances",
+  "slug": "count-digit-appearances",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math"],
+  "technique": "Digit extraction"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3901,
+  "title": "Good Subsequence Queries",
+  "slug": "good-subsequence-queries",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Segment Tree", "Number Theory"],
+  "technique": "GCD segment tree with a small-n brute force"
+}
