@@ -1,0 +1,10 @@
+export function resultsArray(nums: number[], k: number): number[] {
+  // run = length of the run of +1 steps that ends at index i
+  const res: number[] = [];
+  let run = 0;
+  for (let i = 0; i < nums.length; i++) {
+    run = i > 0 && nums[i] === nums[i - 1] + 1 ? run + 1 : 1;
+    if (i >= k - 1) res.push(run >= k ? nums[i] : -1);
+  }
+  return res;
+}

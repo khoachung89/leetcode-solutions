@@ -1,0 +1,8 @@
+{
+  "id": 3270,
+  "title": "Find the Key of the Numbers",
+  "slug": "find-the-key-of-the-numbers",
+  "difficulty": "Easy",
+  "tags": ["Math"],
+  "technique": "Digit-by-digit minimum with % 10 and / 10"
+}
