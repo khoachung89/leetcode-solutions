@@ -1,0 +1,11 @@
+{
+  "function": "maxDifference",
+  "cases": [
+    {"input": ["aaaaabbc"], "output": 3},
+    {"input": ["abcabcab"], "output": 1},
+    {"input": ["aab"], "output": -1},
+    {"input": ["zzzzzyy"], "output": 3},
+    {"input": ["abbbbcc"], "output": -1},
+    {"input": ["aaabbbbccccdd"], "output": 1}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3443,
+  "title": "Maximum Manhattan Distance After K Changes",
+  "slug": "maximum-manhattan-distance-after-k-changes",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "Math", "String", "Counting"],
+  "technique": "Prefix counts with a greedy bound"
+}

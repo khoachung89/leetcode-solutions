@@ -1,0 +1,8 @@
+{
+  "id": 3438,
+  "title": "Find Valid Pair of Adjacent Digits in String",
+  "slug": "find-valid-pair-of-adjacent-digits-in-string",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Frequency count, then scan adjacent pairs"
+}

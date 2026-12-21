@@ -1,0 +1,8 @@
+{
+  "id": 3440,
+  "title": "Reschedule Meetings for Maximum Free Time II",
+  "slug": "reschedule-meetings-for-maximum-free-time-ii",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy", "Enumeration"],
+  "technique": "Prefix and suffix maximum of gaps"
+}

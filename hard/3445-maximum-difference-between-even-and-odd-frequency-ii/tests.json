@@ -1,0 +1,13 @@
+{
+  "function": "maxDifference",
+  "cases": [
+    {"input": ["12233", 4], "output": -1},
+    {"input": ["1122211", 3], "output": 1},
+    {"input": ["110", 3], "output": -1},
+    {"input": ["001112", 4], "output": 1},
+    {"input": ["01110", 2], "output": 1},
+    {"input": ["4403201342", 5], "output": 1},
+    {"input": ["0123401234000", 1], "output": 3},
+    {"input": ["2222111", 7], "output": -1}
+  ]
+}

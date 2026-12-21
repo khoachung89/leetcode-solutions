@@ -1,0 +1,14 @@
+{
+  "function": "findValidPair",
+  "cases": [
+    {"input": ["2523533"], "output": "23"},
+    {"input": ["221"], "output": "21"},
+    {"input": ["22"], "output": ""},
+    {"input": ["1"], "output": ""},
+    {"input": ["12"], "output": ""},
+    {"input": ["122"], "output": "12"},
+    {"input": ["333122"], "output": "31"},
+    {"input": ["4444"], "output": ""},
+    {"input": ["99999999912"], "output": "91"}
+  ]
+}

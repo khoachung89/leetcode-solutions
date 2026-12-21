@@ -1,0 +1,8 @@
+{
+  "id": 3447,
+  "title": "Assign Elements to Groups with Constraints",
+  "slug": "assign-elements-to-groups-with-constraints",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table"],
+  "technique": "Sieve over multiples"
+}

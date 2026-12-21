@@ -1,0 +1,8 @@
+{
+  "id": 3448,
+  "title": "Count Substrings Divisible By Last Digit",
+  "slug": "count-substrings-divisible-by-last-digit",
+  "difficulty": "Hard",
+  "tags": ["String", "Dynamic Programming"],
+  "technique": "DP on remainders for each divisor"
+}

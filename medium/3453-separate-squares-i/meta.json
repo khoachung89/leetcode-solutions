@@ -1,0 +1,8 @@
+{
+  "id": 3453,
+  "title": "Separate Squares I",
+  "slug": "separate-squares-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Binary Search"],
+  "technique": "Sweep line over y with exact area"
+}
