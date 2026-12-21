@@ -1,0 +1,8 @@
+{
+  "id": 4037,
+  "title": "Maximum Valid Split Positions II",
+  "slug": "maximum-valid-split-positions-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Math", "Enumeration", "Number Theory"],
+  "technique": "Prefix/suffix gcd with binary search on a sparse table"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 4033,
+  "title": "Valid K-Unique Subarrays I",
+  "slug": "valid-k-unique-subarrays-i",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Bit Manipulation", "Binary Indexed Tree", "Segment Tree", "Sliding Window", "Hash Function", "Prefix Sum"],
+  "technique": "Offline BIT distinct count plus XOR-hash parity check"
+}

@@ -1,0 +1,11 @@
+{
+  "function": "largestString",
+  "cases": [
+    {"input": [[2, 5, 7]], "output": ["b", "ca", "cba"]},
+    {"input": [[3, 9, 1]], "output": ["ba", "da", "a"]},
+    {"input": [[1, 4, 6]], "output": ["a", "c", "cb"]},
+    {"input": [[33554432]], "output": ["z"]},
+    {"input": [[100000000]], "output": ["zzyxwvusqponi"]},
+    {"input": [[67108865, 33554431]], "output": ["zza", "yxwvutsrqponmlkjihgfedcba"]}
+  ]
+}

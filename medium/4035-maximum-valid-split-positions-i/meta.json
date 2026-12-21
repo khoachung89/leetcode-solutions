@@ -1,0 +1,8 @@
+{
+  "id": 4035,
+  "title": "Maximum Valid Split Positions I",
+  "slug": "maximum-valid-split-positions-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Math", "Enumeration", "Number Theory"],
+  "technique": "Try every removal with prefix and suffix gcd"
+}

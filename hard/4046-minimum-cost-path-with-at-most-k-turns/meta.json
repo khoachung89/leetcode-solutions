@@ -1,0 +1,8 @@
+{
+  "id": 4046,
+  "title": "Minimum Cost Path With At Most K Turns",
+  "slug": "minimum-cost-path-with-at-most-k-turns",
+  "difficulty": "Hard",
+  "tags": ["Array", "Graph Theory", "Heap (Priority Queue)", "Matrix", "Shortest Path"],
+  "technique": "Layered DP by turns with straight-line sweeps"
+}
