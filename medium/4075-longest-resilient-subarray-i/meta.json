@@ -1,0 +1,8 @@
+{
+  "id": 4075,
+  "title": "Longest Resilient Subarray I",
+  "slug": "longest-resilient-subarray-i",
+  "difficulty": "Medium",
+  "tags": [],
+  "technique": "Equal residues within runs; length step k / gcd(r, k)"
+}

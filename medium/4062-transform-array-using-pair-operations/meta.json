@@ -1,0 +1,8 @@
+{
+  "id": 4062,
+  "title": "Transform Array Using Pair Operations",
+  "slug": "transform-array-using-pair-operations",
+  "difficulty": "Medium",
+  "tags": ["Array", "Brainteaser"],
+  "technique": "Invariant: the total sum is preserved"
+}

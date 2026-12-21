@@ -1,0 +1,8 @@
+{
+  "id": 4070,
+  "title": "Minimum Rotations to Dial a Number I",
+  "slug": "minimum-rotations-to-dial-a-number-i",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "Circular distance simulation"
+}
