@@ -1,0 +1,8 @@
+{
+  "id": 2897,
+  "title": "Apply Operations on Array to Maximize Sum of Squares",
+  "slug": "apply-operations-on-array-to-maximize-sum-of-squares",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Greedy", "Bit Manipulation"],
+  "technique": "Count bits per position, greedily rebuild k largest numbers"
+}

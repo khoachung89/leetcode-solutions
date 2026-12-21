@@ -1,0 +1,8 @@
+{
+  "id": 2876,
+  "title": "Count Visited Nodes in a Directed Graph",
+  "slug": "count-visited-nodes-in-a-directed-graph",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Depth-First Search", "Graph Theory", "Topological Sort", "Memoization", "Kosaraju's Algorithm", "Tarjan's SCC Algorithm"],
+  "technique": "Kahn peeling to find cycles, then DP back along the order"
+}

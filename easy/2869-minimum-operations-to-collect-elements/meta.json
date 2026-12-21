@@ -1,0 +1,8 @@
+{
+  "id": 2869,
+  "title": "Minimum Operations to Collect Elements",
+  "slug": "minimum-operations-to-collect-elements",
+  "difficulty": "Easy",
+  "tags": ["Array", "Hash Table", "Bit Manipulation"],
+  "technique": "Scan from the end with a set of collected values"
+}
