@@ -416,6 +416,26 @@ flowchart TD
 | 3380 | [Maximum Area Rectangle With Point Constraints I](#p3380) | Trung bình | Enumerate diagonal pairs and check the box |
 | 3382 | [Maximum Area Rectangle With Point Constraints II](#p3382) | Khó | Sweep by x with adjacent y-pairs and a Fenwick tree |
 | 3395 | [Subsequences with a Unique Middle Mode I](#p3395) | Khó | Fix the middle, count by occurrences of its value with inclusion-exclusion |
+| 3405 | [Count the Number of Arrays with K Matching Adjacent Elements](#p3405) | Khó | Closed formula C(n-1, k) · m · (m-1)^(n-1-k) with modular inverses |
+| 3426 | [Manhattan Distances of All Arrangements of Pieces](#p3426) | Khó | Contribution of each cell pair times a binomial coefficient |
+| 3443 | [Maximum Manhattan Distance After K Changes](#p3443) | Trung bình | Prefix counts with a greedy bound |
+| 3444 | [Minimum Increments for Target Multiples in an Array](#p3444) | Khó | Bitmask DP over target subsets with LCM |
+| 3461 | [Check If Digits Are Equal in String After Operations I](#p3461) | Dễ | Simulation |
+| 3463 | [Check If Digits Are Equal in String After Operations II](#p3463) | Khó | Binomial coefficients mod 10 with Lucas and CRT |
+| 3468 | [Find the Number of Copy Arrays](#p3468) | Trung bình | Intersect the ranges allowed for the first element |
+| 3470 | [Permutations IV](#p3470) | Khó | Count completions with factorials and build greedily |
+| 3492 | [Maximum Containers on a Ship](#p3492) | Dễ | Minimum of two limits |
+| 3495 | [Minimum Operations to Make Array Elements Zero](#p3495) | Khó | Count steps per power-of-4 band, pair them up |
+| 3512 | [Minimum Operations to Make Array Sum Divisible by K](#p3512) | Dễ | Remainder of the sum |
+| 3513 | [Number of Unique XOR Triplets I](#p3513) | Trung bình | Power-of-two closure |
+| 3514 | [Number of Unique XOR Triplets II](#p3514) | Trung bình | Pair XOR set, then XOR with each value |
+| 3516 | [Find Closest Person](#p3516) | Dễ | Compare absolute distances |
+| 3518 | [Smallest Palindromic Rearrangement II](#p3518) | Khó | Rank unranking with capped multinomial counts |
+| 3536 | [Maximum Product of Two Digits](#p3536) | Dễ | Track the two largest digits |
+| 3560 | [Find Minimum Log Transportation Cost](#p3560) | Dễ | Case analysis: cut the long log into k and the rest |
+| 3566 | [Partition Array into Two Equal Product Subsets](#p3566) | Trung bình | Bitmask enumeration with early product cut-off |
+| 3574 | [Maximize Subarray GCD Score](#p3574) | Khó | Enumerate subarrays, track gcd and lowest power of two |
+| 3577 | [Count the Number of Computer Unlocking Permutations](#p3577) | Trung bình | Brainteaser: every computer must beat computer 0, answer (n-1)! |
 
 ---
 
@@ -2251,10 +2271,10 @@ Công thức `1 + (n - 1) % 9` làm gọn nhánh `r = 0 → 9`: dịch xuống 1
 
 - [2221. Find Triangular Sum of an Array](#p2221) (Math, Number Theory, Simulation)
 - [2507. Smallest Value After Replacing With Sum of Prime Factors](#p2507) (Math, Number Theory, Simulation)
+- [3461. Check If Digits Are Equal in String After Operations I](#p3461) (Math, Number Theory, Simulation)
 - [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation)
 - [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation)
 - [204. Count Primes](#p0204) (Math, Number Theory)
-- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation)
 
 ---
 
@@ -8816,8 +8836,8 @@ flowchart LR
 - [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Geometry, Hash Table, Math)
 - [939. Minimum Area Rectangle](#p0939) (Array, Geometry, Hash Table, Math)
 - [2249. Count Lattice Points Inside a Circle](#p2249) (Array, Geometry, Hash Table, Math)
+- [3588. Find Maximum Area of a Triangle](01-mang-va-bang-bam.md#p3588) (Array, Geometry, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
-- [335. Self Crossing](#p0335) (Array, Geometry, Math)
 
 ---
 
@@ -17119,10 +17139,10 @@ Khi có chữ lặp, mẫu số `∏ cnt!` loại bỏ các cách xếp trùng n
 
 - [2514. Count Anagrams](#p2514) (Combinatorics, Counting, Fermat's Little Theorem, Hash Table, Math, String)
 - [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Combinatorics, Fermat's Little Theorem, Hash Table, Math, String)
+- [3518. Smallest Palindromic Rearrangement II](#p3518) (Combinatorics, Counting, Hash Table, Math, String)
 - [3128. Right Triangles](01-mang-va-bang-bam.md#p3128) (Combinatorics, Counting, Hash Table, Math)
 - [3312. Sorted GCD Pair Queries](#p3312) (Combinatorics, Counting, Hash Table, Math)
 - [3335. Total Characters in String After Transformations I](10-quy-hoach-dong.md#p3335) (Counting, Hash Table, Math, String)
-- [3337. Total Characters in String After Transformations II](10-quy-hoach-dong.md#p3337) (Counting, Hash Table, Math, String)
 
 ---
 
@@ -20061,8 +20081,8 @@ Chú ý ở bước `flip`, mảng `stored` không hề bị chạm tới.
 - [2227. Encrypt and Decrypt Strings](16-cay-tien-to-trie.md#p2227) (Array, Design, Hash Table, String)
 - [2353. Design a Food Rating System](15-thiet-ke-cau-truc-du-lieu.md#p2353) (Array, Design, Hash Table, String)
 - [2408. Design SQL](15-thiet-ke-cau-truc-du-lieu.md#p2408) (Array, Design, Hash Table, String)
+- [3484. Design Spreadsheet](15-thiet-ke-cau-truc-du-lieu.md#p3484) (Array, Design, Hash Table, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
 
 ---
 
@@ -20699,8 +20719,8 @@ flowchart LR
 - [3116. Kth Smallest Amount With Single Denomination Combination](#p3116) (Array, Combinatorics, Math, Number Theory)
 - [3179. Find the N-th Value After K Seconds](#p3179) (Array, Combinatorics, Math, Simulation)
 - [3312. Sorted GCD Pair Queries](#p3312) (Array, Combinatorics, Math, Number Theory)
+- [3461. Check If Digits Are Equal in String After Operations I](#p3461) (Combinatorics, Math, Number Theory, Simulation)
 - [204. Count Primes](#p0204) (Array, Math, Number Theory)
-- [258. Add Digits](#p0258) (Math, Number Theory, Simulation)
 
 ---
 
@@ -20911,12 +20931,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3588. Find Maximum Area of a Triangle](01-mang-va-bang-bam.md#p3588) (Array, Enumeration, Geometry, Hash Table, Math)
 - [149. Max Points on a Line](#p0149) (Array, Geometry, Hash Table, Math)
 - [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Geometry, Hash Table, Math)
 - [939. Minimum Area Rectangle](#p0939) (Array, Geometry, Hash Table, Math)
 - [963. Minimum Area Rectangle II](#p0963) (Array, Geometry, Hash Table, Math)
 - [3025. Find the Number of Ways to Place People I](#p3025) (Array, Enumeration, Geometry, Math)
-- [3027. Find the Number of Ways to Place People II](#p3027) (Array, Enumeration, Geometry, Math)
 
 ---
 
@@ -23278,10 +23298,10 @@ flowchart TD
 
 - [1830. Minimum Number of Operations to Make String Sorted](#p1830) (Combinatorics, Counting, Fermat's Little Theorem, Hash Table, Math, String)
 - [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Combinatorics, Fermat's Little Theorem, Hash Table, Math, String)
+- [3518. Smallest Palindromic Rearrangement II](#p3518) (Combinatorics, Counting, Hash Table, Math, String)
 - [3128. Right Triangles](01-mang-va-bang-bam.md#p3128) (Combinatorics, Counting, Hash Table, Math)
 - [3312. Sorted GCD Pair Queries](#p3312) (Combinatorics, Counting, Hash Table, Math)
 - [3335. Total Characters in String After Transformations I](10-quy-hoach-dong.md#p3335) (Counting, Hash Table, Math, String)
-- [3337. Total Characters in String After Transformations II](10-quy-hoach-dong.md#p3337) (Counting, Hash Table, Math, String)
 
 ---
 
@@ -24361,9 +24381,9 @@ Thật vậy `39 = 32 + 8 - 1`.
 - [397. Integer Replacement](#p0397) (Bit Manipulation, Dynamic Programming, Greedy)
 - [2708. Maximum Strength of a Group](11-tham-lam.md#p2708) (Bit Manipulation, Dynamic Programming, Greedy)
 - [3068. Find the Maximum Sum of Node Values](11-tham-lam.md#p3068) (Bit Manipulation, Dynamic Programming, Greedy)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Bit Manipulation, Dynamic Programming, Greedy)
 - [44. Wildcard Matching](10-quy-hoach-dong.md#p0044) (Dynamic Programming, Greedy)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Dynamic Programming, Greedy)
-- [55. Jump Game](11-tham-lam.md#p0055) (Dynamic Programming, Greedy)
 
 ---
 
@@ -24446,10 +24466,10 @@ Ví dụ `[3, 4, 4, 5]`: 4 bị loại; còn 3 (mặt nạ `{3}`) và 5 (mặt n
 
 - [1799. Maximize Score After N Operations](10-quy-hoach-dong.md#p1799) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math, Number Theory)
 - [1994. The Number of Good Subsets](#p1994) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math, Number Theory)
+- [3444. Minimum Increments for Target Multiples in an Array](#p3444) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math, Number Theory)
 - [805. Split Array With Same Average](#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math)
 - [996. Number of Squareful Arrays](09-quay-lui.md#p0996) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math)
-- [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming, Math)
-- [473. Matchsticks to Square](09-quay-lui.md#p0473) (Array, Bit Manipulation, Bitmask, Dynamic Programming)
+- [3539. Find Sum of Array Product of Magical Sequences](10-quy-hoach-dong.md#p3539) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math)
 
 ---
 
@@ -25071,11 +25091,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [781. Rabbits in Forest](01-mang-va-bang-bam.md#p0781) (Array, Greedy, Hash Table, Math)
+- [3588. Find Maximum Area of a Triangle](01-mang-va-bang-bam.md#p3588) (Array, Greedy, Hash Table, Math)
 - [149. Max Points on a Line](#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
 - [380. Insert Delete GetRandom O(1)](15-thiet-ke-cau-truc-du-lieu.md#p0380) (Array, Hash Table, Math)
 - [381. Insert Delete GetRandom O(1) - Duplicates allowed](15-thiet-ke-cau-truc-du-lieu.md#p0381) (Array, Hash Table, Math)
-- [391. Perfect Rectangle](12-ma-tran-khoang-mo-phong.md#p0391) (Array, Hash Table, Math)
 
 ---
 
@@ -25768,11 +25788,11 @@ Vì mỗi mask đã khác 0 khi được lưu, một cặp `a & b == 0` luôn g�
 ### Bài liên quan (cùng tag)
 
 - [1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](14-do-thi-bfs-dfs.md#p1284) (Array, Bit Manipulation, Hash Table, Matrix)
+- [3568. Minimum Moves to Clean the Classroom](14-do-thi-bfs-dfs.md#p3568) (Array, Bit Manipulation, Hash Table, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
 - [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Hash Table)
-- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421) (Array, Bit Manipulation, Hash Table)
 
 ---
 
@@ -25936,10 +25956,10 @@ flowchart LR
 
 - [204. Count Primes](#p0204) (Array, Enumeration, Math, Number Theory)
 - [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Math, Number Theory)
+- [3411. Maximum Subarray With Equal Products](03-cua-so-truot.md#p3411) (Array, Enumeration, Math, Number Theory)
+- [3574. Maximize Subarray GCD Score](#p3574) (Array, Enumeration, Math, Number Theory)
 - [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
 - [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Math, Number Theory)
-- [1250. Check If It Is a Good Array](#p1250) (Array, Math, Number Theory)
-- [1627. Graph Connectivity With Threshold](14-do-thi-bfs-dfs.md#p1627) (Array, Math, Number Theory)
 
 ---
 
@@ -26952,9 +26972,9 @@ Ba cách đó là các hoán vị của `(1, 2, 2)`.
 - [1863. Sum of All Subset XOR Totals](#p1863) (Combinatorics, Enumeration, Math)
 - [2929. Distribute Candies Among Children II](#p2929) (Combinatorics, Enumeration, Math)
 - [3272. Find the Count of Good Integers](#p3272) (Combinatorics, Enumeration, Math)
+- [3470. Permutations IV](#p3470) (Combinatorics, Enumeration, Math)
 - [62. Unique Paths](10-quy-hoach-dong.md#p0062) (Combinatorics, Math)
 - [204. Count Primes](#p0204) (Enumeration, Math)
-- [458. Poor Pigs](#p0458) (Combinatorics, Math)
 
 ---
 
@@ -27038,9 +27058,9 @@ Ví dụ `n = 3`, `limit = 3`: `over = 4` lớn hơn `n`, nên mọi số hạng
 - [1863. Sum of All Subset XOR Totals](#p1863) (Combinatorics, Enumeration, Math)
 - [2928. Distribute Candies Among Children I](#p2928) (Combinatorics, Enumeration, Math)
 - [3272. Find the Count of Good Integers](#p3272) (Combinatorics, Enumeration, Math)
+- [3470. Permutations IV](#p3470) (Combinatorics, Enumeration, Math)
 - [62. Unique Paths](10-quy-hoach-dong.md#p0062) (Combinatorics, Math)
 - [204. Count Primes](#p0204) (Enumeration, Math)
-- [458. Poor Pigs](#p0458) (Combinatorics, Math)
 
 ---
 
@@ -28430,10 +28450,10 @@ flowchart TD
 
 - [2310. Sum of Numbers With Units Digit K](#p2310) (Enumeration, Greedy, Math)
 - [2844. Minimum Operations to Make a Special Number](10-quy-hoach-dong.md#p2844) (Enumeration, Greedy, Math)
+- [3588. Find Maximum Area of a Triangle](01-mang-va-bang-bam.md#p3588) (Enumeration, Greedy, Math)
 - [204. Count Primes](#p0204) (Enumeration, Math)
 - [479. Largest Palindrome Product](#p0479) (Enumeration, Math)
 - [670. Maximum Swap](#p0670) (Greedy, Math)
-- [738. Monotone Increasing Digits](#p0738) (Greedy, Math)
 
 ---
 
@@ -29222,9 +29242,9 @@ Từ `j = 3` trở đi, `2^j - k` tăng nhanh hơn nhiều so với `j + 1`, nê
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Dynamic Programming, Math, Memoization)
 - [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Combinatorics, Dynamic Programming, Math, Memoization)
 - [1611. Minimum One Bit Operations to Make Integers Zero](#p1611) (Bit Manipulation, Dynamic Programming, Math, Memoization)
+- [3539. Find Sum of Array Product of Magical Sequences](10-quy-hoach-dong.md#p3539) (Bit Manipulation, Combinatorics, Dynamic Programming, Math)
 - [62. Unique Paths](10-quy-hoach-dong.md#p0062) (Combinatorics, Dynamic Programming, Math)
 - [70. Climbing Stairs](10-quy-hoach-dong.md#p0070) (Dynamic Programming, Math, Memoization)
-- [241. Different Ways to Add Parentheses](10-quy-hoach-dong.md#p0241) (Dynamic Programming, Math, Memoization)
 
 ---
 
@@ -30986,3 +31006,1564 @@ Kiểm tra với `[1,2,2,3,3,4]`: chỉ số giữa có thể là 2 (giá trị 
 - [3312. Sorted GCD Pair Queries](#p3312) (Array, Combinatorics, Hash Table, Math)
 - [149. Max Points on a Line](#p0149) (Array, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
+
+---
+
+## <a id="p3405"></a>3405. Count the Number of Arrays with K Matching Adjacent Elements
+
+**Độ khó:** Khó · **Tag:** Math, Combinatorics, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-arrays-with-k-matching-adjacent-elements/) · [Lời giải 4 ngôn ngữ](../../hard/3405-count-the-number-of-arrays-with-k-matching-adjacent-elements/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng độ dài `n`, mỗi phần tử trong khoảng `1..m`, có **đúng `k`** vị trí mà phần tử bằng phần tử ngay trước nó. Kết quả lấy modulo `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** DP theo `(vị trí, số cặp bằng nhau)` tốn O(n · k), với n, k tới 10^5 là 10^10: quá chậm. Liệt kê mảng thì càng không thể.
+- **Đổi đối tượng đếm:** đừng nhìn vào giá trị, hãy nhìn vào `n - 1` **khe** giữa hai phần tử liền nhau. Mỗi khe chỉ có hai trạng thái: "giống" (lặp lại giá trị) hoặc "đổi" (giá trị khác).
+- **Tách thành hai bước độc lập:**
+  1. Chọn `k` khe "giống" trong `n - 1` khe: `C(n - 1, k)` cách.
+  2. Với một mẫu khe cố định, điền giá trị từ trái sang phải: phần tử đầu có `m` lựa chọn; khe "giống" có đúng 1 lựa chọn; khe "đổi" có `m - 1` lựa chọn (mọi giá trị trừ giá trị trước).
+- Quy tắc nhân cho ra công thức đóng: `C(n - 1, k) · m · (m - 1)^(n - 1 - k)`.
+- Phần còn lại là kỹ thuật tính tổ hợp modulo số nguyên tố: giai thừa và **nghịch đảo modulo** theo định lý Fermat nhỏ.
+
+### Kiến thức cần có trước
+
+- Quy tắc nhân và tổ hợp `C(n, k)`.
+- Lũy thừa nhanh (binary exponentiation): [50. Pow(x, n)](#p0050).
+- Nghịch đảo modulo qua định lý Fermat nhỏ: `x^(p-2) ≡ x^(-1) (mod p)` khi `p` nguyên tố.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 4`, `m = 2`, `k = 2`: có `C(3, 2) = 3` mẫu khe, mỗi mẫu cho `2 · 1^1 = 2` mảng, tổng 6.
+
+```mermaid
+flowchart TD
+    A["n - 1 = 3 khe"] --> B["Chọn 2 khe 'giống'<br/>C(3, 2) = 3 mẫu"]
+    B --> P1["G G Đ"]
+    B --> P2["G Đ G"]
+    B --> P3["Đ G G"]
+    P1 --> F["Mỗi mẫu: m · (m-1)^1 = 2 · 1 = 2 mảng"]
+    P2 --> F
+    P3 --> F
+    F --> R(["Tổng 3 · 2 = 6"])
+```
+
+Điền giá trị cho một mẫu cụ thể, từ trái sang phải:
+
+```mermaid
+flowchart LR
+    S["Phần tử đầu<br/>m lựa chọn"] --> G["Khe 'giống'<br/>1 lựa chọn"]
+    G --> D["Khe 'đổi'<br/>m - 1 lựa chọn"]
+    D --> X["... nhân tất cả lại"]
+```
+
+Trường hợp `m = 1`: chỉ có một mảng toàn số 1, nên đáp án là 1 khi `k = n - 1` và 0 trong mọi trường hợp khác. Công thức tự lo việc này vì `0^0 = 1` còn `0^t = 0` với `t > 0`.
+
+### Các bước giải
+
+1. Tính giai thừa `fact[0..n-1]` modulo `p`.
+2. `C = fact[n-1] · inv(fact[k] · fact[n-1-k])`, với `inv(x) = x^(p-2) mod p`.
+3. Trả về `C · m · (m-1)^(n-1-k) mod p` bằng lũy thừa nhanh.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + log p): dựng giai thừa tuyến tính, vài lần lũy thừa nhanh.
+- **Bộ nhớ:** O(n) cho mảng giai thừa.
+
+### Sau bài này bạn nên biết
+
+- Khi đếm mảng theo quan hệ giữa các phần tử **liền kề**, hãy thử đếm trên các **khe** thay vì trên giá trị.
+- Tách bài đếm thành "chọn cấu trúc" × "điền giá trị theo cấu trúc" thường cho công thức đóng.
+- Chia modulo số nguyên tố = nhân với nghịch đảo Fermat.
+- Trong JavaScript, tích hai số gần 10^9 vượt 2^53: phải tách thừa số (hoặc dùng BigInt) khi nhân modulo.
+
+### Bài nâng cao gợi ý
+
+- [62. Unique Paths](10-quy-hoach-dong.md#p0062): đếm đường đi bằng tổ hợp, nền tảng của tư duy "chọn vị trí".
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569): tổ hợp modulo kết hợp đệ quy.
+- [2338. Count the Number of Ideal Arrays](#p2338): cũng đếm mảng bằng "chia sao và gạch" cộng tổ hợp modulo.
+- [1922. Count Good Numbers](#p1922): quy tắc nhân và lũy thừa nhanh modulo.
+
+### Bài liên quan (cùng tag)
+
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Combinatorics, Fermat's Little Theorem, Math)
+- [1735. Count Ways to Make Array With Product](#p1735) (Combinatorics, Fermat's Little Theorem, Math)
+- [1830. Minimum Number of Operations to Make String Sorted](#p1830) (Combinatorics, Fermat's Little Theorem, Math)
+- [1916. Count Ways to Build Rooms in an Ant Colony](#p1916) (Combinatorics, Fermat's Little Theorem, Math)
+- [2338. Count the Number of Ideal Arrays](#p2338) (Combinatorics, Fermat's Little Theorem, Math)
+- [2514. Count Anagrams](#p2514) (Combinatorics, Fermat's Little Theorem, Math)
+
+---
+
+## <a id="p3426"></a>3426. Manhattan Distances of All Arrangements of Pieces
+
+**Độ khó:** Khó · **Tag:** Math, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/manhattan-distances-of-all-arrangements-of-pieces/) · [Lời giải 4 ngôn ngữ](../../hard/3426-manhattan-distances-of-all-arrangements-of-pieces/)
+
+### Bài toán hỏi gì
+
+Đặt `k` quân cờ giống hệt nhau vào `k` ô khác nhau của lưới `m × n`, theo mọi cách có thể. Với mỗi cách đặt, cộng khoảng cách Manhattan của mọi cặp quân. Trả về tổng của tất cả các cách đặt, lấy dư `10^9 + 7`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi cách đặt: `C(mn, k)` cách, hoàn toàn bất khả thi.
+- **Đổi thứ tự lấy tổng (đóng góp):** thay vì "với mỗi cách đặt, cộng mọi cặp", hãy hỏi "với mỗi **cặp ô**, nó xuất hiện trong bao nhiêu cách đặt?". Một cặp ô cố định có mặt trong cách đặt khi cả hai ô có quân, còn `k - 2` quân kia đặt tùy ý vào `mn - 2` ô còn lại: `C(mn - 2, k - 2)` cách, **như nhau cho mọi cặp**.
+- Vậy đáp án = `C(mn - 2, k - 2) × (tổng khoảng cách của mọi cặp ô)`.
+- **Tổng khoảng cách mọi cặp ô** tách theo hàng và cột vì Manhattan = `|Δhàng| + |Δcột|`:
+  - Phần hàng: hai hàng cách nhau `d` có `m - d` cặp hàng; mỗi cặp hàng cho `n × n` cặp ô, mỗi cặp đóng góp `d`. Tổng: `n² × Σ d(m - d)`.
+  - Phần cột tương tự: `m² × Σ d(n - d)`.
+- Vì `mn ≤ 10^5`, hai vòng lặp và bảng giai thừa đều rẻ; tổ hợp dùng nghịch đảo modulo theo định lý Fermat.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật đóng góp (contribution technique): đổi thứ tự hai tổng.
+- Tổ hợp `C(n, k)` modulo số nguyên tố bằng giai thừa và nghịch đảo Fermat.
+- Khoảng cách Manhattan tách được theo từng trục.
+
+### Ý tưởng và sơ đồ
+
+Chuỗi suy luận:
+
+```mermaid
+flowchart TD
+    A["Tổng theo mọi cách đặt k quân"] --> B["Đổi thứ tự: tổng theo mọi cặp ô"]
+    B --> C["Mỗi cặp ô xuất hiện trong<br/>C(mn - 2, k - 2) cách đặt"]
+    C --> D["Đáp án = C(mn-2, k-2) × tổng khoảng cách mọi cặp ô"]
+    D --> E["Tách trục: n² × Σ d(m-d) + m² × Σ d(n-d)"]
+```
+
+Kiểm tra với lưới `1 × 4`, `k = 3`: chỉ có phần cột. Các cặp cột cách nhau 1, 2, 3 có số lượng 3, 2, 1:
+
+```mermaid
+flowchart LR
+    P["Σ d(n-d) = 1×3 + 2×2 + 3×1 = 10"] --> Q["m² = 1, nên tổng cặp ô = 10"]
+    Q --> R["C(4-2, 3-2) = C(2, 1) = 2"]
+    R --> S(["Đáp án 10 × 2 = 20"])
+```
+
+### Các bước giải
+
+1. Tính `pairSum = n² Σ_{d=1}^{m-1} d(m-d) + m² Σ_{d=1}^{n-1} d(n-d)` theo modulo.
+2. Lập bảng giai thừa tới `mn - 2`, tính `C(mn - 2, k - 2)` bằng nghịch đảo Fermat.
+3. Trả về `pairSum × C` modulo `10^9 + 7`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(mn) cho bảng giai thừa (cộng O(m + n) cho tổng cặp ô).
+- **Bộ nhớ:** O(mn).
+
+### Sau bài này bạn nên biết
+
+- Khi đề yêu cầu "tổng trên mọi cấu hình", gần như luôn nên đổi sang "mỗi phần tử nhỏ đóng góp bao nhiêu lần".
+- Khoảng cách Manhattan tách được theo trục: xử lý hàng và cột riêng.
+- Trong JavaScript, tích hai số dư cỡ 10^9 vượt 2^53: cần nhân tách đôi hoặc BigInt.
+
+### Bài nâng cao gợi ý
+
+- [1685. Sum of Absolute Differences in a Sorted Array](18-mang-cong-don-va-cay-fenwick.md#p1685): tổng khoảng cách trên một trục bằng tổng tiền tố.
+- [2615. Sum of Distances](18-mang-cong-don-va-cay-fenwick.md#p2615): tổng khoảng cách giữa các vị trí cùng giá trị, cùng kỹ thuật đóng góp.
+- [2731. Movement of Robots](#p2731): tổng khoảng cách mọi cặp sau khi sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [62. Unique Paths](10-quy-hoach-dong.md#p0062) (Combinatorics, Math)
+- [458. Poor Pigs](#p0458) (Combinatorics, Math)
+- [920. Number of Music Playlists](10-quy-hoach-dong.md#p0920) (Combinatorics, Math)
+- [1201. Ugly Number III](#p1201) (Combinatorics, Math)
+- [1359. Count All Valid Pickup and Delivery Options](#p1359) (Combinatorics, Math)
+- [1467. Probability of a Two Boxes Having The Same Number of Distinct Balls](#p1467) (Combinatorics, Math)
+
+---
+
+## <a id="p3443"></a>3443. Maximum Manhattan Distance After K Changes
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-k-changes/) · [Lời giải 4 ngôn ngữ](../../medium/3443-maximum-manhattan-distance-after-k-changes/)
+
+### Bài toán hỏi gì
+
+Một robot đi trên lưới theo chuỗi lệnh N, S, E, W (mỗi lệnh một ô). Ta được sửa tối đa `k` lệnh thành hướng bất kỳ. Hỏi khoảng cách Manhattan lớn nhất tới điểm xuất phát mà robot đạt được **tại một thời điểm nào đó** trong hành trình.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách sửa `k` lệnh: số cách quá lớn.
+- **Bỏ bớt ràng buộc:** đề hỏi khoảng cách lớn nhất tại **một** thời điểm. Vậy ta xét từng tiền tố riêng biệt, mỗi tiền tố được tự do chọn cách sửa riêng. Đáp án là max theo các tiền tố.
+- **Với một tiền tố dài `t`:** khoảng cách là `|N - S| + |E - W|`. Trên mỗi trục, các bước đi theo hướng "thua" (ít hơn) là bước lãng phí: chúng kéo robot lùi lại. Có tổng cộng `(t - dist) / 2` bước như vậy.
+- **Một lần sửa** biến một bước lãng phí thành bước có ích: khoảng cách tăng **2** (bớt một bước lùi, thêm một bước tiến).
+- Nhưng khoảng cách không thể vượt số bước đã đi. Vậy kết quả của tiền tố là `min(dist + 2k, t)`.
+
+### Kiến thức cần có trước
+
+- Khoảng cách Manhattan và cách tách theo hai trục độc lập.
+- Duyệt tiền tố với bộ đếm cập nhật dần.
+- Tư duy tham lam "mỗi thao tác được lợi tối đa bao nhiêu", như trong [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "NWSE"`, `k = 1`:
+
+```mermaid
+flowchart LR
+    T1["t=1: N<br/>dist 1 → min(3, 1) = 1"] --> T2["t=2: NW<br/>dist 2 → min(4, 2) = 2"]
+    T2 --> T3["t=3: NWS<br/>dist 1 → min(3, 3) = 3"]
+    T3 --> T4["t=4: NWSE<br/>dist 0 → min(2, 4) = 2"]
+    T4 --> R(["max = 3"])
+```
+
+Tại `t = 3`, sửa `S` thành `N` cho đường `NWN`, cách gốc 3.
+
+Vì sao `+2` cho mỗi lần sửa, và vì sao bị chặn bởi `t`:
+
+```mermaid
+flowchart TD
+    P["Tiền tố t bước, dist = |N-S| + |E-W|"] --> W["Số bước lãng phí = (t - dist) / 2"]
+    W --> Q{"k ≥ số bước lãng phí?"}
+    Q -- "Có" --> A["Sửa hết: đạt t"]
+    Q -- "Không" --> B["Sửa k bước: dist + 2k"]
+    A --> R(["min(dist + 2k, t)"])
+    B --> R
+```
+
+### Các bước giải
+
+1. Giữ bốn bộ đếm N, S, E, W, khởi tạo 0.
+2. Sau mỗi lệnh thứ `t` (tính từ 1), cập nhật bộ đếm và tính `dist = |N - S| + |E - W|`.
+3. Ứng viên `min(dist + 2k, t)`; cập nhật đáp án lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Lớn nhất tại một thời điểm nào đó" cho phép xét **từng tiền tố độc lập**: một phép nới lỏng rất mạnh.
+- Phân tích **lợi ích biên** của mỗi thao tác (+2 mỗi lần sửa) rồi chặn bằng giới hạn tự nhiên (không vượt `t`).
+- Khoảng cách Manhattan tách được theo trục; cách khác là thử 4 hướng chéo (NE, NW, SE, SW) làm hướng "đích".
+
+### Bài nâng cao gợi ý
+
+- [424. Longest Repeating Character Replacement](03-cua-so-truot.md#p0424): cũng là "được sửa k ký tự", tối ưu theo cửa sổ.
+- [1004. Max Consecutive Ones III](03-cua-so-truot.md#p1004): ngân sách `k` lần lật bit.
+- [874. Walking Robot Simulation](12-ma-tran-khoang-mo-phong.md#p0874): mô phỏng robot trên lưới với khoảng cách lớn nhất.
+
+### Bài liên quan (cùng tag)
+
+- [1830. Minimum Number of Operations to Make String Sorted](#p1830) (Counting, Hash Table, Math, String)
+- [2514. Count Anagrams](#p2514) (Counting, Hash Table, Math, String)
+- [3335. Total Characters in String After Transformations I](10-quy-hoach-dong.md#p3335) (Counting, Hash Table, Math, String)
+- [3337. Total Characters in String After Transformations II](10-quy-hoach-dong.md#p3337) (Counting, Hash Table, Math, String)
+- [3518. Smallest Palindromic Rearrangement II](#p3518) (Counting, Hash Table, Math, String)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Hash Table, Math, String)
+
+---
+
+## <a id="p3444"></a>3444. Minimum Increments for Target Multiples in an Array
+
+**Độ khó:** Khó · **Tag:** Array, Math, Dynamic Programming, Bit Manipulation, Number Theory, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-increments-for-target-multiples-in-an-array/) · [Lời giải 4 ngôn ngữ](../../hard/3444-minimum-increments-for-target-multiples-in-an-array/)
+
+### Bài toán hỏi gì
+
+Ta được cộng 1 vào phần tử bất kỳ của mảng `nums`, bao nhiêu lần cũng được. Tìm số lần cộng ít nhất để **mỗi** giá trị trong `target` (tối đa 4 giá trị) đều là ước của ít nhất một phần tử trong mảng.
+
+### Cách nghĩ
+
+- **Chi phí cho một phần tử và một ước:** muốn `x` chia hết cho `t`, cần cộng `(t - x mod t) mod t`.
+- **Ngây thơ:** gán mỗi giá trị đích cho một phần tử riêng. Sai, vì một phần tử có thể **phục vụ nhiều đích cùng lúc**: ví dụ `x = 8` cộng 2 thành 10, chia hết cho cả 10 và 5.
+- **Câu hỏi then chốt:** một phần tử phục vụ một **tập đích** `S` khi nó chia hết cho tất cả, tức chia hết cho `lcm(S)`. Chi phí là `(L - x mod L) mod L` với `L = lcm(S)`.
+- **Số đích rất nhỏ (≤ 4):** chỉ có 16 tập con. Đây là tín hiệu kinh điển của **quy hoạch động bitmask**: `dp[mask]` = chi phí nhỏ nhất để phủ các đích trong `mask` bằng các phần tử đã xét. Mỗi phần tử mới có thể nhận phủ một tập con bất kỳ trong phần còn thiếu, giống bài cái túi.
+- **Tràn số:** `lcm` của 4 số tới 10^4 có thể cỡ 10^16. Nhưng đáp án không bao giờ vượt khoảng 4·10^4 (mỗi đích dùng một phần tử riêng, vì số phần tử không ít hơn số đích). Vậy mọi `lcm` lớn hơn 10^9 đều vô dụng: chặn nó lại, mọi phép tính nằm gọn trong số 64 bit (và an toàn với `number` của JavaScript).
+
+### Kiến thức cần có trước
+
+- ƯCLN, BCNN: `lcm(a, b) = a / gcd(a, b) * b`.
+- Quy hoạch động trên tập con (bitmask) và cách duyệt mọi tập con của một mask: `sub = (sub - 1) & mask`.
+- Bài cái túi 0/1: mỗi phần tử dùng một lần, cập nhật từ bảng cũ sang bảng mới.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [8, 4]`, `target = [10, 5]`:
+
+```mermaid
+flowchart LR
+    L["lcm: {10} = 10, {5} = 5, {10,5} = 10"] --> X1["x = 8: chi phí<br/>{10}: 2, {5}: 2, {10,5}: 2"]
+    X1 --> D1["dp sau 8:<br/>{10} = 2, {5} = 2, {10,5} = 2"]
+    D1 --> X2["x = 4: chi phí<br/>{10}: 6, {5}: 1, {10,5}: 6"]
+    X2 --> D2["dp[{10,5}] = min(2, dp[{10}] + 1 = 3, 6) = 2"]
+    D2 --> R(["Đáp án 2"])
+```
+
+Chuyển trạng thái khi thêm một phần tử `x`:
+
+```mermaid
+flowchart TD
+    O["dp cũ"] --> M["Với mỗi mask và mỗi tập con sub của mask"]
+    M --> C["new[mask] = min(new[mask],<br/>dp[mask xor sub] + cost(x, sub))"]
+    C --> N["dp = new"]
+    N --> Q{"Còn phần tử?"}
+    Q -- "Có" --> O
+    Q -- "Không" --> R(["Trả về dp[full]"])
+```
+
+Dùng bảng `new` tách khỏi `dp` để mỗi phần tử chỉ được dùng **một lần** trong một bước, đúng như bài cái túi 0/1.
+
+### Các bước giải
+
+1. Tính `lcm[mask]` cho mọi tập con khác rỗng (lấy bit thấp nhất, ghép với `lcm` của phần còn lại), chặn ở 10^9.
+2. `dp[0] = 0`, các ô khác là vô cùng.
+3. Với mỗi `x`: tính `cost[sub]` cho mọi tập con, rồi cập nhật `new[mask]` qua mọi tập con khác rỗng của `mask`.
+4. Trả về `dp[(1 << m) - 1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 3^m), với `m ≤ 4` là 81 phép cho mỗi phần tử.
+- **Bộ nhớ:** O(2^m).
+
+### Sau bài này bạn nên biết
+
+- Khi một tham số rất nhỏ (≤ 15 hoặc ≤ 20), hãy nghĩ đến **bitmask** trên tham số đó.
+- "Chia hết cho nhiều số cùng lúc" = "chia hết cho BCNN của chúng".
+- Dùng **cận trên của đáp án** để chặn giá trị trung gian lớn, tránh tràn số mà không mất tính đúng.
+- Duyệt tập con của mọi mask tốn tổng cộng 3^m, không phải 4^m.
+
+### Bài nâng cao gợi ý
+
+- [1125. Smallest Sufficient Team](10-quy-hoach-dong.md#p1125): phủ một tập kỹ năng nhỏ bằng bitmask DP.
+- [1723. Find Minimum Time to Finish All Jobs](09-quay-lui.md#p1723): DP trên tập con với phép duyệt tập con.
+- [2305. Fair Distribution of Cookies](09-quay-lui.md#p2305): chia tập nhỏ, cùng kỹ thuật duyệt tập con.
+
+### Bài liên quan (cùng tag)
+
+- [1799. Maximize Score After N Operations](10-quy-hoach-dong.md#p1799) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math, Number Theory)
+- [1994. The Number of Good Subsets](#p1994) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math, Number Theory)
+- [2572. Count the Number of Square-Free Subsets](#p2572) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math, Number Theory)
+- [805. Split Array With Same Average](#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math)
+- [996. Number of Squareful Arrays](09-quay-lui.md#p0996) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math)
+- [3539. Find Sum of Array Product of Magical Sequences](10-quy-hoach-dong.md#p3539) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Math)
+
+---
+
+## <a id="p3461"></a>3461. Check If Digits Are Equal in String After Operations I
+
+**Độ khó:** Dễ · **Tag:** Math, String, Simulation, Combinatorics, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-i/) · [Lời giải 4 ngôn ngữ](../../easy/3461-check-if-digits-are-equal-in-string-after-operations-i/)
+
+### Bài toán hỏi gì
+
+Cho chuỗi chữ số. Mỗi lượt thay chuỗi bằng chữ số hàng đơn vị của tổng từng cặp kề nhau (chuỗi ngắn đi một). Lặp đến khi còn hai chữ số và cho biết hai chữ số đó có bằng nhau không.
+
+### Cách nghĩ
+
+- Chuỗi trong bản này ngắn (vài trăm ký tự), nên **mô phỏng trực tiếp** là đủ: mỗi lượt O(độ dài), tổng O(n²).
+- Cách làm tại chỗ: ở mỗi lượt ghi đè `d[i] = (d[i] + d[i+1]) % 10` từ trái sang phải; giá trị `d[i+1]` cũ vẫn còn nguyên khi được dùng vì ta chưa ghi đè nó.
+- Nhìn kỹ hơn, quá trình này chính là **tam giác Pascal**: chữ số cuối cùng là tổ hợp tuyến tính của các chữ số ban đầu với hệ số nhị thức. Bản khó [3463. Check If Digits Are Equal in String After Operations II](#p3463) dùng đúng quan sát đó; ở đây chưa cần.
+
+### Kiến thức cần có trước
+
+- Vòng lặp mô phỏng và phép chia lấy dư.
+- Tam giác Pascal: [118. Pascal's Triangle](10-quy-hoach-dong.md#p0118).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "3902"`:
+
+```mermaid
+flowchart TD
+    A["3 9 0 2"] --> B["(3+9)%10=2, (9+0)%10=9, (0+2)%10=2<br/>2 9 2"]
+    B --> C["(2+9)%10=1, (9+2)%10=1<br/>1 1"]
+    C --> R(["Hai chữ số bằng nhau: true"])
+```
+
+### Các bước giải
+
+1. Đổi chuỗi thành mảng chữ số.
+2. Trong khi còn hơn hai chữ số, tạo mảng mới gồm `(d[i] + d[i+1]) % 10`.
+3. So sánh hai chữ số cuối cùng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²).
+- **Bộ nhớ:** O(n) (hoặc O(1) thêm nếu ghi đè tại chỗ).
+
+### Sau bài này bạn nên biết
+
+- Phép "cộng cặp kề nhau" lặp lại sinh ra hệ số nhị thức; nhận ra điều này mở đường cho bản tối ưu.
+- Có thể ghi đè tại chỗ khi mỗi phần tử mới chỉ phụ thuộc phần tử cũ ở vị trí `i` và `i + 1`.
+
+### Bài nâng cao gợi ý
+
+- [2221. Find Triangular Sum of an Array](#p2221): cùng quá trình, rút về một chữ số.
+- [3463. Check If Digits Are Equal in String After Operations II](#p3463): chuỗi dài 10⁵, cần nhị thức modulo 10.
+- [118. Pascal's Triangle](10-quy-hoach-dong.md#p0118): tam giác Pascal, nguồn gốc của các hệ số.
+
+### Bài liên quan (cùng tag)
+
+- [2221. Find Triangular Sum of an Array](#p2221) (Combinatorics, Math, Number Theory, Simulation)
+- [3463. Check If Digits Are Equal in String After Operations II](#p3463) (Combinatorics, Math, Number Theory, String)
+- [43. Multiply Strings](04-xu-ly-chuoi.md#p0043) (Math, Simulation, String)
+- [67. Add Binary](04-xu-ly-chuoi.md#p0067) (Math, Simulation, String)
+- [258. Add Digits](#p0258) (Math, Number Theory, Simulation)
+- [412. Fizz Buzz](12-ma-tran-khoang-mo-phong.md#p0412) (Math, Simulation, String)
+
+---
+
+## <a id="p3463"></a>3463. Check If Digits Are Equal in String After Operations II
+
+**Độ khó:** Khó · **Tag:** Math, String, Combinatorics, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3463-check-if-digits-are-equal-in-string-after-operations-ii/)
+
+### Bài toán hỏi gì
+
+Giống [3461. Check If Digits Are Equal in String After Operations I](#p3461): liên tục thay chuỗi chữ số bằng tổng từng cặp kề nhau modulo 10 cho đến khi còn hai chữ số, rồi so sánh chúng. Nhưng chuỗi dài tới 10⁵ nên không thể mô phỏng.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng mất O(n²) = 10¹⁰ phép tính. Quá chậm.
+- **Câu hỏi then chốt:** chữ số cuối cùng phụ thuộc vào các chữ số ban đầu **như thế nào**? Mỗi lượt là một phép tuyến tính, nên kết quả là tổ hợp tuyến tính. Viết vài lượt ra sẽ thấy hệ số chính là **tam giác Pascal**: với chuỗi dài `n`, chữ số thứ nhất còn lại là `Σ C(n-2, i)·s[i]`, chữ số thứ hai là `Σ C(n-2, i)·s[i+1]`, đều lấy modulo 10.
+- **Khó khăn mới:** cần `C(m, i) mod 10` với `m` tới 10⁵. Không thể chia modulo 10 vì 10 không nguyên tố (2 và 5 không khả nghịch).
+- **Mở khóa:** `10 = 2 · 5`, cả hai đều nguyên tố. Tính riêng `C(m, i) mod 2` và `mod 5` bằng **định lý Lucas** (nhân các nhị thức nhỏ của từng chữ số trong cơ số p), rồi ghép bằng **định lý số dư Trung Hoa**.
+  - Mod 2: `C(m, i)` lẻ khi và chỉ khi các bit của `i` là tập con các bit của `m`, tức `(m & i) == i`.
+  - Mod 5: duyệt các chữ số cơ số 5, nhân `C(m_d, i_d)` từ bảng 5×5; nếu `i_d > m_d` thì bằng 0.
+  - Ghép: `x = (5·r2 + 6·r5) mod 10`, vì 5 ≡ 1 (mod 2), 5 ≡ 0 (mod 5) và 6 ≡ 0 (mod 2), 6 ≡ 1 (mod 5).
+
+### Kiến thức cần có trước
+
+- Tam giác Pascal và hệ số nhị thức: [118. Pascal's Triangle](10-quy-hoach-dong.md#p0118), [119. Pascal's Triangle II](10-quy-hoach-dong.md#p0119).
+- Định lý Lucas cho nhị thức modulo số nguyên tố.
+- Định lý số dư Trung Hoa với hai modulo nguyên tố cùng nhau.
+- Bản dễ: [3461. Check If Digits Are Equal in String After Operations I](#p3461).
+
+### Ý tưởng và sơ đồ
+
+Vì sao hệ số là nhị thức, với chuỗi 4 chữ số `a b c d` (m = 2):
+
+```mermaid
+flowchart TD
+    L0["a, b, c, d"] --> L1["a+b, b+c, c+d"]
+    L1 --> L2["a+2b+c, b+2c+d"]
+    L2 --> K["Hệ số 1 2 1 = C(2,0) C(2,1) C(2,2)"]
+```
+
+Tính một hệ số `C(m, i) mod 10`:
+
+```mermaid
+flowchart LR
+    I["m, i"] --> M2["Lucas mod 2:<br/>(m and i) == i ? 1 : 0"]
+    I --> M5["Lucas mod 5:<br/>nhân C(m_d, i_d) theo chữ số cơ số 5"]
+    M2 --> CRT["CRT: (5·r2 + 6·r5) mod 10"]
+    M5 --> CRT
+    CRT --> C(["C(m, i) mod 10"])
+```
+
+Ví dụ `C(4, 2) = 6`: mod 2 thì `4 & 2 = 0 ≠ 2` nên r2 = 0; mod 5 thì chữ số cơ số 5 của 4 là (4), của 2 là (2), `C(4,2) = 6 ≡ 1`, r5 = 1; ghép `(0 + 6) mod 10 = 6`. Đúng.
+
+### Các bước giải
+
+1. Đặt `m = n - 2`, hai tổng `first = second = 0`.
+2. Với mỗi `i` từ 0 đến `m`: tính `c = C(m, i) mod 10` như sơ đồ.
+3. `first += c·s[i]`, `second += c·s[i+1]` (modulo 10).
+4. Trả về `first == second`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi hệ số tốn O(log₅ n) cho Lucas.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Quá trình "cộng cặp kề nhau lặp lại" ⇔ nhân với hàng của tam giác Pascal.
+- Modulo hợp số: tách thành các modulo nguyên tố (hoặc lũy thừa nguyên tố), giải riêng, ghép bằng CRT.
+- Lucas biến `C(m, i) mod p` thành tích các nhị thức nhỏ, tránh hẳn phép chia.
+- Mẹo nhanh: `C(m, i)` lẻ ⇔ `(m & i) == i` (định lý Lucas với p = 2).
+
+### Bài nâng cao gợi ý
+
+- [2221. Find Triangular Sum of an Array](#p2221): cùng quá trình, rút về một chữ số; thử giải lại bằng nhị thức.
+- [119. Pascal's Triangle II](10-quy-hoach-dong.md#p0119): tính một hàng tam giác Pascal.
+- [62. Unique Paths](10-quy-hoach-dong.md#p0062): số đường đi trên lưới cũng là hệ số nhị thức.
+
+### Bài liên quan (cùng tag)
+
+- [3461. Check If Digits Are Equal in String After Operations I](#p3461) (Combinatorics, Math, Number Theory, String)
+- [1201. Ugly Number III](#p1201) (Combinatorics, Math, Number Theory)
+- [1447. Simplified Fractions](#p1447) (Math, Number Theory, String)
+- [1735. Count Ways to Make Array With Product](#p1735) (Combinatorics, Math, Number Theory)
+- [1830. Minimum Number of Operations to Make String Sorted](#p1830) (Combinatorics, Math, String)
+- [2063. Vowels of All Substrings](04-xu-ly-chuoi.md#p2063) (Combinatorics, Math, String)
+
+---
+
+## <a id="p3468"></a>3468. Find the Number of Copy Arrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-number-of-copy-arrays/) · [Lời giải 4 ngôn ngữ](../../medium/3468-find-the-number-of-copy-arrays/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng `copy` có hiệu giữa hai phần tử liên tiếp giống hệt mảng `original`, đồng thời mỗi phần tử `copy[i]` nằm trong đoạn giới hạn `bounds[i]` của riêng nó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi giá trị cho `copy[0]` rồi dựng cả mảng để kiểm tra; miền giá trị tới 10⁹ nên không khả thi.
+- **Quan sát then chốt:** hiệu liên tiếp giống nhau nghĩa là `copy` chỉ là `original` **tịnh tiến** một hằng số: `copy[i] = copy[0] + (original[i] - original[0])`. Toàn bộ mảng được quyết định bởi **một** số `copy[0]`.
+- Mỗi điều kiện `lo_i ≤ copy[i] ≤ hi_i` trở thành một đoạn cho `copy[0]`: `lo_i - shift_i ≤ copy[0] ≤ hi_i - shift_i`.
+- Đáp án là số nguyên trong **giao** của tất cả các đoạn đó. Giao của các đoạn chỉ cần max các đầu trái và min các đầu phải.
+
+### Kiến thức cần có trước
+
+- Mảng hiệu (difference array) và ý tưởng tịnh tiến.
+- Giao nhiều đoạn: lấy max đầu trái, min đầu phải.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `original = [1,2,3,4]`, `bounds = [[1,2],[2,3],[3,4],[4,5]]`. Độ dịch `shift = [0,1,2,3]`.
+
+```mermaid
+flowchart LR
+    B0["i=0: [1,2] - 0 = [1,2]"] --> I["Giao = [1,2]"]
+    B1["i=1: [2,3] - 1 = [1,2]"] --> I
+    B2["i=2: [3,4] - 2 = [1,2]"] --> I
+    B3["i=3: [4,5] - 3 = [1,2]"] --> I
+    I --> R(["2 - 1 + 1 = 2 mảng"])
+```
+
+```mermaid
+flowchart TD
+    S["lo, hi = bounds[0]"] --> L["Với mỗi i: shift = original[i] - original[0]"]
+    L --> U["lo = max(lo, bounds[i][0] - shift)<br/>hi = min(hi, bounds[i][1] - shift)"]
+    U --> F(["max(0, hi - lo + 1)"])
+```
+
+### Các bước giải
+
+1. Khởi tạo `[lo, hi] = bounds[0]`.
+2. Với mỗi `i ≥ 1`, tính `shift` và thu hẹp `[lo, hi]`.
+3. Trả về `max(0, hi - lo + 1)`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Hiệu liên tiếp cố định" ⇔ mảng được xác định bởi phần tử đầu; mọi ràng buộc dồn về một biến.
+- Giao các đoạn là thao tác O(1) mỗi bước.
+- Giá trị dịch có thể đưa biên ra ngoài phạm vi 32 bit: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [2145. Count the Hidden Sequences](11-tham-lam.md#p2145): gần như cùng bài, biết các hiệu và một khoảng chung cho mọi phần tử.
+- [1893. Check if All the Integers in a Range Are Covered](18-mang-cong-don-va-cay-fenwick.md#p1893): luyện thao tác trên đoạn.
+- [56. Merge Intervals](12-ma-tran-khoang-mo-phong.md#p0056): gộp đoạn, bước tiếp theo sau giao đoạn.
+
+### Bài liên quan (cùng tag)
+
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
+- [149. Max Points on a Line](#p0149) (Array, Math)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
+- [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
+- [204. Count Primes](#p0204) (Array, Math)
+
+---
+
+## <a id="p3470"></a>3470. Permutations IV
+
+**Độ khó:** Khó · **Tag:** Array, Math, Combinatorics, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/permutations-iv/) · [Lời giải 4 ngôn ngữ](../../hard/3470-permutations-iv/)
+
+### Bài toán hỏi gì
+
+Xét các hoán vị của `1..n` mà hai phần tử kề nhau luôn khác tính chẵn lẻ, liệt kê theo thứ tự từ điển. Trả về hoán vị thứ `k` (đếm từ 1), hoặc mảng rỗng nếu không có đủ `k` hoán vị.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh lần lượt các hoán vị hợp lệ; `k` tới 10¹⁵ nên không thể liệt kê.
+- **Ý tưởng quen thuộc:** như bài tìm hoán vị thứ k ([60. Permutation Sequence](#p0060)), dựng đáp án từng vị trí: thử các giá trị theo thứ tự tăng, đếm xem có bao nhiêu hoán vị bắt đầu bằng tiền tố đó; nếu ít hơn `k` thì bỏ cả khối (`k -= số lượng`), ngược lại chốt giá trị.
+- **Câu hỏi then chốt:** đếm số cách hoàn thành thế nào? Khi đã biết vị trí tiếp theo phải là chẵn hay lẻ, các vị trí còn lại xen kẽ cố định. Số lẻ còn lại xếp tùy ý vào các ô "lẻ", số chẵn còn lại xếp tùy ý vào các ô "chẵn". Với `o` số lẻ và `e` số chẵn còn lại: **`o! · e!`** cách, miễn là số lượng còn xen kẽ được (`o` và `e` bằng nhau hoặc lệch 1 đúng chiều).
+- **Vị trí đầu tiên:** nếu `n` chẵn, có thể bắt đầu bằng lẻ hoặc chẵn. Nếu `n` lẻ thì số lẻ nhiều hơn một, nên bắt buộc bắt đầu bằng số lẻ; kiểm tra "còn xen kẽ được" tự động loại số chẵn.
+- **Tràn số:** 50! khổng lồ trong khi `k ≤ 10¹⁵`. Giới hạn mọi phép nhân ở một trần (ví dụ 2·10¹⁵): khối nào lớn hơn trần chắc chắn chứa vị trí `k`.
+
+### Kiến thức cần có trước
+
+- Tìm hoán vị thứ k bằng đếm khối giai thừa: [60. Permutation Sequence](#p0060).
+- Thứ tự từ điển của hoán vị: [31. Next Permutation](02-hai-con-tro.md#p0031).
+- Nhân có chặn trên để tránh tràn số.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `n = 4`, `k = 6`. Có 2 số lẻ (1, 3) và 2 số chẵn (2, 4).
+
+```mermaid
+flowchart TD
+    P0["Vị trí 1, k = 6"] --> V1["Thử 1: còn o=1, e=2<br/>1!·2! = 2 < 6, k = 4"]
+    V1 --> V2["Thử 2: còn o=2, e=1<br/>2!·1! = 2 < 4, k = 2"]
+    V2 --> V3["Thử 3: còn o=1, e=2<br/>2 >= 2, chốt 3"]
+    V3 --> P1["Vị trí 2 (phải chẵn), k = 2<br/>thử 2: 1!·1! = 1 < 2, k = 1<br/>thử 4: 1 >= 1, chốt 4"]
+    P1 --> P2["Vị trí 3 (lẻ): chốt 1"]
+    P2 --> P3["Vị trí 4 (chẵn): chốt 2"]
+    P3 --> R(["[3, 4, 1, 2]"])
+```
+
+Quyết định cho mỗi ứng viên `v`:
+
+```mermaid
+flowchart TD
+    V["Ứng viên v chưa dùng, đúng tính chẵn lẻ yêu cầu"] --> C{"Phần còn lại xen kẽ được<br/>bắt đầu bằng tính chẵn lẻ ngược?"}
+    C -- "Không" --> N["Bỏ qua v"]
+    C -- "Có" --> K{"k > o!·e! ?"}
+    K -- "Có" --> S["k -= o!·e!, thử v tiếp theo"]
+    K -- "Không" --> T["Chốt v, chuyển vị trí kế"]
+```
+
+### Các bước giải
+
+1. Tính giai thừa có chặn trên tới `n`.
+2. `odds = ceil(n/2)`, `evens = floor(n/2)`, chưa có yêu cầu tính chẵn lẻ.
+3. Ở mỗi vị trí, duyệt `v` từ 1 đến `n` theo quyết định ở sơ đồ.
+4. Nếu một vị trí không chốt được giá trị nào, `k` vượt tổng số hoán vị: trả về `[]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): n vị trí, mỗi vị trí thử tối đa n giá trị.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- "Phần tử thứ k theo thứ tự từ điển" = dựng tiền tố, **đếm** số phần tử trong mỗi khối và nhảy qua khối.
+- Ràng buộc xen kẽ chẵn lẻ tách bài thành hai nhóm độc lập, nên số đếm là tích hai giai thừa.
+- Khi số đếm vượt xa `k`, dùng phép nhân có trần thay vì số lớn.
+
+### Bài nâng cao gợi ý
+
+- [60. Permutation Sequence](#p0060): hoán vị thứ k không ràng buộc, nền tảng của kỹ thuật.
+- [440. K-th Smallest in Lexicographical Order](16-cay-tien-to-trie.md#p0440): phần tử thứ k theo thứ tự từ điển, đếm theo cây tiền tố.
+- [31. Next Permutation](02-hai-con-tro.md#p0031): sinh hoán vị kế tiếp theo thứ tự từ điển.
+
+### Bài liên quan (cùng tag)
+
+- [1863. Sum of All Subset XOR Totals](#p1863) (Array, Combinatorics, Enumeration, Math)
+- [204. Count Primes](#p0204) (Array, Enumeration, Math)
+- [1467. Probability of a Two Boxes Having The Same Number of Distinct Balls](#p1467) (Array, Combinatorics, Math)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Combinatorics, Math)
+- [1643. Kth Smallest Instructions](10-quy-hoach-dong.md#p1643) (Array, Combinatorics, Math)
+- [1735. Count Ways to Make Array With Product](#p1735) (Array, Combinatorics, Math)
+
+---
+
+## <a id="p3492"></a>3492. Maximum Containers on a Ship
+
+**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-containers-on-a-ship/) · [Lời giải 4 ngôn ngữ](../../easy/3492-maximum-containers-on-a-ship/)
+
+### Bài toán hỏi gì
+
+Boong tàu là lưới `n × n`, mỗi ô chứa tối đa một container, mỗi container nặng `w`, và tổng tải trọng không được vượt quá `maxWeight`. Hỏi chở được nhiều nhất bao nhiêu container.
+
+### Cách nghĩ
+
+- Có hai giới hạn **độc lập**: số ô trên boong là `n²`, và số container mà tải trọng cho phép là `floor(maxWeight / w)`.
+- Chỉ cần thỏa cả hai, nên đáp án là giá trị nhỏ hơn. Không cần mô phỏng việc đặt từng container: mọi container giống nhau nên ô nào cũng như nhau.
+- Bài này rèn thói quen tốt: trước khi viết vòng lặp, hãy hỏi "có những ràng buộc nào, và chúng chặn đáp án ra sao?". Khi các ràng buộc độc lập, đáp án thường là `min` của từng giới hạn.
+
+### Kiến thức cần có trước
+
+- Phép chia nguyên (làm tròn xuống).
+- Tư duy "đáp án bị chặn bởi nhiều giới hạn thì lấy giới hạn chặt nhất".
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart LR
+    A["Số ô: n * n"] --> M{"Lấy min"}
+    B["Theo tải trọng: maxWeight / w"] --> M
+    M --> R(["Số container tối đa"])
+```
+
+Ví dụ `n = 3, w = 5, maxWeight = 20`: boong có 9 ô nhưng tải trọng chỉ đủ cho `20 / 5 = 4` container, nên đáp án là 4. Với `n = 2, w = 3, maxWeight = 15`: tải trọng cho phép 5 nhưng chỉ có 4 ô, đáp án 4.
+
+### Các bước giải
+
+1. Tính `n * n`.
+2. Tính `maxWeight / w` (chia nguyên).
+3. Trả về giá trị nhỏ hơn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Nhiều bài "tối đa bao nhiêu" chỉ là `min` của các giới hạn độc lập.
+- Dùng phép chia nguyên, không dùng chia số thực rồi làm tròn (dễ sai số).
+- Với ràng buộc lớn hơn, `n * n` có thể tràn kiểu `int`; ở đây `n ≤ 1000` nên an toàn.
+
+### Bài nâng cao gợi ý
+
+- [1710. Maximum Units on a Truck](11-tham-lam.md#p1710): container có giá trị khác nhau, phải chọn tham lam theo giá trị.
+- [881. Boats to Save People](02-hai-con-tro.md#p0881): mỗi thuyền có giới hạn cả số người lẫn tải trọng, dùng hai con trỏ.
+- [1011. Capacity To Ship Packages Within D Days](08-tim-kiem-nhi-phan.md#p1011): tìm tải trọng nhỏ nhất bằng tìm kiếm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+- [29. Divide Two Integers](#p0029) (Math)
+
+---
+
+## <a id="p3495"></a>3495. Minimum Operations to Make Array Elements Zero
+
+**Độ khó:** Khó · **Tag:** Array, Math, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-elements-zero/) · [Lời giải 4 ngôn ngữ](../../hard/3495-minimum-operations-to-make-array-elements-zero/)
+
+### Bài toán hỏi gì
+
+Mỗi truy vấn `[l, r]` mô tả mảng gồm các số `l, l+1, ..., r`. Một thao tác chọn hai phần tử và thay mỗi phần tử bằng chính nó chia 4 (làm tròn xuống). Tìm số thao tác ít nhất để mọi phần tử về 0, rồi cộng kết quả của tất cả truy vấn.
+
+### Cách nghĩ
+
+- **Mỗi số tự nó cần bao nhiêu lần chia?** Số `x` cần `steps(x) = floor(log4 x) + 1` lần chia 4 để về 0, bất kể thứ tự. Ví dụ 1..3 cần 1 lần, 4..15 cần 2 lần, 16..63 cần 3 lần.
+- **Một thao tác làm được gì?** Nó thực hiện **hai lần chia** trên hai phần tử khác nhau. Gọi `S` là tổng số lần chia cần thiết; ta cần ít nhất `ceil(S / 2)` thao tác.
+- **Cận dưới có đạt được không?** Cặp ghép chỉ thất bại khi một phần tử "ôm" quá nửa tổng số bước (giống bài lấy đá từ ba đống). Ở đây các số liên tiếp có số bước gần nhau (chênh nhau rất ít), nên không phần tử nào chiếm quá nửa và ta luôn ghép được các lần chia thành từng cặp. Vậy đáp án mỗi truy vấn đúng bằng `ceil(S / 2)`.
+- **Tính `S` nhanh:** `r` tới 10^9 nên không duyệt từng số. Hàm `steps` là một **bậc thang** chỉ có khoảng 16 bậc: mọi `x` trong `[4^(k-1), 4^k - 1]` cần đúng `k` bước. Hàm tiền tố `F(n)` cộng theo từng bậc, và `S = F(r) - F(l - 1)`.
+
+### Kiến thức cần có trước
+
+- Lôgarit cơ số 4 và lũy thừa của 4.
+- Đếm tiền tố trên đoạn `[l, r]`.
+- Lập luận ghép cặp "đáp án = ceil(tổng / 2) nếu không ai chiếm quá nửa": [1753. Maximum Score From Removing Stones](11-tham-lam.md#p1753), [2335. Minimum Amount of Time to Fill Cups](11-tham-lam.md#p2335).
+
+### Ý tưởng và sơ đồ
+
+Bậc thang số bước:
+
+```mermaid
+flowchart LR
+    A["x trong 1..3<br/>1 bước"] --> B["x trong 4..15<br/>2 bước"]
+    B --> C["x trong 16..63<br/>3 bước"]
+    C --> D["x trong 64..255<br/>4 bước"]
+    D --> E["..."]
+```
+
+Ví dụ truy vấn `[2, 6]`: số bước là `1, 1, 2, 2, 2`, tổng `S = 8`, cần `ceil(8/2) = 4` thao tác. Truy vấn `[1, 2]` có `S = 2`, cần 1; `[2, 4]` có `S = 4`, cần 2; tổng hai truy vấn là 3.
+
+Cách tính `F(n)`:
+
+```mermaid
+flowchart TD
+    S["total = 0, lo = 1, k = 1"] --> Q{"lo <= n ?"}
+    Q -- "Có" --> H["hi = min(n, 4·lo - 1)"]
+    H --> A["total += (hi - lo + 1) · k"]
+    A --> N["lo = 4·lo, k = k + 1"] --> Q
+    Q -- "Không" --> R(["F(n) = total"])
+```
+
+### Các bước giải
+
+1. Viết `F(n)` = tổng `steps(x)` với `x` từ 1 tới `n`, cộng theo từng bậc lũy thừa của 4.
+2. Với mỗi truy vấn, `S = F(r) - F(l - 1)`, cộng `(S + 1) / 2` vào đáp án.
+3. Dùng số nguyên 64 bit cho tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(q · log4 r), khoảng 16 bước mỗi truy vấn.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác tác động lên **hai đối tượng khác nhau**, hãy nghĩ tới cận `ceil(tổng / 2)` và điều kiện "không ai chiếm quá nửa".
+- Tách thao tác thành "đơn vị công việc" độc lập (ở đây là từng lần chia) giúp đếm dễ hơn mô phỏng.
+- Các hàm như `floor(log_b x)` là bậc thang; tổng của chúng tính theo từng bậc rất nhanh.
+- Kết quả có thể vượt 2^31: tổng các truy vấn lên tới cỡ 10^14.
+
+### Bài nâng cao gợi ý
+
+- [1342. Number of Steps to Reduce a Number to Zero](#p1342): đếm bước cho một số, bài khởi động.
+- [1753. Maximum Score From Removing Stones](11-tham-lam.md#p1753): lập luận ghép cặp với điều kiện phần tử lớn nhất.
+- [2335. Minimum Amount of Time to Fill Cups](11-tham-lam.md#p2335): cùng công thức `max(lớn nhất, ceil(tổng / 2))`.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Math)
+- [477. Total Hamming Distance](#p0477) (Array, Bit Manipulation, Math)
+- [782. Transform to Chessboard](#p0782) (Array, Bit Manipulation, Math)
+- [805. Split Array With Same Average](#p0805) (Array, Bit Manipulation, Math)
+- [810. Chalkboard XOR Game](#p0810) (Array, Bit Manipulation, Math)
+- [957. Prison Cells After N Days](#p0957) (Array, Bit Manipulation, Math)
+
+---
+
+## <a id="p3512"></a>3512. Minimum Operations to Make Array Sum Divisible by K
+
+**Độ khó:** Dễ · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-sum-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../easy/3512-minimum-operations-to-make-array-sum-divisible-by-k/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một phần tử bất kỳ và giảm nó đi 1. Hỏi cần ít thao tác nhất bao nhiêu để tổng mảng chia hết cho `k`.
+
+### Cách nghĩ
+
+- Đừng nhìn vào từng phần tử, hãy nhìn vào **đại lượng mà đề quan tâm**: tổng. Mỗi thao tác, bất kể chọn phần tử nào, đều làm tổng giảm đúng 1.
+- Vậy bài toán chỉ còn: từ `sum`, giảm từng đơn vị, sau bao nhiêu bước thì gặp một bội của `k`? Bội gần nhất phía dưới là `sum - sum % k`, nên cần đúng `sum % k` bước.
+- Có đủ "chỗ" để giảm không? Tổng luôn ít nhất bằng `sum % k`, nên luôn giảm được đủ số lần, và chọn phần tử nào để giảm cũng không ảnh hưởng tới kết quả.
+
+### Kiến thức cần có trước
+
+- Phép chia lấy dư và bội số.
+- Tư duy "bất biến/đại lượng": xem thao tác ảnh hưởng thế nào tới đại lượng cần đạt.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart LR
+    A["nums = [3, 9, 7]<br/>sum = 19"] --> B["19 mod 5 = 4"]
+    B --> C["giảm 4 lần bất kỳ<br/>tổng thành 15"]
+    C --> R(["Đáp án 4"])
+```
+
+```mermaid
+flowchart TD
+    S["sum"] --> Q{"sum mod k == 0 ?"}
+    Q -- "Có" --> Z(["0 thao tác"])
+    Q -- "Không" --> D(["sum mod k thao tác"])
+```
+
+### Các bước giải
+
+1. Tính tổng mảng.
+2. Trả về `sum % k`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) để cộng tổng.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Khi thao tác chỉ thay đổi một đại lượng tổng hợp một lượng cố định, bài toán thường thu về một phép tính trên đại lượng đó.
+- `sum % k` là khoảng cách từ `sum` xuống bội gần nhất của `k`; `(k - sum % k) % k` là khoảng cách lên bội gần nhất (dùng khi thao tác là tăng).
+
+### Bài nâng cao gợi ý
+
+- [1590. Make Sum Divisible by P](18-mang-cong-don-va-cay-fenwick.md#p1590): thay vì giảm, xóa một mảng con ngắn nhất để tổng chia hết; dùng tổng tiền tố modulo.
+- [974. Subarray Sums Divisible by K](18-mang-cong-don-va-cay-fenwick.md#p0974): đếm mảng con có tổng chia hết cho k.
+- [1262. Greatest Sum Divisible by Three](10-quy-hoach-dong.md#p1262): chọn tập con có tổng lớn nhất chia hết cho 3.
+
+### Bài liên quan (cùng tag)
+
+- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
+- [66. Plus One](01-mang-va-bang-bam.md#p0066) (Array, Math)
+- [149. Max Points on a Line](#p0149) (Array, Math)
+- [150. Evaluate Reverse Polish Notation](07-ngan-xep.md#p0150) (Array, Math)
+- [189. Rotate Array](02-hai-con-tro.md#p0189) (Array, Math)
+- [204. Count Primes](#p0204) (Array, Math)
+
+---
+
+## <a id="p3513"></a>3513. Number of Unique XOR Triplets I
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-i/) · [Lời giải 4 ngôn ngữ](../../medium/3513-number-of-unique-xor-triplets-i/)
+
+### Bài toán hỏi gì
+
+Mảng là một hoán vị của `1..n`. Đếm số giá trị **khác nhau** của `a ^ b ^ c` khi chọn ba vị trí `i ≤ j ≤ k` (được phép trùng vị trí).
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi bộ ba: O(n³), với n tới 10^5 là không thể. Thậm chí O(n²) cũng quá chậm. Phải có công thức.
+- **Quan sát 1, vị trí trùng:** vì được chọn trùng, `a ^ a ^ b = b`, nên mọi giá trị `1..n` đều đạt được. Thứ tự vị trí cũng không quan trọng với XOR, và mảng là hoán vị nên chỉ tập giá trị `{1..n}` là quan trọng.
+- **Quan sát 2, giới hạn trên:** XOR không tạo ra bit cao hơn bit cao nhất của các toán hạng. Nếu `n` có `b` bit thì mọi kết quả `< 2^b`. Vậy đáp án ≤ `2^b`.
+- **Quan sát 3, có đạt đủ không?** Thử nhỏ: n = 1 chỉ có `{1}`; n = 2 chỉ có `{1, 2}` (không tạo được 0 hay 3 với ba toán hạng từ `{1, 2}`). Từ n = 3: `1 ^ 2 ^ 3 = 0`, và `{0, 1, 2, 3}` đủ cả. Tổng quát, với `n ≥ 3` có đủ "nguyên liệu" để tạo mọi số dưới `2^b` (có lũy thừa cao nhất `2^(b-1)` và mọi số nhỏ hơn nó, kết hợp ba số là đủ phủ).
+- Vậy: `n ≤ 2` trả `n`, ngược lại trả `2^bitlen(n)`. Kiểm chứng bằng vét cạn cho n nhỏ là cách an toàn để tin công thức.
+
+### Kiến thức cần có trước
+
+- Tính chất XOR: giao hoán, kết hợp, `a ^ a = 0`.
+- Độ dài bit của một số.
+- Thói quen thử trường hợp nhỏ để tìm quy luật.
+
+### Ý tưởng và sơ đồ
+
+Quyết định theo `n`:
+
+```mermaid
+flowchart TD
+    A["n = độ dài mảng"] --> Q{"n <= 2 ?"}
+    Q -- "Có" --> R1(["Trả về n"])
+    Q -- "Không" --> B["b = số bit của n"]
+    B --> R2(["Trả về 2^b"])
+```
+
+Ví dụ `[3, 1, 2]` (n = 3, b = 2):
+
+```mermaid
+flowchart LR
+    A["1 ^ 1 ^ 1 = 1"] --> S["Tập kết quả<br/>{0, 1, 2, 3}"]
+    B["2 ^ 2 ^ 2 = 2"] --> S
+    C["3 ^ 3 ^ 3 = 3"] --> S
+    D["1 ^ 2 ^ 3 = 0"] --> S
+    S --> R(["4 = 2^2"])
+```
+
+### Các bước giải
+
+1. Nếu `n ≤ 2`, trả về `n`.
+2. Tính số bit `b` của `n`.
+3. Trả về `1 << b`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log n) để đếm bit (O(1) nếu dùng hàm có sẵn).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- XOR bị chặn bởi lũy thừa của 2 kế tiếp: đây là cận trên tự nhiên cho mọi bài "bao nhiêu giá trị XOR".
+- Cho phép chọn trùng thường làm tập kết quả "đầy" hơn; hãy tận dụng `x ^ x = 0`.
+- Với bài có công thức, **vét cạn n nhỏ** để kiểm chứng và tìm ngoại lệ (ở đây n = 1, 2).
+
+### Bài nâng cao gợi ý
+
+- [3514. Number of Unique XOR Triplets II](#p3514): mảng tùy ý (không phải hoán vị), phải đếm thật bằng tập XOR cặp.
+- [1442. Count Triplets That Can Form Two Arrays of Equal XOR](#p1442): bộ ba và XOR tiền tố.
+- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421): XOR theo từng bit, dùng trie.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Math)
+- [477. Total Hamming Distance](#p0477) (Array, Bit Manipulation, Math)
+- [782. Transform to Chessboard](#p0782) (Array, Bit Manipulation, Math)
+- [805. Split Array With Same Average](#p0805) (Array, Bit Manipulation, Math)
+- [810. Chalkboard XOR Game](#p0810) (Array, Bit Manipulation, Math)
+- [957. Prison Cells After N Days](#p0957) (Array, Bit Manipulation, Math)
+
+---
+
+## <a id="p3514"></a>3514. Number of Unique XOR Triplets II
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3514-number-of-unique-xor-triplets-ii/)
+
+### Bài toán hỏi gì
+
+Cho mảng các số nguyên dương không quá 1500 (độ dài tới 1500). Đếm số giá trị **khác nhau** của `a ^ b ^ c` khi chọn ba vị trí `i ≤ j ≤ k` (được phép trùng vị trí).
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi bộ ba vị trí: khoảng 1500³ / 6 ≈ 5,6·10^8 phép tính, quá chậm.
+- **Rút gọn đầu vào:** XOR giao hoán và được chọn trùng, nên thứ tự vị trí và số lần xuất hiện của một giá trị không quan trọng. Chỉ cần **tập giá trị khác nhau**.
+- **Rút gọn đầu ra:** mọi giá trị ≤ 1500 < 2048 = 2^11, nên mọi XOR đều nằm trong `[0, 2048)`. Tập kết quả có tối đa 2048 phần tử: dùng mảng đánh dấu thay cho tập băm.
+- **Tách bộ ba thành "cặp + một":** `a ^ b ^ c = (a ^ b) ^ c`. Bước 1: tính tập `pair` mọi `a ^ b` (kể cả `a ^ a = 0`), tối đa 2048 giá trị, mất O(m²). Bước 2: với mỗi giá trị trong `pair` và mỗi `c`, đánh dấu `p ^ c`, mất O(2048 · m). Thay vì O(m³) ta có O(m² + 2048·m).
+- Ý tưởng chung: khi tổ hợp nhiều phần tử mà **miền giá trị trung gian nhỏ**, hãy gộp kết quả trung gian thành tập rồi mới tổ hợp tiếp.
+
+### Kiến thức cần có trước
+
+- Tính chất XOR và cận trên theo lũy thừa của 2.
+- Phiên bản hoán vị có công thức: [3513. Number of Unique XOR Triplets I](#p3513).
+- Mảng đánh dấu (bitset) cho miền giá trị nhỏ.
+
+### Ý tưởng và sơ đồ
+
+Hai pha:
+
+```mermaid
+flowchart LR
+    A["Tập giá trị khác nhau<br/>(m ≤ 1500)"] --> B["Pha 1: pair = {a ^ b}<br/>O(m²), tối đa 2048 giá trị"]
+    B --> C["Pha 2: triple = {p ^ c}<br/>O(2048 · m)"]
+    C --> R(["Đếm số ô được đánh dấu"])
+```
+
+Ví dụ `[6, 7, 8, 9]`:
+
+```mermaid
+flowchart TD
+    P["pair = {0, 1, 14, 15}<br/>(6^6=0, 6^7=1, 6^8=14, 6^9=15, 8^9=1, 7^9=14, ...)"] --> T["XOR từng p với 6, 7, 8, 9"]
+    T --> S["triple = {6, 7, 8, 9}"]
+    S --> R(["4"])
+```
+
+### Các bước giải
+
+1. Lấy tập giá trị khác nhau.
+2. Chọn `size` là lũy thừa của 2 lớn hơn giá trị lớn nhất.
+3. Đánh dấu `pair[a ^ b]` cho mọi cặp (kể cả `a = b`).
+4. Với mọi `p` được đánh dấu và mọi `c`, đánh dấu `triple[p ^ c]`.
+5. Đếm số ô được đánh dấu trong `triple`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m² + 2048·m) với m ≤ 1500 giá trị khác nhau.
+- **Bộ nhớ:** O(2048).
+
+### Sau bài này bạn nên biết
+
+- Bỏ trùng lặp đầu vào khi phép toán không phụ thuộc thứ tự hay số lần.
+- **Miền giá trị nhỏ** (ở đây < 2048) cho phép thay tổ hợp trên chỉ số bằng tổ hợp trên giá trị.
+- Phân rã "bộ ba" thành "cặp rồi thêm một" là mẹo chung để giảm một bậc độ phức tạp.
+
+### Bài nâng cao gợi ý
+
+- [3513. Number of Unique XOR Triplets I](#p3513): trường hợp hoán vị, có công thức đóng.
+- [2425. Bitwise XOR of All Pairings](#p2425): XOR trên mọi cặp giữa hai mảng, dùng tính chẵn lẻ.
+- [1835. Find XOR Sum of All Pairs Bitwise AND](#p1835): tổ hợp các phép toán bit theo từng bit.
+- [421. Maximum XOR of Two Numbers in an Array](16-cay-tien-to-trie.md#p0421): XOR cặp lớn nhất bằng trie.
+
+### Bài liên quan (cùng tag)
+
+- [1863. Sum of All Subset XOR Totals](#p1863) (Array, Bit Manipulation, Enumeration, Math)
+- [204. Count Primes](#p0204) (Array, Enumeration, Math)
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Bit Manipulation, Math)
+- [477. Total Hamming Distance](#p0477) (Array, Bit Manipulation, Math)
+- [782. Transform to Chessboard](#p0782) (Array, Bit Manipulation, Math)
+- [805. Split Array With Same Average](#p0805) (Array, Bit Manipulation, Math)
+
+---
+
+## <a id="p3516"></a>3516. Find Closest Person
+
+**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/find-closest-person/) · [Lời giải 4 ngôn ngữ](../../easy/3516-find-closest-person/)
+
+### Bài toán hỏi gì
+
+Hai người đứng ở vị trí `x` và `y` trên một đường thẳng, cùng đi với tốc độ như nhau về phía người thứ ba ở vị trí `z`. Trả về 1 nếu người thứ nhất tới trước, 2 nếu người thứ hai tới trước, 0 nếu tới cùng lúc.
+
+### Cách nghĩ
+
+- Cùng tốc độ thì thời gian tỷ lệ với quãng đường. Vậy "ai tới trước" chỉ là "ai **gần hơn**".
+- Khoảng cách trên trục số là trị tuyệt đối của hiệu: `|x - z|` và `|y - z|`. Hướng đi (trái hay phải) không quan trọng.
+- So sánh hai số, xử lý riêng trường hợp bằng nhau.
+
+### Kiến thức cần có trước
+
+- Trị tuyệt đối và khoảng cách trên trục số.
+- Rẽ nhánh với ba kết quả.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    A["d1 = |x - z|<br/>d2 = |y - z|"] --> Q{"d1 == d2 ?"}
+    Q -- "Có" --> R0(["0"])
+    Q -- "Không" --> Q2{"d1 < d2 ?"}
+    Q2 -- "Có" --> R1(["1"])
+    Q2 -- "Không" --> R2(["2"])
+```
+
+Ví dụ `x = 2`, `y = 7`, `z = 4`:
+
+```mermaid
+flowchart LR
+    P1["Người 1 ở 2"] -- "2 bước" --> Z["Người 3 ở 4"]
+    P2["Người 2 ở 7"] -- "3 bước" --> Z
+    Z --> R(["Người 1 tới trước: 1"])
+```
+
+### Các bước giải
+
+1. Tính `d1 = |x - z|`, `d2 = |y - z|`.
+2. Bằng nhau thì trả 0.
+3. Ngược lại trả 1 nếu `d1 < d2`, còn lại trả 2.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đổi câu hỏi về thời gian thành câu hỏi về quãng đường khi tốc độ bằng nhau.
+- Luôn tách riêng trường hợp hòa trước khi so sánh lớn/nhỏ.
+
+### Bài nâng cao gợi ý
+
+- [2239. Find Closest Number to Zero](01-mang-va-bang-bam.md#p2239): cũng so sánh trị tuyệt đối, với luật phá hòa.
+- [1779. Find Nearest Point That Has the Same X or Y Coordinate](12-ma-tran-khoang-mo-phong.md#p1779): khoảng cách Manhattan và chọn điểm gần nhất.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+- [29. Divide Two Integers](#p0029) (Math)
+
+---
+
+## <a id="p3518"></a>3518. Smallest Palindromic Rearrangement II
+
+**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Combinatorics, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-palindromic-rearrangement-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3518-smallest-palindromic-rearrangement-ii/)
+
+### Bài toán hỏi gì
+
+Cho một chuỗi palindrome và số `k`. Trong các palindrome **khác nhau** tạo được bằng cách sắp lại ký tự của chuỗi, trả về palindrome nhỏ thứ `k` theo thứ tự từ điển, hoặc chuỗi rỗng nếu không có đủ `k` palindrome.
+
+### Cách nghĩ
+
+- **Quy về nửa đầu:** như phiên bản I, mỗi palindrome ứng với đúng một cách sắp nửa đầu (ký tự giữa cố định). Thứ tự từ điển của palindrome cũng chính là thứ tự từ điển của nửa đầu. Bài toán thành: **tìm hoán vị phân biệt thứ k của một đa tập ký tự**.
+- **Ngây thơ:** sinh lần lượt các hoán vị theo thứ tự (kiểu next permutation) `k` lần: tới 10^6 lần, mỗi lần O(n) với n tới 5000, quá chậm.
+- **Đếm thay vì liệt kê:** đứng ở vị trí đầu, nếu đặt chữ `a` thì có bao nhiêu nửa đầu bắt đầu bằng `a`? Đó là **hệ số đa thức** của các số đếm còn lại: `(L-1)! / Π(cnt_c!)`. Nếu số này `< k` thì đáp án không bắt đầu bằng `a`: bỏ qua cả nhóm (`k -= số đó`) và thử `b`. Ngược lại, chốt `a` và sang vị trí tiếp theo. Đây là kỹ thuật **giải hạng (unranking)** quen thuộc.
+- **Số quá lớn:** với nửa đầu dài 5000, hệ số đa thức là số khổng lồ. Nhưng ta chỉ cần so sánh nó với `k ≤ 10^6`. Vậy tính **có chặn trên**: mọi giá trị `≥ k` đều coi như `k`.
+  - Hệ số đa thức = tích các nhị thức `C(tổng, cnt_c)`, mỗi bước bớt `cnt_c` khỏi tổng.
+  - Nhị thức `C(a, b)` tính dần `r = r·(a-i)/(i+1)`, luôn là số nguyên chính xác. Vì `C(a, i)` tăng dần khi `i ≤ a/2`, ngay khi `r ≥ k` có thể dừng và trả `k`.
+  - Nhờ chặn, các số luôn nhỏ (cỡ `k · n`), vừa 64 bit, và vòng lặp kết thúc rất sớm.
+- Trước hết kiểm tra tổng số hoán vị (có chặn) có ít nhất `k` không; nếu không, trả chuỗi rỗng.
+
+### Kiến thức cần có trước
+
+- Phiên bản I: [3517. Smallest Palindromic Rearrangement I](04-xu-ly-chuoi.md#p3517).
+- Hoán vị thứ k bằng đếm: [60. Permutation Sequence](#p0060).
+- Hệ số nhị thức, hệ số đa thức, đếm hoán vị của đa tập.
+
+### Ý tưởng và sơ đồ
+
+Chọn từng ký tự của nửa đầu:
+
+```mermaid
+flowchart TD
+    S["Vị trí hiện tại, k còn lại"] --> C["Thử chữ c theo thứ tự a..z<br/>(chỉ chữ còn số đếm > 0)"]
+    C --> W["ways = số cách sắp phần còn lại<br/>nếu đặt c ở đây (chặn tại k)"]
+    W --> Q{"ways >= k ?"}
+    Q -- "Có" --> F["Chốt c, sang vị trí kế"]
+    Q -- "Không" --> K["k = k - ways<br/>trả lại số đếm của c, thử chữ tiếp"]
+    K --> C
+    F --> S
+```
+
+Ví dụ `s = "abba"`, `k = 2`: nửa đầu gồm `{a, b}`, các nửa đầu theo thứ tự là `ab`, `ba`.
+
+```mermaid
+flowchart LR
+    A["Vị trí 0, k = 2"] --> B["Thử 'a': còn {b}, 1 cách<br/>1 < 2 nên k = 1"]
+    B --> C["Thử 'b': còn {a}, 1 cách<br/>1 >= 1, chốt 'b'"]
+    C --> D["Vị trí 1: chỉ còn 'a'"]
+    D --> R(["Nửa đầu 'ba' → 'baab'"])
+```
+
+### Các bước giải
+
+1. Đếm một nửa số lần của mỗi chữ (từ nửa đầu chuỗi); ghi nhớ ký tự giữa nếu độ dài lẻ.
+2. Nếu số cách sắp nửa đầu (chặn tại `k`) nhỏ hơn `k`, trả `""`.
+3. Với từng vị trí: thử chữ theo thứ tự, giảm số đếm, tính số cách sắp phần còn lại; nếu `≥ k` thì giữ chữ đó, ngược lại trừ vào `k` và khôi phục số đếm.
+4. Trả về nửa đầu + ký tự giữa + nửa đầu đảo ngược.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · 26 · 26 · c), với `c` là số bước nhỏ mà một nhị thức có chặn cần; thực tế rất nhanh.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- "Phần tử thứ k theo thứ tự từ điển" ⇒ **đếm số phần tử trong từng nhóm tiền tố** rồi nhảy qua cả nhóm.
+- Khi chỉ cần so sánh với một ngưỡng, hãy **tính có chặn** để tránh số lớn (không cần số nguyên lớn hay modulo).
+- `r = r·(a-i)/(i+1)` cho nhị thức chính xác mà không cần giai thừa; tính đơn điệu cho phép dừng sớm.
+- Bài palindrome về sắp xếp lại luôn bắt đầu bằng "chỉ quan tâm nửa đầu".
+
+### Bài nâng cao gợi ý
+
+- [60. Permutation Sequence](#p0060): hoán vị thứ k của `1..n`, cùng kỹ thuật giải hạng nhưng không có chữ trùng.
+- [1830. Minimum Number of Operations to Make String Sorted](#p1830): chiều ngược lại, tính hạng của một hoán vị đa tập.
+- [3517. Smallest Palindromic Rearrangement I](04-xu-ly-chuoi.md#p3517): trường hợp k = 1.
+- [31. Next Permutation](02-hai-con-tro.md#p0031): hoán vị kế tiếp, cách liệt kê tuần tự để so sánh.
+
+### Bài liên quan (cùng tag)
+
+- [1830. Minimum Number of Operations to Make String Sorted](#p1830) (Combinatorics, Counting, Hash Table, Math, String)
+- [2514. Count Anagrams](#p2514) (Combinatorics, Counting, Hash Table, Math, String)
+- [2842. Count K-Subsequences of a String With Maximum Beauty](11-tham-lam.md#p2842) (Combinatorics, Hash Table, Math, String)
+- [3128. Right Triangles](01-mang-va-bang-bam.md#p3128) (Combinatorics, Counting, Hash Table, Math)
+- [3312. Sorted GCD Pair Queries](#p3312) (Combinatorics, Counting, Hash Table, Math)
+- [3335. Total Characters in String After Transformations I](10-quy-hoach-dong.md#p3335) (Counting, Hash Table, Math, String)
+
+---
+
+## <a id="p3536"></a>3536. Maximum Product of Two Digits
+
+**Độ khó:** Dễ · **Tag:** Math, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-two-digits/) · [Lời giải 4 ngôn ngữ](../../easy/3536-maximum-product-of-two-digits/)
+
+### Bài toán hỏi gì
+
+Cho một số nguyên dương có ít nhất hai chữ số. Chọn hai chữ số ở hai vị trí khác nhau (giá trị có thể trùng nhau) sao cho tích của chúng lớn nhất, và trả về tích đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tách số thành danh sách chữ số rồi thử mọi cặp vị trí, O(d²) với d là số chữ số. Với d ≤ 10 thì vẫn ổn, nhưng có cách gọn hơn.
+- **Câu hỏi then chốt:** tích hai số không âm tăng khi một trong hai thừa số tăng. Vậy cặp tốt nhất chắc chắn là **hai chữ số lớn nhất** (tính cả lặp lại: số 22 cho hai chữ số 2).
+- Không cần sắp xếp: chỉ cần giữ "lớn nhất" và "lớn thứ hai" khi bóc từng chữ số bằng `% 10`. Đây là mẫu "top-2" quen thuộc.
+- Lưu ý: vì mọi chữ số đều ≥ 0 nên không có chuyện "hai số âm nhân nhau thành lớn" như bài tích ba số.
+
+### Kiến thức cần có trước
+
+- Tách chữ số bằng `n % 10` và `n // 10`.
+- Mẫu duy trì hai giá trị lớn nhất trong một lượt duyệt.
+
+### Ý tưởng và sơ đồ
+
+Với `n = 124`, đọc chữ số từ phải sang trái:
+
+```mermaid
+flowchart LR
+    S["best = 0, second = 0"] --> A["d = 4<br/>best = 4, second = 0"]
+    A --> B["d = 2<br/>nhỏ hơn best, lớn hơn second<br/>second = 2"]
+    B --> C["d = 1<br/>không đổi"]
+    C --> R(["Trả về 4 × 2 = 8"])
+```
+
+Quy tắc cập nhật cho mỗi chữ số `d`:
+
+```mermaid
+flowchart TD
+    D["Lấy chữ số d"] --> Q1{"d >= best ?"}
+    Q1 -- "Có" --> U1["second = best<br/>best = d"]
+    Q1 -- "Không" --> Q2{"d > second ?"}
+    Q2 -- "Có" --> U2["second = d"]
+    Q2 -- "Không" --> K["Bỏ qua"]
+```
+
+Dùng `>=` (không phải `>`) ở nhánh đầu để hai chữ số bằng nhau cùng chiếm được cả hai chỗ, ví dụ `22` cho 4.
+
+### Các bước giải
+
+1. Đặt `best = second = 0`.
+2. Khi `n > 0`: lấy `d = n % 10`, chia `n` cho 10.
+3. Nếu `d >= best` thì đẩy `best` xuống `second` và gán `best = d`; ngược lại nếu `d > second` thì gán `second = d`.
+4. Trả về `best * second`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(d), d là số chữ số (tối đa 10).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Mẫu **top-2 trong một lượt duyệt** thay cho sắp xếp, rất hay gặp trong các bài "tích/tổng lớn nhất của hai phần tử".
+- Cẩn thận với giá trị trùng: so sánh `>=` hay `>` quyết định phần tử trùng có được đếm hai lần hay không.
+- Khi có số âm, tích lớn nhất có thể đến từ hai số nhỏ nhất; ở đây chữ số không âm nên không cần xét.
+
+### Bài nâng cao gợi ý
+
+- [1464. Maximum Product of Two Elements in an Array](01-mang-va-bang-bam.md#p1464): cùng ý tưởng hai phần tử lớn nhất, trên mảng.
+- [628. Maximum Product of Three Numbers](#p0628): có số âm, phải so sánh thêm cặp hai số nhỏ nhất.
+- [2160. Minimum Sum of Four Digit Number After Splitting Digits](#p2160): lại thao tác trên chữ số và tham lam theo thứ tự lớn nhỏ.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Math, Sorting)
+- [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Math, Sorting)
+- [462. Minimum Moves to Equal Array Elements II](#p0462) (Math, Sorting)
+- [539. Minimum Time Difference](#p0539) (Math, Sorting)
+- [628. Maximum Product of Three Numbers](#p0628) (Math, Sorting)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Math, Sorting)
+
+---
+
+## <a id="p3560"></a>3560. Find Minimum Log Transportation Cost
+
+**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-log-transportation-cost/) · [Lời giải 4 ngôn ngữ](../../easy/3560-find-minimum-log-transportation-cost/)
+
+### Bài toán hỏi gì
+
+Có hai khúc gỗ dài `n` và `m`, cần chở bằng ba xe tải, mỗi xe chở đúng một khúc dài không quá `k`. Cắt một khúc thành hai phần dài `a` và `b` tốn `a · b`. Tìm tổng chi phí cắt nhỏ nhất.
+
+### Cách nghĩ
+
+- **Đếm số xe trước khi tính toán:** mỗi khúc dài tối đa `2k`, nên một khúc dài hơn `k` cần đúng hai mảnh. Nếu **cả hai** khúc đều dài hơn `k` thì cần bốn mảnh, vượt ba xe. Đề đảm bảo luôn chở được, nên **nhiều nhất một khúc** phải cắt, và cắt đúng một lần.
+- **Cắt ở đâu?** Với `a + b = x` cố định, tích `a · b` càng nhỏ khi hai phần càng **lệch nhau**. Nhưng mỗi phần không được vượt `k`, nên lệch nhất có thể là `k` và `x - k`.
+- Vậy đáp án: nếu `n > k` thì `k · (n - k)`, nếu `m > k` thì `k · (m - k)`, còn lại 0.
+- Bài dễ nhưng dạy cách **lập luận cận** trước khi viết code: đếm tài nguyên (số xe) loại bỏ ngay các trường hợp phức tạp.
+
+### Kiến thức cần có trước
+
+- Tính chất tích với tổng cố định: tích lớn nhất khi hai số bằng nhau, nhỏ nhất khi lệch nhất.
+- Phân tích trường hợp và tràn số (tích tới 2,5·10^9).
+
+### Ý tưởng và sơ đồ
+
+Phân nhánh quyết định:
+
+```mermaid
+flowchart TD
+    S["n, m, k"] --> A{"n > k ?"}
+    A -- "Có" --> X(["k × (n - k)"])
+    A -- "Không" --> B{"m > k ?"}
+    B -- "Có" --> Y(["k × (m - k)"])
+    B -- "Không" --> Z(["0"])
+```
+
+Ví dụ `n = 6, m = 5, k = 5`: khúc 6 phải cắt. Các cách cắt hợp lệ:
+
+```mermaid
+flowchart LR
+    C1["1 + 5: chi phí 5"] --> C2["2 + 4: chi phí 8"] --> C3["3 + 3: chi phí 9"]
+    C1 -.- B(["lệch nhất là rẻ nhất → 5"])
+```
+
+### Các bước giải
+
+1. Nếu `n > k`, trả về `k · (n - k)`.
+2. Ngược lại nếu `m > k`, trả về `k · (m - k)`.
+3. Còn lại trả về 0.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Đếm tài nguyên (ở đây là số xe) thường loại bỏ ngay phần lớn trường hợp.
+- Với tổng cố định, tích nhỏ nhất ở hai đầu, lớn nhất ở giữa.
+- Tích `k · (n - k)` có thể tới 2,5·10^9, vượt `int`: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [1547. Minimum Cost to Cut a Stick](10-quy-hoach-dong.md#p1547): nhiều nhát cắt với chi phí phụ thuộc thứ tự, cần quy hoạch động khoảng.
+- [343. Integer Break](#p0343): chiều ngược lại, tách số để tích **lớn nhất**.
+
+### Bài liên quan (cùng tag)
+
+- [2. Add Two Numbers](06-danh-sach-lien-ket.md#p0002) (Math)
+- [7. Reverse Integer](#p0007) (Math)
+- [9. Palindrome Number](#p0009) (Math)
+- [12. Integer to Roman](01-mang-va-bang-bam.md#p0012) (Math)
+- [13. Roman to Integer](01-mang-va-bang-bam.md#p0013) (Math)
+- [29. Divide Two Integers](#p0029) (Math)
+
+---
+
+## <a id="p3566"></a>3566. Partition Array into Two Equal Product Subsets
+
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Recursion, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/) · [Lời giải 4 ngôn ngữ](../../medium/3566-partition-array-into-two-equal-product-subsets/)
+
+### Bài toán hỏi gì
+
+Chia mảng (các số dương khác nhau) thành hai nhóm khác rỗng, mỗi phần tử thuộc đúng một nhóm, sao cho tích mỗi nhóm đều bằng `target`. Hỏi có làm được không.
+
+### Cách nghĩ
+
+- **Đọc giới hạn:** mảng có tối đa 12 phần tử, nên chỉ có 2^12 = 4096 cách chọn nhóm thứ nhất. **Duyệt toàn bộ bằng bitmask** là đủ.
+- **Rủi ro thật sự là tràn số:** tích 12 số tới 100 có thể lên 10^24, vượt mọi kiểu 64 bit. Mẹo: vì mọi số dương nên tích chỉ tăng; **dừng ngay** khi tích vượt `target`. Trước mỗi phép nhân tích còn ≤ 10^15, nhân với ≤ 100 vẫn nằm gọn trong `long`.
+- Với mỗi mask, kiểm tra tích nhóm chọn bằng `target` rồi mới kiểm tra nhóm bù (mask đảo bit). Bỏ qua mask rỗng và mask đầy đủ vì hai nhóm phải khác rỗng.
+- Có thể lọc nhanh bằng điều kiện tích toàn mảng bằng `target²`, nhưng với 4096 mask thì không cần.
+
+### Kiến thức cần có trước
+
+- Duyệt tập con bằng bitmask: [78. Subsets](09-quay-lui.md#p0078).
+- Phần bù của mask: `full ^ mask`.
+- Ý thức về tràn số khi nhân.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [3, 1, 6, 8, 4]`, `target = 24`: chọn `{3, 8}` (tích 24), nhóm bù `{1, 6, 4}` (tích 24).
+
+```mermaid
+flowchart LR
+    M["mask chọn {3, 8}"] --> P1["tích = 24 ✓"]
+    M --> C["bù: {1, 6, 4}"] --> P2["tích = 24 ✓"]
+    P1 --> R(["true"])
+    P2 --> R
+```
+
+Kiểm tra tích với điểm dừng sớm:
+
+```mermaid
+flowchart TD
+    S["p = 1"] --> N{"còn phần tử trong mask?"}
+    N -- "Có" --> X["p = p × nums[i]"]
+    X --> G{"p > target ?"}
+    G -- "Có" --> F(["false, dừng sớm"])
+    G -- "Không" --> N
+    N -- "Hết" --> E(["p == target ?"])
+```
+
+### Các bước giải
+
+1. `full = 2^n - 1`.
+2. Với mỗi mask từ 1 tới `full - 1`: kiểm tra tích các phần tử trong mask bằng `target` (dừng sớm khi vượt).
+3. Nếu đúng, kiểm tra tương tự cho `full ^ mask`; đúng nốt thì trả về `true`.
+4. Hết mask thì trả về `false`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^n · n), với n ≤ 12 là khoảng 50 nghìn phép tính.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- n ≤ 15 thường là tín hiệu duyệt bitmask.
+- Với tích các số dương, "dừng sớm khi vượt ngưỡng" vừa tăng tốc vừa chống tràn số.
+- Trong JS, so sánh `p > target` vẫn đúng dù `p` lớn hơn 2^53 một chút; còn các tích ≤ `target` ≤ 10^15 thì luôn chính xác.
+
+### Bài nâng cao gợi ý
+
+- [416. Partition Equal Subset Sum](10-quy-hoach-dong.md#p0416): chia hai nhóm theo tổng, n lớn nên phải dùng DP cái túi.
+- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698): chia thành k nhóm, kết hợp bitmask và quay lui.
+- [78. Subsets](09-quay-lui.md#p0078): nền tảng liệt kê tập con.
+
+### Bài liên quan (cùng tag)
+
+- [1601. Maximum Number of Achievable Transfer Requests](09-quay-lui.md#p1601) (Array, Bit Manipulation, Enumeration)
+- [1863. Sum of All Subset XOR Totals](#p1863) (Array, Bit Manipulation, Enumeration)
+- [2044. Count Number of Maximum Bitwise-OR Subsets](#p2044) (Array, Bit Manipulation, Enumeration)
+- [2094. Finding 3-Digit Even Numbers](01-mang-va-bang-bam.md#p2094) (Array, Enumeration, Recursion)
+- [2151. Maximum Good People Based on Statements](#p2151) (Array, Bit Manipulation, Enumeration)
+- [2212. Maximum Points in an Archery Competition](09-quay-lui.md#p2212) (Array, Bit Manipulation, Enumeration)
+
+---
+
+## <a id="p3574"></a>3574. Maximize Subarray GCD Score
+
+**Độ khó:** Khó · **Tag:** Array, Math, Enumeration, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-subarray-gcd-score/) · [Lời giải 4 ngôn ngữ](../../hard/3574-maximize-subarray-gcd-score/)
+
+### Bài toán hỏi gì
+
+Được nhân đôi tối đa `k` phần tử của mảng, mỗi phần tử nhiều nhất một lần. Sau đó chọn một mảng con; điểm của nó là độ dài nhân với ước chung lớn nhất (gcd) của các phần tử. Tìm điểm lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn phần tử để nhân đôi rồi mọi mảng con: số cách chọn là tổ hợp khổng lồ.
+- **Câu hỏi đúng:** nhân đôi một số làm thay đổi gì? Chỉ **số mũ của 2** trong phân tích thừa số của nó tăng thêm 1; phần lẻ giữ nguyên. Vậy với một mảng con cố định, phần lẻ của gcd không đổi, chỉ có lũy thừa của 2 trong gcd có thể thay đổi.
+- Lũy thừa của 2 trong gcd = **số mũ nhỏ nhất** của 2 trong các phần tử. Muốn nó tăng, phải nhân đôi **tất cả** các phần tử đang đạt số mũ nhỏ nhất đó. Mỗi phần tử chỉ nhân đôi được một lần, nên gcd tăng tối đa **gấp đôi**, không hơn.
+- Kết luận cho một mảng con: nếu số phần tử có số mũ nhỏ nhất ≤ `k` thì điểm = độ dài × gcd × 2; ngược lại điểm = độ dài × gcd. Không cần chọn gì nữa!
+- n ≤ 1500 nên duyệt mọi mảng con O(n²) là được: cố định đầu trái, mở rộng đầu phải, cập nhật gcd, số mũ nhỏ nhất và số lần nó xuất hiện.
+
+### Kiến thức cần có trước
+
+- Thuật toán Euclid cho gcd; gcd của một dãy cập nhật dần: `g = gcd(g, x)`.
+- Số mũ của 2 = số bit 0 cuối (trailing zeros).
+- Duyệt mọi mảng con bằng hai vòng lặp, cập nhật thông tin tăng dần.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [4, 8, 12, 6]`, `k = 1`. Số mũ của 2: `4 → 2`, `8 → 3`, `12 → 2`, `6 → 1`.
+
+```mermaid
+flowchart TD
+    A["Mảng con [4, 8, 12]<br/>gcd = 4, số mũ nhỏ nhất 2"] --> B{"Số phần tử có mũ 2:<br/>4 và 12 → 2 phần tử, 2 ≤ k=1 ?"}
+    B -- "Không" --> C["Điểm = 3 × 4 = 12"]
+    D["Mảng con [4, 8]<br/>gcd = 4, mũ nhỏ nhất 2"] --> E{"Chỉ có 4 đạt mũ 2:<br/>1 ≤ k ?"}
+    E -- "Có" --> F["Nhân đôi 4 → 8<br/>gcd = 8, điểm = 2 × 8 = 16"]
+    G["Mảng con [8, 12]<br/>gcd 4, chỉ 12 đạt mũ 2"] --> H["Nhân đôi 12 → 24<br/>gcd 8, điểm 16"]
+    I["Mảng con [12] → nhân đôi<br/>điểm 24"] --> J(["Đáp án 24"])
+```
+
+Vòng lặp mở rộng cho một đầu trái:
+
+```mermaid
+flowchart LR
+    S["l cố định, g = 0, low = ∞, cnt = 0"] --> R["thêm nums[r]:<br/>g = gcd(g, nums[r])"]
+    R --> U{"mũ của nums[r] so với low"}
+    U -- "nhỏ hơn" --> U1["low = mũ, cnt = 1"]
+    U -- "bằng" --> U2["cnt += 1"]
+    U -- "lớn hơn" --> U3["giữ nguyên"]
+    U1 --> SC["điểm = len × g × (cnt ≤ k ? 2 : 1)"]
+    U2 --> SC
+    U3 --> SC
+    SC --> R
+```
+
+### Các bước giải
+
+1. Tính trước số mũ của 2 cho từng phần tử.
+2. Với mỗi đầu trái `l`: `g = 0`, `low = ∞`, `cnt = 0`.
+3. Với mỗi đầu phải `r ≥ l`: cập nhật `g`, `low`, `cnt`.
+4. Tính điểm theo quy tắc trên, cập nhật đáp án (dùng số nguyên 64 bit).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² log V): mỗi bước mở rộng một phép gcd.
+- **Bộ nhớ:** O(n) cho mảng số mũ.
+
+### Sau bài này bạn nên biết
+
+- Một phép biến đổi "nhỏ" (nhân 2) chỉ chạm vào **một thừa số nguyên tố**; hãy tách bài toán theo thừa số đó.
+- gcd bị chặn bởi phần tử "yếu nhất" ở mỗi thừa số nguyên tố: muốn nâng gcd phải nâng **mọi** phần tử yếu nhất.
+- Điểm có thể tới khoảng 1500 × 2·10^9: cần 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [2447. Number of Subarrays With GCD Equal to K](#p2447): duyệt mảng con và cập nhật gcd dần, cùng khung O(n²).
+- [2654. Minimum Number of Operations to Make All Array Elements Equal to 1](#p2654): tìm mảng con ngắn nhất có gcd bằng 1.
+- [1979. Find Greatest Common Divisor of Array](#p1979): bài nhập môn gcd.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](#p0204) (Array, Enumeration, Math, Number Theory)
+- [2761. Prime Pairs With Target Sum](#p2761) (Array, Enumeration, Math, Number Theory)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Math, Number Theory)
+- [3411. Maximum Subarray With Equal Products](03-cua-so-truot.md#p3411) (Array, Enumeration, Math, Number Theory)
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
+- [952. Largest Component Size by Common Factor](14-do-thi-bfs-dfs.md#p0952) (Array, Math, Number Theory)
+
+---
+
+## <a id="p3577"></a>3577. Count the Number of Computer Unlocking Permutations
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Brainteaser, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-computer-unlocking-permutations/) · [Lời giải 4 ngôn ngữ](../../medium/3577-count-the-number-of-computer-unlocking-permutations/)
+
+### Bài toán hỏi gì
+
+Có n máy tính, máy 0 đã mở khóa sẵn. Máy `i` chỉ mở được nhờ một máy `j < i` đã mở và có độ phức tạp **nhỏ hơn hẳn**. Đếm số thứ tự (hoán vị) mở khóa hợp lệ cho tất cả các máy, lấy dư 10^9 + 7.
+
+### Cách nghĩ
+
+- **Ngây thơ:** sinh mọi hoán vị và kiểm tra: (n-1)! hoán vị, không khả thi.
+- Đề gắn thẻ "Brainteaser" — có một mẹo làm sụp đổ cả bài. Hãy hỏi: **máy nào khó mở nhất về mặt ràng buộc?**
+- Xét máy có độ phức tạp nhỏ nhất trong các máy `1..n-1`. Nếu độ phức tạp của nó **≤** độ phức tạp của máy 0, thì không máy nào trong toàn bộ dãy nhỏ hơn hẳn nó, nên nó **không bao giờ mở được** → đáp án 0.
+- Ngược lại, mọi máy khác đều phức tạp hơn hẳn máy 0. Máy 0 có chỉ số nhỏ nhất và luôn mở sẵn, nên **chính máy 0 mở được bất kỳ máy nào, vào bất kỳ lúc nào**. Thứ tự giữa các máy còn lại hoàn toàn tự do → **(n-1)!** cách.
+- Bài có vẻ là đếm có ràng buộc phức tạp, nhưng thực ra chỉ là "hoặc không có cách nào, hoặc mọi cách đều được".
+
+### Kiến thức cần có trước
+
+- Hoán vị và giai thừa, tính giai thừa theo modulo.
+- Lập luận "phần tử cực trị" để chứng minh không thể.
+
+### Ý tưởng và sơ đồ
+
+```mermaid
+flowchart TD
+    S["Duyệt i = 1..n-1"] --> Q{"complexity[i] ≤ complexity[0] ?"}
+    Q -- "Có" --> Z(["Máy i không thể mở: trả về 0"])
+    Q -- "Không" --> M["ans = ans × i mod 1e9+7"]
+    M --> S
+    S -- "Hết" --> R(["Trả về ans = (n-1)!"])
+```
+
+Ví dụ `complexity = [1, 2, 3]`: máy 1 và máy 2 đều > 1, máy 0 mở được cả hai theo thứ tự nào cũng được: `[0, 1, 2]` và `[0, 2, 1]` → 2 = 2!.
+
+```mermaid
+flowchart LR
+    Z0["Máy 0 (độ phức tạp 1)"] -- "mở" --> Z1["Máy 1 (2)"]
+    Z0 -- "mở" --> Z2["Máy 2 (3)"]
+```
+
+Ví dụ `[3, 3, 3, 4, 4, 4]`: máy 1 có độ phức tạp 3, không nhỏ hơn hẳn được ai → 0.
+
+### Các bước giải
+
+1. `ans = 1`.
+2. Với `i` từ 1 tới n-1: nếu `complexity[i] ≤ complexity[0]` thì trả về 0; ngược lại `ans = ans × i mod 1e9+7`.
+3. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Trước khi lao vào đếm tổ hợp phức tạp, thử tìm **lập luận phần tử cực trị**: phần tử nhỏ nhất/lớn nhất thường quyết định tính khả thi.
+- Một "nút gốc" kết nối được với mọi phần tử biến ràng buộc thứ tự thành không ràng buộc.
+- Nhân modulo từng bước để tránh tràn số; trong C# dùng `long`.
+
+### Bài nâng cao gợi ý
+
+- [1359. Count All Valid Pickup and Delivery Options](#p1359): đếm hoán vị có ràng buộc thứ tự thật sự, công thức nhân dần.
+- [46. Permutations](09-quay-lui.md#p0046): sinh hoán vị — nền tảng để hiểu (n-1)! thứ tự.
+
+### Bài liên quan (cùng tag)
+
+- [810. Chalkboard XOR Game](#p0810) (Array, Brainteaser, Math)
+- [1467. Probability of a Two Boxes Having The Same Number of Distinct Balls](#p1467) (Array, Combinatorics, Math)
+- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Combinatorics, Math)
+- [1643. Kth Smallest Instructions](10-quy-hoach-dong.md#p1643) (Array, Combinatorics, Math)
+- [1735. Count Ways to Make Array With Product](#p1735) (Array, Combinatorics, Math)
+- [1863. Sum of All Subset XOR Totals](#p1863) (Array, Combinatorics, Math)

@@ -127,6 +127,16 @@ flowchart TD
 | 2717 | [Semi-Ordered Permutation](#p2717) | Dễ | Find positions of 1 and n; subtract one swap when they cross |
 | 2739 | [Total Distance Traveled](#p2739) | Dễ | Simulate in steps of five litres |
 | 2906 | [Construct Product Matrix](#p2906) | Trung bình | Prefix and suffix products over the flattened grid |
+| 3402 | [Minimum Operations to Make Columns Strictly Increasing](#p3402) | Dễ | Greedy: raise each cell to just above the one above it |
+| 3417 | [Zigzag Grid Traversal With Skip](#p3417) | Dễ | Simulate the snake order with one global take/skip flag |
+| 3433 | [Count Mentions Per User](#p3433) | Trung bình | Sort events, then simulate with online-again times |
+| 3446 | [Sort Matrix by Diagonals](#p3446) | Trung bình | Sort each diagonal |
+| 3494 | [Find the Minimum Amount of Time to Brew Potions](#p3494) | Trung bình | Greedy earliest start with prefix sums |
+| 3522 | [Calculate Score After Performing Instructions](#p3522) | Trung bình | Simulation with a visited array |
+| 3537 | [Fill a Special Grid](#p3537) | Trung bình | Recursive quadrant filling (divide and conquer) |
+| 3546 | [Equal Sum Grid Partition I](#p3546) | Trung bình | Prefix sums over rows and columns |
+| 3548 | [Equal Sum Grid Partition II](#p3548) | Khó | Prefix sums with value counts and connectivity cases |
+| 3567 | [Minimum Absolute Difference in Sliding Submatrix](#p3567) | Trung bình | Brute force each window, sort and compare neighbours |
 
 ---
 
@@ -724,9 +734,9 @@ flowchart LR
 - [2424. Longest Uploaded Prefix](15-thiet-ke-cau-truc-du-lieu.md#p2424) (Binary Search, Design, Hash Table, Ordered Set, Union-Find)
 - [1348. Tweet Counts Per Frequency](15-thiet-ke-cau-truc-du-lieu.md#p1348) (Binary Search, Design, Hash Table, Ordered Set)
 - [2034. Stock Price Fluctuation](15-thiet-ke-cau-truc-du-lieu.md#p2034) (Data Stream, Design, Hash Table, Ordered Set)
+- [3508. Implement Router](08-tim-kiem-nhi-phan.md#p3508) (Binary Search, Design, Hash Table, Ordered Set)
 - [729. My Calendar I](#p0729) (Binary Search, Design, Ordered Set)
 - [731. My Calendar II](#p0731) (Binary Search, Design, Ordered Set)
-- [732. My Calendar III](18-mang-cong-don-va-cay-fenwick.md#p0732) (Binary Search, Design, Ordered Set)
 
 ---
 
@@ -896,8 +906,8 @@ flowchart TD
 - [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Hash Table, Math)
 - [963. Minimum Area Rectangle II](05-toan-va-bit.md#p0963) (Array, Geometry, Hash Table, Math)
 - [2249. Count Lattice Points Inside a Circle](05-toan-va-bit.md#p2249) (Array, Geometry, Hash Table, Math)
+- [3588. Find Maximum Area of a Triangle](01-mang-va-bang-bam.md#p3588) (Array, Geometry, Hash Table, Math)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Hash Table, Math)
-- [335. Self Crossing](05-toan-va-bit.md#p0335) (Array, Geometry, Math)
 
 ---
 
@@ -4008,11 +4018,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [2931. Maximum Spending After Buying Items](11-tham-lam.md#p2931) (Array, Greedy, Matrix, Sorting)
+- [3462. Maximum Sum With at Most K Elements](11-tham-lam.md#p3462) (Array, Greedy, Matrix, Sorting)
 - [179. Largest Number](11-tham-lam.md#p0179) (Array, Greedy, Sorting)
 - [324. Wiggle Sort II](17-sap-xep-heap-chia-de-tri.md#p0324) (Array, Greedy, Sorting)
 - [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Greedy, Sorting)
-- [452. Minimum Number of Arrows to Burst Balloons](11-tham-lam.md#p0452) (Array, Greedy, Sorting)
 
 ---
 
@@ -6932,3 +6942,811 @@ flowchart TD
 - [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
 - [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
 - [1444. Number of Ways of Cutting a Pizza](10-quy-hoach-dong.md#p1444) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p3402"></a>3402. Minimum Operations to Make Columns Strictly Increasing
+
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-columns-strictly-increasing/) · [Lời giải 4 ngôn ngữ](../../easy/3402-minimum-operations-to-make-columns-strictly-increasing/)
+
+### Bài toán hỏi gì
+
+Cho một lưới số nguyên không âm. Mỗi thao tác tăng một ô lên 1 đơn vị. Cần ít nhất bao nhiêu thao tác để mọi cột đều **tăng ngặt** khi đọc từ trên xuống dưới?
+
+### Cách nghĩ
+
+- **Quan sát 1:** thao tác chỉ đụng đến một ô, và điều kiện chỉ nói về từng cột. Vậy các cột **độc lập**: tổng chi phí là tổng chi phí từng cột.
+- **Quan sát 2:** ta chỉ được **tăng**, không được giảm. Ô trên cùng không có ràng buộc nào phía trên nên giữ nguyên là tốt nhất (tăng nó chỉ làm khó các ô bên dưới).
+- **Tham lam từ trên xuống:** khi đến ô thứ `r`, ô phía trên đã có giá trị cuối cùng `prev`. Ô này phải đạt ít nhất `prev + 1`, và không thể nhỏ hơn giá trị hiện có của nó. Vậy giá trị nhỏ nhất hợp lệ là `max(ô, prev + 1)`.
+- Vì sao chọn giá trị **nhỏ nhất** là tối ưu? Nó vừa tốn ít thao tác nhất cho ô hiện tại, vừa đặt ra "ngưỡng" thấp nhất cho ô kế tiếp. Không có lý do gì để tăng thêm.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều theo cột.
+- Tư duy tham lam đơn giản: "đáp ứng ràng buộc với chi phí nhỏ nhất ở từng bước".
+- Bài tương tự một chiều: [1827. Minimum Operations to Make the Array Increasing](11-tham-lam.md#p1827).
+
+### Ý tưởng và sơ đồ
+
+Xét cột `[3, 1, 3, 0]`:
+
+```mermaid
+flowchart LR
+    A["ô 0 = 3<br/>giữ nguyên, prev = 3"] --> B["ô 1 = 1<br/>cần ≥ 4<br/>+3, prev = 4"]
+    B --> C["ô 2 = 3<br/>cần ≥ 5<br/>+2, prev = 5"]
+    C --> D["ô 3 = 0<br/>cần ≥ 6<br/>+6, prev = 6"]
+    D --> R(["Cột này tốn 11"])
+```
+
+Quyết định tại mỗi ô:
+
+```mermaid
+flowchart TD
+    X["Ô có giá trị v, ô trên đã thành prev"] --> Q{"v > prev ?"}
+    Q -- "Có" --> K["Giữ nguyên, prev = v"]
+    Q -- "Không" --> U["Tăng lên prev + 1<br/>tốn prev + 1 - v"]
+    U --> P["prev = prev + 1"]
+```
+
+### Các bước giải
+
+1. Với mỗi cột, đặt `prev` bằng giá trị ô trên cùng.
+2. Với mỗi ô bên dưới: `need = max(ô, prev + 1)`, cộng `need - ô` vào đáp án, gán `prev = need`.
+3. Trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô xét đúng một lần.
+- **Bộ nhớ:** O(1), không sửa lưới gốc.
+
+### Sau bài này bạn nên biết
+
+- Khi ràng buộc chỉ liên quan từng cột (hoặc từng hàng), hãy **tách bài toán** thành các phần độc lập.
+- Mẫu "chỉ được tăng, cần dãy tăng ngặt": giữ phần tử đầu, mỗi phần tử sau nâng lên `max(chính nó, trước + 1)`.
+- Lưu ý dùng giá trị **sau khi đã tăng** của ô trên, không phải giá trị gốc.
+
+### Bài nâng cao gợi ý
+
+- [1827. Minimum Operations to Make the Array Increasing](11-tham-lam.md#p1827): đúng phiên bản một chiều của bài này.
+- [945. Minimum Increment to Make Array Unique](11-tham-lam.md#p0945): cũng chỉ được tăng, nhưng được tự do sắp xếp trước.
+- [2366. Minimum Replacements to Sort the Array](11-tham-lam.md#p2366): biến thể khó hơn, phải tách phần tử thay vì tăng, xử lý từ phải sang trái.
+
+### Bài liên quan (cùng tag)
+
+- [807. Max Increase to Keep City Skyline](#p0807) (Array, Greedy, Matrix)
+- [861. Score After Flipping Matrix](11-tham-lam.md#p0861) (Array, Greedy, Matrix)
+- [1253. Reconstruct a 2-Row Binary Matrix](11-tham-lam.md#p1253) (Array, Greedy, Matrix)
+- [1536. Minimum Swaps to Arrange a Binary Grid](11-tham-lam.md#p1536) (Array, Greedy, Matrix)
+- [1605. Find Valid Matrix Given Row and Column Sums](11-tham-lam.md#p1605) (Array, Greedy, Matrix)
+- [1727. Largest Submatrix With Rearrangements](#p1727) (Array, Greedy, Matrix)
+
+---
+
+## <a id="p3417"></a>3417. Zigzag Grid Traversal With Skip
+
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/zigzag-grid-traversal-with-skip/) · [Lời giải 4 ngôn ngữ](../../easy/3417-zigzag-grid-traversal-with-skip/)
+
+### Bài toán hỏi gì
+
+Đi qua lưới theo kiểu "rắn bò": hàng đầu từ trái sang phải, hàng sau từ phải sang trái, cứ thế xen kẽ. Trên đường đi, lấy ô thứ nhất, bỏ ô thứ hai, lấy ô thứ ba... và trả về các giá trị đã lấy theo thứ tự đi.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng** thuần túy; cái khó không nằm ở thuật toán mà ở việc tách đúng **các trạng thái độc lập**:
+  1. Chiều đi của hàng hiện tại: hàng chẵn đi phải, hàng lẻ đi trái.
+  2. Ô kế tiếp được **lấy hay bỏ**.
+- **Cái bẫy:** đặt lại nhịp "lấy, bỏ" ở đầu mỗi hàng. Quy tắc áp dụng cho **cả đường đi**, nên nhịp phải chạy liên tục qua ranh giới các hàng. Ví dụ hàng có số ô lẻ thì hàng sau bắt đầu bằng "bỏ".
+- Một biến boolean `take`, lật sau **mỗi** ô được thăm (dù lấy hay bỏ), giải quyết gọn gàng.
+- Cách khác tương đương: lấy ô khi tổng số ô đã đi qua là chẵn; nhưng một biến cờ dễ đọc hơn.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng hai chiều, duyệt ngược một hàng.
+- Bài duyệt lưới theo thứ tự đặc biệt: [54. Spiral Matrix](#p0054).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới 3 × 3 `[[1,2,3],[4,5,6],[7,8,9]]`: thứ tự rắn bò là `1 2 3 6 5 4 7 8 9`.
+
+```mermaid
+flowchart LR
+    A["1: lấy"] --> B["2: bỏ"] --> C["3: lấy"]
+    C --> D["6: bỏ"] --> E["5: lấy"] --> F["4: bỏ"]
+    F --> G["7: lấy"] --> H["8: bỏ"] --> I["9: lấy"]
+    I --> R(["[1, 3, 5, 7, 9]"])
+```
+
+Nhịp lấy/bỏ không bị đặt lại khi xuống hàng (hàng 2 bắt đầu bằng "bỏ" vì hàng 1 có số ô lẻ).
+
+```mermaid
+flowchart TD
+    S["take = true"] --> R1["Hàng r: chẵn thì đi trái sang phải,<br/>lẻ thì đi phải sang trái"]
+    R1 --> C["Thăm ô v"]
+    C --> Q{"take ?"}
+    Q -- "Có" --> A["Thêm v vào kết quả"] --> F["take = not take"]
+    Q -- "Không" --> F
+    F --> N{"Còn ô trong hàng?"}
+    N -- "Có" --> C
+    N -- "Không" --> R1
+```
+
+### Các bước giải
+
+1. `take = true`, kết quả rỗng.
+2. Với mỗi hàng `r`: duyệt xuôi nếu `r` chẵn, ngược nếu `r` lẻ.
+3. Với mỗi ô: nếu `take` thì thêm vào kết quả; sau đó lật `take`.
+4. Trả về kết quả.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n), mỗi ô thăm một lần.
+- **Bộ nhớ:** O(1) ngoài mảng kết quả.
+
+### Sau bài này bạn nên biết
+
+- Trong bài mô phỏng, liệt kê rõ **các biến trạng thái** và **phạm vi** của từng biến (theo hàng hay toàn cục) trước khi viết mã.
+- Duyệt "rắn bò" = đổi chiều theo tính chẵn lẻ của chỉ số hàng.
+- Kiểm thử với số cột **lẻ** và **chẵn** để bắt lỗi đặt lại nhịp sai chỗ.
+
+### Bài nâng cao gợi ý
+
+- [54. Spiral Matrix](#p0054): duyệt xoắn ốc, mô phỏng với nhiều trạng thái chiều đi hơn.
+- [498. Diagonal Traverse](#p0498): duyệt chéo đổi chiều xen kẽ.
+- [103. Binary Tree Zigzag Level Order Traversal](13-cay-nhi-phan.md#p0103): duyệt cây theo từng mức kiểu zigzag.
+- [6. Zigzag Conversion](04-xu-ly-chuoi.md#p0006): viết chuỗi theo hình zigzag, cùng tinh thần mô phỏng đổi chiều.
+
+### Bài liên quan (cùng tag)
+
+- [54. Spiral Matrix](#p0054) (Array, Matrix, Simulation)
+- [59. Spiral Matrix II](#p0059) (Array, Matrix, Simulation)
+- [289. Game of Life](#p0289) (Array, Matrix, Simulation)
+- [498. Diagonal Traverse](#p0498) (Array, Matrix, Simulation)
+- [566. Reshape the Matrix](#p0566) (Array, Matrix, Simulation)
+- [749. Contain Virus](14-do-thi-bfs-dfs.md#p0749) (Array, Matrix, Simulation)
+
+---
+
+## <a id="p3433"></a>3433. Count Mentions Per User
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-mentions-per-user/) · [Lời giải 4 ngôn ngữ](../../medium/3433-count-mentions-per-user/)
+
+### Bài toán hỏi gì
+
+Có một nhật ký sự kiện (không theo thứ tự thời gian) gồm tin nhắn và sự kiện "người dùng ngoại tuyến". Tin nhắn có thể nhắc danh sách id cụ thể, nhắc tất cả (`ALL`), hoặc nhắc mọi người đang trực tuyến (`HERE`). Người dùng ngoại tuyến sẽ tự trực tuyến trở lại sau 60 đơn vị thời gian. Đếm số lần mỗi người được nhắc.
+
+### Cách nghĩ
+
+- Đây là bài **mô phỏng**: phát lại các sự kiện theo đúng thứ tự thời gian, giữ trạng thái từng người.
+- **Bẫy thứ nhất, thứ tự:** dữ liệu vào không sắp xếp, và khi hai sự kiện cùng thời điểm thì thay đổi trạng thái (ngoại tuyến) phải được xử lý **trước** tin nhắn. Sắp xếp theo khóa `(thời điểm, ngoại tuyến trước tin nhắn)`.
+- **Mô hình trạng thái gọn:** thay vì lưu cờ trực tuyến và lên lịch sự kiện "trở lại", lưu `onlineAt[u]` = thời điểm người `u` trực tuyến trở lại (ban đầu 0). Ngoại tuyến lúc `t` thì `onlineAt[u] = t + 60`. Người `u` trực tuyến tại `t` khi `onlineAt[u] ≤ t`.
+- **Bẫy thứ hai, đếm:** danh sách id có thể lặp một id nhiều lần, mỗi lần đều tính; người đang ngoại tuyến vẫn được tính khi bị nhắc tên trực tiếp hoặc qua `ALL`.
+- `ALL` cộng cho tất cả, nên chỉ cần đếm số tin `ALL` rồi cộng vào cuối, khỏi duyệt mọi người dùng mỗi lần.
+
+### Kiến thức cần có trước
+
+- Sắp xếp với khóa nhiều thành phần.
+- Mô phỏng theo sự kiện, biểu diễn trạng thái hết hạn bằng mốc thời gian.
+
+### Ý tưởng và sơ đồ
+
+Xử lý một sự kiện sau khi đã sắp xếp:
+
+```mermaid
+flowchart TD
+    E["Sự kiện tại thời điểm t"] --> K{"Loại?"}
+    K -- "OFFLINE u" --> O["onlineAt[u] = t + 60"]
+    K -- "MESSAGE" --> D{"Nội dung?"}
+    D -- "ALL" --> A["allCount += 1"]
+    D -- "HERE" --> H["Mọi u có onlineAt[u] ≤ t: +1"]
+    D -- "danh sách id" --> I["Mỗi lần xuất hiện của id: +1"]
+```
+
+Ví dụ hai người dùng: tin nhắn lúc 10 nhắc `id1 id0`, người 0 ngoại tuyến lúc 11, tin `HERE` lúc 71.
+
+```mermaid
+flowchart LR
+    T1["t = 10: nhắc id1, id0<br/>đếm [1, 1]"] --> T2["t = 11: người 0 ngoại tuyến<br/>onlineAt[0] = 71"]
+    T2 --> T3["t = 71: HERE<br/>người 0 đã trở lại (71 ≤ 71)<br/>đếm [2, 2]"]
+```
+
+### Các bước giải
+
+1. Sắp xếp sự kiện theo thời điểm; cùng thời điểm thì `OFFLINE` trước `MESSAGE`.
+2. Duyệt: cập nhật `onlineAt`, hoặc cộng số lần nhắc theo ba trường hợp.
+3. Cộng `allCount` cho mọi người và trả về mảng đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(E log E + E × U) với `E` sự kiện và `U` người dùng (mỗi `HERE` duyệt mọi người), cộng độ dài các danh sách id.
+- **Bộ nhớ:** O(E + U).
+
+### Sau bài này bạn nên biết
+
+- Bài mô phỏng: đọc kỹ quy tắc thứ tự khi trùng thời điểm, đó thường là chỗ sai.
+- Trạng thái "tạm thời trong một khoảng" có thể lưu bằng mốc hết hạn thay vì lên lịch sự kiện ngược lại.
+- Thao tác "cộng cho tất cả" nên dồn thành một biến đếm chung.
+
+### Bài nâng cao gợi ý
+
+- [1604. Alert Using Same Key-Card Three or More Times in a One Hour Period](01-mang-va-bang-bam.md#p1604): mô phỏng theo thời gian với cửa sổ một giờ.
+- [2402. Meeting Rooms III](17-sap-xep-heap-chia-de-tri.md#p2402): mô phỏng theo sự kiện, cần hàng đợi ưu tiên cho phòng trống và phòng bận.
+- [1396. Design Underground System](15-thiet-ke-cau-truc-du-lieu.md#p1396): lưu trạng thái theo người dùng giữa các sự kiện.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Math, Sorting)
+- [368. Largest Divisible Subset](10-quy-hoach-dong.md#p0368) (Array, Math, Sorting)
+- [462. Minimum Moves to Equal Array Elements II](05-toan-va-bit.md#p0462) (Array, Math, Sorting)
+- [539. Minimum Time Difference](05-toan-va-bit.md#p0539) (Array, Math, Sorting)
+- [628. Maximum Product of Three Numbers](05-toan-va-bit.md#p0628) (Array, Math, Sorting)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Math, Sorting)
+
+---
+
+## <a id="p3446"></a>3446. Sort Matrix by Diagonals
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-matrix-by-diagonals/) · [Lời giải 4 ngôn ngữ](../../medium/3446-sort-matrix-by-diagonals/)
+
+### Bài toán hỏi gì
+
+Cho ma trận vuông. Sắp xếp lại từng đường chéo chạy từ trên-trái xuống dưới-phải: các đường chéo nằm ở nửa dưới-trái (kể cả đường chéo chính) xếp **giảm dần**, các đường chéo ở nửa trên-phải xếp **tăng dần**.
+
+### Cách nghĩ
+
+- **Quan sát cốt lõi:** các ô trên cùng một đường chéo có chung hiệu `cột - hàng`. Gọi hiệu đó là `d`, chạy từ `-(n-1)` đến `n-1`, tổng cộng `2n - 1` đường chéo.
+- Các đường chéo **độc lập** với nhau: sắp xếp đường này không ảnh hưởng đường kia. Vậy chỉ cần xử lý từng đường chéo như một mảng một chiều: lấy ra, sắp xếp, ghi lại.
+- Chiều sắp xếp phụ thuộc dấu của `d`: `d ≤ 0` (dưới-trái, gồm đường chéo chính) giảm dần; `d > 0` (trên-phải) tăng dần.
+- Không cần thuật toán phức tạp; cái khó duy nhất là **duyệt đường chéo đúng chỉ số**. Điểm xuất phát của đường chéo `d` là `(0, d)` nếu `d ≥ 0`, hoặc `(-d, 0)` nếu `d < 0`; sau đó tăng cả hàng lẫn cột.
+
+### Kiến thức cần có trước
+
+- Duyệt ma trận theo đường chéo, nhận diện đường chéo bằng `cột - hàng` (hoặc `hàng + cột` cho đường chéo ngược).
+- Sắp xếp với chiều tăng/giảm tùy chọn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ma trận `[[1,7,3],[9,8,2],[4,5,6]]`:
+
+```mermaid
+flowchart TD
+    D0["d = 0 (chính): 1, 8, 6<br/>giảm dần → 8, 6, 1"]
+    Dm1["d = -1: 9, 5<br/>giảm dần → 9, 5"]
+    Dm2["d = -2: 4<br/>giữ nguyên"]
+    Dp1["d = 1: 7, 2<br/>tăng dần → 2, 7"]
+    Dp2["d = 2: 3<br/>giữ nguyên"]
+    D0 --> R(["[[8,2,3],[9,6,7],[4,5,1]]"])
+    Dm1 --> R
+    Dm2 --> R
+    Dp1 --> R
+    Dp2 --> R
+```
+
+Quy trình cho mỗi đường chéo:
+
+```mermaid
+flowchart LR
+    S["Chọn d"] --> P["Điểm đầu: (0, d) nếu d ≥ 0<br/>ngược lại (-d, 0)"]
+    P --> C["Thu các ô (i, j), i++ j++<br/>đến khi ra khỏi ma trận"]
+    C --> Q{"d ≤ 0?"}
+    Q -- "Có" --> DESC["Sắp giảm dần"]
+    Q -- "Không" --> ASC["Sắp tăng dần"]
+    DESC --> W["Ghi lại theo cùng thứ tự ô"]
+    ASC --> W
+```
+
+### Các bước giải
+
+1. Với `d` từ `-(n-1)` đến `n-1`, xác định ô đầu tiên của đường chéo.
+2. Đi chéo xuống, gom các giá trị vào một danh sách.
+3. Sắp xếp giảm dần nếu `d ≤ 0`, tăng dần nếu `d > 0`.
+4. Đi lại đúng đường chéo đó và ghi các giá trị đã sắp.
+5. Trả về ma trận.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² log n): tổng độ dài các đường chéo là n², mỗi đường sắp xếp mất thêm hệ số log.
+- **Bộ nhớ:** O(n) cho một đường chéo tạm.
+
+### Sau bài này bạn nên biết
+
+- **Bất biến của đường chéo:** `cột - hàng` không đổi trên đường chéo chính hướng; `hàng + cột` không đổi trên đường chéo phụ hướng. Hai bất biến này xuất hiện trong rất nhiều bài ma trận (N-Queens, duyệt chéo...).
+- Tách bài toán 2D thành nhiều bài 1D độc lập là một chiến lược đơn giản mà hiệu quả.
+- Cẩn thận ranh giới: đường chéo chính thuộc nhóm "giảm dần".
+
+### Bài nâng cao gợi ý
+
+- [1329. Sort the Matrix Diagonally](#p1329): cùng ý tưởng, mọi đường chéo sắp tăng dần.
+- [498. Diagonal Traverse](#p0498): duyệt ma trận theo đường chéo phụ, đổi chiều xen kẽ.
+- [766. Toeplitz Matrix](#p0766): kiểm tra mỗi đường chéo có cùng giá trị.
+- [51. N-Queens](09-quay-lui.md#p0051): dùng bất biến `hàng ± cột` để đánh dấu đường chéo bị khống chế.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
+- [1030. Matrix Cells in Distance Order](#p1030) (Array, Matrix, Sorting)
+- [1329. Sort the Matrix Diagonally](#p1329) (Array, Matrix, Sorting)
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Matrix, Sorting)
+- [1632. Rank Transform of a Matrix](14-do-thi-bfs-dfs.md#p1632) (Array, Matrix, Sorting)
+- [1727. Largest Submatrix With Rearrangements](#p1727) (Array, Matrix, Sorting)
+
+---
+
+## <a id="p3494"></a>3494. Find the Minimum Amount of Time to Brew Potions
+
+**Độ khó:** Trung bình · **Tag:** Array, Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-amount-of-time-to-brew-potions/) · [Lời giải 4 ngôn ngữ](../../medium/3494-find-the-minimum-amount-of-time-to-brew-potions/)
+
+### Bài toán hỏi gì
+
+Có `n` phù thủy làm việc theo dây chuyền và `m` lọ thuốc được pha lần lượt. Phù thủy `i` cần `skill[i] * mana[j]` đơn vị thời gian cho lọ `j`; mỗi phù thủy chỉ làm một lọ một lúc, và lọ thuốc phải được chuyền **ngay lập tức** sang phù thủy kế tiếp khi xong (không được chờ giữa chừng). Tìm thời điểm lọ cuối cùng hoàn thành.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng từng mốc thời gian, hoặc thử dời thời điểm bắt đầu của mỗi lọ từng đơn vị một cho tới khi không xung đột. Thời gian có thể lên tới cỡ 10^14, nên không thể đi từng bước.
+- **Quan sát then chốt:** vì lọ thuốc **không bao giờ chờ** giữa hai phù thủy, toàn bộ lịch trình của lọ `j` bị khóa cứng bởi đúng **một con số**: thời điểm bắt đầu `t`. Phù thủy `i` làm lọ đó từ `t + P[i]·m` tới `t + P[i+1]·m`, với `P` là tổng tiền tố của `skill` và `m = mana[j]`.
+- **Ràng buộc duy nhất:** phù thủy `i` phải xong lọ trước đó, tức `t + P[i]·m ≥ finish[i]`. Vậy thời điểm sớm nhất là `t = max_i (finish[i] - P[i]·m)`.
+- **Vì sao bắt đầu sớm nhất là tối ưu?** Bắt đầu sớm làm mọi `finish[i]` mới nhỏ hơn hoặc bằng, nên chỉ giúp các lọ sau bắt đầu sớm hơn. Tham lam này an toàn.
+- Mỗi lọ tốn O(n) để tìm `t` và O(n) để cập nhật `finish`, tổng O(n·m).
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố.
+- Mô phỏng lịch trình / dây chuyền: [1701. Average Waiting Time](11-tham-lam.md#p1701).
+- Lập luận tham lam "làm sớm nhất có thể không bao giờ thiệt".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `skill = [1, 2, 3, 4]`, `mana = [1, 2]`, `P = [0, 1, 3, 6, 10]`.
+
+```mermaid
+flowchart TD
+    A["Lọ 0, m = 1, t = 0"] --> B["finish = [1, 3, 6, 10]"]
+    B --> C["Lọ 1, m = 2: t = max(1-0, 3-2, 6-6, 10-12) = 1"]
+    C --> D["finish = 1 + 2·[1, 3, 6, 10] = [3, 7, 13, 21]"]
+    D --> E(["Đáp án 21"])
+```
+
+Ràng buộc chặt nhất ở lọ 1 đến từ phù thủy 0 (`1 - 0 = 1`): lọ 1 không thể bắt đầu trước khi phù thủy đầu tiên rảnh. Ở dữ liệu khác, ràng buộc chặt có thể nằm ở một phù thủy giữa dây chuyền, khi lọ mới có `mana` lớn hơn lọ trước.
+
+Dòng thời gian của một lọ thuốc:
+
+```mermaid
+sequenceDiagram
+    participant W0 as Phù thủy 0
+    participant W1 as Phù thủy 1
+    participant W2 as Phù thủy 2
+    Note over W0: bắt đầu tại t
+    W0->>W1: chuyền ngay tại t + P[1]·m
+    W1->>W2: chuyền ngay tại t + P[2]·m
+    Note over W2: xong tại t + P[3]·m
+```
+
+### Các bước giải
+
+1. Tính tổng tiền tố `P` của `skill`.
+2. Khởi tạo `finish[i] = 0` cho mọi phù thủy.
+3. Với mỗi lọ `m`: tính `t = max_i (finish[i] - P[i]·m)` (không âm), rồi cập nhật `finish[i] = t + P[i+1]·m`.
+4. Trả về `finish[n-1]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · m).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Khi một đối tượng "không được chờ", lịch trình của nó chỉ có **một bậc tự do**; hãy biểu diễn mọi thứ theo biến đó.
+- Ràng buộc dạng `t + a_i ≥ b_i` cho mọi `i` gom lại thành `t ≥ max(b_i - a_i)`.
+- Dùng số nguyên 64 bit: thời gian có thể vượt 2^31.
+- Một cách khác tương đương là quét xuôi để lấy thời điểm xong nhỏ nhất rồi quét ngược để "kéo" lịch trình về liền mạch.
+
+### Bài nâng cao gợi ý
+
+- [1701. Average Waiting Time](11-tham-lam.md#p1701): mô phỏng một đầu bếp xử lý khách lần lượt.
+- [1834. Single-Threaded CPU](17-sap-xep-heap-chia-de-tri.md#p1834): lập lịch với hàng đợi ưu tiên.
+- [2365. Task Scheduler II](#p2365): tính thời điểm sớm nhất thỏa ràng buộc khoảng nghỉ cho từng việc.
+
+### Bài liên quan (cùng tag)
+
+- [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Prefix Sum, Simulation)
+- [1894. Find the Student that Will Replace the Chalk](11-tham-lam.md#p1894) (Array, Prefix Sum, Simulation)
+- [3028. Ant on the Boundary](01-mang-va-bang-bam.md#p3028) (Array, Prefix Sum, Simulation)
+- [3179. Find the N-th Value After K Seconds](05-toan-va-bit.md#p3179) (Array, Prefix Sum, Simulation)
+- [3354. Make Array Elements Equal to Zero](18-mang-cong-don-va-cay-fenwick.md#p3354) (Array, Prefix Sum, Simulation)
+- [54. Spiral Matrix](#p0054) (Array, Simulation)
+
+---
+
+## <a id="p3522"></a>3522. Calculate Score After Performing Instructions
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-score-after-performing-instructions/) · [Lời giải 4 ngôn ngữ](../../medium/3522-calculate-score-after-performing-instructions/)
+
+### Bài toán hỏi gì
+
+Có một "chương trình" gồm các lệnh `add` và `jump`, mỗi lệnh kèm một giá trị. Bắt đầu ở lệnh 0 với điểm 0: lệnh `add` cộng giá trị vào điểm rồi sang lệnh kế tiếp, lệnh `jump` nhảy đi một khoảng bằng giá trị. Chương trình dừng khi ra khỏi danh sách hoặc quay lại một lệnh đã chạy. Trả về điểm cuối cùng.
+
+### Cách nghĩ
+
+- Đề bài đã mô tả đúng một quy trình, nên cách tự nhiên là **mô phỏng**. Câu hỏi duy nhất là: mô phỏng có thể chạy mãi không?
+- Một chương trình chỉ có thể chạy vô hạn nếu **lặp lại** một lệnh. Nhưng quy tắc dừng lại chính là "gặp lệnh đã chạy". Vậy mỗi lệnh chạy nhiều nhất một lần, tổng số bước không quá `n`.
+- Để biết "đã chạy chưa" trong O(1), dùng một mảng đánh dấu `seen`. Đây là cùng ý tưởng phát hiện chu trình trong danh sách liên kết hay trong máy trạng thái: ghi nhớ các trạng thái đã đi qua.
+- Chú ý: điểm có thể vượt 32 bit (tối đa khoảng 10^10), nên C# dùng `long`.
+
+### Kiến thức cần có trước
+
+- Mô phỏng với mảng đánh dấu đã thăm.
+- Ý tưởng phát hiện chu trình: [141. Linked List Cycle](06-danh-sach-lien-ket.md#p0141).
+- Kiểu số 64 bit khi tổng có thể lớn.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    S["i = 0, score = 0"] --> Q{"i trong mảng<br/>và chưa thăm?"}
+    Q -- "Không" --> R(["Trả về score"])
+    Q -- "Có" --> M["Đánh dấu seen[i]"]
+    M --> T{"Lệnh là add?"}
+    T -- "add" --> A["score += values[i]<br/>i = i + 1"]
+    T -- "jump" --> J["i = i + values[i]"]
+    A --> Q
+    J --> Q
+```
+
+Ví dụ `["jump","add","add","jump","add","jump"]`, giá trị `[2,1,3,1,-2,-3]`:
+
+```mermaid
+flowchart LR
+    A["i=0 jump +2"] --> B["i=2 add 3<br/>score 3"]
+    B --> C["i=3 jump +1"]
+    C --> D["i=4 add -2<br/>score 1"]
+    D --> E["i=5 jump -3"]
+    E --> F(["i=2 đã thăm: dừng, score 1"])
+```
+
+### Các bước giải
+
+1. Tạo mảng `seen` toàn `false`, `score = 0`, `i = 0`.
+2. Trong khi `0 ≤ i < n` và `seen[i]` chưa bật: bật `seen[i]`, rồi thực hiện lệnh.
+3. `add`: cộng `values[i]` vào điểm, `i += 1`; `jump`: `i += values[i]`.
+4. Trả về `score`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi lệnh chạy nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho mảng đánh dấu.
+
+### Sau bài này bạn nên biết
+
+- Trước khi mô phỏng, hãy chứng minh mô phỏng **dừng**; ở đây quy tắc "không lặp lại lệnh" cho ngay chặn trên `n` bước.
+- Mảng `seen` là cách phát hiện chu trình đơn giản nhất khi trạng thái là một chỉ số nhỏ.
+- Đề có giá trị âm: bước nhảy có thể lùi, nên phải kiểm tra cả biên trái `i ≥ 0`.
+
+### Bài nâng cao gợi ý
+
+- [1306. Jump Game III](14-do-thi-bfs-dfs.md#p1306): nhảy trên mảng với đánh dấu đã thăm, nhưng có hai hướng lựa chọn (BFS/DFS).
+- [457. Circular Array Loop](02-hai-con-tro.md#p0457): phát hiện chu trình trong mảng nhảy vòng, có thể giải với O(1) bộ nhớ.
+- [142. Linked List Cycle II](06-danh-sach-lien-ket.md#p0142): tìm điểm bắt đầu chu trình bằng hai con trỏ nhanh chậm.
+
+### Bài liên quan (cùng tag)
+
+- [2744. Find Maximum Number of String Pairs](01-mang-va-bang-bam.md#p2744) (Array, Hash Table, Simulation, String)
+- [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
+- [68. Text Justification](04-xu-ly-chuoi.md#p0068) (Array, Simulation, String)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, Hash Table, String)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Table, String)
+
+---
+
+## <a id="p3537"></a>3537. Fill a Special Grid
+
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/fill-a-special-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3537-fill-a-special-grid/)
+
+### Bài toán hỏi gì
+
+Điền các số `0 .. 4^N - 1` vào lưới `2^N × 2^N` (mỗi số một lần) sao cho lưới "đặc biệt": mọi số ở góc phần tư trên-phải nhỏ hơn mọi số ở dưới-phải, những số này nhỏ hơn dưới-trái, và dưới-trái nhỏ hơn trên-trái; đồng thời mỗi góc phần tư cũng phải đặc biệt theo cùng quy tắc.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử hoán vị rồi kiểm tra là vô vọng; nhưng đề thực ra gần như "đọc" luôn lời giải.
+- **Quan sát then chốt:** điều kiện "mọi số ở khối A nhỏ hơn mọi số ở khối B" ép mỗi góc phần tư phải nhận một **dải số liên tiếp**. Mỗi góc có `half²` ô, nên: trên-phải nhận `half²` số nhỏ nhất, dưới-phải nhận dải kế tiếp, rồi dưới-trái, cuối cùng trên-trái nhận dải lớn nhất.
+- Sau khi chia dải, mỗi góc phần tư là **cùng bài toán với kích thước nhỏ hơn** và một "số bắt đầu" khác. Đó chính là chia để trị: định nghĩa đệ quy trong đề cho ta luôn hàm đệ quy.
+- Lời giải là duy nhất, nên không cần lựa chọn gì.
+
+### Kiến thức cần có trước
+
+- Đệ quy và chia để trị trên ma trận (chia lưới thành 4 góc phần tư).
+- Tính chỉ số ô theo tọa độ góc trên-trái `(r, c)` và cạnh `side`.
+
+### Ý tưởng và sơ đồ
+
+Thứ tự điền bốn góc phần tư và dải số mỗi góc nhận (với `block = half²`):
+
+```mermaid
+flowchart LR
+    TR["Trên-phải<br/>start .. start+block-1"] --> BR["Dưới-phải<br/>start+block .."]
+    BR --> BL["Dưới-trái<br/>start+2·block .."]
+    BL --> TL["Trên-trái<br/>start+3·block .."]
+```
+
+Cây đệ quy với `N = 2` (lưới 4×4): mỗi lời gọi chia tiếp thành 4 lời gọi cho lưới 2×2, rồi 1×1:
+
+```mermaid
+flowchart TD
+    A["fill(0,0, side 4, start 0)"] --> B["TR: fill(0,2, 2, 0)<br/>cho 3 0 / 2 1"]
+    A --> C["BR: fill(2,2, 2, 4)<br/>cho 7 4 / 6 5"]
+    A --> D["BL: fill(2,0, 2, 8)<br/>cho 11 8 / 10 9"]
+    A --> E["TL: fill(0,0, 2, 12)<br/>cho 15 12 / 14 13"]
+    B --> F(["side = 1: ghi start vào ô"])
+```
+
+Ghép lại được lưới: hàng đầu `15 12 3 0`, hàng hai `14 13 2 1`, hàng ba `11 8 7 4`, hàng cuối `10 9 6 5`.
+
+### Các bước giải
+
+1. Tạo lưới `size × size` với `size = 2^N`.
+2. Hàm `fill(r, c, side, start)`: nếu `side == 1` thì ghi `start` vào `(r, c)`.
+3. Ngược lại, `half = side / 2`, `block = half²`; gọi lần lượt cho trên-phải `(r, c+half)` với `start`, dưới-phải với `start + block`, dưới-trái với `start + 2·block`, trên-trái với `start + 3·block`.
+4. Gọi `fill(0, 0, size, 0)` và trả về lưới.
+
+### Độ phức tạp
+
+- **Thời gian:** O(4^N): mỗi ô được ghi đúng một lần.
+- **Bộ nhớ:** O(4^N) cho kết quả, độ sâu đệ quy O(N).
+
+### Sau bài này bạn nên biết
+
+- Khi đề định nghĩa cấu trúc **một cách đệ quy**, lời giải thường là chính định nghĩa đó viết thành hàm.
+- Điều kiện "mọi phần tử nhóm A < mọi phần tử nhóm B" nghĩa là mỗi nhóm chiếm một **dải giá trị liên tiếp**: chỉ cần truyền "điểm bắt đầu" của dải.
+- Cách chia lưới 2^N thành 4 góc là nền tảng của quadtree và đường cong Z-order.
+
+### Bài nâng cao gợi ý
+
+- [427. Construct Quad Tree](13-cay-nhi-phan.md#p0427): cũng chia lưới thành bốn góc phần tư một cách đệ quy.
+- [89. Gray Code](05-toan-va-bit.md#p0089): Gray Code, một cấu trúc khác được xây đệ quy bằng cách nhân đôi kích thước.
+- [1238. Circular Permutation in Binary Representation](05-toan-va-bit.md#p1238): biến thể của Gray code, xây dãy theo quy tắc đệ quy.
+- [54. Spiral Matrix](#p0054): Spiral Matrix, luyện thao tác điền/đọc ma trận theo thứ tự định trước.
+
+### Bài liên quan (cùng tag)
+
+- [240. Search a 2D Matrix II](08-tim-kiem-nhi-phan.md#p0240) (Array, Divide and Conquer, Matrix)
+- [427. Construct Quad Tree](13-cay-nhi-phan.md#p0427) (Array, Divide and Conquer, Matrix)
+- [1738. Find Kth Largest XOR Coordinate Value](17-sap-xep-heap-chia-de-tri.md#p1738) (Array, Divide and Conquer, Matrix)
+- [4. Median of Two Sorted Arrays](08-tim-kiem-nhi-phan.md#p0004) (Array, Divide and Conquer)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
+
+---
+
+## <a id="p3546"></a>3546. Equal Sum Grid Partition I
+
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-i/) · [Lời giải 4 ngôn ngữ](../../medium/3546-equal-sum-grid-partition-i/)
+
+### Bài toán hỏi gì
+
+Cho lưới số nguyên dương. Hỏi có thể cắt **một nhát thẳng** (giữa hai hàng hoặc giữa hai cột) để chia lưới thành hai phần khác rỗng có tổng bằng nhau không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi vị trí cắt, cộng lại cả hai phần: O((m + n) · m · n).
+- **Quan sát:** hai phần bằng nhau nghĩa là một phần có tổng đúng bằng **một nửa tổng**. Phần trên của nhát cắt ngang là một dãy hàng liên tiếp từ đầu, nên tổng của nó là **tổng tiền tố** của tổng các hàng. Tương tự với cột.
+- Tổng lẻ thì loại ngay. Tổng có thể tới 10^10 nên dùng số nguyên 64 bit.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố.
+- Bài cân bằng trái phải, ví dụ [724. Find Pivot Index](18-mang-cong-don-va-cay-fenwick.md#p0724).
+
+### Ý tưởng và sơ đồ
+
+Với `grid = [[1, 4], [2, 3]]`: tổng 10, nửa là 5.
+
+```mermaid
+flowchart TD
+    T["Tổng hàng: [5, 5]<br/>Tổng cột: [3, 7]<br/>Tổng 10, nửa 5"] --> H["Cắt ngang sau hàng 0:<br/>tiền tố = 5"]
+    H --> Q{"Bằng 5 ?"}
+    Q -- "Có" --> R(["true"])
+    Q -- "Không" --> V["Thử các nhát cắt dọc:<br/>tiền tố cột 3"]
+```
+
+### Các bước giải
+
+1. Tính tổng từng hàng, từng cột và tổng toàn lưới.
+2. Nếu tổng lẻ, trả về false; đặt `half = total / 2`.
+3. Cộng dồn tổng hàng cho `m - 1` hàng đầu; nếu chạm `half` thì trả về true.
+4. Làm tương tự với `n - 1` cột đầu.
+5. Trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n).
+- **Bộ nhớ:** O(m + n).
+
+### Sau bài này bạn nên biết
+
+- "Chia thành hai phần bằng nhau" = "tìm tiền tố bằng một nửa tổng".
+- Chỉ duyệt tới `m - 1` (hoặc `n - 1`) để phần còn lại không rỗng.
+- Chú ý tràn số: 10^5 ô, mỗi ô tới 10^5.
+
+### Bài nâng cao gợi ý
+
+- [3548. Equal Sum Grid Partition II](#p3548): cho phép bỏ một ô, phải xét thêm tính liên thông.
+- [1013. Partition Array Into Three Parts With Equal Sum](11-tham-lam.md#p1013): chia mảng thành ba phần bằng nhau bằng tổng tiền tố.
+- [2270. Number of Ways to Split Array](18-mang-cong-don-va-cay-fenwick.md#p2270): đếm vị trí cắt thỏa điều kiện tổng.
+
+### Bài liên quan (cùng tag)
+
+- [3548. Equal Sum Grid Partition II](#p3548) (Array, Enumeration, Matrix, Prefix Sum)
+- [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Matrix, Prefix Sum)
+- [363. Max Sum of Rectangle No Larger Than K](#p0363) (Array, Matrix, Prefix Sum)
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Matrix, Prefix Sum)
+- [1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold](18-mang-cong-don-va-cay-fenwick.md#p1292) (Array, Matrix, Prefix Sum)
+- [1314. Matrix Block Sum](18-mang-cong-don-va-cay-fenwick.md#p1314) (Array, Matrix, Prefix Sum)
+
+---
+
+## <a id="p3548"></a>3548. Equal Sum Grid Partition II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Matrix, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3548-equal-sum-grid-partition-ii/)
+
+### Bài toán hỏi gì
+
+Giống phần I (một nhát cắt ngang hoặc dọc chia lưới thành hai phần), nhưng giờ được phép **bỏ qua một ô** ở một trong hai phần, miễn là phần đó vẫn **liên thông** sau khi bỏ ô. Hỏi có thể làm hai tổng bằng nhau không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi nhát cắt, thử bỏ từng ô rồi kiểm tra liên thông bằng BFS: O((m + n) · (mn)²), quá chậm với 10^5 ô.
+- **Bỏ ô nào?** Với một nhát cắt, nếu phần lớn hơn dư `diff` thì cần một ô có giá trị **đúng bằng `diff`** trong phần lớn hơn. Câu hỏi "có giá trị này trong phần không?" trả lời bằng **bảng đếm giá trị**, cập nhật dần khi dời nhát cắt.
+- **Liên thông:** mỗi phần là một hình chữ nhật `h × w`. Quan sát hình học:
+  - `h ≥ 2` và `w ≥ 2`: bỏ bất kỳ ô nào, phần còn lại vẫn liên thông.
+  - Chỉ một hàng hoặc một cột: chỉ được bỏ **ô ở hai đầu**; bỏ ô giữa sẽ cắt đôi phần đó.
+- Nhát cắt dọc chính là nhát cắt ngang trên **lưới chuyển vị**, nên chỉ cần viết một hàm và gọi hai lần.
+
+### Kiến thức cần có trước
+
+- [3546. Equal Sum Grid Partition I](#p3546): tổng tiền tố theo hàng/cột.
+- Bảng băm đếm tần suất, cập nhật khi phần tử chuyển từ nhóm này sang nhóm kia (giống cửa sổ trượt).
+- Khái niệm liên thông trên lưới (4 hướng).
+
+### Ý tưởng và sơ đồ
+
+Kiểm tra một nhát cắt ngang sau hàng `i`:
+
+```mermaid
+flowchart TD
+    A["Chuyển hàng i từ dưới lên trên:<br/>cập nhật tổng và hai bảng đếm"] --> B{"top == bottom ?"}
+    B -- "Có" --> T(["true"])
+    B -- "Không" --> C["diff = phần lớn - phần nhỏ"]
+    C --> D{"Phần lớn có h >= 2 và w >= 2 ?"}
+    D -- "Có" --> E["Tra bảng đếm: có giá trị diff?"]
+    D -- "Không" --> F["Chỉ xét hai ô ở hai đầu<br/>của hàng hoặc cột đó"]
+    E --> G{"Tìm thấy?"}
+    F --> G
+    G -- "Có" --> T
+    G -- "Không" --> H["Sang nhát cắt tiếp theo"]
+```
+
+Ví dụ vì sao ô giữa không được bỏ: lưới một hàng `[6, 4, 1, 2]`. Cắt sau ô thứ hai: trái 10, phải 3, dư 7, không có ô 7. Cắt sau ô thứ ba: trái 11, phải 2, dư 9, không có. Cắt sau ô đầu: trái 6, phải 7, dư 1; ô `1` nằm **giữa** phần phải `[4, 1, 2]`:
+
+```mermaid
+flowchart LR
+    L["Phần trái: 6"] --- R1["4"]
+    R1 --- X["1 (muốn bỏ)"]
+    X --- R2["2"]
+    X -. "bỏ ô này thì 4 và 2 rời nhau" .- R2
+```
+
+Bỏ ô `1` làm phần phải đứt thành `[4]` và `[2]`, nên đáp án là false. Nếu cùng các giá trị nằm trong phần có ít nhất 2 hàng và 2 cột thì bỏ được.
+
+### Các bước giải
+
+1. Trả về `horizontal(grid) || horizontal(transpose(grid))`.
+2. Trong `horizontal`: đếm mọi giá trị vào bảng `bottom`; duyệt nhát cắt sau hàng `i` (`i < m - 1`), chuyển hàng `i` sang tổng `top` và bảng `top`.
+3. Nếu hai tổng bằng nhau, trả về true. Ngược lại kiểm tra phần lớn hơn với `diff`: tra bảng nếu phần có ≥ 2 hàng và ≥ 2 cột; chỉ xét ô đầu và ô cuối nếu phần là một hàng; chỉ xét ô trên cùng và dưới cùng nếu lưới chỉ có một cột.
+4. Không nhát cắt nào thỏa thì trả về false.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m · n): mỗi ô được chuyển giữa hai bảng một lần cho mỗi chiều.
+- **Bộ nhớ:** O(m · n) cho lưới chuyển vị và các bảng đếm. Tổng cần số nguyên 64 bit.
+
+### Sau bài này bạn nên biết
+
+- Biến "có tồn tại phần tử bằng X trong nhóm" thành **tra bảng đếm**, cập nhật tăng dần khi ranh giới nhóm dịch chuyển.
+- Tính liên thông của hình chữ nhật sau khi bỏ một ô chỉ phụ thuộc vào hình dạng: rộng ≥ 2 theo cả hai chiều thì luôn liên thông; dải mỏng thì chỉ bỏ được hai đầu.
+- Dùng chuyển vị để tái sử dụng code cho chiều còn lại.
+
+### Bài nâng cao gợi ý
+
+- [3546. Equal Sum Grid Partition I](#p3546): phiên bản không bỏ ô.
+- [1568. Minimum Number of Days to Disconnect Island](14-do-thi-bfs-dfs.md#p1568): liên thông của lưới khi bỏ ô, ở dạng tổng quát.
+- [2017. Grid Game](11-tham-lam.md#p2017): tổng tiền tố trên lưới hai hàng với một nhát rẽ.
+
+### Bài liên quan (cùng tag)
+
+- [1074. Number of Submatrices That Sum to Target](18-mang-cong-don-va-cay-fenwick.md#p1074) (Array, Hash Table, Matrix, Prefix Sum)
+- [2025. Maximum Number of Ways to Partition an Array](18-mang-cong-don-va-cay-fenwick.md#p2025) (Array, Enumeration, Hash Table, Prefix Sum)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Hash Table, Matrix)
+- [3434. Maximum Frequency After Subarray Operation](10-quy-hoach-dong.md#p3434) (Array, Enumeration, Hash Table, Prefix Sum)
+- [3546. Equal Sum Grid Partition I](#p3546) (Array, Enumeration, Matrix, Prefix Sum)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+
+---
+
+## <a id="p3567"></a>3567. Minimum Absolute Difference in Sliding Submatrix
+
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference-in-sliding-submatrix/) · [Lời giải 4 ngôn ngữ](../../medium/3567-minimum-absolute-difference-in-sliding-submatrix/)
+
+### Bài toán hỏi gì
+
+Với mỗi ô vuông con kích thước `k x k` trong lưới, tìm hiệu tuyệt đối nhỏ nhất giữa hai giá trị **khác nhau** bên trong nó (0 nếu mọi giá trị bằng nhau). Trả về ma trận các đáp án.
+
+### Cách nghĩ
+
+- **Đọc giới hạn:** lưới tối đa 30 x 30. Số cửa sổ tối đa vài trăm, mỗi cửa sổ tối đa 900 ô. Làm trực tiếp từng cửa sổ là đủ nhanh, không cần cấu trúc trượt phức tạp.
+- **Ngây thơ trong một cửa sổ:** so mọi cặp, O(k⁴) mỗi cửa sổ, hơi phí.
+- **Câu hỏi mở khóa:** cặp giá trị gần nhau nhất nằm ở đâu? Sau khi **sắp xếp**, hai giá trị gần nhau nhất luôn **đứng cạnh nhau**: nếu có giá trị chen giữa thì cặp đó còn gần hơn. Vậy chỉ cần quét các cặp kề sau khi sắp.
+- **"Khác nhau":** bỏ qua cặp kề bằng nhau (hiệu 0). Nếu không còn cặp nào thì đáp án là 0.
+
+### Kiến thức cần có trước
+
+- Sắp xếp và tính chất "cặp gần nhất là cặp kề sau khi sắp".
+- Duyệt cửa sổ con trong ma trận.
+- Bài nền: [1200. Minimum Absolute Difference](17-sap-xep-heap-chia-de-tri.md#p1200).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới `[[1, -2, 3], [2, 3, 5]]`, `k = 2`:
+
+```mermaid
+flowchart LR
+    W1["cửa sổ trái<br/>{1, -2, 2, 3}"] --> S1["sắp: -2, 1, 2, 3<br/>hiệu kề: 3, 1, 1"] --> A1(["1"])
+    W2["cửa sổ phải<br/>{-2, 3, 3, 5}"] --> S2["sắp: -2, 3, 3, 5<br/>bỏ 3-3, còn 5 và 2"] --> A2(["2"])
+```
+
+Đáp án `[[1, 2]]`.
+
+Xử lý một cửa sổ:
+
+```mermaid
+flowchart TD
+    C["Gom k×k giá trị"] --> S["Sắp xếp tăng dần"]
+    S --> L["Duyệt cặp kề (a, b)"]
+    L --> Q{"a == b ?"}
+    Q -- "Có" --> L
+    Q -- "Không" --> U["best = min(best, b - a)"] --> L
+    L -- "hết" --> R(["best, hoặc 0 nếu không có cặp"])
+```
+
+### Các bước giải
+
+1. Với mỗi góc trên trái `(i, j)` hợp lệ, gom `k²` giá trị của cửa sổ.
+2. Sắp xếp, quét các cặp kề khác nhau, giữ hiệu nhỏ nhất.
+3. Ghi 0 nếu không có cặp khác nhau.
+
+### Độ phức tạp
+
+- **Thời gian:** O((m - k + 1)(n - k + 1) · k² log k).
+- **Bộ nhớ:** O(k²) cho mảng tạm của một cửa sổ.
+
+### Sau bài này bạn nên biết
+
+- "Hiệu nhỏ nhất giữa hai phần tử" → sắp xếp rồi xét cặp kề.
+- Giới hạn nhỏ cho phép làm thẳng; đừng vội dựng cấu trúc trượt khi không cần.
+- Chú ý yêu cầu "khác nhau": phải bỏ qua cặp bằng nhau, không thì đáp án luôn là 0.
+
+### Bài nâng cao gợi ý
+
+- [530. Minimum Absolute Difference in BST](13-cay-nhi-phan.md#p0530): cùng ý "cặp gần nhất là cặp kề", dùng duyệt trung thứ tự thay cho sắp xếp.
+- [220. Contains Duplicate III](03-cua-so-truot.md#p0220): hiệu nhỏ trong cửa sổ trượt, cần cấu trúc có thứ tự hoặc chia xô.
+- [1200. Minimum Absolute Difference](17-sap-xep-heap-chia-de-tri.md#p1200): bài nền một chiều.
+
+### Bài liên quan (cùng tag)
+
+- [378. Kth Smallest Element in a Sorted Matrix](08-tim-kiem-nhi-phan.md#p0378) (Array, Matrix, Sorting)
+- [1030. Matrix Cells in Distance Order](#p1030) (Array, Matrix, Sorting)
+- [1329. Sort the Matrix Diagonally](#p1329) (Array, Matrix, Sorting)
+- [1337. The K Weakest Rows in a Matrix](17-sap-xep-heap-chia-de-tri.md#p1337) (Array, Matrix, Sorting)
+- [1632. Rank Transform of a Matrix](14-do-thi-bfs-dfs.md#p1632) (Array, Matrix, Sorting)
+- [1727. Largest Submatrix With Rearrangements](#p1727) (Array, Matrix, Sorting)

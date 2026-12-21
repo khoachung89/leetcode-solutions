@@ -1,6 +1,6 @@
 # Medium problems
 
-1322 solved. Back to the [main index](../README.md).
+1397 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -1326,3 +1326,78 @@
 | 3393 | [Count Paths With the Given XOR Value](3393-count-paths-with-the-given-xor-value/solution.md) | Medium | Array, Dynamic Programming, Bit Manipulation, Matrix | Grid DP over (cell, XOR value) |
 | 3394 | [Check if Grid can be Cut into Sections](3394-check-if-grid-can-be-cut-into-sections/solution.md) | Medium | Array, Sorting | Sort intervals per axis and count gaps |
 | 3397 | [Maximum Number of Distinct Elements After Operations](3397-maximum-number-of-distinct-elements-after-operations/solution.md) | Medium | Array, Greedy, Sorting | Sort and greedily take the smallest free value |
+| 3403 | [Find the Lexicographically Largest String From the Box I](3403-find-the-lexicographically-largest-string-from-the-box-i/solution.md) | Medium | Two Pointers, String, Enumeration | Longest allowed piece from every start, keep the maximum |
+| 3404 | [Count Special Subsequences](3404-count-special-subsequences/solution.md) | Medium | Array, Hash Table, Math, Enumeration | Count reduced ratios of the left pair, look them up from the right pair |
+| 3408 | [Design Task Manager](3408-design-task-manager/solution.md) | Medium | Hash Table, Design, Heap (Priority Queue), Ordered Set | Max-heap with lazy deletion checked against a hash map |
+| 3409 | [Longest Subsequence With Decreasing Adjacent Difference](3409-longest-subsequence-with-decreasing-adjacent-difference/solution.md) | Medium | Array, Dynamic Programming | DP over (last value, last difference) with suffix maxima |
+| 3412 | [Find Mirror Score of a String](3412-find-mirror-score-of-a-string/solution.md) | Medium | Hash Table, String, Stack, Simulation | One stack of unmarked indexes per letter |
+| 3413 | [Maximum Coins From K Consecutive Bags](3413-maximum-coins-from-k-consecutive-bags/solution.md) | Medium | Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum | Sliding window anchored at segment ends, run on the line and its mirror |
+| 3418 | [Maximum Amount of Money Robot Can Earn](3418-maximum-amount-of-money-robot-can-earn/solution.md) | Medium | Array, Dynamic Programming, Matrix | Grid DP with an extra dimension for neutralisations used |
+| 3419 | [Minimize the Maximum Edge Weight of Graph](3419-minimize-the-maximum-edge-weight-of-graph/solution.md) | Medium | Binary Search, Depth-First Search, Breadth-First Search, Graph Theory, Shortest Path | Binary search on the answer + BFS on reversed edges |
+| 3424 | [Minimum Cost to Make Arrays Identical](3424-minimum-cost-to-make-arrays-identical/solution.md) | Medium | Array, Greedy, Sorting | Compare direct cost with sorted matching plus k |
+| 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/solution.md) | Medium | Array, Math, Dynamic Programming, Sorting, Combinatorics | Sort and count each element's contribution with binomials |
+| 3429 | [Paint House IV](3429-paint-house-iv/solution.md) | Medium | Array, Dynamic Programming | DP over mirrored pairs from the ends inward |
+| 3433 | [Count Mentions Per User](3433-count-mentions-per-user/solution.md) | Medium | Array, Math, Sorting, Simulation | Sort events, then simulate with online-again times |
+| 3434 | [Maximum Frequency After Subarray Operation](3434-maximum-frequency-after-subarray-operation/solution.md) | Medium | Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum | Kadane's algorithm per candidate value |
+| 3439 | [Reschedule Meetings for Maximum Free Time I](3439-reschedule-meetings-for-maximum-free-time-i/solution.md) | Medium | Array, Greedy, Sliding Window | Sliding window over gaps |
+| 3440 | [Reschedule Meetings for Maximum Free Time II](3440-reschedule-meetings-for-maximum-free-time-ii/solution.md) | Medium | Array, Greedy, Enumeration | Prefix and suffix maximum of gaps |
+| 3443 | [Maximum Manhattan Distance After K Changes](3443-maximum-manhattan-distance-after-k-changes/solution.md) | Medium | Hash Table, Math, String, Counting | Prefix counts with a greedy bound |
+| 3446 | [Sort Matrix by Diagonals](3446-sort-matrix-by-diagonals/solution.md) | Medium | Array, Sorting, Matrix | Sort each diagonal |
+| 3447 | [Assign Elements to Groups with Constraints](3447-assign-elements-to-groups-with-constraints/solution.md) | Medium | Array, Hash Table | Sieve over multiples |
+| 3453 | [Separate Squares I](3453-separate-squares-i/solution.md) | Medium | Array, Binary Search | Sweep line over y with exact area |
+| 3457 | [Eat Pizzas!](3457-eat-pizzas/solution.md) | Medium | Array, Greedy, Sorting | Sort, then greedily take the heaviest for odd days |
+| 3458 | [Select K Disjoint Special Substrings](3458-select-k-disjoint-special-substrings/solution.md) | Medium | Hash Table, String, Dynamic Programming, Greedy, Sorting | Closed intervals per character, then greedy interval scheduling |
+| 3462 | [Maximum Sum With at Most K Elements](3462-maximum-sum-with-at-most-k-elements/solution.md) | Medium | Array, Greedy, Sorting, Heap (Priority Queue), Matrix | Take each row's best, then the global top k |
+| 3468 | [Find the Number of Copy Arrays](3468-find-the-number-of-copy-arrays/solution.md) | Medium | Array, Math | Intersect the ranges allowed for the first element |
+| 3469 | [Find Minimum Cost to Remove Array Elements](3469-find-minimum-cost-to-remove-array-elements/solution.md) | Medium | Array, Dynamic Programming | DP over (carried element, position) |
+| 3472 | [Longest Palindromic Subsequence After at Most K Operations](3472-longest-palindromic-subsequence-after-at-most-k-operations/solution.md) | Medium | String, Dynamic Programming | Interval DP with an operation budget |
+| 3473 | [Sum of K Subarrays With Length at Least M](3473-sum-of-k-subarrays-with-length-at-least-m/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Layered DP with running prefix-sum maximum |
+| 3478 | [Choose K Elements With Maximum Sum](3478-choose-k-elements-with-maximum-sum/solution.md) | Medium | Array, Sorting, Heap (Priority Queue) | Sort by key and keep top k in a min-heap |
+| 3479 | [Fruits Into Baskets III](3479-fruits-into-baskets-iii/solution.md) | Medium | Array, Binary Search, Segment Tree, Ordered Set | Max segment tree descent for leftmost fit |
+| 3484 | [Design Spreadsheet](3484-design-spreadsheet/solution.md) | Medium | Array, Hash Table, String, Design, Matrix | Hash map of set cells and formula parsing |
+| 3488 | [Closest Equal Element Queries](3488-closest-equal-element-queries/solution.md) | Medium | Array, Hash Table, Binary Search | Group indices by value, circular neighbours |
+| 3489 | [Zero Array Transformation IV](3489-zero-array-transformation-iv/solution.md) | Medium | Array, Dynamic Programming | Per-index subset-sum DP over the queries |
+| 3493 | [Properties Graph](3493-properties-graph/solution.md) | Medium | Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Distinct-value sets + union-find |
+| 3494 | [Find the Minimum Amount of Time to Brew Potions](3494-find-the-minimum-amount-of-time-to-brew-potions/solution.md) | Medium | Array, Simulation, Prefix Sum | Greedy earliest start with prefix sums |
+| 3499 | [Maximize Active Section with Trade I](3499-maximize-active-section-with-trade-i/solution.md) | Medium | String, Enumeration | Run-length encoding, best adjacent pair of zero runs |
+| 3503 | [Longest Palindrome After Substring Concatenation I](3503-longest-palindrome-after-substring-concatenation-i/solution.md) | Medium | Two Pointers, String, Dynamic Programming, Enumeration | Mirror-match DP + longest palindrome at each boundary |
+| 3508 | [Implement Router](3508-implement-router/solution.md) | Medium | Array, Hash Table, Binary Search, Design, Queue, Ordered Set | Queue + per-destination timestamp lists with binary search |
+| 3513 | [Number of Unique XOR Triplets I](3513-number-of-unique-xor-triplets-i/solution.md) | Medium | Array, Math, Bit Manipulation | Power-of-two closure |
+| 3514 | [Number of Unique XOR Triplets II](3514-number-of-unique-xor-triplets-ii/solution.md) | Medium | Array, Math, Bit Manipulation, Enumeration | Pair XOR set, then XOR with each value |
+| 3517 | [Smallest Palindromic Rearrangement I](3517-smallest-palindromic-rearrangement-i/solution.md) | Medium | String, Sorting, Counting Sort | Counting sort of the first half |
+| 3522 | [Calculate Score After Performing Instructions](3522-calculate-score-after-performing-instructions/solution.md) | Medium | Array, Hash Table, String, Simulation | Simulation with a visited array |
+| 3523 | [Make Array Non-decreasing](3523-make-array-non-decreasing/solution.md) | Medium | Array, Stack, Greedy, Monotonic Stack | Greedy: count prefix-maximum elements |
+| 3524 | [Find X Value of Array I](3524-find-x-value-of-array-i/solution.md) | Medium | Array, Math, Dynamic Programming | DP over subarrays ending at each index, by remainder |
+| 3527 | [Find the Most Common Response](3527-find-the-most-common-response/solution.md) | Medium | Array, Hash Table, String, Counting | Per-day deduplication with a set, then counting |
+| 3528 | [Unit Conversion I](3528-unit-conversion-i/solution.md) | Medium | Depth-First Search, Breadth-First Search, Graph Theory | BFS from unit 0 multiplying factors along tree edges |
+| 3529 | [Count Cells in Overlapping Horizontal and Vertical Substrings](3529-count-cells-in-overlapping-horizontal-and-vertical-substrings/solution.md) | Medium | Array, String, Rolling Hash, String Matching, Matrix, Hash Function | KMP on row-major and column-major strings, difference array coverage |
+| 3531 | [Count Covered Buildings](3531-count-covered-buildings/solution.md) | Medium | Array, Hash Table, Sorting | Min and max per row and per column |
+| 3532 | [Path Existence Queries in a Graph I](3532-path-existence-queries-in-a-graph-i/solution.md) | Medium | Array, Hash Table, Binary Search, Union-Find, Graph Theory | Component labels from gaps in a sorted array |
+| 3537 | [Fill a Special Grid](3537-fill-a-special-grid/solution.md) | Medium | Array, Divide and Conquer, Matrix | Recursive quadrant filling (divide and conquer) |
+| 3542 | [Minimum Operations to Convert All Elements to Zero](3542-minimum-operations-to-convert-all-elements-to-zero/solution.md) | Medium | Array, Hash Table, Stack, Greedy, Monotonic Stack | Monotonic stack |
+| 3543 | [Maximum Weighted K-Edge Path](3543-maximum-weighted-k-edge-path/solution.md) | Medium | Hash Table, Dynamic Programming, Graph Theory | Layered DP with reachable-sum bitsets |
+| 3546 | [Equal Sum Grid Partition I](3546-equal-sum-grid-partition-i/solution.md) | Medium | Array, Matrix, Enumeration, Prefix Sum | Prefix sums over rows and columns |
+| 3551 | [Minimum Swaps to Sort by Digit Sum](3551-minimum-swaps-to-sort-by-digit-sum/solution.md) | Medium | Array, Hash Table, Sorting | Cycle decomposition of the sorting permutation |
+| 3552 | [Grid Teleportation Traversal](3552-grid-teleportation-traversal/solution.md) | Medium | Array, Hash Table, Breadth-First Search, Matrix | 0-1 BFS with one-time portals |
+| 3556 | [Sum of Largest Prime Substrings](3556-sum-of-largest-prime-substrings/solution.md) | Medium | Hash Table, Math, String, Sorting, Number Theory | Enumerate substrings, trial-division primality |
+| 3557 | [Find Maximum Number of Non Intersecting Substrings](3557-find-maximum-number-of-non-intersecting-substrings/solution.md) | Medium | Hash Table, String, Dynamic Programming, Greedy | Greedy earliest end with first-occurrence map |
+| 3558 | [Number of Ways to Assign Edge Weights I](3558-number-of-ways-to-assign-edge-weights-i/solution.md) | Medium | Math, Tree, Depth-First Search | BFS depth, answer 2^(depth-1) |
+| 3561 | [Resulting String After Adjacent Removals](3561-resulting-string-after-adjacent-removals/solution.md) | Medium | String, Stack, Simulation | Stack cancellation |
+| 3566 | [Partition Array into Two Equal Product Subsets](3566-partition-array-into-two-equal-product-subsets/solution.md) | Medium | Array, Bit Manipulation, Recursion, Enumeration | Bitmask enumeration with early product cut-off |
+| 3567 | [Minimum Absolute Difference in Sliding Submatrix](3567-minimum-absolute-difference-in-sliding-submatrix/solution.md) | Medium | Array, Sorting, Matrix | Brute force each window, sort and compare neighbours |
+| 3568 | [Minimum Moves to Clean the Classroom](3568-minimum-moves-to-clean-the-classroom/solution.md) | Medium | Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix | BFS over (cell, litter mask) keeping the best energy |
+| 3572 | [Maximize Y‑Sum by Picking a Triplet of Distinct X‑Values](3572-maximize-ysum-by-picking-a-triplet-of-distinct-xvalues/solution.md) | Medium | Array, Hash Table, Greedy, Sorting, Heap (Priority Queue) | Best y per x value, take the top three |
+| 3573 | [Best Time to Buy and Sell Stock V](3573-best-time-to-buy-and-sell-stock-v/solution.md) | Medium | Array, Dynamic Programming | State DP: free / long / short per transaction count |
+| 3576 | [Transform Array to All Equal Elements](3576-transform-array-to-all-equal-elements/solution.md) | Medium | Array, Greedy | Greedy left-to-right pair flips for each target |
+| 3577 | [Count the Number of Computer Unlocking Permutations](3577-count-the-number-of-computer-unlocking-permutations/solution.md) | Medium | Array, Math, Brainteaser, Combinatorics | Brainteaser: every computer must beat computer 0, answer (n-1)! |
+| 3578 | [Count Partitions With Max-Min Difference at Most K](3578-count-partitions-with-max-min-difference-at-most-k/solution.md) | Medium | Array, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue | Prefix-sum DP with monotonic deques |
+| 3583 | [Count Special Triplets](3583-count-special-triplets/solution.md) | Medium | Array, Hash Table, Counting | Left and right frequency counters around the middle |
+| 3584 | [Maximum Product of First and Last Elements of a Subsequence](3584-maximum-product-of-first-and-last-elements-of-a-subsequence/solution.md) | Medium | Array, Two Pointers | Prefix min and max at distance m - 1 |
+| 3587 | [Minimum Adjacent Swaps to Alternate Parity](3587-minimum-adjacent-swaps-to-alternate-parity/solution.md) | Medium | Array, Greedy | Greedy matching of evens to target slots |
+| 3588 | [Find Maximum Area of a Triangle](3588-find-maximum-area-of-a-triangle/solution.md) | Medium | Array, Hash Table, Math, Greedy, Geometry, Enumeration | Extremes per row and column, farthest opposite point |
+| 3589 | [Count Prime-Gap Balanced Subarrays](3589-count-prime-gap-balanced-subarrays/solution.md) | Medium | Array, Math, Queue, Sliding Window, Number Theory, Monotonic Queue | Sieve plus sliding window with monotonic deques |
+| 3592 | [Inverse Coin Change](3592-inverse-coin-change/solution.md) | Medium | Array, Dynamic Programming | Greedy reconstruction with unbounded-knapsack counting |
+| 3593 | [Minimum Increments to Equalize Leaf Paths](3593-minimum-increments-to-equalize-leaf-paths/solution.md) | Medium | Array, Dynamic Programming, Tree, Depth-First Search | Post-order tree DP on the heaviest root-to-leaf sum |
+| 3597 | [Partition String](3597-partition-string/solution.md) | Medium | Hash Table, String, Trie, Simulation | Trie walk, cut when a new node is created |
+| 3598 | [Longest Common Prefix Between Adjacent Strings After Removals](3598-longest-common-prefix-between-adjacent-strings-after-removals/solution.md) | Medium | Array, String | Prefix and suffix maxima of adjacent LCPs |
+| 3599 | [Partition Array to Minimize XOR](3599-partition-array-to-minimize-xor/solution.md) | Medium | Array, Dynamic Programming, Bit Manipulation, Prefix Sum | Partition DP with prefix XOR |

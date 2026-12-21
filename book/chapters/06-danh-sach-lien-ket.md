@@ -81,6 +81,8 @@ flowchart TD
 | 2807 | [Insert Greatest Common Divisors in Linked List](#p2807) | Trung bình | Single pass splicing a GCD node between neighbours |
 | 2816 | [Double a Number Represented as a Linked List](#p2816) | Trung bình | Look-ahead carry: next digit >= 5 adds one |
 | 3217 | [Delete Nodes From Linked List Present in Array](#p3217) | Trung bình | Hash set lookup with a dummy head |
+| 3507 | [Minimum Pair Removal to Sort Array I](#p3507) | Dễ | Direct simulation |
+| 3510 | [Minimum Pair Removal to Sort Array II](#p3510) | Khó | Doubly linked list + lazy min-heap, counting inverted neighbours |
 
 ---
 
@@ -2444,9 +2446,9 @@ flowchart TD
 - [705. Design HashSet](15-thiet-ke-cau-truc-du-lieu.md#p0705) (Array, Hash Table, Linked List)
 - [706. Design HashMap](15-thiet-ke-cau-truc-du-lieu.md#p0706) (Array, Hash Table, Linked List)
 - [3217. Delete Nodes From Linked List Present in Array](#p3217) (Array, Hash Table, Linked List)
+- [3507. Minimum Pair Removal to Sort Array I](#p3507) (Array, Hash Table, Linked List)
+- [3510. Minimum Pair Removal to Sort Array II](#p3510) (Array, Hash Table, Linked List)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
 
 ---
 
@@ -3175,9 +3177,9 @@ flowchart TD
 - [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289) (Linked List, Simulation)
 - [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Linked List, Simulation)
 - [2326. Spiral Matrix IV](12-ma-tran-khoang-mo-phong.md#p2326) (Linked List, Simulation)
+- [3507. Minimum Pair Removal to Sort Array I](#p3507) (Linked List, Simulation)
+- [3510. Minimum Pair Removal to Sort Array II](#p3510) (Linked List, Simulation)
 - [2. Add Two Numbers](#p0002) (Linked List)
-- [19. Remove Nth Node From End of List](#p0019) (Linked List)
-- [21. Merge Two Sorted Lists](#p0021) (Linked List)
 
 ---
 
@@ -3506,6 +3508,174 @@ Ba lần xóa liên tiếp đều xảy ra khi `prev` vẫn là `dummy`. Nếu s
 - [705. Design HashSet](15-thiet-ke-cau-truc-du-lieu.md#p0705) (Array, Hash Table, Linked List)
 - [706. Design HashMap](15-thiet-ke-cau-truc-du-lieu.md#p0706) (Array, Hash Table, Linked List)
 - [817. Linked List Components](#p0817) (Array, Hash Table, Linked List)
+- [3507. Minimum Pair Removal to Sort Array I](#p3507) (Array, Hash Table, Linked List)
+- [3510. Minimum Pair Removal to Sort Array II](#p3510) (Array, Hash Table, Linked List)
 - [1. Two Sum](01-mang-va-bang-bam.md#p0001) (Array, Hash Table)
-- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table)
+
+---
+
+## <a id="p3507"></a>3507. Minimum Pair Removal to Sort Array I
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-i/) · [Lời giải 4 ngôn ngữ](../../easy/3507-minimum-pair-removal-to-sort-array-i/)
+
+### Bài toán hỏi gì
+
+Lặp lại thao tác: tìm cặp phần tử kề nhau có tổng nhỏ nhất (nếu hòa thì lấy cặp bên trái nhất) và thay cả cặp bằng một phần tử là tổng của chúng. Hỏi cần bao nhiêu thao tác để mảng trở thành không giảm. Mảng có tối đa 50 phần tử.
+
+### Cách nghĩ
+
+- Đọc kỹ đề: **không có lựa chọn nào cả**. Mỗi bước, cặp bị gộp được xác định duy nhất bởi luật "tổng nhỏ nhất, bên trái nhất". Vì thế không cần tham lam hay quy hoạch động: chỉ cần **mô phỏng** đúng luật và đếm.
+- Câu hỏi còn lại là chi phí: mỗi lần gộp mảng ngắn đi 1, nên có tối đa `n - 1` lần gộp. Mỗi lần cần một lượt quét tìm cặp và một lượt quét kiểm tra đã sắp xếp chưa. Với n ≤ 50 thì O(n²) là quá nhỏ.
+- Bài học: trước khi tìm thuật toán thông minh, hãy hỏi "giới hạn có cho phép làm thẳng không?". Phiên bản II của bài này (n tới 10^5) mới cần danh sách liên kết và heap.
+
+### Kiến thức cần có trước
+
+- Duyệt mảng, tìm giá trị nhỏ nhất kèm chỉ số đầu tiên.
+- Kiểm tra mảng không giảm.
+- Thao tác xóa/thay phần tử trong danh sách.
+
+### Ý tưởng và sơ đồ
+
+Vòng lặp mô phỏng:
+
+```mermaid
+flowchart TD
+    A["Mảng hiện tại"] --> Q{"Đã không giảm?"}
+    Q -- "Có" --> R(["Trả về số thao tác"])
+    Q -- "Không" --> F["Tìm cặp kề có tổng nhỏ nhất<br/>(bên trái nhất khi hòa)"]
+    F --> M["Thay cặp bằng tổng<br/>ops = ops + 1"]
+    M --> A
+```
+
+Theo dõi ví dụ `[5, 2, 3, 1]`:
+
+```mermaid
+flowchart LR
+    S0["[5, 2, 3, 1]<br/>tổng các cặp: 7, 5, 4"] --> S1["[5, 2, 4]<br/>tổng các cặp: 7, 6"]
+    S1 --> S2["[5, 6]<br/>đã không giảm"]
+    S2 --> R(["2 thao tác"])
+```
+
+Chú ý: luật chọn cặp **không** nhắm vào chỗ đang sai thứ tự. Ở bước đầu, cặp sai `(5, 2)` không bị gộp; cặp `(3, 1)` mới là cặp có tổng nhỏ nhất.
+
+### Các bước giải
+
+1. Sao chép mảng để thao tác, `ops = 0`.
+2. Trong khi còn cặp kề `a[i] > a[i+1]`:
+   - tìm chỉ số `best` của cặp có tổng nhỏ nhất (so sánh nghiêm ngặt để giữ cặp bên trái nhất),
+   - thay `a[best], a[best+1]` bằng tổng, tăng `ops`.
+3. Trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n²): tối đa n lần gộp, mỗi lần O(n).
+- **Bộ nhớ:** O(n) cho bản sao.
+
+### Sau bài này bạn nên biết
+
+- Khi đề cho một **luật xác định**, bài toán là mô phỏng; công sức nằm ở việc làm mỗi bước đủ nhanh.
+- So sánh `<` (không phải `<=`) khi quét từ trái để giữ lựa chọn bên trái nhất lúc hòa.
+- Giới hạn nhỏ (n ≤ 50) là tín hiệu để chọn lời giải đơn giản, ít lỗi.
+
+### Bài nâng cao gợi ý
+
+- [3510. Minimum Pair Removal to Sort Array II](#p3510): cùng luật với n tới 10^5, cần danh sách liên kết đôi, heap lười và bộ đếm cặp sai thứ tự.
+- [1046. Last Stone Weight](17-sap-xep-heap-chia-de-tri.md#p1046): mô phỏng gộp phần tử, chọn theo giá trị bằng heap.
+- [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289): đếm số bước của một quá trình xóa phần tử cho tới khi mảng không giảm.
+
+### Bài liên quan (cùng tag)
+
+- [3510. Minimum Pair Removal to Sort Array II](#p3510) (Array, Doubly-Linked List, Hash Table, Heap (Priority Queue), Linked List, Ordered Set, Simulation)
+- [1606. Find Servers That Handled Most Number of Requests](17-sap-xep-heap-chia-de-tri.md#p1606) (Array, Heap (Priority Queue), Ordered Set, Simulation)
+- [1912. Design Movie Rental System](15-thiet-ke-cau-truc-du-lieu.md#p1912) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2353. Design a Food Rating System](15-thiet-ke-cau-truc-du-lieu.md#p2353) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation)
+- [2402. Meeting Rooms III](17-sap-xep-heap-chia-de-tri.md#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation)
+
+---
+
+## <a id="p3510"></a>3510. Minimum Pair Removal to Sort Array II
+
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3510-minimum-pair-removal-to-sort-array-ii/)
+
+### Bài toán hỏi gì
+
+Cùng luật với phiên bản I: liên tục gộp cặp kề nhau có tổng nhỏ nhất (bên trái nhất khi hòa) thành tổng của chúng, đếm số lần gộp cho tới khi mảng không giảm. Nhưng giờ mảng có tới 10^5 phần tử, giá trị tới 10^9 về trị tuyệt đối.
+
+### Cách nghĩ
+
+- Luật vẫn xác định, nên đáp án vẫn là **mô phỏng**. Nhưng mô phỏng ngây thơ O(n²) (mỗi bước quét lại cả mảng) quá chậm. Câu hỏi đúng: **mỗi bước cần biết gì, và có thể duy trì nó với chi phí nhỏ không?** Có ba thứ:
+  1. **Cặp nào sẽ bị gộp?** Cần lấy nhanh cặp có tổng nhỏ nhất ⇒ **heap nhỏ nhất** theo `(tổng, chỉ số trái)`. Chỉ số gốc của các phần tử còn sống vẫn giữ đúng thứ tự trái-phải, nên chỉ số nhỏ hơn đồng nghĩa "bên trái hơn".
+  2. **Hàng xóm của một phần tử là ai** sau khi các phần tử bị gộp? ⇒ **danh sách liên kết đôi** trên chỉ số (`prev`, `next`), gộp là bỏ một nút trong O(1).
+  3. **Mảng đã không giảm chưa?** Thay vì quét, đếm số cặp kề bị ngược thứ tự (`bad`). Một lần gộp `(i, j)` chỉ chạm tới các cặp `(prev, i)`, `(i, j)`, `(j, next)` và tạo ra hai cặp mới `(prev, i)`, `(i, next)`. Trừ đóng góp cũ, cộng đóng góp mới: O(1).
+- **Heap lười (lazy deletion):** khi gộp, các mục cũ trong heap liên quan tới `i`, `j` trở nên lỗi thời. Không cần xóa chúng; khi lấy ra, kiểm tra: `i` còn sống, còn có hàng xóm phải `j`, và `val[i] + val[j]` đúng bằng tổng đã lưu. Không khớp thì bỏ qua.
+- Tổng có thể lên tới khoảng 10^14: dùng số nguyên 64 bit.
+
+### Kiến thức cần có trước
+
+- Phiên bản đơn giản: [3507. Minimum Pair Removal to Sort Array I](#p3507).
+- Heap ưu tiên và kỹ thuật xóa lười.
+- Danh sách liên kết đôi mô phỏng bằng mảng chỉ số.
+
+### Ý tưởng và sơ đồ
+
+Một lần gộp cặp `(i, j)` với hàng xóm `p` bên trái và `q` bên phải:
+
+```mermaid
+flowchart LR
+    subgraph T["Trước"]
+        P1["p"] --- I1["i"] --- J1["j"] --- Q1["q"]
+    end
+    subgraph S["Sau"]
+        P2["p"] --- I2["i = val[i] + val[j]"] --- Q2["q"]
+    end
+    T --> S
+```
+
+Vòng lặp chính:
+
+```mermaid
+flowchart TD
+    A{"bad > 0 ?"} -- "Không" --> R(["Trả về ops"])
+    A -- "Có" --> B["Lấy (s, i) nhỏ nhất từ heap"]
+    B --> C{"i còn sống, có next j<br/>và val[i] + val[j] == s ?"}
+    C -- "Không (lỗi thời)" --> A
+    C -- "Có" --> D["Trừ các cặp sai cũ:<br/>(p,i), (i,j), (j,q)"]
+    D --> E["val[i] = s, gỡ j khỏi danh sách"]
+    E --> F["Cộng các cặp sai mới (p,i), (i,q)<br/>đẩy tổng mới vào heap"]
+    F --> G["ops = ops + 1"] --> A
+```
+
+### Các bước giải
+
+1. Khởi tạo `prev`, `next`, `alive`; đẩy mọi cặp kề `(val[i] + val[i+1], i)` vào heap; đếm `bad`.
+2. Trong khi `bad > 0`: lấy mục nhỏ nhất, bỏ qua nếu lỗi thời.
+3. Với mục hợp lệ `(s, i)`, `j = next[i]`, `p = prev[i]`, `q = next[j]`: cập nhật `bad` cho ba cặp cũ, gộp, cập nhật `bad` cho hai cặp mới, đẩy hai tổng mới vào heap.
+4. Tăng `ops`; cuối cùng trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n): mỗi lần gộp đẩy tối đa 2 mục, tổng số mục O(n).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Để tăng tốc mô phỏng, xác định **thông tin mỗi bước cần**, rồi tìm cấu trúc duy trì nó theo cập nhật cục bộ.
+- **Đếm vi phạm** (số cặp sai thứ tự) thay cho kiểm tra toàn cục: một thay đổi cục bộ chỉ ảnh hưởng vài cặp.
+- Heap + xóa lười + điều kiện hợp lệ khi lấy ra là bộ ba kinh điển khi phần tử trong heap có thể bị thay đổi.
+- Chỉ số gốc giữ thứ tự trái-phải trong danh sách liên kết, nên dùng được làm tiêu chí hòa.
+
+### Bài nâng cao gợi ý
+
+- [2593. Find Score of an Array After Marking All Elements](17-sap-xep-heap-chia-de-tri.md#p2593): heap kết hợp đánh dấu hàng xóm.
+- [2289. Steps to Make Array Non-decreasing](07-ngan-xep.md#p2289): mô phỏng xóa phần tử cho tới khi mảng không giảm, cần cách đếm thông minh.
+- [1046. Last Stone Weight](17-sap-xep-heap-chia-de-tri.md#p1046): mô phỏng gộp với heap, phiên bản đơn giản.
+
+### Bài liên quan (cùng tag)
+
+- [3507. Minimum Pair Removal to Sort Array I](#p3507) (Array, Doubly-Linked List, Hash Table, Heap (Priority Queue), Linked List, Ordered Set, Simulation)
+- [1606. Find Servers That Handled Most Number of Requests](17-sap-xep-heap-chia-de-tri.md#p1606) (Array, Heap (Priority Queue), Ordered Set, Simulation)
+- [1912. Design Movie Rental System](15-thiet-ke-cau-truc-du-lieu.md#p1912) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2353. Design a Food Rating System](15-thiet-ke-cau-truc-du-lieu.md#p2353) (Array, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Hash Table, Heap (Priority Queue), Simulation)
+- [2402. Meeting Rooms III](17-sap-xep-heap-chia-de-tri.md#p2402) (Array, Hash Table, Heap (Priority Queue), Simulation)

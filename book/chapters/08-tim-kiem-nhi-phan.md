@@ -124,6 +124,13 @@ flowchart TD
 | 3357 | [Minimize the Maximum Adjacent Element Difference](#p3357) | Khó | Binary search on the answer with two fill values fixed by the bound |
 | 3398 | [Smallest Substring With Identical Characters I](#p3398) | Khó | Binary search on the answer, run splitting |
 | 3399 | [Smallest Substring With Identical Characters II](#p3399) | Khó | Binary search on the answer, run splitting |
+| 3449 | [Maximize the Minimum Game Score](#p3449) | Khó | Binary search on the answer with greedy check |
+| 3453 | [Separate Squares I](#p3453) | Trung bình | Sweep line over y with exact area |
+| 3464 | [Maximize the Distance Between Points on a Square](#p3464) | Khó | Binary search on the answer with a greedy walk around the perimeter |
+| 3488 | [Closest Equal Element Queries](#p3488) | Trung bình | Group indices by value, circular neighbours |
+| 3508 | [Implement Router](#p3508) | Trung bình | Queue + per-destination timestamp lists with binary search |
+| 3532 | [Path Existence Queries in a Graph I](#p3532) | Trung bình | Component labels from gaps in a sorted array |
+| 3534 | [Path Existence Queries in a Graph II](#p3534) | Khó | Sort, two-pointer reach, binary lifting over greedy jumps |
 
 ---
 
@@ -2369,10 +2376,10 @@ flowchart TD
 
 - [1146. Snapshot Array](15-thiet-ke-cau-truc-du-lieu.md#p1146) (Array, Binary Search, Design, Hash Table)
 - [2080. Range Frequency Queries](15-thiet-ke-cau-truc-du-lieu.md#p2080) (Array, Binary Search, Design, Hash Table)
+- [3508. Implement Router](#p3508) (Array, Binary Search, Design, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
 
 ---
 
@@ -4647,8 +4654,8 @@ Ví dụ `tasks = [5, 9, 8, 5, 9]`, `workers = [1, 6, 4, 2, 6]`, 1 viên thuốc
 - [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -5220,8 +5227,8 @@ flowchart TD
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2448. Minimum Cost to Make Array Equal](#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [3413. Maximum Coins From K Consecutive Bags](03-cua-so-truot.md#p3413) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
-- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 
 ---
 
@@ -5379,8 +5386,8 @@ flowchart TD
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [3413. Maximum Coins From K Consecutive Bags](03-cua-so-truot.md#p3413) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
-- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 
 ---
 
@@ -5553,8 +5560,8 @@ Ví dụ `stations = [1, 2, 4, 5, 0]`, `r = 1`, `k = 2`: điện năng ban đầ
 - [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
 - [2271. Maximum White Tiles Covered by a Carpet](03-cua-so-truot.md#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Binary Search, Prefix Sum, Queue, Sliding Window)
+- [3413. Maximum Coins From K Consecutive Bags](03-cua-so-truot.md#p3413) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](03-cua-so-truot.md#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy, Prefix Sum)
 
 ---
 
@@ -6134,12 +6141,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3534. Path Existence Queries in a Graph II](#p3534) (Array, Binary Search, Dynamic Programming, Greedy, Sorting)
 - [354. Russian Doll Envelopes](10-quy-hoach-dong.md#p0354) (Array, Binary Search, Dynamic Programming, Sorting)
 - [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Dynamic Programming, Greedy)
 - [435. Non-overlapping Intervals](11-tham-lam.md#p0435) (Array, Dynamic Programming, Greedy, Sorting)
 - [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting)
 - [646. Maximum Length of Pair Chain](10-quy-hoach-dong.md#p0646) (Array, Dynamic Programming, Greedy, Sorting)
-- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Dynamic Programming, Sorting)
 
 ---
 
@@ -7240,3 +7247,589 @@ Ví dụ `s = "000001"`, `numOps = 1`: run `[5, 1]`. Với `m = 1`: lệch so v�
 - [1044. Longest Duplicate Substring](04-xu-ly-chuoi.md#p1044) (Binary Search, String)
 - [1170. Compare Strings by Frequency of the Smallest Character](#p1170) (Binary Search, String)
 - [1208. Get Equal Substrings Within Budget](03-cua-so-truot.md#p1208) (Binary Search, String)
+
+---
+
+## <a id="p3449"></a>3449. Maximize the Minimum Game Score
+
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-the-minimum-game-score/) · [Lời giải 4 ngôn ngữ](../../hard/3449-maximize-the-minimum-game-score/)
+
+### Bài toán hỏi gì
+
+Một quân cờ đứng ngay bên trái chỉ số 0. Mỗi nước đi nó dịch sang trái hoặc phải một ô (nước đầu tiên vào ô 0, sau đó không được ra ngoài mảng) và cộng `points[i]` vào điểm của ô vừa đến. Với tối đa `m` nước đi, hãy làm cho **điểm nhỏ nhất** trong các ô lớn nhất có thể.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi đường đi, số lượng là 2^m.
+- **Tín hiệu "max của min":** đặt câu hỏi ngược: "có thể làm cho **mọi** ô đạt ít nhất `X` không?". Nếu làm được với `X` thì cũng làm được với mọi `X` nhỏ hơn: tính đơn điệu, nên **tìm kiếm nhị phân trên đáp án**.
+- **Với `X` cố định:** ô `i` cần ít nhất `need[i] = ceil(X / points[i])` lần ghé. Bài toán thành: đi ít nước nhất để ghé mỗi ô đủ số lần.
+- **Tham lam từ trái sang phải:** ô 0 chỉ có thể được ghé thêm bằng cách đi qua lại với ô 1. Tổng quát, khi đứng ở ô `i` mà còn thiếu `k` lần, ta đi lại `i → i+1 → i` thêm `k - 1` lần: tốn `2k - 1` nước (tính cả nước bước vào `i`), và ô `i+1` được tặng sẵn `k - 1` lần ghé. Bù thiếu hụt bằng ô bên phải là có lợi nhất, vì ô bên phải đằng nào cũng phải đi qua.
+- **Ngoại lệ ở ô cuối:** nếu các lần được tặng đã đủ, ta không cần bước vào ô cuối. Với các ô khác, dù đã đủ, vẫn phải bước qua (1 nước) để đi tiếp.
+
+### Kiến thức cần có trước
+
+- Tìm kiếm nhị phân trên đáp án: [875. Koko Eating Bananas](#p0875), [1011. Capacity To Ship Packages Within D Days](#p1011).
+- Lập luận tham lam "xử lý thiếu hụt sớm nhất bằng phần tử kế tiếp".
+- Kiểu 64 bit: đáp án có thể tới khoảng 5·10^14.
+
+### Ý tưởng và sơ đồ
+
+Hàm kiểm tra `check(X)` với biến `carry` là số lần ghé ô hiện tại đã nhận được nhờ đi qua lại ở ô trước:
+
+```mermaid
+flowchart TD
+    S["i = 0, moves = m, carry = 0"] --> N["need = ceil(X / points[i]) - carry"]
+    N --> Q1{"i là ô cuối và need ≤ 0?"}
+    Q1 -- "Có" --> OK(["Khả thi"])
+    Q1 -- "Không" --> K["need = max(need, 1)<br/>moves -= 2·need - 1<br/>carry = need - 1"]
+    K --> Q2{"moves < 0?"}
+    Q2 -- "Có" --> NO(["Không khả thi"])
+    Q2 -- "Không" --> NX["i += 1"]
+    NX --> Q3{"Hết mảng?"}
+    Q3 -- "Có" --> OK
+    Q3 -- "Không" --> N
+```
+
+Ví dụ `points = [2, 4]`, `m = 3`, thử `X = 4`:
+
+```mermaid
+flowchart LR
+    A["Ô 0: cần ceil(4/2) = 2<br/>tốn 2·2 - 1 = 3 nước<br/>carry = 1"] --> B["Ô 1 (cuối): cần ceil(4/4) - 1 = 0<br/>không cần bước vào"]
+    B --> C(["3 ≤ 3: khả thi"])
+```
+
+Đường đi tương ứng: vào ô 0, sang ô 1, về ô 0. Điểm là `[4, 4]`. Thử `X = 5` thì ô 0 cần 3 lần, tốn 5 nước > 3, nên đáp án là 4.
+
+### Các bước giải
+
+1. Cận dưới `lo = 0` (luôn khả thi), cận trên `hi = ceil(m / 2) · min(points)`.
+2. Tìm kiếm nhị phân: `mid = (lo + hi + 1) / 2`; nếu `check(mid)` đúng thì `lo = mid`, ngược lại `hi = mid - 1`.
+3. `check(X)` chạy tham lam như sơ đồ trên.
+4. Trả về `lo`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · log(m · max(points))).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Tối đa hóa giá trị nhỏ nhất" gần như luôn gợi ý **tìm kiếm nhị phân trên đáp án** cộng một hàm kiểm tra tham lam.
+- Mô hình đi qua lại: mỗi vòng `i → i+1 → i` tốn 2 nước và cho **cả hai** ô một lần ghé; tận dụng phần được tặng cho ô kế tiếp.
+- Cẩn thận trường hợp biên: ô cuối có thể không cần ghé; số rất lớn cần 64 bit; `ceil` với số nguyên viết là `(X + p - 1) / p`.
+
+### Bài nâng cao gợi ý
+
+- [410. Split Array Largest Sum](#p0410): tìm kiếm nhị phân trên đáp án với hàm kiểm tra tham lam.
+- [2528. Maximize the Minimum Powered City](#p2528): "max của min" với tham lam đặt thêm tài nguyên từ trái sang phải.
+- [1011. Capacity To Ship Packages Within D Days](#p1011): mẫu nhị phân đáp án cơ bản.
+
+### Bài liên quan (cùng tag)
+
+- [410. Split Array Largest Sum](#p0410) (Array, Binary Search, Greedy)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy)
+- [1488. Avoid Flood in The City](11-tham-lam.md#p1488) (Array, Binary Search, Greedy)
+- [1648. Sell Diminishing-Valued Colored Balls](#p1648) (Array, Binary Search, Greedy)
+- [1671. Minimum Number of Removals to Make Mountain Array](10-quy-hoach-dong.md#p1671) (Array, Binary Search, Greedy)
+
+---
+
+## <a id="p3453"></a>3453. Separate Squares I
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/separate-squares-i/) · [Lời giải 4 ngôn ngữ](../../medium/3453-separate-squares-i/)
+
+### Bài toán hỏi gì
+
+Có nhiều hình vuông nằm ngang trên mặt phẳng, mỗi hình cho bởi góc dưới-trái và cạnh. Tìm đường thẳng nằm ngang **thấp nhất** sao cho tổng diện tích các hình vuông nằm dưới nó bằng tổng diện tích nằm trên nó (phần chồng lấn tính riêng cho từng hình).
+
+### Cách nghĩ
+
+- **Hàm diện tích phía dưới:** gọi `below(Y)` là tổng diện tích nằm dưới đường `y = Y`. Mỗi hình vuông góp `l · clamp(Y - y, 0, l)`. Hàm này **không giảm** theo `Y`, nên có thể tìm kiếm nhị phân trên số thực cho tới khi `below(Y)` chạm một nửa tổng.
+- **Nhìn kỹ hơn:** `below(Y)` là hàm **tuyến tính từng khúc**. Độ dốc tại mỗi độ cao bằng tổng cạnh của các hình vuông mà đường thẳng đang cắt qua. Độ dốc chỉ thay đổi tại đáy (`+l`) và đỉnh (`-l`) của mỗi hình.
+- **Quét đường thẳng (sweep line):** sắp xếp các mốc theo `y`, đi từ dưới lên, cộng dồn diện tích. Ở đoạn đầu tiên mà diện tích sẽ vượt hoặc chạm một nửa, giải phương trình bậc nhất ngay trong đoạn đó. Vì dừng ở lần chạm **đầu tiên**, đường thẳng tìm được là thấp nhất (kể cả khi phía trên có khoảng trống không có hình nào).
+- **Độ chính xác:** giữ diện tích là số nguyên và so sánh `2 · area` với tổng, chỉ chia số thực ở bước cuối. Cách này chính xác hơn tìm kiếm nhị phân.
+
+### Kiến thức cần có trước
+
+- Kỹ thuật sweep line với các sự kiện mở/đóng.
+- Hàm tuyến tính từng khúc và cách giải trên một khúc.
+- Tìm kiếm nhị phân trên số thực (phương án thay thế), như [875. Koko Eating Bananas](#p0875) nhưng trên miền liên tục.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ hai hình vuông `[0,0,2]` và `[1,1,1]`, tổng diện tích 5, một nửa là 2.5:
+
+```mermaid
+flowchart LR
+    E0["y = 0: hình 1 bắt đầu<br/>độ dốc = 2"] --> E1["y = 1: diện tích 2 < 2.5<br/>hình 2 bắt đầu, độ dốc = 3"]
+    E1 --> E2["y = 2: diện tích sẽ là 5 ≥ 2.5<br/>dừng trong đoạn [1, 2]"]
+    E2 --> R(["Y = 1 + 0.5 / 3 ≈ 1.16667"])
+```
+
+Xử lý mỗi sự kiện khi quét:
+
+```mermaid
+flowchart TD
+    S["Sự kiện tại y, đoạn từ prev đến y"] --> G["gained = width · (y - prev)"]
+    G --> Q{"width > 0 và<br/>2·(area + gained) ≥ total?"}
+    Q -- "Có" --> A(["Trả về prev + (total - 2·area) / (2·width)"])
+    Q -- "Không" --> U["area += gained<br/>width += thay đổi của sự kiện<br/>prev = y"]
+    U --> S
+```
+
+Điều kiện `width > 0` quan trọng: trong khoảng trống giữa các hình, diện tích không tăng nên không thể chạm một nửa ở đó lần đầu.
+
+### Các bước giải
+
+1. Tạo sự kiện `(y, +l)` và `(y + l, -l)` cho mỗi hình; tính `total = Σ l²`.
+2. Sắp xếp sự kiện theo `y`.
+3. Quét: tính diện tích thu thêm trên đoạn hiện tại; nếu đủ một nửa thì giải tuyến tính và trả về; ngược lại cập nhật diện tích, độ dốc và `prev`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp, quét O(n).
+- **Bộ nhớ:** O(n) cho danh sách sự kiện.
+
+### Sau bài này bạn nên biết
+
+- Hàm đơn điệu theo một tham số liên tục: có thể **tìm kiếm nhị phân trên số thực**; nếu hàm tuyến tính từng khúc thì **sweep line** cho đáp án chính xác.
+- Biểu diễn mỗi đối tượng thành hai sự kiện (bắt đầu, kết thúc) và theo dõi một đại lượng cộng dồn là mẫu chung của rất nhiều bài hình học.
+- Tránh chia sớm: giữ số nguyên càng lâu càng tốt, chia ở bước cuối.
+
+### Bài nâng cao gợi ý
+
+- [3454. Separate Squares II](18-mang-cong-don-va-cay-fenwick.md#p3454): phần chồng lấn chỉ tính một lần, cần cây phân đoạn để tính độ phủ.
+- [850. Rectangle Area II](18-mang-cong-don-va-cay-fenwick.md#p0850): sweep line tính diện tích hợp của các hình chữ nhật.
+- [218. The Skyline Problem](17-sap-xep-heap-chia-de-tri.md#p0218): sweep line với các sự kiện mở/đóng của tòa nhà.
+
+### Bài liên quan (cùng tag)
+
+- [4. Median of Two Sorted Arrays](#p0004) (Array, Binary Search)
+- [33. Search in Rotated Sorted Array](#p0033) (Array, Binary Search)
+- [34. Find First and Last Position of Element in Sorted Array](#p0034) (Array, Binary Search)
+- [35. Search Insert Position](#p0035) (Array, Binary Search)
+- [74. Search a 2D Matrix](#p0074) (Array, Binary Search)
+- [81. Search in Rotated Sorted Array II](#p0081) (Array, Binary Search)
+
+---
+
+## <a id="p3464"></a>3464. Maximize the Distance Between Points on a Square
+
+**Độ khó:** Khó · **Tag:** Array, Math, Binary Search, Geometry, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-the-distance-between-points-on-a-square/) · [Lời giải 4 ngôn ngữ](../../hard/3464-maximize-the-distance-between-points-on-a-square/)
+
+### Bài toán hỏi gì
+
+Các điểm nằm trên **cạnh** của một hình vuông cạnh `side` (góc ở gốc tọa độ và `(side, side)`). Chọn `k` điểm (`k ≥ 4`) sao cho khoảng cách Manhattan nhỏ nhất giữa hai điểm được chọn là lớn nhất; trả về giá trị đó.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập `k` điểm, tổ hợp khổng lồ.
+- **Dấu hiệu tìm nhị phân:** "làm cho giá trị nhỏ nhất lớn nhất" (max-min). Nếu chọn được `k` điểm cách nhau ít nhất `d` thì cũng chọn được với mọi `d' < d`. Vậy tìm nhị phân trên `d`, việc còn lại là **kiểm tra** một `d` cho trước.
+- **Trải phẳng biên:** đi dọc chu vi, mỗi điểm có một tọa độ trong `[0, 4·side)`; các điểm nằm trên một **vòng tròn** độ dài `4·side`.
+- **Quan sát quan trọng:** với `k ≥ 4`, đáp án không vượt `side` (k khoảng trống quanh vòng cộng lại bằng `4·side`). Với `d ≤ side`, hai điểm có khoảng cách Manhattan ≥ `d` khi và chỉ khi khoảng cách theo chu vi (chiều ngắn) ≥ `d`: cùng cạnh hoặc hai cạnh kề thì hai khoảng cách bằng nhau; hai cạnh đối thì cả hai đều ≥ `side`. Bài toán thành: chọn `k` điểm trên vòng tròn sao cho mọi khoảng trống liên tiếp ≥ `d`.
+- **Kiểm tra trên vòng:** cố định điểm đầu, nhảy tham lam tới điểm sớm nhất cách ≥ `d`, lặp `k - 1` lần, rồi kiểm tra khoảng trống quay vòng về điểm đầu. Bảng `nxt[i]` (điểm đầu tiên cách `i` ít nhất `d`) tính một lần bằng hai con trỏ.
+- **Cắt tỉa:** nếu từ điểm đầu `i` các bước nhảy đã chạy ra khỏi mảng, mọi điểm đầu sau `i` cũng vậy (các lựa chọn chỉ dịch sang phải), nên dừng sớm.
+
+### Kiến thức cần có trước
+
+- Tìm nhị phân trên đáp án: [1552. Magnetic Force Between Two Balls](#p1552).
+- Khoảng cách Manhattan và trải phẳng chu vi hình vuông.
+- Hai con trỏ trên mảng đã sắp xếp.
+
+### Ý tưởng và sơ đồ
+
+Trải phẳng chu vi theo thứ tự cạnh trái, cạnh trên, cạnh phải, cạnh dưới:
+
+```mermaid
+flowchart LR
+    L["Cạnh trái x = 0<br/>t = y"] --> T["Cạnh trên y = side<br/>t = side + x"]
+    T --> R["Cạnh phải x = side<br/>t = 3·side - y"]
+    R --> B["Cạnh dưới y = 0<br/>t = 4·side - x"]
+    B -- "quay vòng" --> L
+```
+
+Hàm kiểm tra một giá trị `d`:
+
+```mermaid
+flowchart TD
+    A["Tính nxt[i] bằng hai con trỏ"] --> S["Chọn điểm đầu start"]
+    S --> J["Nhảy cur = nxt[cur] đủ k - 1 lần"]
+    J --> Q{"Chạy ra ngoài mảng?"}
+    Q -- "Có" --> F(["Không khả thi"])
+    Q -- "Không" --> W{"pos[start] + 4·side - pos[cur] >= d ?"}
+    W -- "Có" --> OK(["Khả thi"])
+    W -- "Không" --> S
+```
+
+Ví dụ `side = 2`, bốn góc: tọa độ chu vi là 0, 2, 4, 6. Với `d = 2` các khoảng trống đều bằng 2, quay vòng `0 + 8 - 6 = 2`: khả thi; `d = 3` không khả thi. Đáp án 2.
+
+### Các bước giải
+
+1. Đổi mỗi điểm thành tọa độ chu vi, sắp xếp.
+2. Tìm nhị phân `d` trong `[1, side]`, lấy giá trị lớn nhất khả thi.
+3. Kiểm tra `d` như sơ đồ: tính `nxt`, thử từng điểm đầu, dừng sớm khi nhảy ra ngoài.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n·k·log side) trong trường hợp xấu, thường nhanh hơn nhờ dừng sớm.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Max-min gần như luôn là **tìm nhị phân trên đáp án + kiểm tra tham lam**.
+- Điểm trên biên một đa giác có thể trải thành tọa độ một chiều trên vòng tròn.
+- Biến bài vòng tròn thành bài đường thẳng bằng cách cố định điểm đầu và kiểm tra khoảng trống quay vòng.
+- Chu vi tới 4·10⁹: dùng `long` trong ngôn ngữ có kiểu 32 bit.
+
+### Bài nâng cao gợi ý
+
+- [1552. Magnetic Force Between Two Balls](#p1552): phiên bản trên đường thẳng của cùng kỹ thuật.
+- [2616. Minimize the Maximum Difference of Pairs](#p2616): tìm nhị phân trên đáp án với kiểm tra tham lam.
+- [410. Split Array Largest Sum](#p0410): bài kinh điển về tìm nhị phân trên đáp án.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Math, Sorting)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Math, Sorting)
+- [939. Minimum Area Rectangle](05-toan-va-bit.md#p0939) (Array, Geometry, Math, Sorting)
+- [973. K Closest Points to Origin](17-sap-xep-heap-chia-de-tri.md#p0973) (Array, Geometry, Math, Sorting)
+- [1030. Matrix Cells in Distance Order](12-ma-tran-khoang-mo-phong.md#p1030) (Array, Geometry, Math, Sorting)
+- [1610. Maximum Number of Visible Points](05-toan-va-bit.md#p1610) (Array, Geometry, Math, Sorting)
+
+---
+
+## <a id="p3488"></a>3488. Closest Equal Element Queries
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-equal-element-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3488-closest-equal-element-queries/)
+
+### Bài toán hỏi gì
+
+Mảng `nums` được xem là **vòng tròn** (phần tử cuối kề phần tử đầu). Với mỗi chỉ số trong `queries`, cần tìm khoảng cách vòng ngắn nhất tới một chỉ số **khác** có cùng giá trị; nếu giá trị đó chỉ xuất hiện một lần thì trả về `-1`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi truy vấn, quét cả mảng tìm các vị trí cùng giá trị: O(n) mỗi truy vấn, tổng O(n·q), tới 10^10 phép tính khi cả hai cỡ 10^5.
+- **Câu hỏi then chốt:** trong tất cả các vị trí cùng giá trị với `i`, ứng viên gần nhất nằm ở đâu? Nếu xếp các vị trí cùng giá trị theo thứ tự tăng dần thành danh sách `idx`, thì vị trí gần nhất của `idx[p]` **luôn là một trong hai hàng xóm** `idx[p-1]` hoặc `idx[p+1]` trong danh sách. Các vị trí xa hơn trong danh sách thì cũng xa hơn trên mảng, theo cả hai chiều đi vòng.
+- **Điểm tinh tế của vòng tròn:** danh sách cũng phải được coi là vòng: hàng xóm "trước" của phần tử đầu là phần tử cuối, vì đi vòng qua mép mảng có thể ngắn hơn. Khoảng cách giữa hai chỉ số trên vòng dài `n` là `min(|i-j|, n-|i-j|)`.
+- Vì đáp án của mỗi chỉ số không phụ thuộc truy vấn, ta **tính trước cho mọi chỉ số** rồi trả lời mỗi truy vấn bằng một lần tra bảng. Thẻ "Binary Search" gợi ý cách khác (tìm vị trí của `i` trong danh sách bằng tìm kiếm nhị phân), nhưng tính trước tất cả còn đơn giản hơn.
+
+### Kiến thức cần có trước
+
+- Bảng băm gom nhóm chỉ số theo giá trị (như [1. Two Sum](01-mang-va-bang-bam.md#p0001) Two Sum).
+- Khoảng cách trên mảng vòng, phép lấy chỉ số modulo.
+- Mảng vòng nói chung: [503. Next Greater Element II](07-ngan-xep.md#p0503).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1,3,1,4,1,3,2]` (n = 7). Giá trị `1` có danh sách `[0, 2, 4]`, giá trị `3` có `[1, 5]`.
+
+```mermaid
+flowchart LR
+    A["idx[0] = 0"] -- "khoảng cách 2" --> B["idx[1] = 2"]
+    B -- "khoảng cách 2" --> C["idx[2] = 4"]
+    C -- "đi vòng: min(4, 7-4) = 3" --> A
+```
+
+Chỉ số 0 có hai hàng xóm là 2 (cách 2) và 4 (cách vòng 3), nên đáp án là 2. Với giá trị `3`: chỉ số 1 và 5 cách nhau `min(4, 3) = 3`. Giá trị `4` và `2` chỉ có một vị trí nên giữ `-1`.
+
+Luồng xử lý cho mỗi nhóm:
+
+```mermaid
+flowchart TD
+    S["Danh sách idx của một giá trị"] --> Q{"Độ dài = 1 ?"}
+    Q -- "Có" --> N["Giữ best = -1"]
+    Q -- "Không" --> L["Với mỗi p: xét idx[p-1] và idx[p+1] (vòng)"]
+    L --> D["d = min(|i-j|, n-|i-j|)"]
+    D --> U["best[i] = min(best[i], d)"]
+    U --> R(["Trả lời truy vấn: best[q]"])
+    N --> R
+```
+
+### Các bước giải
+
+1. Duyệt mảng, gom chỉ số theo giá trị vào bảng băm (danh sách tự động tăng dần).
+2. Khởi tạo `best` toàn `-1`.
+3. Với mỗi danh sách có ít nhất 2 phần tử, xét hai hàng xóm vòng của từng phần tử, cập nhật khoảng cách vòng nhỏ nhất.
+4. Trả về `best[q]` cho mỗi truy vấn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q): mỗi chỉ số chỉ xét đúng hai hàng xóm.
+- **Bộ nhớ:** O(n) cho bảng băm và mảng `best`.
+
+### Sau bài này bạn nên biết
+
+- Khi cần "phần tử gần nhất cùng loại", hãy gom theo loại rồi sắp xếp: phần tử gần nhất luôn là **hàng xóm trong danh sách đã sắp xếp**.
+- Với mảng vòng, nhớ xử lý cả cặp đầu-cuối của danh sách và dùng `min(d, n-d)`.
+- Khi truy vấn chỉ là "tra một chỉ số", tính sẵn đáp án cho mọi chỉ số thường gọn hơn xử lý từng truy vấn.
+- Cẩn thận với nhóm có đúng 2 phần tử: hai hàng xóm "trước" và "sau" là cùng một chỉ số, không sao cả.
+
+### Bài nâng cao gợi ý
+
+- [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219): kiểm tra hai phần tử bằng nhau cách nhau không quá k, cùng ý tưởng ghi nhớ vị trí gần nhất.
+- [2121. Intervals Between Identical Elements](01-mang-va-bang-bam.md#p2121): thay vì khoảng cách nhỏ nhất, cần tổng khoảng cách tới mọi vị trí cùng giá trị; dùng tổng tiền tố trên từng nhóm.
+- [503. Next Greater Element II](07-ngan-xep.md#p0503): một bài kinh điển khác trên mảng vòng.
+
+### Bài liên quan (cùng tag)
+
+- [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
+- [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
+- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
+- [532. K-diff Pairs in an Array](01-mang-va-bang-bam.md#p0532) (Array, Binary Search, Hash Table)
+- [710. Random Pick with Blacklist](19-ngau-nhien-va-lay-mau.md#p0710) (Array, Binary Search, Hash Table)
+- [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Binary Search, Hash Table)
+
+---
+
+## <a id="p3508"></a>3508. Implement Router
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Queue, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-router/) · [Lời giải 4 ngôn ngữ](../../medium/3508-implement-router/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bộ định tuyến có bộ nhớ giới hạn. Nó lưu các gói tin `(nguồn, đích, thời điểm)` theo thứ tự đến, từ chối gói trùng hệt một gói đang lưu, khi đầy thì bỏ gói cũ nhất, có thao tác chuyển tiếp (lấy ra và trả về) gói cũ nhất, và đếm số gói đang lưu gửi tới một đích với thời điểm nằm trong một khoảng. Các gói đến với thời điểm không giảm.
+
+### Cách nghĩ
+
+- **Ba yêu cầu, ba cấu trúc:**
+  - "Cũ nhất ra trước" ở cả chuyển tiếp lẫn tràn bộ nhớ ⇒ **hàng đợi FIFO**.
+  - "Gói trùng hệt" ⇒ **tập băm** chứa bộ ba `(nguồn, đích, thời điểm)` đang lưu.
+  - "Đếm theo đích trong khoảng thời gian" ⇒ cần, với mỗi đích, danh sách thời điểm **đã sắp xếp** để tìm kiếm nhị phân.
+- **Câu hỏi then chốt:** làm sao xóa khỏi danh sách theo đích mà không tốn O(m)? Quan sát: gói rời đi luôn là gói cũ nhất **toàn cục**, nên cũng là gói cũ nhất **trong đích của nó**. Các thời điểm của một đích được thêm vào theo thứ tự không giảm, và bị xóa từ đầu. Vậy chỉ cần một danh sách chỉ-thêm (append-only) và một **con trỏ đầu**: xóa = tăng con trỏ.
+- Nhờ thời điểm không giảm, danh sách tự nhiên đã sắp xếp, không cần cây cân bằng. Đây là chỗ đề "cho không" một giả thiết quan trọng; hãy luôn tìm xem giả thiết nào làm bài dễ đi.
+
+### Kiến thức cần có trước
+
+- Hàng đợi, tập băm với khóa là bộ ba.
+- Tìm kiếm nhị phân cận dưới/cận trên (`bisect_left`, `bisect_right`): [35. Search Insert Position](#p0035).
+- Bài thiết kế với hàng đợi theo thời gian: [933. Number of Recent Calls](15-thiet-ke-cau-truc-du-lieu.md#p0933).
+
+### Ý tưởng và sơ đồ
+
+Các cấu trúc và cách chúng liên kết:
+
+```mermaid
+flowchart LR
+    Q["Hàng đợi FIFO<br/>(gói theo thứ tự đến)"] --- S["Tập băm<br/>(bộ ba đang lưu)"]
+    Q --- D["Mỗi đích: danh sách thời điểm<br/>+ con trỏ đầu"]
+    D --> B["getCount: 2 lần<br/>tìm kiếm nhị phân"]
+```
+
+Luồng của `addPacket`:
+
+```mermaid
+flowchart TD
+    A["addPacket(src, dst, ts)"] --> Q1{"Bộ ba đã có<br/>trong tập?"}
+    Q1 -- "Có" --> F(["false"])
+    Q1 -- "Không" --> Q2{"Hàng đợi đầy?"}
+    Q2 -- "Có" --> P["Bỏ gói cũ nhất:<br/>pop hàng đợi, xóa khỏi tập,<br/>tăng con trỏ của đích nó"]
+    Q2 -- "Không" --> ADD
+    P --> ADD["Thêm vào hàng đợi, tập,<br/>và danh sách của dst"]
+    ADD --> T(["true"])
+```
+
+Ví dụ: bộ nhớ 3, thêm `(1,4,90)`, `(2,5,90)`, lại `(1,4,90)` (trùng, false), `(3,5,95)`, `(4,5,105)` (đầy nên `(1,4,90)` bị bỏ). Chuyển tiếp trả về `(2,5,90)`. Thêm `(5,2,110)`. Đếm đích 5 trong `[100, 110]`: danh sách đích 5 là `[90, 95, 105]` với con trỏ ở vị trí 1, chỉ `105` nằm trong khoảng, kết quả 1.
+
+### Các bước giải
+
+1. `addPacket`: kiểm tra trùng bằng tập; nếu đầy thì bỏ gói cũ nhất; thêm vào ba cấu trúc.
+2. Bỏ gói cũ nhất: lấy đầu hàng đợi, xóa khỏi tập, tăng con trỏ đầu của đích.
+3. `forwardPacket`: hàng đợi rỗng thì trả `[]`, ngược lại bỏ gói cũ nhất và trả về nó.
+4. `getCount`: trong phần `[con trỏ, cuối]` của danh sách đích, lấy (vị trí đầu tiên `> endTime`) trừ (vị trí đầu tiên `>= startTime`).
+
+### Độ phức tạp
+
+- **Thời gian:** `addPacket`, `forwardPacket` O(1) trung bình; `getCount` O(log m).
+- **Bộ nhớ:** O(tổng số gói đã thêm) vì các danh sách theo đích chỉ thêm, không thu hồi.
+
+### Sau bài này bạn nên biết
+
+- Trong bài thiết kế, hãy liệt kê từng thao tác rồi chọn cấu trúc phục vụ nó; một đối tượng có thể nằm trong nhiều cấu trúc cùng lúc.
+- **Xóa lười bằng con trỏ đầu** thay cho xóa thật khi phần tử luôn rời đi từ đầu.
+- Dữ liệu đến theo thời gian không giảm ⇒ danh sách đã sắp xếp miễn phí, tìm kiếm nhị phân trực tiếp.
+- Cẩn thận biên: khoảng thời gian là đóng hai đầu nên dùng `>= startTime` và `> endTime`.
+
+### Bài nâng cao gợi ý
+
+- [981. Time Based Key-Value Store](#p0981): mỗi khóa giữ danh sách thời điểm tăng dần và tìm kiếm nhị phân.
+- [146. LRU Cache](15-thiet-ke-cau-truc-du-lieu.md#p0146): thiết kế bộ nhớ đệm có loại bỏ phần tử cũ, kết hợp bảng băm và danh sách.
+- [2034. Stock Price Fluctuation](15-thiet-ke-cau-truc-du-lieu.md#p2034): thiết kế với dữ liệu theo thời điểm và cập nhật lười.
+- [933. Number of Recent Calls](15-thiet-ke-cau-truc-du-lieu.md#p0933): hàng đợi bỏ phần tử quá hạn.
+
+### Bài liên quan (cùng tag)
+
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table, Ordered Set)
+- [729. My Calendar I](12-ma-tran-khoang-mo-phong.md#p0729) (Array, Binary Search, Design, Ordered Set)
+- [731. My Calendar II](12-ma-tran-khoang-mo-phong.md#p0731) (Array, Binary Search, Design, Ordered Set)
+- [911. Online Election](#p0911) (Array, Binary Search, Design, Hash Table)
+- [1146. Snapshot Array](15-thiet-ke-cau-truc-du-lieu.md#p1146) (Array, Binary Search, Design, Hash Table)
+- [1348. Tweet Counts Per Frequency](15-thiet-ke-cau-truc-du-lieu.md#p1348) (Binary Search, Design, Hash Table, Ordered Set)
+
+---
+
+## <a id="p3532"></a>3532. Path Existence Queries in a Graph I
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/path-existence-queries-in-a-graph-i/) · [Lời giải 4 ngôn ngữ](../../medium/3532-path-existence-queries-in-a-graph-i/)
+
+### Bài toán hỏi gì
+
+Đỉnh `i` mang giá trị `nums[i]`, và mảng giá trị đã được sắp xếp không giảm. Hai đỉnh có cạnh nối khi giá trị của chúng chênh nhau không quá `maxDiff`. Với mỗi truy vấn `(u, v)`, cho biết hai đỉnh có liên thông không.
+
+### Cách nghĩ
+
+- **Ngây thơ:** dựng mọi cạnh rồi dùng DSU hoặc BFS. Số cạnh có thể tới O(n²) (ví dụ mọi giá trị bằng nhau), quá nhiều.
+- **Tận dụng mảng đã sắp xếp:** xét hai phần tử kề nhau `i-1` và `i`.
+  - Nếu `nums[i] - nums[i-1] ≤ maxDiff`, chúng nối trực tiếp.
+  - Nếu khoảng cách lớn hơn `maxDiff`, thì **không cạnh nào vượt qua được khe này**: mọi cặp một bên trái, một bên phải còn chênh nhau nhiều hơn nữa.
+- Vậy các thành phần liên thông chính là các **đoạn liên tiếp** bị chia cắt bởi những khe lớn. Gán nhãn thành phần trong một lượt, mỗi truy vấn chỉ là so sánh hai nhãn.
+- Đây là ví dụ đẹp của việc "cấu trúc đặc biệt của đồ thị cho phép bỏ qua thuật toán đồ thị tổng quát".
+
+### Kiến thức cần có trước
+
+- Thành phần liên thông, DSU: [547. Number of Provinces](14-do-thi-bfs-dfs.md#p0547).
+- Tính chất của mảng đã sắp xếp: hiệu giữa hai phần tử xa luôn không nhỏ hơn hiệu giữa các phần tử gần hơn.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 5, 6, 8]`, `maxDiff = 2`:
+
+```mermaid
+flowchart LR
+    A["2 (nhãn 0)"] -- "khe 3, lớn hơn 2: cắt" --> B["5 (nhãn 1)"]
+    B -- "khe 1: nối" --> C["6 (nhãn 1)"]
+    C -- "khe 2: nối" --> D["8 (nhãn 1)"]
+```
+
+Truy vấn `(1, 3)` cùng nhãn 1 nên liên thông; `(0, 2)` khác nhãn nên không.
+
+Quy tắc gán nhãn:
+
+```mermaid
+flowchart TD
+    I["Xét i từ 1 đến n-1"] --> Q{"nums[i] - nums[i-1]<br/>lớn hơn maxDiff?"}
+    Q -- "Có" --> N["comp[i] = comp[i-1] + 1"]
+    Q -- "Không" --> S["comp[i] = comp[i-1]"]
+```
+
+### Các bước giải
+
+1. `comp[0] = 0`.
+2. Với `i ≥ 1`: tăng nhãn nếu khe `nums[i] - nums[i-1]` vượt `maxDiff`, ngược lại giữ nhãn.
+3. Trả lời mỗi truy vấn bằng `comp[u] == comp[v]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + q).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Đồ thị "nối nếu giá trị gần nhau" trên dữ liệu đã sắp xếp có thành phần liên thông là các **đoạn liên tiếp**: chỉ cần xét cặp kề nhau.
+- Trước khi dựng đồ thị, hãy hỏi cấu trúc đặc biệt có cho phép trả lời trực tiếp không.
+- Nếu mảng chưa sắp xếp, sắp xếp chỉ số theo giá trị rồi làm y hệt.
+
+### Bài nâng cao gợi ý
+
+- [3534. Path Existence Queries in a Graph II](#p3534): cùng đồ thị nhưng hỏi đường đi ngắn nhất, cần tham lam và nâng nhị phân.
+- [1697. Checking Existence of Edge Length Limited Paths](14-do-thi-bfs-dfs.md#p1697): truy vấn liên thông với giới hạn trọng số, xử lý offline bằng DSU.
+- [1971. Find if Path Exists in Graph](14-do-thi-bfs-dfs.md#p1971): bài liên thông cơ bản bằng BFS/DSU.
+
+### Bài liên quan (cùng tag)
+
+- [924. Minimize Malware Spread](14-do-thi-bfs-dfs.md#p0924) (Array, Graph Theory, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](14-do-thi-bfs-dfs.md#p0928) (Array, Graph Theory, Hash Table, Union-Find)
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Graph Theory, Hash Table)
+- [2368. Reachable Nodes With Restrictions](14-do-thi-bfs-dfs.md#p2368) (Array, Graph Theory, Hash Table, Union-Find)
+- [2421. Number of Good Paths](14-do-thi-bfs-dfs.md#p2421) (Array, Graph Theory, Hash Table, Union-Find)
+- [3493. Properties Graph](14-do-thi-bfs-dfs.md#p3493) (Array, Graph Theory, Hash Table, Union-Find)
+
+---
+
+## <a id="p3534"></a>3534. Path Existence Queries in a Graph II
+
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Dynamic Programming, Greedy, Bit Manipulation, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/path-existence-queries-in-a-graph-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3534-path-existence-queries-in-a-graph-ii/)
+
+### Bài toán hỏi gì
+
+Đỉnh `i` có giá trị `nums[i]` (lần này mảng **chưa** sắp xếp); hai đỉnh nối nhau khi giá trị chênh không quá `maxDiff`. Với mỗi truy vấn `(u, v)`, trả về độ dài đường đi ngắn nhất (số cạnh) giữa hai đỉnh, hoặc −1 nếu không liên thông.
+
+### Cách nghĩ
+
+- **Ngây thơ:** BFS cho từng truy vấn trên đồ thị có thể O(n²) cạnh: quá chậm với n và q tới 10^5.
+- **Bước 1: sắp xếp.** Theo giá trị tăng dần, các đỉnh nằm trên một đường thẳng. Từ vị trí `p`, một cạnh đi được tới mọi vị trí có giá trị trong khoảng `maxDiff`; xa nhất về bên phải là `reach[p]`, tính cho mọi `p` bằng **hai con trỏ**.
+- **Bước 2: tham lam là tối ưu.** Đi từ vị trí `a` tới `b > a`: mỗi bước nhảy tới `reach[cur]` xa nhất. Vì `reach` không giảm, đứng càng xa thì bước sau cũng với được càng xa, nên sau cùng số bước, đường tham lam không bao giờ bị tụt lại phía sau bất kỳ đường nào khác. Đây chính là lập luận của bài Jump Game II.
+- **Bước 3: tăng tốc.** Đi tham lam từng bước có thể tốn O(n) mỗi truy vấn. Vì bước nhảy là một **hàm cố định** `p → reach[p]`, ta dùng **nâng nhị phân (binary lifting)**: `up[k][p]` là vị trí sau `2^k` bước. Một truy vấn ghép các lũy thừa của 2, như tìm tổ tiên thứ k trên cây.
+- **Cách đếm:** nhảy các bước lớn nhất mà vẫn còn **dừng trước** `b`, cộng số bước; cuối cùng cần một cạnh nữa chạm tới `b`. Nếu `reach[cur] < b`, đường đi bị kẹt ở một khe lớn: trả về −1.
+
+### Kiến thức cần có trước
+
+- Phiên bản I với cùng đồ thị: [3532. Path Existence Queries in a Graph I](#p3532).
+- Tham lam nhảy xa nhất: [45. Jump Game II](11-tham-lam.md#p0045).
+- Hai con trỏ trên mảng đã sắp xếp.
+- Nâng nhị phân: [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [5, 3, 1, 9, 10]`, `maxDiff = 2`. Sau sắp xếp: giá trị `1, 3, 5, 9, 10` ở vị trí 0..4, `reach = [1, 2, 2, 4, 4]`.
+
+```mermaid
+flowchart LR
+    P0["vị trí 0: giá trị 1"] -- "1 bước" --> P1["vị trí 1: giá trị 3"]
+    P1 -- "1 bước" --> P2["vị trí 2: giá trị 5"]
+    P2 -. "khe 4, lớn hơn 2" .-> P3["vị trí 3: giá trị 9"]
+    P3 -- "1 bước" --> P4["vị trí 4: giá trị 10"]
+```
+
+Truy vấn đỉnh 2 (giá trị 1) và đỉnh 0 (giá trị 5): từ vị trí 0 tới vị trí 2 cần 2 bước. Truy vấn đỉnh 2 và đỉnh 3: bị kẹt ở khe giữa 5 và 9, trả về −1.
+
+Trả lời một truy vấn với bảng nâng nhị phân:
+
+```mermaid
+flowchart TD
+    S["a = pos[u], b = pos[v], hoán đổi để a ≤ b"] --> Z{"a bằng b?"}
+    Z -- "Có" --> R0(["0"])
+    Z -- "Không" --> L["cur = a, steps = 0<br/>k từ cao xuống thấp"]
+    L --> Q{"up[k][cur] nhỏ hơn b?"}
+    Q -- "Có" --> J["cur = up[k][cur], steps += 2^k"]
+    Q -- "Không" --> K["giữ nguyên"]
+    J --> F{"reach[cur] lớn hơn hoặc bằng b?<br/>(sau khi xét hết k)"}
+    K --> F
+    F -- "Có" --> R1(["steps + 1"])
+    F -- "Không" --> R2(["-1"])
+```
+
+### Các bước giải
+
+1. Sắp xếp chỉ số theo giá trị; ghi `pos[i]` (vị trí sau sắp xếp) và mảng giá trị đã sắp.
+2. Hai con trỏ: `reach[p]` = vị trí lớn nhất `q` với `vals[q] - vals[p] ≤ maxDiff`.
+3. `up[0] = reach`, `up[k][p] = up[k-1][up[k-1][p]]` cho `k` tới khoảng `log2 n`.
+4. Mỗi truy vấn: đổi sang `a ≤ b`; nếu bằng nhau trả 0. Ngược lại nhảy theo `k` giảm dần khi `up[k][cur] < b`, cộng `2^k`. Trả về `steps + 1` nếu `reach[cur] ≥ b`, ngược lại −1.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + q)·log n).
+- **Bộ nhớ:** O(n·log n) cho bảng nhảy.
+
+### Sau bài này bạn nên biết
+
+- Đồ thị "giá trị gần nhau thì nối" trở thành bài trên **đường thẳng** sau khi sắp xếp; đường ngắn nhất là tham lam nhảy xa nhất.
+- Bất cứ khi nào có một hàm bước cố định và cần "đi k bước" hay "đi tới khi vượt mốc" nhiều lần, hãy nghĩ tới **nâng nhị phân**.
+- Mẫu đếm "nhảy khi còn dừng trước mốc, rồi cộng 1" tránh được lỗi lệch một ở bước cuối.
+- Hai đỉnh khác nhau có cùng giá trị nằm kề nhau sau sắp xếp và cách nhau đúng 1 cạnh.
+
+### Bài nâng cao gợi ý
+
+- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483): nâng nhị phân cơ bản trên cây.
+- [2836. Maximize Value of Function in a Ball Passing Game](10-quy-hoach-dong.md#p2836): nâng nhị phân trên hàm bước, kèm cộng dồn giá trị.
+- [45. Jump Game II](11-tham-lam.md#p0045): tham lam nhảy xa nhất, lập luận tối ưu giống hệt.
+- [3532. Path Existence Queries in a Graph I](#p3532): phiên bản chỉ hỏi liên thông.
+
+### Bài liên quan (cùng tag)
+
+- [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Dynamic Programming, Sorting, Two Pointers)
+- [611. Valid Triangle Number](02-hai-con-tro.md#p0611) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [826. Most Profit Assigning Work](02-hai-con-tro.md#p0826) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Bit Manipulation, Dynamic Programming, Sorting, Two Pointers)
+- [1782. Count Pairs Of Nodes](14-do-thi-bfs-dfs.md#p1782) (Array, Binary Search, Graph Theory, Sorting, Two Pointers)
+- [2071. Maximum Number of Tasks You Can Assign](#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)

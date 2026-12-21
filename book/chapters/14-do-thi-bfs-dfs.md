@@ -238,6 +238,14 @@ flowchart TD
 | 3373 | [Maximize the Number of Target Nodes After Connecting Trees II](#p3373) | Khó | Two-coloring of both trees by depth parity |
 | 3377 | [Digit Operations to Make Two Integers Equal](#p3377) | Trung bình | Dijkstra over non-prime numbers with node-weighted costs |
 | 3387 | [Maximize Amount After Two Days of Conversions](#p3387) | Trung bình | DFS conversion rates per day, combine through a shared currency |
+| 3419 | [Minimize the Maximum Edge Weight of Graph](#p3419) | Trung bình | Binary search on the answer + BFS on reversed edges |
+| 3435 | [Frequencies of Shortest Supersequences](#p3435) | Khó | Bitmask DP for largest acyclic letter sets |
+| 3493 | [Properties Graph](#p3493) | Trung bình | Distinct-value sets + union-find |
+| 3528 | [Unit Conversion I](#p3528) | Trung bình | BFS from unit 0 multiplying factors along tree edges |
+| 3552 | [Grid Teleportation Traversal](#p3552) | Trung bình | 0-1 BFS with one-time portals |
+| 3568 | [Minimum Moves to Clean the Classroom](#p3568) | Trung bình | BFS over (cell, litter mask) keeping the best energy |
+| 3594 | [Minimum Time to Transport All Individuals](#p3594) | Khó | Dijkstra over (bitmask, stage, boat side) states |
+| 3600 | [Maximize Spanning Tree Stability with Upgrades](#p3600) | Khó | Binary search on the answer with a greedy union-find check |
 
 ---
 
@@ -601,9 +609,9 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 - [924. Minimize Malware Spread](#p0924) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [928. Minimize Malware Spread II](#p0928) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
+- [3493. Properties Graph](#p3493) (Breadth-First Search, Depth-First Search, Graph Theory, Hash Table)
 - [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
 - [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
-- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
 
 ---
 
@@ -3858,10 +3866,10 @@ flowchart TD
 
 - [1494. Parallel Courses II](10-quy-hoach-dong.md#p1494) (Bit Manipulation, Bitmask, Dynamic Programming, Graph Theory)
 - [3376. Minimum Time to Break Locks I](10-quy-hoach-dong.md#p3376) (Bit Manipulation, Bitmask, Breadth-First Search, Dynamic Programming)
+- [3530. Maximum Profit from Valid Topological Order in DAG](10-quy-hoach-dong.md#p3530) (Bit Manipulation, Bitmask, Dynamic Programming, Graph Theory)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Dynamic Programming, Graph Theory)
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [473. Matchsticks to Square](09-quay-lui.md#p0473) (Bit Manipulation, Bitmask, Dynamic Programming)
-- [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -4117,11 +4125,11 @@ Nếu đánh dấu theo ô, bước thứ hai vào `(0,2)` sẽ bị chặn và 
 ### Bài liên quan (cùng tag)
 
 - [1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) (Array, Bit Manipulation, Breadth-First Search, Matrix)
+- [3568. Minimum Moves to Clean the Classroom](#p3568) (Array, Bit Manipulation, Breadth-First Search, Matrix)
 - [130. Surrounded Regions](#p0130) (Array, Breadth-First Search, Matrix)
 - [200. Number of Islands](#p0200) (Array, Breadth-First Search, Matrix)
 - [329. Longest Increasing Path in a Matrix](#p0329) (Array, Breadth-First Search, Matrix)
 - [407. Trapping Rain Water II](#p0407) (Array, Breadth-First Search, Matrix)
-- [417. Pacific Atlantic Water Flow](#p0417) (Array, Breadth-First Search, Matrix)
 
 ---
 
@@ -4458,10 +4466,10 @@ flowchart TD
 
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -4544,10 +4552,10 @@ flowchart TD
 
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -4715,7 +4723,7 @@ flowchart TD
 - [924. Minimize Malware Spread](#p0924) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [2368. Reachable Nodes With Restrictions](#p2368) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
-- [133. Clone Graph](#p0133) (Depth-First Search, Graph Theory, Hash Table)
+- [3493. Properties Graph](#p3493) (Depth-First Search, Graph Theory, Hash Table, Union-Find)
 
 ---
 
@@ -6482,12 +6490,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3568. Minimum Moves to Clean the Classroom](#p3568) (Array, Bit Manipulation, Breadth-First Search, Hash Table, Matrix)
 - [864. Shortest Path to Get All Keys](#p0864) (Array, Bit Manipulation, Breadth-First Search, Matrix)
 - [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Hash Table, Matrix)
 - [2732. Find a Good Subset of the Matrix](05-toan-va-bit.md#p2732) (Array, Bit Manipulation, Hash Table, Matrix)
+- [3552. Grid Teleportation Traversal](#p3552) (Array, Breadth-First Search, Hash Table, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
-- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
 
 ---
 
@@ -7871,7 +7879,7 @@ flowchart LR
 - [1697. Checking Existence of Edge Length Limited Paths](#p1697) (Graph Theory, Sorting, Union-Find)
 - [2092. Find All People With Secret](#p2092) (Graph Theory, Sorting, Union-Find)
 - [2421. Number of Good Paths](#p2421) (Graph Theory, Sorting, Union-Find)
-- [332. Reconstruct Itinerary](#p0332) (Graph Theory, Sorting)
+- [3600. Maximize Spanning Tree Stability with Upgrades](#p3600) (Graph Theory, Minimum Spanning Tree, Union-Find)
 
 ---
 
@@ -8667,12 +8675,12 @@ Kết quả `[3, 4, 0]`.
 
 ### Bài liên quan (cùng tag)
 
+- [3575. Maximum Good Subtree Score](13-cay-nhi-phan.md#p3575) (Bit Manipulation, Bitmask, Dynamic Programming, Tree)
 - [464. Can I Win](10-quy-hoach-dong.md#p0464) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [473. Matchsticks to Square](09-quay-lui.md#p0473) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [526. Beautiful Arrangement](09-quay-lui.md#p0526) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [638. Shopping Offers](10-quy-hoach-dong.md#p0638) (Bit Manipulation, Bitmask, Dynamic Programming)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Bit Manipulation, Bitmask, Dynamic Programming)
-- [698. Partition to K Equal Sum Subsets](09-quay-lui.md#p0698) (Bit Manipulation, Bitmask, Dynamic Programming)
 
 ---
 
@@ -9101,8 +9109,8 @@ Cạnh dài đúng 13 **không** được thêm cho truy vấn `limit = 13`, vì
 - [1782. Count Pairs Of Nodes](#p1782) (Array, Graph Theory, Sorting, Two Pointers)
 - [2421. Number of Good Paths](#p2421) (Array, Graph Theory, Sorting, Union-Find)
 - [2503. Maximum Number of Points From Grid Queries](#p2503) (Array, Sorting, Two Pointers, Union-Find)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Graph Theory, Sorting, Two Pointers)
 - [15. 3Sum](02-hai-con-tro.md#p0015) (Array, Sorting, Two Pointers)
-- [16. 3Sum Closest](02-hai-con-tro.md#p0016) (Array, Sorting, Two Pointers)
 
 ---
 
@@ -9534,10 +9542,10 @@ Bậc của bộ ba = `3 + 3 + 3 - 6 = 3`, đúng bằng ba cạnh tới `4`, `5
 
 - [2242. Maximum Score of a Node Sequence](#p2242) (Enumeration, Graph Theory)
 - [2959. Number of Possible Sets of Closing Branches](#p2959) (Enumeration, Graph Theory)
+- [3435. Frequencies of Shortest Supersequences](#p3435) (Enumeration, Graph Theory)
 - [133. Clone Graph](#p0133) (Graph Theory)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Enumeration)
 - [207. Course Schedule](#p0207) (Graph Theory)
-- [210. Course Schedule II](#p0210) (Graph Theory)
 
 ---
 
@@ -12083,10 +12091,10 @@ flowchart TD
 
 - [2846. Minimum Edge Weight Equilibrium Queries in a Tree](#p2846) (Array, Bit Manipulation, Depth-First Search, Tree)
 - [2920. Maximum Points After Collecting Coins From All Nodes](#p2920) (Array, Bit Manipulation, Depth-First Search, Tree)
-- [690. Employee Importance](#p0690) (Array, Depth-First Search, Tree)
-- [1110. Delete Nodes And Return Forest](13-cay-nhi-phan.md#p1110) (Array, Depth-First Search, Tree)
-- [1457. Pseudo-Palindromic Paths in a Binary Tree](13-cay-nhi-phan.md#p1457) (Bit Manipulation, Depth-First Search, Tree)
-- [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Bit Manipulation, Depth-First Search, Tree)
+- [3553. Minimum Weighted Subgraph With the Required Paths II](13-cay-nhi-phan.md#p3553) (Array, Bit Manipulation, Depth-First Search, Tree)
+- [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Bit Manipulation, Depth-First Search, Tree)
+- [3575. Maximum Good Subtree Score](13-cay-nhi-phan.md#p3575) (Array, Bit Manipulation, Depth-First Search, Tree)
+- [3585. Find Weighted Median Node in Tree](13-cay-nhi-phan.md#p3585) (Array, Bit Manipulation, Depth-First Search, Tree)
 
 ---
 
@@ -12335,10 +12343,10 @@ flowchart TD
 
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [3493. Properties Graph](#p3493) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
 - [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
 - [690. Employee Importance](#p0690) (Array, Breadth-First Search, Depth-First Search, Hash Table, Tree)
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
-- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
 
 ---
 
@@ -12692,10 +12700,10 @@ Duyệt **ngược thứ tự BFS** cho ta con trước cha mà không cần đ�
 
 - [1766. Tree of Coprimes](13-cay-nhi-phan.md#p1766) (Array, Depth-First Search, Math, Tree)
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Math, Tree)
+- [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Depth-First Search, Math, Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration, Math)
 - [690. Employee Importance](#p0690) (Array, Depth-First Search, Tree)
 - [1110. Delete Nodes And Return Forest](13-cay-nhi-phan.md#p1110) (Array, Depth-First Search, Tree)
-- [1569. Number of Ways to Reorder Array to Get Same BST](17-sap-xep-heap-chia-de-tri.md#p1569) (Array, Math, Tree)
 
 ---
 
@@ -14497,11 +14505,11 @@ Tìm LCA bằng nhảy nhị phân: đưa nút sâu hơn lên cùng độ sâu b
 ### Bài liên quan (cùng tag)
 
 - [2920. Maximum Points After Collecting Coins From All Nodes](#p2920) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3553. Minimum Weighted Subgraph With the Required Paths II](13-cay-nhi-phan.md#p3553) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3575. Maximum Good Subtree Score](13-cay-nhi-phan.md#p3575) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3585. Find Weighted Median Node in Tree](13-cay-nhi-phan.md#p3585) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [1483. Kth Ancestor of a Tree Node](15-thiet-ke-cau-truc-du-lieu.md#p1483) (Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
-- [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, Depth-First Search, Dynamic Programming, Tree)
-- [2003. Smallest Missing Genetic Value in Each Subtree](13-cay-nhi-phan.md#p2003) (Array, Depth-First Search, Dynamic Programming, Tree)
-- [2322. Minimum Score After Removals on a Tree](#p2322) (Array, Bit Manipulation, Depth-First Search, Tree)
-- [2538. Difference Between Maximum and Minimum Price Sum](13-cay-nhi-phan.md#p2538) (Array, Depth-First Search, Dynamic Programming, Tree)
 
 ---
 
@@ -14939,9 +14947,9 @@ Ví dụ đường `0-1-2-3`, xu `[10, 10, 3, 3]`, `k = 5`: lấy kiểu 1 ở h
 - [1916. Count Ways to Build Rooms in an Ant Colony](05-toan-va-bit.md#p1916) (Array, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [2538. Difference Between Maximum and Minimum Price Sum](13-cay-nhi-phan.md#p2538) (Array, DP on Trees, Depth-First Search, Dynamic Programming, Tree)
 - [2846. Minimum Edge Weight Equilibrium Queries in a Tree](#p2846) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
-- [124. Binary Tree Maximum Path Sum](13-cay-nhi-phan.md#p0124) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
-- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Depth-First Search, Dynamic Programming, Memoization)
-- [337. House Robber III](13-cay-nhi-phan.md#p0337) (DP on Trees, Depth-First Search, Dynamic Programming, Tree)
+- [3553. Minimum Weighted Subgraph With the Required Paths II](13-cay-nhi-phan.md#p3553) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3559. Number of Ways to Assign Edge Weights II](10-quy-hoach-dong.md#p3559) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
+- [3575. Maximum Good Subtree Score](13-cay-nhi-phan.md#p3575) (Array, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 
 ---
 
@@ -15271,12 +15279,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3594. Minimum Time to Transport All Individuals](#p3594) (Bit Manipulation, Graph Theory, Heap (Priority Queue), Shortest Path)
 - [743. Network Delay Time](#p0743) (Graph Theory, Heap (Priority Queue), Shortest Path)
 - [787. Cheapest Flights Within K Stops](#p0787) (Graph Theory, Heap (Priority Queue), Shortest Path)
 - [882. Reachable Nodes In Subdivided Graph](#p0882) (Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Graph Theory, Heap (Priority Queue), Shortest Path)
 - [1514. Path with Maximum Probability](#p1514) (Graph Theory, Heap (Priority Queue), Shortest Path)
-- [1786. Number of Restricted Paths From First to Last Node](#p1786) (Graph Theory, Heap (Priority Queue), Shortest Path)
 
 ---
 
@@ -16279,9 +16287,9 @@ flowchart TD
 - [1675. Minimize Deviation in Array](17-sap-xep-heap-chia-de-tri.md#p1675) (Array, Greedy, Ordered Set)
 - [2497. Maximum Star Sum of a Graph](11-tham-lam.md#p2497) (Array, Graph Theory, Greedy)
 - [2659. Make Array Empty](18-mang-cong-don-va-cay-fenwick.md#p2659) (Array, Greedy, Ordered Set)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Graph Theory, Greedy)
 - [11. Container With Most Water](02-hai-con-tro.md#p0011) (Array, Greedy)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Greedy)
-- [55. Jump Game](11-tham-lam.md#p0055) (Array, Greedy)
 
 ---
 
@@ -17446,3 +17454,686 @@ flowchart TD
 - [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, String)
 - [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, String)
 - [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p3419"></a>3419. Minimize the Maximum Edge Weight of Graph
+
+**Độ khó:** Trung bình · **Tag:** Binary Search, Depth-First Search, Breadth-First Search, Graph Theory, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-the-maximum-edge-weight-of-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3419-minimize-the-maximum-edge-weight-of-graph/)
+
+### Bài toán hỏi gì
+
+Cho một đồ thị có hướng, mỗi cạnh có trọng số. Ta được xóa bớt cạnh sao cho từ mọi đỉnh vẫn đi được tới đỉnh 0, và mỗi đỉnh giữ lại không quá `threshold` cạnh đi ra. Hỏi trọng số lớn nhất trong các cạnh còn lại nhỏ nhất có thể là bao nhiêu (hoặc `-1` nếu không làm được).
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi tập cạnh giữ lại, kiểm tra hai điều kiện: số tập con là `2^E`, không khả thi.
+- **Câu hỏi then chốt thứ nhất:** điều kiện `threshold` có thật sự ràng buộc gì không? Giả sử mọi đỉnh đến được 0 bằng các cạnh nặng không quá `W`. Đảo chiều các cạnh rồi BFS từ 0, ta được một **cây** gốc 0; mỗi đỉnh khác 0 chỉ cần giữ đúng **một** cạnh đi ra (cạnh nối với cha trong cây). Vì `threshold >= 1`, ràng buộc bậc ra luôn thỏa. Vậy `threshold` là "mồi nhử", có thể bỏ qua.
+- **Câu hỏi then chốt thứ hai:** bài còn lại là "tìm `W` nhỏ nhất để mọi đỉnh tới được 0 chỉ bằng các cạnh nặng ≤ `W`". Nếu `W` làm được thì mọi giá trị lớn hơn cũng làm được, tức là có tính **đơn điệu**: tìm kiếm nhị phân trên đáp án.
+- **Kiểm tra một `W`:** "mọi đỉnh tới được 0" trên đồ thị gốc tương đương "0 tới được mọi đỉnh" trên đồ thị **đảo chiều**. Một lần BFS từ 0 là đủ, thay vì BFS từ từng đỉnh.
+- Một cách khác cùng độ phức tạp: Dijkstra biến thể tối thiểu hóa cạnh lớn nhất trên đường đi (bottleneck path) từ 0 trên đồ thị đảo. Tìm kiếm nhị phân + BFS dễ viết hơn và không cần hàng đợi ưu tiên.
+
+### Kiến thức cần có trước
+
+- BFS/DFS trên đồ thị có hướng, danh sách kề.
+- Mẹo đảo chiều cạnh: "nhiều nguồn tới một đích" thành "một nguồn tới nhiều đích".
+- Tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ: cạnh `1→2 (1)`, `1→3 (3)`, `1→4 (5)`, `2→3 (2)`, `3→4 (2)`, `4→0 (1)`. Đảo chiều rồi thử `W = 2`:
+
+```mermaid
+flowchart LR
+    Z["0"] -- "4→0, w=1" --> D["4"]
+    D -- "3→4, w=2" --> C["3"]
+    C -- "2→3, w=2" --> B["2"]
+    B -- "1→2, w=1" --> A["1"]
+```
+
+BFS từ 0 chỉ qua cạnh nặng ≤ 2 thăm đủ 5 đỉnh, nên `W = 2` đạt. Với `W = 1`, từ 4 không đi tiếp được (cạnh `3→4` nặng 2), nên thất bại. Đáp án là 2. Mỗi đỉnh trong cây BFS chỉ giữ một cạnh ra, đúng như lập luận về `threshold`.
+
+Vòng tìm kiếm nhị phân:
+
+```mermaid
+flowchart TD
+    S["Sắp xếp các trọng số khác nhau"] --> M["Chọn W ở giữa khoảng"]
+    M --> B["BFS từ 0 trên đồ thị đảo,<br/>chỉ dùng cạnh có w ≤ W"]
+    B --> Q{"Thăm đủ n đỉnh?"}
+    Q -- "Có" --> L["Ghi nhận W,<br/>thử nửa nhỏ hơn"]
+    Q -- "Không" --> R["Thử nửa lớn hơn"]
+    L --> M
+    R --> M
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề đảo chiều: với cạnh `a → b` trọng số `w`, thêm `b → a`.
+2. Lấy các trọng số khác nhau và sắp xếp.
+3. Tìm kiếm nhị phân trên danh sách đó; với mỗi `W`, BFS từ 0 qua các cạnh đảo có trọng số ≤ `W` và đếm số đỉnh thăm được.
+4. Trả về `W` nhỏ nhất thăm đủ `n` đỉnh, hoặc `-1` nếu ngay cả trọng số lớn nhất cũng không đủ.
+
+### Độ phức tạp
+
+- **Thời gian:** O((n + E) log E): log E lần BFS, mỗi lần O(n + E).
+- **Bộ nhớ:** O(n + E) cho danh sách kề.
+
+### Sau bài này bạn nên biết
+
+- Đọc kỹ ràng buộc "trông có vẻ khó": ở đây `threshold` không ảnh hưởng nhờ lập luận cây BFS. Hãy tự hỏi "nghiệm tối ưu có dạng đặc biệt nào không?".
+- "Tối thiểu hóa giá trị lớn nhất" (minimax) gần như luôn gợi ý tìm kiếm nhị phân trên đáp án, hoặc Dijkstra/Kruskal biến thể.
+- Đảo chiều đồ thị để biến bài "mọi đỉnh tới đích" thành một lần duyệt từ đích.
+
+### Bài nâng cao gợi ý
+
+- [1631. Path With Minimum Effort](#p1631): minimax trên lưới, giải bằng tìm kiếm nhị phân + BFS hoặc Dijkstra biến thể.
+- [778. Swim in Rising Water](#p0778): cùng ý "ngưỡng nhỏ nhất để hai điểm liên thông".
+- [1584. Min Cost to Connect All Points](#p1584): cây khung nhỏ nhất, nơi cạnh lớn nhất trên đường đi cũng là nhỏ nhất có thể.
+
+### Bài liên quan (cùng tag)
+
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
+- [743. Network Delay Time](#p0743) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
+- [787. Cheapest Flights Within K Stops](#p0787) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
+- [3123. Find Edges in Shortest Paths](#p3123) (Breadth-First Search, Depth-First Search, Graph Theory, Shortest Path)
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p3435"></a>3435. Frequencies of Shortest Supersequences
+
+**Độ khó:** Khó · **Tag:** Array, String, Bit Manipulation, Graph Theory, Topological Sort, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/frequencies-of-shortest-supersequences/) · [Lời giải 4 ngôn ngữ](../../hard/3435-frequencies-of-shortest-supersequences/)
+
+### Bài toán hỏi gì
+
+Cho một danh sách từ, mỗi từ dài đúng hai chữ cái, tổng cộng không quá 16 chữ cái khác nhau. Xét các chuỗi ngắn nhất chứa mọi từ như một dãy con. Trả về các bảng tần suất chữ cái (26 số) của những chuỗi đó, mỗi bảng khác nhau một lần.
+
+### Cách nghĩ
+
+- **Mô hình đồ thị:** từ `"xy"` đòi hỏi có một `x` đứng trước một `y`: coi là cạnh `x → y` trên đồ thị các chữ cái. Từ `"xx"` là khuyên (self-loop): `x` phải xuất hiện ít nhất hai lần.
+- **Mỗi chữ cái dùng nhiều nhất hai lần là đủ:** nếu một chữ cái đứng cả ở **đầu** và **cuối** chuỗi, mọi cạnh liên quan tới nó đều thỏa (nó đứng trước mọi thứ và sau mọi thứ).
+- **Những chữ cái chỉ dùng một lần** (gọi là tập `S`): giữa hai chữ cái trong `S`, mỗi cạnh ép thứ tự tương đối của chúng, nên đồ thị con trên `S` phải **không có chu trình** (kể cả không có khuyên). Ngược lại, nếu `S` không có chu trình thì viết: các chữ cái gấp đôi, rồi `S` theo thứ tự tô-pô, rồi các chữ cái gấp đôi lần nữa. Chuỗi này chứa mọi từ.
+- Độ dài chuỗi là `2 × (số chữ cái) - |S|`. Chuỗi ngắn nhất ứng với **tập `S` không chu trình lớn nhất**, và mỗi tập như vậy cho đúng một bảng tần suất (1 cho chữ trong `S`, 2 cho chữ còn lại).
+- **16 chữ cái là gợi ý bitmask:** `2^16 = 65536` tập con. Kiểm tra không chu trình bằng DP: tập `mask` không chu trình khi nó có một **đỉnh chìm** `v` (không có cạnh ra tới đỉnh khác trong `mask`, có thể xếp cuối) và `mask` bỏ `v` cũng không chu trình.
+
+### Kiến thức cần có trước
+
+- Sắp xếp tô-pô và nhận biết chu trình: [207. Course Schedule](#p0207).
+- DP trên tập con bằng bitmask.
+- Dãy con chung / chuỗi chứa dãy con: [1092. Shortest Common Supersequence](10-quy-hoach-dong.md#p1092).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `["ab", "ba"]`: đồ thị có chu trình `a → b → a`, nên không thể cả hai chữ cùng dùng một lần.
+
+```mermaid
+flowchart LR
+    A["a"] -- "ab" --> B["b"]
+    B -- "ba" --> A
+```
+
+```mermaid
+flowchart TD
+    S["Tập dùng một lần S"] --> S1["S = {a, b}: có chu trình, loại"]
+    S --> S2["S = {a}: b gấp đôi<br/>chuỗi 'bab', tần suất a=1, b=2"]
+    S --> S3["S = {b}: a gấp đôi<br/>chuỗi 'aba', tần suất a=2, b=1"]
+    S2 --> R(["Hai bảng tần suất khác nhau, độ dài 3"])
+    S3 --> R
+```
+
+DP kiểm tra không chu trình cho một `mask`:
+
+```mermaid
+flowchart TD
+    M["mask"] --> F{"Có v trong mask với<br/>out[v] AND mask = 0 ?"}
+    F -- "Có" --> G{"dag[mask bỏ v] ?"}
+    G -- "Đúng" --> T(["dag[mask] = đúng"])
+    G -- "Sai" --> F2["Thử v khác"]
+    F -- "Không còn v nào" --> N(["dag[mask] = sai"])
+    F2 --> F
+```
+
+### Các bước giải
+
+1. Đánh số các chữ cái xuất hiện `0..m-1`; `out[u]` là bitmask các chữ phải đứng sau `u` (khuyên đặt bit của chính `u`).
+2. `dag[0] = đúng`; với mỗi `mask`, `dag[mask]` đúng nếu có `v` trong `mask` thỏa `out[v] & mask == 0` và `dag[mask ^ (1 << v)]`.
+3. Tìm kích thước lớn nhất của một `mask` có `dag` đúng.
+4. Với mỗi `mask` đúng kích thước đó, lập bảng 26 số: 1 cho chữ trong `mask`, 2 cho chữ xuất hiện nhưng ngoài `mask`, 0 cho chữ không xuất hiện.
+
+### Độ phức tạp
+
+- **Thời gian:** O(2^m × m) với `m ≤ 16`, khoảng 10^6 phép.
+- **Bộ nhớ:** O(2^m).
+
+### Sau bài này bạn nên biết
+
+- Ràng buộc "x trước y" là cạnh đồ thị; "xếp được một lần" là "không chu trình".
+- Một phần tử đặt ở cả hai đầu thỏa mọi ràng buộc thứ tự với nó: mẹo quan trọng để chặn số lần xuất hiện.
+- Số phần tử ≤ 16 hoặc 20 gần như luôn gợi ý DP bitmask; "đồ thị con không chu trình" kiểm tra được bằng cách bóc đỉnh chìm.
+
+### Bài nâng cao gợi ý
+
+- [1092. Shortest Common Supersequence](10-quy-hoach-dong.md#p1092): chuỗi chung ngắn nhất cho hai chuỗi bằng DP LCS.
+- [210. Course Schedule II](#p0210): in ra thứ tự tô-pô, chính là cách dựng phần giữa của chuỗi.
+- [1494. Parallel Courses II](10-quy-hoach-dong.md#p1494): DP bitmask trên tập môn học có ràng buộc tiên quyết.
+
+### Bài liên quan (cùng tag)
+
+- [2115. Find All Possible Recipes from Given Supplies](#p2115) (Array, Graph Theory, String, Topological Sort)
+- [2246. Longest Path With Different Adjacent Characters](13-cay-nhi-phan.md#p2246) (Array, Graph Theory, String, Topological Sort)
+- [2306. Naming a Company](01-mang-va-bang-bam.md#p2306) (Array, Bit Manipulation, Enumeration, String)
+- [3530. Maximum Profit from Valid Topological Order in DAG](10-quy-hoach-dong.md#p3530) (Array, Bit Manipulation, Graph Theory, Topological Sort)
+- [318. Maximum Product of Word Lengths](05-toan-va-bit.md#p0318) (Array, Bit Manipulation, String)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Array, Graph Theory, Topological Sort)
+
+---
+
+## <a id="p3493"></a>3493. Properties Graph
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/properties-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3493-properties-graph/)
+
+### Bài toán hỏi gì
+
+Mỗi hàng của ma trận `properties` là một đỉnh. Hai đỉnh được nối cạnh nếu hai hàng có **ít nhất `k` giá trị khác nhau chung**. Hãy đếm số thành phần liên thông của đồ thị đó.
+
+### Cách nghĩ
+
+- Đồ thị không được cho sẵn, ta phải **tự dựng cạnh** từ định nghĩa. Với tối đa 100 hàng, mỗi hàng 100 giá trị, kiểm tra mọi cặp hàng là chấp nhận được: khoảng 5·10^3 cặp, mỗi cặp tốn cỡ 100 phép so sánh.
+- **Chữ "khác nhau" là cái bẫy:** hàng `[1, 1]` và `[1, 1]` chỉ chung **một** giá trị khác nhau (là 1), không phải hai. Đổi mỗi hàng thành tập hợp là cách tự nhiên loại trùng lặp; khi đó số giá trị chung chính là kích thước giao của hai tập.
+- **Đếm thành phần liên thông:** có thể dựng danh sách kề rồi DFS/BFS, nhưng union-find gọn hơn: bắt đầu với `n` thành phần, mỗi lần hợp nhất thành công hai gốc khác nhau thì giảm đi 1.
+- Nếu giá trị nhỏ (1..100), có thể dùng bitset 100 bit cho mỗi hàng và đếm bit của phép AND, nhanh hơn nữa; nhưng tập hợp là đủ.
+
+### Kiến thức cần có trước
+
+- Tập hợp (set) và phép giao.
+- Union-find (disjoint set union) với nén đường đi.
+- Đếm thành phần liên thông: [547. Number of Provinces](#p0547).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `properties = [[1,2],[1,1],[3,4],[4,5],[5,6],[7,7]]`, `k = 1`. Các tập: `{1,2}, {1}, {3,4}, {4,5}, {5,6}, {7}`.
+
+```mermaid
+flowchart LR
+    A["0: {1,2}"] --- B["1: {1}"]
+    C["2: {3,4}"] --- D["3: {4,5}"]
+    D --- E["4: {5,6}"]
+    F["5: {7}"]
+```
+
+Có ba thành phần: `{0,1}`, `{2,3,4}`, `{5}`. Để ý cặp 2 và 4 không chung giá trị nào nhưng vẫn cùng thành phần qua đỉnh 3: đó là lý do cần union-find (tính bắc cầu) chứ không chỉ đếm cạnh.
+
+Quy trình:
+
+```mermaid
+flowchart TD
+    S["Đổi mỗi hàng thành tập"] --> C["components = n"]
+    C --> P["Với mỗi cặp i < j"]
+    P --> Q{"|tập i ∩ tập j| >= k ?"}
+    Q -- "Không" --> P
+    Q -- "Có" --> U{"find(i) khác find(j) ?"}
+    U -- "Có" --> M["union, components - 1"] --> P
+    U -- "Không" --> P
+    P -- "Hết cặp" --> R(["Trả về components"])
+```
+
+### Các bước giải
+
+1. Chuyển mỗi hàng thành một tập giá trị.
+2. Khởi tạo union-find với `n` phần tử và `components = n`.
+3. Với mọi cặp `i < j`, đếm số giá trị chung; nếu ≥ `k` thì hợp nhất, giảm `components` khi hai gốc khác nhau.
+4. Trả về `components`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · m): mỗi cặp hàng tốn O(m) để giao hai tập; union-find gần như hằng số.
+- **Bộ nhớ:** O(n · m) cho các tập.
+
+### Sau bài này bạn nên biết
+
+- Khi đồ thị được định nghĩa ngầm bằng một điều kiện trên cặp đỉnh và `n` nhỏ, cứ duyệt mọi cặp.
+- Đọc kỹ chữ "distinct": loại trùng lặp trước khi đếm.
+- Union-find là công cụ gọn nhất để đếm thành phần khi cạnh đến từng cái một.
+- Với giá trị trong miền nhỏ, bitset + đếm bit thay cho giao tập là tối ưu hằng số đáng nhớ.
+
+### Bài nâng cao gợi ý
+
+- [547. Number of Provinces](#p0547): đếm thành phần liên thông từ ma trận kề.
+- [1971. Find if Path Exists in Graph](#p1971): union-find hoặc BFS cơ bản để kiểm tra liên thông.
+- [952. Largest Component Size by Common Factor](#p0952): cạnh cũng định nghĩa bằng "có chung một thứ" (ước số), nhưng `n` lớn nên phải nối qua các thừa số thay vì duyệt mọi cặp.
+
+### Bài liên quan (cùng tag)
+
+- [924. Minimize Malware Spread](#p0924) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [928. Minimize Malware Spread II](#p0928) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [2368. Reachable Nodes With Restrictions](#p2368) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Hash Table, Union-Find)
+- [399. Evaluate Division](#p0399) (Array, Breadth-First Search, Depth-First Search, Graph Theory, Union-Find)
+- [721. Accounts Merge](#p0721) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+- [839. Similar String Groups](#p0839) (Array, Breadth-First Search, Depth-First Search, Hash Table, Union-Find)
+
+---
+
+## <a id="p3528"></a>3528. Unit Conversion I
+
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/unit-conversion-i/) · [Lời giải 4 ngôn ngữ](../../medium/3528-unit-conversion-i/)
+
+### Bài toán hỏi gì
+
+Có `n` loại đơn vị và `n - 1` quy tắc đổi, mỗi quy tắc cho biết một đơn vị loại nguồn bằng bao nhiêu đơn vị loại đích. Từ loại 0 có thể đổi sang mọi loại khác theo đúng một cách. Với mỗi loại `i`, tính một đơn vị loại 0 bằng bao nhiêu đơn vị loại `i`, modulo 10^9 + 7.
+
+### Cách nghĩ
+
+- **Mô hình hóa:** mỗi loại đơn vị là một đỉnh, mỗi quy tắc là một cạnh có trọng số (hệ số). `n` đỉnh, `n - 1` cạnh và mọi đỉnh đi tới được từ 0: đó là **cây gốc 0**.
+- **Hệ số nhân dọc đường đi:** nếu 1 đơn vị loại 0 bằng `a` đơn vị loại `u`, và 1 `u` bằng `f` đơn vị `v`, thì 1 đơn vị loại 0 bằng `a·f` đơn vị `v`. Vậy đáp án của một đỉnh là **tích các hệ số** trên đường từ gốc tới nó.
+- Trong cây, đường từ gốc là duy nhất, nên chỉ cần một lần BFS (hoặc DFS) từ gốc, tính đáp án của con từ đáp án của cha. Không cần thuật toán đường đi ngắn nhất.
+- **Bẫy tràn số:** tích hai số dưới 10^9 + 7 vượt 32 bit, và trong JavaScript còn vượt độ chính xác 2^53 của kiểu `number`. C# nhân trong `long`, JS/TS dùng `BigInt` cho phép nhân.
+
+### Kiến thức cần có trước
+
+- Biểu diễn đồ thị bằng danh sách kề.
+- BFS/DFS trên cây từ gốc.
+- Nhân modulo an toàn (tránh tràn số).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ quy tắc `0 → 1 (×2)`, `0 → 2 (×3)`, `1 → 3 (×4)`, `1 → 4 (×5)`:
+
+```mermaid
+flowchart TD
+    N0["Loại 0: 1"] -- "×2" --> N1["Loại 1: 2"]
+    N0 -- "×3" --> N2["Loại 2: 3"]
+    N1 -- "×4" --> N3["Loại 3: 8"]
+    N1 -- "×5" --> N4["Loại 4: 10"]
+```
+
+Mỗi bước BFS:
+
+```mermaid
+flowchart LR
+    Q["Lấy u khỏi hàng đợi"] --> E["Với mỗi cạnh u → v hệ số f"]
+    E --> S["ans[v] = ans[u]·f mod 10^9+7"]
+    S --> P["Đẩy v vào hàng đợi"]
+    P --> Q
+```
+
+### Các bước giải
+
+1. Dựng danh sách kề `nguồn → (đích, hệ số)`.
+2. Gán `ans[0] = 1`, BFS từ 0.
+3. Với mỗi cạnh `u → v` hệ số `f`: `ans[v] = ans[u]·f mod 10^9 + 7`, đẩy `v` vào hàng đợi.
+4. Trả về `ans`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi đỉnh và cạnh xét một lần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- "Đổi đơn vị", "tỷ giá", "tỷ lệ" là đồ thị có trọng số nhân; đáp án là tích trọng số dọc đường đi.
+- Khi đồ thị là cây, giá trị của đỉnh con suy ra trực tiếp từ đỉnh cha: một lần duyệt là đủ.
+- Phép nhân modulo trong JavaScript cần `BigInt` (hoặc tách số) khi hai thừa số có thể gần 10^9.
+
+### Bài nâng cao gợi ý
+
+- [399. Evaluate Division](#p0399): đồ thị tỷ lệ tổng quát hơn (không phải cây, có cạnh ngược), trả lời truy vấn tỷ số.
+- [1466. Reorder Routes to Make All Paths Lead to the City Zero](#p1466): duyệt cây từ gốc 0 với cạnh có hướng.
+- [1971. Find if Path Exists in Graph](#p1971): BFS/DFS cơ bản trên đồ thị.
+
+### Bài liên quan (cùng tag)
+
+- [133. Clone Graph](#p0133) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [207. Course Schedule](#p0207) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [210. Course Schedule II](#p0210) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [310. Minimum Height Trees](#p0310) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [329. Longest Increasing Path in a Matrix](#p0329) (Breadth-First Search, Depth-First Search, Graph Theory)
+- [399. Evaluate Division](#p0399) (Breadth-First Search, Depth-First Search, Graph Theory)
+
+---
+
+## <a id="p3552"></a>3552. Grid Teleportation Traversal
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/grid-teleportation-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/3552-grid-teleportation-traversal/)
+
+### Bài toán hỏi gì
+
+Đi từ ô góc trên trái tới ô góc dưới phải của một lưới có tường. Mỗi bước sang ô kề tốn 1; đứng trên ô có chữ cái thì được dịch chuyển miễn phí tới mọi ô khác cùng chữ, nhưng **mỗi chữ chỉ dùng cổng một lần** trong cả hành trình. Trả về số bước ít nhất, hoặc -1.
+
+### Cách nghĩ
+
+- **Ngây thơ:** đưa tập chữ đã dùng vào trạng thái `(ô, tập chữ)`: tới 2^26 tập, không khả thi.
+- **Nhìn trọng số cạnh:** bước đi tốn 1, dịch chuyển tốn 0. Đồ thị chỉ có trọng số 0 và 1, nên **BFS 0-1** (deque: cạnh 0 đẩy lên đầu, cạnh 1 đẩy xuống cuối) cho đường ngắn nhất như Dijkstra nhưng nhanh hơn.
+- **Câu hỏi mở khóa:** có thật cần nhớ tập chữ đã dùng? BFS 0-1 lấy các ô ra theo khoảng cách **không giảm**. Lần đầu tiên một ô mang chữ `L` được lấy ra là thời điểm sớm nhất có thể dùng cổng `L`. Dùng ngay khi đó, mọi ô chữ `L` nhận khoảng cách `d` nhỏ nhất mà cổng `L` có thể cho. Dùng cổng muộn hơn chỉ cho khoảng cách lớn hơn, nên không bao giờ có lợi.
+- Vậy chỉ cần một mảng `used` toàn cục: chữ nào "bắn" rồi thì thôi. Trạng thái trở lại chỉ là ô, O(m·n).
+- Đây cũng là mẹo trong bài Jump Game IV: sau khi dùng nhóm giá trị bằng nhau thì xóa nhóm đó.
+
+### Kiến thức cần có trước
+
+- BFS trên lưới, BFS 0-1 với deque.
+- Ý tưởng Dijkstra: đỉnh lấy ra theo thứ tự khoảng cách tăng dần.
+- Gom ô theo chữ bằng bảng băm.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ lưới `["A..", ".A.", "..."]`: ô xuất phát là `A`, dịch chuyển miễn phí tới `(1,1)`, rồi đi 2 bước tới `(2,2)`.
+
+```mermaid
+flowchart LR
+    S["(0,0) chữ A<br/>d = 0"] -- "cổng A, chi phí 0" --> T["(1,1) chữ A<br/>d = 0"]
+    T -- "bước, +1" --> U["(1,2) hoặc (2,1)<br/>d = 1"]
+    U -- "bước, +1" --> G(["(2,2)<br/>d = 2"])
+```
+
+Vòng lặp BFS 0-1:
+
+```mermaid
+flowchart TD
+    P["Lấy ô đầu deque, khoảng cách d"] --> E{"là ô đích?"}
+    E -- "Có" --> R(["Trả về d"])
+    E -- "Không" --> L{"chữ cái chưa dùng?"}
+    L -- "Có" --> T["đánh dấu used<br/>mọi ô cùng chữ: d, đẩy lên ĐẦU"]
+    L -- "Không" --> N["4 ô kề không phải tường:<br/>d + 1, đẩy xuống CUỐI"]
+    T --> N
+    N --> P
+```
+
+### Các bước giải
+
+1. Gom tọa độ các ô theo từng chữ cái.
+2. `dist` khởi tạo vô cực, `dist[0][0] = 0`, deque chứa ô xuất phát.
+3. Lấy ô đầu deque; nếu là đích thì trả về khoảng cách.
+4. Nếu ô mang chữ chưa dùng: đánh dấu, cập nhật mọi ô cùng chữ với khoảng cách hiện tại và đẩy lên đầu.
+5. Cập nhật 4 ô kề không phải tường với `d + 1`, đẩy xuống cuối.
+6. Deque rỗng mà chưa tới đích thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(m·n): mỗi chữ cái chỉ bắn một lần, mỗi ô được nới lỏng số lần hằng số.
+- **Bộ nhớ:** O(m·n) cho `dist`, deque và danh sách cổng.
+
+### Sau bài này bạn nên biết
+
+- Đồ thị trọng số 0/1 thì dùng BFS 0-1 thay cho Dijkstra.
+- Ràng buộc "chỉ dùng một lần" đôi khi không cần đưa vào trạng thái, nếu chứng minh được lần dùng đầu tiên luôn tốt nhất.
+- Ô xuất phát cũng có thể là cổng; xử lý tự nhiên vì nó được lấy ra đầu tiên.
+
+### Bài nâng cao gợi ý
+
+- [1345. Jump Game IV](#p1345): dịch chuyển tới các chỉ số cùng giá trị, cùng mẹo "dùng xong thì xóa nhóm".
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290): BFS 0-1 kinh điển trên lưới.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): khi tài nguyên giới hạn thật sự phải nằm trong trạng thái BFS.
+
+### Bài liên quan (cùng tag)
+
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Hash Table, Matrix)
+- [1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) (Array, Breadth-First Search, Hash Table, Matrix)
+- [3568. Minimum Moves to Clean the Classroom](#p3568) (Array, Breadth-First Search, Hash Table, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
+- [73. Set Matrix Zeroes](01-mang-va-bang-bam.md#p0073) (Array, Hash Table, Matrix)
+
+---
+
+## <a id="p3568"></a>3568. Minimum Moves to Clean the Classroom
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-clean-the-classroom/) · [Lời giải 4 ngôn ngữ](../../medium/3568-minimum-moves-to-clean-the-classroom/)
+
+### Bài toán hỏi gì
+
+Một lưới lớp học có ô xuất phát, tối đa 10 mẩu rác, vật cản và các ô "nạp lại năng lượng". Mỗi bước đi tốn 1 đơn vị năng lượng, bước vào ô nạp thì năng lượng đầy trở lại, và hết năng lượng thì không đi tiếp được. Tìm số bước ít nhất để nhặt hết rác, hoặc -1 nếu không thể.
+
+### Cách nghĩ
+
+- **Đường đi ngắn nhất trên lưới, mỗi bước chi phí 1** là tín hiệu của **BFS**. Nhưng vị trí thôi chưa đủ mô tả "tình trạng" của người đi.
+- **Trạng thái cần những gì?** Đang đứng ở ô nào, đã nhặt những mẩu rác nào, còn bao nhiêu năng lượng. Rác tối đa 10 nên tập đã nhặt là một **bitmask** 10 bit (1024 giá trị) — giống hệt bài "nhặt chìa khóa" kinh điển.
+- **Ngây thơ:** BFS trên `(ô, mask, năng lượng)` đầy đủ: 400 ô × 1024 × 51 ≈ 20 triệu trạng thái, nặng.
+- **Quan sát cắt tỉa:** hai trạng thái cùng `(ô, mask)`, cái đến **muộn hơn hoặc bằng** mà lại có **ít năng lượng hơn hoặc bằng** thì bị thống trị hoàn toàn: mọi thứ nó làm được, cái kia cũng làm được và sớm hơn. Vì BFS duyệt theo số bước tăng dần, ta chỉ cần nhớ `best[ô][mask]` = năng lượng lớn nhất đã thấy, và chỉ đưa vào hàng đợi trạng thái mới nếu nó **vượt** con số đó.
+- Nhờ vậy chiều năng lượng không còn nhân trọn số trạng thái; mỗi `(ô, mask)` chỉ được "nâng cấp" vài lần.
+
+### Kiến thức cần có trước
+
+- BFS theo từng tầng trên lưới.
+- Bitmask để biểu diễn tập con nhỏ: bật bit `1 << id`.
+- BFS trên không gian trạng thái mở rộng: [864. Shortest Path to Get All Keys](#p0864).
+
+### Ý tưởng và sơ đồ
+
+Trạng thái và cách chuyển:
+
+```mermaid
+flowchart TD
+    S["Trạng thái (ô, mask, e)"] --> Z{"e == 0 ?"}
+    Z -- "Có" --> X(["Bỏ qua: không đi được"])
+    Z -- "Không" --> N["Xét 4 ô kề không phải vật cản"]
+    N --> E{"Ô kề là ô nạp R ?"}
+    E -- "Có" --> F["e mới = năng lượng đầy"]
+    E -- "Không" --> G["e mới = e - 1"]
+    F --> L{"Ô kề có rác ?"}
+    G --> L
+    L -- "Có" --> B["bật bit của mẩu rác"]
+    L -- "Không" --> C{"e mới > best[ô kề][mask] ?"}
+    B --> D{"mask đầy ?"}
+    D -- "Có" --> R(["Trả về số bước hiện tại"])
+    D -- "Không" --> C
+    C -- "Có" --> Q["Cập nhật best, đưa vào hàng đợi"]
+    C -- "Không" --> K(["Bị thống trị, bỏ"])
+```
+
+Ví dụ lưới một hàng `L . R . S . L` với năng lượng 4: đi phải trước thì đến rác bên phải còn 2, không quay về ô nạp kịp. BFS tự tìm ra thứ tự tốt: sang trái nạp, nhặt rác trái, quay về nạp, rồi đi một mạch sang phải.
+
+```mermaid
+flowchart LR
+    A["S (e=4)"] -- "2 bước" --> B["R: nạp, e=4"]
+    B -- "2 bước" --> C["L trái, e=2"]
+    C -- "2 bước" --> D["R: nạp, e=4"]
+    D -- "4 bước" --> E(["L phải, e=0<br/>tổng 10 bước"])
+```
+
+Lưu ý: đến nơi với năng lượng 0 vẫn hợp lệ (nhặt được rác ngay khi bước vào), chỉ là không đi tiếp được.
+
+### Các bước giải
+
+1. Đánh số các ô rác, tìm ô xuất phát; không có rác thì trả về 0.
+2. Khởi tạo `best` toàn -1, riêng trạng thái xuất phát mang năng lượng ban đầu.
+3. BFS theo tầng; tầng thứ `t` ứng với `t` bước.
+4. Với mỗi trạng thái còn năng lượng, thử 4 hướng, tính năng lượng và mask mới.
+5. Mask đầy thì trả về số bước; ngược lại chỉ đẩy vào hàng đợi khi năng lượng mới lớn hơn `best`.
+6. Hàng đợi rỗng mà chưa xong thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** tệ nhất O(m · n · 2^L · E) với L ≤ 10 số rác, E năng lượng; thực tế nhỏ hơn nhiều nhờ cắt tỉa.
+- **Bộ nhớ:** O(m · n · 2^L) cho mảng `best`.
+
+### Sau bài này bạn nên biết
+
+- Khi "vị trí" không đủ, hãy **mở rộng trạng thái** bằng những gì ảnh hưởng tới tương lai (tập đã thu thập, tài nguyên còn lại).
+- Tập con nhỏ (≤ 15 phần tử) → bitmask.
+- Một chiều "tài nguyên" có thể thay bằng **giá trị tốt nhất theo phần còn lại của trạng thái** nhờ lập luận thống trị: nhiều năng lượng hơn và không muộn hơn thì luôn tốt hơn.
+- Kiểm tra điều kiện kết thúc ngay khi sinh trạng thái để không phải duyệt thêm một tầng.
+
+### Bài nâng cao gợi ý
+
+- [864. Shortest Path to Get All Keys](#p0864): BFS với bitmask chìa khóa, gần như cùng khuôn.
+- [847. Shortest Path Visiting All Nodes](#p0847): BFS trên `(đỉnh, mask đã thăm)` xuất phát từ nhiều nguồn.
+- [1293. Shortest Path in a Grid with Obstacles Elimination](#p1293): thêm chiều "số lần phá vật cản còn lại", cũng cắt tỉa theo giá trị tốt nhất.
+
+### Bài liên quan (cùng tag)
+
+- [1284. Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) (Array, Bit Manipulation, Breadth-First Search, Hash Table, Matrix)
+- [864. Shortest Path to Get All Keys](#p0864) (Array, Bit Manipulation, Breadth-First Search, Matrix)
+- [959. Regions Cut By Slashes](#p0959) (Array, Breadth-First Search, Hash Table, Matrix)
+- [2732. Find a Good Subset of the Matrix](05-toan-va-bit.md#p2732) (Array, Bit Manipulation, Hash Table, Matrix)
+- [3552. Grid Teleportation Traversal](#p3552) (Array, Breadth-First Search, Hash Table, Matrix)
+- [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
+
+---
+
+## <a id="p3594"></a>3594. Minimum Time to Transport All Individuals
+
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Graph Theory, Heap (Priority Queue), Shortest Path, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) · [Lời giải 4 ngôn ngữ](../../hard/3594-minimum-time-to-transport-all-individuals/)
+
+### Bài toán hỏi gì
+
+Tối đa 12 người cần qua sông bằng một chiếc thuyền chở tối đa `k` người. Mỗi chuyến mất thời gian bằng người chèo chậm nhất nhân với hệ số của "giai đoạn" hiện tại; sau chuyến đi, giai đoạn tiến thêm phần nguyên của thời gian đó (theo modulo `m`). Nếu còn người ở bờ xuất phát, một người ở bờ bên kia phải chèo thuyền về một mình, theo cùng quy tắc. Tìm tổng thời gian nhỏ nhất, hoặc `-1` nếu không thể đưa hết mọi người qua.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi kịch bản chuyến đi bằng quay lui: cây tìm kiếm khổng lồ, lại có thể lặp vô hạn (người qua rồi về).
+- **Trạng thái tối thiểu cần nhớ là gì?** Để biết tương lai, chỉ cần: ai còn ở bờ xuất phát (một **bitmask** 12 bit), giai đoạn hiện tại, và thuyền đang ở bờ nào. Thời gian đã qua không ảnh hưởng tương lai ngoài việc cộng vào tổng.
+- Thời gian mỗi chuyến không âm, câu hỏi là "tổng nhỏ nhất từ trạng thái đầu tới trạng thái mọi người đã qua": **đường đi ngắn nhất**, dùng **Dijkstra**.
+- **Cạnh của đồ thị:**
+  - thuyền ở bờ xuất phát: chọn một tập con khác rỗng, tối đa `k` người, của những người còn lại (duyệt tập con của mask);
+  - thuyền ở bờ bên kia: một người bất kỳ ở đó chèo về.
+- Tách chuyến đi và chuyến về thành hai loại trạng thái giúp mỗi cạnh đơn giản (không phải ghép "tập con × người về").
+- Tính sẵn `slowest[mask]` (người chậm nhất của mỗi tập) bằng cách bỏ bit thấp nhất.
+- **Khi nào vô nghiệm?** Nếu `k = 1` và có từ hai người, mỗi lần chở một người qua thì chính người đó phải về: không bao giờ hết. Dijkstra tự phát hiện vì trạng thái đích không bao giờ được chạm tới.
+
+### Kiến thức cần có trước
+
+- Thuật toán Dijkstra với hàng đợi ưu tiên: [743. Network Delay Time](#p0743).
+- Bitmask và duyệt tập con: `sub = (sub - 1) & mask`.
+- Tìm đường ngắn nhất trên không gian trạng thái: [864. Shortest Path to Get All Keys](#p0864).
+
+### Ý tưởng và sơ đồ
+
+Mỗi trạng thái và hai loại bước chuyển:
+
+```mermaid
+stateDiagram-v2
+    [*] --> BenXuatPhat: mask = tất cả, giai đoạn 0
+    BenXuatPhat --> BenKia: chở tập con S (|S| ≤ k)<br/>t = slowest[S] × mul[giai đoạn]
+    BenKia --> BenXuatPhat: một người r chèo về<br/>t = time[r] × mul[giai đoạn]
+    BenKia --> [*]: mask = 0
+```
+
+Bài cầu kinh điển `time = [1, 2, 5, 10]`, `k = 2`, một giai đoạn với hệ số 1:
+
+```mermaid
+flowchart LR
+    A["Chở 1, 2<br/>+2"] --> B["1 về<br/>+1"] --> C["Chở 5, 10<br/>+10"] --> D["2 về<br/>+2"] --> E["Chở 1, 2<br/>+2"]
+    E --> R(["Tổng 17"])
+```
+
+Dijkstra tìm ra mẹo "hai người chậm nhất đi cùng nhau" mà không cần ai dạy nó.
+
+### Các bước giải
+
+1. Tính `slowest[mask]` và số người của mỗi mask.
+2. Khởi tạo khoảng cách vô cực cho mọi `(mask, giai đoạn, bờ)`, đặt trạng thái đầu bằng 0.
+3. Lấy trạng thái nhỏ nhất khỏi hàng đợi; nếu mask rỗng thì trả về khoảng cách.
+4. Thuyền ở bờ xuất phát: thử mọi tập con có tối đa `k` người; ở bờ kia: thử mọi người chèo về. Giai đoạn mới là `(giai đoạn + floor(t)) mod m`.
+5. Hết hàng đợi mà chưa tới đích thì trả `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** cỡ O(m · 3^n · log) trong trường hợp xấu nhất do duyệt tập con; với n = 12 chỉ vài triệu cạnh.
+- **Bộ nhớ:** O(2^n · m) trạng thái.
+
+### Sau bài này bạn nên biết
+
+- Khi đề có n rất nhỏ (≤ 12–15), bitmask cho tập người/đồ vật gần như chắc chắn là chìa khóa.
+- "Tối ưu tổng thời gian qua nhiều bước, có thể quay lại trạng thái cũ" là tín hiệu của đường đi ngắn nhất, không phải quy hoạch động thường.
+- Tách một bước phức tạp thành hai nửa (đi, về) làm đồ thị gọn và dễ viết.
+- Hãy đọc kỹ chỗ làm tròn (`floor`) và modulo: chúng chỉ ảnh hưởng giai đoạn, không làm tròn thời gian.
+
+### Bài nâng cao gợi ý
+
+- [847. Shortest Path Visiting All Nodes](#p0847): BFS trên trạng thái (bitmask, nút hiện tại).
+- [864. Shortest Path to Get All Keys](#p0864): trạng thái gồm vị trí và tập chìa khóa đã có.
+- [787. Cheapest Flights Within K Stops](#p0787): đường ngắn nhất với thêm một chiều trạng thái (số điểm dừng).
+
+### Bài liên quan (cùng tag)
+
+- [1368. Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [1514. Path with Maximum Probability](#p1514) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2290. Minimum Obstacle Removal to Reach Corner](#p2290) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2577. Minimum Time to Visit a Cell In a Grid](#p2577) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2662. Minimum Cost of a Path With Special Roads](#p2662) (Array, Graph Theory, Heap (Priority Queue), Shortest Path)
+- [2959. Number of Possible Sets of Closing Branches](#p2959) (Bit Manipulation, Graph Theory, Heap (Priority Queue), Shortest Path)
+
+---
+
+## <a id="p3600"></a>3600. Maximize Spanning Tree Stability with Upgrades
+
+**Độ khó:** Khó · **Tag:** Binary Search, Greedy, Union-Find, Graph Theory, Minimum Spanning Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-spanning-tree-stability-with-upgrades/) · [Lời giải 4 ngôn ngữ](../../hard/3600-maximize-spanning-tree-stability-with-upgrades/)
+
+### Bài toán hỏi gì
+
+Cho đồ thị có cạnh bắt buộc và cạnh tùy chọn, mỗi cạnh có độ bền. Cần dựng một cây khung chứa mọi cạnh bắt buộc; được nâng cấp tối đa `k` cạnh tùy chọn trong cây (độ bền nhân đôi). Độ ổn định của cây là độ bền nhỏ nhất của các cạnh trong cây. Tìm độ ổn định lớn nhất, hoặc `-1` nếu không dựng được cây khung hợp lệ.
+
+### Cách nghĩ
+
+- **"Tối đa hóa giá trị nhỏ nhất"** gợi ý ngay **tìm kiếm nhị phân trên đáp án**: nếu đạt được độ ổn định `x` thì cũng đạt mọi giá trị nhỏ hơn. Ta chỉ cần trả lời câu hỏi có/không: "có cây khung mà mọi cạnh đạt độ bền ≥ x không?".
+- **Kiểm tra với `x` cố định:**
+  - cạnh bắt buộc không được nâng cấp, nên phải có độ bền ≥ x; nếu chúng tạo chu trình thì không bao giờ có cây (kiểm tra một lần, trả `-1`);
+  - cạnh tùy chọn có độ bền ≥ x là **miễn phí**: cứ dùng;
+  - cạnh tùy chọn có `s < x ≤ 2s` dùng được nhưng tốn một lần nâng cấp.
+- **Tham lam bằng hợp nhất (union-find):** nối các cạnh bắt buộc, rồi mọi cạnh miễn phí, rồi mới đến cạnh cần nâng cấp, mỗi cạnh nối hai thành phần khác nhau tính một lần nâng cấp. Dùng cạnh miễn phí trước là tối ưu: số nâng cấp cần đúng bằng số thành phần còn lại sau cạnh miễn phí trừ một, và bất kỳ rừng khung nào của các cạnh nâng cấp cũng đạt con số đó.
+- `x` khả thi khi đồ thị liên thông và số nâng cấp ≤ k.
+
+### Kiến thức cần có trước
+
+- Union-find (DSU) với nén đường: [1584. Min Cost to Connect All Points](#p1584).
+- Tìm kiếm nhị phân trên đáp án với hàm kiểm tra đơn điệu.
+- Thuật toán Kruskal và tính chất "cạnh nào nối hai thành phần thì có thể vào cây".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ ba đỉnh, cạnh tùy chọn `0–1 (4)`, `1–2 (3)`, `0–2 (1)`, `k = 2`. Kiểm tra `x = 6`:
+
+```mermaid
+flowchart LR
+    A["Miễn phí (s ≥ 6): không có"] --> B["Nâng cấp (s < 6 ≤ 2s):<br/>0–1 (4→8), 1–2 (3→6)"]
+    B --> C["Nối được 3 đỉnh<br/>dùng 2 nâng cấp ≤ k"]
+    C --> R(["x = 6 khả thi"])
+```
+
+Với `x = 7`, cạnh `1–2` nhân đôi chỉ được 6 < 7, không nối đủ, nên đáp án là 6.
+
+Hàm kiểm tra:
+
+```mermaid
+flowchart TD
+    S["Ứng viên x"] --> M{"Mọi cạnh bắt buộc có s ≥ x ?"}
+    M -- "Không" --> F(["Không khả thi"])
+    M -- "Có" --> U["DSU: nối cạnh bắt buộc"]
+    U --> V["Nối cạnh tùy chọn có s ≥ x (miễn phí)"]
+    V --> W["Nối cạnh tùy chọn có s < x ≤ 2s<br/>đếm số lần nối thành công"]
+    W --> C{"Liên thông và số nâng cấp ≤ k ?"}
+    C -- "Có" --> T(["Khả thi"])
+    C -- "Không" --> F
+```
+
+### Các bước giải
+
+1. Hợp nhất các cạnh bắt buộc; gặp chu trình thì trả `-1`. Ghi lại độ bền nhỏ nhất của chúng.
+2. Nếu `x = 1` không khả thi (đồ thị không thể liên thông) thì trả `-1`.
+3. Tìm kiếm nhị phân `x` trong `[1, 2·max s]`, giữ giá trị lớn nhất khả thi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(E · α(n) · log S), với S là độ bền lớn nhất.
+- **Bộ nhớ:** O(n) cho DSU.
+
+### Sau bài này bạn nên biết
+
+- "Max của min" hay "min của max" trên cấu trúc đồ thị: thử tìm kiếm nhị phân trên đáp án trước.
+- Trong kiểm tra liên thông bằng DSU, dùng tài nguyên miễn phí trước rồi mới tới tài nguyên có giá.
+- Cạnh bắt buộc tạo chu trình là trường hợp vô nghiệm dễ bỏ sót.
+
+### Bài nâng cao gợi ý
+
+- [1579. Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579): DSU với các loại cạnh có ưu tiên khác nhau.
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489): ép buộc hoặc cấm cạnh trong cây khung.
+- [1631. Path With Minimum Effort](#p1631): tìm kiếm nhị phân trên đáp án kết hợp kiểm tra liên thông.
+
+### Bài liên quan (cùng tag)
+
+- [765. Couples Holding Hands](11-tham-lam.md#p0765) (Graph Theory, Greedy, Union-Find)
+- [1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489) (Graph Theory, Minimum Spanning Tree, Union-Find)
+- [1584. Min Cost to Connect All Points](#p1584) (Graph Theory, Minimum Spanning Tree, Union-Find)
+- [3532. Path Existence Queries in a Graph I](08-tim-kiem-nhi-phan.md#p3532) (Binary Search, Graph Theory, Union-Find)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Binary Search, Graph Theory, Greedy)
+- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Union-Find)

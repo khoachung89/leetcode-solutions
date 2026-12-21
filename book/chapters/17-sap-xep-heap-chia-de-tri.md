@@ -1648,12 +1648,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3507. Minimum Pair Removal to Sort Array I](06-danh-sach-lien-ket.md#p3507) (Array, Heap (Priority Queue), Ordered Set, Simulation)
+- [3510. Minimum Pair Removal to Sort Array II](06-danh-sach-lien-ket.md#p3510) (Array, Heap (Priority Queue), Ordered Set, Simulation)
 - [218. The Skyline Problem](#p0218) (Array, Heap (Priority Queue), Ordered Set)
 - [1094. Car Pooling](18-mang-cong-don-va-cay-fenwick.md#p1094) (Array, Heap (Priority Queue), Simulation)
 - [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Heap (Priority Queue), Ordered Set)
 - [1675. Minimize Deviation in Array](#p1675) (Array, Heap (Priority Queue), Ordered Set)
-- [1801. Number of Orders in the Backlog](#p1801) (Array, Heap (Priority Queue), Simulation)
-- [1912. Design Movie Rental System](15-thiet-ke-cau-truc-du-lieu.md#p1912) (Array, Heap (Priority Queue), Ordered Set)
 
 ---
 

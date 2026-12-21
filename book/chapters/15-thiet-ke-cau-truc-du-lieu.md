@@ -99,6 +99,8 @@ flowchart TD
 | 2671 | [Frequency Tracker](#p2671) | Trung bình | Two hash maps: value counts and counts of counts |
 | 3242 | [Design Neighbor Sum Service](#p3242) | Dễ | Map each value to its cell, then sum the in-grid neighbours |
 | 3275 | [K-th Nearest Obstacle Queries](#p3275) | Trung bình | Max-heap of the k smallest distances |
+| 3408 | [Design Task Manager](#p3408) | Trung bình | Max-heap with lazy deletion checked against a hash map |
+| 3484 | [Design Spreadsheet](#p3484) | Trung bình | Hash map of set cells and formula parsing |
 
 ---
 
@@ -1492,7 +1494,7 @@ Lưu ý `deQueue` không cần xóa giá trị cũ trong mảng: ô đó đã n�
 - [705. Design HashSet](#p0705) (Array, Design, Linked List)
 - [706. Design HashMap](#p0706) (Array, Design, Linked List)
 - [1472. Design Browser History](#p1472) (Array, Design, Linked List)
-- [146. LRU Cache](#p0146) (Design, Linked List)
+- [3508. Implement Router](08-tim-kiem-nhi-phan.md#p3508) (Array, Design, Queue)
 
 ---
 
@@ -1578,7 +1580,7 @@ Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước
 - [705. Design HashSet](#p0705) (Array, Design, Linked List)
 - [706. Design HashMap](#p0706) (Array, Design, Linked List)
 - [1472. Design Browser History](#p1472) (Array, Design, Linked List)
-- [146. LRU Cache](#p0146) (Design, Linked List)
+- [3508. Implement Router](08-tim-kiem-nhi-phan.md#p3508) (Array, Design, Queue)
 
 ---
 
@@ -2242,10 +2244,10 @@ Luôn tồn tại mục như vậy vì mục đầu tiên có mã 0.
 
 - [911. Online Election](08-tim-kiem-nhi-phan.md#p0911) (Array, Binary Search, Design, Hash Table)
 - [2080. Range Frequency Queries](#p2080) (Array, Binary Search, Design, Hash Table)
+- [3508. Implement Router](08-tim-kiem-nhi-phan.md#p3508) (Array, Binary Search, Design, Hash Table)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Hash Table)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Hash Table)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Hash Table)
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Binary Search, Design, Hash Table)
 
 ---
 
@@ -3010,10 +3012,10 @@ flowchart TD
 
 - [304. Range Sum Query 2D - Immutable](18-mang-cong-don-va-cay-fenwick.md#p0304) (Array, Design, Matrix)
 - [3242. Design Neighbor Sum Service](#p3242) (Array, Design, Matrix)
+- [3484. Design Spreadsheet](#p3484) (Array, Design, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Matrix)
 - [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Matrix)
 - [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Matrix)
-- [54. Spiral Matrix](12-ma-tran-khoang-mo-phong.md#p0054) (Array, Matrix)
 
 ---
 
@@ -3104,12 +3106,12 @@ flowchart LR
 
 ### Bài liên quan (cùng tag)
 
+- [3585. Find Weighted Median Node in Tree](13-cay-nhi-phan.md#p3585) (Binary Search, Bit Manipulation, Depth-First Search, Dynamic Programming, Tree)
 - [297. Serialize and Deserialize Binary Tree](#p0297) (Breadth-First Search, Depth-First Search, Design, Tree)
 - [449. Serialize and Deserialize BST](13-cay-nhi-phan.md#p0449) (Breadth-First Search, Depth-First Search, Design, Tree)
 - [865. Smallest Subtree with all the Deepest Nodes](13-cay-nhi-phan.md#p0865) (Binary Lifting, Breadth-First Search, Depth-First Search, Tree)
 - [1123. Lowest Common Ancestor of Deepest Leaves](13-cay-nhi-phan.md#p1123) (Binary Lifting, Breadth-First Search, Depth-First Search, Tree)
 - [1261. Find Elements in a Contaminated Binary Tree](13-cay-nhi-phan.md#p1261) (Breadth-First Search, Depth-First Search, Design, Tree)
-- [1457. Pseudo-Palindromic Paths in a Binary Tree](13-cay-nhi-phan.md#p1457) (Bit Manipulation, Breadth-First Search, Depth-First Search, Tree)
 
 ---
 
@@ -3359,10 +3361,10 @@ Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó số
 
 - [1735. Count Ways to Make Array With Product](05-toan-va-bit.md#p1735) (Fermat's Little Theorem, Math, Number Theory)
 - [2338. Count the Number of Ideal Arrays](05-toan-va-bit.md#p2338) (Fermat's Little Theorem, Math, Number Theory)
+- [3569. Maximize Count of Distinct Primes After Split](18-mang-cong-don-va-cay-fenwick.md#p3569) (Math, Number Theory, Segment Tree)
 - [204. Count Primes](05-toan-va-bit.md#p0204) (Math, Number Theory)
 - [258. Add Digits](05-toan-va-bit.md#p0258) (Math, Number Theory)
 - [307. Range Sum Query - Mutable](18-mang-cong-don-va-cay-fenwick.md#p0307) (Design, Segment Tree)
-- [380. Insert Delete GetRandom O(1)](#p0380) (Design, Math)
 
 ---
 
@@ -4762,7 +4764,7 @@ flowchart TD
 - [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
+- [3408. Design Task Manager](#p3408) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -4844,7 +4846,7 @@ flowchart LR
 - [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 - [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
-- [352. Data Stream as Disjoint Intervals](12-ma-tran-khoang-mo-phong.md#p0352) (Design, Hash Table, Ordered Set)
+- [3408. Design Task Manager](#p3408) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
 
 ---
 
@@ -5015,8 +5017,8 @@ flowchart TD
 - [2166. Design Bitset](05-toan-va-bit.md#p2166) (Array, Design, Hash Table, String)
 - [2227. Encrypt and Decrypt Strings](16-cay-tien-to-trie.md#p2227) (Array, Design, Hash Table, String)
 - [2353. Design a Food Rating System](#p2353) (Array, Design, Hash Table, String)
+- [3484. Design Spreadsheet](#p3484) (Array, Design, Hash Table, String)
 - [49. Group Anagrams](01-mang-va-bang-bam.md#p0049) (Array, Hash Table, String)
-- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, Hash Table, String)
 
 ---
 
@@ -5416,8 +5418,8 @@ flowchart TD
 - [2043. Simple Bank System](#p2043) (Array, Design, Hash Table, Simulation)
 - [2352. Equal Row and Column Pairs](12-ma-tran-khoang-mo-phong.md#p2352) (Array, Hash Table, Matrix, Simulation)
 - [2502. Design Memory Allocator](#p2502) (Array, Design, Hash Table, Simulation)
+- [3484. Design Spreadsheet](#p3484) (Array, Design, Hash Table, Matrix)
 - [36. Valid Sudoku](01-mang-va-bang-bam.md#p0036) (Array, Hash Table, Matrix)
-- [37. Sudoku Solver](09-quay-lui.md#p0037) (Array, Hash Table, Matrix)
 
 ---
 
@@ -5503,3 +5505,179 @@ flowchart TD
 - [332. Reconstruct Itinerary](14-do-thi-bfs-dfs.md#p0332) (Array, Heap (Priority Queue))
 - [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Heap (Priority Queue))
 - [373. Find K Pairs with Smallest Sums](17-sap-xep-heap-chia-de-tri.md#p0373) (Array, Heap (Priority Queue))
+
+---
+
+## <a id="p3408"></a>3408. Design Task Manager
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-task-manager/) · [Lời giải 4 ngôn ngữ](../../medium/3408-design-task-manager/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bộ quản lý công việc: mỗi việc có người sở hữu, mã việc và độ ưu tiên. Cần hỗ trợ thêm việc, sửa độ ưu tiên, xóa việc, và "chạy việc đứng đầu": lấy việc có độ ưu tiên cao nhất (hòa thì mã việc lớn hơn), xóa nó và trả về người sở hữu, hoặc -1 nếu không còn việc.
+
+### Cách nghĩ
+
+- **Thao tác chính** là "lấy phần tử lớn nhất rồi xóa": dấu hiệu rõ ràng của **heap (hàng đợi ưu tiên)**.
+- **Vướng mắc:** heap nhị phân không tìm và xóa được một phần tử bất kỳ một cách rẻ. Vậy `edit` và `rmv` làm sao?
+- **Ý tưởng then chốt: xóa lười (lazy deletion).** Đừng sửa heap. Giữ một bảng băm `info` là **nguồn sự thật**: `taskId → (userId, priority)` của trạng thái hiện tại. Heap được phép chứa các bản ghi cũ.
+  - `edit`: đẩy bản ghi mới với độ ưu tiên mới; bản ghi cũ tự trở nên "lỗi thời" vì không còn khớp với `info`.
+  - `rmv`: chỉ xóa khỏi `info`.
+  - `execTopTask`: bóc đỉnh heap cho tới khi gặp bản ghi **khớp** với `info`; đó mới là việc thật.
+- **Tại sao vẫn nhanh?** Mỗi bản ghi được đẩy vào một lần và bóc ra nhiều nhất một lần, nên tổng chi phí bóc lười được "trả trước" bởi các lần đẩy: O(log N) khấu hao.
+- Cấu trúc thay thế là cây cân bằng có thứ tự (SortedList), xóa trực tiếp được; nhưng heap + bảng băm có sẵn trong mọi ngôn ngữ (JS phải tự viết heap).
+
+### Kiến thức cần có trước
+
+- Heap nhị phân và hàng đợi ưu tiên; khóa so sánh nhiều tiêu chí.
+- Bảng băm.
+- Phân tích khấu hao ở mức cơ bản.
+
+### Ý tưởng và sơ đồ
+
+Chạy ví dụ mẫu: ban đầu các việc 101 (ưu tiên 10), 102 (20), 103 (15); thêm 104 (5); sửa 102 thành 8.
+
+```mermaid
+flowchart TD
+    H["Heap: (20,102) (15,103) (10,101) (8,102) (5,104)"] --> P1["Bóc (20,102)<br/>info[102] có ưu tiên 8: lỗi thời, bỏ"]
+    P1 --> P2["Bóc (15,103)<br/>khớp info"]
+    P2 --> R(["Xóa 103, trả về user 3"])
+```
+
+Vòng đời của một bản ghi trong heap:
+
+```mermaid
+stateDiagram-v2
+    [*] --> HopLe: add hoặc edit đẩy vào
+    HopLe --> LoiThoi: edit sau đó hoặc rmv
+    HopLe --> DaChay: execTopTask bóc ra và khớp info
+    LoiThoi --> BoQua: execTopTask bóc ra, không khớp
+    DaChay --> [*]
+    BoQua --> [*]
+```
+
+### Các bước giải
+
+1. Hàm tạo: gọi `add` cho từng việc ban đầu.
+2. `add(u, t, p)`: `info[t] = (u, p)`, đẩy `(p, t, u)` vào heap max.
+3. `edit(t, p)`: gọi `add` với người sở hữu hiện tại và ưu tiên mới.
+4. `rmv(t)`: xóa `t` khỏi `info`.
+5. `execTopTask`: lặp bóc đỉnh; nếu `info[t]` tồn tại và đúng `(u, p)` thì xóa `t`, trả về `u`. Heap rỗng thì trả về -1.
+
+### Độ phức tạp
+
+- **Thời gian:** O(log N) khấu hao cho mỗi thao tác, N là tổng số bản ghi từng đẩy vào.
+- **Bộ nhớ:** O(N) cho heap và bảng băm.
+
+### Sau bài này bạn nên biết
+
+- **Heap + bảng băm + xóa lười** là bộ ba chuẩn cho "hàng đợi ưu tiên có sửa/xóa phần tử".
+- Khi kiểm tra bản ghi còn hợp lệ, so khớp **toàn bộ** trạng thái (cả ưu tiên lẫn người sở hữu), không chỉ sự tồn tại của khóa: một việc có thể bị xóa rồi thêm lại.
+- Mã hóa tiêu chí hòa vào khóa heap: `(-priority, -taskId)` cho heap min, hoặc so sánh hai tầng trong heap tự viết.
+
+### Bài nâng cao gợi ý
+
+- [1845. Seat Reservation Manager](#p1845): heap đơn giản cho "lấy nhỏ nhất".
+- [2353. Design a Food Rating System](#p2353): cùng mẫu heap + xóa lười theo từng nhóm.
+- [2034. Stock Price Fluctuation](#p2034): heap lười để lấy max/min khi giá trị bị sửa.
+- [355. Design Twitter](#p0355): thiết kế kết hợp bảng băm và heap.
+
+### Bài liên quan (cùng tag)
+
+- [1912. Design Movie Rental System](#p1912) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2034. Stock Price Fluctuation](#p2034) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2336. Smallest Number in Infinite Set](#p2336) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2349. Design a Number Container System](#p2349) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2353. Design a Food Rating System](#p2353) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+- [2424. Longest Uploaded Prefix](#p2424) (Design, Hash Table, Heap (Priority Queue), Ordered Set)
+
+---
+
+## <a id="p3484"></a>3484. Design Spreadsheet
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/design-spreadsheet/) · [Lời giải 4 ngôn ngữ](../../medium/3484-design-spreadsheet/)
+
+### Bài toán hỏi gì
+
+Thiết kế một bảng tính nhỏ có 26 cột (`A` tới `Z`) và một số hàng. Cần hỗ trợ: gán giá trị cho một ô, đặt lại ô về 0, và tính công thức dạng `=X+Y`, trong đó mỗi toán hạng là tên ô (như `B7`) hoặc một số nguyên không âm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tạo ma trận `rows × 26` và chuyển tên ô thành chỉ số hàng/cột. Cách này đúng, nhưng tốn bộ nhớ cho cả những ô chưa bao giờ được gán (số hàng có thể lên tới 1000, nhưng số lệnh thì ít).
+- **Quan sát:** đề không bao giờ hỏi duyệt theo hàng hay cột; mọi thao tác chỉ đọc/ghi **một ô theo tên**. Vậy bảng băm với khóa là chính chuỗi tên ô (`"A1"`) là đủ. Ô không có trong bảng nghĩa là 0, và "đặt lại" chỉ là xóa khóa.
+- Phần còn lại là **phân tích cú pháp** công thức: bỏ dấu `=`, tách tại dấu `+`, rồi xác định mỗi phần là tên ô (bắt đầu bằng chữ cái) hay số (bắt đầu bằng chữ số).
+- Bài dạy một nguyên tắc thiết kế quan trọng: **chọn cấu trúc dữ liệu theo các thao tác được hỏi**, không theo hình dạng "tự nhiên" của dữ liệu. Bảng tính trông như ma trận, nhưng truy cập thì như từ điển.
+
+### Kiến thức cần có trước
+
+- Bảng băm và giá trị mặc định khi khóa vắng mặt.
+- Tách chuỗi (`split`) và chuyển chuỗi thành số.
+- Bài thiết kế lớp quen thuộc như [146. LRU Cache](#p0146).
+
+### Ý tưởng và sơ đồ
+
+Một chuỗi thao tác mẫu:
+
+```mermaid
+sequenceDiagram
+    participant U as Người dùng
+    participant S as Spreadsheet (bảng băm)
+    U->>S: getValue('=5+7')
+    S-->>U: 12
+    U->>S: setCell('A1', 10)
+    U->>S: getValue('=A1+6')
+    S-->>U: 16
+    U->>S: setCell('B2', 15)
+    U->>S: getValue('=A1+B2')
+    S-->>U: 25
+    U->>S: resetCell('A1')
+    U->>S: getValue('=A1+B2')
+    S-->>U: 15 (A1 vắng mặt nên là 0)
+```
+
+Cách đánh giá một toán hạng:
+
+```mermaid
+flowchart TD
+    F["Công thức '=X+Y'"] --> SP["Bỏ '=', tách tại '+'"]
+    SP --> T["Toán hạng token"]
+    T --> Q{"Ký tự đầu là chữ cái?"}
+    Q -- "Có" --> C["Tra bảng băm,<br/>vắng mặt thì 0"]
+    Q -- "Không" --> N["Chuyển thành số nguyên"]
+    C --> SUM(["Cộng hai toán hạng"])
+    N --> SUM
+```
+
+### Các bước giải
+
+1. Hàm khởi tạo tạo bảng băm rỗng (không cần dùng số hàng).
+2. `setCell(cell, value)`: lưu `cells[cell] = value`.
+3. `resetCell(cell)`: xóa khóa `cell` nếu có.
+4. `getValue(formula)`: bỏ ký tự đầu, tách tại `+`, đánh giá từng phần như sơ đồ, trả về tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(1) mỗi thao tác (độ dài công thức rất ngắn).
+- **Bộ nhớ:** O(số ô đã được gán), không phụ thuộc kích thước bảng.
+
+### Sau bài này bạn nên biết
+
+- Lưu **thưa** (chỉ những gì khác mặc định) khi phần lớn dữ liệu bằng giá trị mặc định.
+- "Đặt lại về mặc định" trong lưu thưa = xóa khóa, giữ bảng băm gọn.
+- Phân biệt token bằng ký tự đầu là cách phân tích cú pháp đơn giản và đủ dùng cho ngữ pháp nhỏ.
+- Nếu đề mở rộng (công thức tham chiếu lẫn nhau, cập nhật lan truyền), sẽ cần đồ thị phụ thuộc và sắp xếp tô-pô.
+
+### Bài nâng cao gợi ý
+
+- [146. LRU Cache](#p0146): thiết kế lớp với bảng băm kết hợp danh sách liên kết.
+- [1146. Snapshot Array](#p1146): lưu thưa theo phiên bản, chỉ ghi những ô bị thay đổi.
+- [1001. Grid Illumination](01-mang-va-bang-bam.md#p1001): lưới rất lớn nhưng chỉ lưu thông tin thưa bằng bảng băm.
+
+### Bài liên quan (cùng tag)
+
+- [745. Prefix and Suffix Search](16-cay-tien-to-trie.md#p0745) (Array, Design, Hash Table, String)
+- [2166. Design Bitset](05-toan-va-bit.md#p2166) (Array, Design, Hash Table, String)
+- [2227. Encrypt and Decrypt Strings](16-cay-tien-to-trie.md#p2227) (Array, Design, Hash Table, String)
+- [2353. Design a Food Rating System](#p2353) (Array, Design, Hash Table, String)
+- [2408. Design SQL](#p2408) (Array, Design, Hash Table, String)
+- [3242. Design Neighbor Sum Service](#p3242) (Array, Design, Hash Table, Matrix)

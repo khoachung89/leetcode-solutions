@@ -110,6 +110,12 @@ flowchart TD
 | 3113 | [Find the Number of Subarrays Where Boundary Elements Are Maximum](#p3113) | Khó | Monotonic decreasing stack with counts of equal values |
 | 3170 | [Lexicographically Minimum String After Removing Stars](#p3170) | Trung bình | Greedy with one stack of positions per letter |
 | 3229 | [Minimum Operations to Make Array Equal to Target](#p3229) | Khó | Greedy on the difference array (rising edges) |
+| 3412 | [Find Mirror Score of a String](#p3412) | Trung bình | One stack of unmarked indexes per letter |
+| 3420 | [Count Non-Decreasing Subarrays After K Operations](#p3420) | Khó | Two pointers with a deque of prefix-maximum blocks |
+| 3430 | [Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) | Khó | Monotonic stack contribution with a length cap |
+| 3523 | [Make Array Non-decreasing](#p3523) | Trung bình | Greedy: count prefix-maximum elements |
+| 3542 | [Minimum Operations to Convert All Elements to Zero](#p3542) | Trung bình | Monotonic stack |
+| 3561 | [Resulting String After Adjacent Removals](#p3561) | Trung bình | Stack cancellation |
 
 ---
 
@@ -627,8 +633,8 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 - [2019. The Score of Students Solving Math Expression](05-toan-va-bit.md#p2019) (Array, Math, Stack)
 - [2197. Replace Non-Coprime Numbers in Array](#p2197) (Array, Math, Stack)
 - [2818. Apply Operations to Maximize Score](#p2818) (Array, Math, Stack)
+- [3430. Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) (Array, Math, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Stack)
-- [48. Rotate Image](12-ma-tran-khoang-mo-phong.md#p0048) (Array, Math)
 
 ---
 
@@ -1406,11 +1412,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124) (Array, Hash Table, Monotonic Stack, Stack)
+- [3542. Minimum Operations to Convert All Elements to Zero](#p3542) (Array, Hash Table, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
 - [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 - [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Monotonic Stack, Stack)
-- [456. 132 Pattern](#p0456) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -4101,8 +4107,8 @@ Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đo
 - [2617. Minimum Number of Visited Cells in a Grid](14-do-thi-bfs-dfs.md#p2617) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
 - [2818. Apply Operations to Maximize Score](#p2818) (Array, Math, Monotonic Stack, Stack)
 - [2940. Find Building Where Alice and Bob Can Meet](#p2940) (Array, Heap (Priority Queue), Monotonic Stack, Stack)
+- [3430. Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) (Array, Math, Monotonic Stack, Stack)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
-- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
 
 ---
 
@@ -6052,9 +6058,9 @@ flowchart LR
 - [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Binary Search, Monotonic Queue, Prefix Sum, Queue)
 - [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
 - [2398. Maximum Number of Robots Within Budget](03-cua-so-truot.md#p2398) (Array, Binary Search, Monotonic Queue, Prefix Sum, Queue)
+- [3420. Count Non-Decreasing Subarrays After K Operations](#p3420) (Array, Monotonic Queue, Monotonic Stack, Queue, Stack)
+- [3578. Count Partitions With Max-Min Difference at Most K](03-cua-so-truot.md#p3578) (Array, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
 - [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Dynamic Programming, Monotonic Stack, Stack)
-- [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
-- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Binary Search, Dynamic Programming, Prefix Sum)
 
 ---
 
@@ -6308,3 +6314,477 @@ flowchart TD
 - [85. Maximal Rectangle](#p0085) (Array, Dynamic Programming, Monotonic Stack, Stack)
 - [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
 - [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
+
+---
+
+## <a id="p3412"></a>3412. Find Mirror Score of a String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-mirror-score-of-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/3412-find-mirror-score-of-a-string/)
+
+### Bài toán hỏi gì
+
+"Gương" của một chữ cái là chữ đối xứng với nó ở đầu kia bảng chữ cái (`a` với `z`, `b` với `y`, ...). Duyệt chuỗi từ trái sang phải; tại mỗi vị trí, nếu phía trước còn vị trí **chưa đánh dấu** chứa chữ gương thì ghép với vị trí gần nhất như vậy, đánh dấu cả hai và cộng khoảng cách vào điểm. Trả về tổng điểm.
+
+### Cách nghĩ
+
+- **Ngây thơ:** tại mỗi `i`, quét ngược tìm vị trí gần nhất chưa đánh dấu có chữ gương: O(n²) với n = 10^5 là quá chậm.
+- **Đặt câu hỏi đúng:** ta cần "phần tử **gần đây nhất** còn khả dụng, và dùng xong thì loại bỏ". Đó chính là định nghĩa của **ngăn xếp**: phần tử vào sau được lấy ra trước.
+- Vì việc ghép chỉ phụ thuộc chữ cái, ta dùng **26 ngăn xếp**, mỗi chữ một ngăn, chứa các chỉ số chưa đánh dấu của chữ đó.
+- Tại `i` với chữ `c`: nếu ngăn của `gương(c)` không rỗng, bóc đỉnh `j` (gần nhất), cộng `i - j`; vị trí `i` đã được đánh dấu nên **không** đẩy vào. Ngược lại, đẩy `i` vào ngăn của `c` để chờ ghép sau.
+- Một vị trí đã đánh dấu không bao giờ được dùng lại, và việc bóc ra đã loại nó khỏi ngăn xếp, nên các ngăn luôn chứa đúng các vị trí chưa đánh dấu.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp (LIFO).
+- Mã ký tự: `gương(c) = 25 - (c - 'a')`.
+- Bài ghép cặp bằng ngăn xếp: [20. Valid Parentheses](#p0020).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "aczzx"`:
+
+```mermaid
+flowchart TD
+    A["i = 0, 'a': ngăn 'z' rỗng<br/>đẩy 0 vào ngăn 'a'"] --> B["i = 1, 'c': ngăn 'x' rỗng<br/>đẩy 1 vào ngăn 'c'"]
+    B --> C["i = 2, 'z': ngăn 'a' có 0<br/>bóc, +2"]
+    C --> D["i = 3, 'z': ngăn 'a' rỗng<br/>đẩy 3 vào ngăn 'z'"]
+    D --> E["i = 4, 'x': ngăn 'c' có 1<br/>bóc, +3"]
+    E --> R(["Tổng 5"])
+```
+
+Quyết định tại mỗi vị trí:
+
+```mermaid
+flowchart LR
+    X["Vị trí i, chữ c"] --> Q{"Ngăn của gương(c)<br/>còn phần tử?"}
+    Q -- "Có" --> P["Bóc j, điểm += i - j"]
+    Q -- "Không" --> U["Đẩy i vào ngăn của c"]
+```
+
+### Các bước giải
+
+1. Tạo 26 ngăn xếp rỗng, `score = 0`.
+2. Với mỗi `i`: `m = 25 - c`. Nếu `stacks[m]` không rỗng thì `score += i - stacks[m].pop()`, ngược lại `stacks[c].push(i)`.
+3. Trả về `score`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số được đẩy và bóc nhiều nhất một lần.
+- **Bộ nhớ:** O(n) cho các ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Cụm từ "**gần nhất về phía trước, chưa dùng**" là tín hiệu của ngăn xếp.
+- Khi việc ghép chỉ phụ thuộc vào "loại" phần tử, dùng **một ngăn xếp cho mỗi loại** thay vì một ngăn chung.
+- Điểm có thể vượt 32 bit (ví dụ nửa đầu toàn `a`, nửa sau toàn `z`): dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [20. Valid Parentheses](#p0020): ghép ngoặc bằng ngăn xếp, cùng tinh thần "ghép với phần tử mở gần nhất".
+- [1249. Minimum Remove to Make Valid Parentheses](#p1249): ngăn xếp lưu chỉ số để ghép và loại bỏ.
+- [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390): ngăn xếp mô phỏng việc xóa phần tử gần nhất.
+- [1047. Remove All Adjacent Duplicates In String](#p1047): ghép và hủy phần tử liền kề bằng ngăn xếp.
+
+### Bài liên quan (cùng tag)
+
+- [726. Number of Atoms](04-xu-ly-chuoi.md#p0726) (Hash Table, Stack, String)
+- [736. Parse Lisp Expression](04-xu-ly-chuoi.md#p0736) (Hash Table, Stack, String)
+- [770. Basic Calculator IV](04-xu-ly-chuoi.md#p0770) (Hash Table, Stack, String)
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [1096. Brace Expansion II](09-quay-lui.md#p1096) (Hash Table, Stack, String)
+- [1910. Remove All Occurrences of a Substring](#p1910) (Simulation, Stack, String)
+
+---
+
+## <a id="p3420"></a>3420. Count Non-Decreasing Subarrays After K Operations
+
+**Độ khó:** Khó · **Tag:** Array, Stack, Segment Tree, Queue, Sliding Window, Monotonic Stack, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) · [Lời giải 4 ngôn ngữ](../../hard/3420-count-non-decreasing-subarrays-after-k-operations/)
+
+### Bài toán hỏi gì
+
+Với mỗi mảng con, ta được tăng các phần tử của nó lên 1 đơn vị, tổng cộng không quá `k` lần (mỗi mảng con xét độc lập). Đếm số mảng con có thể biến thành dãy không giảm.
+
+### Cách nghĩ
+
+- **Chi phí của một mảng con:** cách rẻ nhất là nâng mỗi phần tử lên bằng **giá trị lớn nhất tính từ đầu mảng con tới nó** (prefix max). Vậy chi phí = tổng `prefixMax(i) - nums[i]`. Không bao giờ có lợi khi nâng cao hơn, vì như vậy chỉ làm các phần tử sau phải nâng thêm.
+- **Ngây thơ:** tính chi phí cho mọi cặp `(l, r)`: O(n²) với n tới 10^5, quá chậm.
+- **Quan sát đơn điệu:** cắt bớt một mảng con ở đầu nào cũng không làm chi phí tăng (bỏ phần tử bên phải thì bớt một số hạng không âm; bỏ phần tử bên trái thì các prefix max chỉ có thể giảm). Vậy với mỗi `l`, các `r` hợp lệ tạo thành một đoạn `l..r(l)`, và khi `l` lùi sang trái thì `r(l)` không tăng. Đây là **hai con trỏ**, với `l` chạy từ phải sang trái.
+- **Khó khăn thật sự:** duy trì chi phí khi thêm một phần tử vào **bên trái**: `nums[l]` có thể trở thành prefix max của cả một dải phía sau. Ý tưởng: chia cửa sổ thành các **khối**, mỗi khối là một dải vị trí có cùng prefix max. Giá trị các khối tăng dần từ trái sang phải. Thêm `nums[l]` thì nuốt các khối đầu có giá trị ≤ `nums[l]`, mỗi khối cộng thêm `(nums[l] - giá trị) × độ dài` vào chi phí.
+- **Bỏ phần tử bên phải** `nums[r]`: prefix max của nó chính là giá trị khối cuối, nên chi phí giảm `giá trị khối cuối - nums[r]`; khối cuối ngắn đi 1.
+- Cấu trúc cần thao tác ở cả hai đầu: một **deque** các khối. Mỗi khối vào và ra một lần, nên tổng thời gian là O(n) khấu hao.
+
+### Kiến thức cần có trước
+
+- Hai con trỏ / cửa sổ trượt với điều kiện đơn điệu.
+- Ngăn xếp đơn điệu và kỹ thuật gộp khối: [907. Sum of Subarray Minimums](#p0907).
+- Hàng đợi hai đầu (deque): [239. Sliding Window Maximum](03-cua-so-truot.md#p0239).
+
+### Ý tưởng và sơ đồ
+
+Minh họa với một phần của `nums = [6, 3, 1, 2, 4, 4]`: giả sử cửa sổ đang là `[3, 1, 2, 4]`, các khối là `(3, dài 3)` cho `3, 1, 2` và `(4, dài 1)`; chi phí `0 + 2 + 1 + 0 = 3`. Thêm `6` vào bên trái:
+
+```mermaid
+flowchart LR
+    A["Deque trước:<br/>(3, dài 3) | (4, dài 1)<br/>chi phí 3"] --> B["Thêm 6 bên trái:<br/>nuốt (3, dài 3): +3×3<br/>nuốt (4, dài 1): +2×1"]
+    B --> C["Deque sau:<br/>(6, dài 5)<br/>chi phí 3 + 9 + 2 = 14"]
+```
+
+Vòng lặp chính cho mỗi `l`:
+
+```mermaid
+flowchart TD
+    S["l lùi sang trái một bước"] --> G["Gộp các khối đầu có giá trị ≤ nums[l],<br/>cộng chênh lệch × độ dài vào chi phí"]
+    G --> P["Đẩy khối mới (nums[l], tổng độ dài) vào đầu deque"]
+    P --> Q{"chi phí > k ?"}
+    Q -- "Có" --> R["Bỏ nums[r]: chi phí -= giá trị khối cuối - nums[r],<br/>khối cuối ngắn đi 1, r -= 1"]
+    R --> Q
+    Q -- "Không" --> C["Cộng r - l + 1 vào đáp án"]
+```
+
+### Các bước giải
+
+1. `r = n - 1`, `cost = 0`, deque khối rỗng, đáp án `0`.
+2. Với `l` từ `n - 1` về `0`:
+   - Gộp các khối đầu deque có giá trị ≤ `nums[l]`, cộng `(nums[l] - giá trị) × độ dài` vào `cost`; đẩy khối mới vào đầu.
+   - Trong khi `cost > k`: trừ `giá trị khối cuối - nums[r]`, giảm độ dài khối cuối (bỏ khối nếu rỗng), `r -= 1`.
+   - Cộng `r - l + 1` vào đáp án.
+3. Trả về đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) khấu hao: mỗi khối được đẩy và lấy ra nhiều nhất một lần, `r` chỉ đi một chiều.
+- **Bộ nhớ:** O(n) cho deque.
+
+### Sau bài này bạn nên biết
+
+- "Chi phí làm dãy không giảm" = tổng `prefixMax - giá trị`. Đây là công thức nền cho nhiều bài tăng/giảm phần tử.
+- Khi cửa sổ trượt cần thêm phần tử ở phía "khó" (phía làm thay đổi cả dải giá trị), hãy cho con trỏ chạy theo chiều ngược lại và dùng khối gộp kiểu ngăn xếp đơn điệu.
+- Chi phí có thể tới khoảng 10^14 và số mảng con khoảng 5·10^9: dùng kiểu 64 bit.
+
+### Bài nâng cao gợi ý
+
+- [907. Sum of Subarray Minimums](#p0907): nền tảng của ngăn xếp đơn điệu theo khối.
+- [1838. Frequency of the Most Frequent Element](03-cua-so-truot.md#p1838): hai con trỏ với chi phí "nâng lên bằng phần tử lớn nhất".
+- [2945. Find Maximum Non-decreasing Array Length](#p2945): một bài khó khác về biến dãy thành không giảm, cần DP kết hợp hàng đợi đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [2945. Find Maximum Non-decreasing Array Length](#p2945) (Array, Monotonic Queue, Monotonic Stack, Queue, Stack)
+- [239. Sliding Window Maximum](03-cua-so-truot.md#p0239) (Array, Monotonic Queue, Queue, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](03-cua-so-truot.md#p0862) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](03-cua-so-truot.md#p1438) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](03-cua-so-truot.md#p1499) (Array, Monotonic Queue, Queue, Sliding Window)
+
+---
+
+## <a id="p3430"></a>3430. Maximum and Minimum Sums of at Most Size K Subarrays
+
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3430-maximum-and-minimum-sums-of-at-most-size-k-subarrays/)
+
+### Bài toán hỏi gì
+
+Xét mọi mảng con có độ dài không quá `k`. Với mỗi mảng con, cộng phần tử lớn nhất và phần tử nhỏ nhất của nó. Trả về tổng tất cả.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi mảng con độ dài ≤ k: O(nk), với n = 8·10^4 và k có thể bằng n thì quá chậm.
+- **Kỹ thuật đóng góp quen thuộc** (như [907. Sum of Subarray Minimums](#p0907)): với mỗi `i`, đếm số mảng con nhận `nums[i]` làm max. Dùng ngăn xếp đơn điệu tìm:
+  - `a` = số vị trí bắt đầu có thể (từ `i` lùi về tới ngay sau phần tử trước đó `≥ nums[i]`),
+  - `b` = số vị trí kết thúc có thể (từ `i` tới ngay trước phần tử sau đó `> nums[i]`).
+  - Một bên dùng `≥`, bên kia dùng `>` để mảng con có nhiều max bằng nhau chỉ được gán cho đúng một chỉ số.
+- **Điểm mới: giới hạn độ dài.** Không có giới hạn thì số mảng con là `a × b`. Có giới hạn, ta cần đếm cặp `(x, y)` với `0 ≤ x < a` (độ lùi trái), `0 ≤ y < b` (độ tiến phải) và `x + y + 1 ≤ k`.
+- **Đếm cặp trong O(1):** với mỗi `x`, số `y` hợp lệ là `min(b, k - x)`. Khi `x` nhỏ, giá trị là `b` (phần "hình chữ nhật"); khi `x` lớn hơn, nó giảm đều 1 mỗi bước (phần "tam giác", là cấp số cộng). Cả hai có công thức đóng.
+- Min làm y hệt với phép so sánh đảo ngược.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu tìm phần tử lớn hơn gần nhất hai phía: [907. Sum of Subarray Minimums](#p0907).
+- Đếm điểm nguyên trong miền `x + y ≤ K` bị chặn bởi hình chữ nhật: tổng cấp số cộng.
+
+### Ý tưởng và sơ đồ
+
+Miền cần đếm cho một chỉ số: mỗi ô `(x, y)` là một mảng con, chỉ giữ các ô có `x + y ≤ k - 1`.
+
+```mermaid
+flowchart TD
+    R["Hình chữ nhật a × b:<br/>x trong [0, a), y trong [0, b)"] --> C["Cắt bởi đường x + y ≤ k - 1"]
+    C --> P1["x ≤ k - b: cả cột hợp lệ,<br/>mỗi x góp b"]
+    C --> P2["x > k - b: góp k - x,<br/>giảm đều 1 mỗi bước"]
+    P1 --> S(["Tổng = phần chữ nhật + cấp số cộng"])
+    P2 --> S
+```
+
+Ví dụ `nums = [1, 2, 3]`, `k = 2`: các mảng con là `[1]`, `[2]`, `[3]`, `[1,2]`, `[2,3]`.
+
+```mermaid
+flowchart LR
+    M["Phần max:<br/>1 làm max 1 lần, 2 làm max 2 lần, 3 làm max 2 lần<br/>1 + 4 + 6 = 11"] --> T(["11 + 9 = 20"])
+    N["Phần min:<br/>1 làm min 2 lần, 2 làm min 2 lần, 3 làm min 1 lần<br/>2 + 4 + 3 = 9"] --> T
+```
+
+Với `3` làm max: `a = 3` (bắt đầu ở 0, 1, 2), `b = 1`; nhưng chỉ `x ≤ 1` hợp lệ vì độ dài ≤ 2, nên chỉ có 2 mảng con thay vì 3.
+
+### Các bước giải
+
+1. Với phần max: duyệt trái sang phải bằng ngăn xếp đơn điệu để có `left[i]` (dừng ở phần tử `≥`), duyệt phải sang trái để có `right[i]` (dừng ở phần tử `>`).
+2. Cộng `nums[i] × pairs(left[i], right[i])`, với `pairs(a, b)` đếm số `(x, y)` thỏa `x + y ≤ k - 1` bằng công thức chữ nhật + cấp số cộng.
+3. Làm tương tự cho phần min với so sánh đảo ngược; cộng hai tổng.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi chỉ số vào và ra ngăn xếp một lần, `pairs` là O(1).
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- Kỹ thuật đóng góp với ngăn xếp đơn điệu mở rộng được cho ràng buộc độ dài: chỉ thay "a × b" bằng phép đếm điểm nguyên có điều kiện.
+- Quy tắc phá hòa `≥` một bên, `>` bên kia là bắt buộc khi có giá trị trùng.
+- Tổng có thể tới khoảng 6·10^15: dùng kiểu 64 bit (vẫn nằm trong vùng số nguyên chính xác của JavaScript).
+
+### Bài nâng cao gợi ý
+
+- [2104. Sum of Subarray Ranges](#p2104): tổng `max - min` trên mọi mảng con, cùng kỹ thuật không có giới hạn độ dài.
+- [3428. Maximum and Minimum Sums of at Most Size K Subsequences](10-quy-hoach-dong.md#p3428): phiên bản dãy con, giải bằng tổ hợp.
+- [1856. Maximum Subarray Min-Product](#p1856): ngăn xếp đơn điệu kết hợp tổng tiền tố.
+
+### Bài liên quan (cùng tag)
+
+- [1776. Car Fleet II](#p1776) (Array, Math, Monotonic Stack, Stack)
+- [2818. Apply Operations to Maximize Score](#p2818) (Array, Math, Monotonic Stack, Stack)
+- [42. Trapping Rain Water](02-hai-con-tro.md#p0042) (Array, Monotonic Stack, Stack)
+- [84. Largest Rectangle in Histogram](#p0084) (Array, Monotonic Stack, Stack)
+- [85. Maximal Rectangle](#p0085) (Array, Monotonic Stack, Stack)
+- [150. Evaluate Reverse Polish Notation](#p0150) (Array, Math, Stack)
+
+---
+
+## <a id="p3523"></a>3523. Make Array Non-decreasing
+
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/make-array-non-decreasing/) · [Lời giải 4 ngôn ngữ](../../medium/3523-make-array-non-decreasing/)
+
+### Bài toán hỏi gì
+
+Ta được phép nhiều lần gộp một đoạn liên tiếp của mảng thành một phần tử duy nhất bằng giá trị lớn nhất của đoạn. Mảng cuối cùng phải không giảm. Hỏi độ dài lớn nhất có thể của mảng cuối.
+
+### Cách nghĩ
+
+- **Nhìn lại kết quả:** sau mọi thao tác, mảng cuối tương ứng với một cách **chia mảng gốc thành các khối liên tiếp**, mỗi khối thay bằng max của nó. Muốn mảng dài nhất là muốn càng nhiều khối càng tốt, với điều kiện dãy max các khối không giảm.
+- **Phần tử nào không thể đứng riêng?** Nếu `x` nhỏ hơn một phần tử nào đó đứng trước nó, thì khối chứa phần tử lớn kia có max lớn hơn `x`, nên khối riêng của `x` sẽ làm dãy giảm. Vậy `x` buộc phải bị "nuốt" vào khối phía trước.
+- **Phần tử nào có thể đứng riêng?** Những phần tử **lớn hơn hoặc bằng mọi phần tử trước nó** (gọi là "kỷ lục", prefix max). Cho mỗi kỷ lục mở một khối mới, các phần tử không phải kỷ lục gom vào khối của kỷ lục gần nhất bên trái. Max của mỗi khối chính là kỷ lục của nó, và các kỷ lục không giảm theo định nghĩa.
+- Hai nhận xét trên khớp nhau: số khối tối đa đúng bằng **số kỷ lục**. Bài toán trông như cần ngăn xếp đơn điệu, nhưng thực ra chỉ là một vòng lặp.
+
+### Kiến thức cần có trước
+
+- Giá trị lớn nhất tiền tố (prefix max).
+- Lập luận "chặn trên + xây dựng đạt chặn" để chứng minh tham lam.
+- Tư duy chia mảng thành khối: [769. Max Chunks To Make Sorted](#p0769).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `[4, 2, 5, 3, 5]`: kỷ lục là `4`, `5`, `5`.
+
+```mermaid
+flowchart LR
+    A["4: kỷ lục<br/>mở khối 1"] --> B["2: nhỏ hơn 4<br/>gộp vào khối 1"]
+    B --> C["5: kỷ lục<br/>mở khối 2"]
+    C --> D["3: nhỏ hơn 5<br/>gộp vào khối 2"]
+    D --> E["5: bằng max<br/>mở khối 3"]
+    E --> R(["Mảng cuối [4, 5, 5], độ dài 3"])
+```
+
+Quy tắc cho từng phần tử:
+
+```mermaid
+flowchart TD
+    X["Phần tử x, best = max các phần tử trước"] --> Q{"x lớn hơn hoặc bằng best?"}
+    Q -- "Có" --> K["count += 1, best = x"]
+    Q -- "Không" --> G["Gộp vào khối trước"]
+```
+
+### Các bước giải
+
+1. `best = 0`, `count = 0`.
+2. Duyệt mảng; nếu `x ≥ best` thì tăng `count` và gán `best = x`.
+3. Trả về `count`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), một lượt duyệt.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Bài "gộp đoạn thành max/min" thường quy về **chia khối**, và câu hỏi đúng là "phần tử nào có thể là đại diện của khối?".
+- Chứng minh tham lam bằng hai chiều: không thể hơn (chặn trên) và luôn đạt được (xây dựng cụ thể).
+- Dùng `≥` chứ không phải `>`: các giá trị bằng nhau vẫn được đứng riêng vì mảng chỉ cần không giảm.
+
+### Bài nâng cao gợi ý
+
+- [769. Max Chunks To Make Sorted](#p0769): chia mảng thành nhiều khối nhất sao cho sắp từng khối thì cả mảng được sắp.
+- [768. Max Chunks To Make Sorted II](#p0768): cùng ý nhưng có giá trị lặp, cần prefix max và suffix min.
+- [2289. Steps to Make Array Non-decreasing](#p2289): xóa phần tử nhỏ hơn bên trái theo từng bước, cần ngăn xếp đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Stack)
+- [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Stack)
+- [1130. Minimum Cost Tree From Leaf Values](#p1130) (Array, Greedy, Monotonic Stack, Stack)
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526) (Array, Greedy, Monotonic Stack, Stack)
+
+---
+
+## <a id="p3542"></a>3542. Minimum Operations to Convert All Elements to Zero
+
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-convert-all-elements-to-zero/) · [Lời giải 4 ngôn ngữ](../../medium/3542-minimum-operations-to-convert-all-elements-to-zero/)
+
+### Bài toán hỏi gì
+
+Mỗi thao tác chọn một đoạn con và biến mọi phần tử bằng giá trị nhỏ nhất của đoạn đó thành 0. Cho mảng số nguyên không âm, tìm số thao tác ít nhất để cả mảng thành 0.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mỗi giá trị dương khác nhau một thao tác? Sai: hai số 1 bị một số 0 chen giữa không thể xóa cùng lúc. Mỗi phần tử một thao tác? Cũng thừa: `[3, 5, 3]` xóa hai số 3 trong một lần.
+- **Câu hỏi then chốt:** khi nào hai phần tử bằng nhau `v` dùng chung được một thao tác? Khi đoạn nối chúng **không chứa giá trị nhỏ hơn `v`** (kể cả số 0), vì nếu có thì giá trị nhỏ hơn đó mới là min. Giá trị lớn hơn ở giữa không cản trở.
+- Vậy mỗi phần tử dương `x` cần thêm một thao tác **trừ khi** có một bản sao `x` trước nó mà giữa hai bên không có gì nhỏ hơn `x`.
+- Câu hỏi "phần tử trước đó, bị chặn bởi giá trị nhỏ hơn" là dấu hiệu của **ngăn xếp đơn điệu**: giữ ngăn xếp tăng nghiêm ngặt; khi `x` đến, bỏ mọi giá trị lớn hơn `x` (chúng bị `x` chặn với mọi phần tử bên phải). Nếu đỉnh bằng `x` thì dùng chung thao tác; nếu không thì `x` mở thao tác mới.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp đơn điệu (monotonic stack), ví dụ [84. Largest Rectangle in Histogram](#p0084).
+- Lập luận tham lam: đếm "điểm bắt đầu mới" thay vì mô phỏng.
+
+### Ý tưởng và sơ đồ
+
+Duyệt `nums = [1, 2, 1, 2, 1, 2]`:
+
+```mermaid
+flowchart LR
+    A["x=1: ngăn xếp rỗng<br/>ops=1, push → [1]"] --> B["x=2: đỉnh 1 nhỏ hơn<br/>ops=2 → [1,2]"]
+    B --> C["x=1: pop 2, đỉnh 1 bằng x<br/>dùng chung → [1]"]
+    C --> D["x=2: ops=3 → [1,2]"]
+    D --> E["x=1: pop 2 → [1]"]
+    E --> F["x=2: ops=4 → [1,2]"]
+    F --> R(["Đáp án 4"])
+```
+
+Hai số 2 không dùng chung được vì số 1 chen giữa; còn ba số 1 dùng chung một thao tác. Quy tắc cho mỗi phần tử:
+
+```mermaid
+flowchart TD
+    X["Phần tử x"] --> P["Pop khi đỉnh > x"]
+    P --> Q{"x > 0 và (rỗng hoặc đỉnh < x) ?"}
+    Q -- "Có" --> N["ops += 1, push x"]
+    Q -- "Không" --> S["Đỉnh bằng x (dùng chung)<br/>hoặc x = 0: không đếm"]
+```
+
+### Các bước giải
+
+1. `ops = 0`, ngăn xếp rỗng.
+2. Với mỗi `x`: pop khi đỉnh lớn hơn `x`.
+3. Nếu `x > 0` và (ngăn xếp rỗng hoặc đỉnh nhỏ hơn `x`): tăng `ops`, push `x`.
+4. Trả về `ops`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi phần tử push và pop tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- Khi một thao tác bị "chặn" bởi phần tử nhỏ hơn nằm giữa, nghĩ ngay tới **ngăn xếp đơn điệu**.
+- Số 0 đóng vai trò bức tường: nó pop sạch ngăn xếp và không bao giờ được đếm.
+- Chỉ pop phần tử **lớn hơn** (không pop phần tử bằng) để giữ lại bản sao có thể dùng chung.
+
+### Bài nâng cao gợi ý
+
+- [1526. Minimum Number of Increments on Subarrays to Form a Target Array](11-tham-lam.md#p1526): đếm thao tác trên đoạn con bằng cách chỉ cộng phần "leo dốc".
+- [907. Sum of Subarray Minimums](#p0907): ngăn xếp đơn điệu để biết mỗi phần tử là min của bao nhiêu đoạn.
+- [664. Strange Printer](10-quy-hoach-dong.md#p0664): thao tác tô theo đoạn, các ký tự bằng nhau dùng chung một lần in.
+
+### Bài liên quan (cùng tag)
+
+- [321. Create Maximum Number](11-tham-lam.md#p0321) (Array, Greedy, Monotonic Stack, Stack)
+- [496. Next Greater Element I](#p0496) (Array, Hash Table, Monotonic Stack, Stack)
+- [581. Shortest Unsorted Continuous Subarray](02-hai-con-tro.md#p0581) (Array, Greedy, Monotonic Stack, Stack)
+- [768. Max Chunks To Make Sorted II](#p0768) (Array, Greedy, Monotonic Stack, Stack)
+- [769. Max Chunks To Make Sorted](#p0769) (Array, Greedy, Monotonic Stack, Stack)
+- [1124. Longest Well-Performing Interval](18-mang-cong-don-va-cay-fenwick.md#p1124) (Array, Hash Table, Monotonic Stack, Stack)
+
+---
+
+## <a id="p3561"></a>3561. Resulting String After Adjacent Removals
+
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3561-resulting-string-after-adjacent-removals/)
+
+### Bài toán hỏi gì
+
+Lặp lại việc xóa cặp ký tự kề nhau **ở vị trí trái nhất** mà hai chữ đứng liền nhau trong bảng chữ cái (coi `a` và `z` cũng liền nhau), cho tới khi không xóa được nữa. Trả về chuỗi còn lại.
+
+### Cách nghĩ
+
+- **Ngây thơ:** mô phỏng đúng như mô tả: mỗi lần quét tìm cặp trái nhất rồi cắt chuỗi. Mỗi lần O(n), tối đa n/2 lần: O(n²).
+- **Nhận dạng:** xóa một cặp làm hai ký tự hai bên "chạm" nhau và có thể tạo cặp mới. Đây chính là hành vi của **dấu ngoặc** triệt tiêu, công cụ chuẩn là **ngăn xếp**.
+- **Vì sao ngăn xếp khớp quy tắc "trái nhất"?** Khi quét từ trái, ngăn xếp luôn chứa phần đã xử lý và **không còn cặp nào xóa được**. Ký tự mới chỉ có thể tạo cặp với đỉnh ngăn xếp, và đó đúng là cặp trái nhất lúc ấy. Nên kết quả trùng với mô phỏng.
+- Kiểm tra "liền nhau vòng tròn": hiệu mã ký tự bằng 1 hoặc 25.
+
+### Kiến thức cần có trước
+
+- Ngăn xếp và bài dấu ngoặc hợp lệ: [20. Valid Parentheses](#p0020).
+- So sánh ký tự qua mã ASCII.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "zadb"`:
+
+```mermaid
+flowchart LR
+    A["đẩy z<br/>[z]"] --> B["a: |z - a| = 25<br/>xóa → []"]
+    B --> C["đẩy d<br/>[d]"] --> D["b: |d - b| = 2<br/>đẩy → [d, b]"]
+    D --> R(["kết quả 'db'"])
+```
+
+Quyết định cho mỗi ký tự:
+
+```mermaid
+flowchart TD
+    X["ký tự ch"] --> E{"ngăn xếp rỗng?"}
+    E -- "Có" --> P["đẩy ch"]
+    E -- "Không" --> Q{"|đỉnh - ch| là 1 hoặc 25?"}
+    Q -- "Có" --> O["bỏ đỉnh, không đẩy ch"]
+    Q -- "Không" --> P
+```
+
+### Các bước giải
+
+1. Tạo ngăn xếp rỗng.
+2. Với mỗi ký tự: nếu đỉnh ngăn xếp liền với nó (hiệu 1 hoặc 25) thì bỏ đỉnh; ngược lại đẩy ký tự vào.
+3. Ghép ngăn xếp thành chuỗi.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n): mỗi ký tự được đẩy và bỏ tối đa một lần.
+- **Bộ nhớ:** O(n) cho ngăn xếp.
+
+### Sau bài này bạn nên biết
+
+- "Xóa cặp kề nhau rồi hai bên chạm nhau" là tín hiệu của ngăn xếp.
+- Bảng chữ cái vòng tròn: nhớ trường hợp `a`–`z` (hiệu 25).
+- Nếu được chọn cặp **bất kỳ** thay vì trái nhất, kết quả có thể khác và bài trở nên khó hơn nhiều (xem bài 3563).
+
+### Bài nâng cao gợi ý
+
+- [1047. Remove All Adjacent Duplicates In String](#p1047): cùng mẫu ngăn xếp với điều kiện "hai ký tự bằng nhau".
+- [1544. Make The String Great](04-xu-ly-chuoi.md#p1544): triệt tiêu cặp chữ hoa và chữ thường cùng loại, gần giống hệt.
+- [3563. Lexicographically Smallest String After Adjacent Removals](10-quy-hoach-dong.md#p3563): được chọn thứ tự xóa tùy ý, cần quy hoạch động khoảng.
+
+### Bài liên quan (cùng tag)
+
+- [844. Backspace String Compare](02-hai-con-tro.md#p0844) (Simulation, Stack, String)
+- [1910. Remove All Occurrences of a Substring](#p1910) (Simulation, Stack, String)
+- [2211. Count Collisions on a Road](#p2211) (Simulation, Stack, String)
+- [2296. Design a Text Editor](15-thiet-ke-cau-truc-du-lieu.md#p2296) (Simulation, Stack, String)
+- [2390. Removing Stars From a String](04-xu-ly-chuoi.md#p2390) (Simulation, Stack, String)
+- [2696. Minimum String Length After Removing Substrings](#p2696) (Simulation, Stack, String)

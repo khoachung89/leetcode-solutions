@@ -140,6 +140,12 @@ flowchart TD
 | 3346 | [Maximum Frequency of an Element After Performing Operations I](#p3346) | Trung bình | Sorting, binary search and sliding window |
 | 3347 | [Maximum Frequency of an Element After Performing Operations II](#p3347) | Khó | Sorting, binary search and sliding window |
 | 3364 | [Minimum Positive Sum Subarray](#p3364) | Dễ | Enumerate all subarrays with running sums |
+| 3411 | [Maximum Subarray With Equal Products](#p3411) | Dễ | Enumerate subarrays with running gcd, lcm and product, stop when the product is too big |
+| 3413 | [Maximum Coins From K Consecutive Bags](#p3413) | Trung bình | Sliding window anchored at segment ends, run on the line and its mirror |
+| 3439 | [Reschedule Meetings for Maximum Free Time I](#p3439) | Trung bình | Sliding window over gaps |
+| 3445 | [Maximum Difference Between Even and Odd Frequency II](#p3445) | Khó | Prefix sums with parity states and two pointers |
+| 3578 | [Count Partitions With Max-Min Difference at Most K](#p3578) | Trung bình | Prefix-sum DP with monotonic deques |
+| 3589 | [Count Prime-Gap Balanced Subarrays](#p3589) | Trung bình | Sieve plus sliding window with monotonic deques |
 
 ---
 
@@ -922,8 +928,8 @@ flowchart LR
 - [3013. Divide an Array Into Subarrays With Minimum Cost II](#p3013) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3318. Find X-Sum of All K-Long Subarrays I](#p3318) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3321. Find X-Sum of All K-Long Subarrays II](#p3321) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [3505. Minimum Operations to Make Elements Within K Subarrays Equal](10-quy-hoach-dong.md#p3505) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
 
 ---
 
@@ -1097,7 +1103,7 @@ flowchart LR
 - [1338. Reduce Array Size to The Half](11-tham-lam.md#p1338) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [2357. Make Array Zero by Subtracting Equal Amounts](01-mang-va-bang-bam.md#p2357) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 - [2813. Maximum Elegance of a K-Length Subsequence](11-tham-lam.md#p2813) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
-- [347. Top K Frequent Elements](01-mang-va-bang-bam.md#p0347) (Array, Hash Table, Heap (Priority Queue), Sorting)
+- [3572. Maximize Y‑Sum by Picking a Triplet of Distinct X‑Values](01-mang-va-bang-bam.md#p3572) (Array, Greedy, Hash Table, Heap (Priority Queue), Sorting)
 
 ---
 
@@ -1255,12 +1261,12 @@ flowchart TD
 
 ### Bài liên quan (cùng tag)
 
+- [3578. Count Partitions With Max-Min Difference at Most K](#p3578) (Array, Dynamic Programming, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
 - [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Dynamic Programming, Prefix Sum)
 - [413. Arithmetic Slices](10-quy-hoach-dong.md#p0413) (Array, Dynamic Programming, Sliding Window)
 - [713. Subarray Product Less Than K](#p0713) (Array, Prefix Sum, Sliding Window)
 - [718. Maximum Length of Repeated Subarray](#p0718) (Array, Dynamic Programming, Sliding Window)
-- [813. Largest Sum of Averages](10-quy-hoach-dong.md#p0813) (Array, Dynamic Programming, Prefix Sum)
 
 ---
 
@@ -1943,8 +1949,8 @@ flowchart TD
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Queue, Sliding Window)
 - [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Prefix Sum, Queue, Sliding Window)
 - [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Prefix Sum, Queue, Sliding Window)
+- [3578. Count Partitions With Max-Min Difference at Most K](#p3578) (Array, Prefix Sum, Queue, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
-- [239. Sliding Window Maximum](#p0239) (Array, Queue, Sliding Window)
 
 ---
 
@@ -3510,8 +3516,8 @@ Vì sao cần `q`? Nếu dồn thẳng `p` về trung vị, các số 1 sẽ ch�
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Greedy, Prefix Sum, Sliding Window)
 - [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Greedy, Prefix Sum, Sliding Window)
 - [3086. Minimum Moves to Pick K Ones](#p3086) (Array, Greedy, Prefix Sum, Sliding Window)
+- [3413. Maximum Coins From K Consecutive Bags](#p3413) (Array, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
-- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
 
 ---
 
@@ -3590,11 +3596,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
+- [3413. Maximum Coins From K Consecutive Bags](#p3413) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
-- [2968. Apply Operations to Maximize Frequency Score](#p2968) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 
 ---
 
@@ -4732,11 +4738,11 @@ Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ tr�
 ### Bài liên quan (cùng tag)
 
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
+- [3413. Maximum Coins From K Consecutive Bags](#p3413) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
 - [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
-- [2968. Apply Operations to Maximize Frequency Score](#p2968) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 
 ---
 
@@ -6789,8 +6795,8 @@ flowchart TD
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [3346. Maximum Frequency of an Element After Performing Operations I](#p3346) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [3347. Maximum Frequency of an Element After Performing Operations II](#p3347) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
+- [3413. Maximum Coins From K Consecutive Bags](#p3413) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window, Sorting)
 
 ---
 
@@ -7041,8 +7047,8 @@ Vì các hạng là duy nhất, khi dừng thì phần tử thứ `t` chính là
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3318. Find X-Sum of All K-Long Subarrays I](#p3318) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3321. Find X-Sum of All K-Long Subarrays II](#p3321) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [3505. Minimum Operations to Make Elements Within K Subarrays Equal](10-quy-hoach-dong.md#p3505) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
 
 ---
 
@@ -7127,8 +7133,8 @@ Ví dụ `nums = [1,1,0,0,0,1,1,0,0,1]`, `k = 3`, `maxChanges = 1`: `near = 2`, 
 - [1838. Frequency of the Most Frequent Element](#p1838) (Array, Greedy, Prefix Sum, Sliding Window)
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Greedy, Prefix Sum, Sliding Window)
 - [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Greedy, Prefix Sum, Sliding Window)
+- [3413. Maximum Coins From K Consecutive Bags](#p3413) (Array, Greedy, Prefix Sum, Sliding Window)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Prefix Sum, Sliding Window)
-- [410. Split Array Largest Sum](08-tim-kiem-nhi-phan.md#p0410) (Array, Greedy, Prefix Sum)
 
 ---
 
@@ -8352,8 +8358,8 @@ Lưu ý: khi hai giá trị có cùng số lần, giá trị **lớn hơn** th�
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3013. Divide an Array Into Subarrays With Minimum Cost II](#p3013) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3321. Find X-Sum of All K-Long Subarrays II](#p3321) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [3505. Minimum Operations to Make Elements Within K Subarrays Equal](10-quy-hoach-dong.md#p3505) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
 
 ---
 
@@ -8437,8 +8443,8 @@ Khi cửa sổ có ít hơn `x` giá trị, phép hạ bậc đi hết cây và 
 - [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3013. Divide an Array Into Subarrays With Minimum Cost II](#p3013) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [3318. Find X-Sum of All K-Long Subarrays I](#p3318) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
+- [3505. Minimum Operations to Make Elements Within K Subarrays Equal](10-quy-hoach-dong.md#p3505) (Array, Hash Table, Heap (Priority Queue), Sliding Window)
 - [219. Contains Duplicate II](01-mang-va-bang-bam.md#p0219) (Array, Hash Table, Sliding Window)
-- [239. Sliding Window Maximum](#p0239) (Array, Heap (Priority Queue), Sliding Window)
 
 ---
 
@@ -8597,8 +8603,8 @@ flowchart LR
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [2968. Apply Operations to Maximize Frequency Score](#p2968) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [3347. Maximum Frequency of an Element After Performing Operations II](#p3347) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
+- [3413. Maximum Coins From K Consecutive Bags](#p3413) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window, Sorting)
 
 ---
 
@@ -8678,8 +8684,8 @@ flowchart LR
 - [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [2968. Apply Operations to Maximize Frequency Score](#p2968) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [3346. Maximum Frequency of an Element After Performing Operations I](#p3346) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
+- [3413. Maximum Coins From K Consecutive Bags](#p3413) (Array, Binary Search, Prefix Sum, Sliding Window, Sorting)
 - [209. Minimum Size Subarray Sum](#p0209) (Array, Binary Search, Prefix Sum, Sliding Window)
-- [658. Find K Closest Elements](02-hai-con-tro.md#p0658) (Array, Binary Search, Sliding Window, Sorting)
 
 ---
 
@@ -8757,3 +8763,496 @@ flowchart LR
 - [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Prefix Sum, Sliding Window)
 - [930. Binary Subarrays With Sum](#p0930) (Array, Prefix Sum, Sliding Window)
 - [995. Minimum Number of K Consecutive Bit Flips](#p0995) (Array, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p3411"></a>3411. Maximum Subarray With Equal Products
+
+**Độ khó:** Dễ · **Tag:** Array, Math, Sliding Window, Enumeration, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-with-equal-products/) · [Lời giải 4 ngôn ngữ](../../easy/3411-maximum-subarray-with-equal-products/)
+
+### Bài toán hỏi gì
+
+Một mảng con gọi là "tốt" nếu tích các phần tử của nó bằng bội chung nhỏ nhất nhân ước chung lớn nhất của chúng. Tìm độ dài mảng con tốt dài nhất (các phần tử là số nguyên dương nhỏ).
+
+### Cách nghĩ
+
+- **Mảng ngắn (n ≤ 100)** nên thử mọi điểm đầu `i` và kéo dài điểm cuối `j` là hợp lý: O(n²) mảng con. Tích, gcd và lcm đều cập nhật được từ bước trước trong O(1), không cần tính lại từ đầu.
+- **Vấn đề:** tích tăng rất nhanh và có thể tràn số. Cần một điểm dừng.
+- **Chặn vế phải:** các giá trị ≤ 10, nên lcm luôn là ước của `2520` (lcm của 1..10), còn gcd ≤ 10. Vậy `lcm · gcd ≤ 25200`.
+- **Chặn vế trái:** mọi phần tử ≥ 1 nên tích **không giảm** khi kéo dài. Một khi tích vượt 25200, không mảng con nào dài hơn từ cùng điểm đầu còn tốt được: dừng ngay. Nhờ đó mọi số đều nhỏ, không lo tràn.
+- **Nhận xét phụ:** với hai số bất kỳ `a · b = lcm(a, b) · gcd(a, b)`, nên mọi cặp liền nhau đều tốt; đáp án ít nhất là 2.
+
+### Kiến thức cần có trước
+
+- Ước chung lớn nhất (Euclid) và `lcm(a, b) = a · b / gcd(a, b)`.
+- Duyệt mọi mảng con với giá trị cộng dồn.
+- Kỹ thuật "cắt tỉa sớm" khi một đại lượng đơn điệu vượt ngưỡng.
+
+### Ý tưởng và sơ đồ
+
+Kéo dài từ một điểm đầu, ví dụ `[1, 2, 1, 2, 1, 1, 1]` bắt đầu tại `i = 2`:
+
+```mermaid
+flowchart LR
+    A["[1]<br/>tích 1, lcm 1, gcd 1<br/>tốt"] --> B["[1, 2]<br/>2 = 2 · 1<br/>tốt"]
+    B --> C["[1, 2, 1]<br/>2 = 2 · 1<br/>tốt"]
+    C --> D["[1, 2, 1, 1]<br/>tốt"]
+    D --> E["[1, 2, 1, 1, 1]<br/>tốt, độ dài 5"]
+```
+
+Còn nếu có hai số 2, tích là 4 nhưng `lcm · gcd = 2`, mảng con không tốt. Luồng xử lý:
+
+```mermaid
+flowchart TD
+    S["Điểm đầu i: tích = 1, g = 0, l = 1"] --> J["Thêm nums[j]: tích = tích · nums[j]"]
+    J --> Q{"tích > 25200 ?"}
+    Q -- "Có" --> N(["Dừng, sang i + 1"])
+    Q -- "Không" --> U["g = gcd(g, x), l = lcm(l, x)"]
+    U --> C{"tích = l · g ?"}
+    C -- "Có" --> R["Cập nhật đáp án j - i + 1"] --> J
+    C -- "Không" --> J
+```
+
+### Các bước giải
+
+1. Với mỗi `i`: `tích = 1`, `g = 0`, `l = 1`.
+2. Với `j` từ `i`: nhân tích; nếu vượt 25200 thì dừng; cập nhật `g`, `l`; nếu `tích == l · g` thì ghi nhận độ dài.
+3. Trả về độ dài lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n² · log V) trong trường hợp xấu (nhiều số 1 liên tiếp), rất nhỏ với n ≤ 100.
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- Tận dụng **ràng buộc nhỏ của giá trị** để chặn trên một vế, rồi dùng **tính đơn điệu** của vế kia để cắt tỉa.
+- `gcd(0, x) = x` nên khởi tạo `g = 0` là phần tử trung hòa tiện lợi.
+- Đẳng thức `tích = lcm · gcd` với từ ba số trở lên đòi hỏi các số "gần như nguyên tố cùng nhau từng đôi"; với hai số thì luôn đúng.
+
+### Bài nâng cao gợi ý
+
+- [2447. Number of Subarrays With GCD Equal to K](05-toan-va-bit.md#p2447): duyệt mảng con với gcd cộng dồn và dừng sớm.
+- [2470. Number of Subarrays With LCM Equal to K](05-toan-va-bit.md#p2470): cùng kỹ thuật với lcm.
+- [1979. Find Greatest Common Divisor of Array](05-toan-va-bit.md#p1979): bài khởi động về gcd.
+- [2654. Minimum Number of Operations to Make All Array Elements Equal to 1](05-toan-va-bit.md#p2654): gcd trên mảng con, khó hơn.
+
+### Bài liên quan (cùng tag)
+
+- [204. Count Primes](05-toan-va-bit.md#p0204) (Array, Enumeration, Math, Number Theory)
+- [2761. Prime Pairs With Target Sum](05-toan-va-bit.md#p2761) (Array, Enumeration, Math, Number Theory)
+- [3044. Most Frequent Prime](01-mang-va-bang-bam.md#p3044) (Array, Enumeration, Math, Number Theory)
+- [3574. Maximize Subarray GCD Score](05-toan-va-bit.md#p3574) (Array, Enumeration, Math, Number Theory)
+- [3589. Count Prime-Gap Balanced Subarrays](#p3589) (Array, Math, Number Theory, Sliding Window)
+- [914. X of a Kind in a Deck of Cards](01-mang-va-bang-bam.md#p0914) (Array, Math, Number Theory)
+
+---
+
+## <a id="p3413"></a>3413. Maximum Coins From K Consecutive Bags
+
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-coins-from-k-consecutive-bags/) · [Lời giải 4 ngôn ngữ](../../medium/3413-maximum-coins-from-k-consecutive-bags/)
+
+### Bài toán hỏi gì
+
+Trên trục số, mỗi vị trí nguyên là một túi. Các đoạn rời nhau `[l, r, c]` cho biết mọi túi từ `l` đến `r` chứa `c` đồng xu; túi khác rỗng. Chọn `k` túi liên tiếp sao cho tổng xu lớn nhất.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi điểm bắt đầu của cửa sổ: tọa độ tới 10^9, không thể.
+- **Câu hỏi then chốt:** cửa sổ tối ưu có thể nằm ở **đâu**? Khi trượt cửa sổ sang phải một bước, tổng thay đổi bằng (giá trị ô vào bên phải) trừ (giá trị ô ra bên trái). Giữa hai "sự kiện" (một mép cửa sổ đi qua ranh giới đoạn) mức thay đổi này là hằng số, nên tổng là **hàm tuyến tính** theo vị trí bắt đầu. Hàm tuyến tính đạt cực đại ở **đầu mút** của khoảng.
+- Từ đó: luôn có cửa sổ tối ưu **bắt đầu tại mép trái** của một đoạn, hoặc **kết thúc tại mép phải** của một đoạn. Chỉ còn `2n` ứng viên.
+- **Trường hợp 1 (bắt đầu tại `l_i`):** sắp xếp các đoạn, dùng **hai con trỏ**. Con trỏ `j` tiến khi đoạn `j` nằm trọn trong cửa sổ, cộng cả đoạn vào `cur`; đoạn `j` nhô ra bên phải chỉ đóng góp phần giao. Trước khi sang `i + 1`, trừ đoạn `i` khỏi `cur`.
+- **Trường hợp 2 (kết thúc tại `r_i`):** thay vì viết vòng lặp đối xứng, **lật trục số**: `[l, r]` thành `[-r, -l]`. Cửa sổ kết thúc tại `r_i` trở thành cửa sổ bắt đầu tại `-r_i`. Chạy lại đúng hàm cũ.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt và hai con trỏ trên các đoạn đã sắp xếp.
+- Lập luận "cực trị của hàm tuyến tính từng khúc nằm ở điểm gãy".
+- Bài cửa sổ trên đoạn: [2271. Maximum White Tiles Covered by a Carpet](#p2271).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ các đoạn `[1,3,2]`, `[5,6,4]`, `[8,10,1]`, `k = 4`:
+
+```mermaid
+flowchart LR
+    A["Cửa sổ bắt đầu tại 1: [1..4]<br/>đoạn 1 trọn: 6"] --> B["Bắt đầu tại 5: [5..8]<br/>đoạn 2 trọn 8 + 1 ô đoạn 3: 9"]
+    B --> C["Bắt đầu tại 8: [8..11]<br/>đoạn 3 trọn: 3"]
+    C --> D["Lật trục: kết thúc tại 6: [3..6]<br/>1 ô đoạn 1 (2) + đoạn 2 (8) = 10"]
+    D --> R(["Đáp án 10"])
+```
+
+Một bước của hai con trỏ:
+
+```mermaid
+flowchart TD
+    S["Đoạn i, cửa sổ [l_i, l_i + k - 1]"] --> Q{"Đoạn j nằm trọn<br/>trong cửa sổ?"}
+    Q -- "Có" --> A["cur += cả đoạn j, j = j + 1"] --> Q
+    Q -- "Không" --> P["Phần giao của đoạn j (nếu có)"]
+    P --> U["ans = max(ans, cur + phần giao)"]
+    U --> M["Nếu j > i: cur -= đoạn i<br/>(đoạn i rời cửa sổ)"]
+```
+
+### Các bước giải
+
+1. Hàm `best(segs)`: sắp xếp theo `l`, chạy hai con trỏ như trên, trả về giá trị lớn nhất.
+2. Gọi `best` trên các đoạn gốc.
+3. Gọi `best` trên các đoạn lật `[-r, -l, c]`.
+4. Trả về giá trị lớn hơn.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n log n) cho sắp xếp; hai con trỏ tuyến tính.
+- **Bộ nhớ:** O(n) cho các bản sao.
+
+### Sau bài này bạn nên biết
+
+- Cửa sổ độ dài cố định trên dữ liệu "từng khúc hằng số": tối ưu luôn ở một **mép đoạn**, không cần thử mọi vị trí.
+- Thủ thuật **lật trục** (đổi dấu tọa độ) để tái dùng một hàm cho trường hợp đối xứng, tránh viết mã gương dễ sai.
+- Chú ý trường hợp một đoạn dài hơn `k`: cửa sổ nằm gọn trong nó, con trỏ `j` không tiến.
+- Tổng tới khoảng 10^12: dùng `long` trong C#.
+
+### Bài nâng cao gợi ý
+
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271): gần như cùng bài với mọi `c = 1`, chỉ cần một chiều.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt cơ bản.
+- [2779. Maximum Beauty of an Array After Applying Operation](#p2779): cửa sổ trượt sau khi sắp xếp.
+
+### Bài liên quan (cùng tag)
+
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting)
+- [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2389. Longest Subsequence With Limited Sum](08-tim-kiem-nhi-phan.md#p2389) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2448. Minimum Cost to Make Array Equal](08-tim-kiem-nhi-phan.md#p2448) (Array, Binary Search, Greedy, Prefix Sum, Sorting)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Binary Search, Greedy, Prefix Sum, Sliding Window)
+
+---
+
+## <a id="p3439"></a>3439. Reschedule Meetings for Maximum Free Time I
+
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-i/) · [Lời giải 4 ngôn ngữ](../../medium/3439-reschedule-meetings-for-maximum-free-time-i/)
+
+### Bài toán hỏi gì
+
+Trong khoảng thời gian `[0, eventTime]` có `n` cuộc họp không chồng nhau. Ta được dời tối đa `k` cuộc họp (giữ nguyên độ dài, giữ nguyên thứ tự, vẫn không chồng nhau). Hỏi khoảng trống liên tục dài nhất có thể đạt được.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi cách chọn `k` cuộc họp và mọi vị trí mới cho chúng: bùng nổ tổ hợp.
+- **Đổi góc nhìn:** đừng nhìn vào các cuộc họp, hãy nhìn vào **các khoảng trống**. Có đúng `n + 1` khoảng trống: trước cuộc họp đầu, giữa hai cuộc họp liên tiếp, sau cuộc họp cuối.
+- **Câu hỏi then chốt:** dời một cuộc họp thì các khoảng trống thay đổi thế nào? Đẩy cuộc họp sát sang trái hoặc phải sẽ **gộp hai khoảng trống kề nó** thành một.
+- Dời `k` cuộc họp **liên tiếp** (đẩy chúng dồn về một phía) sẽ gộp `k + 1` khoảng trống liên tiếp. Ngược lại, một đoạn trống dài chỉ có thể "nuốt" các khoảng trống mà mọi cuộc họp ngăn cách chúng đều đã bị dời, nên không thể tốt hơn.
+- Vậy bài toán trở thành: **tổng lớn nhất của `k + 1` phần tử liên tiếp** trong mảng khoảng trống. Đó chính là cửa sổ trượt kích thước cố định.
+
+### Kiến thức cần có trước
+
+- Cửa sổ trượt kích thước cố định: [643. Maximum Average Subarray I](#p0643).
+- Biểu diễn các đoạn trên trục thời gian bằng khoảng trống giữa chúng.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `eventTime = 10`, `k = 1`, các cuộc họp `[0,1]`, `[2,4]`, `[9,10]`. Khoảng trống là `[0, 1, 5, 0]`.
+
+```mermaid
+flowchart LR
+    G["gaps = [0, 1, 5, 0]<br/>cửa sổ k+1 = 2"] --> W1["gaps[0..1] = 0 + 1 = 1"]
+    W1 --> W2["gaps[1..2] = 1 + 5 = 6"]
+    W2 --> W3["gaps[2..3] = 5 + 0 = 5"]
+    W3 --> R(["Đáp án 6"])
+```
+
+Cửa sổ `gaps[1..2]` ứng với việc dời cuộc họp `[2,4]` sang sát trái thành `[1,3]`, để lại khoảng trống `[3,9]` dài 6.
+
+```mermaid
+flowchart TD
+    M["Dời cuộc họp i sát sang một bên"] --> E["gaps[i] và gaps[i+1] nhập làm một"]
+    E --> K["Dời k cuộc họp liên tiếp"]
+    K --> F["k + 1 khoảng trống liên tiếp nhập làm một"]
+    F --> S(["Tìm tổng cửa sổ k+1 lớn nhất"])
+```
+
+Nếu `k >= n` thì cửa sổ là toàn bộ mảng: dồn hết các cuộc họp về một phía.
+
+### Các bước giải
+
+1. Tính `gaps[0] = start[0]`, `gaps[i] = start[i] - end[i-1]`, `gaps[n] = eventTime - end[n-1]`.
+2. Kích thước cửa sổ `w = min(k + 1, n + 1)`.
+3. Tính tổng `w` phần tử đầu, rồi trượt: cộng phần tử mới, trừ phần tử rời khỏi cửa sổ, cập nhật giá trị lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(n) cho mảng khoảng trống (có thể giảm về O(1)).
+
+### Sau bài này bạn nên biết
+
+- Bài về các đoạn không chồng nhau thường dễ hơn khi chuyển sang **mảng khoảng trống**.
+- "Dời k phần tử" hay "đổi k vị trí" thường dẫn tới cửa sổ có kích thước liên quan đến `k`.
+- Chú ý cận: khi `k` lớn hơn số cuộc họp, cửa sổ không thể vượt `n + 1`.
+
+### Bài nâng cao gợi ý
+
+- [3440. Reschedule Meetings for Maximum Free Time II](11-tham-lam.md#p3440): chỉ dời một cuộc họp nhưng được đặt ở bất cứ đâu, cần thêm max tiền tố và hậu tố.
+- [1423. Maximum Points You Can Obtain from Cards](#p1423): cửa sổ cố định, nhìn bài theo phần bù.
+- [1004. Max Consecutive Ones III](#p1004): cửa sổ trượt với ngân sách `k` thay đổi.
+
+### Bài liên quan (cùng tag)
+
+- [632. Smallest Range Covering Elements from K Lists](#p0632) (Array, Greedy, Sliding Window)
+- [1703. Minimum Adjacent Swaps for K Consecutive Ones](#p1703) (Array, Greedy, Sliding Window)
+- [1838. Frequency of the Most Frequent Element](#p1838) (Array, Greedy, Sliding Window)
+- [2271. Maximum White Tiles Covered by a Carpet](#p2271) (Array, Greedy, Sliding Window)
+- [2528. Maximize the Minimum Powered City](08-tim-kiem-nhi-phan.md#p2528) (Array, Greedy, Sliding Window)
+- [3086. Minimum Moves to Pick K Ones](#p3086) (Array, Greedy, Sliding Window)
+
+---
+
+## <a id="p3445"></a>3445. Maximum Difference Between Even and Odd Frequency II
+
+**Độ khó:** Khó · **Tag:** String, Sliding Window, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3445-maximum-difference-between-even-and-odd-frequency-ii/)
+
+### Bài toán hỏi gì
+
+Chuỗi chỉ gồm các chữ số 0 đến 4. Xét mọi chuỗi con dài ít nhất `k`; trong chuỗi con đó chọn một ký tự `a` xuất hiện số **lẻ** lần và một ký tự `b` xuất hiện số **chẵn dương** lần. Tìm giá trị lớn nhất của `tần suất(a) - tần suất(b)`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** duyệt mọi chuỗi con O(n²), đếm tần suất: quá chậm với n cỡ 3·10^4.
+- **Bảng chữ cái rất nhỏ:** chỉ 5 ký tự, nên cố định cặp có thứ tự `(a, b)`: 20 cặp. Với mỗi cặp, bài toán trở thành một bài một chiều.
+- **Tổng tiền tố:** gọi `A[i]`, `B[i]` là số lần `a`, `b` trong `i` ký tự đầu. Chuỗi con `(l, r]` có giá trị `(A[r] - B[r]) - (A[l] - B[l])`. Muốn lớn nhất thì với mỗi `r`, cần `A[l] - B[l]` **nhỏ nhất** trong các `l` hợp lệ.
+- **Điều kiện chẵn lẻ thành trạng thái:** `A[r] - A[l]` lẻ nghĩa là `A[l]` và `A[r]` **khác** tính chẵn lẻ; `B[r] - B[l]` chẵn nghĩa là **cùng** tính chẵn lẻ. Vậy chia các `l` vào 4 ngăn theo cặp chẵn lẻ `(A[l] mod 2, B[l] mod 2)`, mỗi ngăn chỉ giữ giá trị nhỏ nhất.
+- **Hai điều kiện còn lại** là `r - l ≥ k` và `B[l] < B[r]` (để `b` xuất hiện ít nhất một lần, cùng chẵn lẻ nên thực ra ≥ 2). Khi `r` tăng, cả hai chỉ dễ thỏa hơn, nên tập `l` dùng được là một **tiền tố** ngày càng dài: một con trỏ trái chỉ tiến, không lùi.
+
+### Kiến thức cần có trước
+
+- Tổng tiền tố và mẫu "max hiệu = giá trị hiện tại - min quá khứ" (như [121. Best Time to Buy and Sell Stock](10-quy-hoach-dong.md#p0121)).
+- Mã hóa tính chẵn lẻ thành trạng thái: [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371).
+- Hai con trỏ đơn điệu.
+- [3442. Maximum Difference Between Even and Odd Frequency I](04-xu-ly-chuoi.md#p3442): phiên bản trên cả chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Với một cặp `(a, b)` cố định, mỗi bước của con trỏ phải:
+
+```mermaid
+flowchart TD
+    R["right tiến 1, cập nhật A, B"] --> Q{"right - left ≥ k<br/>và b xuất hiện ≥ 2 lần<br/>trong cửa sổ?"}
+    Q -- "Có" --> P["Đưa tiền tố left vào ngăn<br/>(A[l] mod 2, B[l] mod 2), giữ min<br/>left tiến 1"]
+    P --> Q
+    Q -- "Không" --> U["Tra ngăn (1 - A[r] mod 2, B[r] mod 2)<br/>ứng viên = A[r] - B[r] - min ngăn"]
+    U --> R
+```
+
+Ví dụ `s = "1122211"`, `k = 3`: đáp án 1 đến từ chuỗi con `"11222"` (dài 5 ≥ 3), với `a = '2'` xuất hiện 3 lần (lẻ) và `b = '1'` xuất hiện 2 lần (chẵn dương). Lời giải tìm ra nó khi xét cặp `(a, b) = ('2', '1')`.
+
+```mermaid
+flowchart LR
+    C["Cố định a = 2, b = 1"] --> S["Chuỗi con 11222<br/>A = 3 (lẻ), B = 2 (chẵn dương)"]
+    S --> V["3 - 2 = 1"]
+    V --> R(["Đáp án 1"])
+```
+
+Vì sao chỉ cần min trong từng ngăn? Các `l` trong cùng ngăn đều thỏa điều kiện chẵn lẻ như nhau với `r`, và mọi `l` đã vào ngăn đều thỏa điều kiện độ dài và số lần `b`, nên chỉ giá trị nhỏ nhất là quan trọng.
+
+### Các bước giải
+
+1. Với mỗi cặp có thứ tự `(a, b)`, `a ≠ b`:
+2. Khởi tạo 4 ngăn bằng vô cùng, `left = -1`, các bộ đếm bằng 0.
+3. Cho `right` chạy từ trái sang phải, cập nhật `A`, `B`.
+4. Trong khi cửa sổ đủ dài và chứa `b` ít nhất 2 lần: ghi `A[l] - B[l]` vào ngăn của nó, tiến `left`.
+5. Lấy ngăn đối chẵn lẻ của `a`, cùng chẵn lẻ của `b`; nếu khác vô cùng thì cập nhật đáp án.
+
+### Độ phức tạp
+
+- **Thời gian:** O(20·n): mỗi cặp hai con trỏ chạy tuyến tính.
+- **Bộ nhớ:** O(1) ngoài chuỗi đầu vào.
+
+### Sau bài này bạn nên biết
+
+- Bảng chữ cái nhỏ: **cố định cặp ký tự** để biến bài nhiều chiều thành nhiều bài một chiều.
+- Điều kiện chẵn lẻ trên chuỗi con = điều kiện trên **tính chẵn lẻ của tiền tố**; gom tiền tố theo trạng thái.
+- Khi tập chỉ số trái hợp lệ lớn dần theo `r`, dùng con trỏ đơn điệu thay vì cấu trúc dữ liệu phức tạp.
+- Nhớ điều kiện `b` phải **dương**: tần suất 0 tuy chẵn nhưng không hợp lệ.
+
+### Bài nâng cao gợi ý
+
+- [2272. Substring With Largest Variance](10-quy-hoach-dong.md#p2272): cũng cố định cặp ký tự và tối đa hóa hiệu tần suất trên chuỗi con.
+- [1371. Find the Longest Substring Containing Vowels in Even Counts](18-mang-cong-don-va-cay-fenwick.md#p1371): tiền tố với trạng thái chẵn lẻ.
+- [1915. Number of Wonderful Substrings](05-toan-va-bit.md#p1915): đếm chuỗi con theo mặt nạ chẵn lẻ.
+
+### Bài liên quan (cùng tag)
+
+- [1208. Get Equal Substrings Within Budget](#p1208) (Prefix Sum, Sliding Window, String)
+- [1871. Jump Game VII](10-quy-hoach-dong.md#p1871) (Prefix Sum, Sliding Window, String)
+- [2024. Maximize the Confusion of an Exam](#p2024) (Prefix Sum, Sliding Window, String)
+- [2947. Count Beautiful Substrings I](04-xu-ly-chuoi.md#p2947) (Enumeration, Prefix Sum, String)
+- [3261. Count Substrings That Satisfy K-Constraint II](#p3261) (Prefix Sum, Sliding Window, String)
+- [3. Longest Substring Without Repeating Characters](#p0003) (Sliding Window, String)
+
+---
+
+## <a id="p3578"></a>3578. Count Partitions With Max-Min Difference at Most K
+
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [Lời giải 4 ngôn ngữ](../../medium/3578-count-partitions-with-max-min-difference-at-most-k/)
+
+### Bài toán hỏi gì
+
+Đếm số cách cắt mảng thành các đoạn liên tiếp khác rỗng sao cho trong mỗi đoạn, hiệu giữa giá trị lớn nhất và nhỏ nhất không vượt quá `k`. Lấy dư 10^9 + 7.
+
+### Cách nghĩ
+
+- **Đếm cách cắt mảng** gợi ý ngay **DP tiền tố**: `dp[i]` = số cách cắt hợp lệ `i` phần tử đầu. Đoạn cuối là `nums[j..i-1]`, nên `dp[i] = Σ dp[j]` với mọi `j` mà đoạn đó hợp lệ.
+- **Ngây thơ:** với mỗi `i` thử mọi `j`, kiểm tra max − min: O(n²) hoặc tệ hơn; n tới 5·10^4 là chậm.
+- **Quan sát 1 — tính đơn điệu:** đoạn hợp lệ thu ngắn lại vẫn hợp lệ. Vậy các `j` hợp lệ tạo thành **một khoảng liên tiếp** `[left, i-1]`. Hơn nữa khi `i` tăng, `left` chỉ tiến về phải. Đây là **cửa sổ trượt**.
+- **Quan sát 2:** max và min của cửa sổ trượt duy trì bằng hai **hàng đợi đơn điệu** (deque giảm cho max, deque tăng cho min), mỗi chỉ số vào ra một lần.
+- **Quan sát 3:** tổng `dp` trên một khoảng → **tổng tiền tố** `pre`, một phép trừ.
+- Ba công cụ quen thuộc ghép lại thành O(n).
+
+### Kiến thức cần có trước
+
+- Hàng đợi đơn điệu cho max/min cửa sổ: [239. Sliding Window Maximum](#p0239).
+- Cửa sổ "max − min ≤ limit": [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438).
+- DP đếm cách cắt chuỗi: [91. Decode Ways](10-quy-hoach-dong.md#p0091).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [9, 4, 1, 3, 7]`, `k = 4`:
+
+```mermaid
+flowchart LR
+    D0["dp[0] = 1"] --> D1["i=1: [9]<br/>left=0, dp[1]=1"]
+    D1 --> D2["i=2: [9,4] hiệu 5 > 4<br/>left=1, dp[2]=dp[1]=1"]
+    D2 --> D3["i=3: [4,1] hiệu 3<br/>left=1, dp[3]=dp[1]+dp[2]=2"]
+    D3 --> D4["i=4: [4,1,3] hiệu 3<br/>left=1, dp[4]=1+1+2=4"]
+    D4 --> D5["i=5: [3,7] hiệu 4<br/>left=3, dp[5]=dp[3]+dp[4]=6"]
+```
+
+Đáp án `dp[5] = 6`. Ở bước `i=5`, cửa sổ `[1,3,7]` có hiệu 6 nên `left` phải tiến tới vị trí của 3.
+
+Một bước xử lý phần tử mới:
+
+```mermaid
+flowchart TD
+    A["Phần tử mới nums[i]"] --> B["Đẩy i vào deque max (bỏ đuôi ≤ nó)<br/>và deque min (bỏ đuôi ≥ nó)"]
+    B --> C{"max - min > k ?"}
+    C -- "Có" --> D["left += 1; bỏ đầu deque nếu chỉ số < left"] --> C
+    C -- "Không" --> E["dp[i+1] = pre[i+1] - pre[left]"]
+    E --> F["pre[i+2] = pre[i+1] + dp[i+1]"]
+```
+
+### Các bước giải
+
+1. `dp[0] = 1`, `pre[1] = 1`.
+2. Với mỗi `i`: cập nhật hai deque với chỉ số `i`.
+3. Khi `max − min > k`, tăng `left` và bỏ phần tử đầu deque nằm ngoài cửa sổ.
+4. `dp[i+1] = (pre[i+1] − pre[left]) mod M`; `pre[i+2] = pre[i+1] + dp[i+1]`.
+5. Trả về `dp[n]`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n), mỗi chỉ số vào/ra mỗi deque một lần.
+- **Bộ nhớ:** O(n).
+
+### Sau bài này bạn nên biết
+
+- "Đếm cách cắt" + "đoạn hợp lệ đóng dưới phép thu ngắn" = DP với **khoảng chuyển trạng thái trượt**; tổng tiền tố làm mỗi bước O(1).
+- Hai deque đơn điệu là công cụ chuẩn cho max/min cửa sổ trượt.
+- Trừ modulo có thể ra âm: cộng thêm `M` trước khi lấy dư (JS, C#).
+
+### Bài nâng cao gợi ý
+
+- [2762. Continuous Subarrays](#p2762): cùng cửa sổ max − min nhưng đếm mảng con thay vì cách cắt.
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): tìm cửa sổ dài nhất, hai deque.
+- [239. Sliding Window Maximum](#p0239): nền tảng hàng đợi đơn điệu.
+
+### Bài liên quan (cùng tag)
+
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Dynamic Programming, Monotonic Queue, Queue, Sliding Window)
+- [1687. Delivering Boxes from Storage to Ports](10-quy-hoach-dong.md#p1687) (Array, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Monotonic Queue, Prefix Sum, Queue, Sliding Window)
+- [2945. Find Maximum Non-decreasing Array Length](07-ngan-xep.md#p2945) (Array, Dynamic Programming, Monotonic Queue, Prefix Sum, Queue)
+- [239. Sliding Window Maximum](#p0239) (Array, Monotonic Queue, Queue, Sliding Window)
+
+---
+
+## <a id="p3589"></a>3589. Count Prime-Gap Balanced Subarrays
+
+**Độ khó:** Trung bình · **Tag:** Array, Math, Queue, Sliding Window, Number Theory, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/3589-count-prime-gap-balanced-subarrays/)
+
+### Bài toán hỏi gì
+
+Đếm số mảng con chứa **ít nhất hai** số nguyên tố, đồng thời hiệu giữa số nguyên tố lớn nhất và nhỏ nhất bên trong không vượt quá `k`.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi mảng con O(n²), mỗi cái kiểm tra thêm O(n) hoặc duy trì tăng dần: tổng O(n²), vẫn chậm với n = 5·10^4.
+- **Cố định đầu phải `r`:** khi kéo đầu trái sang trái, mảng con chỉ **thêm** số nguyên tố, nên hiệu max − min chỉ tăng. Do đó các đầu trái thỏa điều kiện "hiệu ≤ k" tạo thành một đoạn liên tục `[left, r]`, và khi `r` tăng thì `left` không bao giờ lùi: đó là **cửa sổ trượt**.
+- **Lấy max/min nhanh trong cửa sổ:** dùng hai **hàng đợi đơn điệu** chứa chỉ số các số nguyên tố, một giảm dần (max ở đầu), một tăng dần (min ở đầu).
+- **Điều kiện "ít nhất hai số nguyên tố"** là một ràng buộc khác: đầu trái phải nằm ở hoặc trước `second`, vị trí số nguyên tố gần thứ nhì tính từ `r`. Hai ràng buộc cắt nhau thành đoạn `[left, second]`, nên số mảng con tốt kết thúc tại `r` là `second − left + 1` (nếu dương).
+- Kiểm tra nguyên tố nhanh bằng **sàng Eratosthenes** tới `max(nums)`.
+
+### Kiến thức cần có trước
+
+- Sàng Eratosthenes: [204. Count Primes](05-toan-va-bit.md#p0204).
+- Hàng đợi đơn điệu: [239. Sliding Window Maximum](#p0239).
+- Đếm mảng con bằng cách cố định đầu phải và đếm số đầu trái hợp lệ.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [2, 3, 5, 7]`, `k = 3`:
+
+```mermaid
+flowchart LR
+    R0["r=0 (2)<br/>left=0, second=-1<br/>+0"] --> R1["r=1 (3)<br/>max-min=1, second=0<br/>+1"]
+    R1 --> R2["r=2 (5)<br/>max-min=3, second=1<br/>+2"]
+    R2 --> R3["r=3 (7)<br/>7-2>3 → left=1, 7-3>3 → left=2<br/>second=2, +1"]
+    R3 --> S(["Tổng 4"])
+```
+
+Xử lý mỗi phần tử:
+
+```mermaid
+flowchart TD
+    A["Xét nums[r]"] --> P{"Là số nguyên tố?"}
+    P -- "Không" --> C
+    P -- "Có" --> B["second = last, last = r<br/>đẩy r vào hai hàng đợi đơn điệu"]
+    B --> W{"max - min > k ?"}
+    W -- "Có" --> M["left++, bỏ đầu hàng đợi có chỉ số < left"] --> W
+    W -- "Không" --> C{"second ≥ left ?"}
+    C -- "Có" --> D["cộng second - left + 1"]
+    C -- "Không" --> E["cộng 0"]
+```
+
+### Các bước giải
+
+1. Sàng nguyên tố tới `max(nums)`.
+2. Duyệt `r` từ trái sang phải; với số nguyên tố, cập nhật `last`, `second`, hai hàng đợi và thu hẹp `left` khi hiệu vượt `k`.
+3. Cộng `second − left + 1` nếu `second ≥ left`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + M log log M) với `M = max(nums)`: mỗi chỉ số vào/ra hàng đợi tối đa một lần.
+- **Bộ nhớ:** O(n + M) cho sàng và hàng đợi.
+
+### Sau bài này bạn nên biết
+
+- "Đếm mảng con thỏa điều kiện đơn điệu theo đầu trái" = cửa sổ trượt + cộng số đầu trái hợp lệ tại mỗi `r`.
+- Khi có hai ràng buộc (một chặn trái, một chặn phải của đầu trái), giao của chúng cho ngay số lượng.
+- Phần tử không phải số nguyên tố không ảnh hưởng max/min, nhưng vẫn là đầu trái hợp lệ.
+
+### Bài nâng cao gợi ý
+
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438): cùng cặp hàng đợi đơn điệu cho max − min.
+- [2762. Continuous Subarrays](#p2762): đếm mảng con có max − min ≤ 2, mẫu đếm giống hệt.
+- [2444. Count Subarrays With Fixed Bounds](#p2444): đếm mảng con với ràng buộc vị trí gần nhất của các phần tử đặc biệt.
+
+### Bài liên quan (cùng tag)
+
+- [239. Sliding Window Maximum](#p0239) (Array, Monotonic Queue, Queue, Sliding Window)
+- [862. Shortest Subarray with Sum at Least K](#p0862) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1425. Constrained Subsequence Sum](10-quy-hoach-dong.md#p1425) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](#p1438) (Array, Monotonic Queue, Queue, Sliding Window)
+- [1499. Max Value of Equation](#p1499) (Array, Monotonic Queue, Queue, Sliding Window)
+- [2398. Maximum Number of Robots Within Budget](#p2398) (Array, Monotonic Queue, Queue, Sliding Window)

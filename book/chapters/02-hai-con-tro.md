@@ -144,6 +144,9 @@ flowchart TD
 | 3240 | [Minimum Number of Flips to Make Binary Grid Palindromic II](#p3240) | Trung bình | Mirror groups of four, then fix the middle row/column pairs for the count mod 4 |
 | 3302 | [Find the Lexicographically Smallest Valid Sequence](#p3302) | Trung bình | Suffix match table plus greedy with one mismatch |
 | 3316 | [Find Maximum Removals From Source String](#p3316) | Trung bình | Subsequence DP over source with removal counts |
+| 3403 | [Find the Lexicographically Largest String From the Box I](#p3403) | Trung bình | Longest allowed piece from every start, keep the maximum |
+| 3455 | [Shortest Matching Substring](#p3455) | Khó | KMP occurrence lists and two pointers around the middle part |
+| 3584 | [Maximum Product of First and Last Elements of a Subsequence](#p3584) | Trung bình | Prefix min and max at distance m - 1 |
 
 ---
 
@@ -1641,11 +1644,11 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 ### Bài liên quan (cùng tag)
 
 - [2035. Partition Array Into Two Arrays to Minimize Sum Difference](09-quay-lui.md#p2035) (Array, Binary Search, Bit Manipulation, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Bit Manipulation, Two Pointers)
 - [167. Two Sum II - Input Array Is Sorted](#p0167) (Array, Binary Search, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Two Pointers)
 - [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Two Pointers)
-- [457. Circular Array Loop](#p0457) (Array, Floyd's Cycle Finding Algorithm, Two Pointers)
 
 ---
 
@@ -2841,8 +2844,8 @@ flowchart LR
 - [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -3833,8 +3836,8 @@ flowchart TD
 - [2071. Maximum Number of Tasks You Can Assign](08-tim-kiem-nhi-phan.md#p2071) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2234. Maximum Total Beauty of the Gardens](11-tham-lam.md#p2234) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [2576. Find the Maximum Number of Marked Indices](11-tham-lam.md#p2576) (Array, Binary Search, Greedy, Sorting, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Greedy, Sorting, Two Pointers)
 - [349. Intersection of Two Arrays](01-mang-va-bang-bam.md#p0349) (Array, Binary Search, Sorting, Two Pointers)
-- [350. Intersection of Two Arrays II](01-mang-va-bang-bam.md#p0350) (Array, Binary Search, Sorting, Two Pointers)
 
 ---
 
@@ -5759,11 +5762,11 @@ flowchart TD
 ### Bài liên quan (cùng tag)
 
 - [3218. Minimum Cost for Cutting Cake I](10-quy-hoach-dong.md#p3218) (Array, Dynamic Programming, Greedy, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Dynamic Programming, Greedy, Two Pointers)
 - [11. Container With Most Water](#p0011) (Array, Greedy, Two Pointers)
 - [42. Trapping Rain Water](#p0042) (Array, Dynamic Programming, Two Pointers)
 - [45. Jump Game II](11-tham-lam.md#p0045) (Array, Dynamic Programming, Greedy)
 - [55. Jump Game](11-tham-lam.md#p0055) (Array, Dynamic Programming, Greedy)
-- [122. Best Time to Buy and Sell Stock II](11-tham-lam.md#p0122) (Array, Dynamic Programming, Greedy)
 
 ---
 
@@ -7304,9 +7307,9 @@ flowchart LR
 - [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898) (Binary Search, String, Two Pointers)
 - [3006. Find Beautiful Indices in the Given Array I](04-xu-ly-chuoi.md#p3006) (Binary Search, String, Two Pointers)
 - [3008. Find Beautiful Indices in the Given Array II](04-xu-ly-chuoi.md#p3008) (Binary Search, String, Two Pointers)
+- [3455. Shortest Matching Substring](#p3455) (Binary Search, String, Two Pointers)
 - [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
 - [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
-- [125. Valid Palindrome](#p0125) (String, Two Pointers)
 
 ---
 
@@ -8604,3 +8607,252 @@ flowchart LR
 - [522. Longest Uncommon Subsequence II](#p0522) (Array, Hash Table, String, Two Pointers)
 - [691. Stickers to Spell Word](10-quy-hoach-dong.md#p0691) (Array, Dynamic Programming, Hash Table, String)
 - [792. Number of Matching Subsequences](01-mang-va-bang-bam.md#p0792) (Array, Dynamic Programming, Hash Table, String)
+
+---
+
+## <a id="p3403"></a>3403. Find the Lexicographically Largest String From the Box I
+
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-lexicographically-largest-string-from-the-box-i/) · [Lời giải 4 ngôn ngữ](../../medium/3403-find-the-lexicographically-largest-string-from-the-box-i/)
+
+### Bài toán hỏi gì
+
+Một từ được cắt thành đúng `numFriends` mảnh khác rỗng theo mọi cách có thể, và mọi mảnh của mọi cách cắt được bỏ chung vào một hộp. Hãy trả về mảnh lớn nhất theo thứ tự từ điển trong hộp.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê mọi cách cắt. Số cách cắt là tổ hợp `C(n-1, numFriends-1)`, quá lớn.
+- **Đổi góc nhìn:** thay vì hỏi "cách cắt nào", hãy hỏi "**chuỗi con nào có thể là một mảnh?**". Một chuỗi con `word[i..j]` là mảnh được nếu phần còn lại đủ chỗ cho `numFriends - 1` người kia, mỗi người ít nhất 1 ký tự. Điều đó tương đương: độ dài mảnh không quá `n - numFriends + 1`. Mọi chuỗi con đủ ngắn đều cắt được.
+- **Quan sát về thứ tự từ điển:** với cùng điểm bắt đầu `i`, kéo dài chuỗi không bao giờ làm nó nhỏ đi (một chuỗi luôn nhỏ hơn phần mở rộng của chính nó). Vậy ứng viên tốt nhất từ `i` là chuỗi **dài nhất được phép**.
+- Chỉ còn `n` ứng viên, so sánh lấy lớn nhất.
+- **Trường hợp đặc biệt:** `numFriends = 1` thì chỉ có đúng một mảnh là cả từ.
+
+### Kiến thức cần có trước
+
+- So sánh chuỗi theo thứ tự từ điển, đặc biệt quy tắc "tiền tố nhỏ hơn chuỗi dài hơn".
+- Đếm ràng buộc độ dài khi chia chuỗi thành các phần khác rỗng.
+
+### Ý tưởng và sơ đồ
+
+Với `word = "dbca"`, `numFriends = 2`: độ dài tối đa là `4 - 2 + 1 = 3`.
+
+```mermaid
+flowchart LR
+    S["Độ dài tối đa 3"] --> A["i = 0: 'dbc'"]
+    S --> B["i = 1: 'bca'"]
+    S --> C["i = 2: 'ca'"]
+    S --> D["i = 3: 'a'"]
+    A --> M{"Lớn nhất?"}
+    B --> M
+    C --> M
+    D --> M
+    M --> R(["'dbc'"])
+```
+
+Lập luận vì sao chỉ cần chuỗi dài nhất từ mỗi điểm bắt đầu:
+
+```mermaid
+flowchart TD
+    I["Cố định điểm bắt đầu i"] --> P["Các ứng viên: word[i..i], word[i..i+1], ..."]
+    P --> Q["Mỗi chuỗi là tiền tố của chuỗi dài hơn"]
+    Q --> K["Tiền tố luôn nhỏ hơn theo từ điển"]
+    K --> R(["Chọn chuỗi dài nhất được phép"])
+```
+
+### Các bước giải
+
+1. Nếu `numFriends == 1`, trả về `word`.
+2. `longest = n - numFriends + 1`.
+3. Với mỗi `i`, lấy `word[i : i + longest]` (gần cuối thì ngắn hơn), giữ chuỗi lớn nhất.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n · (n - numFriends)): n ứng viên, mỗi lần tạo và so sánh tốn tuyến tính theo độ dài; ổn với n ≤ 5000.
+- **Bộ nhớ:** O(n) cho ứng viên hiện tại.
+
+### Sau bài này bạn nên biết
+
+- Mẫu "**tập hợp mọi mảnh của mọi cách cắt**": thường quy về điều kiện đơn giản về độ dài của một chuỗi con.
+- Trong so sánh từ điển, cố định điểm đầu thì **dài hơn là tốt hơn**; điểm đầu mới là thứ cần thử.
+- Có lời giải O(n): tìm hậu tố lớn nhất theo từ điển (kỹ thuật của bài 1163) rồi cắt ngắn còn `longest` ký tự.
+- Đừng quên trường hợp `numFriends = 1`: khi đó mảnh bắt buộc là cả từ, không phải hậu tố lớn nhất.
+
+### Bài nâng cao gợi ý
+
+- [1163. Last Substring in Lexicographical Order](04-xu-ly-chuoi.md#p1163): tìm hậu tố lớn nhất trong O(n) bằng hai con trỏ, chìa khóa để tối ưu bài này.
+- [3406. Find the Lexicographically Largest String From the Box II](https://leetcode.com/problems/find-the-lexicographically-largest-string-from-the-box-ii/): phiên bản n lớn, bắt buộc dùng ý tưởng hậu tố lớn nhất.
+- [1415. The k-th Lexicographical String of All Happy Strings of Length n](04-xu-ly-chuoi.md#p1415): luyện thêm tư duy về thứ tự từ điển.
+
+### Bài liên quan (cùng tag)
+
+- [2014. Longest Subsequence Repeated k Times](04-xu-ly-chuoi.md#p2014) (Enumeration, String, Two Pointers)
+- [3503. Longest Palindrome After Substring Concatenation I](04-xu-ly-chuoi.md#p3503) (Enumeration, String, Two Pointers)
+- [5. Longest Palindromic Substring](04-xu-ly-chuoi.md#p0005) (String, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, Two Pointers)
+- [125. Valid Palindrome](#p0125) (String, Two Pointers)
+- [151. Reverse Words in a String](#p0151) (String, Two Pointers)
+
+---
+
+## <a id="p3455"></a>3455. Shortest Matching Substring
+
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Binary Search, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-matching-substring/) · [Lời giải 4 ngôn ngữ](../../hard/3455-shortest-matching-substring/)
+
+### Bài toán hỏi gì
+
+Mẫu `p` có đúng hai dấu `*`, mỗi dấu khớp với một dãy ký tự bất kỳ (kể cả rỗng). Tìm độ dài chuỗi con ngắn nhất của `s` khớp với toàn bộ mẫu, hoặc `-1` nếu không có. Chuỗi con rỗng cũng được tính.
+
+### Cách nghĩ
+
+- **Ngây thơ:** thử mọi chuỗi con và kiểm tra khớp, O(n²) chuỗi con, mỗi lần kiểm tra lại tốn thêm. Không khả thi với n = 10⁵.
+- **Tách mẫu:** hai dấu sao chia `p` thành ba mảnh cố định `a * b * c`. Một chuỗi con khớp nghĩa là: có một lần xuất hiện của `a`, sau đó (không chồng lên) một lần xuất hiện của `b`, sau đó một lần xuất hiện của `c`. Độ dài = vị trí kết thúc của `c` trừ vị trí bắt đầu của `a`.
+- **Câu hỏi then chốt:** nếu cố định lần xuất hiện của mảnh **giữa** `b` tại vị trí `j`, nên chọn `a` và `c` nào? Chọn `a` **muộn nhất** kết thúc trước hoặc tại `j`, và `c` **sớm nhất** bắt đầu từ `j + |b|` trở đi. Cả hai lựa chọn độc lập và đều tham lam được.
+- **Vì sao hai con trỏ:** khi `j` tăng, ranh giới cho `a` và cho `c` đều chỉ dịch sang phải. Vậy duyệt danh sách vị trí của `b` theo thứ tự, hai con trỏ trên danh sách vị trí của `a` và `c` chỉ tiến, tổng O(n).
+- **Tìm mọi lần xuất hiện:** dùng KMP (hàm tiền tố trên `mảnh + '#' + s`). Mảnh rỗng xuất hiện ở mọi vị trí `0..n`, giúp xử lý gọn các trường hợp như `"**"`.
+
+### Kiến thức cần có trước
+
+- Thuật toán KMP / hàm tiền tố: [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028).
+- Kỹ thuật hai con trỏ trên hai danh sách đã sắp xếp.
+- Cách hiểu dấu `*` trong khớp mẫu: [44. Wildcard Matching](10-quy-hoach-dong.md#p0044).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "abaacbaecebce"`, `p = "ba*c*ce"`: `a = "ba"`, `b = "c"`, `c = "ce"`.
+
+```mermaid
+flowchart LR
+    A["Vị trí của 'ba': 1, 5"] --> J["Xét 'c' tại j = 4<br/>'ba' muộn nhất kết thúc trước 4: vị trí 1<br/>'ce' sớm nhất từ 5: vị trí 8"]
+    J --> L1["Độ dài = 8 + 2 - 1 = 9"]
+    A --> J2["Xét 'c' tại j = 8<br/>'ba' muộn nhất: vị trí 5<br/>'ce' sớm nhất từ 9: vị trí 11"]
+    J2 --> L2["Độ dài = 11 + 2 - 5 = 8"]
+    L1 --> R(["Lấy min: 8"])
+    L2 --> R
+```
+
+Với mỗi vị trí `j` của mảnh giữa:
+
+```mermaid
+flowchart TD
+    S["Lấy j tiếp theo trong danh sách B"] --> PA["Tiến con trỏ A khi A[ia+1] + |a| <= j"]
+    PA --> PC["Tiến con trỏ C khi C[ic] < j + |b|"]
+    PC --> Q{"Có cả a và c hợp lệ?"}
+    Q -- "Có" --> U["best = min(best, C[ic] + |c| - A[ia])"]
+    Q -- "Không" --> S
+    U --> S
+```
+
+### Các bước giải
+
+1. Tách `p` theo dấu `*` thành `a`, `b`, `c`.
+2. Tìm danh sách vị trí bắt đầu `A`, `B`, `C` của từng mảnh trong `s` bằng KMP (mảnh rỗng: mọi vị trí `0..n`).
+3. Duyệt `j` trong `B`, cập nhật hai con trỏ như sơ đồ.
+4. Nếu cả hai tồn tại, cập nhật đáp án bằng `C[ic] + |c| - A[ia]`.
+5. Trả về đáp án nhỏ nhất hoặc `-1`.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + m): ba lượt KMP và một lượt hai con trỏ.
+- **Bộ nhớ:** O(n + m) cho mảng tiền tố và danh sách vị trí.
+
+### Sau bài này bạn nên biết
+
+- Mẫu có **số dấu sao cố định** thì tách thành mảnh cố định; mỗi mảnh là bài tìm chuỗi con thông thường.
+- Cố định phần **giữa** rồi chọn tham lam hai bên là cách biến bài ba thành phần thành một lượt quét.
+- Coi chuỗi rỗng "xuất hiện ở mọi vị trí" giúp không phải viết nhánh riêng.
+- Cẩn thận điều kiện không chồng lấn: `a` phải kết thúc **trước hoặc tại** `j`, `c` bắt đầu **từ** `j + |b|`.
+
+### Bài nâng cao gợi ý
+
+- [44. Wildcard Matching](10-quy-hoach-dong.md#p0044): khớp mẫu với số dấu sao tùy ý, cần quy hoạch động hoặc tham lam quay lui.
+- [10. Regular Expression Matching](10-quy-hoach-dong.md#p0010): khớp biểu thức chính quy với `.` và `*`.
+- [1392. Longest Happy Prefix](04-xu-ly-chuoi.md#p1392): luyện hàm tiền tố KMP.
+- [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214): ứng dụng khéo của KMP trên chuỗi ghép.
+
+### Bài liên quan (cùng tag)
+
+- [3006. Find Beautiful Indices in the Given Array I](04-xu-ly-chuoi.md#p3006) (Binary Search, String, String Matching, Two Pointers)
+- [3008. Find Beautiful Indices in the Given Array II](04-xu-ly-chuoi.md#p3008) (Binary Search, String, String Matching, Two Pointers)
+- [28. Find the Index of the First Occurrence in a String](04-xu-ly-chuoi.md#p0028) (String, String Matching, Two Pointers)
+- [1023. Camelcase Matching](#p1023) (String, String Matching, Two Pointers)
+- [1455. Check If a Word Occurs As a Prefix of Any Word in a Sentence](04-xu-ly-chuoi.md#p1455) (String, String Matching, Two Pointers)
+- [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898) (Binary Search, String, Two Pointers)
+
+---
+
+## <a id="p3584"></a>3584. Maximum Product of First and Last Elements of a Subsequence
+
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/3584-maximum-product-of-first-and-last-elements-of-a-subsequence/)
+
+### Bài toán hỏi gì
+
+Trong mọi dãy con độ dài `m` của mảng, tìm tích lớn nhất của phần tử đầu và phần tử cuối dãy con.
+
+### Cách nghĩ
+
+- **Ngây thơ:** liệt kê dãy con độ dài `m` là tổ hợp khổng lồ; ngay cả thử mọi cặp đầu/cuối cũng O(n²).
+- **Câu hỏi then chốt:** phần giữa của dãy con có ảnh hưởng gì không? Không — tích chỉ phụ thuộc hai đầu. Hai chỉ số `i ≤ j` làm đầu và cuối được khi và chỉ khi giữa chúng có đủ chỗ cho `m − 2` phần tử, tức `j − i ≥ m − 1`. (Khi `m = 1`, đầu và cuối là cùng một phần tử, `i = j`.)
+- Bài toán thành: max `nums[i] × nums[j]` với `i ≤ j − (m − 1)`.
+- **Cố định `j`**, phần tử `i` tốt nhất là gì? Vì có số âm, không chỉ là số lớn nhất: nếu `nums[j]` dương thì cần `nums[i]` lớn nhất, nếu âm thì cần `nums[i]` nhỏ nhất. Đơn giản nhất: thử cả **max và min** của tiền tố cho phép.
+- Khi `j` tiến lên, tiền tố cho phép `nums[0..j−m+1]` thêm đúng một phần tử, nên max/min cập nhật O(1).
+
+### Kiến thức cần có trước
+
+- Max/min tiền tố duy trì khi quét.
+- Xử lý tích với số âm: [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152).
+- Mẫu "cặp chỉ số cách nhau ít nhất d": [2905. Find Indices With Index and Value Difference II](#p2905).
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `nums = [1, 3, -5, 5, 6, -4]`, `m = 3` (cần `j − i ≥ 2`):
+
+```mermaid
+flowchart LR
+    A["j=2 (-5): i ∈ {0}<br/>lo=hi=1 → -5"] --> B["j=3 (5): i ∈ {0,1}<br/>lo=1, hi=3 → 15"]
+    B --> C["j=4 (6): i ∈ {0..2}<br/>lo=-5, hi=3 → 18"]
+    C --> D["j=5 (-4): i ∈ {0..3}<br/>lo=-5, hi=5 → 20"]
+    D --> R(["Đáp án 20"])
+```
+
+Ở bước cuối, `-4 × -5 = 20` mới là tốt nhất — nhờ thử cả min.
+
+```mermaid
+flowchart TD
+    S["j từ m-1 tới n-1"] --> U["i = j - m + 1<br/>lo = min(lo, nums[i]), hi = max(hi, nums[i])"]
+    U --> C["ứng viên = max(nums[j] × lo, nums[j] × hi)"]
+    C --> B["cập nhật đáp án"]
+    B --> S
+```
+
+### Các bước giải
+
+1. Khởi tạo `lo = hi = nums[0]`.
+2. Với `j` từ `m − 1` tới `n − 1`: đưa `nums[j − m + 1]` vào `lo`, `hi`.
+3. Cập nhật đáp án bằng `nums[j] × lo` và `nums[j] × hi`.
+4. Trả về đáp án (số nguyên 64 bit vì tích tới 10^10).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n).
+- **Bộ nhớ:** O(1).
+
+### Sau bài này bạn nên biết
+
+- "Dãy con" nhiều khi chỉ phụ thuộc vài phần tử; hãy hỏi phần nào thật sự ảnh hưởng đáp án.
+- Ràng buộc khoảng cách `j − i ≥ d` → cố định `j`, duy trì thống kê của tiền tố `nums[0..j−d]`.
+- Với tích, luôn giữ **cả max và min** vì số âm nhân số âm thành dương.
+- Tràn số: tích hai số 10^5 cần 64 bit trong C#.
+
+### Bài nâng cao gợi ý
+
+- [2905. Find Indices With Index and Value Difference II](#p2905): cùng mẫu khoảng cách tối thiểu, giữ max/min tiền tố.
+- [2016. Maximum Difference Between Increasing Elements](11-tham-lam.md#p2016): cặp `i < j` tối ưu bằng min tiền tố.
+- [152. Maximum Product Subarray](10-quy-hoach-dong.md#p0152): giữ cả max và min vì dấu âm.
+
+### Bài liên quan (cùng tag)
+
+- [11. Container With Most Water](#p0011) (Array, Two Pointers)
+- [15. 3Sum](#p0015) (Array, Two Pointers)
+- [16. 3Sum Closest](#p0016) (Array, Two Pointers)
+- [18. 4Sum](#p0018) (Array, Two Pointers)
+- [26. Remove Duplicates from Sorted Array](#p0026) (Array, Two Pointers)
+- [27. Remove Element](#p0027) (Array, Two Pointers)

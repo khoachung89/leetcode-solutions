@@ -96,6 +96,7 @@ flowchart TD
 | 2767 | [Partition String Into Minimum Beautiful Substrings](#p2767) | Trung bình | DP over cut positions with a set of powers |
 | 2850 | [Minimum Moves to Spread Stones Over Grid](#p2850) | Trung bình | Backtracking assignment of surplus stones to empty cells |
 | 3211 | [Generate Binary Strings Without Adjacent Zeros](#p3211) | Trung bình | Backtracking that never places two zeros in a row |
+| 3483 | [Unique 3-Digit Even Numbers](#p3483) | Dễ | Enumerate candidates against digit counts |
 
 ---
 
@@ -3864,11 +3865,11 @@ flowchart LR
 ### Bài liên quan (cùng tag)
 
 - [1755. Closest Subsequence Sum](10-quy-hoach-dong.md#p1755) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle, Sorting, Two Pointers)
+- [3534. Path Existence Queries in a Graph II](08-tim-kiem-nhi-phan.md#p3534) (Array, Binary Search, Bit Manipulation, Dynamic Programming, Sorting, Two Pointers)
 - [805. Split Array With Same Average](05-toan-va-bit.md#p0805) (Array, Bit Manipulation, Bitmask, Dynamic Programming, Meet in the Middle)
 - [2713. Maximum Strictly Increasing Cells in a Matrix](14-do-thi-bfs-dfs.md#p2713) (Array, Binary Search, Dynamic Programming, Ordered Set, Sorting)
 - [3186. Maximum Total Damage With Spell Casting](02-hai-con-tro.md#p3186) (Array, Binary Search, Dynamic Programming, Sorting, Two Pointers)
 - [268. Missing Number](01-mang-va-bang-bam.md#p0268) (Array, Binary Search, Bit Manipulation, Sorting)
-- [287. Find the Duplicate Number](02-hai-con-tro.md#p0287) (Array, Binary Search, Bit Manipulation, Two Pointers)
 
 ---
 
@@ -4657,3 +4658,82 @@ flowchart LR
 - [1239. Maximum Length of a Concatenated String with Unique Characters](#p1239) (Backtracking, Bit Manipulation, String)
 - [1255. Maximum Score Words Formed by Letters](#p1255) (Backtracking, Bit Manipulation, String)
 - [2002. Maximum Product of the Length of Two Palindromic Subsequences](04-xu-ly-chuoi.md#p2002) (Backtracking, Bit Manipulation, String)
+
+---
+
+## <a id="p3483"></a>3483. Unique 3-Digit Even Numbers
+
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Recursion, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-3-digit-even-numbers/) · [Lời giải 4 ngôn ngữ](../../easy/3483-unique-3-digit-even-numbers/)
+
+### Bài toán hỏi gì
+
+Cho một mảng chữ số, mỗi chữ số (theo vị trí) dùng tối đa một lần. Đếm xem có bao nhiêu số chẵn **khác nhau** gồm ba chữ số (không bắt đầu bằng 0) có thể ghép được.
+
+### Cách nghĩ
+
+- **Hướng 1 (sinh):** sinh mọi hoán vị ba chữ số từ mảng, lọc số hợp lệ, cho vào tập hợp để bỏ trùng. Được, nhưng phải xử lý trùng lặp cẩn thận (chữ số lặp sinh ra cùng một số nhiều lần).
+- **Hướng 2 (kiểm tra ứng viên):** đảo chiều suy nghĩ. Không gian đáp án rất nhỏ: chỉ có **450** số chẵn từ 100 tới 998. Với mỗi ứng viên, hỏi: "mảng có đủ chữ số để ghép nó không?". Câu trả lời chỉ cần so sánh bảng đếm chữ số.
+- Hướng 2 tự động loại trùng (mỗi ứng viên chỉ đếm một lần) và tự động xử lý chữ số lặp (`[0, 2, 2]` ghép được `220` vì có hai chữ số 2, `202` cũng vậy).
+- Bài học chung: khi **tập đáp án nhỏ và dễ liệt kê**, liệt kê đáp án rồi kiểm tra thường đơn giản và ít lỗi hơn sinh từ dữ liệu vào.
+
+### Kiến thức cần có trước
+
+- Đếm tần suất bằng mảng 10 phần tử.
+- Tách chữ số: hàng trăm `num // 100`, hàng chục `num // 10 % 10`, hàng đơn vị `num % 10`.
+- Hoán vị có phần tử lặp ([47. Permutations II](#p0047)) nếu muốn đi theo hướng sinh.
+
+### Ý tưởng và sơ đồ
+
+So sánh hai hướng:
+
+```mermaid
+flowchart TD
+    P["Đếm số chẵn 3 chữ số ghép được"] --> G["Hướng sinh:<br/>hoán vị 3 chữ số + tập hợp bỏ trùng"]
+    P --> C["Hướng kiểm tra:<br/>duyệt 450 ứng viên"]
+    C --> Q{"Mọi chữ số của ứng viên<br/>đều đủ trong mảng?"}
+    Q -- "Có" --> Y["Đếm +1"]
+    Q -- "Không" --> N["Bỏ qua"]
+```
+
+Ví dụ `digits = [0, 2, 2]`, bảng đếm `{0: 1, 2: 2}`:
+
+```mermaid
+flowchart LR
+    A["200: cần 0 hai lần<br/>chỉ có 1 → loại"] --> B["202: cần 2 hai lần, 0 một lần<br/>đủ → đếm"]
+    B --> C2["220: đủ → đếm"]
+    C2 --> D["222: cần 2 ba lần → loại"]
+    D --> R(["Kết quả: 2"])
+```
+
+### Các bước giải
+
+1. Đếm số lần xuất hiện của mỗi chữ số trong mảng.
+2. Với mỗi số chẵn `num` từ 100 tới 998 (bước 2), đếm chữ số của `num`.
+3. Nếu mọi chữ số cần dùng đều không vượt quá số lượng sẵn có, tăng biến đếm.
+4. Trả về biến đếm.
+
+### Độ phức tạp
+
+- **Thời gian:** O(n + 450·10), tuyến tính theo kích thước đầu vào.
+- **Bộ nhớ:** O(1), chỉ hai mảng 10 phần tử.
+
+### Sau bài này bạn nên biết
+
+- Khi không gian đáp án nhỏ, **liệt kê đáp án và kiểm tra** thay vì sinh từ dữ liệu.
+- So sánh hai bảng đếm là cách chuẩn để hỏi "có đủ nguyên liệu không".
+- Ràng buộc "không có số 0 đứng đầu" được xử lý miễn phí khi bắt đầu từ 100.
+
+### Bài nâng cao gợi ý
+
+- [2094. Finding 3-Digit Even Numbers](01-mang-va-bang-bam.md#p2094): cùng ý tưởng nhưng trả về danh sách số đã sắp xếp.
+- [47. Permutations II](#p0047): sinh hoán vị có phần tử lặp, hướng tiếp cận còn lại.
+- [1291. Sequential Digits](05-toan-va-bit.md#p1291): một bài khác dùng kỹ thuật liệt kê đáp án trong không gian nhỏ.
+
+### Bài liên quan (cùng tag)
+
+- [2094. Finding 3-Digit Even Numbers](01-mang-va-bang-bam.md#p2094) (Array, Enumeration, Hash Table, Recursion)
+- [1995. Count Special Quadruplets](01-mang-va-bang-bam.md#p1995) (Array, Enumeration, Hash Table)
+- [2025. Maximum Number of Ways to Partition an Array](18-mang-cong-don-va-cay-fenwick.md#p2025) (Array, Enumeration, Hash Table)
+- [2122. Recover the Original Array](01-mang-va-bang-bam.md#p2122) (Array, Enumeration, Hash Table)
+- [2249. Count Lattice Points Inside a Circle](05-toan-va-bit.md#p2249) (Array, Enumeration, Hash Table)
+- [2261. K Divisible Elements Subarrays](16-cay-tien-to-trie.md#p2261) (Array, Enumeration, Hash Table)

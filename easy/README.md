@@ -1,6 +1,6 @@
 # Easy problems
 
-633 solved. Back to the [main index](../README.md).
+663 solved. Back to the [main index](../README.md).
 
 | # | Title | Difficulty | Tags | Technique |
 |---:|---|---|---|---|
@@ -637,3 +637,33 @@
 | 3386 | [Button with Longest Push Time](3386-button-with-longest-push-time/solution.md) | Easy | Array | Single pass over consecutive time differences |
 | 3392 | [Count Subarrays of Length Three With a Condition](3392-count-subarrays-of-length-three-with-a-condition/solution.md) | Easy | Array | Sliding window of size three |
 | 3396 | [Minimum Number of Operations to Make Elements in Array Distinct](3396-minimum-number-of-operations-to-make-elements-in-array-distinct/solution.md) | Easy | Array, Hash Table | Scan from the right for the last duplicate |
+| 3402 | [Minimum Operations to Make Columns Strictly Increasing](3402-minimum-operations-to-make-columns-strictly-increasing/solution.md) | Easy | Array, Greedy, Matrix | Greedy: raise each cell to just above the one above it |
+| 3407 | [Substring Matching Pattern](3407-substring-matching-pattern/solution.md) | Easy | String, String Matching | Greedy: earliest match of the left part, then search the right part after it |
+| 3411 | [Maximum Subarray With Equal Products](3411-maximum-subarray-with-equal-products/solution.md) | Easy | Array, Math, Sliding Window, Enumeration, Number Theory | Enumerate subarrays with running gcd, lcm and product, stop when the product is too big |
+| 3417 | [Zigzag Grid Traversal With Skip](3417-zigzag-grid-traversal-with-skip/solution.md) | Easy | Array, Matrix, Simulation | Simulate the snake order with one global take/skip flag |
+| 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](3423-maximum-difference-between-adjacent-elements-in-a-circular-array/solution.md) | Easy | Array | Single pass with wrap-around index |
+| 3427 | [Sum of Variable Length Subarrays](3427-sum-of-variable-length-subarrays/solution.md) | Easy | Array, Prefix Sum | Prefix sums |
+| 3432 | [Count Partitions with Even Sum Difference](3432-count-partitions-with-even-sum-difference/solution.md) | Easy | Array, Math, Prefix Sum | Parity of the total sum |
+| 3438 | [Find Valid Pair of Adjacent Digits in String](3438-find-valid-pair-of-adjacent-digits-in-string/solution.md) | Easy | Hash Table, String, Counting | Frequency count, then scan adjacent pairs |
+| 3442 | [Maximum Difference Between Even and Odd Frequency I](3442-maximum-difference-between-even-and-odd-frequency-i/solution.md) | Easy | Hash Table, String, Counting | Frequency count |
+| 3452 | [Sum of Good Numbers](3452-sum-of-good-numbers/solution.md) | Easy | Array | Direct scan |
+| 3456 | [Find Special Substring of Length K](3456-find-special-substring-of-length-k/solution.md) | Easy | String | Scan maximal runs |
+| 3461 | [Check If Digits Are Equal in String After Operations I](3461-check-if-digits-are-equal-in-string-after-operations-i/solution.md) | Easy | Math, String, Simulation, Combinatorics, Number Theory | Simulation |
+| 3467 | [Transform Array by Parity](3467-transform-array-by-parity/solution.md) | Easy | Array, Sorting, Counting | Count the evens |
+| 3471 | [Find the Largest Almost Missing Integer](3471-find-the-largest-almost-missing-integer/solution.md) | Easy | Array, Hash Table | Case analysis on k with counting |
+| 3477 | [Fruits Into Baskets II](3477-fruits-into-baskets-ii/solution.md) | Easy | Array, Binary Search, Segment Tree, Simulation, Ordered Set | Simulation with a used-basket scan |
+| 3483 | [Unique 3-Digit Even Numbers](3483-unique-3-digit-even-numbers/solution.md) | Easy | Array, Hash Table, Recursion, Enumeration | Enumerate candidates against digit counts |
+| 3487 | [Maximum Unique Subarray Sum After Deletion](3487-maximum-unique-subarray-sum-after-deletion/solution.md) | Easy | Array, Hash Table, Greedy | Greedy sum of distinct positives |
+| 3492 | [Maximum Containers on a Ship](3492-maximum-containers-on-a-ship/solution.md) | Easy | Math | Minimum of two limits |
+| 3498 | [Reverse Degree of a String](3498-reverse-degree-of-a-string/solution.md) | Easy | String, Simulation | Single pass with weighted sum |
+| 3502 | [Minimum Cost to Reach Every Position](3502-minimum-cost-to-reach-every-position/solution.md) | Easy | Array | Running prefix minimum |
+| 3507 | [Minimum Pair Removal to Sort Array I](3507-minimum-pair-removal-to-sort-array-i/solution.md) | Easy | Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set | Direct simulation |
+| 3512 | [Minimum Operations to Make Array Sum Divisible by K](3512-minimum-operations-to-make-array-sum-divisible-by-k/solution.md) | Easy | Array, Math | Remainder of the sum |
+| 3516 | [Find Closest Person](3516-find-closest-person/solution.md) | Easy | Math | Compare absolute distances |
+| 3536 | [Maximum Product of Two Digits](3536-maximum-product-of-two-digits/solution.md) | Easy | Math, Sorting | Track the two largest digits |
+| 3541 | [Find Most Frequent Vowel and Consonant](3541-find-most-frequent-vowel-and-consonant/solution.md) | Easy | Hash Table, String, Counting | Letter counting |
+| 3545 | [Minimum Deletions for At Most K Distinct Characters](3545-minimum-deletions-for-at-most-k-distinct-characters/solution.md) | Easy | Hash Table, String, Greedy, Sorting, Counting | Greedy: delete the rarest letters |
+| 3550 | [Smallest Index With Digit Sum Equal to Index](3550-smallest-index-with-digit-sum-equal-to-index/solution.md) | Easy | Array, Math | Digit sum scan |
+| 3560 | [Find Minimum Log Transportation Cost](3560-find-minimum-log-transportation-cost/solution.md) | Easy | Math | Case analysis: cut the long log into k and the rest |
+| 3582 | [Generate Tag for Video Caption](3582-generate-tag-for-video-caption/solution.md) | Easy | String, Simulation | String building and filtering |
+| 3591 | [Check if Any Element Has Prime Frequency](3591-check-if-any-element-has-prime-frequency/solution.md) | Easy | Array, Hash Table, Math, Counting, Number Theory | Frequency count plus trial-division primality |

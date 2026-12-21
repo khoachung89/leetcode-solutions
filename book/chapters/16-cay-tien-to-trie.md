@@ -60,6 +60,8 @@ flowchart TD
 | 3042 | [Count Prefix and Suffix Pairs I](#p3042) | Dễ | Check every pair |
 | 3045 | [Count Prefix and Suffix Pairs II](#p3045) | Khó | Trie over (prefix char, suffix char) pairs |
 | 3093 | [Longest Common Suffix Queries](#p3093) | Khó | Trie of reversed words storing the best index per node |
+| 3485 | [Longest Common Prefix of K Strings After Removal](#p3485) | Khó | Trie with prefix counts per depth |
+| 3597 | [Partition String](#p3597) | Trung bình | Trie walk, cut when a new node is created |
 
 ---
 
@@ -2110,9 +2112,9 @@ flowchart TD
 - [3045. Count Prefix and Suffix Pairs II](#p3045) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
 - [3291. Minimum Number of Valid Strings to Form Target I](04-xu-ly-chuoi.md#p3291) (Array, Hash Function, Rolling Hash, String, String Matching, Trie)
 - [3292. Minimum Number of Valid Strings to Form Target II](04-xu-ly-chuoi.md#p3292) (Array, Hash Function, Rolling Hash, String, String Matching)
+- [3529. Count Cells in Overlapping Horizontal and Vertical Substrings](04-xu-ly-chuoi.md#p3529) (Array, Hash Function, Rolling Hash, String, String Matching)
 - [214. Shortest Palindrome](04-xu-ly-chuoi.md#p0214) (Hash Function, Rolling Hash, String, String Matching)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, Hash Function, String, Trie)
-- [1023. Camelcase Matching](02-hai-con-tro.md#p1023) (Array, String, String Matching, Trie)
 
 ---
 
@@ -2280,3 +2282,162 @@ flowchart TD
 - [212. Word Search II](#p0212) (Array, String, Trie)
 - [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
 - [472. Concatenated Words](#p0472) (Array, String, Trie)
+
+---
+
+## <a id="p3485"></a>3485. Longest Common Prefix of K Strings After Removal
+
+**Độ khó:** Khó · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-prefix-of-k-strings-after-removal/) · [Lời giải 4 ngôn ngữ](../../hard/3485-longest-common-prefix-of-k-strings-after-removal/)
+
+### Bài toán hỏi gì
+
+Cho danh sách từ và số `k`. Với mỗi từ, hãy tạm bỏ nó ra khỏi danh sách rồi tìm độ dài tiền tố chung dài nhất mà **ít nhất `k` từ còn lại** cùng có (bằng 0 nếu còn ít hơn `k` từ hoặc không có tiền tố chung). Trả về kết quả cho từng từ.
+
+### Cách nghĩ
+
+- **Ngây thơ:** với mỗi từ bị bỏ, dựng lại cấu trúc cho `n-1` từ còn lại và tìm đáp án: O(n·S) với `S` là tổng độ dài, quá chậm.
+- **Bước 1, bài không bỏ từ:** "tiền tố độ dài `L` được ít nhất `k` từ chia sẻ" tương đương "trong trie có một nút ở độ sâu `L` với bộ đếm `≥ k`" (bộ đếm = số từ đi qua nút). Gọi `strong[L]` là số nút như vậy ở độ sâu `L`.
+- **Bước 2, bỏ một từ `w` thay đổi gì?** Chỉ các nút **trên đường đi của `w`** bị giảm bộ đếm đi 1; mọi nút khác giữ nguyên. Ở độ sâu `L`, nút trên đường đi của `w` chỉ "mất tư cách" nếu bộ đếm của nó đúng bằng `k`. Vậy độ sâu `L` còn dùng được khi `strong[L] - [count == k] > 0`.
+- **Bước 3, tránh duyệt mọi độ sâu cho mọi từ:** gọi `best` là độ sâu lớn nhất có nút mạnh. Nếu `best` sâu hơn độ dài của `w`, đường đi của `w` không chạm tới tầng đó, đáp án là `best` ngay. Ngược lại chỉ cần đi dọc đường của `w`, tốn `len(w)`.
+- **Tính đơn điệu:** tổ tiên của một nút mạnh cũng mạnh, nên các độ sâu dùng được tạo thành một tiền tố liên tục; gặp độ sâu đầu tiên không dùng được là dừng.
+
+### Kiến thức cần có trước
+
+- Trie (cây tiền tố) và bộ đếm số từ đi qua mỗi nút (xem [208. Implement Trie (Prefix Tree)](#p0208)).
+- Tiền tố chung dài nhất cơ bản: [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014).
+- Tư duy "bỏ một phần tử chỉ ảnh hưởng cục bộ".
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `words = ["jump", "run", "run", "jump", "run"]`, `k = 2`. Trie với bộ đếm:
+
+```mermaid
+flowchart TD
+    R["gốc"] --> J["j: 2"] --> U["ju: 2"] --> M["jum: 2"] --> P["jump: 2"]
+    R --> RR["r: 3"] --> RU["ru: 3"] --> RN["run: 3"]
+```
+
+`strong[1] = 2`, `strong[2] = 2`, `strong[3] = 2`, `strong[4] = 1` (chỉ `jump`), nên `best = 4`.
+
+- Bỏ một từ `run` (độ dài 3 < `best`): nhánh `jump` không bị chạm, đáp án 4.
+- Bỏ một từ `jump`: ở độ sâu 4 nút `jump` có bộ đếm đúng bằng `k` nên mất tư cách, `strong[4] - 1 = 0`; độ sâu 3 vẫn còn nút `run` mạnh, đáp án 3.
+
+```mermaid
+flowchart TD
+    W["Từ w bị bỏ"] --> Q{"best > len(w)?"}
+    Q -- "Có" --> A(["Đáp án = best"])
+    Q -- "Không" --> L["Đi dọc w, L = 1, 2, ..."]
+    L --> C{"strong[L] - [count(nút) == k] > 0?"}
+    C -- "Có" --> K["res = L, đi tiếp"] --> L
+    C -- "Không" --> S(["Dừng, đáp án = res"])
+```
+
+### Các bước giải
+
+1. Chèn mọi từ vào trie, tăng bộ đếm ở mỗi nút đi qua, ghi lại độ sâu của nút.
+2. Tính `strong[L]` = số nút ở độ sâu `L` có bộ đếm `≥ k`; tìm `best`.
+3. Với mỗi từ `w`: nếu `best > len(w)` thì đáp án là `best`.
+4. Ngược lại đi dọc đường của `w`, giữ độ sâu cuối cùng thỏa `strong[L] - [count == k] > 0`, dừng ở độ sâu đầu tiên không thỏa.
+
+### Độ phức tạp
+
+- **Thời gian:** O(S): dựng trie và mỗi từ đi lại đường của chính nó một lần.
+- **Bộ nhớ:** O(S) cho trie.
+
+### Sau bài này bạn nên biết
+
+- Câu hỏi "bỏ từng phần tử rồi trả lời" thường giải được bằng cách tính đáp án toàn cục rồi **hiệu chỉnh cục bộ** cho phần bị ảnh hưởng.
+- Trie với bộ đếm biến "bao nhiêu từ có chung tiền tố này" thành một phép tra cứu.
+- Tính đơn điệu theo độ sâu (tổ tiên của nút mạnh cũng mạnh) cho phép dừng sớm.
+- Trường hợp `k = n`: sau khi bỏ chỉ còn `n-1` từ, công thức tự cho 0, không cần xử lý riêng.
+
+### Bài nâng cao gợi ý
+
+- [2416. Sum of Prefix Scores of Strings](#p2416): trie với bộ đếm, cộng dồn trên đường đi của mỗi từ.
+- [3043. Find the Length of the Longest Common Prefix](01-mang-va-bang-bam.md#p3043): tiền tố chung dài nhất giữa hai tập số, dùng trie.
+- [3093. Longest Common Suffix Queries](#p3093): trie trên chuỗi đảo ngược với thông tin phụ ở mỗi nút.
+
+### Bài liên quan (cùng tag)
+
+- [14. Longest Common Prefix](01-mang-va-bang-bam.md#p0014) (Array, String, Trie)
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Array, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Array, String, Trie)
+- [212. Word Search II](#p0212) (Array, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Array, String, Trie)
+- [472. Concatenated Words](#p0472) (Array, String, Trie)
+
+---
+
+## <a id="p3597"></a>3597. Partition String
+
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Trie, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-string/) · [Lời giải 4 ngôn ngữ](../../medium/3597-partition-string/)
+
+### Bài toán hỏi gì
+
+Cắt một chuỗi từ trái sang phải: mỗi đoạn được kéo dài từng ký tự cho tới khi nó **khác** mọi đoạn đã cắt trước đó thì đóng đoạn lại. Phần dư cuối chuỗi nếu trùng một đoạn cũ thì bỏ. Trả về các đoạn theo thứ tự.
+
+### Cách nghĩ
+
+- **Mô phỏng thẳng:** giữ một tập băm các chuỗi đã gặp; kéo dài đoạn hiện tại và kiểm tra trong tập. Đúng, nhưng mỗi lần kiểm tra phải băm lại cả đoạn đang lớn dần.
+- **Quan sát:** đoạn hiện tại chỉ thay đổi bằng cách **thêm một ký tự vào cuối**. Câu hỏi "đoạn này đã gặp chưa?" khi đoạn lớn dần từng ký tự chính là đi xuống từng bước trong một **trie** chứa các đoạn đã cắt.
+- Đi xuống trie theo ký tự: nếu nút con tồn tại, đoạn hiện tại là đoạn cũ (hoặc tiền tố của một đoạn cũ, mà tiền tố của đoạn cũ thì cũng là đoạn cũ vì mọi đoạn được tạo ra đúng khi nó vừa mới). Nếu nút con **không** tồn tại, đoạn mới: tạo đúng một nút (ghi nhận đoạn), xuất đoạn và quay về gốc.
+- Mỗi ký tự chỉ tốn O(1), tổng O(n).
+
+### Kiến thức cần có trước
+
+- Cấu trúc trie: [208. Implement Trie (Prefix Tree)](#p0208).
+- Tập băm và chi phí băm chuỗi.
+
+### Ý tưởng và sơ đồ
+
+Ví dụ `s = "abbccccd"`:
+
+```mermaid
+flowchart LR
+    S1["a: mới"] --> S2["b: mới"] --> S3["b: cũ, bc: mới"] --> S4["c: mới"] --> S5["c: cũ, cc: mới"] --> S6["d: mới"]
+    S6 --> R(["a, b, bc, c, cc, d"])
+```
+
+Trie sau khi xử lý xong (mỗi nút ứng với một đoạn đã cắt):
+
+```mermaid
+flowchart TD
+    Root(["gốc"]) --> A["a"]
+    Root --> B["b"]
+    B --> BC["bc"]
+    Root --> C["c"]
+    C --> CC["cc"]
+    Root --> D["d"]
+```
+
+### Các bước giải
+
+1. Bắt đầu ở gốc trie, `start = 0`.
+2. Với ký tự thứ `i`: nếu có con tương ứng thì đi xuống; nếu không thì tạo con, xuất `s[start..i]`, đặt `start = i + 1`, quay về gốc.
+3. Trả về danh sách các đoạn (phần dư cuối, nếu có, đã là đoạn cũ nên bị bỏ).
+
+### Độ phức tạp
+
+- **Thời gian:** O(n) bước trên trie, cộng thời gian tạo các chuỗi kết quả.
+- **Bộ nhớ:** O(n) nút trie.
+
+### Sau bài này bạn nên biết
+
+- Khi một chuỗi lớn dần từng ký tự và cần hỏi "đã gặp chưa", trie thay cho tập băm, tránh băm lại.
+- Trong bài này, tiền tố của mọi đoạn cũ cũng là một đoạn cũ, nên "có nút trong trie" đồng nghĩa với "đã gặp".
+- Đọc kỹ quy tắc phần dư cuối chuỗi: nó bị bỏ, không thêm vào kết quả.
+
+### Bài nâng cao gợi ý
+
+- [2405. Optimal Partition of String](11-tham-lam.md#p2405): chia chuỗi tham lam với điều kiện khác (không lặp ký tự).
+- [208. Implement Trie (Prefix Tree)](#p0208): luyện chắc cấu trúc trie.
+- [763. Partition Labels](11-tham-lam.md#p0763): một kiểu chia chuỗi tham lam theo vị trí xuất hiện cuối.
+
+### Bài liên quan (cùng tag)
+
+- [139. Word Break](10-quy-hoach-dong.md#p0139) (Hash Table, String, Trie)
+- [140. Word Break II](10-quy-hoach-dong.md#p0140) (Hash Table, String, Trie)
+- [208. Implement Trie (Prefix Tree)](#p0208) (Hash Table, String, Trie)
+- [336. Palindrome Pairs](04-xu-ly-chuoi.md#p0336) (Hash Table, String, Trie)
+- [648. Replace Words](#p0648) (Hash Table, String, Trie)
+- [676. Implement Magic Dictionary](#p0676) (Hash Table, String, Trie)
