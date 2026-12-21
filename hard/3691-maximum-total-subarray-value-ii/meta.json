@@ -1,0 +1,8 @@
+{
+  "id": 3691,
+  "title": "Maximum Total Subarray Value II",
+  "slug": "maximum-total-subarray-value-ii",
+  "difficulty": "Hard",
+  "tags": ["Array", "Greedy", "Segment Tree", "Heap (Priority Queue)"],
+  "technique": "Max-heap over sorted lists per left end with sparse tables"
+}

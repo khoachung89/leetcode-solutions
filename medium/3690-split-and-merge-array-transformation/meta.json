@@ -1,0 +1,8 @@
+{
+  "id": 3690,
+  "title": "Split and Merge Array Transformation",
+  "slug": "split-and-merge-array-transformation",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Breadth-First Search"],
+  "technique": "BFS over arrangements"
+}

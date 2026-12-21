@@ -1,0 +1,8 @@
+{
+  "id": 3692,
+  "title": "Majority Frequency Characters",
+  "slug": "majority-frequency-characters",
+  "difficulty": "Easy",
+  "tags": ["Hash Table", "String", "Counting"],
+  "technique": "Count letters, then group letters by count"
+}

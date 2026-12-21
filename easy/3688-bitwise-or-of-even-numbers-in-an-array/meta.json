@@ -1,0 +1,8 @@
+{
+  "id": 3688,
+  "title": "Bitwise OR of Even Numbers in an Array",
+  "slug": "bitwise-or-of-even-numbers-in-an-array",
+  "difficulty": "Easy",
+  "tags": ["Array", "Bit Manipulation", "Simulation"],
+  "technique": "Single pass with a running OR"
+}

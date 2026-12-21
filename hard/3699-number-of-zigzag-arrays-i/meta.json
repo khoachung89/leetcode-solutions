@@ -1,0 +1,8 @@
+{
+  "id": 3699,
+  "title": "Number of ZigZag Arrays I",
+  "slug": "number-of-zigzag-arrays-i",
+  "difficulty": "Hard",
+  "tags": ["Dynamic Programming", "Prefix Sum"],
+  "technique": "Up/down DP with suffix sums and mirror symmetry"
+}

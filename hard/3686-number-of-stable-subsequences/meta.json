@@ -1,0 +1,8 @@
+{
+  "id": 3686,
+  "title": "Number of Stable Subsequences",
+  "slug": "number-of-stable-subsequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Counting DP on last parity and run length"
+}

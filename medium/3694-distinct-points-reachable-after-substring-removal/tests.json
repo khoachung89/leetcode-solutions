@@ -1,0 +1,13 @@
+{
+  "function": "distinctPoints",
+  "cases": [
+    {"input": ["LUL", 1], "output": 2},
+    {"input": ["UDLR", 4], "output": 1},
+    {"input": ["UU", 1], "output": 1},
+    {"input": ["UDUD", 2], "output": 1},
+    {"input": ["URDL", 1], "output": 4},
+    {"input": ["RRRR", 2], "output": 1},
+    {"input": ["LURD", 2], "output": 3},
+    {"input": ["U", 1], "output": 1}
+  ]
+}
