@@ -1,0 +1,8 @@
+{
+  "id": 3216,
+  "title": "Lexicographically Smallest String After a Swap",
+  "slug": "lexicographically-smallest-string-after-a-swap",
+  "difficulty": "Easy",
+  "tags": ["String", "Greedy"],
+  "technique": "Greedy: first same-parity descent, swap it"
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3212,
+  "title": "Count Submatrices With Equal Frequency of X and Y",
+  "slug": "count-submatrices-with-equal-frequency-of-x-and-y",
+  "difficulty": "Medium",
+  "tags": ["Array", "Matrix", "Prefix Sum"],
+  "technique": "2D prefix sums of X minus Y and of X"
+}

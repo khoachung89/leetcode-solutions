@@ -1,0 +1,14 @@
+{
+  "function": "numberOfSubmatrices",
+  "cases": [
+    {"input": [[["X", "Y", "."], ["Y", ".", "."]]], "output": 3},
+    {"input": [[["X", "X"], ["X", "Y"]]], "output": 0},
+    {"input": [[[".", "."], [".", "."]]], "output": 0},
+    {"input": [[["X"]]], "output": 0},
+    {"input": [[["Y"]]], "output": 0},
+    {"input": [[["X", "Y"]]], "output": 1},
+    {"input": [[["X"], ["Y"]]], "output": 1},
+    {"input": [[["Y", "X", "Y", "."], ["X", "Y", "X", "."], [".", ".", "X", "Y"]]], "output": 8},
+    {"input": [[["X", ".", "Y"], ["Y", ".", "X"], [".", ".", "."]]], "output": 7}
+  ]
+}

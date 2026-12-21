@@ -1,0 +1,8 @@
+{
+  "id": 3210,
+  "title": "Find the Encrypted String",
+  "slug": "find-the-encrypted-string",
+  "difficulty": "Easy",
+  "tags": ["String"],
+  "technique": "Left rotation by k mod n"
+}

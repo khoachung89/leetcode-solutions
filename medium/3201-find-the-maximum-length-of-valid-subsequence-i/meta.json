@@ -1,0 +1,8 @@
+{
+  "id": 3201,
+  "title": "Find the Maximum Length of Valid Subsequence I",
+  "slug": "find-the-maximum-length-of-valid-subsequence-i",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming"],
+  "technique": "Parity case analysis with a greedy alternating pick"
+}

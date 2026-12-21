@@ -1,0 +1,8 @@
+{
+  "id": 3209,
+  "title": "Number of Subarrays With AND Value of K",
+  "slug": "number-of-subarrays-with-and-value-of-k",
+  "difficulty": "Hard",
+  "tags": ["Array", "Binary Search", "Bit Manipulation", "Segment Tree"],
+  "technique": "Distinct AND values of subarrays ending at each index"
+}

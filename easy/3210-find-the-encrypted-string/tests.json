@@ -1,0 +1,11 @@
+{
+  "function": "getEncryptedString",
+  "cases": [
+    {"input": ["dart", 3], "output": "tdar"},
+    {"input": ["aaa", 1], "output": "aaa"},
+    {"input": ["a", 10000], "output": "a"},
+    {"input": ["abcde", 5], "output": "abcde"},
+    {"input": ["abcde", 7], "output": "cdeab"},
+    {"input": ["ab", 1], "output": "ba"}
+  ]
+}

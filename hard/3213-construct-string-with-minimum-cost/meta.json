@@ -1,0 +1,8 @@
+{
+  "id": 3213,
+  "title": "Construct String with Minimum Cost",
+  "slug": "construct-string-with-minimum-cost",
+  "difficulty": "Hard",
+  "tags": ["Array", "String", "Dynamic Programming", "Suffix Array"],
+  "technique": "Aho-Corasick matches feeding a prefix DP"
+}

@@ -1,0 +1,13 @@
+{
+  "function": "getSmallestString",
+  "cases": [
+    {"input": ["45320"], "output": "43520"},
+    {"input": ["001"], "output": "001"},
+    {"input": ["10"], "output": "10"},
+    {"input": ["31"], "output": "13"},
+    {"input": ["97531"], "output": "79531"},
+    {"input": ["12345"], "output": "12345"},
+    {"input": ["2864"], "output": "2684"},
+    {"input": ["98"], "output": "98"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3207,
+  "title": "Maximum Points After Enemy Battles",
+  "slug": "maximum-points-after-enemy-battles",
+  "difficulty": "Medium",
+  "tags": ["Array", "Greedy"],
+  "technique": "Greedy: fight the weakest, absorb all others"
+}

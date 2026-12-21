@@ -1,0 +1,8 @@
+{
+  "id": 3211,
+  "title": "Generate Binary Strings Without Adjacent Zeros",
+  "slug": "generate-binary-strings-without-adjacent-zeros",
+  "difficulty": "Medium",
+  "tags": ["String", "Backtracking", "Bit Manipulation"],
+  "technique": "Backtracking that never places two zeros in a row"
+}
