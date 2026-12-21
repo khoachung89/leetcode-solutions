@@ -1,0 +1,8 @@
+{
+  "id": 3352,
+  "title": "Count K-Reducible Numbers Less Than N",
+  "slug": "count-k-reducible-numbers-less-than-n",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "Dynamic Programming", "Combinatorics"],
+  "technique": "Popcount step table plus binary digit counting with binomials"
+}

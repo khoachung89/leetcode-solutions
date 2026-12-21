@@ -1,0 +1,8 @@
+{
+  "id": 3351,
+  "title": "Sum of Good Subsequences",
+  "slug": "sum-of-good-subsequences",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Dynamic Programming"],
+  "technique": "Hash-map DP of count and sum of subsequences ending at each value"
+}

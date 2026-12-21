@@ -1,0 +1,13 @@
+{
+  "function": "canAliceWin",
+  "cases": [
+    {"input": [12], "output": true},
+    {"input": [1], "output": false},
+    {"input": [9], "output": false},
+    {"input": [10], "output": true},
+    {"input": [18], "output": true},
+    {"input": [19], "output": false},
+    {"input": [27], "output": true},
+    {"input": [50], "output": true}
+  ]
+}

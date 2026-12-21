@@ -1,0 +1,13 @@
+{
+  "function": "isPossibleToRearrange",
+  "cases": [
+    {"input": ["abcd", "cdab", 2], "output": true},
+    {"input": ["aabbcc", "bbaacc", 3], "output": true},
+    {"input": ["aabbcc", "bbaacc", 2], "output": false},
+    {"input": ["a", "a", 1], "output": true},
+    {"input": ["abc", "bca", 1], "output": false},
+    {"input": ["abc", "bca", 3], "output": true},
+    {"input": ["abab", "baba", 2], "output": false},
+    {"input": ["abab", "abab", 4], "output": true}
+  ]
+}
