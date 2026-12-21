@@ -1,0 +1,8 @@
+{
+  "id": 3134,
+  "title": "Find the Median of the Uniqueness Array",
+  "slug": "find-the-median-of-the-uniqueness-array",
+  "difficulty": "Hard",
+  "tags": ["Array", "Hash Table", "Binary Search", "Sliding Window"],
+  "technique": "Binary search on the answer with a sliding-window count"
+}

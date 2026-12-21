@@ -1,0 +1,8 @@
+{
+  "id": 3133,
+  "title": "Minimum Array End",
+  "slug": "minimum-array-end",
+  "difficulty": "Medium",
+  "tags": ["Bit Manipulation"],
+  "technique": "Fill the free bits of x with the bits of n - 1"
+}

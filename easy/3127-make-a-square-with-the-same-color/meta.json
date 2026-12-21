@@ -1,0 +1,8 @@
+{
+  "id": 3127,
+  "title": "Make a Square with the Same Color",
+  "slug": "make-a-square-with-the-same-color",
+  "difficulty": "Easy",
+  "tags": ["Array", "Matrix", "Enumeration"],
+  "technique": "Count colors in each 2x2 block"
+}

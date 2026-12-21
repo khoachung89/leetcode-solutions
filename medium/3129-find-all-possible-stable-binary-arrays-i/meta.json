@@ -1,0 +1,8 @@
+{
+  "id": 3129,
+  "title": "Find All Possible Stable Binary Arrays I",
+  "slug": "find-all-possible-stable-binary-arrays-i",
+  "difficulty": "Medium",
+  "tags": ["Dynamic Programming", "Prefix Sum"],
+  "technique": "DP on counts with a run-length subtraction"
+}

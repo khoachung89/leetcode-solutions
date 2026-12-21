@@ -1,0 +1,8 @@
+{
+  "id": 3122,
+  "title": "Minimum Number of Operations to Satisfy Conditions",
+  "slug": "minimum-number-of-operations-to-satisfy-conditions",
+  "difficulty": "Medium",
+  "tags": ["Array", "Dynamic Programming", "Matrix"],
+  "technique": "Column DP over the 10 digit values"
+}

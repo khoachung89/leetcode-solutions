@@ -1,0 +1,8 @@
+{
+  "id": 3123,
+  "title": "Find Edges in Shortest Paths",
+  "slug": "find-edges-in-shortest-paths",
+  "difficulty": "Hard",
+  "tags": ["Depth-First Search", "Breadth-First Search", "Graph Theory", "Heap (Priority Queue)", "Shortest Path"],
+  "technique": "Dijkstra from both ends"
+}

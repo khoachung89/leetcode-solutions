@@ -1,0 +1,8 @@
+{
+  "id": 3128,
+  "title": "Right Triangles",
+  "slug": "right-triangles",
+  "difficulty": "Medium",
+  "tags": ["Array", "Hash Table", "Math", "Combinatorics", "Counting"],
+  "technique": "Row and column counts of ones"
+}

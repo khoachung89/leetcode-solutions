@@ -1,0 +1,13 @@
+{
+  "function": "canMakeSquare",
+  "cases": [
+    {"input": [[["B", "W", "B"], ["B", "W", "W"], ["B", "W", "B"]]], "output": true},
+    {"input": [[["B", "W", "B"], ["W", "B", "W"], ["B", "W", "B"]]], "output": false},
+    {"input": [[["B", "W", "B"], ["B", "W", "W"], ["B", "W", "W"]]], "output": true},
+    {"input": [[["B", "B", "B"], ["B", "B", "B"], ["B", "B", "B"]]], "output": true},
+    {"input": [[["W", "W", "W"], ["W", "W", "W"], ["W", "W", "W"]]], "output": true},
+    {"input": [[["B", "W", "B"], ["W", "B", "W"], ["B", "W", "W"]]], "output": true},
+    {"input": [[["W", "B", "W"], ["B", "W", "B"], ["W", "B", "W"]]], "output": false},
+    {"input": [[["B", "W", "W"], ["B", "W", "B"], ["W", "B", "W"]]], "output": true}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": 3121,
+  "title": "Count the Number of Special Characters II",
+  "slug": "count-the-number-of-special-characters-ii",
+  "difficulty": "Medium",
+  "tags": ["Hash Table", "String"],
+  "technique": "Last lowercase vs first uppercase index"
+}
