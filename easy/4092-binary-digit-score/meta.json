@@ -1,0 +1,8 @@
+{
+  "id": 4092,
+  "title": "Binary Digit Score",
+  "slug": "binary-digit-score",
+  "difficulty": "Easy",
+  "tags": [],
+  "technique": "Popcount and a case split"
+}

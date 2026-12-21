@@ -1,0 +1,8 @@
+{
+  "id": 4105,
+  "title": "Repeated String Match II",
+  "slug": "repeated-string-match-ii",
+  "difficulty": "Hard",
+  "tags": ["Math", "String", "String Matching", "Number Theory"],
+  "technique": "Offsets into the period, checked over one lcm"
+}

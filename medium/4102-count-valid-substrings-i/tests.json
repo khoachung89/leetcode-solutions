@@ -1,0 +1,13 @@
+{
+  "function": "countValidSubstrings",
+  "cases": [
+    {"input": ["abac"], "output": 10},
+    {"input": ["abc"], "output": 5},
+    {"input": ["ac"], "output": 3},
+    {"input": ["a"], "output": 1},
+    {"input": ["abcabc"], "output": 14},
+    {"input": ["aaabbbccc"], "output": 45},
+    {"input": ["cba"], "output": 6},
+    {"input": ["abcbc"], "output": 12}
+  ]
+}

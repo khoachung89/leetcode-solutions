@@ -1,0 +1,8 @@
+{
+  "id": 4099,
+  "title": "Minimum Operations to Sort With Locked Indices",
+  "slug": "minimum-operations-to-sort-with-locked-indices",
+  "difficulty": "Medium",
+  "tags": ["Array", "Divide and Conquer", "Greedy", "Binary Indexed Tree", "Segment Tree", "Sorting", "Merge Sort"],
+  "technique": "Forced unlocks plus inversion count (Fenwick tree)"
+}

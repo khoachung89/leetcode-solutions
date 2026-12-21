@@ -1,0 +1,14 @@
+{
+  "function": "countMagicalPairs",
+  "cases": [
+    {"input": ["aba"], "output": 2},
+    {"input": ["kkk"], "output": 4},
+    {"input": ["abcac"], "output": 7},
+    {"input": ["ab"], "output": 1},
+    {"input": ["aa"], "output": 1},
+    {"input": ["abcdefghijklmnopqrstuvwxyz"], "output": 169},
+    {"input": ["abababab"], "output": 42},
+    {"input": ["zzzzzzzzzz"], "output": 165},
+    {"input": ["dbdaedcdbaabeabdadeccdbbdaebddebecaadbacaceaaccdcdceaeebcddeecacacaebbaddaadccdbacbccbebdabbcdabaedcdbabccecacaebcdceaeebabdddecaccdabdaaecbdacebbecedbdeeddcacddcdbeaeeddacaeadadecdabbcdbcdcbaeedaaecbebeedcedddababddccdddddecbbdedaddaedecadeaadcaaedbedcbdeaaadcabcbacdddcbcaccedaceaddedacaacbdaccdead"], "output": 3711342}
+  ]
+}

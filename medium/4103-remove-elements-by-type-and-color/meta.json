@@ -1,0 +1,8 @@
+{
+  "id": 4103,
+  "title": "Remove Elements by Type and Color",
+  "slug": "remove-elements-by-type-and-color",
+  "difficulty": "Medium",
+  "tags": ["Array", "Stack"],
+  "technique": "Stack of runs (confluent removal)"
+}
