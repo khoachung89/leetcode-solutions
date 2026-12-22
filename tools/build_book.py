@@ -11,8 +11,12 @@ Generated (do not edit by hand):
   book/README.md              table of contents
   book/chapters/NN-<slug>.md  each chapter: intro + problem pages + related problems by tag
   book/html/index.html        the HTML book: preface and contents; open it in a browser
-  book/html/NN-<slug>.html    one HTML page per chapter, with zoomable diagrams
-  book/html/menu.js, book.js, book.css   shared by every page (the side menu, rendering, styles)
+  book/html/NN-<slug>.html    one HTML page per chapter: its introduction and problem list
+  book/html/parts/NN-MM.js    the problem texts of a chapter, PART_SIZE at a time, loaded when needed
+  book/html/problems.js       every problem number and title, loaded for the menu search
+  book/html/menu.js, book.js, book.css   shared by every page (the menu, rendering, styles)
+
+The HTML book shows one problem at a time (NN-<slug>.html#pNNNN) so that it stays light on a phone.
 
 Inside sources, write [[123]] to link problem 123 (to its page in the book if we have it,
 otherwise to LeetCode), or [[123|Title]] for a problem that is not in data/problems.json yet.
@@ -26,6 +30,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOK = os.path.join(ROOT, "book")
 REPO_URL = "https://github.com/khoachung89/leetcode-solutions/blob/main/"
+PART_SIZE = 20  # problems per file in book/html/parts/: about 100 KB
 DIFF_VI = {"Easy": "Dễ", "Medium": "Trung bình", "Hard": "Khó"}
 
 
@@ -100,6 +105,7 @@ def main():
         return [f"- {link(o, ch)} ({', '.join(s)})" for _, o, s in scored[:limit]]
 
     chapter_md = {}
+    html_src = {}  # chapter id -> (introduction, {problem id: text}), for the HTML book
     toc = []
     for ch in conf["chapters"]:
         parts = [f"# Chương {ch['id']}. {ch['title']}", ""]
@@ -108,6 +114,8 @@ def main():
             parts += [expand(open(intro_path, encoding="utf-8").read().strip(), ch), ""]
         else:
             warnings.append(f"chapter {ch['id']} has no intro yet ({os.path.relpath(intro_path, ROOT)})")
+        intro = "\n".join(parts)
+        texts = {}
         rows = [pid for pid in ch["problems"] if pid in in_book]
         if rows:
             parts += ["## Các bài trong chương", "", "| # | Bài | Độ khó | Kỹ thuật |", "|---:|---|---|---|"]
@@ -122,11 +130,7 @@ def main():
             m = metas[pid]
             body = expand(open(os.path.join(BOOK, "problems", f"{pid:04d}.md"), encoding="utf-8").read().strip(), ch)
             code = f"../../{m['path']}/"
-            parts += [
-                "---",
-                "",
-                f'## <a id="p{pid:04d}"></a>{pid}. {m["title"]}',
-                "",
+            text = [
                 f"**Độ khó:** {DIFF_VI[m['difficulty']]} · **Tag:** {', '.join(m['tags'])} · "
                 f"[Đề bài trên LeetCode](https://leetcode.com/problems/{m['slug']}/) · "
                 f"[Lời giải 4 ngôn ngữ]({code})",
@@ -136,8 +140,11 @@ def main():
             ]
             rel = related(pid, ch)
             if rel:
-                parts += ["### Bài liên quan (cùng tag)", ""] + rel + [""]
+                text += ["### Bài liên quan (cùng tag)", ""] + rel + [""]
+            parts += ["---", "", f'## <a id="p{pid:04d}"></a>{pid}. {m["title"]}', ""] + text
+            texts[pid] = "\n".join([f"# {pid}. {m['title']}", ""] + text)
             toc_items.append(pid)
+        html_src[ch["id"]] = (intro, texts)
         chapter_md[ch["id"]] = "\n".join(parts)
         os.makedirs(os.path.join(BOOK, "chapters"), exist_ok=True)
         open(os.path.join(BOOK, "chapters", ch["file"]), "w", encoding="utf-8").write(chapter_md[ch["id"]])
@@ -153,7 +160,7 @@ def main():
     readme += ["", f"Tổng cộng {len(in_book)} bài trong sách.", ""]
     open(os.path.join(BOOK, "README.md"), "w", encoding="utf-8").write("\n".join(readme))
 
-    write_html(conf, toc, chapter_md, preface, metas)
+    write_html(conf, toc, html_src, preface, metas)
     for w in warnings:
         print("warning:", w)
     print(f"book: {len(conf['chapters'])} chapters, {len(in_book)} problem pages")
@@ -182,54 +189,55 @@ def html_links(md, chapters, current=None):
     return re.sub(r"\[([^\]]*)\]\(([^)\s]+)\)", rep, md)
 
 
-def write_html(conf, toc, chapter_md, preface, metas):
-    """book/html/: index.html (preface and contents), one page per chapter, and the files every
-    page shares: menu.js (the side menu with every chapter and problem), book.js and book.css.
-    Plain <script src> tags only, so the pages also work when opened straight from disk."""
+def write_html(conf, toc, html_src, preface, metas):
+    """book/html/: index.html (preface and contents), one light page per chapter (introduction and
+    problem list), the problem texts in parts/, and the files every page shares.
+    Plain script tags only, so the pages also work when opened straight from disk."""
     out = os.path.join(BOOK, "html")
-    os.makedirs(out, exist_ok=True)
-    keep = {"index.html", "menu.js", "book.js", "book.css"} | {html_name(ch) for ch, _ in toc}
-    for f in os.listdir(out):
-        if f not in keep:
-            os.remove(os.path.join(out, f))
-    old = os.path.join(BOOK, "book.html")
-    if os.path.exists(old):
-        os.remove(old)
+    parts_dir = os.path.join(out, "parts")
+    os.makedirs(parts_dir, exist_ok=True)
+    written = set()
 
-    menu = {"title": conf["title"], "chapters": [
-        {"id": ch["id"], "title": ch["title"], "file": html_name(ch),
-         "problems": [[p, metas[p]["title"]] for p in items]} for ch, items in toc]}
-    open(os.path.join(out, "menu.js"), "w", encoding="utf-8").write(
-        "// Generated by tools/build_book.py. The side menu shared by every page of the book.\n"
-        "window.BOOK_MENU = " + json.dumps(menu, ensure_ascii=False) + ";\n" + MENU_JS)
-    open(os.path.join(out, "book.js"), "w", encoding="utf-8").write(BOOK_JS)
-    open(os.path.join(out, "book.css"), "w", encoding="utf-8").write(BOOK_CSS)
-
-    def page(name, title, md, chapter_id, prev_ch, next_ch):
-        pager = []
-        if prev_ch:
-            pager.append(f'<a href="{html_name(prev_ch)}">← Chương {prev_ch["id"]}. {html.escape(prev_ch["title"])}</a>')
-        pager.append('<a href="index.html">Mục lục</a>')
-        if next_ch:
-            pager.append(f'<a href="{html_name(next_ch)}">Chương {next_ch["id"]}. {html.escape(next_ch["title"])} →</a>')
-        data = json.dumps(md, ensure_ascii=False).replace("</", "<\\/")
-        text = (PAGE_TEMPLATE.replace("__TITLE__", html.escape(title))
-                .replace("__CHAPTER__", str(chapter_id)).replace("__PAGER__", " ".join(pager)))
-        text = text.replace("__DATA__", data)
+    def write(name, text):
+        written.add(name)
         open(os.path.join(out, name), "w", encoding="utf-8").write(text)
+
+    def to_json(value):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+    note = "// Generated by tools/build_book.py. "
+    menu = {"title": conf["title"], "chapters": [
+        {"id": ch["id"], "title": ch["title"], "file": html_name(ch), "count": len(items)} for ch, items in toc]}
+    write("menu.js", note + "The menu shared by every page of the book.\n"
+          "window.BOOK_MENU = " + to_json(menu) + ";\n" + MENU_JS)
+    write("problems.js", note + "Problem numbers and titles by chapter, for the menu.\n"
+          "window.BOOK_PROBLEMS = " + to_json({ch["id"]: [[p, metas[p]["title"]] for p in items] for ch, items in toc}) + ";\n")
+    write("book.js", BOOK_JS)
+    write("book.css", BOOK_CSS)
+
+    def page(name, title, chapter_id, data):
+        text = (PAGE_TEMPLATE.replace("__TITLE__", html.escape(title)).replace("__CHAPTER__", str(chapter_id)))
+        write(name, text.replace("__DATA__", to_json(data).replace("</", "<\\/")))
 
     # The preface is written for book/README.md; from book/html/ the HTML book is this folder.
     preface = preface.replace("](html/index.html)", "](index.html)")
-    contents = [f"# {conf['title']}", "", preface, "", "## Mục lục", ""]
+    page("index.html", conf["title"], 0, {"intro": f"# {conf['title']}\n\n{preface}"})
     for ch, items in toc:
-        contents.append(f"{ch['id']}. [{ch['title']}]({html_name(ch)}) ({len(items)} bài)")
-    page("index.html", conf["title"], "\n".join(contents), 0, None, toc[0][0] if toc else None)
-    chs = [ch for ch, _ in toc]
-    for i, ch in enumerate(chs):
-        md = html_links(chapter_md[ch["id"]], conf["chapters"], ch)
-        md = md.replace(f"# Chương {ch['id']}.", f'# <a id="ch{ch["id"]}"></a>Chương {ch["id"]}.', 1)
-        page(html_name(ch), f"Chương {ch['id']}. {ch['title']} · {conf['title']}", md, ch["id"],
-             chs[i - 1] if i else None, chs[i + 1] if i + 1 < len(chs) else None)
+        intro, texts = html_src[ch["id"]]
+        page(html_name(ch), f"Chương {ch['id']}. {ch['title']} · {conf['title']}", ch["id"], {
+            "intro": html_links(intro, conf["chapters"], ch),
+            "partSize": PART_SIZE,
+            "problems": [[p, metas[p]["title"], DIFF_VI[metas[p]["difficulty"]], metas[p]["technique"]] for p in items]})
+        for start in range(0, len(items), PART_SIZE):
+            n = start // PART_SIZE + 1
+            part = {p: html_links(texts[p], conf["chapters"], ch) for p in items[start:start + PART_SIZE]}
+            write(f"parts/{ch['id']:02d}-{n:02d}.js", note + f"Chapter {ch['id']}, part {n}.\n"
+                  f"BOOK_PART({n}, {to_json(part)});\n")
+
+    for folder, prefix in ((out, ""), (parts_dir, "parts/")):
+        for f in os.listdir(folder):
+            if prefix + f not in written and os.path.isfile(os.path.join(folder, f)):
+                os.remove(os.path.join(folder, f))
 
 
 PAGE_TEMPLATE = r"""<!DOCTYPE html>
@@ -238,28 +246,36 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="claude:search" content="A Vietnamese book on how to think through LeetCode problems, split into one page per topic chapter such as arrays, two pointers, binary search, backtracking and dynamic programming. Readers move between chapters from a shared sidebar, search problems by number or name, and open each flowchart in a zoomable viewer. It reads like an algorithms study guide or textbook.">
+<meta name="claude:search" content="A Vietnamese book on how to think through LeetCode problems, split into topic chapters such as arrays, two pointers, binary search, backtracking and dynamic programming. Readers see one problem at a time with previous and next, on a phone or a computer, open a menu to change chapter or search problems by number or name, and pinch or scroll to zoom each flowchart. It reads like an algorithms study guide or textbook.">
 <link rel="stylesheet" href="book.css">
 </head>
 <body data-chapter="__CHAPTER__">
-<nav id="nav"></nav>
+<nav id="nav" aria-label="Menu sách"></nav>
+<div id="shade"></div>
+<div id="page">
+<header id="bar">
+  <button id="menu-open" aria-label="Mở menu" aria-controls="nav" aria-expanded="false">☰</button>
+  <a id="where" href="index.html"></a>
+  <a id="prev" class="step">‹</a>
+  <a id="next" class="step">›</a>
+</header>
 <main id="content">Đang tải...</main>
-<footer class="pager">__PAGER__</footer>
-<div id="viewer" role="dialog" aria-label="Sơ đồ phóng to">
+<footer id="pager"></footer>
+</div>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Sơ đồ phóng to">
   <div class="bar">
-    <button data-act="in">Phóng to +</button>
-    <button data-act="out">Thu nhỏ −</button>
+    <button data-act="in" aria-label="Phóng to">+</button>
+    <button data-act="out" aria-label="Thu nhỏ">−</button>
     <button data-act="reset">Vừa khung</button>
-    <button data-act="close">Đóng (Esc)</button>
-    <span>Cuộn chuột để phóng to, kéo để di chuyển</span>
+    <button data-act="close">Đóng</button>
   </div>
   <div class="stage"></div>
+  <p class="touch">Chụm hai ngón để phóng to, kéo để di chuyển</p>
+  <p class="mouse">Cuộn chuột để phóng to, kéo để di chuyển</p>
 </div>
 <script id="book-data" type="application/json">__DATA__</script>
 <script src="menu.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script src="book.js"></script>
 </body>
 </html>
@@ -269,158 +285,541 @@ MENU_JS = r"""
 (function () {
   const menu = window.BOOK_MENU;
   const nav = document.getElementById("nav");
-  if (!nav || !menu) return;
-  const current = Number(document.body.dataset.chapter || 0);
+  const page = document.getElementById("page");
+  const shade = document.getElementById("shade");
+  const opener = document.getElementById("menu-open");
+  const chapter = Number(document.body.dataset.chapter || 0);
+  const wide = window.matchMedia("(min-width: 801px)");
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const here = (ch) => ch.id === current;
-  const items = menu.chapters.map((ch) => {
-    const base = here(ch) ? "" : ch.file;
-    const sub = ch.problems.map(([id, t]) =>
-      `<li><a href="${base}#p${String(id).padStart(4, "0")}">${id}. ${esc(t)}</a></li>`).join("");
-    return `<li class="${here(ch) ? "open current" : ""}"><a class="ch" href="${ch.file}">${ch.id}. ${esc(ch.title)}</a>` +
-      `<button class="toggle" aria-label="Mở danh sách bài">${here(ch) ? "−" : "+"}</button><ul>${sub}</ul></li>`;
-  }).join("");
-  nav.innerHTML = `<a class="home" href="index.html">${esc(menu.title)}</a>` +
-    `<input id="filter" placeholder="Tìm bài (số hoặc tên)..." aria-label="Tìm bài"><ul>${items}</ul>`;
-  nav.addEventListener("click", (e) => {
-    const btn = e.target.closest("button.toggle");
-    if (!btn) return;
-    const li = btn.parentElement;
-    li.classList.toggle("open");
-    btn.textContent = li.classList.contains("open") ? "−" : "+";
-  });
-  nav.querySelector("#filter").addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    nav.querySelectorAll(":scope > ul > li").forEach((li) => {
-      let any = false;
-      li.querySelectorAll("li").forEach((item) => {
-        const hit = !q || item.textContent.toLowerCase().includes(q);
-        item.style.display = hit ? "" : "none";
-        any = any || (hit && q);
+  const anchor = (id) => "#p" + String(id).padStart(4, "0");
+  const fileOf = (id) => id === chapter ? "" : menu.chapters.find((ch) => ch.id === id).file;
+  const row = (ch, [id, title]) =>
+    `<li><a data-p="${id}" href="${fileOf(ch)}${anchor(id)}">${id}. ${esc(title)}</a></li>`;
+
+  let own = [];        // problems of this chapter, given by book.js
+  let current = null;  // problem on screen
+  let built = false;
+  let all = null;      // promise of every chapter's problems (problems.js), loaded on first need
+
+  function loadAll() {
+    if (!all) {
+      all = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "problems.js";
+        s.onload = () => resolve(window.BOOK_PROBLEMS);
+        s.onerror = () => { all = null; s.remove(); reject(new Error("problems.js")); };
+        document.head.appendChild(s);
       });
-      li.classList.toggle("open", q ? Boolean(any) : li.classList.contains("current"));
-    });
+    }
+    return all;
+  }
+
+  async function expand(li, open) {
+    const id = Number(li.dataset.ch);
+    const btn = li.querySelector("button.toggle");
+    li.classList.toggle("open", open);
+    btn.textContent = open ? "−" : "+";
+    btn.setAttribute("aria-expanded", open);
+    const ul = li.querySelector("ul");
+    if (!open || ul.childElementCount) return;
+    try {
+      const list = id === chapter ? own : (await loadAll())[id];
+      ul.innerHTML = list.map((p) => row(id, p)).join("");
+    } catch { ul.innerHTML = ""; expand(li, false); }
+  }
+
+  function mark() {
+    nav.querySelectorAll("a[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
+    const a = current && nav.querySelector(`.chapters a[data-p="${current}"]`);
+    const target = a || nav.querySelector("li.current");
+    if (a) a.setAttribute("aria-current", "page");
+    if (target) nav.scrollTop += target.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 3;
+  }
+
+  // The menu is only built when it can be seen: at once on a wide screen, on first opening on a phone.
+  function build() {
+    if (built) return;
+    built = true;
+    nav.innerHTML = `<div class="top"><a class="home" href="index.html">${esc(menu.title)}</a>` +
+      `<button class="close" aria-label="Đóng menu">✕</button></div>` +
+      `<input id="filter" type="search" placeholder="Tìm bài (số hoặc tên)..." aria-label="Tìm bài">` +
+      `<ul class="results" hidden></ul><ul class="chapters">` + menu.chapters.map((ch) =>
+        `<li data-ch="${ch.id}" class="${ch.id === chapter ? "current" : ""}">` +
+        `<a class="ch" href="${ch.id === chapter ? "#ch" + ch.id : ch.file}">${ch.id}. ${esc(ch.title)}</a>` +
+        `<button class="toggle" aria-expanded="false" aria-label="Danh sách bài chương ${ch.id}">+</button><ul></ul></li>`).join("") + `</ul>`;
+    const cur = nav.querySelector("li.current");
+    if (cur && own.length) expand(cur, true);
+    const input = nav.querySelector("#filter");
+    input.addEventListener("focus", () => loadAll().catch(() => {}));
+    input.addEventListener("input", () => search(input.value.trim().toLowerCase()));
+  }
+
+  async function search(q) {
+    const results = nav.querySelector(".results");
+    results.hidden = !q;
+    nav.querySelector(".chapters").hidden = Boolean(q);
+    if (!q) return;
+    let lists;
+    try { lists = await loadAll(); } catch { results.innerHTML = "<li>Không tải được danh sách bài. Kiểm tra mạng rồi gõ lại.</li>"; return; }
+    if (nav.querySelector("#filter").value.trim().toLowerCase() !== q) return;
+    const hits = [];
+    for (const ch of menu.chapters) for (const p of lists[ch.id]) {
+      const text = `${p[0]}. ${p[1]}`.toLowerCase();
+      const at = text.indexOf(q);
+      if (at >= 0) hits.push([String(p[0]) === q ? 0 : at === 0 ? 1 : text.includes(" " + q) ? 2 : 3, p[0], ch.id, p]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const max = 60;
+    results.innerHTML = hits.slice(0, max).map((h) => row(h[2], h[3])).join("") +
+      (hits.length > max ? `<li class="more">Còn ${hits.length - max} bài nữa, gõ thêm để lọc.</li>` : "") +
+      (hits.length ? "" : `<li class="more">Không có bài nào khớp.</li>`);
+  }
+
+  function toggleMenu(open) {
+    if (open) build();
+    document.body.classList.toggle("menu-open", open);
+    opener.setAttribute("aria-expanded", open);
+    page.inert = open;
+    if (open) { mark(); nav.querySelector("button.close").focus(); }
+  }
+
+  opener.addEventListener("click", () => toggleMenu(true));
+  shade.addEventListener("click", () => toggleMenu(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) { toggleMenu(false); opener.focus(); }
   });
-  const cur = nav.querySelector("li.current");
-  if (cur) nav.scrollTop = cur.offsetTop - 60;
+  nav.addEventListener("click", (e) => {
+    const toggle = e.target.closest("button.toggle");
+    if (toggle) { const li = toggle.parentElement; expand(li, !li.classList.contains("open")); }
+    else if (e.target.closest("button.close")) { toggleMenu(false); opener.focus(); }
+    else if (e.target.closest("a")) toggleMenu(false);
+  });
+  wide.addEventListener("change", () => { toggleMenu(false); if (wide.matches) { build(); mark(); } });
+
+  window.bookMenu = {
+    start(problems) { own = problems; if (wide.matches) build(); },
+    show(id) { current = id; if (built) mark(); },
+  };
 })();
 """
 
-BOOK_JS = r"""// Generated by tools/build_book.py. Renders one page of the book: Markdown with marked,
-// diagrams with Mermaid as they come near the screen, and a zoomable viewer for each diagram.
+BOOK_JS = r"""// Generated by tools/build_book.py. Shows one screen of the book at a time: the chapter's
+// introduction and problem list, or one problem (#p0001). Problem texts come from parts/NN-MM.js,
+// Markdown is rendered with marked, and Mermaid is only downloaded when a diagram comes near the screen.
 // A classic script (not a module), because browsers refuse module scripts from file:// pages.
 (function () {
 
-const theme = document.documentElement.dataset.theme;
-const dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
-
+const MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
 const content = document.getElementById("content");
-const md = JSON.parse(document.getElementById("book-data").textContent);
-const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const renderer = new marked.Renderer();
-renderer.code = ({ text, lang }) => lang === "mermaid"
-  ? `<div class="diagram"><button class="zoom" title="Mở sơ đồ ở chế độ phóng to">⤢ Phóng to</button><pre class="mermaid">${escape(text)}</pre></div>`
-  : `<pre><code>${escape(text)}</code></pre>`;
-marked.use({ renderer });
-content.innerHTML = `<section>${marked.parse(md)}</section>`;
+const pager = document.getElementById("pager");
+const data = JSON.parse(document.getElementById("book-data").textContent);
+const problems = data.problems || [];
+const order = new Map(problems.map((p, i) => [p[0], i]));
+const chapters = window.BOOK_MENU.chapters;
+const chapter = Number(document.body.dataset.chapter);
+const chapterAt = chapters.findIndex((ch) => ch.id === chapter);
+const chapterName = (ch) => `Chương ${ch.id}. ${ch.title}`;
+const pageTitle = document.title;
+const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const anchor = (id) => "#p" + String(id).padStart(4, "0");
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
-// Draw diagrams only when they come near the screen, a few at a time.
+/* ---------- text ---------- */
+
+if (window.marked) {
+  marked.use({ renderer: {
+    code({ text, lang }) {
+      return lang === "mermaid"
+        ? `<div class="diagram"><button class="zoom">⤢ Phóng to</button><div class="draw"><pre class="mermaid">${escape(text)}</pre></div></div>`
+        : `<pre><code>${escape(text)}</code></pre>`;
+    },
+    table(token) { return `<div class="scroll">${marked.Renderer.prototype.table.call(this, token)}</div>`; },
+  } });
+}
+const toHtml = (md) => window.marked ? marked.parse(md)
+  : `<p class="problem">Không tải được thư viện hiển thị. Kiểm tra mạng rồi tải lại trang.</p><pre>${escape(md)}</pre>`;
+
+/* ---------- parts of a chapter ---------- */
+
+const parts = new Map();
+const texts = {};
+window.BOOK_PART = (n, list) => Object.assign(texts, list);
+function loadPart(n) {
+  if (!parts.has(n)) {
+    parts.set(n, new Promise((resolve, reject) => {
+      const two = (x) => String(x).padStart(2, "0");
+      const s = document.createElement("script");
+      s.src = `parts/${two(chapter)}-${two(n)}.js`;
+      s.onload = resolve;
+      s.onerror = () => { parts.delete(n); s.remove(); reject(new Error(s.src)); };
+      document.head.appendChild(s);
+    }));
+  }
+  return parts.get(n);
+}
+
+/* ---------- screens ---------- */
+
+const list = (rows) => `<ol class="list">${rows.map(([href, title, note]) =>
+  `<li><a href="${href}"><b>${escape(title)}</b><small>${escape(note)}</small></a></li>`).join("")}</ol>`;
+const problemLink = (i) => ({ href: anchor(problems[i][0]), title: `${problems[i][0]}. ${problems[i][1]}` });
+const chapterLink = (i) => ({ href: chapters[i].file, title: chapterName(chapters[i]) });
+const contents = { href: "index.html", title: "Mục lục" };
+
+function steps(prev, next, prevLabel, nextLabel) {
+  for (const [id, to] of [["prev", prev], ["next", next]]) {
+    const a = document.getElementById(id);
+    a.hidden = !to;
+    if (to) { a.href = to.href; a.title = to.title; a.setAttribute("aria-label", (id === "prev" ? "Trước: " : "Tiếp: ") + to.title); }
+  }
+  pager.innerHTML = (prev ? `<a href="${prev.href}"><small>← ${prevLabel}</small>${escape(prev.title)}</a>` : "") +
+    (next ? `<a class="next" href="${next.href}"><small>${nextLabel} →</small>${escape(next.title)}</a>` : "");
+}
+function where(text, href) {
+  const a = document.getElementById("where");
+  a.textContent = text;
+  a.href = href;
+}
+
+let screen = 0;
+let last = null; // problem shown before, to find the reader's place in the list again
+
+function showFront() {
+  screen++;
+  document.title = pageTitle;
+  window.bookMenu.show(null);
+  if (!chapter) {
+    where(window.BOOK_MENU.title, "index.html");
+    content.innerHTML = toHtml(data.intro) + "<h2>Mục lục</h2>" +
+      list(chapters.map((ch) => [ch.file, `${ch.id}. ${ch.title}`, `${ch.count} bài`]));
+    steps(null, chapterLink(0), "", "Bắt đầu");
+  } else {
+    where("Mục lục", "index.html");
+    content.innerHTML = toHtml(data.intro) + `<h2>Các bài trong chương (${problems.length})</h2>` +
+      list(problems.map((p) => [anchor(p[0]), `${p[0]}. ${p[1]}`, `${p[2]} · ${p[3]}`]));
+    steps(chapterAt ? chapterLink(chapterAt - 1) : contents, problemLink(0), chapterAt ? "Chương trước" : "Về", "Bài đầu tiên");
+  }
+  const seen = last && content.querySelector(`.list a[href="${anchor(last)}"]`);
+  if (seen) { seen.classList.add("seen"); seen.scrollIntoView({ block: "center" }); } else window.scrollTo(0, 0);
+  watchDiagrams();
+}
+
+async function showProblem(i) {
+  const mine = ++screen;
+  const id = problems[i][0];
+  last = id;
+  document.title = `${id}. ${problems[i][1]} · ${window.BOOK_MENU.title}`;
+  window.bookMenu.show(id);
+  where(`Chương ${chapter} · bài ${i + 1}/${problems.length}`, "#ch" + chapter);
+  steps(i ? problemLink(i - 1) : { href: "#ch" + chapter, title: chapterName(chapters[chapterAt]) },
+    i + 1 < problems.length ? problemLink(i + 1) : chapterAt + 1 < chapters.length ? chapterLink(chapterAt + 1) : contents,
+    i ? "Bài trước" : "Đầu chương",
+    i + 1 < problems.length ? "Bài tiếp theo" : chapterAt + 1 < chapters.length ? "Chương tiếp theo" : "Hết sách");
+  window.scrollTo(0, 0);
+  if (!(id in texts)) {
+    content.innerHTML = `<h1>${id}. ${escape(problems[i][1])}</h1><p class="problem">Đang tải bài...</p>`;
+    try { await loadPart(Math.floor(i / data.partSize) + 1); } catch (err) { console.error(err); }
+    if (mine !== screen) return;
+  }
+  if (id in texts) content.innerHTML = toHtml(texts[id]);
+  else {
+    content.innerHTML = `<h1>${id}. ${escape(problems[i][1])}</h1><p class="problem">Không tải được bài này. Kiểm tra mạng rồi <button id="again">Thử lại</button></p>`;
+    document.getElementById("again").addEventListener("click", show);
+  }
+  watchDiagrams();
+}
+
+function show() {
+  closeViewer();
+  const m = /^#p0*(\d+)$/.exec(location.hash);
+  const i = m ? order.get(Number(m[1])) : undefined;
+  if (i === undefined) showFront(); else showProblem(i);
+}
+
+/* ---------- diagrams ---------- */
+
+let mermaidReady = null;
+function loadMermaid() {
+  if (!mermaidReady) {
+    mermaidReady = import(MERMAID).then((m) => {
+      const theme = document.documentElement.dataset.theme;
+      const dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      m.default.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
+      return m.default;
+    });
+    mermaidReady.catch(() => { mermaidReady = null; });
+  }
+  return mermaidReady;
+}
+
+// Draw diagrams only when they come near the screen, one batch at a time.
 const waiting = new Set();
 let busy = false;
 async function drawSome() {
-  if (busy || !waiting.size) return;
+  if (busy) return;
   busy = true;
-  const nodes = [...waiting].slice(0, 8);
-  nodes.forEach((n) => waiting.delete(n));
-  try { await mermaid.run({ nodes }); } catch (err) { console.error(err); }
-  busy = false;
-  drawSome();
-}
-const seen = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (e.isIntersecting) { seen.unobserve(e.target); waiting.add(e.target); }
+  while (waiting.size) {
+    const nodes = [...waiting].filter((n) => n.isConnected);
+    waiting.clear();
+    if (!nodes.length) break;
+    try {
+      const mermaid = await loadMermaid();
+      await mermaid.run({ nodes: nodes.filter((n) => n.isConnected) });
+    } catch (err) {
+      console.error(err);
+      if (!mermaidReady) nodes.forEach((n) => n.closest(".diagram").classList.add("failed"));
+    }
+    nodes.forEach(fitDiagram);
   }
+  busy = false;
+}
+// A wide diagram squeezed into a phone screen can't be read, so keep it at 60% or more and let it scroll.
+function fitDiagram(node) {
+  const svg = node.querySelector("svg");
+  if (!svg) return;
+  node.closest(".diagram").classList.add("drawn");
+  const width = svg.viewBox.baseVal.width;
+  if (width) svg.style.minWidth = `${Math.round(Math.min(width * 0.6, 1200))}px`;
+}
+const near = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { near.unobserve(e.target); waiting.add(e.target); }
   drawSome();
-}, { rootMargin: "1500px 0px" });
-content.querySelectorAll("pre.mermaid").forEach((n) => seen.observe(n));
+}, { rootMargin: "800px 0px" });
+function watchDiagrams() {
+  near.disconnect();
+  content.querySelectorAll("pre.mermaid").forEach((n) => near.observe(n));
+}
 
-if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
-window.addEventListener("hashchange", () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
+content.addEventListener("click", (e) => {
+  const box = e.target.closest(".diagram");
+  if (!box) return;
+  if (box.classList.contains("failed")) {
+    box.classList.remove("failed");
+    waiting.add(box.querySelector("pre.mermaid"));
+    drawSome();
+    return;
+  }
+  const svg = box.querySelector("svg");
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  if (svg && (e.target.closest("button.zoom") || touch || e.detail === 2)) openViewer(svg);
+});
+
+/* ---------- full-screen viewer: pinch, wheel and buttons zoom, one finger or the mouse drags ---------- */
 
 const viewer = document.getElementById("viewer");
 const stage = viewer.querySelector(".stage");
-let pz = null;
+let view = null; // { svg, x, y, w, h: the diagram's own box; k: scale; tx, ty: shift }
+let pushed = false;
+
+function paint() {
+  if (!view || view.frame) return;
+  view.frame = requestAnimationFrame(() => {
+    if (!view) return;
+    view.frame = 0;
+    const { svg, k, tx, ty } = view;
+    svg.setAttribute("viewBox", `${-tx / k} ${-ty / k} ${stage.clientWidth / k} ${stage.clientHeight / k}`);
+  });
+}
+function fit() {
+  if (!view) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  view.fit = Math.min(w / view.w, h / view.h) * 0.94;
+  view.k = Math.min(view.fit, 2);
+  view.tx = (w - view.w * view.k) / 2 - view.x * view.k;
+  view.ty = (h - view.h * view.k) / 2 - view.y * view.k;
+  paint();
+}
+function zoomAt(px, py, factor) {
+  if (!view) return;
+  const k = Math.max(view.fit * 0.5, Math.min(Math.max(view.fit, 1) * 12, view.k * factor));
+  view.tx = px - (px - view.tx) * k / view.k;
+  view.ty = py - (py - view.ty) * k / view.k;
+  view.k = k;
+  paint();
+}
 function openViewer(svg) {
-  stage.innerHTML = "";
+  const box = svg.viewBox.baseVal;
   const copy = svg.cloneNode(true);
   copy.removeAttribute("style");
   copy.setAttribute("width", "100%");
   copy.setAttribute("height", "100%");
-  stage.appendChild(copy);
+  view = { svg: copy, x: box.x, y: box.y, w: box.width || 1, h: box.height || 1 };
+  stage.replaceChildren(copy);
   viewer.classList.add("show");
-  pz = svgPanZoom(copy, { zoomEnabled: true, controlIconsEnabled: false, fit: true, center: true, minZoom: 0.2, maxZoom: 40, zoomScaleSensitivity: 0.3 });
+  fit();
+  // The phone's Back button closes the diagram instead of leaving the problem.
+  try { history.pushState({ diagram: true }, ""); pushed = true; } catch { pushed = false; }
+  viewer.querySelector("[data-act=close]").focus({ preventScroll: true });
 }
-function closeViewer() { if (pz) { pz.destroy(); pz = null; } viewer.classList.remove("show"); stage.innerHTML = ""; }
-content.addEventListener("click", (e) => {
-  const btn = e.target.closest("button.zoom");
-  const box = e.target.closest(".diagram");
-  if (box && (btn || e.detail === 2)) { const svg = box.querySelector("svg"); if (svg) openViewer(svg); }
+function closeViewer() {
+  if (!view) return;
+  view = null;
+  fingers.clear();
+  viewer.classList.remove("show");
+  stage.replaceChildren();
+}
+function dismiss() {
+  closeViewer();
+  if (pushed) { pushed = false; history.back(); }
+}
+window.addEventListener("popstate", () => { pushed = false; closeViewer(); });
+
+const fingers = new Map();
+const spot = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+const middle = () => {
+  const [a, b] = [...fingers.values()];
+  return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) } : { x: a.x, y: a.y, d: 0 };
+};
+stage.addEventListener("pointerdown", (e) => {
+  if (fingers.size >= 2) return;
+  fingers.set(e.pointerId, spot(e));
+  stage.setPointerCapture(e.pointerId);
 });
+stage.addEventListener("pointermove", (e) => {
+  if (!view || !fingers.has(e.pointerId)) return;
+  const before = middle();
+  fingers.set(e.pointerId, spot(e));
+  const after = middle();
+  view.tx += after.x - before.x;
+  view.ty += after.y - before.y;
+  if (before.d > 0 && after.d > 0) zoomAt(after.x, after.y, after.d / before.d);
+  paint();
+});
+for (const type of ["pointerup", "pointercancel"]) stage.addEventListener(type, (e) => fingers.delete(e.pointerId));
+stage.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const p = spot(e);
+  zoomAt(p.x, p.y, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.002)));
+}, { passive: false });
+// Without this the browser may treat a quick drag as a fling and swallow the next tap, such as Close.
+stage.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+stage.addEventListener("dblclick", (e) => { const p = spot(e); zoomAt(p.x, p.y, 2); });
 viewer.querySelector(".bar").addEventListener("click", (e) => {
   const act = e.target.dataset.act;
-  if (act === "close") closeViewer();
-  else if (pz && act === "in") pz.zoomIn();
-  else if (pz && act === "out") pz.zoomOut();
-  else if (pz && act === "reset") { pz.resetZoom(); pz.fit(); pz.center(); }
+  if (act === "close") dismiss();
+  else if (act === "reset") fit();
+  else if (act) zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, act === "in" ? 1.5 : 1 / 1.5);
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeViewer(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && view) dismiss(); });
+window.addEventListener("resize", fit);
+
+window.bookMenu.start(problems);
+window.addEventListener("hashchange", show);
+show();
 })();
 """
 
-BOOK_CSS = r""":root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --panel: #f6f8fa; --accent: #0969da; }
+BOOK_CSS = r""":root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --panel: #f6f8fa; --accent: #0969da; --bar: 48px; color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #30363d; --panel: #161b22; --accent: #4493f8; }
+  :root:not([data-theme=light]) { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #30363d; --panel: #161b22; --accent: #4493f8; color-scheme: dark; }
 }
-:root[data-theme=dark] { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #30363d; --panel: #161b22; --accent: #4493f8; }
+:root[data-theme=dark] { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #30363d; --panel: #161b22; --accent: #4493f8; color-scheme: dark; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(var(--bar) + 8px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
-#nav { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; overflow-y: auto; padding: 16px; border-right: 1px solid var(--line); background: var(--panel); font-size: 14px; }
-#nav .home { display: block; font-weight: 600; margin-bottom: 10px; color: var(--fg); text-decoration: none; }
-#nav ul { list-style: none; padding-left: 0; margin: 0; }
-#nav > ul > li { position: relative; padding-right: 28px; }
-#nav ul ul { padding-left: 14px; margin: 2px 0 8px; display: none; }
+button { font: inherit; color: var(--fg); cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* menu */
+#nav { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; overflow-y: auto; overscroll-behavior: contain; padding: 16px; border-right: 1px solid var(--line); background: var(--panel); font-size: 14px; z-index: 5; }
+#nav .top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+#nav .home { flex: 1; font-weight: 600; }
+#nav button.close { display: none; }
+#nav ul { list-style: none; padding: 0; margin: 0; }
+#nav .chapters > li { position: relative; }
+#nav a.ch { padding-right: 36px; }
+#nav .chapters ul { padding-left: 14px; margin: 2px 0 8px; display: none; }
 #nav li.open > ul { display: block; }
 #nav li.current > a.ch { font-weight: 600; color: var(--accent); }
-#nav a { color: var(--fg); text-decoration: none; display: block; padding: 2px 0; }
+#nav a { color: var(--fg); text-decoration: none; display: block; padding: 3px 0; overflow-wrap: anywhere; }
 #nav a:hover { color: var(--accent); }
-#nav button.toggle { position: absolute; top: 0; right: 0; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); cursor: pointer; line-height: 1; }
-#nav input { width: 100%; padding: 6px 8px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font-size: 16px; }
-main, .pager { margin-left: 300px; padding: 24px 48px; max-width: 1000px; }
-main a, .pager a { color: var(--accent); }
-.pager { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; border-top: 1px solid var(--line); padding-bottom: 80px; }
-h1 { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-top: 48px; }
-h2 { margin-top: 40px; }
-hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
-code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 90%; }
+#nav a[aria-current] { color: var(--accent); font-weight: 600; }
+#nav .more { color: var(--muted); padding: 6px 0; }
+#nav button.toggle { position: absolute; top: 2px; right: 0; width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); line-height: 1; padding: 0; }
+#nav input { width: 100%; padding: 8px 10px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; font-size: 16px; }
+#shade { display: none; }
+
+/* page */
+#page { margin-left: 300px; }
+#bar { position: sticky; top: 0; z-index: 3; height: var(--bar); display: flex; align-items: center; gap: 4px; padding: 0 48px; max-width: 1000px; background: var(--bg); border-bottom: 1px solid var(--line); }
+#bar a, #bar button { text-decoration: none; color: var(--fg); }
+#where { flex: 1; min-width: 0; line-height: var(--bar); font-size: 14px; color: var(--muted) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .step { flex: none; width: 48px; height: 44px; display: grid; place-items: center; font-size: 28px; line-height: 1; border-radius: 6px; }
+#bar .step:hover { background: var(--panel); }
+#menu-open { display: none; }
+main { padding: 24px 48px; max-width: 1000px; min-height: 60vh; overflow-wrap: break-word; }
+main a, #pager a { color: var(--accent); }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 8px 0 16px; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin: 36px 0 12px; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 28px 0 8px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 90%; overflow-wrap: anywhere; }
 pre { background: var(--panel); padding: 12px 16px; border-radius: 6px; overflow-x: auto; }
-pre code { background: none; padding: 0; }
-table { border-collapse: collapse; margin: 12px 0; }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+.scroll { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; }
 th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+.scroll code { overflow-wrap: normal; }
 blockquote { margin: 0; padding: 0 16px; color: var(--muted); border-left: 4px solid var(--line); }
-.diagram { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 16px 0; background: var(--bg); overflow: hidden; min-height: 120px; }
-.diagram pre.mermaid:not([data-processed]) { color: var(--muted); }
+.problem { color: var(--muted); }
+.problem button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.list li { border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 62px; }
+.list a { display: block; padding: 9px 8px; text-decoration: none; line-height: 1.4; }
+.list a:hover, .list a.seen { background: var(--panel); }
+.list b { font-weight: 600; display: block; }
+.list small { color: var(--muted); font-size: 14px; }
+#pager { max-width: 1000px; padding: 16px 48px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#pager a { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; text-decoration: none; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+#pager a:hover { background: var(--panel); }
+#pager .next { text-align: right; grid-column: 2; }
+#pager small { display: block; color: var(--muted); font-size: 13px; }
+
+/* diagrams */
+.diagram { position: relative; border: 1px solid var(--line); border-radius: 8px; margin: 16px 0; background: var(--bg); min-height: 120px; }
+.diagram .draw { overflow-x: auto; padding: 48px 12px 12px; }
+.diagram pre.mermaid { margin: 0; padding: 0; background: none; overflow: visible; }
+.diagram:not(.drawn) pre.mermaid { font-size: 0; }
+.diagram:not(.drawn) .draw::after { content: "Đang vẽ sơ đồ..."; color: var(--muted); font-size: 14px; }
+.diagram.failed { cursor: pointer; }
+.diagram.failed .draw::after { content: "Không tải được thư viện vẽ sơ đồ. Kiểm tra mạng rồi chạm vào đây để thử lại."; }
+.diagram:not(.drawn) button.zoom { display: none; }
 .diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-.diagram button.zoom { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.diagram button.zoom { position: absolute; top: 6px; right: 6px; z-index: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; min-height: 36px; font-size: 13px; }
 #viewer { position: fixed; inset: 0; background: var(--bg); display: none; z-index: 10; }
 #viewer.show { display: block; }
-#viewer .stage { position: absolute; inset: 48px 0 0 0; }
-#viewer .stage svg { width: 100%; height: 100%; max-width: none !important; }
-#viewer .bar { position: absolute; top: 0; left: 0; right: 0; height: 48px; display: flex; gap: 8px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
-#viewer .bar button { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
-#viewer .bar span { color: var(--muted); font-size: 13px; margin-left: auto; }
-@media (max-width: 800px) { #nav { position: static; width: auto; height: auto; max-height: 40vh; } main, .pager { margin-left: 0; padding: 16px; } }
+#viewer .stage { position: absolute; inset: 52px 0 40px 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#viewer .stage svg { display: block; width: 100%; height: 100%; }
+#viewer .bar { position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; gap: 8px; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--panel); }
+#viewer .bar button { flex: none; min-width: 44px; height: 44px; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 0 12px; }
+#viewer .bar [data-act=close] { margin-left: auto; }
+#viewer > p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 16px 12px; color: var(--muted); font-size: 13px; text-align: center; pointer-events: none; }
+#viewer .touch { display: none; }
+@media (pointer: coarse) { #viewer .touch { display: block; } #viewer .mouse { display: none; } }
+
+@media (max-width: 800px) {
+  #nav { width: min(340px, 88vw); font-size: 16px; padding: 8px 16px 32px; visibility: hidden; transform: translateX(-100%); transition: transform .18s, visibility .18s; }
+  .menu-open #nav { visibility: visible; transform: none; }
+  #nav button.close { display: block; width: 44px; height: 44px; border: 0; background: none; font-size: 18px; }
+  #nav a { padding: 10px 0; line-height: 1.4; }
+  #nav a.ch { padding-right: 52px; }
+  #nav button.toggle { top: 0; width: 44px; height: 44px; font-size: 20px; }
+  #shade { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 4; }
+  .menu-open #shade { display: block; }
+  .menu-open { overflow: hidden; }
+  #page { margin-left: 0; }
+  #bar { padding: 0 4px; }
+  #menu-open { display: block; flex: none; width: 48px; height: 44px; border: 0; background: none; font-size: 22px; line-height: 1; }
+  main { padding: 16px; }
+  main ul, main ol:not(.list) { padding-left: 24px; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  #pager { padding: 8px 16px 48px; }
+}
+@media (prefers-reduced-motion: reduce) { #nav { transition: none; } }
 """
+
 
 if __name__ == "__main__":
     sys.exit(main())
