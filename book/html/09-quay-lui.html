@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chương 9. Quay lui · Tư duy giải thuật qua LeetCode</title>
-<meta name="claude:search" content="A Vietnamese book on how to think through LeetCode problems, split into topic chapters such as arrays, two pointers, binary search, backtracking and dynamic programming. Readers see one problem at a time with previous and next, on a phone or a computer, open a menu to change chapter or search problems by number or name, and pinch or scroll to zoom each flowchart. It reads like an algorithms study guide or textbook.">
+<meta name="claude:search" content="A Vietnamese book on how to think through LeetCode problems, split into topic chapters such as arrays, two pointers, binary search, backtracking and dynamic programming. Readers see one problem at a time with previous and next, continue where they stopped, star problems, see which ones they have read, search by number or name, and pinch or scroll to zoom each flowchart. It reads like an algorithms study guide or textbook.">
 <link rel="stylesheet" href="book.css">
 </head>
 <body data-chapter="9">
@@ -14,9 +14,11 @@
 <header id="bar">
   <button id="menu-open" aria-label="Mở menu" aria-controls="nav" aria-expanded="false">☰</button>
   <a id="where" href="index.html"></a>
+  <button id="star" class="step" aria-pressed="false" hidden>☆</button>
   <a id="prev" class="step">‹</a>
   <a id="next" class="step">›</a>
 </header>
+<a id="jump" hidden></a>
 <main id="content">Đang tải...</main>
 <footer id="pager"></footer>
 </div>

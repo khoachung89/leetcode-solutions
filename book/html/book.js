@@ -53,10 +53,213 @@ function loadPart(n) {
   return parts.get(n);
 }
 
+/* ---------- what the reader has done: last place, problems read, starred problems ----------
+   Kept in this browser (localStorage). On claude.ai it is also kept in the page's database, in the
+   reader's own private part, so it follows them to their other devices. Both may be missing: the book
+   then works the same and only forgets. Everything read back is checked and escaped before it is shown. */
+
+const KEYS = { place: "leetcode-book.place", marks: "leetcode-book.marks" };
+let place = null;                      // { p: problem, ch, title, i, n, k: block at the top of the screen, f: how far into it, t: ms }
+const marks = { read: {}, star: {} };  // problem -> time in seconds, negative when switched off, so the newest choice wins
+const has = (kind, id) => marks[kind][id] > 0;
+
+function absorbPlace(x) {
+  if (!x || !Number.isInteger(x.p) || x.p < 1 || !Number.isFinite(x.t)) return false;
+  const t = Math.min(x.t, Date.now());
+  if (place && place.t >= t) return false;
+  const num = (v) => Number.isFinite(v) && v >= 0 ? v : 0;
+  place = { p: x.p, ch: num(x.ch), title: String(x.title || "").slice(0, 200), i: num(x.i), n: num(x.n), k: num(x.k), f: Math.min(num(x.f), 1), t };
+  return true;
+}
+function absorbMarks(x) {
+  let changed = false;
+  for (const kind of ["read", "star"]) for (const [id, v] of Object.entries((x && x[kind]) || {})) {
+    if (/^\d{1,6}$/.test(id) && Number.isFinite(v) && Math.abs(v) > Math.abs(marks[kind][id] || 0)) { marks[kind][id] = v; changed = true; }
+  }
+  return changed;
+}
+const absorb = { place: absorbPlace, marks: absorbMarks };
+const own = { place: () => place, marks: () => marks };
+
+function readLocal(name) {
+  try { return absorb[name](JSON.parse(localStorage.getItem(KEYS[name]))); } catch { return false; }
+}
+function save(name) {
+  readLocal(name); // another tab may have saved something newer
+  try { localStorage.setItem(KEYS[name], JSON.stringify(own[name]())); } catch { /* storage is off or full */ }
+  push(name, name === "place" ? 5000 : 1000);
+}
+function setMark(kind, id, on) {
+  const t = Math.max(Math.floor(Date.now() / 1000), Math.abs(marks[kind][id] || 0) + 1);
+  marks[kind][id] = on ? t : -t;
+  save("marks");
+  refresh();
+}
+
+const cloud = {}; // name -> { ref, remote: what the database holds, ready, busy, again, timer }
+function newer(name) {
+  const { remote } = cloud[name];
+  if (name === "place") return Boolean(place) && !(remote && remote.t >= place.t);
+  return ["read", "star"].some((kind) => Object.entries(marks[kind]).some(([id, v]) => !(Math.abs(((remote && remote[kind]) || {})[id] || 0) >= Math.abs(v))));
+}
+function push(name, delay) {
+  const c = cloud[name];
+  if (c && c.ready && !c.timer) c.timer = setTimeout(() => flush(name), delay);
+}
+async function flush(name) {
+  const c = cloud[name];
+  if (!c || !c.ready) return;
+  clearTimeout(c.timer);
+  c.timer = 0;
+  if (c.busy) { c.again = true; return; }
+  if (!newer(name)) return;
+  c.busy = true;
+  const value = JSON.parse(JSON.stringify(own[name]()));
+  try { await c.ref.set(value); c.remote = value; }
+  catch (err) { if (!err || err.code !== "unavailable") c.ready = false; } // refused: stay with this browser's copy
+  c.busy = false;
+  if (c.again) { c.again = false; push(name, 1000); }
+}
+async function connect() {
+  if (!window.claude || !window.claude.use) return;
+  const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+  const id = db && user && await user.id();
+  if (!id) return;
+  for (const name of ["place", "marks"]) {
+    const c = cloud[name] = { ref: db.doc(`data/users/${id}/${name}`), remote: null, ready: false };
+    c.ref.onSnapshot((snap) => {
+      if (snap.metadata.hasPendingWrites) return;
+      const value = snap.exists ? snap.data() : null;
+      if (absorb[name](value)) {
+        try { localStorage.setItem(KEYS[name], JSON.stringify(own[name]())); } catch { /* see save() */ }
+        if (name === "place") elsewhere = true;
+        if (name === "place" && !hands && place.p === shown) goToPlace();
+        refresh();
+      }
+      if (snap.metadata.fromCache) return;
+      c.remote = value;
+      if (!c.ready) { c.ready = true; push(name, 500); }
+    }, () => { c.ready = false; });
+  }
+}
+
+/* The place inside a problem: the block at the top of the screen, so it holds on any screen width. */
+const topLine = () => document.getElementById("bar").getBoundingClientRect().bottom + 8;
+let shown = null;    // number of the problem whose text is on screen
+let hands = false;   // an old tab that merely reopens must not replace a newer place: wait until the reader moves
+let elsewhere = false; // a newer place came from another device while this page was open
+let spotHere = null; // the place this page last saved or went back to
+let aim = null;      // block to keep at the top while diagrams above and around it are still being drawn
+function record() {
+  if (!hands || shown === null || aim) return;
+  const i = order.get(shown);
+  const line = topLine();
+  let k = 0, f = 0;
+  if (window.scrollY > 8) [...content.children].some((el, n) => {
+    const r = el.getBoundingClientRect();
+    if (r.top > line) return true;
+    k = n;
+    f = r.height ? Math.min((line - r.top) / r.height, 1) : 0;
+  });
+  f = Math.round(f * 1000) / 1000;
+  // Only a move made here counts: leaving a page open must not replace a newer place from another device.
+  if (spotHere && spotHere.p === shown && spotHere.k === k && Math.abs(spotHere.f - f) < 0.002) return;
+  spotHere = { p: shown, k, f };
+  const changed = !place || place.p !== shown;
+  place = { p: shown, ch: chapter, title: problems[i][1], i: i + 1, n: problems.length, k, f, t: Date.now() };
+  save("place");
+  if (changed) refresh();
+}
+function takeAim() {
+  if (!aim) return;
+  const r = aim.el.getBoundingClientRect();
+  window.scrollBy(0, r.top + r.height * aim.f - topLine());
+}
+function goToPlace() {
+  const el = (place.k || place.f) && content.children[place.k];
+  spotHere = { p: place.p, k: place.k, f: place.f };
+  if (!el) return;
+  const target = aim = { el, f: place.f };
+  takeAim();
+  setTimeout(() => { if (aim === target) aim = null; }, 8000);
+}
+function touched() { aim = null; hands = true; }
+for (const type of ["pointerdown", "wheel", "keydown", "touchstart"]) window.addEventListener(type, touched, { passive: true });
+let scrollTimer = 0;
+window.addEventListener("scroll", () => { if (!scrollTimer) scrollTimer = setTimeout(() => { scrollTimer = 0; record(); }, 400); }, { passive: true });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { record(); flush("place"); flush("marks"); } });
+window.addEventListener("pagehide", record);
+window.addEventListener("storage", (e) => { if (Object.values(KEYS).includes(e.key) && (readLocal("place") | readLocal("marks"))) refresh(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted && (readLocal("place") | readLocal("marks"))) refresh(); });
+
+/* Shows the current state on whatever is on screen, without drawing the screen again. */
+function placeLink() {
+  const ch = place && chapters.find((c) => c.id === (data.ids ? chapterOf(place.p) : place.ch));
+  return ch ? { href: (ch.id === chapter ? "" : ch.file) + anchor(place.p), title: `${place.p}. ${place.title}`, note: `Chương ${ch.id} · bài ${place.i}/${place.n}`, ch } : null;
+}
+const chapterOf = (id) => { const e = Object.entries(data.ids).find(([, ids]) => ids.includes(id)); return e && Number(e[0]); };
+const starred = () => Object.keys(marks.star).filter((id) => has("star", id)).sort((a, b) => marks.star[b] - marks.star[a]).map(Number);
+function refresh() {
+  const link = placeLink();
+  const stars = starred().length;
+  const starsHref = (chapter ? "index.html" : "") + "#danh-dau";
+  window.bookMenu.refresh((link && link.ch && place.p !== shown ? `<a href="${link.href}"><b>Đọc tiếp</b> ${escape(link.title)}</a>` : "") +
+    (stars ? `<a href="${starsHref}">★ Bài đã đánh dấu (${stars})</a>` : ""));
+  const jump = document.getElementById("jump");
+  jump.hidden = !(elsewhere && link && shown !== null && place.p !== shown);
+  if (!jump.hidden) { jump.href = link.href; jump.textContent = `Đọc tiếp: ${link.title}`; }
+  const top = document.getElementById("resume");
+  if (top) top.innerHTML =
+    (link && (!chapter || link.ch.id === chapter) ? `<a class="go" href="${link.href}"><small>Đọc tiếp</small><b>${escape(link.title)}</b><small>${link.note}</small></a>` : "") +
+    (stars && !chapter ? `<a href="${starsHref}">★ Bài đã đánh dấu (${stars})</a>` : "");
+  content.querySelectorAll(".list a[data-p]").forEach((a) => {
+    const id = a.dataset.p;
+    a.querySelector("i").textContent = (has("star", id) ? " ★" : "") + (has("read", id) ? " ✓" : "");
+  });
+  content.querySelectorAll("[data-count]").forEach((el) => {
+    const ids = data.ids ? data.ids[el.dataset.count] : problems.map((p) => p[0]);
+    const n = ids.filter((id) => has("read", id)).length;
+    el.textContent = n ? ` · đã đọc ${n}` : "";
+  });
+  const star = document.getElementById("star");
+  star.hidden = shown === null;
+  if (shown !== null) {
+    const on = has("star", shown);
+    star.textContent = on ? "★" : "☆";
+    star.setAttribute("aria-pressed", on);
+    star.setAttribute("aria-label", star.title = on ? "Bỏ đánh dấu bài này" : "Đánh dấu bài này");
+    const done = document.getElementById("done");
+    if (done) {
+      done.setAttribute("aria-pressed", has("read", shown));
+      done.textContent = has("read", shown) ? "✓ Đã đọc" : "Đánh dấu là đã đọc";
+    }
+  }
+}
+document.getElementById("star").addEventListener("click", () => { if (shown !== null) setMark("star", shown, !has("star", shown)); });
+
+/* Reaching the end of a problem ticks it; the button there takes the tick off or puts it back. */
+let endTimer = 0;
+const atEnd = new IntersectionObserver((entries) => {
+  clearTimeout(endTimer);
+  const id = shown;
+  if (entries[entries.length - 1].isIntersecting) endTimer = setTimeout(() => {
+    if (id === shown && hands && !has("read", id)) { atEnd.disconnect(); setMark("read", id, true); }
+  }, 1500);
+});
+function addEnd() {
+  const p = document.createElement("p");
+  p.className = "problem end";
+  p.innerHTML = `<button id="done"></button>`;
+  p.firstChild.addEventListener("click", () => { atEnd.disconnect(); clearTimeout(endTimer); setMark("read", shown, !has("read", shown)); });
+  content.appendChild(p);
+  atEnd.disconnect();
+  atEnd.observe(p);
+}
+
 /* ---------- screens ---------- */
 
-const list = (rows) => `<ol class="list">${rows.map(([href, title, note]) =>
-  `<li><a href="${href}"><b>${escape(title)}</b><small>${escape(note)}</small></a></li>`).join("")}</ol>`;
+const list = (rows) => `<ol class="list">${rows.map(([href, title, note, extra]) =>
+  `<li><a href="${href}"${extra && extra.p ? ` data-p="${extra.p}"` : ""}><b>${escape(title)}<i></i></b><small>${escape(note)}${extra && extra.count ? `<span data-count="${extra.count}"></span>` : ""}</small></a></li>`).join("")}</ol>`;
 const problemLink = (i) => ({ href: anchor(problems[i][0]), title: `${problems[i][0]}. ${problems[i][1]}` });
 const chapterLink = (i) => ({ href: chapters[i].file, title: chapterName(chapters[i]) });
 const contents = { href: "index.html", title: "Mục lục" };
@@ -79,27 +282,59 @@ function where(text, href) {
 let screen = 0;
 let last = null; // problem shown before, to find the reader's place in the list again
 
+function leave() {
+  shown = null;
+  aim = null;
+  clearTimeout(endTimer);
+  atEnd.disconnect();
+}
 function showFront() {
   screen++;
   document.title = pageTitle;
   window.bookMenu.show(null);
   if (!chapter) {
     where(window.BOOK_MENU.title, "index.html");
-    content.innerHTML = toHtml(data.intro) + "<h2>Mục lục</h2>" +
-      list(chapters.map((ch) => [ch.file, `${ch.id}. ${ch.title}`, `${ch.count} bài`]));
+    content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) + "<h2>Mục lục</h2>" +
+      list(chapters.map((ch) => [ch.file, `${ch.id}. ${ch.title}`, `${ch.count} bài`, { count: ch.id }]));
     steps(null, chapterLink(0), "", "Bắt đầu");
   } else {
     where("Mục lục", "index.html");
-    content.innerHTML = toHtml(data.intro) + `<h2>Các bài trong chương (${problems.length})</h2>` +
-      list(problems.map((p) => [anchor(p[0]), `${p[0]}. ${p[1]}`, `${p[2]} · ${p[3]}`]));
+    content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) +
+      `<h2>Các bài trong chương</h2><p class="problem">${problems.length} bài<span data-count="${chapter}"></span></p>` +
+      list(problems.map((p) => [anchor(p[0]), `${p[0]}. ${p[1]}`, `${p[2]} · ${p[3]}`, { p: p[0] }]));
     steps(chapterAt ? chapterLink(chapterAt - 1) : contents, problemLink(0), chapterAt ? "Chương trước" : "Về", "Bài đầu tiên");
   }
   const seen = last && content.querySelector(`.list a[href="${anchor(last)}"]`);
+  refresh();
   if (seen) { seen.classList.add("seen"); seen.scrollIntoView({ block: "center" }); } else window.scrollTo(0, 0);
   watchDiagrams();
 }
 
-async function showProblem(i) {
+async function showStars() {
+  const mine = ++screen;
+  document.title = `Bài đã đánh dấu · ${pageTitle}`;
+  window.bookMenu.show(null);
+  where("Mục lục", "index.html");
+  steps(contents, null, "Về", "");
+  window.scrollTo(0, 0);
+  const ids = starred();
+  const head = "<h1>★ Bài đã đánh dấu</h1>";
+  if (!ids.length) content.innerHTML = head + `<p>Chưa có bài nào. Khi đọc một bài, chạm ☆ ở thanh trên cùng để đánh dấu.</p>`;
+  else {
+    content.innerHTML = head + `<p class="problem">Đang tải...</p>`;
+    let names = null;
+    try { names = await window.bookMenu.all(); } catch (err) { console.error(err); }
+    if (mine !== screen) return;
+    content.innerHTML = head + list(ids.flatMap((id) => {
+      const ch = chapters.find((c) => c.id === chapterOf(id));
+      const p = ch && names && names[ch.id].find((x) => x[0] === id);
+      return ch ? [[ch.file + anchor(id), p ? `${id}. ${p[1]}` : `Bài ${id}`, chapterName(ch), { p: id }]] : [];
+    }));
+  }
+  refresh();
+}
+
+async function showProblem(i, arrived) {
   const mine = ++screen;
   const id = problems[i][0];
   last = id;
@@ -116,19 +351,38 @@ async function showProblem(i) {
     try { await loadPart(Math.floor(i / data.partSize) + 1); } catch (err) { console.error(err); }
     if (mine !== screen) return;
   }
-  if (id in texts) content.innerHTML = toHtml(texts[id]);
-  else {
+  if (id in texts) {
+    content.innerHTML = toHtml(texts[id]);
+    shown = id;
+    // Opening the problem read last goes back to the same spot.
+    const again = place && place.p === id;
+    addEnd();
+    spotHere = arrived && !again ? null : { p: id, k: 0, f: 0 };
+    if (again) goToPlace();
+    if (arrived) hands = true;
+    record();
+    refresh();
+  } else {
     content.innerHTML = `<h1>${id}. ${escape(problems[i][1])}</h1><p class="problem">Không tải được bài này. Kiểm tra mạng rồi <button id="again">Thử lại</button></p>`;
     document.getElementById("again").addEventListener("click", show);
   }
   watchDiagrams();
 }
 
-function show() {
+function show(event) {
   closeViewer();
-  const m = /^#p0*(\d+)$/.exec(location.hash);
-  const i = m ? order.get(Number(m[1])) : undefined;
-  if (i === undefined) showFront(); else showProblem(i);
+  leave();
+  const m = /^#(p|ch)0*(\d+)$/.exec(location.hash);
+  if (!chapter) {
+    // The book's own link plus #p0072 or #ch10 opens that problem or chapter.
+    const ch = m && chapters.find((c) => c.id === (m[1] === "p" ? chapterOf(Number(m[2])) : Number(m[2])));
+    if (ch) location.replace(ch.file + location.hash);
+    else if (location.hash === "#danh-dau") showStars();
+    else showFront();
+    return;
+  }
+  const i = m && m[1] === "p" ? order.get(Number(m[2])) : undefined;
+  if (i === undefined) showFront(); else showProblem(i, Boolean(event));
 }
 
 /* ---------- diagrams ---------- */
@@ -175,6 +429,7 @@ function fitDiagram(node) {
   node.closest(".diagram").classList.add("drawn");
   const width = svg.viewBox.baseVal.width;
   if (width) svg.style.minWidth = `${Math.round(Math.min(width * 0.6, 1200))}px`;
+  takeAim();
 }
 const near = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { near.unobserve(e.target); waiting.add(e.target); }
@@ -298,7 +553,10 @@ viewer.querySelector(".bar").addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && view) dismiss(); });
 window.addEventListener("resize", fit);
 
-window.bookMenu.start(problems);
+readLocal("place");
+readLocal("marks");
+window.bookMenu.start(problems, (id) => has("read", id));
 window.addEventListener("hashchange", show);
 show();
+connect().catch((err) => console.error(err));
 })();

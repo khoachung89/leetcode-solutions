@@ -13,11 +13,13 @@ window.BOOK_MENU = {"title":"Tư duy giải thuật qua LeetCode","chapters":[{"
   const anchor = (id) => "#p" + String(id).padStart(4, "0");
   const fileOf = (id) => id === chapter ? "" : menu.chapters.find((ch) => ch.id === id).file;
   const row = (ch, [id, title]) =>
-    `<li><a data-p="${id}" href="${fileOf(ch)}${anchor(id)}">${id}. ${esc(title)}</a></li>`;
+    `<li><a data-p="${id}" class="${isRead(id) ? "read" : ""}" href="${fileOf(ch)}${anchor(id)}">${id}. ${esc(title)}</a></li>`;
 
   let own = [];        // problems of this chapter, given by book.js
   let current = null;  // problem on screen
   let built = false;
+  let isRead = () => false;
+  let saved = "";      // links to the reader's last place and starred problems, given by book.js
   let all = null;      // promise of every chapter's problems (problems.js), loaded on first need
 
   function loadAll() {
@@ -62,7 +64,7 @@ window.BOOK_MENU = {"title":"Tư duy giải thuật qua LeetCode","chapters":[{"
     nav.innerHTML = `<div class="top"><a class="home" href="index.html">${esc(menu.title)}</a>` +
       `<button class="close" aria-label="Đóng menu">✕</button></div>` +
       `<input id="filter" type="search" placeholder="Tìm bài (số hoặc tên)..." aria-label="Tìm bài">` +
-      `<ul class="results" hidden></ul><ul class="chapters">` + menu.chapters.map((ch) =>
+      `<div class="saved">${saved}</div><ul class="results" hidden></ul><ul class="chapters">` + menu.chapters.map((ch) =>
         `<li data-ch="${ch.id}" class="${ch.id === chapter ? "current" : ""}">` +
         `<a class="ch" href="${ch.id === chapter ? "#ch" + ch.id : ch.file}">${ch.id}. ${esc(ch.title)}</a>` +
         `<button class="toggle" aria-expanded="false" aria-label="Danh sách bài chương ${ch.id}">+</button><ul></ul></li>`).join("") + `</ul>`;
@@ -116,7 +118,14 @@ window.BOOK_MENU = {"title":"Tư duy giải thuật qua LeetCode","chapters":[{"
   wide.addEventListener("change", () => { toggleMenu(false); if (wide.matches) { build(); mark(); } });
 
   window.bookMenu = {
-    start(problems) { own = problems; if (wide.matches) build(); },
+    start(problems, read) { own = problems; isRead = read; if (wide.matches) build(); },
+    all: loadAll,
+    refresh(html) {
+      saved = html;
+      if (!built) return;
+      nav.querySelector(".saved").innerHTML = html;
+      nav.querySelectorAll("a[data-p]").forEach((a) => a.classList.toggle("read", isRead(a.dataset.p)));
+    },
     show(id) { current = id; if (built) mark(); },
   };
 })();
