@@ -15,4 +15,4 @@ Cuốn sách này đi kèm kho lời giải LeetCode. Mỗi bài trong kho có l
 
 ## Xem sơ đồ
 
-Trên GitHub, sơ đồ Mermaid hiện ngay trong trang. Để phóng to thoải mái, mở file [book.html](book.html) bằng trình duyệt (tải về máy rồi mở; cần mạng để tải thư viện vẽ sơ đồ). Trong bản HTML, bấm **Phóng to** trên mỗi sơ đồ, rồi cuộn chuột để phóng to và kéo để di chuyển.
+Trên GitHub, sơ đồ Mermaid hiện ngay trong trang. Để phóng to thoải mái, mở file [html/index.html](html/index.html) bằng trình duyệt (tải về máy rồi mở; cần mạng để tải thư viện vẽ sơ đồ). Mỗi chương là một trang riêng, menu bên trái dùng chung cho mọi trang. Trong bản HTML, bấm **Phóng to** trên mỗi sơ đồ, rồi cuộn chuột để phóng to và kéo để di chuyển.

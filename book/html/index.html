@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tư duy giải thuật qua LeetCode</title>
+<meta name="claude:search" content="A Vietnamese book on how to think through LeetCode problems, split into one page per topic chapter such as arrays, two pointers, binary search, backtracking and dynamic programming. Readers move between chapters from a shared sidebar, search problems by number or name, and open each flowchart in a zoomable viewer. It reads like an algorithms study guide or textbook.">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-chapter="0">
+<nav id="nav"></nav>
+<main id="content">Đang tải...</main>
+<footer class="pager"><a href="index.html">Mục lục</a> <a href="01-mang-va-bang-bam.html">Chương 1. Mảng và bảng băm →</a></footer>
+<div id="viewer" role="dialog" aria-label="Sơ đồ phóng to">
+  <div class="bar">
+    <button data-act="in">Phóng to +</button>
+    <button data-act="out">Thu nhỏ −</button>
+    <button data-act="reset">Vừa khung</button>
+    <button data-act="close">Đóng (Esc)</button>
+    <span>Cuộn chuột để phóng to, kéo để di chuyển</span>
+  </div>
+  <div class="stage"></div>
+</div>
+<script id="book-data" type="application/json">"# Tư duy giải thuật qua LeetCode\n\nCuốn sách này đi kèm kho lời giải LeetCode. Mỗi bài trong kho có lời giải bằng Python, JavaScript, TypeScript và C#; sách thì tập trung vào phần quan trọng hơn code: **cách nghĩ** để đi tới lời giải.\n\n## Cách đọc sách\n\n- Sách chia theo **chủ đề** (mảng và bảng băm, hai con trỏ, quy hoạch động, ...), không theo số thứ tự bài. Mỗi chương mở đầu bằng phần kiến thức nền và các \"mẫu tư duy\" của chủ đề đó.\n- Mỗi bài gồm: bài toán hỏi gì (viết lại bằng lời của chúng tôi), cách nghĩ từ lời giải ngây thơ tới lời giải tốt, kiến thức cần có trước, sơ đồ minh họa ý tưởng, các bước, độ phức tạp, điều rút ra sau bài, và gợi ý bài nâng cao.\n- Cuối mỗi bài có danh sách **bài liên quan cùng tag**, để bạn luyện tiếp cùng một kỹ thuật.\n- Đề bài gốc thuộc bản quyền của LeetCode, nên sách chỉ tóm tắt yêu cầu và luôn có đường dẫn tới đề gốc.\n\n## Gợi ý lộ trình\n\n1. Đọc phần mở đầu của chương, tự giải thử vài bài dễ trong chương.\n2. Khi bí, đọc mục \"Cách nghĩ\" trước, chưa đọc lời giải. Thử lại.\n3. Đọc lời giải, so với cách của bạn, rồi làm tiếp các bài liên quan.\n\n## Xem sơ đồ\n\nTrên GitHub, sơ đồ Mermaid hiện ngay trong trang. Để phóng to thoải mái, mở file [html/index.html](index.html) bằng trình duyệt (tải về máy rồi mở; cần mạng để tải thư viện vẽ sơ đồ). Mỗi chương là một trang riêng, menu bên trái dùng chung cho mọi trang. Trong bản HTML, bấm **Phóng to** trên mỗi sơ đồ, rồi cuộn chuột để phóng to và kéo để di chuyển.\n\n## Mục lục\n\n1. [Mảng và bảng băm](01-mang-va-bang-bam.html) (472 bài)\n2. [Hai con trỏ](02-hai-con-tro.html) (129 bài)\n3. [Cửa sổ trượt](03-cua-so-truot.html) (122 bài)\n4. [Xử lý chuỗi](04-xu-ly-chuoi.html) (262 bài)\n5. [Toán học và thao tác bit](05-toan-va-bit.html) (480 bài)\n6. [Danh sách liên kết](06-danh-sach-lien-ket.html) (43 bài)\n7. [Ngăn xếp và ngăn xếp đơn điệu](07-ngan-xep.html) (88 bài)\n8. [Tìm kiếm nhị phân](08-tim-kiem-nhi-phan.html) (112 bài)\n9. [Quay lui](09-quay-lui.html) (57 bài)\n10. [Quy hoạch động](10-quy-hoach-dong.html) (413 bài)\n11. [Tham lam](11-tham-lam.html) (221 bài)\n12. [Ma trận, khoảng và mô phỏng](12-ma-tran-khoang-mo-phong.html) (104 bài)\n13. [Cây nhị phân](13-cay-nhi-phan.html) (154 bài)\n14. [Đồ thị, BFS và DFS](14-do-thi-bfs-dfs.html) (230 bài)\n15. [Thiết kế cấu trúc dữ liệu](15-thiet-ke-cau-truc-du-lieu.html) (71 bài)\n16. [Cây tiền tố (Trie)](16-cay-tien-to-trie.html) (30 bài)\n17. [Sắp xếp, heap và chia để trị](17-sap-xep-heap-chia-de-tri.html) (57 bài)\n18. [Mảng cộng dồn, cây Fenwick và cây phân đoạn](18-mang-cong-don-va-cay-fenwick.html) (135 bài)\n19. [Ngẫu nhiên và lấy mẫu](19-ngau-nhien-va-lay-mau.html) (9 bài)"</script>
+<script src="menu.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
