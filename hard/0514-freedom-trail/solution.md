@@ -1,6 +1,6 @@
 # 514. Freedom Trail
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/freedom-trail/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/freedom-trail/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
