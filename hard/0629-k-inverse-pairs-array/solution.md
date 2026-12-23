@@ -1,6 +1,6 @@
 # 629. K Inverse Pairs Array
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/k-inverse-pairs-array/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/k-inverse-pairs-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

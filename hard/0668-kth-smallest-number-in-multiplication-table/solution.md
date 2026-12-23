@@ -1,6 +1,6 @@
 # 668. Kth Smallest Number in Multiplication Table
 
-**Difficulty:** Hard · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/)
+**Difficulty:** Hard · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

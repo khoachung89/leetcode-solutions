@@ -1,6 +1,6 @@
 # 632. Smallest Range Covering Elements from K Lists
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Sliding Window, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Sliding Window, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
