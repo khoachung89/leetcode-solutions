@@ -1,6 +1,6 @@
 # 564. Find the Closest Palindrome
 
-**Difficulty:** Hard · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/find-the-closest-palindrome/)
+**Difficulty:** Hard · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/find-the-closest-palindrome/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
