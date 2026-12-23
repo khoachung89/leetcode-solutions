@@ -1,6 +1,6 @@
 # 154. Find Minimum in Rotated Sorted Array II
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

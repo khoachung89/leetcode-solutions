@@ -1,6 +1,6 @@
 # 149. Max Points on a Line
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/max-points-on-a-line/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/max-points-on-a-line/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

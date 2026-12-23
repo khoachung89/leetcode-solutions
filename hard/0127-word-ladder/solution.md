@@ -1,6 +1,6 @@
 # 127. Word Ladder
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/word-ladder/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/word-ladder/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
