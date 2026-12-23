@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>188. Best Time to Buy and Sell Stock IV: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 188, Best Time to Buy and Sell Stock IV. A price line sits beside a chain of states, buy 1, sell 1, buy 2, sell 2, and each day tries to raise the best cash in every state. Viewers play, pause, step or scrub, switch language, change speed and try random prices. It reads like a state machine dynamic programming visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>188. Best Time to Buy and Sell Stock IV</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 188, Best Time to Buy and Sell Stock IV. A price line sits beside a chain of states, buy 1, sell 1, buy 2, sell 2, and each day tries to raise the best cash in every state. Viewers play, pause, step or scrub, switch language, change speed and try random prices. It reads like a state machine dynamic programming visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [2, [2, 6, 4, 9, 3, 7]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [2, [3, 2, 6, 5, 0, 3]] },
+    free: { name: ["k rất lớn", "A generous k"], input: [3, [1, 5, 2, 8, 6, 7]] },
+  },
+  random() {
+    const n = 5 + Math.floor(Math.random() * 4);
+    return [1 + Math.floor(Math.random() * 3), Array.from({ length: n }, () => Math.floor(Math.random() * 10))];
+  },
+  code: [
+    "if 2 * k >= n:",
+    ["    # đủ lượt: lấy mọi đoạn tăng", "    # enough trades: take every rise"],
+    "    return sum(max(0, prices[i] - prices[i-1])",
+    "               for i in range(1, n))",
+    "buy  = [-prices[0]] * (k + 1)",
+    "sell = [0] * (k + 1)",
+    "for p in prices[1:]:",
+    "    for j in range(1, k + 1):",
+    "        buy[j]  = max(buy[j], sell[j-1] - p)",
+    "        sell[j] = max(sell[j], buy[j] + p)",
+    "return sell[k]",
+  ],
+
+  record([k, prices]) {
+    const n = prices.length, steps = [], M = (x) => x < 0 ? "−" + -x : String(x);
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, p: prices, ...extra });
+    // A plan is a list of days: buy, sell, buy, sell... Trades that touch or last no time are joined.
+    const trades = (plan) => {
+      const out = [];
+      for (let i = 0; i + 1 < plan.length; i += 2) {
+        if (plan[i] === plan[i + 1]) continue;
+        if (out.length && out.at(-1)[1] === plan[i]) out.at(-1)[1] = plan[i + 1]; else out.push([plan[i], plan[i + 1]]);
+      }
+      return out;
+    };
+    const buy = Array(k + 1).fill(-prices[0]), sell = Array(k + 1).fill(0), bp = buy.map(() => [0]), sp = sell.map(() => []), log = [];
+    const init = { buy: [...buy], sell: [...sell] };
+    for (let i = 1; i < n && k < 50; i++) for (let j = 1; j <= k; j++) {
+      const p = prices[i], b0 = buy[j], s0 = sell[j], viaB = sell[j - 1] - p;
+      if (viaB > b0) { buy[j] = viaB; bp[j] = [...sp[j - 1], i]; }
+      const viaS = buy[j] + p;
+      if (viaS > s0) { sell[j] = viaS; sp[j] = [...bp[j], i]; }
+      log.push({ i, j, p, b0, s0, viaB, viaS, from: sell[j - 1], buy: [...buy], sell: [...sell], bp: [...bp[j]], sp: [...sp[j]], upB: viaB > b0, upS: viaS > s0 });
+    }
+    const free = 2 * k >= n, rises = [], climbs = [];
+    for (let i = 1; i < n; i++) if (prices[i] > prices[i - 1]) {
+      rises.push([i - 1, i]);
+      if (climbs.length && climbs.at(-1)[1] === i - 1) climbs.at(-1)[1] = i; else climbs.push([i - 1, i]);
+    }
+    const gain = (p, l) => l.reduce((a, [x, y]) => a + p[y] - p[x], 0), answer = free ? gain(prices, rises) : sell[k], bestPlan = free ? climbs : trades(sp[k]);
+    if (gain(prices, bestPlan) !== answer || bestPlan.length > k) throw new Error("the plan does not earn the answer");
+    const K = [k === 1 ? "1 lần" : `${k} lần`, k === 1 ? "one trade" : `${k} trades`];
+
+    push(0, [`Mua thấp, bán cao, tối đa ${K[0]}`, `Buy low, sell high, at most ${K[1]}`], n > 1 ? [`Đây là giá cổ phiếu trong ${n} ngày. Một lần giao dịch là <b>mua rồi bán</b>. Muốn mua lần nữa thì phải bán xong đã.`, `These are the share prices over ${n} days. One trade is a <b>buy, then a sell</b>. You must sell before you can buy again.`] : ["Chỉ có một ngày. Phải mua trước rồi mới bán, nên không thể có lãi.", "There is only one day. You must buy before you sell, so no profit is possible."]);
+    push(0, [`Lãi lớn nhất ở đây là ${answer}`, `The best profit here is ${answer}`], bestPlan.length ? [`Thanh xanh bên dưới nối ngày mua với ngày bán, kèm tiền lãi. Làm sao tìm ra được cách này?`, `The green bars below run from the buying day to the selling day and show the profit. How can we find this plan?`] : ["Giá không tăng vào ngày nào, nên tốt nhất là không mua gì.", "The price never goes up, so the best plan is to buy nothing."], { trades: bestPlan });
+
+    // The trap: keep the k steepest climbs. Shown on this input if it fails here, otherwise on a small one.
+    const greedy = (p, kk) => {
+      const c = [];
+      for (let i = 1; i < p.length; i++) if (p[i] > p[i - 1]) { if (c.length && c.at(-1)[1] === i - 1) c.at(-1)[1] = i; else c.push([i - 1, i]); }
+      return c.sort((x, y) => gain(p, [y]) - gain(p, [x])).slice(0, kk).sort((x, y) => x[0] - y[0]);
+    };
+    const mine = greedy(prices, k), fails = gain(prices, mine) < answer, T = fails ? { p: prices, k, take: mine, best: bestPlan } : { p: [1, 5, 2, 8], k: 1, take: [[2, 3]], best: [[0, 3]] };
+    const tk = T.k === 1 ? ["đoạn tăng lớn nhất", "the largest climb"] : [`${T.k} đoạn tăng lớn nhất`, `the ${T.k} largest climbs`], a = gain(T.p, T.take), b = gain(T.p, T.best);
+    push(1, ["Cách dễ nghĩ: chọn đoạn tăng lớn", "The obvious way: take the big climbs"], [`${fails ? "" : `Thử giá ${T.p.join(", ")} với k = ${T.k}. `}Lấy ${tk[0]}: lãi <b>${a}</b>. Nghe hợp lý.`, `${fails ? "" : `Try the prices ${T.p.join(", ")} with k = ${T.k}. `}Take ${tk[1]}: the profit is <b>${a}</b>. That sounds sensible.`], { p: T.p, trades: T.take, toy: !fails });
+    push(1, ["Nhưng có cách tốt hơn", "But there is a better plan"], [`Giữ cổ phiếu <b>qua một đợt giảm</b> thì được <b>${b}</b>, hơn ${a}. Đoạn nào nên gộp tùy vào giá của các ngày khác.`, `Holding <b>through a dip</b> earns <b>${b}</b>, more than ${a}. Which climbs to join depends on the other days.`], { p: T.p, trades: T.best, toy: !fails });
+    push(1, ["Thử mọi cách thì quá nhiều", "Trying every plan is too much"], ["Với 100 ngày và 2 giao dịch, riêng số cách chọn 4 ngày mua bán đã là <b>3.921.225</b>. Mỗi giao dịch thêm vào lại nhân lên rất nhiều.", "With 100 days and 2 trades, there are already <b>3,921,225</b> ways to choose the 4 days. Every extra trade multiplies that many times over."]);
+
+    if (free) {
+      push(2, ["Lượt giao dịch dư dùng", "More trades than we can use"], [`Mỗi giao dịch cần hai ngày khác nhau. Có ${n} ngày và k = ${k}, vì 2 × ${k} ≥ ${n} nên <b>giới hạn không bao giờ chặn ta</b>.`, `Each trade needs two different days. With ${n} day${n === 1 ? "" : "s"} and k = ${k}, 2 × ${k} ≥ ${n}, so <b>the limit never gets in the way</b>.`], { lines: [0] });
+      let sum = 0;
+      const got = [];
+      for (let i = 1; i < n; i++) {
+        const d = prices[i] - prices[i - 1];
+        if (d > 0) { sum += d; got.push([i - 1, i]); }
+        push(2, d > 0 ? [`Tăng ${d}: lấy`, `Up ${d}: take it`] : d ? [`Giảm ${-d}: bỏ qua`, `Down ${-d}: skip it`] : ["Không đổi: bỏ qua", "No change: skip it"], d > 0 ? [`Từ ${prices[i - 1]} lên ${prices[i]}, cộng ${d} vào tổng: <b>${sum}</b>. Các ngày tăng liền nhau vẫn là một lần giữ cổ phiếu.`, `From ${prices[i - 1]} to ${prices[i]}, add ${d} to the total: <b>${sum}</b>. Rises on neighbouring days are still one holding.`] : [`Từ ${prices[i - 1]} ${d ? "xuống" : "sang"} ${prices[i]}: không giữ cổ phiếu trong ngày này. Tổng vẫn là <b>${sum}</b>.`, `From ${prices[i - 1]} to ${prices[i]}: do not hold a share on this day. The total is still <b>${sum}</b>.`], { day: i, trades: [...got], lines: [2, 3], calc: [{ c: "g2", t: [`tổng lãi <strong>${sum}</strong>`, `total profit <strong>${sum}</strong>`] }] });
+      }
+      push(2, ["Không cần xét gì thêm", "Nothing more to check"], ["Không cách nào có lãi hơn tổng của mọi lần tăng, và số lượt đủ để lấy hết chúng.", "No plan can earn more than all the rises together, and there are enough trades to take them all."], { trades: climbs, lines: [0, 2, 3] });
+    } else {
+      const chain = (x, extra) => ({ buy: x.buy, sell: x.sell, k, ...extra });
+      push(2, ["Kế hoạch là một chuỗi trạng thái", "A plan is a chain of states"], [`Bắt đầu với 0 đồng, rồi mua 1, bán 1${k > 1 ? ", mua 2, bán 2" : ""}${k > 2 ? "..." : "."} Mỗi trạng thái chỉ cần nhớ <b>số tiền nhiều nhất có thể có</b> khi đứng ở đó.`, `Start with 0 cash, then buy 1, sell 1${k > 1 ? ", buy 2, sell 2" : ""}${k > 2 ? "..." : "."} Each state only needs to remember the <b>most cash we can have</b> there.`], chain({ buy: init.buy.map(() => null), sell: init.sell.map((v, i) => i ? null : 0) }, { lines: [4, 5] }));
+      push(2, ["Hai cách để có số tiền ở một ô", "Two ways to fill a state"], ["Mỗi ngày, một trạng thái hoặc <b>giữ nguyên</b>, hoặc <b>đi tới từ ô trước</b>: mua thì trừ giá hôm nay, bán thì cộng giá hôm nay. Lấy số lớn hơn.", "Each day a state either <b>stays as it was</b> or is <b>reached from the one before</b>: buying subtracts today's price, selling adds it. Keep the larger."], chain({ buy: init.buy.map(() => null), sell: init.sell.map((v, i) => i ? null : 0) }, { rule: true, lines: [8, 9] }));
+      push(2, [`Ngày 1, giá ${prices[0]}`, `Day 1, price ${prices[0]}`], [`Mua ngay thì còn ${M(-prices[0])} đồng, tức là đang nợ. Bán lại trong cùng ngày thì về 0. Đây là điểm xuất phát.`, `Buying now leaves ${M(-prices[0])}: we ${prices[0] ? "are in debt" : "paid nothing"}. Selling on the same day brings us back to 0. This is where we start.`], chain(init, { day: 0, plan: [0], lines: [4, 5] }));
+      for (let q = 0; q < log.length; q += k) {
+        const day = log.slice(q, q + k), quiet = day.every((e) => !e.upB && !e.upS);
+        if (quiet) {
+          const e = day.at(-1);
+          push(2, [`Ngày ${e.i + 1}, giá ${e.p}: không ai đổi`, `Day ${e.i + 1}, price ${e.p}: no change`], [`Cả ${2 * k} ô đều đã có số tiền bằng hoặc hơn cách đi qua hôm nay. Mọi ô <b>giữ nguyên</b>.`, `All ${2 * k} states already hold at least as much as today could give them. Everything <b>stays</b>.`], chain(e, { day: e.i, lines: [6, 7, 8, 9] }));
+          continue;
+        }
+        for (const e of day) {
+          const say = (up, old, from, sign, val, name) => up ? [`${name[0]}: ${M(from)} ${sign} ${e.p} = <b>${M(val)}</b>, hơn ${M(old)}, nên <b>đổi</b>.`, `${name[1]}: ${M(from)} ${sign} ${e.p} = <b>${M(val)}</b> beats ${M(old)}, so <b>replace</b>.`] : [`${name[0]}: ${M(from)} ${sign} ${e.p} = ${M(val)} không hơn ${M(old)}, giữ nguyên.`, `${name[1]}: ${M(from)} ${sign} ${e.p} = ${M(val)} does not beat ${M(old)}, so keep it.`];
+          const B = say(e.upB, e.b0, e.from, "−", e.viaB, [`Mua ${e.j}`, `Buy ${e.j}`]), S = say(e.upS, e.s0, e.buy[e.j], "+", e.viaS, [`Bán ${e.j}`, `Sell ${e.j}`]);
+          push(2, [`Ngày ${e.i + 1}, giá ${e.p}: giao dịch ${e.j}`, `Day ${e.i + 1}, price ${e.p}: trade ${e.j}`], [`${B[0]} ${S[0]}`, `${B[1]} ${S[1]}`], chain(e, { day: e.i, j: e.j, upB: e.upB, upS: e.upS, trades: e.upS ? trades(e.sp) : undefined, plan: e.upB && !e.upS ? e.bp : undefined, lines: [6, 7, 8, 9] }));
+        }
+      }
+      push(2, ["Hết các ngày", "No days left"], [`Ô bán ${k} giữ số tiền lớn nhất sau <b>tối đa</b> ${K[0]} giao dịch: <b>${answer}</b>. Nếu dùng ít lượt hơn cũng không sao, vì mua bán cùng ngày coi như lãi 0.`, `Sell ${k} holds the most cash after <b>at most</b> ${K[1]}: <b>${answer}</b>. Using fewer trades is covered too, since a buy and sell on one day earns 0.`], chain(log.at(-1), { final: true, lines: [10] }));
+    }
+    const look = free ? { trades: climbs } : { trades: bestPlan, buy: log.at(-1).buy, sell: log.at(-1).sell, k, final: true };
+    push(3, [`Kết quả: ${answer}`, `Result: ${answer}`], bestPlan.length ? [`Cách làm: ${bestPlan.map(([x, y]) => `mua ${prices[x]} bán ${prices[y]}`).join(", ")}. Lãi ${bestPlan.length > 1 ? bestPlan.map(([x, y]) => prices[y] - prices[x]).join(" + ") + " = " : ""}<b>${answer}</b>.`, `The plan: ${bestPlan.map(([x, y]) => `buy at ${prices[x]}, sell at ${prices[y]}`).join("; ")}. Profit ${bestPlan.length > 1 ? bestPlan.map(([x, y]) => prices[y] - prices[x]).join(" + ") + " = " : ""}<b>${answer}</b>.`] : ["Không có ngày nào giá tăng, nên không giao dịch: <b>0</b>.", "The price never rises, so make no trade: <b>0</b>."], { ...look, lines: free ? [2, 3] : [10] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi ngày cập nhật 2k ô: thời gian <b>O(n·k)</b>, bộ nhớ <b>O(k)</b>. Khi 2k ≥ n chỉ cần cộng các lần tăng: thời gian O(n).", "Each day updates 2k states: <b>O(n·k)</b> time and <b>O(k)</b> memory. When 2k ≥ n, adding the rises is enough: O(n) time."], look);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khi một kế hoạch gồm nhiều bước, hãy hỏi: <b>đang ở bước nào, và tốt nhất là bao nhiêu?</b> Quá khứ chi tiết không cần nhớ.", "When a plan has several stages, ask: <b>which stage am I in, and what is the best value there?</b> The detailed past can be forgotten."], look);
+    return { prices, k, n, free, answer, steps };
+  },
+
+  draw(st, g, { k, free }) {
+    const { W } = g, p = st.p, n = p.length, side = W >= 700 && !free, area = side && st.k ? W * .5 : W, pitch = Math.min(84, (area - 8) / n), x0 = (area - pitch * n) / 2, X = (i) => x0 + (i + .5) * pitch;
+    const hi = Math.max(...p, 1), lo = Math.min(...p), tall = W >= 700 ? 170 : 128, Y = (v) => 20 + (hi === lo ? tall / 2 : (hi - v) / (hi - lo) * tall), long = Math.max(...p.map((v) => String(v).length)), w = Math.min(pitch - 6, Math.max(32, long * 9 + 10)), axis = 20 + tall + 34, bar = axis + 28;
+    const list = st.trades || [], from = list.map((x) => x[0]), to = list.map((x) => x[1]), plan = st.plan || [];
+    p.forEach((v, i) => {
+      if (i) g.line("p" + i, X(i - 1), Y(p[i - 1]), X(i), Y(v), { c: list.some(([a, b]) => a < i && i <= b) ? "g2" : "line", w: list.some(([a, b]) => a < i && i <= b) ? 5 : 2 });
+      const today = st.day === i, b = from.includes(i) || plan.length % 2 === 1 && plan.at(-1) === i, s = to.includes(i);
+      if (today) g.line("today", X(i), Y(v), X(i), axis - 10, { c: "red", w: 2, dash: true });
+      g.box("d" + i, X(i), Y(v), w, 28, { r: 14, t: String(v), size: long > 3 ? 13 : 16, c: today ? "red" : b || s ? "g2" : "soft", fill: today || b || s ? "tint" : "pane", on: today || b || s });
+      g.text("n" + i, X(i), axis, [`N${i + 1}`, `D${i + 1}`], { size: 14, c: today ? "red" : "soft", bold: today });
+    });
+    list.forEach(([a, b], q) => g.box("t" + a, (X(a) + X(b)) / 2, bar, X(b) - X(a) + 14, 24, { t: "+" + (p[b] - p[a]), size: 15, c: "g2", fill: "tint", r: 12, bold: true }));
+    if (st.toy) g.text("toy", area / 2, bar + 28, ["ví dụ nhỏ", "a small example"], { size: 14 });
+    else if (!st.k) g.text("key", area / 2, bar + 28, ["N1 là ngày 1, số trong vòng là giá", "D1 is day 1, the circles hold prices"], { size: 14 });
+    if (free) return;
+    // The states: the top row holds no share, the bottom row holds one. Each arrow is today's buy or sell.
+    const cx0 = side ? area + 16 : 0, cw = side ? W - cx0 : W, m = 2 * k + 1, cp = Math.min(110, cw / m), c0 = cx0 + (cw - cp * m) / 2, SX = (q) => c0 + (q + .5) * cp, top = side ? 62 : bar + 80, low = top + (side ? 116 : 80), bw = Math.min(64, cp - 11), bh = 34;
+    if (!st.k) { g.text("floor", 0, low + 56, ""); return; }
+    const day = st.day > 0 ? p[st.day] : null;
+    g.text("top", cx0 + cw / 2, top - 50, ["hàng trên: không giữ cổ phiếu", "top row: no share in hand"], { size: 14 });
+    g.text("low", cx0 + cw / 2, low + 50, ["hàng dưới: đang giữ một cổ phiếu", "bottom row: one share in hand"], { size: 14 });
+    for (let q = 0; q < m; q++) {
+      const hold = q % 2, j = Math.ceil(q / 2), v = hold ? st.buy[j] : st.sell[j], y = hold ? low : top, act = st.j === j && q > 0, up = act && (hold ? st.upB : st.upS), end = st.final && q === m - 1;
+      if (q) {
+        const y1 = hold ? top + bh / 2 : low - bh / 2, y2 = hold ? low - bh / 2 : top + bh / 2, on = st.rule || act;
+        g.line("e" + q, SX(q - 1), y1 + (hold ? 2 : -2), SX(q), y2 + (hold ? -3 : 3), { arrow: true, c: on ? hold ? "g1" : "g0" : "line", w: up ? 4 : 2 });
+        if (st.rule || act) {
+          const words = st.rule ? hold ? ["− giá", "− price"] : ["+ giá", "+ price"] : (hold ? "−" : "+") + day, mx = (SX(q - 1) + SX(q)) / 2;
+          if (!st.rule || k < 2 || side) g.box("a" + q, mx, (top + low) / 2, st.rule ? 62 : String(words).length * 9 + 12, 22, { t: words, size: 14, c: hold ? "g1" : "g0", edge: 0, r: 4, layer: 1 });
+          else g.box("a" + q, mx, (top + low) / 2, 24, 22, { t: hold ? "−" : "+", size: 16, c: hold ? "g1" : "g0", edge: 0, r: 4 });
+        }
+      }
+      const s = v === null ? "?" : v < 0 ? "−" + -v : String(v);
+      g.box("s" + q, SX(q), y, bw, bh, { t: s, size: Math.min(17, bw / Math.max(3, s.length) * 1.5), c: end ? "g2" : up ? "red" : q === 0 ? "soft" : hold ? "g1" : "g0", fill: v === null ? "none" : end ? "solid" : up ? "tint" : "pane", on: up || end, pop: up, bold: up });
+      g.text("sn" + q, SX(q), hold ? y + 29 : y - 29, q === 0 ? ["đầu", "start"] : hold ? [`mua ${j}`, `buy ${j}`] : [`bán ${j}`, `sell ${j}`], { size: 14, c: q === 0 ? "soft" : hold ? "g1" : "g0", bold: true });
+    }
+    g.text("floor", 0, low + 56, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `188. Best Time to Buy and Sell Stock IV: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

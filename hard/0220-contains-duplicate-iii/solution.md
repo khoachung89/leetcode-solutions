@@ -1,6 +1,6 @@
 # 220. Contains Duplicate III
 
-**Difficulty:** Hard · **Tags:** Array, Sliding Window, Sorting, Bucket Sort, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/contains-duplicate-iii/)
+**Difficulty:** Hard · **Tags:** Array, Sliding Window, Sorting, Bucket Sort, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/contains-duplicate-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

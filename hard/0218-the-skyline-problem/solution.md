@@ -1,6 +1,6 @@
 # 218. The Skyline Problem
 
-**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/the-skyline-problem/)
+**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/the-skyline-problem/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 224. Basic Calculator
 
-**Difficulty:** Hard · **Tags:** Math, String, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/basic-calculator/)
+**Difficulty:** Hard · **Tags:** Math, String, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/basic-calculator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

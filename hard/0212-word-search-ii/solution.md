@@ -1,6 +1,6 @@
 # 212. Word Search II
 
-**Difficulty:** Hard · **Tags:** Array, String, Backtracking, Trie, Matrix · [Problem on LeetCode](https://leetcode.com/problems/word-search-ii/)
+**Difficulty:** Hard · **Tags:** Array, String, Backtracking, Trie, Matrix · [Problem on LeetCode](https://leetcode.com/problems/word-search-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

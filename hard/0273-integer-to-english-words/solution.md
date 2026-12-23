@@ -1,6 +1,6 @@
 # 273. Integer to English Words
 
-**Difficulty:** Hard · **Tags:** Math, String, Recursion · [Problem on LeetCode](https://leetcode.com/problems/integer-to-english-words/)
+**Difficulty:** Hard · **Tags:** Math, String, Recursion · [Problem on LeetCode](https://leetcode.com/problems/integer-to-english-words/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
