@@ -77,7 +77,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 34 | [Find First and Last Position of Element in Sorted Array](medium/0034-find-first-and-last-position-of-element-in-sorted-array/solution.md) | Medium | Array, Binary Search | Two lower-bound binary searches (target and target + 1) |
 | 35 | [Search Insert Position](easy/0035-search-insert-position/solution.md) | Easy | Array, Binary Search | Lower-bound binary search for the first value >= target |
 | 36 | [Valid Sudoku](medium/0036-valid-sudoku/solution.md) | Medium | Array, Hash Table, Matrix | One pass with seen-sets (bitmasks) per row, column and box |
-| 37 | [Sudoku Solver](hard/0037-sudoku-solver/solution.md) | Hard | Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links | Backtracking with bitmask candidates, filling the most constrained cell first |
+| 37 | [Sudoku Solver](hard/0037-sudoku-solver/solution.md) · [▶ animation](hard/0037-sudoku-solver/animation.html) | Hard | Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links | Backtracking with bitmask candidates, filling the most constrained cell first |
 | 38 | [Count and Say](medium/0038-count-and-say/solution.md) | Medium | String | Iterative run-length encoding of the previous term |
 | 39 | [Combination Sum](medium/0039-combination-sum/solution.md) | Medium | Array, Backtracking | Backtracking over sorted candidates, reusing the current index |
 | 40 | [Combination Sum II](medium/0040-combination-sum-ii/solution.md) | Medium | Array, Backtracking | Backtracking over sorted input, skipping equal values at the same depth |

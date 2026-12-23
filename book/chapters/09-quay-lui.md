@@ -46,7 +46,7 @@ flowchart TD
 |---:|---|---|---|
 | 17 | [Letter Combinations of a Phone Number](#p0017) | Trung bình | Backtracking: pick one letter per digit, recurse, undo |
 | 22 | [Generate Parentheses](#p0022) | Trung bình | Backtracking with open/close counters that only build valid prefixes |
-| 37 | [Sudoku Solver](#p0037) | Khó | Backtracking with bitmask candidates, filling the most constrained cell first |
+| 37 | [Sudoku Solver](#p0037) · [▶ Hoạt hình](../../hard/0037-sudoku-solver/animation.html) | Khó | Backtracking with bitmask candidates, filling the most constrained cell first |
 | 39 | [Combination Sum](#p0039) | Trung bình | Backtracking over sorted candidates, reusing the current index |
 | 40 | [Combination Sum II](#p0040) | Trung bình | Backtracking over sorted input, skipping equal values at the same depth |
 | 46 | [Permutations](#p0046) | Trung bình | Backtracking with a used[] flag per position |
@@ -281,7 +281,7 @@ flowchart LR
 
 ## <a id="p0037"></a>37. Sudoku Solver
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links · [Đề bài trên LeetCode](https://leetcode.com/problems/sudoku-solver/) · [Lời giải 4 ngôn ngữ](../../hard/0037-sudoku-solver/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links · [Đề bài trên LeetCode](https://leetcode.com/problems/sudoku-solver/) · [Lời giải 4 ngôn ngữ](../../hard/0037-sudoku-solver/) · **[▶ Xem hoạt hình](../../hard/0037-sudoku-solver/animation.html)**
 
 ### Bài toán hỏi gì
 

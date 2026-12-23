@@ -1,6 +1,6 @@
 # 37. Sudoku Solver
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links · [Problem on LeetCode](https://leetcode.com/problems/sudoku-solver/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links · [Problem on LeetCode](https://leetcode.com/problems/sudoku-solver/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

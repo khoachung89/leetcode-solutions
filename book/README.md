@@ -1742,7 +1742,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
 9. [Quay lui](chapters/09-quay-lui.md) (57 bài)
    - [17. Letter Combinations of a Phone Number](chapters/09-quay-lui.md#p0017)
    - [22. Generate Parentheses](chapters/09-quay-lui.md#p0022)
-   - [37. Sudoku Solver](chapters/09-quay-lui.md#p0037)
+   - [37. Sudoku Solver](chapters/09-quay-lui.md#p0037) · [▶ Hoạt hình](../hard/0037-sudoku-solver/animation.html)
    - [39. Combination Sum](chapters/09-quay-lui.md#p0039)
    - [40. Combination Sum II](chapters/09-quay-lui.md#p0040)
    - [46. Permutations](chapters/09-quay-lui.md#p0046)
