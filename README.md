@@ -8,6 +8,7 @@ Each problem folder holds:
 - `solution.py`, `solution.js`, `solution.ts`, `Solution.cs`: the same approach in four languages
 - `solution.md`: the idea, the steps and the time and space complexity
 - `tests.json`: sample and edge cases that every language is run against
+- `animation.html` (problems marked ▶): the problem and its solution step by step, in Vietnamese; download it and open it in a browser, because GitHub only shows its source
 - `meta.json`: number, title, difficulty, tags and technique (used to build this index)
 
 Problem statements belong to LeetCode, so each write-up links to the problem instead of copying it.
@@ -1294,7 +1295,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1629 | [Slowest Key](easy/1629-slowest-key/solution.md) | Easy | Array, String | One pass tracking the longest duration |
 | 1630 | [Arithmetic Subarrays](medium/1630-arithmetic-subarrays/solution.md) | Medium | Array, Hash Table, Sorting | Min, max and a set per query (no sorting) |
 | 1631 | [Path With Minimum Effort](medium/1631-path-with-minimum-effort/solution.md) | Medium | Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Dijkstra's Algorithm | Dijkstra with max-edge path cost |
-| 1632 | [Rank Transform of a Matrix](hard/1632-rank-transform-of-a-matrix/solution.md) | Hard | Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix | Sort by value, union-find rows and columns per value |
+| 1632 | [Rank Transform of a Matrix](hard/1632-rank-transform-of-a-matrix/solution.md) · [▶ animation](hard/1632-rank-transform-of-a-matrix/animation.html) | Hard | Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix | Sort by value, union-find rows and columns per value |
 | 1636 | [Sort Array by Increasing Frequency](easy/1636-sort-array-by-increasing-frequency/solution.md) | Easy | Array, Hash Table, Sorting | Count frequencies, sort with a two-key comparator |
 | 1637 | [Widest Vertical Area Between Two Points Containing No Points](easy/1637-widest-vertical-area-between-two-points-containing-no-points/solution.md) | Easy | Array, Sorting | Sort x-coordinates, largest adjacent gap |
 | 1638 | [Count Substrings That Differ by One Character](medium/1638-count-substrings-that-differ-by-one-character/solution.md) | Medium | Hash Table, String, Dynamic Programming, Enumeration | Fix the mismatch, multiply left and right match runs |

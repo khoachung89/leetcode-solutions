@@ -19,6 +19,8 @@ Cuốn sách này đi kèm kho lời giải LeetCode. Mỗi bài trong kho có l
 
 Trên GitHub, sơ đồ Mermaid hiện ngay trong trang. Để phóng to thoải mái, mở file [html/index.html](html/index.html) bằng trình duyệt (tải về máy rồi mở; cần mạng để tải thư viện vẽ sơ đồ). Sách hiện mỗi lần một bài, có nút sang bài trước và bài tiếp theo. Trên máy tính, menu nằm bên trái; trên điện thoại, bấm **☰** để mở menu và tìm bài. Sách nhớ chỗ bạn đang đọc: trang đầu có nút **Đọc tiếp**, bài đã đọc có dấu ✓, và chạm **☆** để đánh dấu bài muốn xem lại. Bấm **Phóng to** (hoặc chạm vào sơ đồ trên điện thoại) để xem toàn màn hình, rồi chụm hai ngón hay cuộn chuột để phóng to và kéo để di chuyển.
 
+Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề bài tới lời giải. Trên GitHub chỉ thấy mã nguồn của hoạt hình, nên hãy xem trong sách HTML hoặc tải file về rồi mở bằng trình duyệt.
+
 ## Mục lục
 
 1. [Mảng và bảng băm](chapters/01-mang-va-bang-bam.md) (472 bài)
@@ -2791,7 +2793,7 @@ Trên GitHub, sơ đồ Mermaid hiện ngay trong trang. Để phóng to thoải
    - [1617. Count Subtrees With Max Distance Between Cities](chapters/14-do-thi-bfs-dfs.md#p1617)
    - [1627. Graph Connectivity With Threshold](chapters/14-do-thi-bfs-dfs.md#p1627)
    - [1631. Path With Minimum Effort](chapters/14-do-thi-bfs-dfs.md#p1631)
-   - [1632. Rank Transform of a Matrix](chapters/14-do-thi-bfs-dfs.md#p1632)
+   - [1632. Rank Transform of a Matrix](chapters/14-do-thi-bfs-dfs.md#p1632) · [▶ Hoạt hình](../hard/1632-rank-transform-of-a-matrix/animation.html)
    - [1654. Minimum Jumps to Reach Home](chapters/14-do-thi-bfs-dfs.md#p1654)
    - [1697. Checking Existence of Edge Length Limited Paths](chapters/14-do-thi-bfs-dfs.md#p1697)
    - [1719. Number Of Ways To Reconstruct A Tree](chapters/14-do-thi-bfs-dfs.md#p1719)

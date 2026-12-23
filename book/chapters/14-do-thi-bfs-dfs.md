@@ -138,7 +138,7 @@ flowchart TD
 | 1617 | [Count Subtrees With Max Distance Between Cities](#p1617) | Khó | Enumerate bitmask subsets, edge count for connectivity, Floyd-Warshall distances |
 | 1627 | [Graph Connectivity With Threshold](#p1627) | Khó | Union-find over multiples (sieve style) |
 | 1631 | [Path With Minimum Effort](#p1631) | Trung bình | Dijkstra with max-edge path cost |
-| 1632 | [Rank Transform of a Matrix](#p1632) | Khó | Sort by value, union-find rows and columns per value |
+| 1632 | [Rank Transform of a Matrix](#p1632) · [▶ Hoạt hình](../../hard/1632-rank-transform-of-a-matrix/animation.html) | Khó | Sort by value, union-find rows and columns per value |
 | 1654 | [Minimum Jumps to Reach Home](#p1654) | Trung bình | BFS over (position, last move was backward) with a bounded range |
 | 1697 | [Checking Existence of Edge Length Limited Paths](#p1697) | Khó | Offline queries sorted by limit with union-find |
 | 1719 | [Number Of Ways To Reconstruct A Tree](#p1719) | Khó | Degree ordering: each node's parent is its related node of smallest degree at least its own |
@@ -8881,7 +8881,7 @@ flowchart LR
 
 ## <a id="p1632"></a>1632. Rank Transform of a Matrix
 
-**Độ khó:** Khó · **Tag:** Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rank-transform-of-a-matrix/) · [Lời giải 4 ngôn ngữ](../../hard/1632-rank-transform-of-a-matrix/)
+**Độ khó:** Khó · **Tag:** Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rank-transform-of-a-matrix/) · [Lời giải 4 ngôn ngữ](../../hard/1632-rank-transform-of-a-matrix/) · **[▶ Xem hoạt hình](../../hard/1632-rank-transform-of-a-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 

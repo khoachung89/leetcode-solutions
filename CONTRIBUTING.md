@@ -11,6 +11,10 @@ easy/0001-two-sum/          <difficulty>/<4-digit number>-<leetcode slug>/
   solution.md               write-up (template below)
   tests.json                test cases shared by all four languages
   meta.json                 id, title, slug, difficulty, tags, technique
+  animation.html            optional: one self-contained page that plays the problem and its solution
+                            (in Vietnamese). The README index and the book mark the problem with ▶, and
+                            tools/build_book.py copies the page to book/html/anim/ with a link back to the
+                            book, so keep its line <a id="back" href="solution.md">← Lời giải viết</a>
 tools/                      test runner, shared data structures, README generator
 data/problems.json          problem catalogue taken from LeetCode's problem list
 ```

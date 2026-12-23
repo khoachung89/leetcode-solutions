@@ -13,6 +13,7 @@ Generated (do not edit by hand):
   book/html/index.html        the HTML book: preface and contents; open it in a browser
   book/html/NN-<slug>.html    one HTML page per chapter: its introduction and problem list
   book/html/parts/NN-MM.js    the problem texts of a chapter, PART_SIZE at a time, loaded when needed
+  book/html/anim/NNNN.html    copies of <problem folder>/animation.html, for the problems that have one
   book/html/problems.js       every problem number and title, loaded for the menu search
   book/html/menu.js, book.js, book.css   shared by every page (the menu, rendering, styles)
 
@@ -49,6 +50,7 @@ def solved_meta():
             if os.path.isfile(meta):
                 m = load_json(meta)
                 m["path"] = f"{diff}/{d}"
+                m["animated"] = os.path.isfile(os.path.join(base, d, "animation.html"))
                 metas[m["id"]] = m
     return metas
 
@@ -121,7 +123,8 @@ def main():
             parts += ["## Các bài trong chương", "", "| # | Bài | Độ khó | Kỹ thuật |", "|---:|---|---|---|"]
             for pid in rows:
                 m = metas[pid]
-                parts.append(f"| {pid} | {link(pid, ch, m['title'])} | {DIFF_VI[m['difficulty']]} | {m['technique']} |")
+                mark = f" · [▶ Hoạt hình](../../{m['path']}/animation.html)" if m["animated"] else ""
+                parts.append(f"| {pid} | {link(pid, ch, m['title'])}{mark} | {DIFF_VI[m['difficulty']]} | {m['technique']} |")
             parts.append("")
         toc_items = []
         for pid in ch["problems"]:
@@ -133,7 +136,8 @@ def main():
             text = [
                 f"**Độ khó:** {DIFF_VI[m['difficulty']]} · **Tag:** {', '.join(m['tags'])} · "
                 f"[Đề bài trên LeetCode](https://leetcode.com/problems/{m['slug']}/) · "
-                f"[Lời giải 4 ngôn ngữ]({code})",
+                f"[Lời giải 4 ngôn ngữ]({code})"
+                + (f" · **[▶ Xem hoạt hình]({code}animation.html)**" if m["animated"] else ""),
                 "",
                 body,
                 "",
@@ -156,7 +160,8 @@ def main():
     for ch, items in toc:
         readme.append(f"{ch['id']}. [{ch['title']}](chapters/{ch['file']}) ({len(items)} bài)")
         for pid in items:
-            readme.append(f"   - [{pid}. {metas[pid]['title']}](chapters/{ch['file']}#p{pid:04d})")
+            readme.append(f"   - [{pid}. {metas[pid]['title']}](chapters/{ch['file']}#p{pid:04d})"
+                          + (f" · [▶ Hoạt hình](../{metas[pid]['path']}/animation.html)" if metas[pid]["animated"] else ""))
     readme += ["", f"Tổng cộng {len(in_book)} bài trong sách.", ""]
     open(os.path.join(BOOK, "README.md"), "w", encoding="utf-8").write("\n".join(readme))
 
@@ -173,7 +178,7 @@ def html_name(ch):
 
 def html_links(md, chapters, current=None):
     """Point chapter links at the per-chapter HTML files (or at an anchor on the same page),
-    and code links at GitHub."""
+    animations at their copy in anim/, and code links at GitHub."""
     files = {ch["file"]: ch for ch in chapters}
 
     def rep(m):
@@ -183,6 +188,9 @@ def html_links(md, chapters, current=None):
             ch = files[base]
             anchor = anchor or f"ch{ch['id']}"
             return f"[{text}](#{anchor})" if ch is current else f"[{text}]({html_name(ch)}#{anchor})"
+        animation = re.fullmatch(r"\.\./\.\./\w+/(\d{4})-[^/]+/animation\.html", base)
+        if animation:
+            return f"[{text}](anim/{animation.group(1)}.html)"
         if base.startswith("../../"):
             return f"[{text}]({REPO_URL}{base[6:]}{'#' + anchor if anchor else ''})"
         return m.group(0)
@@ -195,7 +203,9 @@ def write_html(conf, toc, html_src, preface, metas):
     Plain script tags only, so the pages also work when opened straight from disk."""
     out = os.path.join(BOOK, "html")
     parts_dir = os.path.join(out, "parts")
+    anim_dir = os.path.join(out, "anim")
     os.makedirs(parts_dir, exist_ok=True)
+    os.makedirs(anim_dir, exist_ok=True)
     written = set()
 
     def write(name, text):
@@ -222,20 +232,31 @@ def write_html(conf, toc, html_src, preface, metas):
     # The preface is written for book/README.md; from book/html/ the HTML book is this folder.
     preface = preface.replace("](html/index.html)", "](index.html)")
     page("index.html", conf["title"], 0, {
-        "intro": f"# {conf['title']}\n\n{preface}", "ids": {ch["id"]: items for ch, items in toc}})
+        "intro": f"# {conf['title']}\n\n{preface}", "ids": {ch["id"]: items for ch, items in toc},
+        "animated": [[p, metas[p]["title"], ch["id"]] for ch, items in toc for p in items if metas[p]["animated"]]})
     for ch, items in toc:
         intro, texts = html_src[ch["id"]]
         page(html_name(ch), f"Chương {ch['id']}. {ch['title']} · {conf['title']}", ch["id"], {
             "intro": html_links(intro, conf["chapters"], ch),
             "partSize": PART_SIZE,
-            "problems": [[p, metas[p]["title"], DIFF_VI[metas[p]["difficulty"]], metas[p]["technique"]] for p in items]})
+            "problems": [[p, metas[p]["title"], DIFF_VI[metas[p]["difficulty"]], metas[p]["technique"]]
+                         + ([1] if metas[p]["animated"] else []) for p in items]})
         for start in range(0, len(items), PART_SIZE):
             n = start // PART_SIZE + 1
             part = {p: html_links(texts[p], conf["chapters"], ch) for p in items[start:start + PART_SIZE]}
             write(f"parts/{ch['id']:02d}-{n:02d}.js", note + f"Chapter {ch['id']}, part {n}.\n"
                   f"BOOK_PART({n}, {to_json(part)});\n")
 
-    for folder, prefix in ((out, ""), (parts_dir, "parts/")):
+        for p in items:
+            if metas[p]["animated"]:
+                text = open(os.path.join(ROOT, metas[p]["path"], "animation.html"), encoding="utf-8").read()
+                own_link = '<a id="back" href="solution.md">← Lời giải viết</a>'
+                if own_link not in text:
+                    raise SystemExit(f"{metas[p]['path']}/animation.html must contain {own_link}")
+                write(f"anim/{p:04d}.html", text.replace(
+                    own_link, f'<a id="back" href="../{html_name(ch)}#p{p:04d}">← Về bài trong sách</a>'))
+
+    for folder, prefix in ((out, ""), (parts_dir, "parts/"), (anim_dir, "anim/")):
         for f in os.listdir(folder):
             if prefix + f not in written and os.path.isfile(os.path.join(folder, f)):
                 os.remove(os.path.join(folder, f))
@@ -711,14 +732,17 @@ function showFront() {
   window.bookMenu.show(null);
   if (!chapter) {
     where(window.BOOK_MENU.title, "index.html");
-    content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) + "<h2>Mục lục</h2>" +
+    content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) +
+      (data.animated.length ? "<h2>▶ Bài có hoạt hình</h2>" + list(data.animated.map(([id, title, ch]) =>
+        [`anim/${String(id).padStart(4, "0")}.html`, `${id}. ${title}`, chapterName(chapters.find((c) => c.id === ch))])) : "") +
+      "<h2>Mục lục</h2>" +
       list(chapters.map((ch) => [ch.file, `${ch.id}. ${ch.title}`, `${ch.count} bài`, { count: ch.id }]));
     steps(null, chapterLink(0), "", "Bắt đầu");
   } else {
     where("Mục lục", "index.html");
     content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) +
       `<h2>Các bài trong chương</h2><p class="problem">${problems.length} bài<span data-count="${chapter}"></span></p>` +
-      list(problems.map((p) => [anchor(p[0]), `${p[0]}. ${p[1]}`, `${p[2]} · ${p[3]}`, { p: p[0] }]));
+      list(problems.map((p) => [anchor(p[0]), `${p[0]}. ${p[1]}`, `${p[4] ? "▶ Có hoạt hình · " : ""}${p[2]} · ${p[3]}`, { p: p[0] }]));
     steps(chapterAt ? chapterLink(chapterAt - 1) : contents, problemLink(0), chapterAt ? "Chương trước" : "Về", "Bài đầu tiên");
   }
   const seen = last && content.querySelector(`.list a[href="${anchor(last)}"]`);

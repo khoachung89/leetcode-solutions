@@ -22,6 +22,7 @@ def load_solved():
             if re.match(r"^\d{4}-", d) and os.path.isfile(meta):
                 m = json.load(open(meta, encoding="utf-8"))
                 m["path"] = f"{diff.lower()}/{d}"
+                m["animated"] = os.path.isfile(os.path.join(base, d, "animation.html"))
                 solved.append(m)
     return sorted(solved, key=lambda m: m["id"])
 
@@ -41,6 +42,8 @@ def table(rows, link_prefix=""):
     out = ["| # | Title | Difficulty | Tags | Technique |", "|---:|---|---|---|---|"]
     for m in rows:
         title = f"[{esc(m['title'])}]({link_prefix}{m['path']}/solution.md)"
+        if m["animated"]:
+            title += f" · [▶ animation]({link_prefix}{m['path']}/animation.html)"
         out.append(f"| {m['id']} | {title} | {m['difficulty']} | {esc(', '.join(m['tags']))} | {esc(m['technique'])} |")
     return "\n".join(out)
 
@@ -86,6 +89,7 @@ def main():
         "- `solution.py`, `solution.js`, `solution.ts`, `Solution.cs`: the same approach in four languages",
         "- `solution.md`: the idea, the steps and the time and space complexity",
         "- `tests.json`: sample and edge cases that every language is run against",
+        "- `animation.html` (problems marked ▶): the problem and its solution step by step, in Vietnamese; download it and open it in a browser, because GitHub only shows its source",
         "- `meta.json`: number, title, difficulty, tags and technique (used to build this index)",
         "",
         "Problem statements belong to LeetCode, so each write-up links to the problem instead of copying it.",

@@ -294,14 +294,17 @@ function showFront() {
   window.bookMenu.show(null);
   if (!chapter) {
     where(window.BOOK_MENU.title, "index.html");
-    content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) + "<h2>Mục lục</h2>" +
+    content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) +
+      (data.animated.length ? "<h2>▶ Bài có hoạt hình</h2>" + list(data.animated.map(([id, title, ch]) =>
+        [`anim/${String(id).padStart(4, "0")}.html`, `${id}. ${title}`, chapterName(chapters.find((c) => c.id === ch))])) : "") +
+      "<h2>Mục lục</h2>" +
       list(chapters.map((ch) => [ch.file, `${ch.id}. ${ch.title}`, `${ch.count} bài`, { count: ch.id }]));
     steps(null, chapterLink(0), "", "Bắt đầu");
   } else {
     where("Mục lục", "index.html");
     content.innerHTML = `<div id="resume"></div>` + toHtml(data.intro) +
       `<h2>Các bài trong chương</h2><p class="problem">${problems.length} bài<span data-count="${chapter}"></span></p>` +
-      list(problems.map((p) => [anchor(p[0]), `${p[0]}. ${p[1]}`, `${p[2]} · ${p[3]}`, { p: p[0] }]));
+      list(problems.map((p) => [anchor(p[0]), `${p[0]}. ${p[1]}`, `${p[4] ? "▶ Có hoạt hình · " : ""}${p[2]} · ${p[3]}`, { p: p[0] }]));
     steps(chapterAt ? chapterLink(chapterAt - 1) : contents, problemLink(0), chapterAt ? "Chương trước" : "Về", "Bài đầu tiên");
   }
   const seen = last && content.querySelector(`.list a[href="${anchor(last)}"]`);
