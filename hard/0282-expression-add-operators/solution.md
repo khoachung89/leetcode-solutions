@@ -1,6 +1,6 @@
 # 282. Expression Add Operators
 
-**Difficulty:** Hard · **Tags:** Math, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/expression-add-operators/)
+**Difficulty:** Hard · **Tags:** Math, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/expression-add-operators/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
