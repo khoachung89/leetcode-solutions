@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>710. Random Pick with Blacklist: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 710, Random Pick with Blacklist. Forbidden numbers in the front part of a number line are each paired with a free number in the tail, so that one random draw is always enough. Viewers play, pause, step or scrub, switch language, change speed and try random blacklists. It reads like a hash map remapping visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/random-pick-with-blacklist/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>710. Random Pick with Blacklist</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 710, Random Pick with Blacklist. Forbidden numbers in the front part of a number line are each paired with a free number in the tail, so that one random draw is always enough. Viewers play, pause, step or scrub, switch language, change speed and try random blacklists. It reads like a hash map remapping visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: { n: 7, black: [2, 3, 5], draws: [1, 2, 3] } },
+    many: { name: ["Cấm một nửa", "Half forbidden"], input: { n: 10, black: [0, 9, 4, 7, 2], draws: [4, 3, 0] } },
+    tail: { name: ["Chỉ cấm ở đuôi", "Only the tail"], input: { n: 6, black: [4, 5], draws: [2, 0] } },
+  },
+  random() {
+    const pick = (x) => Math.floor(Math.random() * x), n = 6 + pick(5), all = Array.from({ length: n }, (_, i) => i).sort(() => Math.random() - .5), black = all.slice(0, 1 + pick(Math.floor(n / 2)));
+    return { n, black, draws: Array.from({ length: n - black.length }, (_, i) => i).sort(() => Math.random() - .5).slice(0, 3) };
+  },
+  // Picks are random, so the tests check the pairing itself: the stand-ins must be exactly the free numbers of the tail.
+  input([ops, args]) {
+    const [n, black] = args[0], bound = n - black.length;
+    return { n, black, draws: ops.slice(1, 5).map((_, i) => i * 7 % bound) };
+  },
+  expected({ args: [[n, black]] }) {
+    const set = new Set(black), free = [];
+    for (let x = n - black.length; x < n; x++) if (!set.has(x)) free.push(x);
+    return free;
+  },
+  code: [
+    "def __init__(self, n, blacklist):",
+    "    self.bound = n - len(blacklist)",
+    "    black, self.remap = set(blacklist), {}",
+    "    tail = n - 1",
+    "    for b in blacklist:",
+    ["        if b < self.bound:            # chỉ số cấm ở phần đầu mới cần", "        if b < self.bound:            # only front ones need a stand-in"],
+    "            while tail in black: tail -= 1",
+    "            self.remap[b] = tail; tail -= 1",
+    "def pick(self):",
+    ["    x = random.randrange(self.bound)  # chỉ bốc một lần", "    x = random.randrange(self.bound)  # one draw only"],
+    "    return self.remap.get(x, x)",
+  ],
+
+  record({ n, black, draws }) {
+    const m = black.length, bound = n - m, set = new Set(black), steps = [], small = n <= 20, s = (k) => k === 1 ? "" : "s", front = black.filter((b) => b < bound);
+    const map = [], outs = [];
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, map: map.map((x) => [...x]), outs: [...outs], x: -1, tail: -1, split: false, hot: [], ...extra });
+    const list = [...black].sort((a, b) => a - b).slice(0, 8).join(", ") + (m > 8 ? ", …" : "");
+
+    push(0, ["Bốc ngẫu nhiên, tránh số cấm", "Pick at random, avoid the forbidden"], m ? [`Có các số từ 0 đến ${n - 1}, trừ ${m} số cấm: <b>${list}</b>. Mỗi lần gọi pick() trả về một số được phép.`, `Numbers 0 to ${n - 1} are on offer, except ${m} forbidden one${s(m)}: <b>${list}</b>. Each pick() returns an allowed number.`] : [`Có các số từ 0 đến ${n - 1}, không cấm số nào. Mỗi lần gọi pick() trả về một số.`, `Numbers 0 to ${n - 1} are on offer and none is forbidden. Each pick() returns one of them.`]);
+    push(0, ["Số nào cũng phải có cơ hội như nhau", "Every allowed number, the same chance"], [`Có ${bound} số được phép, nên mỗi số phải ra với xác suất đúng <b>1/${bound}</b>. Đề còn muốn gọi hàm random <b>càng ít càng tốt</b>.`, `There ${bound === 1 ? "is 1 allowed number" : `are ${bound} allowed numbers`}, so each must come out with chance exactly <b>1/${bound}</b>. And the random function should be called <b>as little as possible</b>.`], { freq: small ? Array.from({ length: n }, (_, i) => set.has(i) ? "0" : `1/${bound}`) : null });
+
+    push(1, ["Trúng số cấm thì bốc lại?", "Hit a forbidden one? Draw again?"], [m ? `Ví dụ bốc trúng ${black[0]} thì phải bốc lại. Trung bình cần ${n}/${bound} ≈ ${(n / bound).toFixed(2)} lần. Nếu n = 100 001 mà cấm 100 000 số thì trung bình tới <b>100 001 lần</b>.` : "Ở đây không có số cấm nên không sao. Nhưng nếu n = 100 001 mà cấm 100 000 số thì trung bình phải bốc <b>100 001 lần</b>.", m ? `Say we draw ${black[0]}: draw again. On average that takes ${n}/${bound} ≈ ${(n / bound).toFixed(2)} draws. With n = 100,001 and 100,000 forbidden numbers it averages <b>100,001 draws</b>.` : "Nothing is forbidden here, so no harm. But with n = 100,001 and 100,000 forbidden numbers it takes <b>100,001 draws</b> on average."], { x: m ? black[0] : 0 });
+    {
+      const to = (x) => { while (set.has(x)) x = (x + 1) % n; return x; }, count = {};
+      if (small) for (let x = 0; x < n; x++) count[to(x)] = (count[to(x)] || 0) + 1;
+      const top = Object.keys(count).map(Number).filter((x) => count[x] > 1 && count[x] * bound > n).sort((a, b) => count[b] - count[a])[0], shown = top !== undefined;
+      push(1, ["Trúng số cấm thì lấy số kế tiếp?", "Take the next allowed number instead?"], shown ? [`Chỉ bốc một lần, nhưng <b>không công bằng</b>: số ${top} gánh luôn phần của các số cấm dồn về nó, thành ${count[top]}/${n} thay vì 1/${bound}.`, `One draw, but <b>not fair</b>: ${top} also collects the share of the forbidden numbers that pass on to it, so it gets ${count[top]}/${n} instead of 1/${bound}.`] : ["Chỉ bốc một lần, nhưng <b>không công bằng</b>: số đứng ngay sau một dãy số cấm sẽ nhận hết phần của dãy đó.", "One draw, but <b>not fair</b>: a number right after a run of forbidden ones collects the share of the whole run."], { freq: small ? Array.from({ length: n }, (_, i) => set.has(i) ? "0" : `${count[i]}/${n}`) : null, hot: shown ? [top] : [] });
+      push(1, ["Chép ra danh sách số được phép?", "Write out all the allowed numbers?"], [`Ở đây chỉ ${bound} số. Nhưng n có thể tới <b>1 tỉ</b>: riêng danh sách đã tốn khoảng 4 GB. Trong khi số cấm nhiều nhất chỉ 100 000.`, `Only ${bound} number${s(bound)} here. But n can be <b>1 billion</b>: the list alone would take about 4 GB. Yet at most 100,000 numbers are forbidden.`]);
+    }
+
+    push(2, [`Chỉ bốc trong ${bound} ô đầu`, `Draw only from the first ${bound}`], [`Có đúng ${bound} số được phép, nên chỉ cần <b>${bound} ô đầu</b>: 0 đến ${bound - 1}. Phần còn lại là đuôi, dài ${m} ô, bằng số lượng số cấm.`, `Exactly ${bound} number${s(bound)} ${bound === 1 ? "is" : "are"} allowed, so <b>${bound} front slot${s(bound)}</b> will do: 0 to ${bound - 1}. The rest is the tail: ${m} slot${s(m)}, as many as the forbidden numbers.`], { split: true, lines: [0, 1] });
+    push(2, front.length ? ["Số cấm ở phần đầu cần người thế chỗ", "Forbidden front slots need stand-ins"] : ["Phần đầu không có số cấm", "The front has no forbidden number"], front.length
+      ? [`Phần đầu có ${front.length} số cấm. Đuôi có ${m} ô, trong đó ${m - front.length} ô bị cấm, vậy còn <b>đúng ${front.length} ô tự do</b>. Vừa đủ để ghép đôi!`, `The front holds ${front.length} forbidden number${s(front.length)}. The tail has ${m} slot${s(m)}, ${m - front.length} of them forbidden, which leaves <b>exactly ${front.length} free</b>. A perfect match!`]
+      : ["Mọi số cấm đều nằm ở đuôi, mà đuôi thì không bao giờ được bốc tới. Không cần ghép đôi gì cả.", "All forbidden numbers sit in the tail, and the tail is never drawn. No pairing is needed."], { split: true, hot: front.concat(small ? Array.from({ length: m }, (_, i) => bound + i).filter((x) => front.length && !set.has(x)) : []), lines: [2, 3] });
+
+    let tail = n - 1;
+    for (const b of black) {
+      if (b >= bound) { push(2, [`Số cấm ${b}: bỏ qua`, `Forbidden ${b}: skip it`], [`${b} nằm ở đuôi, sẽ không bao giờ bị bốc trúng, nên không cần thế chỗ.`, `${b} is in the tail and can never be drawn, so it needs no stand-in.`], { split: true, hot: [b], tail, lines: [4, 5] }); continue; }
+      const jumped = [];
+      while (set.has(tail)) jumped.push(tail--);
+      map.push([b, tail]);
+      push(2, [`Số cấm ${b}: thế bằng ${tail}`, `Forbidden ${b}: use ${tail} instead`], [`${jumped.length ? `Con trỏ tail lùi qua số cấm ${jumped.join(", ")}. ` : ""}${tail} còn tự do, nên ghi <b>remap[${b}] = ${tail}</b>, rồi tail lùi một ô để ${tail} không bị dùng lại.`, `${jumped.length ? `The tail pointer steps back over the forbidden ${jumped.join(", ")}. ` : ""}${tail} is free, so note <b>remap[${b}] = ${tail}</b>, then tail steps back so that ${tail} is not used twice.`], { split: true, hot: [b, tail], tail, lines: [4, 5, 6, 7] });
+      tail--;
+    }
+    const remap = new Map(map);
+    for (const x of draws) {
+      const y = remap.get(x) ?? x;
+      if (set.has(y) || y >= n) throw new Error("picked a forbidden number");
+      push(2, [`pick(): bốc được x = ${x}`, `pick(): the draw is x = ${x}`], remap.has(x) ? [`${x} là số cấm, nhưng trong remap đã có người thế chỗ. Đi theo mũi tên.`, `${x} is forbidden, but remap already has a stand-in for it. Follow the arrow.`] : [`${x} không có trong remap, tức là số được phép.`, `${x} is not in remap, so it is allowed.`], { split: true, x, lines: [8, 9] });
+      outs.push(y);
+      push(2, [`Trả về ${y}`, `Return ${y}`], remap.has(x) ? [`remap[${x}] = <b>${y}</b>. Không phải bốc lại lần nào.`, `remap[${x}] = <b>${y}</b>. No second draw was needed.`] : [`Trả về ngay chính nó: <b>${y}</b>.`, `Return it as it is: <b>${y}</b>.`], { split: true, x: y, from: x, got: true, lines: [10] });
+    }
+    push(3, ["Công bằng tuyệt đối", "Perfectly fair"], [`${bound} ô đầu ghép một-một với ${bound} số được phép. Ô nào cũng dễ trúng như nhau, nên mỗi số được phép ra với xác suất đúng <b>1/${bound}</b>.`, `The ${bound} front slot${s(bound)} pair one to one with the ${bound} allowed number${s(bound)}. All slots are equally likely, so each allowed number has chance exactly <b>1/${bound}</b>.`], { split: true, freq: small ? Array.from({ length: n }, (_, i) => set.has(i) ? "0" : `1/${bound}`) : null });
+    push(3, ["Chi phí", "Cost"], [`Với m số cấm: dựng bảng <b>O(m)</b>, mỗi lần pick <b>O(1)</b> và chỉ một lần random. Bộ nhớ <b>O(m)</b>, không phụ thuộc n.`, `For m forbidden numbers: <b>O(m)</b> to build, <b>O(1)</b> per pick with a single random call. <b>O(m)</b> memory, whatever n is.`], { split: true });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khi có vài phần tử “hỏng” giữa một dải dài, đừng dời cả dải. Hãy <b>đổi chỗ</b> chúng với phần tử tốt ở cuối bằng một bảng băm nhỏ.", "When a few items of a long range are “bad”, do not move the whole range. <b>Swap</b> them with good items at the end, using a small hash map."], { split: true });
+    return { n, m, bound, black: [...set], fronts: front.length, picks: draws.length, answer: map.map((x) => x[1]).sort((a, b) => a - b), steps };
+  },
+
+  draw(st, g, { n, m, bound, black, fronts, picks }) {
+    const { W } = g, cw = Math.min(84, (W - 4) / n), c = Math.min(cw - 5, 54), x0 = (W - cw * n) / 2, X = (i) => x0 + (i + .5) * cw, arcs = fronts ? 28 + Math.min(70, n * cw * .13) : 6, y = arcs + c / 2 + 8, by = y + c / 2;
+    for (let i = 0; i < n; i++) {
+      const bad = black.includes(i), hot = st.hot.includes(i) || st.x === i, k = st.map.findIndex((p) => p[0] === i || p[1] === i), pair = k >= 0 && "g" + (k + 1) % 5;
+      g.box("c" + i, X(i), y, c, c, { t: String(i), size: Math.min(22, c * .52), c: hot ? "red" : pair || "line", fill: pair || hot ? "tint" : bad ? "none" : "pane", on: hot, dash: bad, ink: bad ? "soft" : undefined, dim: st.split && i >= bound && !pair && !hot && .55 });
+      if (bad) g.line("k" + i, X(i) - c / 2 + 5, y + c / 2 - 5, X(i) + c / 2 - 5, y - c / 2 + 5, { c: hot ? "red" : "soft", w: 2, layer: 2, dim: !hot });
+    }
+    st.map.forEach(([b, t], k) => { const far = X(t) - X(b); g.line("m" + b, X(b), y - c / 2 - 3, X(t), y - c / 2 - 4, { c: "g" + (k + 1) % 5, w: st.from === b || st.x === b ? 5 : 2.5, arrow: true, bend: Math.max(16, Math.min(arcs - 12, far * .24)) }); });
+    // Under the cells: a chance for each number, or the pointers x and tail.
+    if (st.freq) st.freq.forEach((f, i) => g.text("f" + i, X(i), by + 18, f, { size: Math.min(16, Math.max(13, cw * .36)), c: st.hot.includes(i) ? "red" : f === "0" ? "soft" : "g0", bold: f !== "0" }));
+    if (st.x >= 0) g.tag("x", X(st.x), by + 3, by + 27, st.got ? [`trả về ${st.x}`, `return ${st.x}`] : `x = ${st.x}`);
+    if (st.tail >= 0) g.tag("tail", X(st.tail), by + 3, by + 27, "tail", "g3");
+    const zy = by + 48;
+    if (st.split) {
+      g.box("zf", (X(0) + X(bound - 1)) / 2, zy, bound * cw - 6, 8, { c: "g0", fill: "solid", r: 4 });
+      if (m) g.box("zt", (X(bound) + X(n - 1)) / 2, zy, m * cw - 6, 8, { c: "soft", fill: "solid", r: 4 });
+      const front = [`phần đầu: ${bound} ô để bốc`, `front: ${bound} to draw from`], back = [`đuôi: ${m} ô`, `tail: ${m}`], half = (w) => g.t(w).length * 3.9, fx = Math.max(half(front), Math.min((X(0) + X(bound - 1)) / 2, W - half(front))), limit = fx + half(front) + half(back) + 10;
+      g.text("zfn", fx, zy + 19, front, { size: 14, c: "g0", bold: true });
+      if (m) g.text("ztn", Math.min(W - half(back), Math.max(limit, (X(bound) + X(n - 1)) / 2)), limit + half(back) > W + half(back) ? zy + 38 : zy + 19, back, { size: 14, c: "soft", bold: true });
+    }
+    // The hash map and the numbers returned so far.
+    const ry = zy + 62, wide = W >= 640, one = 58, lx = wide ? W / 2 - 180 : W / 2, ox = wide ? W / 2 + 180 : W / 2, oy = wide ? ry : ry + 62;
+    if (st.split && fronts) {
+      g.text("rt", lx, ry, "remap", { size: 15, bold: true, c: "ink" });
+      for (let k = 0; k < fronts; k++) { const p = st.map[k]; g.box("r" + k, lx + (k - (fronts - 1) / 2) * one, ry + 28, one - 6, 28, { t: p ? `${p[0]} → ${p[1]}` : "", size: 15, c: p ? "g" + (k + 1) % 5 : "line", fill: p ? "tint" : "none", dash: !p, on: !!p && (st.from === p[0] || st.x === p[0]) }); }
+    }
+    if (st.outs.length) {
+      const px = wide && !fronts ? W / 2 : ox;
+      g.text("ot", px, fronts ? oy : ry, ["các số đã trả về", "numbers returned"], { size: 15, c: "ink", bold: true });
+      st.outs.forEach((v, k) => g.box("o" + k, px + (k - (picks - 1) / 2) * 44, (fronts ? oy : ry) + 28, 36, 28, { t: String(v), size: 16, c: "g0", fill: "tint" }));
+    }
+    g.text("floor", 0, (fronts ? oy : ry) + 32, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `710. Random Pick with Blacklist: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

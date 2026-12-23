@@ -1,6 +1,6 @@
 # 710. Random Pick with Blacklist
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Binary Search, Sorting, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-pick-with-blacklist/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Binary Search, Sorting, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-pick-with-blacklist/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
