@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>753. Cracking the Safe: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 753, Cracking the Safe. Every code is an edge of a graph whose nodes are the last digits typed, and a walk that backs up when stuck uses each edge once and fills in the shortest string. Viewers play, pause, step or scrub, switch language and change speed. It reads like an Euler circuit and de Bruijn sequence visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/cracking-the-safe/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>753. Cracking the Safe</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 753, Cracking the Safe. Every code is an edge of a graph whose nodes are the last digits typed, and a walk that backs up when stuck uses each edge once and fills in the shortest string. Viewers play, pause, step or scrub, switch language and change speed. It reads like an Euler circuit and de Bruijn sequence visualizer.",
+  samples: {
+    main: { name: ["n = 3, k = 2", "n = 3, k = 2"], input: [3, 2] },
+    three: { name: ["n = 2, k = 3", "n = 2, k = 3"], input: [2, 3] },
+    two: { name: ["n = 2, k = 2", "n = 2, k = 2"], input: [2, 2] },
+  },
+  random() { return [[2, 2], [2, 3], [3, 2], [4, 2]][Math.floor(Math.random() * 4)]; },
+  expected: (c) => c.output.$check ? undefined : c.output,
+  raw: (x) => x,
+  code: [
+    "nodes = k ** (n - 1)",
+    "next_digit = [0] * nodes",
+    ["stack = [(0, None)]; digits = []      # bắt đầu ở nút 00…0", "stack = [(0, None)]; digits = []      # start at node 00…0"],
+    "while stack:",
+    "    node, d = stack[-1]",
+    ["    if next_digit[node] < k:          # còn cạnh chưa đi", "    if next_digit[node] < k:          # an unused edge is left"],
+    "        e = next_digit[node]; next_digit[node] += 1",
+    "        stack.append(((node * k + e) % nodes, e))",
+    ["    else:                             # kẹt: lùi lại, ghi chữ số", "    else:                             # stuck: back up, write the digit"],
+    "        stack.pop()",
+    "        if d is not None: digits.append(d)",
+    'return "0" * (n - 1) + "".join(reversed(digits))',
+  ],
+
+  record([n, k]) {
+    const E = k ** n, N = k ** (n - 1), steps = [], show = (v, len) => len ? (k > 1 ? v.toString(k) : "0").padStart(len, "0") : "", label = (u) => show(u, n - 1) || ["rỗng", "empty"], L = (u, i) => n > 1 ? show(u, n - 1) : i ? "the empty node" : "nút rỗng";
+    const codes = [...Array(E).keys()].map((c) => show(c, n)), len = E + n - 1, small = E <= 32;
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, path: [], out: [], ...extra });
+    // k = 1 has the single code 00…0; toString cannot write base 1.
+    const s1 = k > 1 ? codes[1] : null, S = (x) => x === 1 ? "" : "s";
+
+    push(0, ["Két mở khi đúng mã", "The safe opens on the right code"], [`Mã gồm ${n} chữ số, mỗi chữ số từ 0 tới ${k - 1}. Có <b>${E}</b> mã có thể. Két không có nút Enter: nó luôn xét <b>${n} chữ số gõ gần nhất</b>.`, `The code has ${n} digit${S(n)}, each from 0 to ${k - 1}, so there ${E === 1 ? "is" : "are"} <b>${E}</b> possible code${S(E)}. There is no Enter key: the safe always checks the <b>last ${n} digit${S(n)} typed</b>.`], { list: true });
+    if (s1) push(0, ["Gõ thêm một số, thử thêm một mã", "One more digit, one more code"], [n > 1 ? `Gõ ${codes[0]}${s1.at(-1)}: két đã thử <b>${codes[0]}</b> rồi <b>${s1}</b>. Hai mã dùng chung ${n - 1} chữ số. Tìm chuỗi <b>ngắn nhất</b> thử được mọi mã.` : "Mã chỉ có một chữ số, nên mỗi lần gõ thử được một mã. Tìm chuỗi <b>ngắn nhất</b> thử được mọi mã.", n > 1 ? `Type ${codes[0]}${s1.at(-1)}: the safe has tried <b>${codes[0]}</b> and then <b>${s1}</b>. They share ${n - 1} digit${S(n - 1)}. Find the <b>shortest</b> string that tries every code.` : "Codes have a single digit, so each key press tries one code. Find the <b>shortest</b> string that tries every code."], { sample: true });
+    push(1, ["Gõ lần lượt từng mã?", "Type the codes one by one?"], [`${E} mã × ${n} chữ số = <b>${E * n}</b> lần gõ. Trong khi đó chuỗi dài L có L − ${n - 1} cửa sổ, nên chỉ cần ít nhất ${E} + ${n - 1} = <b>${len}</b> chữ số, nếu không cửa sổ nào lặp.`, `${E} code${S(E)} × ${n} digit${S(n)} = <b>${E * n}</b> key press${E * n === 1 ? "" : "es"}. But a string of length L has L − ${n - 1} windows, so ${E} + ${n - 1} = <b>${len}</b> digit${S(len)} would do, if no window repeats.`], { list: true, calc: [{ t: [`Lần lượt: <strong>${E * n}</strong>`, `One by one: <strong>${E * n}</strong>`], c: "red" }, { t: [`Ít nhất: <strong>${len}</strong>`, `At least: <strong>${len}</strong>`], c: "g2" }] });
+
+    // The real run (Hierholzer with a stack).
+    const next = Array(N).fill(0), stack = [[0, null]], out = [], order = [], state = {}, run = [];
+    const path = () => stack.slice(1).map(([, c]) => c), snap = (title, text, lines, extra = {}) => run.push({ part: 2, title, text, lines, path: path(), out: [...out], node: stack.length ? stack.at(-1)[0] : null, graph: true, ...extra });
+    let jam = null, moves = 0;
+    while (stack.length) {
+      const [u] = stack.at(-1);
+      if (next[u] < k) {
+        const e = next[u]++, c = u * k + e, v = c % N;
+        stack.push([v, c]);
+        order.push(c);
+        if (small || moves < 6) snap([`Gõ ${e}: thử mã ${codes[c]}`, `Type ${e}: try code ${codes[c]}`], [`Từ ${L(u, 0)} gõ ${e} thì ${n} số cuối là <b>${codes[c]}</b>. ${v === u ? "Cạnh này vòng về chính nút cũ." : `${n - 1} số cuối bây giờ là ${L(v, 0)}, nên sang nút đó.`}`, `From ${L(u, 1)}, typing ${e} makes the last ${n} digit${S(n)} <b>${codes[c]}</b>. ${v === u ? "This edge loops back to the same node." : `The last ${n - 1} digit${n === 2 ? " is" : "s are"} now ${L(v, 1)}, so move to that node.`}`], [3, 4, 5, 6, 7], { now: c, from: u });
+        moves++;
+        if (!small && moves === 6) snap(["Tua nhanh", "Fast forward"], [`Còn ${E - 6} mã nữa, cách làm không đổi: đi tới khi kẹt, rồi lùi lại.`, `${E - 6} more code${S(E - 6)} to go, always the same way: walk until stuck, then back up.`], [3]);
+      } else {
+        if (!jam) jam = { path: path(), node: u, left: E - order.length };
+        const wrote = [];
+        while (stack.length && next[stack.at(-1)[0]] >= k) { const [, c] = stack.pop(); if (c !== null) { out.push(c); wrote.push(c % k); } }
+        const at = stack.length ? stack.at(-1)[0] : null, back = [...wrote].reverse().join(", ");
+        if (small) snap(at === null ? ["Hết đường: ghi nốt phần còn lại", "All used: write what is left"] : [`Kẹt ở ${L(u, 0)}: lùi lại`, n > 1 ? `Stuck at ${L(u, 1)}: back up` : "Stuck: back up"], at === null ? [`Mọi cạnh đã đi. Lùi hết về đầu, ${wrote.length} chữ số trên đường thành chữ số <b>chính thức</b> (${back}).`, `Every edge is used. Back up to the start; the ${wrote.length} digit${S(wrote.length)} on the path become${wrote.length === 1 ? "s" : ""} <b>final</b> (${back}).`] : [`${L(u, 0)} hết cạnh ra. Lùi tới ${L(at, 0)}, nơi còn cạnh. ${wrote.length} chữ số vừa lùi qua (${back}) được ghi vào <b>cuối chuỗi</b>.`, `${L(u, 1)} has no unused edge. Back up to ${L(at, 1)}, which has one. The ${wrote.length} digit${S(wrote.length)} we passed (${back}) go${wrote.length === 1 ? "es" : ""} to the <b>end of the string</b>.`], [3, 4, 5, 8, 9, 10], { stuck: u, wrote: out.slice(-wrote.length) });
+      }
+    }
+    const answer = "0".repeat(n - 1) + [...out].reverse().map((c) => c % k).join("");
+    const seen = new Set();
+    for (let i = 0; i + n <= answer.length; i++) seen.add(answer.slice(i, i + n));
+    if (seen.size !== E || answer.length !== len) throw new Error("some code is missing");
+
+    push(1, jam.left ? ["Cứ đi tiếp thì bị kẹt", "Just keep going? We get stuck"] : ["Đi bừa không phải lúc nào cũng xong", "Walking blindly may fail"], jam.left ? [`Luôn gõ số nhỏ nhất cho ra mã mới: sau ${jam.path.length} mã, ${n - 1} số cuối là <b>${L(jam.node, 0)}</b> và gõ gì cũng ra mã cũ. Còn <b>${jam.left}</b> mã chưa thử.`, `Always type the smallest digit that gives a new code: after ${jam.path.length} codes the last ${n - 1} digit${n === 2 ? " is" : "s are"} <b>${L(jam.node, 1)}</b>, and any digit repeats an old code. <b>${jam.left}</b> code${S(jam.left)} ${jam.left === 1 ? "is" : "are"} still missing.`] : ["Ở đây cứ đi là xong, nhưng khi n lớn hơn, ta có thể kẹt lúc còn nhiều mã chưa thử.", "Here simply walking works, but with a larger n we can get stuck while many codes are missing."], small ? { path: jam.path, node: jam.node, stuck: jam.node, graph: true, trap: true } : { list: true });
+    push(2, ["Đổi mã thành cạnh của đồ thị", "Turn codes into edges"], [n > 1 ? `Nút là <b>${n - 1} chữ số cuối</b> vừa gõ. Gõ thêm một số là đi theo một cạnh, và <b>mỗi cạnh là đúng một mã</b>. Cần đi qua mỗi cạnh đúng một lần.` : "Mã một chữ số thì chỉ có một nút, và <b>mỗi cạnh là đúng một mã</b>. Cần đi qua mỗi cạnh đúng một lần.", n > 1 ? `A node is the <b>last ${n - 1} digit${S(n - 1)}</b> typed. Typing one more digit follows an edge, and <b>each edge is exactly one code</b>. We must use every edge exactly once.` : "With one-digit codes there is a single node, and <b>each edge is exactly one code</b>. We must use every edge exactly once."], { graph: true, node: 0, lines: [0, 1, 2] });
+    push(2, ["Kẹt thì lùi, không làm lại", "When stuck, back up"], [`Mỗi nút có ${k} cạnh vào, ${k} cạnh ra, nên đường đi chỉ kẹt khi <b>về lại nút xuất phát</b> của nó. Lùi tới nút còn cạnh, đi thêm một vòng rồi ghép vào.`, `Every node has ${k} edge${S(k)} in and ${k} out, so a walk gets stuck only <b>back at its own start</b>. Back up to a node with an unused edge, walk another loop from there and splice it in.`], { graph: true, node: 0, lines: [2, 3] });
+    steps.push(...run);
+    const fin = { path: [], out: [...out], graph: true, done: true, end: true };
+    push(3, [`Kết quả: ${len} chữ số`, `Result: ${len} digit${S(len)}`], [`${n > 1 ? `Thêm ${n - 1} số 0 ở đầu (nút xuất phát). ` : ""}Chuỗi <b>${answer.length > 24 ? answer.slice(0, 24) + "…" : answer}</b> dài đúng ${len}, bằng mức ít nhất có thể.`, `${n > 1 ? `Put ${n - 1} zero${S(n - 1)} in front (the start node). ` : ""}The string <b>${answer.length > 24 ? answer.slice(0, 24) + "…" : answer}</b> has exactly ${len} digit${S(len)}, the least possible.`], { ...fin, lines: [11] });
+    push(3, ["Mỗi cửa sổ là một mã khác nhau", "Every window is a different code"], [`Trượt cửa sổ ${n} chữ số từ trái sang phải: gặp đủ <b>${E}</b> mã, không mã nào lặp.`, `Slide a window of ${n} digit${S(n)} from left to right: all <b>${E}</b> code${S(E)} appear${E === 1 ? "s" : ""}, and none repeats.`], { ...fin, windows: true });
+    push(3, ["Chi phí và điều nên nhớ", "Cost, and what to remember"], ["Mỗi cạnh vào ngăn xếp một lần, ra một lần: <b>O(kⁿ)</b> thời gian và bộ nhớ. Khi các đoạn chồng lên nhau, hãy biến chúng thành <b>cạnh</b> và tìm chu trình Euler.", "Each edge is pushed once and popped once: <b>O(kⁿ)</b> time and memory. When pieces overlap, turn them into <b>edges</b> and look for an Euler circuit."], { ...fin, windows: true });
+    // Nodes in the order of a shorter such string, so that neighbours on the circle are joined.
+    const ring = [];
+    if (n > 1) { const used = new Set(), go = (u) => { for (let e = 0; e < k; e++) { const c = u * k + e; if (!used.has(c)) { used.add(c); go(c % (N / k)); ring.push(c); } } }; go(0); ring.reverse(); } else ring.push(0);
+    return { answer, steps, n, k, E, N, codes, ring, label, small };
+  },
+
+  draw(st, g, { n, k, E, N, codes, ring, label, answer }) {
+    if (E > 32) return;
+    const { W } = g, side = W > 640, colW = side ? Math.min(W / 2 - 20, 500) : W, cx = side ? W / 4 + 14 : W / 2, nr = 21, lr = 17;
+    const rx = Math.min(side ? 150 : 112, cx - nr - 2 * lr - 10), ry = side ? 104 : N > 4 ? 94 : 74;
+    const pos = {}, first = N === 3 ? -Math.PI / 2 : Math.PI;
+    // Room above and below the ellipse: more where a node carries a loop.
+    let up = 0, down = 0;
+    ring.forEach((u, i) => { const y = Math.sin(first + i / N * 2 * Math.PI), loop = [...Array(k).keys()].some((e) => (u * k + e) % N === u) ? 2 * lr + 6 : 0; up = Math.max(up, -y * (ry + loop) + nr + 3); down = Math.max(down, y * (ry + loop) + nr + 3); });
+    up = Math.max(up, 44); down = Math.max(down, 44);
+    if (N === 1) up = down = nr + 2 * lr + 12;
+    const gy = up, gh = up + down;
+    ring.forEach((u, i) => { const a = first + i / N * 2 * Math.PI; pos[u] = N === 1 ? [cx, gy, 0, 1] : [cx + rx * Math.cos(a), gy + ry * Math.sin(a), Math.cos(a), Math.sin(a)]; });
+    const onPath = new Set(st.path), final = new Set(st.out), hue = (c) => st.now === c ? "red" : final.has(c) ? "g2" : onPath.has(c) ? "g0" : "line";
+    if (st.graph) {
+      for (let c = 0; c < E; c++) {
+        const u = Math.floor(c / k), v = c % N, e = c % k, [x1, y1, ax, ay] = pos[u], [x2, y2] = pos[v], col = hue(c), hot = col !== "line", o = { c: hot ? col : "soft", w: hot ? 4 : 1.5 };
+        let lx, ly;
+        if (u === v) {
+          const d = nr + lr - 5, q = N === 1 ? e / k * 2 * Math.PI : Math.atan2(ay, ax), X = x1 + Math.cos(q) * d, Y = y1 + Math.sin(q) * d;
+          g.box("e" + c, X, Y, 2 * lr, 2 * lr, { c: o.c, fill: "none", edge: o.w, r: lr, layer: 0 });
+          lx = X + Math.cos(q) * lr; ly = Y + Math.sin(q) * lr;
+        } else {
+          const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), both = Math.floor((v * k) / N) !== undefined && [...Array(k).keys()].some((z) => (v * k + z) % N === u), bend = both ? Math.min(20, len * .13) : 0, off = nr + 3;
+          const px = dy / len * bend, py = -dx / len * bend, sx = x1 + dx / len * off + px * .5, sy = y1 + dy / len * off + py * .5, tx = x2 - dx / len * off + px * .5, ty = y2 - dy / len * off + py * .5;
+          g.line("e" + c, sx, sy, tx, ty, { ...o, arrow: true, bend: bend * .8 });
+          const share = N > 4 ? .3 : both ? .42 : .5, q = 4 * share * (1 - share);
+          lx = sx + (tx - sx) * share + px * .8 * q; ly = sy + (ty - sy) * share + py * .8 * q;
+        }
+        g.box("d" + c, lx, ly, 19, 19, { t: String(e), size: 13, c: hot ? col : "line", fill: hot ? "solid" : "pane", r: 10 });
+      }
+      for (const u of ring) { const [x, y] = pos[u], here = st.node === u; g.box("n" + u, x, y, nr * 2, nr * 2, { t: label(u), size: n > 3 ? 14 : 16, c: here ? "red" : "ink", fill: here ? "tint" : "pane", on: here, r: nr, bold: here }); }
+    }
+    // The string: digits on the current path fill it from the left, final digits from the right.
+    const slots = E + n - 1, left = side ? st.graph ? W - colW : (W - colW) / 2 : 0, s = Math.min(side ? 46 : 40, (colW - 4) / slots), x0 = left + (colW - slots * s) / 2, X = (i) => x0 + (i + .5) * s;
+    const base = side ? 0 : st.graph ? gh + 4 : 0, h = Math.min(s - 2, 34), yt = base + (side ? 46 : 42), size = Math.min(18, s * .72);
+    g.text("ts", left + colW / 2, yt - h / 2 - 15, st.sample ? ["Đang gõ", "Typing"] : ["Chuỗi cần gõ", "The string to type"], { bold: true, c: "ink" });
+    const shown = st.graph || st.end;
+    for (let i = 0; i < slots; i++) g.box("slot" + i, X(i), yt, s - 2, h, { layer: 0, r: 4 });
+    if (st.sample) for (let i = 0; i <= n; i++) g.box("x" + i, X(i), yt, s - 2, h, { t: i === n ? "1" : "0", size, c: "g0", fill: "tint", r: 4 });
+    if (shown) for (let i = 0; i < n - 1; i++) g.box("z" + i, X(i), yt, s - 2, h, { t: "0", size, c: "ink", r: 4 });
+    st.path.forEach((c, i) => g.box("q" + c, X(n - 1 + i), yt, s - 2, h, { t: String(c % k), size, c: st.now === c ? "red" : "g0", fill: "tint", on: st.now === c, r: 4 }));
+    st.out.forEach((c, i) => g.box("q" + c, X(slots - 1 - i), yt, s - 2, h, { t: String(c % k), size, c: "g2", fill: "tint", on: st.wrote?.includes(c), r: 4 }));
+    // All codes: a checklist, which at the end slides under its place in the string.
+    const per = side && E === 9 ? 9 : 8, cw = Math.min(58, (colW - 4) / Math.min(per, E)), y1 = yt + h / 2 + (side ? 66 : 56), rows = Math.ceil(E / per);
+    if (!st.windows && !st.sample) g.text("tc", left + colW / 2, y1 - 28, [`Các mã (${E})`, `Codes (${E})`], { bold: true, c: "ink" });
+    codes.forEach((w, c) => {
+      const at = st.windows ? answer.indexOf(w) : st.sample && c < 2 ? c : -1, col = st.windows ? "g2" : st.sample ? "g0" : hue(c), hot = col !== "line";
+      if (st.sample && at < 0) return;
+      if (at >= 0) g.box("c" + c, X(at) + (n - 1) / 2 * s, yt + h / 2 + 18 + (at % n) * 30, n * s - 3, 26, { t: w, size: Math.min(16, n * s * .42), c: col, fill: "tint", on: st.sample });
+      else { const r = Math.floor(c / per), many = Math.min(per, E - r * per); g.box("c" + c, left + colW / 2 + (c % per - (many - 1) / 2) * cw, y1 + r * 32, cw - 5, 27, { t: w, size: 15, c: col, fill: hot ? "tint" : "pane", on: st.now === c, bold: st.now === c }); }
+    });
+    if (st.graph && !st.end) { g.text("k1", left + colW / 2, y1 + rows * 32 + 2, st.trap ? ["Xanh dương: mã đã thử", "Blue: codes tried"] : ["Xanh dương: đang đi. Xanh lá: đã chốt.", "Blue: on the path. Green: final."], { size: 14 }); }
+    g.text("floor", 0, Math.max(side ? gh - 6 : 0, y1 + rows * 32 + 2, yt + h / 2 + n * 30), "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `753. Cracking the Safe: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

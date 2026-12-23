@@ -1,6 +1,6 @@
 # 753. Cracking the Safe
 
-**Difficulty:** Hard · **Tags:** String, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Eulerian Graph · [Problem on LeetCode](https://leetcode.com/problems/cracking-the-safe/)
+**Difficulty:** Hard · **Tags:** String, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Eulerian Graph · [Problem on LeetCode](https://leetcode.com/problems/cracking-the-safe/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

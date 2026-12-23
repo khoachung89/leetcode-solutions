@@ -1,6 +1,6 @@
 # 761. Special Binary String
 
-**Difficulty:** Hard · **Tags:** String, Divide and Conquer, Sorting · [Problem on LeetCode](https://leetcode.com/problems/special-binary-string/)
+**Difficulty:** Hard · **Tags:** String, Divide and Conquer, Sorting · [Problem on LeetCode](https://leetcode.com/problems/special-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

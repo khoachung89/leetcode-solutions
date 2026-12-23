@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>749. Contain Virus: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 749, Contain Virus. Infected regions on a grid are found by flood fill, the region that threatens the most healthy cells is walled off each day, and the others spread at night. Viewers play, pause, step or scrub, switch language, change speed and try random grids. It reads like an outbreak simulation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/contain-virus/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>749. Contain Virus</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 749, Contain Virus. Infected regions on a grid are found by flood fill, the region that threatens the most healthy cells is walled off each day, and the others spread at night. Viewers play, pause, step or scrub, switch language, change speed and try random grids. It reads like an outbreak simulation.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[1, 1, 1, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0]]] },
+    ring: { name: ["Vòng kín", "A ring"], input: [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]] },
+    two: { name: ["Hai vùng lớn", "Two large regions"], input: [[[1, 1, 1, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 1, 1, 1, 1, 1], [1, 1, 1, 0, 0, 0, 0, 0, 0]]] },
+  },
+  random() {
+    for (;;) {
+      const m = 4 + Math.floor(Math.random() * 2), n = 5 + Math.floor(Math.random() * 2), grid = Array.from({ length: m }, () => Array.from({ length: n }, () => Math.random() < .2 ? 1 : 0));
+      const k = VIRUS(grid).list.length;
+      if (k >= 2 && k <= 4) return [grid];
+    }
+  },
+  code: [
+    "while True:",
+    ["    regions = flood_fill(cells == 1)      # tìm lại từ đầu mỗi ngày", "    regions = flood_fill(cells == 1)      # found afresh every day"],
+    "    for region in regions:",
+    ["        threat = healthy neighbours (a set)   # ô, không lặp", "        threat = healthy neighbours (a set)   # cells, no repeats"],
+    ["        need = infected-healthy edges         # số tường", "        need = infected-healthy edges         # walls"],
+    "    worst = max(regions, key=size of threat)",
+    "    if no region or threat[worst] is empty: break",
+    "    walls += need[worst]",
+    ["    mark worst as 2                       # cách ly mãi mãi", "    mark worst as 2                       # sealed for good"],
+    "    for region in the others:",
+    "        infect every cell in its threat",
+    "return walls",
+  ],
+
+  record([G]) {
+    let g = G.map((r) => [...r]);
+    const m = g.length, n = g[0].length, steps = [], walls = [], bill = [];
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, g: g.map((r) => [...r]), walls: [...walls], ...extra });
+    const cells = (k) => [`${k} ô`, `${k} cell${k === 1 ? "" : "s"}`], wall = (k) => [`${k} tường`, `${k} wall${k === 1 ? "" : "s"}`], name = (i) => String.fromCharCode(65 + i % 26);
+    const one = VIRUS(g), k1 = one.list.length, sick = g.flat().filter(Boolean).length, worst1 = one.list.reduce((b, r, i) => b < 0 || r.threat.length > one.list[b].threat.length ? i : b, -1);
+    push(0, ["Virus lan mỗi đêm", "A virus spreads every night"], [`${sick} ô đang nhiễm (chấm tròn), tạo thành ${k1} vùng liền nhau. Mỗi đêm, virus lan sang <b>4 ô kề</b> còn khỏe.`, `${sick} cell${sick === 1 ? " is" : "s are"} infected (round dots), in ${k1} connected region${k1 === 1 ? "" : "s"}. Each night the virus spreads to the <b>4 neighbours</b> that are still healthy.`], { look: one });
+    push(0, ["Mỗi ngày chỉ vây được một vùng", "Only one region a day"], ["Ban ngày ta dựng tường quanh <b>đúng một vùng</b>: vùng đe dọa <b>nhiều ô khỏe nhất</b>. Tường dựng trên cạnh giữa ô nhiễm và ô khỏe.", "By day we build walls around <b>exactly one region</b>: the one that threatens the <b>most healthy cells</b>. Walls go on edges between infected and healthy cells."], { look: one, focus: worst1 >= 0 ? worst1 : undefined, need: true });
+    push(0, ["Cần tính gì?", "What to compute"], ["Làm theo luật tới khi virus không lan được nữa. Trả về <b>tổng số tường</b> đã dựng.", "Follow the rules until the virus cannot spread any more. Return the <b>total number of walls</b> built."], { look: one });
+
+    const odd = one.list.findIndex((r) => r.edges.length !== r.threat.length);
+    if (odd >= 0) {
+      const r = one.list[odd], T = cells(r.threat.length), E = wall(r.edges.length);
+      push(1, ["Số ô khác số tường", "Cells are not walls"], [`Vùng ${name(odd)} đe dọa <b>${T[0]}</b> nhưng cần <b>${E[0]}</b>, vì một ô khỏe có thể chạm vùng ở nhiều cạnh. Đếm lẫn hai số này là sai ngay.`, `Region ${name(odd)} threatens <b>${T[1]}</b> but needs <b>${E[1]}</b>, since one healthy cell can touch it on several sides. Mixing the two up gives a wrong answer.`], { look: one, focus: odd, need: true, calc: [{ t: [`Ô bị đe dọa: <strong>${r.threat.length}</strong>`, `Threatened cells: <strong>${r.threat.length}</strong>`], c: "g3" }, { t: [`Tường cần: <strong>${r.edges.length}</strong>`, `Walls needed: <strong>${r.edges.length}</strong>`], c: "red" }] });
+    } else push(1, ["Số ô khác số tường", "Cells are not walls"], ["Chọn vùng theo <b>số ô bị đe dọa</b>, nhưng cộng <b>số tường</b>. Ở đây hai số bằng nhau, nhưng ô khỏe nằm trong góc sẽ cần nhiều tường hơn một.", "Pick a region by its <b>threatened cells</b>, but add its <b>walls</b>. Here the two are equal, yet a healthy cell in a corner needs more than one wall."], { look: one });
+    const later = g.map((r) => [...r]);
+    one.list.forEach((r, i) => { if (i !== worst1) r.threat.forEach(([a, b]) => { later[a][b] = 1; }); else r.cells.forEach(([a, b]) => { later[a][b] = 2; }); });
+    const after = VIRUS(later).list.length, left = k1 - 1, moves = one.list.some((r, i) => i !== worst1 && r.threat.length);
+    push(1, ["Dò vùng một lần rồi dùng mãi?", "Find the regions just once?"], moves ? [`Vây một vùng rồi qua một đêm, ${left} vùng còn lại phình ra và thành <b>${after} vùng</b>${after < left ? ": có vùng đã nhập làm một" : ", với số ô đe dọa khác hẳn"}. Danh sách của hôm qua đã cũ.`, `Seal one region, let a night pass, and the ${left} other${left === 1 ? "" : "s"} grow into <b>${after} region${after === 1 ? "" : "s"}</b>${after < left ? ": some have merged" : ", with new threat counts"}. Yesterday's list is out of date.`] : ["Các vùng phình ra và có thể nhập vào nhau sau mỗi đêm, nên danh sách của hôm qua không dùng lại được.", "Regions grow and may merge every night, so yesterday's list cannot be reused."], moves ? { g: later, look: VIRUS(later), walls: one.list[worst1].edges } : { look: one });
+
+    push(2, ["Luật đã rõ, chỉ cần mô phỏng", "The rules decide everything"], ["Không có gì để chọn lựa: mỗi ngày <b>dò vùng, đếm, vây, cho lan</b>. Với mỗi vùng giữ hai số: tập ô bị đe dọa và số cạnh cần tường.", "There is nothing to choose: every day <b>find regions, count, seal, spread</b>. For each region keep two things: the set of threatened cells and the number of edges to wall."], { look: one, lines: [0] });
+    for (let day = 1; ; day++) {
+      const look = VIRUS(g), L = look.list, D = [`Ngày ${day}`, `Day ${day}`];
+      if (!L.length || L.every((r) => !r.threat.length)) {
+        push(2, [`${D[0]}: không còn gì để lan`, `${D[1]}: nothing left to spread`], L.length ? ["Vẫn còn ô nhiễm nhưng quanh chúng không còn ô khỏe nào. Dừng.", "Some cells are infected, but no healthy cell is next to them. Stop."] : bill.length ? ["Mọi ô nhiễm đều đã bị vây. Dừng.", "Every infected cell is sealed off. Stop."] : ["Không có ô nào nhiễm. Dừng.", "No cell is infected. Stop."], { look, lines: [1, 6] });
+        break;
+      }
+      const worst = L.reduce((b, r, i) => r.threat.length > L[b].threat.length ? i : b, 0), few = L.length <= 4;
+      if (day === 1 && few) {
+        L.forEach((r, i) => push(2, [`${D[0]}: xét vùng ${name(i)}`, `${D[1]}: look at region ${name(i)}`], [`Loang từ một ô ra cả vùng: ${cells(r.cells.length)[0]} nhiễm. Vùng ${name(i)} đe dọa <b>${cells(r.threat.length)[0]}</b> và cần <b>${wall(r.edges.length)[0]}</b>.`, `Flood from one cell to the whole region: ${r.cells.length} infected. Region ${name(i)} threatens <b>${cells(r.threat.length)[1]}</b> and needs <b>${wall(r.edges.length)[1]}</b>.`], { look, focus: i, need: true, known: i + 1, lines: [1, 2, 3, 4] }));
+      } else push(2, [`${D[0]}: dò lại các vùng`, `${D[1]}: find the regions again`], [`Bây giờ có ${L.length} vùng. Đếm lại số ô bị đe dọa và số tường của từng vùng. Chữ nhỏ cho biết ô khỏe đang bị vùng nào đe dọa.`, `Now there ${L.length === 1 ? "is 1 region" : `are ${L.length} regions`}. Count threatened cells and walls again. Small letters show which region threatens a healthy cell.`], { look, known: L.length, lines: [1, 2, 3, 4] });
+      const w = L[worst], tie = L.filter((r) => r.threat.length === w.threat.length).length > 1, most = Math.max(...L.map((r) => r.edges.length));
+      bill.push(w.edges.length);
+      const sum = bill.reduce((a, b) => a + b);
+      const seal = w.edges.map((e) => e);
+      w.cells.forEach(([a, b]) => { g[a][b] = 2; });
+      walls.push(...seal);
+      push(2, [`Vây vùng ${name(worst)}: thêm ${wall(w.edges.length)[0]}`, `Seal ${name(worst)}: ${wall(w.edges.length)[1]} more`], [`${name(worst)} đe dọa nhiều nhất: ${cells(w.threat.length)[0]}${tie ? " (đồng hạng thì lấy vùng gặp trước)" : ""}.${most > w.edges.length ? " Không phải vùng cần nhiều tường nhất, nhưng luật xét <b>số ô</b>." : ""} Từ nay vùng này bị nhốt mãi mãi.`, `${name(worst)} threatens the most: ${cells(w.threat.length)[1]}${tie ? " (on a tie, take the first one found)" : ""}.${most > w.edges.length ? " It is not the one needing most walls, but the rule looks at <b>cells</b>." : ""} It stays locked from now on.`], { look, known: L.length, worst, fresh: seal.length, calc: [{ t: [`Tổng tường: ${bill.length > 1 ? bill.join(" + ") + " = " : ""}<strong>${sum}</strong>`, `Walls so far: ${bill.length > 1 ? bill.join(" + ") + " = " : ""}<strong>${sum}</strong>`], c: "red" }], lines: [5, 6, 7, 8] });
+      const born = {};
+      L.forEach((r, i) => { if (i !== worst) r.edges.forEach(([a, b, c, d]) => { if (!g[c][d]) { g[c][d] = 1; born[c + "," + d] = [a, b]; } }); });
+      const add = Object.keys(born).length;
+      if (add) push(2, [`Đêm ${day}: lan thêm ${cells(add)[0]}`, `Night ${day}: ${cells(add)[1]} more`], [L.length === 2 ? "Vùng còn lại lan sang mọi ô nó đe dọa. Vùng đã bị vây thì không nhúc nhích được." : `${L.length - 1} vùng còn lại lan sang mọi ô chúng đe dọa. Vùng đã bị vây thì không nhúc nhích được.`, L.length === 2 ? "The other region spreads to every cell it threatens. The sealed one cannot move." : `The ${L.length - 1} other regions spread to every cell they threaten. The sealed one cannot move.`], { look: VIRUS(g), born, plain: true, lines: [9, 10] });
+    }
+    const answer = bill.reduce((a, b) => a + b, 0), safe = g.flat().filter((x) => !x).length, look = VIRUS(g);
+    push(3, [`Kết quả: ${answer} tường`, `Result: ${wall(answer)[1]}`], bill.length ? [`Cộng tường của từng ngày: ${bill.join(" + ")}${bill.length > 1 ? ` = <b>${answer}</b>` : ""}. ${safe ? `Còn ${cells(safe)[0]} khỏe mạnh.` : "Không còn ô nào khỏe, nhưng số tường vẫn là đáp án."}`, `Add the walls of each day: ${bill.join(" + ")}${bill.length > 1 ? ` = <b>${answer}</b>` : ""}. ${safe ? `${cells(safe)[1]} stayed healthy.` : "No healthy cell is left, but the wall count is still the answer."}`] : ["Không vùng nào đe dọa ô khỏe, nên không cần dựng tường nào.", "No region threatens a healthy cell, so no wall is needed."], { look, end: true, bill: answer });
+    push(3, ["Chi phí", "Cost"], ["Mỗi ngày quét cả lưới và vây được một vùng, nên xấu nhất là <b>O((m · n)²)</b> thời gian. Bộ nhớ <b>O(m · n)</b>.", "Each day scans the grid once and seals one region, so the worst case is <b>O((m · n)²)</b> time. Memory is <b>O(m · n)</b>."], { look, end: true, bill: answer });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Bài mô phỏng khó ở chỗ <b>đọc luật cho kỹ</b>: chọn theo số ô, cộng theo số cạnh. Tính xong cả ngày rồi mới cho lan cùng lúc.", "A simulation is hard because of its <b>exact rules</b>: choose by cells, add up by edges. Finish the whole day first, then spread all at once."], { look, end: true, bill: answer });
+    return { answer, steps, m, n, most: Math.max(1, ...steps.map((s) => s.look.list.length)) };
+  },
+
+  draw(st, g, { m, n, most }) {
+    const { W } = g, side = W > 640, c = side ? Math.min(60, 300 / m, (W - 260) / n) : Math.min(48, (W - 8) / n), gw = n * c, L = st.look.list;
+    const gx = side ? (W - gw - 236) / 2 : (W - gw) / 2, gy = 6, X = (q) => gx + (q + .5) * c, Y = (r) => gy + (r + .5) * c, shade = (i) => ["g0", "g1", "g3", "g4"][i % 4], name = (i) => String.fromCharCode(65 + i % 26);
+    const owner = {}, threat = {};
+    L.forEach((r, i) => { r.cells.forEach(([a, b]) => { owner[a + "," + b] = i; }); if (st.focus === undefined || st.focus === i) r.threat.forEach(([a, b]) => { (threat[a + "," + b] ||= []).push(i); }); });
+    const hush = st.plain || st.end || st.part === 0 && st.focus === undefined;
+    st.g.forEach((row, r) => row.forEach((v, q) => {
+      const key = r + "," + q, own = owner[key], hot = !hush && !v ? threat[key] : null, far = st.focus !== undefined && own !== undefined && own !== st.focus, colour = own !== undefined && v !== 2 ? shade(own) : null;
+      g.box("c" + key, X(q), Y(r), c - 2, c - 2, { t: hot && st.focus === undefined ? hot.map(name).join("").toLowerCase() : "", size: Math.min(15, c * .34), c: hot ? shade(hot[0]) : colour || "line", fill: v && v !== 2 ? "tint" : "pane", dash: !!hot, edge: hot ? 2 : 1, r: 4, dim: far ? .4 : 0, layer: 0, ink: hot ? shade(hot[0]) : undefined });
+      if (v) g.box("v" + key, X(q), Y(r), c * .62, c * .62, { t: v === 2 ? "" : name(own ?? st.worst ?? 0), size: Math.min(17, c * .36), c: v === 2 ? "soft" : colour, fill: v === 2 ? "tint" : "solid", r: c, dim: far ? .4 : 0, from: st.born?.[key] ? [X(st.born[key][1]), Y(st.born[key][0])] : undefined });
+    }));
+    const edge = (key, [a, b, x, y], o) => {
+      const mx = (X(b) + X(y)) / 2, my = (Y(a) + Y(x)) / 2, h = c / 2 - 1;
+      if (a === x) g.line(key, mx, my - h, mx, my + h, o); else g.line(key, mx - h, my, mx + h, my, o);
+    };
+    st.walls.forEach((e, i) => edge("w" + e.join(), e, { c: "red", w: i >= st.walls.length - (st.fresh || 0) ? 7 : 5, layer: 2 }));
+    if (st.need && st.focus !== undefined) L[st.focus].edges.forEach((e) => edge("n" + e.join(), e, { c: "red", w: 3, dash: true, layer: 2 }));
+
+    // One card per region: how many cells it threatens, how many walls it needs.
+    const show = st.known !== undefined ? L.slice(0, st.known) : st.part === 1 || st.part === 0 && st.focus !== undefined ? L.map((r, i) => st.focus === undefined || st.focus === i ? r : null) : [], cw = side ? 208 : Math.min(108, (W - 4) / Math.min(4, most)), sx = gx + gw + 28 + 104;
+    const shown = show.map((r, i) => [r, i]).filter(([r]) => r);
+    shown.slice(0, side ? 6 : 4).forEach(([r, i], k, all) => {
+      const x = side ? sx : W / 2 + (k - (all.length - 1) / 2) * cw, y = side ? gy + 24 + k * 50 : gy + m * c + 44, on = st.worst === i || st.focus === i, gone = st.worst === i;
+      g.box("card" + i, x, y, cw - 6, side ? 44 : 68, { c: shade(i), fill: on ? "tint" : "pane", on });
+      const a = [`${r.threat.length} ô`, `${r.threat.length} cell${r.threat.length === 1 ? "" : "s"}`], b = [`${r.edges.length} tường`, `${r.edges.length} wall${r.edges.length === 1 ? "" : "s"}`];
+      if (side) { g.text("cn" + i, x - 86, y, name(i), { c: shade(i), bold: true, size: 20 }); g.text("ca" + i, x - 26, y, [`đe dọa ${a[0]}`, `threat: ${r.threat.length}`], { c: "ink", bold: gone, size: 15 }); g.text("cb" + i, x + 60, y, b, { c: "red", size: 16 }); }
+      else { g.text("cn" + i, x, y - 22, name(i), { c: shade(i), bold: true, size: 17 }); g.text("ca" + i, x, y, a, { c: "ink", bold: gone, size: 14 }); g.text("cb" + i, x, y + 20, b, { c: "red", size: 14 }); }
+    });
+    if (st.end) {
+      const x = side ? sx : W / 2, y = side ? gy + m * c / 2 : gy + m * c + 48;
+      g.box("tot", x, y, 150, 52, { t: [`${st.bill} tường`, `${st.bill} wall${st.bill === 1 ? "" : "s"}`], size: 22, c: "red", fill: "tint", on: true, bold: true });
+    }
+    const fy = Math.max(gy + m * c, side ? gy + Math.min(6, most) * 50 : gy + m * c + 84) + 14;
+    const say = st.need ? ["Nét đứt đỏ: tường cần dựng", "Red dashes: walls it needs"] : st.walls.length ? ["Vạch đỏ: tường. Chấm xám: đã vây", "Red bars: walls. Grey dots: sealed"] : null;
+    if (say) g.text("leg", side ? gx + gw / 2 : W / 2, fy, say, { size: 14 });
+    g.text("floor", 0, fy, "");
+  },
+};
+// All infected regions of a grid: cells, the healthy cells they threaten, and the edges that would need a wall.
+function VIRUS(g) {
+  const m = g.length, n = g[0].length, seen = new Set(), list = [];
+  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) {
+    if (g[r][c] !== 1 || seen.has(r * n + c)) continue;
+    const cells = [], threat = new Map(), edges = [], stack = [[r, c]];
+    seen.add(r * n + c);
+    while (stack.length) {
+      const [x, y] = stack.pop();
+      cells.push([x, y]);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const a = x + dx, b = y + dy;
+        if (a < 0 || b < 0 || a >= m || b >= n) continue;
+        if (g[a][b] === 1 && !seen.has(a * n + b)) { seen.add(a * n + b); stack.push([a, b]); }
+        else if (!g[a][b]) { threat.set(a * n + b, [a, b]); edges.push([x, y, a, b]); }
+      }
+    }
+    list.push({ cells, threat: [...threat.values()], edges });
+  }
+  return { list };
+}
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `749. Contain Virus: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

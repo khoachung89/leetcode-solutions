@@ -1,6 +1,6 @@
 # 745. Prefix and Suffix Search
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/prefix-and-suffix-search/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/prefix-and-suffix-search/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

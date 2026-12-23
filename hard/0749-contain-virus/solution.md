@@ -1,6 +1,6 @@
 # 749. Contain Virus
 
-**Difficulty:** Hard · **Tags:** Array, Depth-First Search, Breadth-First Search, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/contain-virus/)
+**Difficulty:** Hard · **Tags:** Array, Depth-First Search, Breadth-First Search, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/contain-virus/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

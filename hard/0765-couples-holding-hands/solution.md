@@ -1,6 +1,6 @@
 # 765. Couples Holding Hands
 
-**Difficulty:** Hard · **Tags:** Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/couples-holding-hands/)
+**Difficulty:** Hard · **Tags:** Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/couples-holding-hands/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
