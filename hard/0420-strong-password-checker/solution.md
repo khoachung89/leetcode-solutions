@@ -1,6 +1,6 @@
 # 420. Strong Password Checker
 
-**Difficulty:** Hard · **Tags:** String, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/strong-password-checker/)
+**Difficulty:** Hard · **Tags:** String, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/strong-password-checker/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
