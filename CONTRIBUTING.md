@@ -15,9 +15,8 @@ easy/0001-two-sum/          <difficulty>/<4-digit number>-<leetcode slug>/
                             (in Vietnamese and English). The README index and the book mark the problem with ▶, and
                             tools/build_book.py copies the page to book/html/anim/ with a link back to the
                             book, so keep its line <a id="back" href="solution.md">← Lời giải viết</a>.
-                            Pages with a source in tools/anim/ are built from it: edit tools/anim/NNNN.js
-                            (or shell.html, shared by all) and run node tools/build_anim.js NNNN; the page of
-                            1632 is written by hand
+                            The pages are built, not edited: change tools/anim/NNNN.js
+                            (or shell.html, shared by all) and run node tools/build_anim.js NNNN
 tools/                      test runner, shared data structures, README generator
 data/problems.json          problem catalogue taken from LeetCode's problem list
 ```

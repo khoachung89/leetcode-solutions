@@ -8,7 +8,7 @@ Each problem folder holds:
 - `solution.py`, `solution.js`, `solution.ts`, `Solution.cs`: the same approach in four languages
 - `solution.md`: the idea, the steps and the time and space complexity
 - `tests.json`: sample and edge cases that every language is run against
-- `animation.html` (problems marked ▶): the problem and its solution step by step, in Vietnamese (most also in English, with a VI/EN switch); download it and open it in a browser, because GitHub only shows its source
+- `animation.html` (problems marked ▶): the problem and its solution step by step, in Vietnamese and English (VI/EN switch); download it and open it in a browser, because GitHub only shows its source
 - `meta.json`: number, title, difficulty, tags and technique (used to build this index)
 
 Problem statements belong to LeetCode, so each write-up links to the problem instead of copying it.

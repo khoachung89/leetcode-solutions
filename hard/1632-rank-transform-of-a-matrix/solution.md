@@ -1,6 +1,6 @@
 # 1632. Rank Transform of a Matrix
 
-**Difficulty:** Hard · **Tags:** Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/rank-transform-of-a-matrix/) · [▶ Animation](animation.html) (in Vietnamese, open it in a browser)
+**Difficulty:** Hard · **Tags:** Array, Union-Find, Graph Theory, Topological Sort, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/rank-transform-of-a-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
