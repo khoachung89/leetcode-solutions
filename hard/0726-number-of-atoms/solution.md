@@ -1,6 +1,6 @@
 # 726. Number of Atoms
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Stack, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-atoms/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Stack, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-atoms/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
