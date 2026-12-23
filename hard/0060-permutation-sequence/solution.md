@@ -1,6 +1,6 @@
 # 60. Permutation Sequence
 
-**Difficulty:** Hard · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/permutation-sequence/)
+**Difficulty:** Hard · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/permutation-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
