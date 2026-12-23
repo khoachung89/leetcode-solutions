@@ -1,6 +1,6 @@
 # 85. Maximal Rectangle
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/maximal-rectangle/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/maximal-rectangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
