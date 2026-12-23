@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>691. Stickers to Spell Word: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 691, Stickers to Spell Word. Stickers hand over their letters to the target word, and each set of covered letters becomes one state in a growing map with its fewest stickers. Viewers play, pause, step or scrub, switch language, change speed and try random words. It reads like a bitmask dynamic programming visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/stickers-to-spell-word/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>691. Stickers to Spell Word</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 691, Stickers to Spell Word. Stickers hand over their letters to the target word, and each set of covered letters becomes one state in a growing map with its fewest stickers. Viewers play, pause, step or scrub, switch language, change speed and try random words. It reads like a bitmask dynamic programming visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["with", "example", "science"], "thehat"] },
+    greedy: { name: ["Tham lam thất bại", "Greedy fails"], input: [["abc", "def", "bcde"], "abcdef"] },
+    none: { name: ["Không ghép được", "Impossible"], input: [["cat", "tag"], "cage"] },
+  },
+  random() {
+    const word = (n, abc) => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join("");
+    for (;;) {
+      const stickers = [...new Set(Array.from({ length: 3 }, () => word(2 + Math.floor(Math.random() * 2), "abcde")))], input = [stickers, word(4 + Math.floor(Math.random() * 2), "abcde")];
+      const run = this.record(input);
+      if (run.widest < 5 && run.rows < 5 && run.steps.length < 40 && (run.answer > 1 || Math.random() < .1)) return input;
+    }
+  },
+  code: [
+    ["dp = [-1] * (1 << n); dp[0] = 0      # -1: chưa tới được", "dp = [-1] * (1 << n); dp[0] = 0      # -1: not reached"],
+    "for mask in range(1 << n):",
+    "    if dp[mask] < 0: continue",
+    ["    first = first_uncovered(mask)    # chữ đầu tiên còn thiếu", "    first = first_uncovered(mask)    # first missing letter"],
+    "    for cnt in counts:",
+    "        if cnt[target[first]] == 0: continue",
+    "        left, nxt = cnt.copy(), mask",
+    "        for i in range(n):",
+    "            if not nxt >> i & 1 and left[target[i]] > 0:",
+    "                left[target[i]] -= 1; nxt |= 1 << i",
+    "        if dp[nxt] < 0 or dp[nxt] > dp[mask] + 1:",
+    "            dp[nxt] = dp[mask] + 1",
+    "return dp[full]",
+  ],
+
+  record([stickers, target]) {
+    const n = target.length, full = (1 << n) - 1, S = stickers.length, steps = [], num = (k, vi, one, many) => [`${k} ${vi}`, `${k} ${k === 1 ? one : many}`], stick = (k) => num(k, "nhãn dán", "sticker", "stickers");
+    const word = (mask) => [...target].map((c, i) => mask >> i & 1 ? c : "·").join(""), big = (x) => x < 1e6 ? String(x) : null;
+    // Use one sticker on a state: which positions it covers, and which of its letters it spends.
+    const use = (mask, s) => { const spent = [], got = []; let next = mask; for (let i = 0; i < n; i++) if (!(next >> i & 1)) { const k = [...stickers[s]].findIndex((c, q) => c === target[i] && !spent.includes(q)); if (k >= 0) { spent.push(k); got.push(i); next |= 1 << i; } } return { next, spent, got }; };
+
+    // The whole table first, for the answer in the introduction.
+    const solve = () => { const d = new Map([[0, 0]]), from = new Map(); for (let m = 0; m < full; m++) if (d.has(m)) for (let s = 0; s < S; s++) { const { next } = use(m, s); if (next !== m && (!d.has(next) || d.get(next) > d.get(m) + 1)) { d.set(next, d.get(m) + 1); from.set(next, [m, s]); } } return { best: d.get(full) ?? -1, from }; };
+    const plan = solve(), route = (from, end) => { const p = []; for (let m = end; m; m = from.get(m)[0]) p.unshift([from.get(m)[0], from.get(m)[1], m]); return p; };
+    const paint = (path) => { const by = Array(n).fill(-1); for (const [a, s, b] of path) for (let i = 0; i < n; i++) if ((b & ~a) >> i & 1) by[i] = s; return by; };
+    const dp = new Map(), from = new Map();
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, dp: [...dp], links: [...from].map(([to, [a, s]]) => [a, to, s]), by: Array(n).fill(-1), cur: -1, need: -1, spent: {}, fresh: [], off: [], ...extra });
+
+    push(0, ["Cắt chữ từ nhãn dán", "Cut letters from stickers"], [`Có ${S} loại nhãn dán, mỗi loại dùng <b>bao nhiêu lần cũng được</b>. Cắt rời từng chữ để ghép thành từ “${target}”. Cần ít nhất mấy nhãn?`, `There ${S === 1 ? "is 1 kind" : `are ${S} kinds`} of sticker, and each may be used <b>as often as you like</b>. Cut out letters to spell “${target}”. How few stickers are enough?`]);
+    const s0 = stickers.findIndex((_, s) => use(0, s).got.length);
+    if (s0 >= 0) { const u = use(0, s0); push(0, [`Dùng một nhãn “${stickers[s0]}”`, `Use one “${stickers[s0]}”`], [`Nó cho được chữ ${u.got.map((i) => `<b>${target[i]}</b>`).join(", ")}. Các chữ còn lại của nhãn bỏ đi. Còn thiếu: ${word(~u.next & full).replace(/·/g, "").split("").join(", ") || "không thiếu gì"}.`, `It gives ${u.got.map((i) => `<b>${target[i]}</b>`).join(", ")}. Its other letters are thrown away. Still missing: ${word(~u.next & full).replace(/·/g, "").split("").join(", ") || "nothing"}.`], { by: paint([[0, s0, u.next]]), spent: { [s0]: u.spent }, fresh: u.got }); }
+    if (plan.best > 0) { const p = route(plan.from, full), names = p.map(([, s]) => stickers[s]).join(" + "); push(0, [`Đáp án: ${stick(plan.best)[0]}`, `The answer: ${stick(plan.best)[1]}`], [`<b>${names}</b> là đủ. Màu của mỗi chữ cho biết nó đến từ loại nhãn nào. Làm sao biết chắc không thể ít hơn?`, `<b>${names}</b> will do. The colour of a letter tells which kind of sticker it came from. How can we be sure fewer is impossible?`], { by: paint(p) }); }
+    else { const miss = [...target].findIndex((c) => !stickers.some((s) => s.includes(c))); push(0, ["Đáp án: −1", "The answer: −1"], [`Không nhãn nào có chữ <b>${target[miss]}</b>, nên không thể ghép được. Khi đó trả về −1.`, `No sticker has the letter <b>${target[miss]}</b>, so the word cannot be spelled. Then we return −1.`], { need: miss }); }
+
+    {
+      // Greedy: always the sticker that covers most missing letters.
+      let m = 0; const used = [];
+      while (m !== full && used.length < 20) { let b = 0; for (let s = 1; s < S; s++) if (use(m, s).got.length > use(m, b).got.length) b = s; const { next } = use(m, b); if (next === m) break; used.push([m, b, next]); m = next; }
+      const names = used.map(([, s]) => stickers[s]).join(" + ");
+      push(1, ["Tham lam: lấy nhãn được nhiều chữ nhất?", "Greedy: take the most useful sticker?"], m !== full
+        ? ["Từ này không ghép được thì cách nào cũng thua. Còn với abc, def, bcde và từ abcdef: tham lam lấy bcde trước rồi tốn <b>3</b> nhãn, trong khi abc + def chỉ cần <b>2</b>.", "This word is impossible anyway. But with abc, def, bcde and the word abcdef, greedy grabs bcde first and needs <b>3</b> stickers, while abc + def needs only <b>2</b>."]
+        : used.length > plan.best ? [`Lần nào cũng lấy nhãn phủ nhiều chữ nhất: ${names}, tốn <b>${used.length}</b> nhãn. Đáp án chỉ cần <b>${plan.best}</b>. Lợi trước mắt chưa chắc lợi về sau.`, `Always take the sticker that covers most: ${names}, <b>${used.length}</b> stickers. The answer needs only <b>${plan.best}</b>. The best next step is not always the best plan.`]
+        : [`Ở đây cách này cũng ra ${used.length}. Nhưng với abc, def, bcde và từ abcdef, tham lam lấy bcde trước rồi tốn <b>3</b> nhãn, trong khi abc + def chỉ cần <b>2</b>.`, `Here it also gives ${used.length}. But with abc, def, bcde and the word abcdef, greedy grabs bcde first and needs <b>3</b> stickers, while abc + def needs only <b>2</b>.`], { by: paint(used) });
+      const len = plan.best > 0 ? plan.best : n, many = big(S ** len);
+      push(1, ["Thử mọi dãy nhãn dán?", "Try every sequence of stickers?"], [`Mỗi lượt có ${S} lựa chọn, đi ${len} lượt là ${S}^${len}${many ? ` = <b>${many}</b>` : ""} dãy. Đề cho tới 50 loại nhãn và từ dài 15 chữ: con số thành khổng lồ.`, `With ${S} choice${S === 1 ? "" : "s"} per turn, ${len} turn${len === 1 ? "" : "s"} make ${S}^${len}${many ? ` = <b>${many}</b>` : ""} sequences. The problem allows 50 kinds and 15 letters: the count explodes.`]);
+    }
+
+    dp.set(0, 0);
+    push(2, ["Chỉ cần nhớ: đã phủ những ô nào", "Only remember which spots are covered"], [`Hai dãy nhãn khác nhau mà phủ cùng các ô thì <b>phần việc còn lại y như nhau</b>. Vậy mỗi tập ô đã phủ là một trạng thái: nhiều nhất 2^${n} = ${2 ** n}.`, `Two different sequences that cover the same spots leave <b>exactly the same work</b>. So each set of covered spots is one state: at most 2^${n} = ${2 ** n}.`], { cur: 0, lines: [0] });
+    push(2, ["Luôn lo chữ thiếu đầu tiên", "Always serve the first missing letter"], ["Chữ thiếu đầu tiên sớm muộn cũng phải có nhãn phủ, mà thứ tự nhãn không quan trọng. Nên <b>phủ nó ngay</b>: chỉ thử những nhãn có chữ đó.", "Some sticker must cover the first missing letter sooner or later, and order does not matter. So <b>cover it now</b>: try only stickers that have it."], { cur: 0, need: 0, lines: [3, 5] });
+    let widest = 1;
+    for (let mask = 0; mask < full; mask++) {
+      if (!dp.has(mask)) continue;
+      const d = dp.get(mask), by = paint(route(from, mask)), need = [...target].findIndex((_, i) => !(mask >> i & 1)), ok = stickers.map((s, i) => i).filter((s) => stickers[s].includes(target[need])), off = stickers.map((_, i) => i).filter((s) => !ok.includes(s));
+      const list = ok.map((s) => stickers[s]).join(", "), here = { cur: mask, need, by, off };
+      push(2, [`Trạng thái ${word(mask)}: thiếu ${target[need]}`, `State ${word(mask)}: needs ${target[need]}`], ok.length
+        ? [`Tới đây tốn ${stick(d)[0]}. Chữ thiếu đầu tiên là <b>${target[need]}</b>, có trong: ${list}.${off.length ? " Các nhãn khác bỏ qua." : ""}`, `Reaching it takes ${stick(d)[1]}. The first missing letter is <b>${target[need]}</b>, found in: ${list}.${off.length ? " Skip the rest." : ""}`]
+        : [`Không nhãn nào có chữ <b>${target[need]}</b>. Trạng thái này là ngõ cụt.`, `No sticker has the letter <b>${target[need]}</b>. This state is a dead end.`], { ...here, lines: [1, 2, 3, 4, 5] });
+      for (const s of ok) {
+        const { next, spent, got } = use(mask, s), old = dp.get(next), win = old === undefined || old > d + 1;
+        if (win) { dp.set(next, d + 1); from.set(next, [mask, s]); }
+        const now = by.map((v, i) => got.includes(i) ? s : v), chars = got.map((i) => target[i]).join(", ");
+        push(2, [`Dán “${stickers[s]}”: ${word(mask)} → ${word(next)}`, `Use “${stickers[s]}”: ${word(mask)} → ${word(next)}`], [`Lấy hết mức có thể: thêm được <b>${chars}</b>. ${old === undefined ? `Trạng thái mới, ghi <b>${d + 1}</b> nhãn.` : win ? `Trước đây cần ${old} nhãn, giờ chỉ cần <b>${d + 1}</b>.` : `Tốn ${d + 1} nhãn, mà trước đó đã có cách tốn ${old}, nên <b>không đổi</b>.`}`, `Take all it can give: <b>${chars}</b>. ${old === undefined ? `A new state; write down <b>${stick(d + 1)[1]}</b>.` : win ? `It used to need ${old}; now only <b>${d + 1}</b>.` : `That takes ${stick(d + 1)[1]}, but we already know a way with ${old}, so <b>nothing changes</b>.`}`], { ...here, by: now, spent: { [s]: spent }, fresh: got, to: next, via: s, win, lines: win ? [6, 7, 8, 9, 10, 11] : [6, 7, 8, 9, 10] });
+        const rows = {}; for (const v of dp.values()) rows[v] = (rows[v] || 0) + 1;
+        widest = Math.max(widest, ...Object.values(rows));
+      }
+    }
+    const answer = dp.get(full) ?? -1;
+    if (answer !== plan.best) throw new Error("recorded run differs from trying every sticker in every state");
+    const path = answer > 0 ? route(from, full) : [], look = { by: paint(path), path: path.map((p) => p[2]), end: true, cur: answer > 0 ? full : -1 };
+    push(3, answer > 0 ? [`Xong: ${stick(answer)[0]}`, `Done: ${stick(answer)[1]}`] : ["Không ghép được: −1", "Impossible: −1"], answer > 0 ? [`Đi theo các mũi tên đậm từ ô trống tới “${target}”: <b>${path.map(([, s]) => stickers[s]).join(" + ")}</b>.`, `Follow the thick arrows from nothing to “${target}”: <b>${path.map(([, s]) => stickers[s]).join(" + ")}</b>.`] : [`Đã đi hết các trạng thái mà không tới được “${target}”, nên trả về <b>−1</b>.`, `We visited every reachable state without getting to “${target}”, so return <b>−1</b>.`], { ...look, lines: [12] });
+    push(3, ["Chi phí", "Cost"], [`Có 2^n trạng thái, mỗi trạng thái thử tối đa S nhãn, mỗi nhãn quét n chữ: <b>O(2^n · S · n)</b>. Ở đây chỉ gặp ${dp.size} trong ${2 ** n} trạng thái. Bộ nhớ O(2^n).`, `2^n states, up to S stickers in each, n letters per sticker: <b>O(2^n · S · n)</b>. Here we met only ${dp.size} of ${2 ** n} states. Memory O(2^n).`], look);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Mục tiêu ngắn (tới 15 ô) thì nghĩ ngay tới <b>bitmask</b>. Và khi thứ tự không quan trọng, hãy luôn xử lý <b>việc còn thiếu đầu tiên</b> để đỡ thử thừa.", "A short target (up to 15 spots) calls for a <b>bitmask</b>. And when order does not matter, always serve the <b>first missing item</b> to avoid useless tries."], look);
+    return { stickers, target, n, S, widest, rows: Math.max(...dp.values()) + 1, word, answer, steps };
+  },
+
+  draw(st, g, { stickers, target, n, S, widest, rows, word }) {
+    const { W } = g, side = W >= 640, areaW = side ? W * .44 : W, mid = areaW / 2, col = (s) => "g" + s % 5;
+    // The target word.
+    const c = side ? Math.min(58, areaW / n) : Math.min(44, (W - 4) / n), ty = side ? 74 : 50;
+    const X = (i) => mid + (i - (n - 1) / 2) * c;
+    [...target].forEach((ch, i) => {
+      const s = st.by[i], need = st.need === i && s < 0, fresh = st.fresh.includes(i);
+      g.box("t" + i, X(i), ty, c - 6, c - 6, { t: ch, size: c * .46, c: need ? "red" : s < 0 ? "line" : col(s), fill: s < 0 ? "none" : "tint", on: need || fresh, dash: s < 0 && !need, ink: s < 0 && !need ? "soft" : undefined, pop: fresh });
+    });
+    if (st.need >= 0 && st.by[st.need] < 0) g.tag("need", X(st.need), ty - c / 2 + 1, ty - c / 2 - 16, ["đang thiếu", "missing"]);
+    // The stickers, letter by letter.
+    const total = stickers.join("").length, gap = side ? 20 : 10, sy = ty + c / 2 + (side ? 62 : 30), p = Math.min(side ? 26 : 24, (areaW - 6 - gap * (S - 1) - 6 * S) / total);
+    let x = mid - (total * p + 6 * S + gap * (S - 1)) / 2;
+    stickers.forEach((w, s) => {
+      const wide = w.length * p + 6, spent = st.spent[s], off = st.off.includes(s);
+      g.box("s" + s, x + wide / 2, sy, wide, 34, { c: col(s), fill: "none", on: !!spent, edge: 1.5, dim: off });
+      [...w].forEach((ch, q) => {
+        const cx = x + 3 + (q + .5) * p, used = spent?.includes(q);
+        if (used) g.box(`u${s}-${q}`, cx, sy, p - 2, 26, { c: col(s), fill: "solid", edge: 0, r: 4 });
+        g.text(`c${s}-${q}`, cx, sy, ch, { size: Math.min(19, p * .85), c: used ? "bg" : "ink", bold: used, dim: off });
+      });
+      x += wide + gap;
+    });
+    // The states met so far: one row per number of stickers.
+    const gx = side ? areaW + 40 : 0, gw = W - gx, lab = side ? 90 : 46, top = side ? 34 : sy + 48, rh = side ? 62 : 50, bw = Math.min(n * (side ? 12 : 10.5) + 14, (gw - lab) / widest - 6);
+    const on = new Map(st.dp), row = {};
+    [...on].sort((a, b) => a[0] - b[0]).forEach(([m, d]) => (row[d] ||= []).push(m));
+    const pitch = Math.min(bw + 40, (gw - lab) / widest), at = (m) => { const r = row[on.get(m)]; return [gx + lab + (gw - lab) / 2 + (r.indexOf(m) - (r.length - 1) / 2) * pitch, top + on.get(m) * rh]; };
+    for (const d in row) g.text("d" + d, gx, top + d * rh, side ? [`${d} nhãn`, d === "1" ? "1 sticker" : `${d} stickers`] : [`${d} nhãn`, `${d} used`], { size: 14, a: "start" });
+    for (const [a, b, s] of st.links) {
+      const [x1, y1] = at(a), [x2, y2] = at(b), hot = st.path?.includes(b) || st.win && st.to === b;
+      g.line("l" + b, x1, y1 + 15, x2, y2 - 17, { c: col(s), w: hot ? 4.5 : 2, arrow: true, dim: st.end && !hot });
+    }
+    if (st.to !== undefined && !st.win) {
+      const [x1, y1] = at(st.cur), [x2, y2] = at(st.to);
+      if (y2 > y1) g.line("lost", x1, y1 + 15, x2, y2 - 17, { c: "red", w: 2.5, dash: true, arrow: true });
+      else { const e = Math.sign(x2 - x1) || 1; g.line("lost", x1 + e * bw / 2, y1, x2 - e * (bw / 2 + 2), y2, { c: "red", w: 2.5, dash: true, arrow: true, bend: Math.abs(x2 - x1) > pitch * 1.2 ? 14 : 0 }); }
+    }
+    for (const [m] of st.dp) {
+      const cur = m === st.cur, to = m === st.to;
+      g.box("m" + m, ...at(m), bw, 28, { t: word(m), size: side ? 17 : 15, r: 14, c: cur ? "red" : to || st.path?.includes(m) ? "ink" : "line", fill: cur ? "tint" : "pane", on: cur || to });
+    }
+    g.text("floor", 0, top + (rows - 1) * rh + 12, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `691. Stickers to Spell Word: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
