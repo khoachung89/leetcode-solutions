@@ -1,6 +1,6 @@
 # 68. Text Justification
 
-**Difficulty:** Hard · **Tags:** Array, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/text-justification/)
+**Difficulty:** Hard · **Tags:** Array, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/text-justification/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

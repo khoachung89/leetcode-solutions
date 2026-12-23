@@ -1,6 +1,6 @@
 # 84. Largest Rectangle in Histogram
 
-**Difficulty:** Hard · **Tags:** Array, Stack, Monotonic Stack, Range Minimum/Maximum Query · [Problem on LeetCode](https://leetcode.com/problems/largest-rectangle-in-histogram/)
+**Difficulty:** Hard · **Tags:** Array, Stack, Monotonic Stack, Range Minimum/Maximum Query · [Problem on LeetCode](https://leetcode.com/problems/largest-rectangle-in-histogram/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

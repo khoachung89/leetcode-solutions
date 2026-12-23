@@ -1,6 +1,6 @@
 # 52. N-Queens II
 
-**Difficulty:** Hard · **Tags:** Backtracking, Algorithm X · [Problem on LeetCode](https://leetcode.com/problems/n-queens-ii/)
+**Difficulty:** Hard · **Tags:** Backtracking, Algorithm X · [Problem on LeetCode](https://leetcode.com/problems/n-queens-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
