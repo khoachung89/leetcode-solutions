@@ -201,7 +201,7 @@ const PROBLEM = {
 
   draw(st, g, { nums, k, from, to }) {
     const { W } = g, phone = W < 560, lab = phone ? 30 : 60, scale = (W - lab - 38) / Math.max(to - from, 1), X = (v) => to === from ? (W + lab) / 2 : lab + 18 + (v - from) * scale, c = phone ? 26 : 34, rowH = Math.min(phone ? 42 : 48, 230 / k), Y = (r) => 36 + (r + .5) * rowH, end = Y(k - 1) + rowH / 2;
-    const band = (key, a, b, col) => g.box(key, (X(a) + X(b)) / 2, (Y(0) - rowH / 2 + end) / 2, X(b) - X(a) + c + (phone ? 4 : 8), end - Y(0) + rowH / 2, { layer: 0, c: col, fill: "tint", edge: 2, r: 8 });
+    const pad = c / 2 + (phone ? 2 : 4), band = (key, a, b, col) => g.box(key, (X(a) - pad + Math.min(W - 2, X(b) + pad)) / 2, (Y(0) - rowH / 2 + end) / 2, Math.min(W - 2, X(b) + pad) - X(a) + pad, end - Y(0) + rowH / 2, { layer: 0, c: col, fill: "tint", edge: 2, r: 8 });
     if (st.show) band("band", st.best[0], st.best[1], "g2");
     else if (st.at) band("band", st.lo, st.max, "g0");
     nums.forEach((l, r) => {
