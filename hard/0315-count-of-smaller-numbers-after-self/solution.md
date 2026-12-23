@@ -1,6 +1,6 @@
 # 315. Count of Smaller Numbers After Self
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Problem on LeetCode](https://leetcode.com/problems/count-of-smaller-numbers-after-self/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Problem on LeetCode](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
