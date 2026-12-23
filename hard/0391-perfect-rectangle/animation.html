@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>391. Perfect Rectangle: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 391, Perfect Rectangle. Pieces are laid down one by one while their area is added up and their corners switch on and off, until only four corners should be left. Viewers play, pause, step or scrub, switch language, change speed and try random pieces.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/perfect-rectangle/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>391. Perfect Rectangle</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 391, Perfect Rectangle. Pieces are laid down one by one while their area is added up and their corners switch on and off, until only four corners should be left. Viewers play, pause, step or scrub, switch language, change speed and try random pieces.",
+  samples: {
+    main: { name: ["Phủ khít", "A perfect fit"], input: [[[1, 1, 3, 3], [3, 1, 4, 2], [3, 2, 4, 4], [1, 3, 2, 4], [2, 3, 3, 4]]] },
+    trade: { name: ["Trùng bù cho hở", "Overlap hides a gap"], input: [[[0, 0, 2, 2], [1, 0, 3, 2], [4, 0, 5, 2]]] },
+    gap: { name: ["Có chỗ hở", "A gap"], input: [[[1, 1, 2, 3], [1, 3, 2, 4], [3, 1, 4, 2], [3, 2, 4, 4]]] },
+  },
+  random() {
+    const R = (k) => Math.floor(Math.random() * k), list = [[0, 0, 4 + R(3), 3 + R(2)]], goal = 4 + R(3);
+    for (let tries = 0; list.length < goal && tries < 60; tries++) {
+      const k = R(list.length), [a, b, c, d] = list[k], flat = c - a > d - b || c - a === d - b && R(2);
+      if (flat ? c - a < 2 : d - b < 2) continue;
+      const cut = flat ? a + 1 + R(c - a - 1) : b + 1 + R(d - b - 1);
+      list.splice(k, 1, flat ? [a, b, cut, d] : [a, b, c, cut], flat ? [cut, b, c, d] : [a, cut, c, d]);
+    }
+    // Half of the time spoil the fit: drop a piece, or push one sideways.
+    if (R(2)) { const k = R(list.length); if (R(2) && list.length > 2) list.splice(k, 1); else { const s = list[k][0] > 0 ? -1 : 1; list[k] = [list[k][0] + s, list[k][1], list[k][2] + s, list[k][3]]; } }
+    return [list];
+  },
+  code: [
+    ["min_x, min_y, max_x, max_y = ...    # khung bao mọi mảnh", "min_x, min_y, max_x, max_y = ...    # box around all pieces"],
+    ["area, corners = 0, set()            # các góc gặp số lần lẻ", "area, corners = 0, set()            # corners met an odd number of times"],
+    "for x1, y1, x2, y2 in rectangles:",
+    "    area += (x2 - x1) * (y2 - y1)",
+    "    for p in ((x1, y1), (x1, y2), (x2, y1), (x2, y2)):",
+    "        if p in corners: corners.remove(p)",
+    "        else: corners.add(p)",
+    "if area != (max_x - min_x) * (max_y - min_y):",
+    "    return False",
+    "return corners == {(min_x, min_y), (min_x, max_y),",
+    "                   (max_x, min_y), (max_x, max_y)}",
+  ],
+  tiles: [[0, 0, 2, 2], [2, 0, 4, 2], [0, 2, 2, 4], [2, 2, 3, 4], [3, 2, 4, 4]],
+  trade: [[0, 0, 2, 2], [1, 0, 3, 2], [4, 0, 5, 2]],
+
+  /* Cells of the bounding box covered twice or not at all; null when the box is too large to list. */
+  flaws(list) {
+    const [a, b, c, d] = PROBLEM.box(list), out = [];
+    if ((c - a) * (d - b) > 900) return null;
+    for (let x = a; x < c; x++) for (let y = b; y < d; y++) { const k = list.filter((r) => r[0] <= x && x < r[2] && r[1] <= y && y < r[3]).length; if (k !== 1) out.push([x, y, k]); }
+    return out;
+  },
+  box: (list) => [Math.min(...list.map((r) => r[0])), Math.min(...list.map((r) => r[1])), Math.max(...list.map((r) => r[2])), Math.max(...list.map((r) => r[3]))],
+
+  record([rects]) {
+    const n = rects.length, steps = [], box = PROBLEM.box(rects), [a, b, c, d] = box, whole = (c - a) * (d - b), flaws = PROBLEM.flaws(rects);
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, set: [], placed: n, ...extra }), P = (p) => `(${p.join(", ")})`;
+    const holes = flaws?.filter((f) => !f[2]).length, twice = flaws?.filter((f) => f[2] > 1).length;
+
+    push(0, ["Các mảnh có ghép thành một khung?", "Do the pieces form one rectangle?"], [`Có ${n} mảnh hình chữ nhật, mỗi mảnh cho bằng góc dưới trái và góc trên phải. Chúng phải phủ khít <b>một hình chữ nhật lớn</b>.`, `There ${n === 1 ? "is 1 rectangular piece" : `are ${n} rectangular pieces`}, given by the bottom left and top right corners. Together they must exactly fill <b>one large rectangle</b>.`]);
+    push(0, ["Không hở, không trùng", "No gaps, no overlaps"], !flaws ? ["Khung viền là hình chữ nhật nhỏ nhất bao mọi mảnh. Mọi điểm trong đó phải được phủ <b>đúng một lần</b>.", "The outline is the smallest rectangle around all pieces. Every point in it must be covered <b>exactly once</b>."] : flaws.length ? [`Ở đây hỏng: ${[holes && `<b>hở ${holes} ô</b>`, twice && `<b>trùng ${twice} ô</b>`].filter(Boolean).join(" và ")} (tô đỏ).`, `Here it fails: ${[holes && `<b>${holes} cell${holes === 1 ? " is" : "s are"} uncovered</b>`, twice && `<b>${twice} cell${twice === 1 ? " is" : "s are"} covered more than once</b>`].filter(Boolean).join(" and ")} (in red).`] : ["Ở đây khít: mỗi ô trong khung được phủ <b>đúng một lần</b>.", "Here it fits: every cell inside the outline is covered <b>exactly once</b>."], { frame: true, flaws: flaws || [] });
+
+    push(1, ["Đánh dấu từng ô vuông?", "Mark every unit square?"], [`Khung này có ${whole} ô. Nhưng toạ độ có thể từ −100000 tới 100000, tức tới <b>40 tỉ ô</b>. Không thể tô từng ô.`, `This outline has ${whole} cell${whole === 1 ? "" : "s"}. But coordinates run from −100000 to 100000, so up to <b>40 billion cells</b>. Marking them all is hopeless.`], { frame: true, cells: true });
+    push(1, ["Chỉ so diện tích thì bị lừa", "Comparing areas alone is fooled"], ["Ba mảnh này có tổng diện tích 4 + 4 + 2 = <b>10</b>, đúng bằng khung 5 × 2. Nhưng chỗ <b>trùng</b> đã bù cho chỗ <b>hở</b>.", "These three pieces add up to 4 + 4 + 2 = <b>10</b>, just like the 5 × 2 outline. But the <b>overlap</b> made up for the <b>gap</b>."], { toy: "trade", frame: true, flaws: PROBLEM.flaws(PROBLEM.trade) });
+
+    push(2, ["Hãy đếm ở các góc", "Count at the corners"], ["Khi ghép khít, góc nào nằm giữa cũng do <b>2 hoặc 4 mảnh</b> chung nhau. Chỉ <b>4 góc của khung</b> là gặp đúng một lần.", "In a perfect fit, every other corner is shared by <b>2 or 4 pieces</b>. Only the <b>4 corners of the outline</b> occur just once."], { toy: "tiles", counts: true });
+    push(2, ["Bật và tắt thay cho đếm", "Switch on and off instead of counting"], ["Gặp một góc: chưa có trong tập thì <b>thêm</b>, đã có thì <b>xoá</b>. Cuối cùng chỉ còn những góc gặp số lần <b>lẻ</b>.", "On meeting a corner: if it is not in the set, <b>add</b> it; if it is, <b>remove</b> it. What remains are the corners met an <b>odd</b> number of times."], { frame: true, placed: 0, lines: [0, 1, 4, 5, 6] });
+
+    let area = 0, set = [];
+    const sum = [];
+    const calc = () => [{ c: "g0", t: [`diện tích các mảnh <strong>${area}</strong>`, `area of the pieces <strong>${area}</strong>`] }, { c: "g2", t: [`khung <strong>${whole}</strong>`, `outline <strong>${whole}</strong>`] }];
+    rects.forEach((r, i) => {
+      const [x1, y1, x2, y2] = r, s = (x2 - x1) * (y2 - y1);
+      area += s; sum.push(s);
+      push(2, [`Đặt mảnh ${i + 1}: diện tích ${s}`, `Place piece ${i + 1}: area ${s}`], [`Từ ${P([x1, y1])} tới ${P([x2, y2])}: ${x2 - x1} × ${y2 - y1} = ${s}. Tổng tới giờ là <b>${area}</b>.`, `From ${P([x1, y1])} to ${P([x2, y2])}: ${x2 - x1} × ${y2 - y1} = ${s}. The total so far is <b>${area}</b>.`], { set: [...set], placed: i + 1, cur: i, frame: true, calc: calc(), lines: [2, 3] });
+      const added = [], gone = [];
+      for (const p of [[x1, y1], [x1, y2], [x2, y1], [x2, y2]]) { const k = set.findIndex((q) => q[0] === p[0] && q[1] === p[1]); if (k < 0) { set.push(p); added.push(p); } else { set.splice(k, 1); gone.push(p); } }
+      push(2, [`Mảnh ${i + 1}: bật ${added.length}, tắt ${gone.length} góc`, `Piece ${i + 1}: ${added.length} on, ${gone.length} off`], [[added.length && `Góc mới, thêm vào: ${added.map(P).join(", ")}.`, gone.length && `Góc đã có, <b>xoá đi</b>: ${gone.map(P).join(", ")}.`].filter(Boolean).join(" "), [added.length && `New, so added: ${added.map(P).join(", ")}.`, gone.length && `Already there, so <b>removed</b>: ${gone.map(P).join(", ")}.`].filter(Boolean).join(" ")], { set: [...set], placed: i + 1, cur: i, added, gone, frame: true, calc: calc(), lines: [4, 5, 6] });
+    });
+    const four = [[a, b], [a, d], [c, b], [c, d]], has = (list, p) => list.some((q) => q[0] === p[0] && q[1] === p[1]), extra = set.filter((p) => !has(four, p)), missing = four.filter((p) => !has(set, p)), equal = area === whole, answer = equal && !extra.length && !missing.length;
+    if (flaws && answer !== !flaws.length) throw new Error("recorded run differs from checking every cell");
+    const total = n > 1 && n < 9 ? sum.join(" + ") + " = " : "";
+    push(2, equal ? ["Kiểm tra 1: diện tích khớp", "Check 1: the areas match"] : ["Kiểm tra 1: diện tích lệch", "Check 1: the areas differ"], equal ? [`${total}${area}, bằng khung ${c - a} × ${d - b} = <b>${whole}</b>. Nhưng thế vẫn chưa đủ để kết luận.`, `${total}${area}, equal to the outline ${c - a} × ${d - b} = <b>${whole}</b>. But that alone does not settle it.`] : [`${total}<b>${area}</b>, còn khung là ${c - a} × ${d - b} = <b>${whole}</b>. ${area < whole ? "Thiếu diện tích nên chắc chắn có chỗ hở." : "Thừa diện tích nên chắc chắn có chỗ trùng."}`, `${total}<b>${area}</b>, but the outline is ${c - a} × ${d - b} = <b>${whole}</b>. ${area < whole ? "Too little area, so there must be a gap." : "Too much area, so there must be an overlap."}`], { set, frame: true, calc: calc(), lines: equal ? [7] : [7, 8] });
+    if (equal) push(2, answer ? ["Kiểm tra 2: còn đúng 4 góc khung", "Check 2: just the 4 outer corners"] : ["Kiểm tra 2: thừa góc", "Check 2: stray corners"], answer ? ["Mọi góc bên trong đã tắt hết. Còn lại <b>đúng bốn góc của khung</b>.", "Every inner corner has been switched off. What is left is <b>exactly the four corners of the outline</b>."] : [`Tập còn ${extra.length} góc không phải góc khung (tô đỏ)${missing.length ? `, và thiếu ${missing.length} góc khung` : ""}. Có chỗ hở và chỗ trùng bù nhau.`, `The set still holds ${extra.length} point${extra.length === 1 ? " that is not a corner" : "s that are not corners"} of the outline (in red)${missing.length ? `, and lacks ${missing.length} outer one${missing.length === 1 ? "" : "s"}` : ""}. A gap and an overlap made up for each other.`], { set, frame: true, stray: extra, calc: calc(), lines: [9, 10] });
+
+    const end = { set, frame: true, flaws: flaws || [], stray: extra };
+    push(3, answer ? ["Kết quả: phủ khít", "Result: a perfect rectangle"] : ["Kết quả: không khít", "Result: not perfect"], answer ? ["Diện tích khớp và chỉ còn bốn góc khung. Trả về <b>True</b>.", "The areas match and only the four outer corners remain. Return <b>True</b>."] : [`${equal ? "Diện tích khớp nhưng các góc thì không." : "Diện tích đã không khớp."} Trả về <b>False</b>.`, `${equal ? "The areas match but the corners do not." : "Already the areas do not match."} Return <b>False</b>.`], end);
+    push(3, ["Vì sao phải có cả hai?", "Why both checks?"], ["Diện tích khớp mà vẫn sai thì phải có chỗ trùng bù chỗ hở, và khi đó <b>luôn có góc lẻ</b> thừa ra. Phép thử thứ hai bắt được.", "If the areas match but it is still wrong, an overlap makes up for a gap, and that <b>always leaves an odd corner</b>. The second check catches it."], end);
+    push(3, ["Chi phí", "Cost"], ["Mỗi mảnh chỉ thêm hay xoá bốn góc: thời gian <b>O(n)</b>, bộ nhớ <b>O(n)</b>. Toạ độ lớn cỡ nào cũng vậy.", "Each piece adds or removes four corners: <b>O(n)</b> time and <b>O(n)</b> memory, however large the coordinates."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Thay vì xét cả mặt phẳng, hãy tìm <b>vài đại lượng bất biến</b>: tổng diện tích và số lần lẻ hay chẵn ở mỗi góc.", "Instead of checking the whole plane, look for <b>a few invariants</b>: the total area and whether each corner is met an odd or even number of times."], end);
+    return { rects, box, n, answer, steps };
+  },
+
+  draw(st, g, { rects }) {
+    const { W } = g, side = W >= 640, list = st.toy ? PROBLEM[st.toy] : rects, [a, b, c, d] = PROBLEM.box(list), panel = side && !st.toy && st.part >= 2, wide = panel ? W * .62 : W, high = side ? 300 : 176, id = st.toy || "r";
+    const u = Math.min((wide - 60) / (c - a), high / (d - b), 90), w = (c - a) * u, h = (d - b) * u, x0 = (wide - w) / 2 + 8, y0 = 18 + (high - h) / 2, X = (x) => x0 + (x - a) * u, Y = (y) => y0 + (d - y) * u, tone = ["g0", "g2", "g3", "g4"];
+    const put = (key, [x1, y1, x2, y2], o) => g.box(key, (X(x1) + X(x2)) / 2, (Y(y1) + Y(y2)) / 2, (x2 - x1) * u, (y2 - y1) * u, { r: 2, ...o });
+    list.forEach((r, i) => {
+      const here = st.toy || i < st.placed, small = Math.min(r[2] - r[0], r[3] - r[1]) * u;
+      put(id + i, r, { c: st.cur === i ? "red" : tone[i % 4], fill: here ? "tint" : "none", edge: 1.5, on: st.cur === i, dash: !here, dim: !here && .35 });
+      // A later piece may lie on top: put its number where no other piece is.
+      const free = [[.5, .5], [.18, .5], [.82, .5], [.5, .2], [.5, .8]].map(([p, q]) => [r[0] + (r[2] - r[0]) * p, r[1] + (r[3] - r[1]) * q]), clear = free.find(([x, y]) => !list.some((s, k) => k !== i && s[0] <= x && x <= s[2] && s[1] <= y && y <= s[3])) || free[0];
+      if (!st.counts && !st.cells && !st.flaws?.length) g.text(id + "n" + i, X(clear[0]), Y(clear[1]), i + 1, { size: Math.min(26, small * .5), c: st.cur === i ? "red" : "ink", bold: st.cur === i, dim: !here && .35 });
+    });
+    if (st.cells) for (let x = a; x < c; x++) for (let y = b; y < d; y++) put(`cell${x},${y}`, [x, y, x + 1, y + 1], { c: "red", fill: "none", dash: true });
+    if (st.frame) put("frame", [a, b, c, d], { c: "ink", fill: "none", on: true, layer: 1 });
+    (st.flaws || []).forEach(([x, y, k]) => { put(`f${x},${y}`, [x, y, x + 1, y + 1], { c: "red", fill: k ? "tint" : "none", edge: 2, dash: !k, layer: 1, t: k ? ["trùng", "twice"] : ["hở", "gap"], size: Math.min(16, u * .36), ink: "red" }); });
+    for (let x = a; x <= c; x++) g.text("tx" + x, X(x), y0 + h + 24, x, { size: 13 });
+    for (let y = b; y <= d; y++) g.text("ty" + y, x0 - 25, Y(y), y, { size: 13 });
+    // Corners: solid while they are in the set.
+    const same = (p) => (q) => q[0] === p[0] && q[1] === p[1], pt = side ? 20 : 16;
+    if (st.counts) {
+      const count = {};
+      for (const r of list) for (const p of [[r[0], r[1]], [r[0], r[3]], [r[2], r[1]], [r[2], r[3]]]) count[p] = (count[p] || 0) + 1;
+      for (const k in count) { const [x, y] = k.split(",").map(Number); g.box("k" + k, X(x), Y(y), 26, 26, { t: count[k], size: 15, r: 13, c: count[k] === 1 ? "g1" : "soft", fill: "solid", layer: 2 }); }
+    }
+    for (const p of st.set) { const bad = st.stray?.some(same(p)), fresh = st.added?.some(same(p)); g.box("c" + p, X(p[0]), Y(p[1]), pt, pt, { r: pt / 2, c: bad ? "red" : "g1", fill: "solid", layer: 2, pop: fresh }); }
+    for (const p of st.gone || []) g.box("x" + p, X(p[0]), Y(p[1]), pt, pt, { r: pt / 2, c: "red", fill: "pane", on: true, dash: true, layer: 2 });
+
+    // The set, written out.
+    const ly = panel ? 40 : 18 + high + 50, lx = panel ? wide + (W - wide) / 2 : W / 2;
+    if (st.part >= 2 && !st.toy) {
+      const all = [...st.set.map((p) => [p, st.stray?.some(same(p)) ? "red" : "g1"]), ...(st.gone || []).map((p) => [p, "gone"])], cw = Math.max(58, ...all.map(([p]) => String(p).length * 9 + 26)), per = Math.max(1, Math.min(panel ? 4 : 5, Math.floor((panel ? W - wide : W) / (cw + 6))));
+      g.text("lt", lx, ly, st.set.length ? [`Góc trong tập: ${st.set.length}`, `Corners in the set: ${st.set.length}`] : ["Tập góc: trống", "Corner set: empty"], { size: 15, c: "g1", bold: true });
+      all.forEach(([p, k], i) => {
+        const row = Math.floor(i / per), len = Math.min(per, all.length - row * per), x = lx + (i % per - (len - 1) / 2) * (cw + 6), y = ly + 30 + row * 36;
+        g.box("l" + p, x, y, cw, 30, { t: `(${p.join(", ")})`, size: 15, c: k === "gone" ? "red" : k, fill: k === "gone" ? "none" : "tint", dash: k === "gone", dim: k === "gone" && .6, from: [X(p[0]), Y(p[1])] });
+        if (k === "gone") g.line("lx" + p, x - cw / 2 + 6, y, x + cw / 2 - 6, y, { c: "red", w: 2, layer: 2 });
+      });
+    }
+    g.text("floor", 0, 18 + high + 24, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `391. Perfect Rectangle: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
