@@ -1,6 +1,6 @@
 # 407. Trapping Rain Water II
 
-**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/trapping-rain-water-ii/)
+**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/trapping-rain-water-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
