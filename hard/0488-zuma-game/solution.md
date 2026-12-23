@@ -1,6 +1,6 @@
 # 488. Zuma Game
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Stack, Breadth-First Search, Memoization · [Problem on LeetCode](https://leetcode.com/problems/zuma-game/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Stack, Breadth-First Search, Memoization · [Problem on LeetCode](https://leetcode.com/problems/zuma-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
