@@ -1,6 +1,6 @@
 # 363. Max Sum of Rectangle No Larger Than K
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Matrix, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Matrix, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
