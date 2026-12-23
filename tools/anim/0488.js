@@ -150,7 +150,8 @@ const PROBLEM = {
     const { W } = g, color = { R: "red", Y: "g1", B: "g0", G: "g2", W: "g3" }, wide = W > 600;
     const pitch = Math.min(wide ? 58 : 44, (W - 8) / (most + .6)), c = pitch - 3, y = 106, n = st.row.length, x = (i) => W / 2 + (i - (n - 1) / 2) * pitch;
     const ball = (key, px, py, d, ch, o = {}) => g.box(key, px, py, d, d, { t: ch, size: Math.max(13, d * .46), r: d / 2, c: color[ch], fill: "tint", edge: 2, ...o });
-    g.text("rl", wide ? W / 2 - pitch * (most + 1) / 2 - 10 : 4, wide ? y : 14, ["Hàng bóng:", "Row:"], { a: wide ? "end" : "start", size: 14, c: "ink", bold: true });
+    const left = W / 2 - pitch * (most + 1) / 2 - 10, beside = left > 80;
+    g.text("rl", beside ? left : 4, beside ? y : 14, ["Hàng bóng:", "Row:"], { a: beside ? "end" : "start", size: 14, c: "ink", bold: true });
     st.row.forEach((b, i) => ball(b.id, x(i), y, c, b.c, { on: st.mark?.includes(b.id) || st.put === b.id, pop: st.put === b.id }));
     if (st.mark) {
       const at = st.row.map((b, i) => st.mark.includes(b.id) ? i : -1).filter((i) => i >= 0), l = x(at[0]) - pitch / 2 - 1, r = x(at.at(-1)) + pitch / 2 + 1;
