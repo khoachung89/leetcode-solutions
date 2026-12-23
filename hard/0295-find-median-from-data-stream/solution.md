@@ -1,6 +1,6 @@
 # 295. Find Median from Data Stream
 
-**Difficulty:** Hard · **Tags:** Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream · [Problem on LeetCode](https://leetcode.com/problems/find-median-from-data-stream/)
+**Difficulty:** Hard · **Tags:** Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream · [Problem on LeetCode](https://leetcode.com/problems/find-median-from-data-stream/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

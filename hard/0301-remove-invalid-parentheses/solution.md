@@ -1,6 +1,6 @@
 # 301. Remove Invalid Parentheses
 
-**Difficulty:** Hard · **Tags:** String, Backtracking, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/remove-invalid-parentheses/)
+**Difficulty:** Hard · **Tags:** String, Backtracking, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/remove-invalid-parentheses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

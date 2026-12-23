@@ -1,6 +1,6 @@
 # 297. Serialize and Deserialize Binary Tree
 
-**Difficulty:** Hard · **Tags:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
+**Difficulty:** Hard · **Tags:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

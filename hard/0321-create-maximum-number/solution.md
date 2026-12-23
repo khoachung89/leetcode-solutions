@@ -1,6 +1,6 @@
 # 321. Create Maximum Number
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/create-maximum-number/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/create-maximum-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
