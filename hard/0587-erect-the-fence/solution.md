@@ -1,6 +1,6 @@
 # 587. Erect the Fence
 
-**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Convex Hull, Polygons · [Problem on LeetCode](https://leetcode.com/problems/erect-the-fence/)
+**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Convex Hull, Polygons · [Problem on LeetCode](https://leetcode.com/problems/erect-the-fence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
