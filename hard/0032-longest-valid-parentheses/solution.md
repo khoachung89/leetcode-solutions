@@ -1,6 +1,6 @@
 # 32. Longest Valid Parentheses
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/longest-valid-parentheses/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/longest-valid-parentheses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

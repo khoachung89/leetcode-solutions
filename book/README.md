@@ -1539,7 +1539,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
    - [3510. Minimum Pair Removal to Sort Array II](chapters/06-danh-sach-lien-ket.md#p3510)
 7. [Ngăn xếp và ngăn xếp đơn điệu](chapters/07-ngan-xep.md) (88 bài)
    - [20. Valid Parentheses](chapters/07-ngan-xep.md#p0020)
-   - [32. Longest Valid Parentheses](chapters/07-ngan-xep.md#p0032)
+   - [32. Longest Valid Parentheses](chapters/07-ngan-xep.md#p0032) · [▶ Hoạt hình](../hard/0032-longest-valid-parentheses/animation.html)
    - [71. Simplify Path](chapters/07-ngan-xep.md#p0071)
    - [84. Largest Rectangle in Histogram](chapters/07-ngan-xep.md#p0084)
    - [85. Maximal Rectangle](chapters/07-ngan-xep.md#p0085)

@@ -38,7 +38,7 @@ flowchart TD
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
 | 20 | [Valid Parentheses](#p0020) | Dễ | Stack of open brackets, matched against each closer |
-| 32 | [Longest Valid Parentheses](#p0032) | Khó | Stack of indices with a sentinel marking the last unmatched position |
+| 32 | [Longest Valid Parentheses](#p0032) · [▶ Hoạt hình](../../hard/0032-longest-valid-parentheses/animation.html) | Khó | Stack of indices with a sentinel marking the last unmatched position |
 | 71 | [Simplify Path](#p0071) | Trung bình | Split on slashes and keep a stack of directory names |
 | 84 | [Largest Rectangle in Histogram](#p0084) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
 | 85 | [Maximal Rectangle](#p0085) | Khó | Row-by-row column heights, then largest rectangle in a histogram per row |
@@ -218,7 +218,7 @@ flowchart TD
 
 ## <a id="p0032"></a>32. Longest Valid Parentheses
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-valid-parentheses/) · [Lời giải 4 ngôn ngữ](../../hard/0032-longest-valid-parentheses/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-valid-parentheses/) · [Lời giải 4 ngôn ngữ](../../hard/0032-longest-valid-parentheses/) · **[▶ Xem hoạt hình](../../hard/0032-longest-valid-parentheses/animation.html)**
 
 ### Bài toán hỏi gì
 
