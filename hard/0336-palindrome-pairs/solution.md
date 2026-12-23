@@ -1,6 +1,6 @@
 # 336. Palindrome Pairs
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Trie, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/palindrome-pairs/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Trie, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/palindrome-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

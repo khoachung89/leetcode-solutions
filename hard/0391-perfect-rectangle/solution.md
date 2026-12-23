@@ -1,6 +1,6 @@
 # 391. Perfect Rectangle
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Geometry, Sweep Line · [Problem on LeetCode](https://leetcode.com/problems/perfect-rectangle/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Geometry, Sweep Line · [Problem on LeetCode](https://leetcode.com/problems/perfect-rectangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

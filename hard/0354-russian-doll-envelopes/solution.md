@@ -1,6 +1,6 @@
 # 354. Russian Doll Envelopes
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/russian-doll-envelopes/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/russian-doll-envelopes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

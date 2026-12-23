@@ -1,6 +1,6 @@
 # 352. Data Stream as Disjoint Intervals
 
-**Difficulty:** Hard · **Tags:** Hash Table, Binary Search, Union-Find, Design, Data Stream, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/data-stream-as-disjoint-intervals/)
+**Difficulty:** Hard · **Tags:** Hash Table, Binary Search, Union-Find, Design, Data Stream, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

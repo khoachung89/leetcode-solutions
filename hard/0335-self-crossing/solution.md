@@ -1,6 +1,6 @@
 # 335. Self Crossing
 
-**Difficulty:** Hard · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/self-crossing/)
+**Difficulty:** Hard · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/self-crossing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
