@@ -1,6 +1,6 @@
 # 329. Longest Increasing Path in a Matrix
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
