@@ -1,6 +1,6 @@
 # 472. Concatenated Words
 
-**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Depth-First Search, Trie, Sorting · [Problem on LeetCode](https://leetcode.com/problems/concatenated-words/)
+**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Depth-First Search, Trie, Sorting · [Problem on LeetCode](https://leetcode.com/problems/concatenated-words/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
