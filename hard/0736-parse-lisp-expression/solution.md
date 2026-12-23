@@ -1,6 +1,6 @@
 # 736. Parse Lisp Expression
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/parse-lisp-expression/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/parse-lisp-expression/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
