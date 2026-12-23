@@ -266,14 +266,14 @@ const PROBLEM = {
       g.box("w" + i, x, 18, wc - 8, 30, { t: (ok ? "✓ " : "") + w, size: Math.min(17, (wc - 10) / (w.length + 2) * 1.9), c: ok ? "g2" : hot ? "g1" : "line", fill: ok || hot ? "tint" : "pane", on: ok || hot });
       if (st.reads) g.text("r" + i, x, 46, String(st.reads[i]), { size: 15, c: "red", bold: true });
     });
-    const c = Math.min(side ? 58 : R > 3 ? 40 : 46, W / C), bw = c * C, tcw = Math.min(side ? 120 : 84, (side ? W - bw - 60 : W) / leaves), tw = tcw * leaves, all = bw + 90 + tw;
+    const c = Math.min(side ? 58 : R > 3 ? 40 : 46, W / C), bw = c * C, mid = W > 900 ? 90 : 44, tcw = Math.min(side ? 120 : 84, (side ? W - bw - mid - 24 : W) / leaves), tw = tcw * leaves, all = bw + mid + tw;
     const top = 62, bx = side && st.trie ? (W - all) / 2 : (W - bw) / 2, X = (k) => bx + (k % C + .5) * c, Y = (k) => top + (Math.floor(k / C) + .5) * c;
     st.path.forEach((k, i) => { if (i) g.line("p" + i, X(st.path[i - 1]), Y(st.path[i - 1]), X(k), Y(k), { c: "g0", w: 6 }); });
     cells.forEach((ch, k) => {
       const i = st.path.indexOf(k), here = st.trie && i >= 0 && i === st.path.length - 1, next = st.next?.includes(k), skip = st.skip?.includes(k);
       g.box("c" + k, X(k), Y(k), c - 10, c - 10, { t: ch, size: c * .44, c: here ? "red" : i >= 0 ? "g0" : next ? "g1" : skip ? "soft" : "line", fill: here || i >= 0 || next ? "tint" : skip ? "none" : "pane", on: here || i >= 0 || next, dash: next || skip, pop: here, dim: skip && .5 });
     });
-    const x0 = side ? (W - all) / 2 + bw + 90 : (W - tw) / 2, lift = side ? Math.min(54, 270 / depth) : Math.min(44, 190 / Math.max(depth, 1)), ty = side ? top + 14 : top + R * c + 24, NX = (n) => x0 + (n.x + .5) * tcw - (tcw > 100 ? 0 : 20), NY = (n) => ty + n.d * lift, s = Math.min(30, lift - 12);
+    const x0 = side ? (W - all) / 2 + bw + mid : (W - tw) / 2, lift = side ? Math.min(54, 270 / depth) : Math.min(44, 190 / Math.max(depth, 1)), ty = side ? top + 14 : top + R * c + 24, NX = (n) => x0 + (n.x + .5) * tcw - (tcw > 100 ? 0 : 20), NY = (n) => ty + n.d * lift, s = Math.min(30, lift - 12);
     g.text("floor", 0, ty + depth * lift + s / 2, "");
     if (!st.trie) return;
     const line = new Set();
