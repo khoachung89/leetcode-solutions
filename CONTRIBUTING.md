@@ -12,9 +12,12 @@ easy/0001-two-sum/          <difficulty>/<4-digit number>-<leetcode slug>/
   tests.json                test cases shared by all four languages
   meta.json                 id, title, slug, difficulty, tags, technique
   animation.html            optional: one self-contained page that plays the problem and its solution
-                            (in Vietnamese). The README index and the book mark the problem with ▶, and
+                            (in Vietnamese and English). The README index and the book mark the problem with ▶, and
                             tools/build_book.py copies the page to book/html/anim/ with a link back to the
-                            book, so keep its line <a id="back" href="solution.md">← Lời giải viết</a>
+                            book, so keep its line <a id="back" href="solution.md">← Lời giải viết</a>.
+                            Pages with a source in tools/anim/ are built from it: edit tools/anim/NNNN.js
+                            (or shell.html, shared by all) and run node tools/build_anim.js NNNN; the page of
+                            1632 is written by hand
 tools/                      test runner, shared data structures, README generator
 data/problems.json          problem catalogue taken from LeetCode's problem list
 ```

@@ -8,7 +8,7 @@ Each problem folder holds:
 - `solution.py`, `solution.js`, `solution.ts`, `Solution.cs`: the same approach in four languages
 - `solution.md`: the idea, the steps and the time and space complexity
 - `tests.json`: sample and edge cases that every language is run against
-- `animation.html` (problems marked ▶): the problem and its solution step by step, in Vietnamese; download it and open it in a browser, because GitHub only shows its source
+- `animation.html` (problems marked ▶): the problem and its solution step by step, in Vietnamese (most also in English, with a VI/EN switch); download it and open it in a browser, because GitHub only shows its source
 - `meta.json`: number, title, difficulty, tags and technique (used to build this index)
 
 Problem statements belong to LeetCode, so each write-up links to the problem instead of copying it.
@@ -44,7 +44,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 1 | [Two Sum](easy/0001-two-sum/solution.md) | Easy | Array, Hash Table | One pass with a hash map from value to index |
 | 2 | [Add Two Numbers](medium/0002-add-two-numbers/solution.md) | Medium | Linked List, Math, Recursion | Digit-by-digit addition with a carry, building a new list |
 | 3 | [Longest Substring Without Repeating Characters](medium/0003-longest-substring-without-repeating-characters/solution.md) | Medium | Hash Table, String, Sliding Window | Sliding window with a last-seen index map |
-| 4 | [Median of Two Sorted Arrays](hard/0004-median-of-two-sorted-arrays/solution.md) | Hard | Array, Binary Search, Divide and Conquer | Binary search for the partition point on the shorter array |
+| 4 | [Median of Two Sorted Arrays](hard/0004-median-of-two-sorted-arrays/solution.md) · [▶ animation](hard/0004-median-of-two-sorted-arrays/animation.html) | Hard | Array, Binary Search, Divide and Conquer | Binary search for the partition point on the shorter array |
 | 5 | [Longest Palindromic Substring](medium/0005-longest-palindromic-substring/solution.md) | Medium | Two Pointers, String, Dynamic Programming, Manacher | Expand around every centre (odd and even) |
 | 6 | [Zigzag Conversion](medium/0006-zigzag-conversion/solution.md) | Medium | String | Simulate the row index bouncing between top and bottom |
 | 7 | [Reverse Integer](medium/0007-reverse-integer/solution.md) | Medium | Math | Pop and push digits with an overflow check before each push |

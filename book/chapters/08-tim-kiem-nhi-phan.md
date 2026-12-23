@@ -39,7 +39,7 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 4 | [Median of Two Sorted Arrays](#p0004) | Khó | Binary search for the partition point on the shorter array |
+| 4 | [Median of Two Sorted Arrays](#p0004) · [▶ Hoạt hình](../../hard/0004-median-of-two-sorted-arrays/animation.html) | Khó | Binary search for the partition point on the shorter array |
 | 33 | [Search in Rotated Sorted Array](#p0033) | Trung bình | Binary search that keeps the half which is still sorted |
 | 34 | [Find First and Last Position of Element in Sorted Array](#p0034) | Trung bình | Two lower-bound binary searches (target and target + 1) |
 | 35 | [Search Insert Position](#p0035) | Dễ | Lower-bound binary search for the first value >= target |
@@ -156,7 +156,7 @@ flowchart TD
 
 ## <a id="p0004"></a>4. Median of Two Sorted Arrays
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer · [Đề bài trên LeetCode](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [Lời giải 4 ngôn ngữ](../../hard/0004-median-of-two-sorted-arrays/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer · [Đề bài trên LeetCode](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [Lời giải 4 ngôn ngữ](../../hard/0004-median-of-two-sorted-arrays/) · **[▶ Xem hoạt hình](../../hard/0004-median-of-two-sorted-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 

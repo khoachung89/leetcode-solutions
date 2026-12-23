@@ -1,6 +1,6 @@
 # 4. Median of Two Sorted Arrays
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer · [Problem on LeetCode](https://leetcode.com/problems/median-of-two-sorted-arrays/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer · [Problem on LeetCode](https://leetcode.com/problems/median-of-two-sorted-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
