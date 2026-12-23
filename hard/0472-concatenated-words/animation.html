@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>472. Concatenated Words: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 472, Concatenated Words. Words are tested from short to long; dots between the letters turn on wherever a prefix splits into known words, and arcs name the pieces. Viewers play, pause, step or scrub, switch language, change speed and try random word lists. It reads like a word break visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/concatenated-words/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>472. Concatenated Words</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 472, Concatenated Words. Words are tested from short to long; dots between the letters turn on wherever a prefix splits into known words, and arcs name the pieces. Viewers play, pause, step or scrub, switch language, change speed and try random word lists. It reads like a word break visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["cats", "cat", "catsanddog", "dog", "sand", "catsand"]] },
+    leet: { name: ["Đề bài", "From the problem"], input: [["cat", "cats", "catsdogcats", "dog", "dogcatsdog", "hippopotamuses", "rat", "ratcatdogcat"]] },
+    a: { name: ["Toàn chữ a", "Only the letter a"], input: [["aaaa", "a", "aaa", "aa"]] },
+  },
+  random() {
+    const mix = (x) => x.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((v) => v[1]), base = mix(["a", "in", "on", "to", "be", "sea", "tea", "pot", "cup", "sun", "day", "set", "ten"]).slice(0, 4), out = new Set(base), pick = () => base[Math.floor(Math.random() * 4)];
+    for (let i = 0; i < 2; i++) { const w = pick() + pick() + (Math.random() < .5 ? pick() : ""); if (w.length < 11) out.add(w); }
+    out.add((pick() + pick()).slice(0, -1) + "x");
+    return [mix([...out])];
+  },
+  code: [
+    "known = set(); result = []",
+    ["for word in sorted(words, key=len):        # ngắn trước", "for word in sorted(words, key=len):        # shortest first"],
+    "    ok = [True] + [False] * len(word)",
+    "    for i in range(1, len(word) + 1):",
+    "        for j in range(i):",
+    "            if ok[j] and word[j:i] in known:",
+    "                ok[i] = True; break",
+    "    if ok[-1]: result.append(word)",
+    "    known.add(word)",
+    "return result",
+  ],
+
+  record([words]) {
+    const steps = [], list = [...words].sort((a, b) => a.length - b.length), known = new Set(), result = [];
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, known: [...known], result: [...result], ...extra });
+    // One splitting run: from[i] is the cut before i, for every prefix that splits.
+    const split = (word, dict) => { const from = [0]; for (let i = 1; i <= word.length; i++) for (let j = 0; j < i; j++) if (from[j] !== undefined && dict.has(word.slice(j, i))) { from[i] = j; break; } return from; };
+    const cuts = (from, n) => { const out = []; for (let i = n; i > 0; i = from[i]) out.unshift([from[i], i]); return out; };
+    const all = new Set(words), brute = words.filter((w) => { const d = new Set(all); d.delete(w); return split(w, d)[w.length] !== undefined; });
+    const long = brute.slice().sort((a, b) => b.length - a.length)[0], others = new Set(all); others.delete(long);
+
+    push(0, ["Từ nào ghép được từ các từ khác?", "Which words are made of other words?"], [`Có ${words.length} từ. Tìm mọi từ cắt được thành <b>ít nhất hai mảnh</b>, mà mảnh nào cũng là một từ khác trong danh sách. Một mảnh được dùng lại nhiều lần.`, `There ${words.length === 1 ? "is 1 word" : `are ${words.length} words`}. Find every word that can be cut into <b>two or more pieces</b>, each being another word of the list. A piece may be reused.`], { raw: true });
+    if (long) { const c = cuts(split(long, others), long.length); push(0, ["Một ví dụ", "One example"], [`<b>${long}</b> = ${c.map(([a, b]) => long.slice(a, b)).join(" + ")}. Mảnh nào cũng có trong danh sách, nên từ này được tính.`, `<b>${long}</b> = ${c.map(([a, b]) => long.slice(a, b)).join(" + ")}. Every piece is in the list, so this word counts.`], { raw: true, word: long, pieces: c }); }
+    else push(0, ["Có thể không có từ nào", "There may be none"], ["Trong danh sách này không từ nào ghép được từ các từ khác, nên đáp án là danh sách rỗng.", "In this list no word is built from the others, so the answer is an empty list."], { raw: true });
+
+    // The trap: always cut off the longest known piece.
+    const greedy = (w) => { const d = new Set(all); d.delete(w); const c = []; let i = 0; while (i < w.length) { let e = w.length; while (e > i && !d.has(w.slice(i, e))) e--; if (e === i) break; c.push([i, e]); i = e; } return { c, i }; };
+    const bad = brute.map((w) => [w, greedy(w)]).find(([w, r]) => r.i < w.length);
+    const toy = bad ? null : ["cat", "cats", "sand", "catsand"], [tw, tr] = bad || ["catsand", { c: [[0, 4]], i: 4 }];
+    push(1, ["Luôn cắt mảnh dài nhất?", "Always cut the longest piece?"], [`${toy ? `Thử với ${toy.join(", ")}. ` : ""}Với <b>${tw}</b>: cắt mảnh dài nhất <b>${tr.c.map(([a, b]) => tw.slice(a, b)).join(", ")}</b>, còn “${tw.slice(tr.i)}” thì không khớp gì. Kẹt, dù từ này ghép được.`, `${toy ? `Take ${toy.join(", ")}. ` : ""}For <b>${tw}</b>: the longest piece${tr.c.length > 1 ? "s" : ""} <b>${tr.c.map(([a, b]) => tw.slice(a, b)).join(", ")}</b> leave${tr.c.length > 1 ? "" : "s"} “${tw.slice(tr.i)}”, which matches nothing. Stuck, although the word can be built.`], { raw: true, list: toy, word: tw, pieces: tr.c, stuck: tr.i });
+    const top = words.reduce((a, b) => b.length > a.length ? b : a, ""), gaps = top.length - 1;
+    push(1, ["Thử mọi cách cắt?", "Try every way to cut?"], [`Từ dài nhất có ${top.length} chữ, giữa chúng có ${gaps} khe, mỗi khe cắt hoặc không: 2 mũ ${gaps} = <b>${(2 ** gaps).toLocaleString("vi-VN")}</b> cách. Từ 30 chữ có hơn <b>500 triệu</b> cách.`, `The longest word has ${top.length} letter${gaps ? "s" : ""} and ${gaps} gap${gaps === 1 ? "" : "s"}, each cut or not: 2 to the ${gaps} = <b>${(2 ** gaps).toLocaleString("en-US")}</b> way${gaps ? "s" : ""}. A 30-letter word has over <b>500 million</b>.`], { raw: true, word: top, gaps: true });
+
+    push(2, ["Ý chính 1: đi từ ngắn đến dài", "Key idea 1: go from short to long"], ["Mảnh nào cũng <b>ngắn hơn</b> từ được ghép. Vậy xếp theo độ dài, và chỉ tra trong các từ <b>đã xét trước</b>. Từ đang xét chưa có trong đó, nên không thể tự khớp với chính nó.", "Every piece is <b>shorter</b> than the word it builds. So sort by length and look only among words <b>handled before</b>. The current word is not there yet, so it can never match itself."], { lines: [0, 1] });
+    push(2, ["Ý chính 2: đánh dấu từng khe", "Key idea 2: mark every gap"], ["Khe i <b>sáng</b> nếu i chữ đầu ghép được từ các từ đã biết. Khe 0 luôn sáng. Từ một khe sáng, nối thêm một từ đã biết thì khe cuối của nó cũng sáng.", "Gap i is <b>on</b> if the first i letters split into known words. Gap 0 is always on. From a gap that is on, one more known word turns on the gap where it ends."], { word: top, ok: [true], lines: [2, 3, 4, 5, 6] });
+    list.forEach((word) => {
+      const n = word.length, from = split(word, known), ok = [true], base = { word };
+      const on = from.map((v, i) => i).filter((i) => i && from[i] !== undefined);
+      if (!on.length) push(2, [`${word}: không ghép được`, `${word}: cannot be built`], known.size ? [`Không đoạn đầu nào của “${word}” là từ đã biết, nên không khe nào sáng. Cho nó vào tập từ đã biết.`, `No beginning of “${word}” is a known word, so no gap turns on. Add it to the known words.`] : [`Đây là từ ngắn nhất, chưa có từ nào trước nó. Chỉ cần cho “${word}” vào tập từ đã biết.`, `This is the shortest word, with none before it. Just add “${word}” to the known words.`], { ...base, ok: [true], failed: true, lines: [1, 2, 3, 4, 5, 8] });
+      else {
+        let prev = 0;
+        on.forEach((i, q) => {
+          const j = from[i], piece = word.slice(j, i), miss = i - prev - 1;
+          ok[i] = true;
+          push(2, [`${word}: khe ${i} sáng`, `${word}: gap ${i} turns on`], [`${miss ? `Khe ${prev + 1}${miss > 1 ? ` ${miss > 2 ? "đến" : "và"} ${i - 1}` : ""} không ghép được. ` : ""}Khe ${j} đang sáng và “<b>${piece}</b>” là từ đã biết, nên ${i} chữ đầu ghép được.`, `${miss ? `Gap${miss > 1 ? `s ${prev + 1} ${miss > 2 ? "to" : "and"} ${i - 1}` : ` ${prev + 1}`} cannot be reached. ` : ""}Gap ${j} is on and “<b>${piece}</b>” is a known word, so the first ${i} letter${i === 1 ? "" : "s"} can be built.`], { ...base, ok: [...ok], arc: [j, i], lines: [3, 4, 5, 6] });
+          prev = i;
+        });
+        if (ok[n]) {
+          const c = cuts(from, n);
+          result.push(word);
+          push(2, [`${word}: ghép được!`, `${word}: built!`], [`Khe cuối sáng. Lần ngược lại: <b>${c.map(([a, b]) => word.slice(a, b)).join(" + ")}</b>. Thêm vào đáp án, rồi cũng cho nó vào tập từ đã biết.`, `The last gap is on. Tracing back: <b>${c.map(([a, b]) => word.slice(a, b)).join(" + ")}</b>. Add it to the answer, and to the known words too.`], { ...base, ok: [...ok], pieces: c, lines: [7, 8] });
+        } else push(2, [`${word}: khe cuối không sáng`, `${word}: the last gap stays off`], [`Sau khe ${prev}, không từ đã biết nào nối tới cuối từ. “${word}” không được tính, chỉ cho vào tập từ đã biết.`, `After gap ${prev} no known word reaches the end. “${word}” does not count; just add it to the known words.`], { ...base, ok: [...ok], failed: true, lines: [7, 8] });
+      }
+      known.add(word);
+    });
+    if (result.slice().sort().join() !== brute.slice().sort().join()) throw new Error("recorded run differs from checking each word against all others");
+    push(3, result.length ? [`Kết quả: ${result.length} từ`, `Result: ${result.length} word${result.length === 1 ? "" : "s"}`] : ["Kết quả: không có từ nào", "Result: no words"], result.length ? [`Các từ ghép được: <b>${result.join(", ")}</b>. Thứ tự nào cũng được chấp nhận.`, `The concatenated word${result.length === 1 ? " is" : "s are"}: <b>${result.join(", ")}</b>. Any order is accepted.`] : ["Không từ nào có khe cuối sáng.", "No word had its last gap turned on."], { lines: [9] });
+    push(3, ["Chi phí", "Cost"], ["Từ dài L có khoảng L²/2 cặp khe, mỗi lần tra tốn tối đa L: <b>O(L³)</b> một từ, L tối đa 30 nên vẫn nhỏ. Thêm O(n log n) để sắp xếp.", "A word of length L has about L²/2 pairs of gaps, each lookup costs up to L: <b>O(L³)</b> per word, small as L is at most 30. Sorting adds O(n log n)."]);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Xét theo <b>đúng thứ tự</b> thì điều kiện “dùng từ khác, ít nhất hai mảnh” tự được bảo đảm. Phần còn lại là bài tách từ quen thuộc.", "Handled in the <b>right order</b>, the condition “other words, at least two pieces” takes care of itself. What is left is the classic word break."]);
+    return { words, list, answer: result, steps };
+  },
+
+  draw(st, g, { words, list }) {
+    const { W } = g, phone = W < 500, shown = st.list || (st.raw ? words : list), wide = (w) => w.length * 8.6 + 16;
+    // Words as chips, wrapped and centred.
+    const lay = (ws, y) => { const rows = [[]]; let x = 0; for (const w of ws) { if (x + wide(w) > W - 4 && rows.at(-1).length) { rows.push([]); x = 0; } rows.at(-1).push(w); x += wide(w) + 6; } const out = new Map(); rows.forEach((r, i) => { let a = (W - r.reduce((s, w) => s + wide(w) + 6, -6)) / 2; r.forEach((w) => { out.set(w, [a + wide(w) / 2, y + i * 34]); a += wide(w) + 6; }); }); return [out, rows.length]; };
+    const [at, r1] = lay(shown, 38), rows = Math.max(r1, lay(words, 38)[1]);
+    g.text("t1", W / 2, 11, st.raw ? ["danh sách từ", "the list of words"] : ["xếp từ ngắn đến dài, ô xanh là từ đã biết", "sorted by length, tinted ones are known"], { size: 14 });
+    shown.forEach((w) => {
+      const [x, y] = at.get(w), cur = st.word === w && !st.gaps, known = !st.raw && st.known.includes(w), won = st.result.includes(w);
+      g.box("w" + w, x, y, wide(w), 27, { t: w, size: 15, c: cur ? "red" : won ? "g3" : known ? "g2" : "line", on: cur || won, fill: known || cur || won ? "tint" : "pane", dim: !st.raw && st.part === 2 && !known && !cur && .55, r: 13 });
+    });
+    const top = 38 + rows * 34 + 46, word = st.word;
+    if (word && st.part < 3) {
+      const n = word.length, c = Math.min(46, (W - 26) / n), x0 = (W - c * n) / 2, X = (k) => x0 + k * c, y = top + 20, h = Math.min(40, c + 6), piece = (k) => st.pieces?.findIndex(([a, b]) => k >= a && k < b) ?? -1, tone = ["g0", "g1", "g4"];
+      [...word].forEach((ch, k) => {
+        const p = piece(k), arc = st.arc && k >= st.arc[0] && k < st.arc[1], lost = st.stuck !== undefined && k >= st.stuck;
+        g.box("l" + k, X(k) + c / 2, y, c - 4, h, { t: ch, size: Math.min(20, c * .62), c: lost ? "red" : p >= 0 ? tone[p % 3] : arc ? "g0" : "line", fill: p >= 0 || arc || lost ? "tint" : "pane", on: p >= 0 || arc, dash: lost, dim: st.failed && .6 });
+      });
+      const names = st.pieces || (st.arc ? [st.arc] : []);
+      names.forEach(([a, b], p) => {
+        const col = st.pieces ? tone[p % 3] : "g0";
+        g.line("b" + p, X(a) + 4, y - h / 2 - 5, X(b) - 4, y - h / 2 - 5, { c: col, w: 3 });
+        g.text("bn" + p, (X(a) + X(b)) / 2, y - h / 2 - 19, word.slice(a, b), { size: 15, bold: true, c: col });
+      });
+      if (st.stuck !== undefined) g.text("st", Math.min(W - 30, (X(st.stuck) + X(n)) / 2), y - h / 2 - 17, ["kẹt!", "stuck!"], { size: 15, bold: true, c: "red" });
+      if (st.gaps) for (let k = 1; k < n; k++) g.text("gp" + k, X(k), y + h / 2 + 14, "?", { size: 16, c: "red", bold: true });
+      if (st.ok) for (let k = 0; k <= n; k++) {
+        const lit = !!st.ok[k], hot = st.arc?.includes(k), yy = y + h / 2 + 18;
+        g.box("d" + k, X(k), yy, hot ? 20 : 14, hot ? 20 : 14, { r: 10, c: lit ? "g2" : "line", fill: lit ? "solid" : "pane" });
+        g.text("dn" + k, X(k), yy + 19, String(k), { size: 13, c: hot ? "red" : lit ? "g2" : "soft", bold: lit });
+      }
+    }
+    // What has been found.
+    const yr = st.part === 3 ? top + 6 : top + 116;
+    if (!st.raw) {
+      g.text("rt", W / 2, yr, st.result.length ? ["đáp án", "answer"] : ["đáp án: chưa có từ nào", "answer: nothing yet"], { size: 15, bold: true, c: "g3" });
+      const [pos] = lay(st.result, yr + 28);
+      st.result.forEach((w) => g.box("r" + w, ...pos.get(w), wide(w), 27, { t: w, size: 15, c: "g3", fill: "solid", r: 13, from: at.get(w) }));
+    }
+    g.text("floor", 0, top + 158 + (phone && lay(words.filter((w) => w.length > 6), 0)[1] > 1 ? 34 : 0), "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `472. Concatenated Words: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
