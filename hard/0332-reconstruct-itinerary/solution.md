@@ -1,6 +1,6 @@
 # 332. Reconstruct Itinerary
 
-**Difficulty:** Hard · **Tags:** Array, String, Depth-First Search, Graph Theory, Sorting, Heap (Priority Queue), Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph · [Problem on LeetCode](https://leetcode.com/problems/reconstruct-itinerary/)
+**Difficulty:** Hard · **Tags:** Array, String, Depth-First Search, Graph Theory, Sorting, Heap (Priority Queue), Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph · [Problem on LeetCode](https://leetcode.com/problems/reconstruct-itinerary/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
