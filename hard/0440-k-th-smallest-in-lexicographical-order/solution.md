@@ -1,6 +1,6 @@
 # 440. K-th Smallest in Lexicographical Order
 
-**Difficulty:** Hard · **Tags:** Trie · [Problem on LeetCode](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/)
+**Difficulty:** Hard · **Tags:** Trie · [Problem on LeetCode](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
