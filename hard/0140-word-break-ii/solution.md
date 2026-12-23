@@ -1,6 +1,6 @@
 # 140. Word Break II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization · [Problem on LeetCode](https://leetcode.com/problems/word-break-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization · [Problem on LeetCode](https://leetcode.com/problems/word-break-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
