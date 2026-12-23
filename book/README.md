@@ -29,7 +29,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
    - [13. Roman to Integer](chapters/01-mang-va-bang-bam.md#p0013)
    - [14. Longest Common Prefix](chapters/01-mang-va-bang-bam.md#p0014)
    - [36. Valid Sudoku](chapters/01-mang-va-bang-bam.md#p0036)
-   - [41. First Missing Positive](chapters/01-mang-va-bang-bam.md#p0041)
+   - [41. First Missing Positive](chapters/01-mang-va-bang-bam.md#p0041) · [▶ Hoạt hình](../hard/0041-first-missing-positive/animation.html)
    - [49. Group Anagrams](chapters/01-mang-va-bang-bam.md#p0049)
    - [66. Plus One](chapters/01-mang-va-bang-bam.md#p0066)
    - [73. Set Matrix Zeroes](chapters/01-mang-va-bang-bam.md#p0073)

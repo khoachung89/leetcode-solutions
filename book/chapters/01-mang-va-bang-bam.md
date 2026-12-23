@@ -36,7 +36,7 @@ flowchart TD
 | 13 | [Roman to Integer](#p0013) | Dễ | Add each symbol, subtract it when a larger symbol follows |
 | 14 | [Longest Common Prefix](#p0014) | Dễ | Vertical scan, column by column against the first word |
 | 36 | [Valid Sudoku](#p0036) | Trung bình | One pass with seen-sets (bitmasks) per row, column and box |
-| 41 | [First Missing Positive](#p0041) | Khó | In-place cyclic placement: value v goes to index v - 1 |
+| 41 | [First Missing Positive](#p0041) · [▶ Hoạt hình](../../hard/0041-first-missing-positive/animation.html) | Khó | In-place cyclic placement: value v goes to index v - 1 |
 | 49 | [Group Anagrams](#p0049) | Trung bình | Hash map keyed by each word's sorted letters |
 | 66 | [Plus One](#p0066) | Dễ | Carry from the last digit; all nines grow by one digit |
 | 73 | [Set Matrix Zeroes](#p0073) | Trung bình | First row and column as zero markers (O(1) extra space) |
@@ -909,7 +909,7 @@ Nếu đi hết 81 ô mà không phát hiện trùng, bảng hợp lệ.
 
 ## <a id="p0041"></a>41. First Missing Positive
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/first-missing-positive/) · [Lời giải 4 ngôn ngữ](../../hard/0041-first-missing-positive/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/first-missing-positive/) · [Lời giải 4 ngôn ngữ](../../hard/0041-first-missing-positive/) · **[▶ Xem hoạt hình](../../hard/0041-first-missing-positive/animation.html)**
 
 ### Bài toán hỏi gì
 

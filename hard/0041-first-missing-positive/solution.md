@@ -1,6 +1,6 @@
 # 41. First Missing Positive
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/first-missing-positive/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/first-missing-positive/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
