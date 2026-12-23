@@ -1,6 +1,6 @@
 # 381. Insert Delete GetRandom O(1) - Duplicates allowed
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Design, Randomized · [Problem on LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Design, Randomized · [Problem on LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
