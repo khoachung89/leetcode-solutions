@@ -1,6 +1,6 @@
 # 214. Shortest Palindrome
 
-**Difficulty:** Hard · **Tags:** String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/shortest-palindrome/)
+**Difficulty:** Hard · **Tags:** String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/shortest-palindrome/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
