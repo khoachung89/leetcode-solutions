@@ -101,10 +101,12 @@ const PROBLEM = {
     const u = Math.min(o.unit || 56, fw / Math.max(w, 1), fh / Math.max(h, 1)), X = (x) => fx + (fw - w * u) / 2 + (x - x0) * u, Y = (y) => fy + (fh - h * u) / 2 + (y - y0) * u, tone = ["g0", "g1", "g3"];
     if (o.dots) for (let k = 0; k < d.length; k++) for (let s = 0; s < d[k]; s++) { const [a, b] = [p[k], p[k + 1]], f = s / d[k]; g.box(`${id}q${k}-${s}`, X(a[0] + (b[0] - a[0]) * f), Y(a[1] + (b[1] - a[1]) * f), 8, 8, { r: 4, c: "g1", fill: "solid" }); }
     const mid = (k) => [(X(p[k][0]) + X(p[k + 1][0])) / 2, (Y(p[k][1]) + Y(p[k + 1][1])) / 2];
-    // A label moves off the middle of its segment when the contact point is there.
-    const spot = (k) => {
+    // A label moves off the middle of its segment when the contact point or an earlier label is there.
+    const put = [], spot = (k) => {
       const at = (f) => [0, 1].map((q) => p[k][q] + (p[k + 1][q] - p[k][q]) * f), away = (f) => { const [x, y] = at(f); return o.hit ? Math.hypot(x - o.hit[0], y - o.hit[1]) * u : 99; };
-      const [x, y] = at([.5, .2, .8].find((f) => away(f) > 24) ?? (away(.1) > away(.9) ? .1 : .9));
+      const free = (f) => { const [x, y] = at(f); return put.every(([a, b]) => Math.abs(X(x) - a) > 40 || Math.abs(Y(y) - b) > 18); };
+      const [x, y] = at([.5, .2, .8, .05, .95].find((f) => away(f) > 24 && free(f)) ?? (away(.1) > away(.9) ? .1 : .9));
+      if (o.i === k || o.i - k >= 3 && o.i - k < 3 + (o.near || 0)) put.push([X(x), Y(y)]);
       return [X(x), Y(y)];
     };
     for (let k = 0; k <= Math.min(o.upto, d.length - 1); k++) {
