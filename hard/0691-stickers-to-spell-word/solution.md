@@ -1,6 +1,6 @@
 # 691. Stickers to Spell Word
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/stickers-to-spell-word/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/stickers-to-spell-word/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

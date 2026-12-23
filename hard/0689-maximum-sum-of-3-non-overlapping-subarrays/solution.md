@@ -1,6 +1,6 @@
 # 689. Maximum Sum of 3 Non-Overlapping Subarrays
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

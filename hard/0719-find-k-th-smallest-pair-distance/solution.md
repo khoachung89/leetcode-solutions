@@ -1,6 +1,6 @@
 # 719. Find K-th Smallest Pair Distance
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-k-th-smallest-pair-distance/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
