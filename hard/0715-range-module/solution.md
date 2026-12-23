@@ -1,6 +1,6 @@
 # 715. Range Module
 
-**Difficulty:** Hard · **Tags:** Design, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/range-module/)
+**Difficulty:** Hard · **Tags:** Design, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/range-module/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
