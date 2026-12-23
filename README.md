@@ -84,7 +84,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 41 | [First Missing Positive](hard/0041-first-missing-positive/solution.md) · [▶ animation](hard/0041-first-missing-positive/animation.html) | Hard | Array, Hash Table | In-place cyclic placement: value v goes to index v - 1 |
 | 42 | [Trapping Rain Water](hard/0042-trapping-rain-water/solution.md) · [▶ animation](hard/0042-trapping-rain-water/animation.html) | Hard | Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack | Two pointers moving in from the lower wall, tracking running maxima |
 | 43 | [Multiply Strings](medium/0043-multiply-strings/solution.md) | Medium | Math, String, Simulation | Grade-school multiplication into an array of m + n digit positions |
-| 44 | [Wildcard Matching](hard/0044-wildcard-matching/solution.md) | Hard | String, Dynamic Programming, Greedy, Recursion | Greedy two pointers, backtracking only to the most recent '*' |
+| 44 | [Wildcard Matching](hard/0044-wildcard-matching/solution.md) · [▶ animation](hard/0044-wildcard-matching/animation.html) | Hard | String, Dynamic Programming, Greedy, Recursion | Greedy two pointers, backtracking only to the most recent '*' |
 | 45 | [Jump Game II](medium/0045-jump-game-ii/solution.md) | Medium | Array, Dynamic Programming, Greedy | Greedy level-by-level BFS over reachable index windows |
 | 46 | [Permutations](medium/0046-permutations/solution.md) | Medium | Array, Backtracking | Backtracking with a used[] flag per position |
 | 47 | [Permutations II](medium/0047-permutations-ii/solution.md) | Medium | Array, Backtracking, Sorting | Sort, then backtrack using equal values only in index order |

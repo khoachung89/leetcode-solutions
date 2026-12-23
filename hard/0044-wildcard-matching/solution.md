@@ -1,6 +1,6 @@
 # 44. Wildcard Matching
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Greedy, Recursion · [Problem on LeetCode](https://leetcode.com/problems/wildcard-matching/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Greedy, Recursion · [Problem on LeetCode](https://leetcode.com/problems/wildcard-matching/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
