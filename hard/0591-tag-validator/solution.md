@@ -1,6 +1,6 @@
 # 591. Tag Validator
 
-**Difficulty:** Hard · **Tags:** String, Stack · [Problem on LeetCode](https://leetcode.com/problems/tag-validator/)
+**Difficulty:** Hard · **Tags:** String, Stack · [Problem on LeetCode](https://leetcode.com/problems/tag-validator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
