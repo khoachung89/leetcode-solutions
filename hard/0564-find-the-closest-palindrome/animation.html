@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>564. Find the Closest Palindrome: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 564, Find the Closest Palindrome. The left half of the number is mirrored, also after adding or subtracting one, and five candidates are compared by their distance. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a string and math visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/find-the-closest-palindrome/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1>564. Find the Closest Palindrome</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 564, Find the Closest Palindrome. The left half of the number is mirrored, also after adding or subtracting one, and five candidates are compared by their distance. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a string and math visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["1283"] },
+    tie: { name: ["Hòa thì lấy số nhỏ", "A tie: take the smaller"], input: ["1000"] },
+    longer: { name: ["Tăng số chữ số", "One digit more"], input: ["99"] },
+  },
+  random() {
+    const r = Math.random(), len = 2 + Math.floor(Math.random() * 5), low = 10 ** (len - 1), n = low + Math.floor(Math.random() * 9 * low);
+    if (r > .2) return [String(n)];
+    const s = String(n), left = s.slice(0, Math.ceil(len / 2));
+    return [left + [...left].reverse().join("").slice(len % 2)];
+  },
+  code: [
+    "L, num = len(n), int(n)",
+    "candidates = {10 ** (L - 1) - 1, 10 ** L + 1}",
+    "half = int(n[:(L + 1) // 2])",
+    "for h in (half - 1, half, half + 1):",
+    "    left = str(h)",
+    "    right = left[::-1] if L % 2 == 0 else left[:-1][::-1]",
+    "    if len(left + right) == L:",
+    "        candidates.add(int(left + right))",
+    "candidates.discard(num)",
+    "return str(min(candidates, key=lambda p: (abs(p - num), p)))",
+  ],
+
+  record([n]) {
+    const L = n.length, num = BigInt(n), h0 = L + 1 >> 1, half = BigInt(n.slice(0, h0)), steps = [], rows = [];
+    const abs = (x) => x < 0n ? -x : x, mirror = (left) => left + [...left].reverse().join("").slice(L % 2), odd = L % 2 === 1;
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, rows: rows.map((r) => ({ ...r })), ...extra });
+    const list = [half - 1n, half, half + 1n].map((h, k) => { const left = String(h), pal = mirror(left); return { h, k, left, pal, fits: pal.length === L }; });
+    const small = 10n ** BigInt(L - 1) - 1n, big = 10n ** BigInt(L) + 1n;
+    const pool = new Set([small, big, ...list.filter((x) => x.fits).map((x) => BigInt(x.pal))]);
+    pool.delete(num);
+    const best = [...pool].reduce((a, b) => { const x = abs(a - num), y = abs(b - num); return y < x || y === x && b < a ? b : a; }), gap = abs(best - num);
+
+    push(0, ["Số đối xứng gần nhất", "The closest palindrome"], [`Số đối xứng đọc xuôi hay ngược đều giống nhau. Tìm số đối xứng <b>gần ${n} nhất</b>, nhưng không được là chính nó.`, `A palindrome reads the same both ways. Find the palindrome <b>closest to ${n}</b>, but not the number itself.`]);
+    push(0, [`Ở đây là ${best}`, `Here it is ${best}`], [`${best} cách ${n} đúng <b>${gap}</b>. Nếu có hai số cách đều nhau thì lấy <b>số nhỏ hơn</b>.`, `${best} is exactly <b>${gap}</b> away from ${n}. If two are equally close, take the <b>smaller</b> one.`], { cand: String(best), done: true });
+    push(1, ["Dò từng số sang hai bên?", "Walk outward one by one?"], [`Thử ${num - 1n}, ${num + 1n}, rồi xa dần thì cần <b>${gap}</b> vòng. Nhưng n có thể dài 18 chữ số, và khi đó khoảng cách có thể tới <b>hàng trăm triệu</b>.`, `Trying ${num - 1n}, ${num + 1n} and moving out takes <b>${gap}</b> round${gap === 1n ? "" : "s"}. But n can have 18 digits, and then the gap can be <b>hundreds of millions</b>.`]);
+    const own = list[1].pal, ownGap = abs(BigInt(own) - num);
+    push(1, ["Chỉ lật nửa trái là xong?", "Just mirror the left half?"], ownGap === 0n
+      ? [`Lật nửa trái của ${n} sang phải thì ra <b>chính nó</b>, mà đề không cho phép.`, `Mirroring the left half of ${n} gives <b>the number itself</b>, which is not allowed.`]
+      : BigInt(own) === best ? [`Lật nửa trái sang phải được ${own}, cách ${ownGap}. Lần này đúng luôn, nhưng <b>không phải lúc nào</b> cũng vậy: với 1283 thì 1331 gần hơn 1221.`, `Mirroring the left half gives ${own}, ${ownGap} away. It is right this time, but <b>not always</b>: for 1283, 1331 is closer than 1221.`]
+        : [`Lật nửa trái sang phải được ${own}, cách ${ownGap}. Nhưng ${best} chỉ cách <b>${gap}</b>, ${gap === ownGap ? "bằng nhau mà lại nhỏ hơn" : "gần hơn"}.`, `Mirroring the left half gives ${own}, ${ownGap} away. But ${best} is only <b>${gap}</b> away, ${gap === ownGap ? "a tie, and it is smaller" : "which is closer"}.`], { cand: own, arcs: true, half: true });
+
+    push(2, ["Nửa trái quyết định tất cả", "The left half decides everything"], [`Biết ${h0} chữ số đầu là biết cả số đối xứng: nửa phải chỉ là <b>hình trong gương</b>.${odd ? " Chữ số giữa đứng một mình." : ""}`, `The first ${h0} digit${h0 === 1 ? "" : "s"} fix${h0 === 1 ? "es" : ""} the whole palindrome: the right half is just a <b>mirror image</b>.${odd ? " The middle digit stands alone." : ""}`], { half: true, cand: own, arcs: true, lines: [0, 2] });
+    push(2, ["Chỉ đổi nửa trái đi 1", "Change the left half by 1 only"], [`Muốn gần n thì nửa trái phải gần ${half}. Đổi nhiều hơn 1 chỉ làm số <b>xa thêm</b>. Vậy với cùng số chữ số, chỉ cần thử ${half} − 1, ${half} và ${half} + 1.`, `To stay near n, the left half must stay near ${half}. Changing it by more than 1 only moves <b>further away</b>. So with the same digit count, try just ${half} − 1, ${half} and ${half} + 1.`], { half: true, lines: [2, 3] });
+
+    const add = (name, value, extra) => { const d = BigInt(value) - num; rows.push({ name, value: String(value), gap: String(abs(d)), side: d < 0n ? -1 : d > 0n ? 1 : 0, share: Number(abs(d)), ...extra }); };
+    for (const x of list) {
+      const op = ["− 1", "", "+ 1"][x.k], name = x.k === 1 ? ["nửa trái", "half"] : [`nửa ${op}`, `half ${op}`], self = x.fits && BigInt(x.pal) === num;
+      const d = abs(BigInt(x.pal) - num);
+      if (x.fits) add(name, x.pal, { self });
+      else rows.push({ name, value: x.pal, bad: true, side: 0, share: 0, gap: "" });
+      push(2, x.k === 1 ? [`Giữ nguyên ${half}`, `Keep ${half}`] : [`${half} ${op} = ${x.h}`, `${half} ${op} = ${x.h}`], !x.fits
+        ? [`Lật ra <b>${x.pal}</b>, không còn đủ ${L} chữ số. Bỏ, vì số khác độ dài sẽ xét riêng.`, `Mirroring gives <b>${x.pal}</b>, which does not have ${L} digits. Drop it: other lengths are handled separately.`]
+        : self ? [`Lật ra đúng <b>${n}</b>, chính là n nên phải loại.`, `Mirroring gives <b>${n}</b>, which is n itself, so it must go.`]
+          : [`${odd ? `Lật ${x.left}, giữ chữ số cuối ở giữa` : `Lật ${x.left} sang phải`}, được <b>${x.pal}</b>, cách n ${d}.`, `${odd ? `Mirror ${x.left}, keeping its last digit in the middle` : `Mirror ${x.left} to the right`}: <b>${x.pal}</b>, ${d} away from n.`], { half: true, cand: x.pal, arcs: true, bad: !x.fits || self, at: rows.length - 1, lines: self ? [3, 4, 5, 6, 7, 8] : [3, 4, 5, 6, 7] });
+    }
+    add(["ngắn hơn", "shorter"], small);
+    push(2, ["Ít hơn một chữ số", "One digit fewer"], [`Số đối xứng lớn nhất ${L > 1 ? `có ${L - 1} chữ số là <b>${small}</b>` : "đứng trước 1 chữ số ở đây là <b>0</b>"}, cách n ${abs(small - num)}. Mọi số ngắn hơn nữa đều xa hơn.`, `${L > 1 ? `The largest palindrome with ${L - 1} digit${L === 2 ? "" : "s"} is <b>${small}</b>` : "Below the 1-digit numbers here comes <b>0</b>"}, ${abs(small - num)} away from n. Anything shorter is further.`], { cand: String(small), at: 3, lines: [1] });
+    add(["dài hơn", "longer"], big);
+    push(2, ["Nhiều hơn một chữ số", "One digit more"], [`Số đối xứng nhỏ nhất có ${L + 1} chữ số là <b>${big}</b>, cách n ${big - num}.`, `The smallest palindrome with ${L + 1} digits is <b>${big}</b>, ${big - num} away from n.`], { cand: String(big), at: 4, lines: [1] });
+    const pick = rows.findIndex((r) => !r.bad && !r.self && r.value === String(best)), ties = new Set(rows.filter((r) => !r.bad && !r.self && r.gap === String(gap)).map((r) => r.value)).size > 1;
+    push(2, ["Chọn số gần nhất", "Pick the closest"], ties ? [`Có hai số cùng cách <b>${gap}</b>. Hòa thì lấy số nhỏ hơn: <b>${best}</b>.`, `Two numbers are both <b>${gap}</b> away. On a tie take the smaller: <b>${best}</b>.`] : [`Khoảng cách nhỏ nhất là <b>${gap}</b>, của số <b>${best}</b>.`, `The smallest distance is <b>${gap}</b>, for <b>${best}</b>.`], { cand: String(best), pick, done: true, lines: [8, 9] });
+    if (num < 1000000n) { // walk outward to be sure
+      const pal = (x) => { const s = String(x); return s === [...s].reverse().join(""); };
+      let d = 1;
+      const v = Number(num);
+      while (!(v - d >= 0 && pal(v - d)) && !pal(v + d)) d++;
+      if (String(v - d >= 0 && pal(v - d) ? v - d : v + d) !== String(best)) throw new Error("the candidates miss the closest palindrome");
+    }
+    const last = { cand: String(best), pick, done: true };
+    push(3, ["Đáp án", "Answer"], [`Số đối xứng gần ${n} nhất là <b>${best}</b>, cách ${gap}.`, `The palindrome closest to ${n} is <b>${best}</b>, ${gap} away.`], { ...last, lines: [9] });
+    push(3, ["Chi phí", "Cost"], ["Luôn chỉ có tối đa 5 ứng viên, mỗi ứng viên dài cỡ L chữ số: thời gian <b>O(L)</b>, bộ nhớ O(L). Số tới 10¹⁸ nên JavaScript cần BigInt.", "There are never more than 5 candidates, each about L digits long: <b>O(L)</b> time and O(L) memory. Values reach 10¹⁸, so JavaScript needs BigInt."], last);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Thay vì dò quanh n, hãy <b>dựng thẳng</b> vài ứng viên có cấu trúc đúng. Và nhớ các ca biên khi số chữ số thay đổi: 99, 100, 1.", "Instead of searching around n, <b>build</b> the few candidates that have the right shape. And mind the edges where the length changes: 99, 100, 1."], last);
+    return { n, L, h0, answer: String(best), steps };
+  },
+
+  draw(st, g, { n, L, h0 }) {
+    const { W } = g, wide = W > 800, zone = wide ? W * .42 : W, label = wide ? 90 : 72, c = Math.min(wide ? 52 : 42, (zone - label - 6) / (L + 1) - 4), pitch = c + 4, x0 = (zone - label - pitch * (L + 1)) / 2 + label + (st.rows.length ? 0 : (W - zone) / 2), size = c * .56;
+    const X = (i) => x0 + (i + .5) * pitch, y1 = 18 + c / 2, y2 = y1 + c + 26;
+    g.text("nl", x0 - 14, y1, "n", { a: "end", size: 19, bold: true, c: "ink" });
+    [...n].forEach((d, i) => g.box("n" + i, X(i), y1, c, c, { t: d, size, c: st.half && i < h0 ? "g0" : "soft", fill: st.half && i < h0 ? "tint" : "pane", on: st.half && i < h0 }));
+    if (st.half) g.text("hl", X((h0 - 1) / 2), y1 + c / 2 + 12, ["nửa trái", "left half"], { size: 13, c: "g0", bold: true });
+    if (st.cand) {
+      const s = st.cand, len = s.length, left = len + 1 >> 1, key = s + (st.arcs ? "m" : "");
+      g.text("cl", x0 - 14, y2, st.done ? ["đáp án", "answer"] : ["thử", "try"], { a: "end", size: 15, bold: true, c: st.bad ? "red" : "ink" });
+      [...s].forEach((d, i) => {
+        const back = len - 1 - i, mirrored = i >= left;
+        g.box(`c${key}${i}`, X(i), y2, c, c, { t: d, size, c: st.bad ? "red" : st.done ? "g2" : mirrored ? "g1" : "g0", fill: st.done ? "solid" : "tint", from: st.arcs && mirrored ? [X(back), y2] : undefined });
+        if (st.arcs && mirrored) g.line("arc" + i, X(back), y2 + c / 2 + 3, X(i), y2 + c / 2 + 3, { bend: -Math.min(24, (i - back) * 7), c: st.bad ? "red" : "g1", w: 2, arrow: true });
+      });
+    }
+    // Candidates: name, value and how far they are, smaller ones to the left of n.
+    const tx = wide ? zone + 20 : 0, tw = W - tx, ty = wide ? 18 : y2 + c / 2 + 46, h = wide ? 44 : 33, nameW = 74, valueW = wide ? 100 : 66, gapW = 62, barX = tx + nameW + valueW, barW = tw - nameW - valueW - gapW - 8, mid = barX + barW / 2;
+    // Bars are to scale for candidates of the same length as n; a longer bar is cut off and dashed.
+    const shown = st.rows, most = Math.max(...shown.slice(0, 3).map((r) => r.share), 1), cut = (r) => r.share > most;
+    if (shown.length) {
+      g.text("tn", tx + 4, ty, ["ứng viên", "candidate"], { a: "start", size: 14 });
+      g.text("tm", mid, ty, "n", { size: 15, bold: true, c: "ink" });
+      g.text("tg", tx + tw - 4, ty, ["cách n", "gap"], { a: "end", size: 14 });
+      g.line("axis", mid, ty + 11, mid, ty + 14 + 5 * h, { c: "soft", w: 1.5, dash: true });
+    }
+    shown.forEach((r, i) => {
+      const y = ty + 12 + (i + .5) * h, out = r.bad || r.self, on = st.at === i || st.pick === i, color = out ? "red" : st.pick === i ? "g2" : "ink";
+      if (on) g.box("row" + i, tx + tw / 2, y, tw - 2, h - 4, { r: 8, c: st.pick === i ? "g2" : out ? "red" : "line", fill: st.pick === i ? "tint" : "pane", edge: 2, layer: 0 });
+      g.text("rn" + i, tx + 6, y, r.name, { a: "start", size: 15, c: color, bold: on });
+      g.text("rv" + i, tx + nameW + valueW - 8, y, r.value, { a: "end", size: 16, c: color, bold: on });
+      if (out) g.text("rx" + i, tx + tw - 6, y, r.self ? ["chính n", "n itself"] : ["sai độ dài", "bad length"], { a: "end", size: 14, c: "red" });
+      else {
+        const w = Math.max(3, Math.min(1, r.share / most) * (barW / 2 - 4));
+        g.box("rb" + i, mid + r.side * w / 2, y, w, h * .4, { r: 3, c: st.pick === i ? "g2" : r.side < 0 ? "g3" : "g4", fill: "tint", edge: 2, dash: cut(r) });
+        g.text("rg" + i, tx + tw - 6, y, r.gap, { a: "end", size: 16, c: color, bold: st.pick === i });
+      }
+    });
+    const end = ty + 22 + 5 * h;
+    if (shown.some(cut)) g.text("note", tx + tw / 2, end, ["thanh viền đứt: dài quá nên bị cắt bớt", "dashed bar: too long, so cut short"], { size: 13 });
+    g.text("floor", 0, end, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = `564. Find the Closest Palindrome: ${t(UI.doc)}`;
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
