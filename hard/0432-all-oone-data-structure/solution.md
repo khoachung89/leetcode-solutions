@@ -1,6 +1,6 @@
 # 432. All O`one Data Structure
 
-**Difficulty:** Hard · **Tags:** Hash Table, Linked List, Design, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/all-oone-data-structure/)
+**Difficulty:** Hard · **Tags:** Hash Table, Linked List, Design, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/all-oone-data-structure/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
