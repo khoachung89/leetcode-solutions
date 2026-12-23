@@ -121,7 +121,7 @@ const PROBLEM = {
     else if (!st.k) g.text("key", area / 2, bar + 28, ["N1 là ngày 1, số trong vòng là giá", "D1 is day 1, the circles hold prices"], { size: 14 });
     if (free) return;
     // The states: the top row holds no share, the bottom row holds one. Each arrow is today's buy or sell.
-    const cx0 = side ? area + 16 : 0, cw = side ? W - cx0 : W, m = 2 * k + 1, cp = Math.min(110, cw / m), c0 = cx0 + (cw - cp * m) / 2, SX = (q) => c0 + (q + .5) * cp, top = side ? 62 : bar + 80, low = top + (side ? 116 : 80), bw = Math.min(64, cp - 4), bh = 34;
+    const cx0 = side ? area + 16 : 0, cw = side ? W - cx0 : W, m = 2 * k + 1, cp = Math.min(110, cw / m), c0 = cx0 + (cw - cp * m) / 2, SX = (q) => c0 + (q + .5) * cp, top = side ? 62 : bar + 80, low = top + (side ? 116 : 80), bw = Math.min(64, cp - 11), bh = 34;
     if (!st.k) { g.text("floor", 0, low + 56, ""); return; }
     const day = st.day > 0 ? p[st.day] : null;
     g.text("top", cx0 + cw / 2, top - 50, ["hàng trên: không giữ cổ phiếu", "top row: no share in hand"], { size: 14 });
