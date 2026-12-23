@@ -1,6 +1,6 @@
 # 25. Reverse Nodes in k-Group
 
-**Difficulty:** Hard · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/reverse-nodes-in-k-group/)
+**Difficulty:** Hard · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/reverse-nodes-in-k-group/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

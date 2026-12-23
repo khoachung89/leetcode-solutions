@@ -1499,7 +1499,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
    - [21. Merge Two Sorted Lists](chapters/06-danh-sach-lien-ket.md#p0021)
    - [23. Merge k Sorted Lists](chapters/06-danh-sach-lien-ket.md#p0023) · [▶ Hoạt hình](../hard/0023-merge-k-sorted-lists/animation.html)
    - [24. Swap Nodes in Pairs](chapters/06-danh-sach-lien-ket.md#p0024)
-   - [25. Reverse Nodes in k-Group](chapters/06-danh-sach-lien-ket.md#p0025)
+   - [25. Reverse Nodes in k-Group](chapters/06-danh-sach-lien-ket.md#p0025) · [▶ Hoạt hình](../hard/0025-reverse-nodes-in-k-group/animation.html)
    - [61. Rotate List](chapters/06-danh-sach-lien-ket.md#p0061)
    - [82. Remove Duplicates from Sorted List II](chapters/06-danh-sach-lien-ket.md#p0082)
    - [83. Remove Duplicates from Sorted List](chapters/06-danh-sach-lien-ket.md#p0083)

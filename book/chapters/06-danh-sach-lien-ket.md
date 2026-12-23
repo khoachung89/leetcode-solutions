@@ -45,7 +45,7 @@ flowchart TD
 | 21 | [Merge Two Sorted Lists](#p0021) | Dễ | Splice the smaller head onto a dummy-headed tail, then attach the rest |
 | 23 | [Merge k Sorted Lists](#p0023) · [▶ Hoạt hình](../../hard/0023-merge-k-sorted-lists/animation.html) | Khó | Divide and conquer: merge lists in pairs, doubling the gap each round |
 | 24 | [Swap Nodes in Pairs](#p0024) | Trung bình | Iterative pointer rewiring of each pair behind a dummy head |
-| 25 | [Reverse Nodes in k-Group](#p0025) | Khó | Check k nodes ahead, reverse that group in place, reconnect, repeat |
+| 25 | [Reverse Nodes in k-Group](#p0025) · [▶ Hoạt hình](../../hard/0025-reverse-nodes-in-k-group/animation.html) | Khó | Check k nodes ahead, reverse that group in place, reconnect, repeat |
 | 61 | [Rotate List](#p0061) | Trung bình | Measure length, reduce k mod length, cut at the new tail and relink |
 | 82 | [Remove Duplicates from Sorted List II](#p0082) | Trung bình | Dummy head; unlink whole runs of repeated values |
 | 83 | [Remove Duplicates from Sorted List](#p0083) | Dễ | Single pass, unlinking a node when it repeats its predecessor |
@@ -522,7 +522,7 @@ Ví dụ `1 → 2 → 3 → 4 → 5`: cặp (1,2) thành `2 → 1`, cặp (3,4) 
 
 ## <a id="p0025"></a>25. Reverse Nodes in k-Group
 
-**Độ khó:** Khó · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-nodes-in-k-group/) · [Lời giải 4 ngôn ngữ](../../hard/0025-reverse-nodes-in-k-group/)
+**Độ khó:** Khó · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-nodes-in-k-group/) · [Lời giải 4 ngôn ngữ](../../hard/0025-reverse-nodes-in-k-group/) · **[▶ Xem hoạt hình](../../hard/0025-reverse-nodes-in-k-group/animation.html)**
 
 ### Bài toán hỏi gì
 
