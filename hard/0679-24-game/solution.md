@@ -1,6 +1,6 @@
 # 679. 24 Game
 
-**Difficulty:** Hard · **Tags:** Array, Math, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/24-game/)
+**Difficulty:** Hard · **Tags:** Array, Math, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/24-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
