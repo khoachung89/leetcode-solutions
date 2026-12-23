@@ -1,6 +1,6 @@
 # 23. Merge k Sorted Lists
 
-**Difficulty:** Hard · **Tags:** Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort, Tournament Sort · [Problem on LeetCode](https://leetcode.com/problems/merge-k-sorted-lists/)
+**Difficulty:** Hard · **Tags:** Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort, Tournament Sort · [Problem on LeetCode](https://leetcode.com/problems/merge-k-sorted-lists/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

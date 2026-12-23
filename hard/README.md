@@ -6,7 +6,7 @@
 |---:|---|---|---|---|
 | 4 | [Median of Two Sorted Arrays](0004-median-of-two-sorted-arrays/solution.md) · [▶ animation](0004-median-of-two-sorted-arrays/animation.html) | Hard | Array, Binary Search, Divide and Conquer | Binary search for the partition point on the shorter array |
 | 10 | [Regular Expression Matching](0010-regular-expression-matching/solution.md) · [▶ animation](0010-regular-expression-matching/animation.html) | Hard | String, Dynamic Programming, Recursion | Bottom-up DP over suffixes of the string and the pattern |
-| 23 | [Merge k Sorted Lists](0023-merge-k-sorted-lists/solution.md) | Hard | Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort, Tournament Sort | Divide and conquer: merge lists in pairs, doubling the gap each round |
+| 23 | [Merge k Sorted Lists](0023-merge-k-sorted-lists/solution.md) · [▶ animation](0023-merge-k-sorted-lists/animation.html) | Hard | Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort, Tournament Sort | Divide and conquer: merge lists in pairs, doubling the gap each round |
 | 25 | [Reverse Nodes in k-Group](0025-reverse-nodes-in-k-group/solution.md) | Hard | Linked List, Recursion | Check k nodes ahead, reverse that group in place, reconnect, repeat |
 | 30 | [Substring with Concatenation of All Words](0030-substring-with-concatenation-of-all-words/solution.md) | Hard | Hash Table, String, Sliding Window | Word-sized sliding window with count maps, one pass per offset |
 | 32 | [Longest Valid Parentheses](0032-longest-valid-parentheses/solution.md) | Hard | String, Dynamic Programming, Stack, Bracket Sequences | Stack of indices with a sentinel marking the last unmatched position |

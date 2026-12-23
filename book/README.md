@@ -1497,7 +1497,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
    - [2. Add Two Numbers](chapters/06-danh-sach-lien-ket.md#p0002)
    - [19. Remove Nth Node From End of List](chapters/06-danh-sach-lien-ket.md#p0019)
    - [21. Merge Two Sorted Lists](chapters/06-danh-sach-lien-ket.md#p0021)
-   - [23. Merge k Sorted Lists](chapters/06-danh-sach-lien-ket.md#p0023)
+   - [23. Merge k Sorted Lists](chapters/06-danh-sach-lien-ket.md#p0023) · [▶ Hoạt hình](../hard/0023-merge-k-sorted-lists/animation.html)
    - [24. Swap Nodes in Pairs](chapters/06-danh-sach-lien-ket.md#p0024)
    - [25. Reverse Nodes in k-Group](chapters/06-danh-sach-lien-ket.md#p0025)
    - [61. Rotate List](chapters/06-danh-sach-lien-ket.md#p0061)

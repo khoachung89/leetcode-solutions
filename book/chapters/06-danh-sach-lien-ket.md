@@ -43,7 +43,7 @@ flowchart TD
 | 2 | [Add Two Numbers](#p0002) | Trung bình | Digit-by-digit addition with a carry, building a new list |
 | 19 | [Remove Nth Node From End of List](#p0019) | Trung bình | Fast and slow pointers n apart, with a dummy head |
 | 21 | [Merge Two Sorted Lists](#p0021) | Dễ | Splice the smaller head onto a dummy-headed tail, then attach the rest |
-| 23 | [Merge k Sorted Lists](#p0023) | Khó | Divide and conquer: merge lists in pairs, doubling the gap each round |
+| 23 | [Merge k Sorted Lists](#p0023) · [▶ Hoạt hình](../../hard/0023-merge-k-sorted-lists/animation.html) | Khó | Divide and conquer: merge lists in pairs, doubling the gap each round |
 | 24 | [Swap Nodes in Pairs](#p0024) | Trung bình | Iterative pointer rewiring of each pair behind a dummy head |
 | 25 | [Reverse Nodes in k-Group](#p0025) | Khó | Check k nodes ahead, reverse that group in place, reconnect, repeat |
 | 61 | [Rotate List](#p0061) | Trung bình | Measure length, reduce k mod length, cut at the new tail and relink |
@@ -340,7 +340,7 @@ flowchart TD
 
 ## <a id="p0023"></a>23. Merge k Sorted Lists
 
-**Độ khó:** Khó · **Tag:** Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort, Tournament Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-k-sorted-lists/) · [Lời giải 4 ngôn ngữ](../../hard/0023-merge-k-sorted-lists/)
+**Độ khó:** Khó · **Tag:** Linked List, Divide and Conquer, Heap (Priority Queue), Merge Sort, Tournament Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-k-sorted-lists/) · [Lời giải 4 ngôn ngữ](../../hard/0023-merge-k-sorted-lists/) · **[▶ Xem hoạt hình](../../hard/0023-merge-k-sorted-lists/animation.html)**
 
 ### Bài toán hỏi gì
 
