@@ -1,6 +1,6 @@
 # 65. Valid Number
 
-**Difficulty:** Hard · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/valid-number/)
+**Difficulty:** Hard · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/valid-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
