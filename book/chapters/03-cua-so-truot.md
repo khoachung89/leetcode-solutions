@@ -37,7 +37,7 @@ flowchart TD
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
 | 3 | [Longest Substring Without Repeating Characters](#p0003) | Trung bình | Sliding window with a last-seen index map |
-| 30 | [Substring with Concatenation of All Words](#p0030) | Khó | Word-sized sliding window with count maps, one pass per offset |
+| 30 | [Substring with Concatenation of All Words](#p0030) · [▶ Hoạt hình](../../hard/0030-substring-with-concatenation-of-all-words/animation.html) | Khó | Word-sized sliding window with count maps, one pass per offset |
 | 76 | [Minimum Window Substring](#p0076) | Khó | Sliding window with a need-count table and a missing counter |
 | 209 | [Minimum Size Subarray Sum](#p0209) | Trung bình | Variable-size sliding window |
 | 220 | [Contains Duplicate III](#p0220) | Khó | Sliding window of value buckets of width valueDiff + 1 |
@@ -248,7 +248,7 @@ flowchart TD
 
 ## <a id="p0030"></a>30. Substring with Concatenation of All Words
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/substring-with-concatenation-of-all-words/) · [Lời giải 4 ngôn ngữ](../../hard/0030-substring-with-concatenation-of-all-words/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/substring-with-concatenation-of-all-words/) · [Lời giải 4 ngôn ngữ](../../hard/0030-substring-with-concatenation-of-all-words/) · **[▶ Xem hoạt hình](../../hard/0030-substring-with-concatenation-of-all-words/animation.html)**
 
 ### Bài toán hỏi gì
 

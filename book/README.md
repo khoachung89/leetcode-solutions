@@ -628,7 +628,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
    - [4030. Check ASCII Palindromic](chapters/02-hai-con-tro.md#p4030)
 3. [Cửa sổ trượt](chapters/03-cua-so-truot.md) (122 bài)
    - [3. Longest Substring Without Repeating Characters](chapters/03-cua-so-truot.md#p0003)
-   - [30. Substring with Concatenation of All Words](chapters/03-cua-so-truot.md#p0030)
+   - [30. Substring with Concatenation of All Words](chapters/03-cua-so-truot.md#p0030) · [▶ Hoạt hình](../hard/0030-substring-with-concatenation-of-all-words/animation.html)
    - [76. Minimum Window Substring](chapters/03-cua-so-truot.md#p0076)
    - [209. Minimum Size Subarray Sum](chapters/03-cua-so-truot.md#p0209)
    - [220. Contains Duplicate III](chapters/03-cua-so-truot.md#p0220)

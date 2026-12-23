@@ -1,6 +1,6 @@
 # 30. Substring with Concatenation of All Words
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/substring-with-concatenation-of-all-words/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/substring-with-concatenation-of-all-words/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
