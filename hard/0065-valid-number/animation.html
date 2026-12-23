@@ -265,7 +265,7 @@ const PROBLEM = {
     });
     if (!st.gates) return;
     // Gates: what may stand at the current position, before it is read.
-    const gw = Math.min(150, W / 5), gy = 240, names = ["0–9", "+ −", ".", "e E", ["khác", "other"]];
+    const gw = Math.min(150, (W - 14) / 5), gy = 240, names = ["0–9", "+ −", ".", "e E", ["khác", "other"]];
     g.text("gt", W / 2, 198, st.at < 0 ? ["Ký tự đầu tiên có thể là gì?", "What may the first character be?"] : [`Ngay trước khi đọc vị trí ${st.at}`, `Just before reading position ${st.at}`], { size: 15, c: "ink", bold: true });
     st.gates.forEach(({ open, why }, k) => {
       const x = W / 2 + (k - 2) * gw, hit = st.kind === k;
