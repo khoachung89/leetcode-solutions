@@ -218,8 +218,9 @@ const PROBLEM = {
       g.box("d" + k, X(k), y, c - 3, Math.min(42, c + 8), { t: ch, size: Math.min(24, c * .68), c: st.bad ? "red" : col, fill: ch === "?" ? "pane" : "tint", dash: st.bad, on: st.ok });
     });
     if (st.half) {
-      g.text("hl", X(L / 4 - .5), y + 36, ["nửa trái = B − z", "left = B − z"], { size: 14, c: "g0", bold: true });
-      g.text("hr", X(L * .75 - .5), y + 36, L * c > 200 ? ["lật gương = right", "mirror = right"] : "right", { size: 14, c: "g1", bold: true });
+      const tight = L * c <= 200;
+      g.text("hl", tight ? X(L / 2 - .5) - 7 : X(L / 4 - .5), y + 36, ["nửa trái = B − z", "left = B − z"], { a: tight ? "end" : "middle", size: 14, c: "g0", bold: true });
+      g.text("hr", tight ? X(L / 2 - .5) + 7 : X(L * .75 - .5), y + 36, tight ? "right" : ["lật gương = right", "mirror = right"], { a: tight ? "start" : "middle", size: 14, c: "g1", bold: true });
     }
     if (st.bad || st.ok) g.text("mark", Math.min(W - 10, X(L - 1) + c / 2 + 14), y, L * c + 40 < W ? st.ok ? "✓" : "✗" : "", { size: 22, bold: true, c: st.ok ? "g2" : "red" });
     // The square of side B with strips x and y cut off (not to scale).
