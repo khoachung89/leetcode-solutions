@@ -50,7 +50,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder conventions and the `tests
 | 7 | [Reverse Integer](medium/0007-reverse-integer/solution.md) | Medium | Math | Pop and push digits with an overflow check before each push |
 | 8 | [String to Integer (atoi)](medium/0008-string-to-integer-atoi/solution.md) | Medium | String | Single left-to-right scan with an overflow clamp |
 | 9 | [Palindrome Number](easy/0009-palindrome-number/solution.md) | Easy | Math | Reverse the second half of the digits and compare |
-| 10 | [Regular Expression Matching](hard/0010-regular-expression-matching/solution.md) | Hard | String, Dynamic Programming, Recursion | Bottom-up DP over suffixes of the string and the pattern |
+| 10 | [Regular Expression Matching](hard/0010-regular-expression-matching/solution.md) · [▶ animation](hard/0010-regular-expression-matching/animation.html) | Hard | String, Dynamic Programming, Recursion | Bottom-up DP over suffixes of the string and the pattern |
 | 11 | [Container With Most Water](medium/0011-container-with-most-water/solution.md) | Medium | Array, Two Pointers, Greedy | Two pointers from both ends, always moving the shorter wall |
 | 12 | [Integer to Roman](medium/0012-integer-to-roman/solution.md) | Medium | Hash Table, Math, String | Greedy over a value table that includes the subtractive pairs |
 | 13 | [Roman to Integer](easy/0013-roman-to-integer/solution.md) | Easy | Hash Table, Math, String | Add each symbol, subtract it when a larger symbol follows |

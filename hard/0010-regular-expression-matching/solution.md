@@ -1,6 +1,6 @@
 # 10. Regular Expression Matching
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Recursion · [Problem on LeetCode](https://leetcode.com/problems/regular-expression-matching/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Recursion · [Problem on LeetCode](https://leetcode.com/problems/regular-expression-matching/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

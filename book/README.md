@@ -1798,7 +1798,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
    - [3680. Generate Schedule](chapters/09-quay-lui.md#p3680)
    - [3799. Word Squares II](chapters/09-quay-lui.md#p3799)
 10. [Quy hoạch động](chapters/10-quy-hoach-dong.md) (413 bài)
-   - [10. Regular Expression Matching](chapters/10-quy-hoach-dong.md#p0010)
+   - [10. Regular Expression Matching](chapters/10-quy-hoach-dong.md#p0010) · [▶ Hoạt hình](../hard/0010-regular-expression-matching/animation.html)
    - [44. Wildcard Matching](chapters/10-quy-hoach-dong.md#p0044)
    - [53. Maximum Subarray](chapters/10-quy-hoach-dong.md#p0053)
    - [62. Unique Paths](chapters/10-quy-hoach-dong.md#p0062)

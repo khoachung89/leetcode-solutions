@@ -47,7 +47,7 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 10 | [Regular Expression Matching](#p0010) | Khó | Bottom-up DP over suffixes of the string and the pattern |
+| 10 | [Regular Expression Matching](#p0010) · [▶ Hoạt hình](../../hard/0010-regular-expression-matching/animation.html) | Khó | Bottom-up DP over suffixes of the string and the pattern |
 | 44 | [Wildcard Matching](#p0044) | Khó | Greedy two pointers, backtracking only to the most recent '*' |
 | 53 | [Maximum Subarray](#p0053) | Trung bình | Kadane's algorithm: best sum of a run ending at each index |
 | 62 | [Unique Paths](#p0062) | Trung bình | Grid DP with a single rolling row: paths = from above + from the left |
@@ -465,7 +465,7 @@ flowchart TD
 
 ## <a id="p0010"></a>10. Regular Expression Matching
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/regular-expression-matching/) · [Lời giải 4 ngôn ngữ](../../hard/0010-regular-expression-matching/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/regular-expression-matching/) · [Lời giải 4 ngôn ngữ](../../hard/0010-regular-expression-matching/) · **[▶ Xem hoạt hình](../../hard/0010-regular-expression-matching/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -167,7 +167,8 @@ function pen(W, live) {
       e = document.createElementNS(NS, "g");
       e.innerHTML = html;
       e.setAttribute("class", "s new");
-      layers[layer].append(e);
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
       shapes.set(key, e);
     }
     return [e, fresh];
@@ -229,7 +230,7 @@ function pen(W, live) {
   /* A name hanging under (or over) a cell, tied to it by a thin line. */
   g.tag = (key, x, from, y, words, c = "red") => {
     g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
-    const wide = t(words).length * 7.4 + 4;
+    const wide = t(words).length * 8.2 + 4;
     g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
   };
   g.done = () => {
