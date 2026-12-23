@@ -1,6 +1,6 @@
 # 42. Trapping Rain Water
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/trapping-rain-water/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/trapping-rain-water/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

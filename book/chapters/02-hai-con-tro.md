@@ -47,7 +47,7 @@ flowchart TD
 | 26 | [Remove Duplicates from Sorted Array](#p0026) | Dễ | Read/write pointers: copy each new value to the write position |
 | 27 | [Remove Element](#p0027) | Dễ | Read/write two pointers, compacting kept values to the front |
 | 31 | [Next Permutation](#p0031) | Trung bình | Find the rightmost ascent, swap with its successor, reverse the suffix |
-| 42 | [Trapping Rain Water](#p0042) | Khó | Two pointers moving in from the lower wall, tracking running maxima |
+| 42 | [Trapping Rain Water](#p0042) · [▶ Hoạt hình](../../hard/0042-trapping-rain-water/animation.html) | Khó | Two pointers moving in from the lower wall, tracking running maxima |
 | 75 | [Sort Colors](#p0075) | Trung bình | Dutch national flag: three-way partition in one pass |
 | 80 | [Remove Duplicates from Sorted Array II](#p0080) | Trung bình | Read/write pointers: keep a value unless it equals the one two slots back |
 | 88 | [Merge Sorted Array](#p0088) | Dễ | Three pointers filling nums1 from the back |
@@ -753,7 +753,7 @@ Dùng `≥` khi tìm điểm xoay và `≤` khi tìm `j` là để xử lý đú
 
 ## <a id="p0042"></a>42. Trapping Rain Water
 
-**Độ khó:** Khó · **Tag:** Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/trapping-rain-water/) · [Lời giải 4 ngôn ngữ](../../hard/0042-trapping-rain-water/)
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/trapping-rain-water/) · [Lời giải 4 ngôn ngữ](../../hard/0042-trapping-rain-water/) · **[▶ Xem hoạt hình](../../hard/0042-trapping-rain-water/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -504,7 +504,7 @@ Bài có dấu **▶** có thêm hoạt hình chạy từng bước, từ đề 
    - [26. Remove Duplicates from Sorted Array](chapters/02-hai-con-tro.md#p0026)
    - [27. Remove Element](chapters/02-hai-con-tro.md#p0027)
    - [31. Next Permutation](chapters/02-hai-con-tro.md#p0031)
-   - [42. Trapping Rain Water](chapters/02-hai-con-tro.md#p0042)
+   - [42. Trapping Rain Water](chapters/02-hai-con-tro.md#p0042) · [▶ Hoạt hình](../hard/0042-trapping-rain-water/animation.html)
    - [75. Sort Colors](chapters/02-hai-con-tro.md#p0075)
    - [80. Remove Duplicates from Sorted Array II](chapters/02-hai-con-tro.md#p0080)
    - [88. Merge Sorted Array](chapters/02-hai-con-tro.md#p0088)

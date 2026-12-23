@@ -12,7 +12,7 @@
 | 32 | [Longest Valid Parentheses](0032-longest-valid-parentheses/solution.md) · [▶ animation](0032-longest-valid-parentheses/animation.html) | Hard | String, Dynamic Programming, Stack, Bracket Sequences | Stack of indices with a sentinel marking the last unmatched position |
 | 37 | [Sudoku Solver](0037-sudoku-solver/solution.md) · [▶ animation](0037-sudoku-solver/animation.html) | Hard | Array, Hash Table, Backtracking, Matrix, Algorithm X, Dancing Links | Backtracking with bitmask candidates, filling the most constrained cell first |
 | 41 | [First Missing Positive](0041-first-missing-positive/solution.md) · [▶ animation](0041-first-missing-positive/animation.html) | Hard | Array, Hash Table | In-place cyclic placement: value v goes to index v - 1 |
-| 42 | [Trapping Rain Water](0042-trapping-rain-water/solution.md) | Hard | Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack | Two pointers moving in from the lower wall, tracking running maxima |
+| 42 | [Trapping Rain Water](0042-trapping-rain-water/solution.md) · [▶ animation](0042-trapping-rain-water/animation.html) | Hard | Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack | Two pointers moving in from the lower wall, tracking running maxima |
 | 44 | [Wildcard Matching](0044-wildcard-matching/solution.md) | Hard | String, Dynamic Programming, Greedy, Recursion | Greedy two pointers, backtracking only to the most recent '*' |
 | 51 | [N-Queens](0051-n-queens/solution.md) | Hard | Array, Backtracking, Algorithm X | Row-by-row backtracking with column and diagonal occupancy sets |
 | 52 | [N-Queens II](0052-n-queens-ii/solution.md) | Hard | Backtracking, Algorithm X | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
