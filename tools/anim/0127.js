@@ -142,7 +142,7 @@ const PROBLEM = {
     if (flat || rows[0].length === 1) name(begin, ["đầu", "start"], "ns");
     const [ex, ey] = spot[end], er = rows.find((r) => r.includes(end));
     if (flat) g.text("ne", known ? ex : Math.max(78, Math.min(W - 78, ex)), ey + bh / 2 + 11, known ? ["đích", "target"] : ["không có trong từ điển", "not in the dictionary"], { size: 14, bold: true, c: known ? "ink" : "red" });
-    else g.text("ne", ex, ey + bh / 2 + 11, known ? ["đích", "target"] : ["ngoài từ điển", "not in list"], { size: 13, bold: true, c: known ? "ink" : "red" });
+    else g.text("ne", Math.max(48, Math.min(W - 48, ex)), ey + bh / 2 + 11, known ? ["đích", "target"] : ["ngoài từ điển", "not in list"], { size: 13, bold: true, c: known ? "ink" : "red" });
     const y = flat ? mid + (most - 1) * across / 2 + bh / 2 + 44 : top + (count - 1) * along + bh / 2 + 40;
     if (st.live) {
       g.box("k0", W / 2 - 128, y, 24, 18, { r: 9, c: "g0", fill: "tint", edge: 2 });
