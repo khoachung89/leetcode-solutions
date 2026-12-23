@@ -1,6 +1,6 @@
 # 126. Word Ladder II
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Backtracking, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/word-ladder-ii/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Backtracking, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/word-ladder-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
