@@ -1,0 +1,39 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2035, Partition Array Into Two Arrays to Minimize Sum Difference. The numbers are split into two halves, subset sums are grouped by how many numbers they use, and a binary search pairs them up. Viewers play, pause, step or scrub, switch language, change speed and try random arrays. It reads like a meet in the middle visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[2, -1, 0, 4, -2, -9]] },
+    odd: { name: ["Có số rất lớn", "One large number"], input: [[1, 1, 2, 1, 1, 9]] },
+    four: { name: ["Bốn số", "Four numbers"], input: [[3, 9, 7, 3]] },
+  },
+  random() { const n = 2 + Math.floor(Math.random() * 2); return [Array.from({ length: 2 * n }, () => Math.floor(Math.random() * 15) - 4)]; },
+  code: [
+    ["chia mảng thành nửa đầu và nửa sau, mỗi nửa n số", "split the array into two halves of n numbers"],
+    ["gom tổng các tập con theo số phần tử", "group subset sums by how many numbers they use"],
+    ["với mỗi k: lấy k số ở nửa đầu, n − k số ở nửa sau", "for each k: k from the first half, n − k from the second"],
+    ["    với mỗi tổng a của nửa đầu:", "    for each first-half sum a:"],
+    ["        tìm nhị phân b để a + b gần nửa tổng nhất", "        binary search b so a + b is nearest half the total"],
+    ["        chênh = min(chênh, |tổng − 2 · (a + b)|)", "        diff = min(diff, |total − 2 · (a + b)|)"],
+  ],
+
+  record([A]) {
+    const n = A.length / 2, tot = A.reduce((a, b) => a + b, 0), sub = (H) => { const o = Array.from({ length: n + 1 }, () => []), sm = new Float64Array(1 << n), ct = new Uint8Array(1 << n); o[0].push(0); for (let m = 1; m < 1 << n; m++) { const b = 31 - Math.clz32(m & -m), p = m & (m - 1); sm[m] = sm[p] + H[b]; ct[m] = ct[p] + 1; o[ct[m]].push(sm[m]); } return o.map((l) => l.sort((a, b) => a - b)); }, L = sub(A.slice(0, n)), R = sub(A.slice(n)), small = n <= 3 && Math.max(...A.map(Math.abs)) < 100, log = []; let best = Infinity, bk = 0; for (let k = 0; k <= n; k++) { const C = R[n - k], o = best; let q = null; L[k].forEach((a, ai) => { const t = tot / 2 - a; let lo = 0, hi = C.length; while (lo < hi) { const m = (lo + hi) >> 1; if (C[m] < t) lo = m + 1; else hi = m; } for (const j of [lo - 1, lo]) if (j >= 0 && j < C.length) { const d = Math.abs(tot - 2 * (a + C[j])); if (!q || d < q.d) q = { a: ai, b: j, d }; } }); if (q.d < best) { best = q.d; bk = k; } if (small) log.push({ k, ...q, o, best }); }
+    if (n <= 6) { let z = Infinity; for (let m = 0; m < 1 << (2 * n); m++) { let c = 0, s = 0; for (let i = 0; i < 2 * n; i++) if ((m >> i) & 1) { c++; s += A[i]; } if (c === n) z = Math.min(z, Math.abs(tot - 2 * s)); } if (z !== best) throw new Error("trying every split disagrees"); }
+    const f = (x) => String(x).replace("-", "−"), P = (x) => (x < 0 ? `(${f(x)})` : f(x)), G = (x, s) => f(x).replace(/\B(?=(\d{3})+$)/g, s), steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), S = small ? { k: -1 } : {};
+    push(0, ["Chia đôi cho gần bằng nhau", "Split evenly, as close as possible"], [`Chia ${2 * n} số thành <b>hai nhóm, mỗi nhóm ${n} số</b>, sao cho hai tổng <b>chênh nhau ít nhất</b>.`, `Split ${2 * n} numbers into <b>two groups of ${n}</b> so that their sums <b>differ as little as possible</b>.`], S);
+    push(1, ["Thử mọi cách chia?", "Try every split?"], ["Với 30 số, có hơn <b>155 triệu cách</b> chọn 15 số. Mà số âm số dương lẫn lộn, không tham lam được.", "With 30 numbers there are over <b>155 million ways</b> to pick 15. And with negatives mixed in, greedy picks fail."], S);
+    push(2, ["Gặp nhau ở giữa", "Meet in the middle"], ["Chia mảng làm hai nửa. Mỗi nửa 15 số chỉ có <b>32\u00a0768 tập con</b>. Gom tổng theo <b>số phần tử đã lấy</b>.", "Cut the array in half. 15 numbers have only <b>32,768 subsets</b>. Group their sums by <b>how many numbers were taken</b>."], { ...S, lines: [0, 1] });
+    push(2, ["Tìm phần còn thiếu", "Look for the missing part"], [`Lấy k số ở nửa đầu thì phải lấy <b>${n} − k số ở nửa sau</b>. Tổng cả mảng là ${G(tot, "\u00a0")}, nên muốn a + b <b>gần ${G(tot / 2, "\u00a0").replace(".", ",")}</b> nhất.`, `Taking k from the first half means <b>${n} − k from the second</b>. The total is ${G(tot, ",")}, so a + b should be <b>as near ${G(tot / 2, ",")}</b> as possible.`], { ...S, lines: [2, 3, 4] });
+    if (small) log.forEach((l) => { const a = L[l.k][l.a], b = R[n - l.k][l.b]; push(2, [`${l.k} số ở nửa đầu, ${n - l.k} ở nửa sau`, `${l.k} from the first half, ${n - l.k} from the second`], [`Cặp tốt nhất: <b>${f(a)} và ${f(b)}</b>, nhóm này ${f(a + b)}, nhóm kia ${f(tot - a - b)}: chênh <b>${l.d}</b>.`, `Best pair: <b>${f(a)} and ${f(b)}</b>. This group sums to ${f(a + b)}, the other to ${f(tot - a - b)}: they differ by <b>${l.d}</b>.`], { k: l.k, a: l.a, b: l.b, calc: [l.best < l.o ? { t: l.o === Infinity ? [`chênh = ${l.best}`, `diff = ${l.best}`] : [`chênh: ${l.o} → ${l.best}`, `diff: ${l.o} → ${l.best}`], c: "g2" } : { t: [`chênh vẫn là ${l.best}`, `diff stays ${l.best}`], c: "g0" }], lines: [2, 3, 4, 5] }); });
+    else push(2, ["Ghép từng k", "Pair up for each k"], ["Danh sách nửa sau đã xếp thứ tự, nên mỗi tổng a chỉ cần <b>một lần tìm nhị phân</b>.", "The second-half lists are sorted, so each sum a takes <b>one binary search</b>."], { lines: [2, 3, 4, 5] });
+    const F = small ? { k: bk, a: log[bk].a, b: log[bk].b, end: true } : {}; push(3, [`Kết quả: chênh ${G(best, "\u00a0")}`, `Result: a difference of ${G(best, ",")}`], best ? ["<b>Không cách chia nào</b> gần hơn được.", "<b>No split</b> gets closer."] : ["Hai nhóm <b>bằng đúng nhau</b>.", "The two groups are <b>exactly equal</b>."], { ...F, lines: [5] });
+    push(3, ["Chi phí", "Cost"], ["Từ 2 mũ 30 xuống còn <b>hai lần 2 mũ 15</b>, cộng việc xếp thứ tự và tìm nhị phân.", "From 2 to the 30 down to <b>twice 2 to the 15</b>, plus sorting and binary search."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khoảng 30 tới 40 phần tử, phải thử hết? <b>Chia đôi</b>, liệt kê từng nửa, rồi <b>tìm nửa còn thiếu</b>.", "Around 30 to 40 items and everything must be tried? <b>Halve it</b>, list each half, then <b>search for the missing part</b>."], F);
+    return { answer: best, steps, A, n, L, R, small };
+  },
+
+  draw(st, g, { A, n, L, R, small }) {
+    const { W } = g, side = W > 640; if (!small) { g.text("big", W / 2, 60, [`mảng có ${2 * n} số`, `an array of ${2 * n} numbers`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const f = (x) => String(x).replace("-", "−"), H = Math.min(300, (W - 10) / 2), cx = (h) => W / 2 + (h ? 1 : -1) * (H / 2 + 3), u = Math.min(50, (H - 8) / 3); for (const h of [0, 1]) { g.text("h" + h, cx(h), 12, h ? ["nửa sau", "second half"] : ["nửa đầu", "first half"], { size: 14, c: h ? "g3" : "g0", bold: true }); for (let i = 0; i < n; i++) g.box(`a${h}${i}`, cx(h) + (i - (n - 1) / 2) * u, 42, u - 6, 36, { t: f(A[h * n + i]), size: 18, bold: true, c: h ? "g3" : "g0", fill: "pane", r: 6 }); }
+    g.text("cc", W / 2, 80, ["tổng theo số phần tử đã lấy", "sums by how many numbers were taken"], { size: 14 }); const lw = 46; for (let c = 0; c <= n; c++) { const y = 114 + c * 44; for (const h of [0, 1]) { const T = h ? R : L, on = st.k >= 0 && (h ? n - st.k : st.k) === c, x0 = cx(h) - H / 2, col = h ? "g3" : "g0"; g.box(`r${h}${c}`, cx(h), y, H - 4, 38, { c: on ? "g1" : "line", fill: "pane", on, r: 6, layer: 0 }); g.text(`l${h}${c}`, x0 + 10, y, [`${c} số`, `${c}:`], { size: 14, a: "start", c: on ? "ink" : "soft" }); const v = Math.min(48, (H - lw - 6) / 3); T[c].forEach((s, i) => { const me = on && i === (h ? st.b : st.a); g.box(`s${h}${c}${i}`, x0 + lw + (i + 0.5) * v, y, v - 4, 28, { t: f(s), size: 16, bold: true, c: me ? "g2" : col, fill: me ? "tint" : "none", on: me, r: 5, layer: 1 }); }); } } g.text("floor", 0, 114 + n * 44 + 28, "");
+  },
+};
