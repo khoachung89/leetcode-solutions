@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2608. Shortest Cycle in a Graph: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 2608, Shortest Cycle in a Graph. Breadth-first search from a node builds a tree, and a tree has no cycles, so any edge left over between two visited nodes closes one. Its length is at most the two distances plus one, and it is exact when the start lies on a shortest cycle. So start from every node and keep the smallest. Viewers play, pause, step or scrub, switch language, change speed and try random graphs. It reads like a BFS cycle visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/shortest-cycle-in-a-graph/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">2608. Shortest Cycle in a Graph</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2608, Shortest Cycle in a Graph. Breadth-first search from a node builds a tree, and a tree has no cycles, so any edge left over between two visited nodes closes one. Its length is at most the two distances plus one, and it is exact when the start lies on a shortest cycle. So start from every node and keep the smallest. Viewers play, pause, step or scrub, switch language, change speed and try random graphs. It reads like a BFS cycle visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [7, [[0, 6], [3, 5], [4, 5], [2, 6], [1, 4], [2, 3], [4, 6], [3, 4]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [7, [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 6], [6, 3]]] },
+    none: { name: ["Không có vòng", "No cycle"], input: [5, [[0, 1], [0, 2], [2, 3], [2, 4]]] },
+  },
+  random() { const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), n = r(3, 7), all = []; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) all.push([a, b]); for (let i = all.length - 1; i > 0; i--) { const j = r(0, i); [all[i], all[j]] = [all[j], all[i]]; } return [n, all.slice(0, Math.min(all.length, r(n - 1, n + 1)))]; },
+  code: [
+    ["ngắn nhất = ∞", "best = ∞"],
+    ["với mỗi đỉnh nguồn s:", "for each start node s:"],
+    ["    BFS từ s, nhớ xa[…] và cha[…]", "    BFS from s, keeping dist[…] and parent[…]"],
+    ["    gặp cạnh u – v mà v đã thăm và v ≠ cha[u]:", "    on an edge u – v with v seen and v ≠ parent[u]:"],
+    ["        ngắn nhất = min(…, xa[u] + xa[v] + 1)", "        best = min(…, dist[u] + dist[v] + 1)"],
+    ["return ngắn nhất, hoặc −1", "return best, or −1"],
+  ],
+
+  record([n, E]) {
+    const steps = [], es = (z) => (z === 1 ? "" : "s"), push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); };
+    const adj = Array.from({ length: n }, () => []); E.forEach(([a, b], e) => { adj[a].push([b, e]); adj[b].push([a, e]); }); let best = Infinity, bestL = null; const log = [];
+    const small = n <= 9; for (let s = 0; s < n; s++) { const d = Array(n).fill(-1), pa = Array(n).fill(-1), pe = Array(n).fill(-1), q = [s], cl = new Set(); let c = null; d[s] = 0; for (const u of q) for (const [v, e] of adj[u]) if (d[v] < 0) { d[v] = d[u] + 1; pa[v] = u; pe[v] = e; q.push(v); } else if (pa[u] !== v) { const x = d[u] + d[v] + 1; if (small) cl.add(e); if (!c || x < c.x) c = { u, v, e, x }; } if (c && c.x < best) best = c.x; if (small) { const up = (x) => { const r = []; while (pe[x] >= 0) { r.push(pe[x]); x = pa[x]; } return r; }; let ring = null, two = false; if (c) { const A = up(c.u), B = up(c.v); two = A.some((e) => B.includes(e)); ring = [c.e, ...A.filter((e) => !B.includes(e)), ...B.filter((e) => !A.includes(e))]; } const l = { s, d, tree: pe.filter((e) => e >= 0), cl: [...cl], c, ring, two, best }; log.push(l); if (c && c.x === best && !(bestL && bestL.c.x <= c.x)) bestL = l; } }
+    const answer = best === Infinity ? -1 : best; if (E.length <= 40) { let b = Infinity; E.forEach(([x, y], k) => { const d = Array(n).fill(-1), q = [x]; d[x] = 0; for (const u of q) for (const [v, e] of adj[u]) if (e !== k && d[v] < 0) { d[v] = d[u] + 1; q.push(v); } if (d[y] >= 0) b = Math.min(b, d[y] + 1); }); if ((b === Infinity ? -1 : b) !== answer) throw new Error("the searches differ from removing each edge in turn"); }
+    const pic = n <= 7 && E.length <= 10, order = [...Array(n).keys()]; if (pic) { let bc = Infinity; const cur = [0], used = Array(n).fill(false); used[0] = true; const go = () => { if (cur.length === n) { const at = Array(n); cur.forEach((v, i) => (at[v] = i)); let c = 0; for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const [a, b] = [at[E[i][0]], at[E[i][1]]].sort((x, y) => x - y), x = at[E[j][0]], y = at[E[j][1]]; if (x !== a && x !== b && y !== a && y !== b && (x > a && x < b) !== (y > a && y < b)) c++; } if (c < bc) { bc = c; at.forEach((p, v) => (order[v] = p)); } return; } for (let v = 1; v < n; v++) if (!used[v]) { used[v] = true; cur.push(v); go(); cur.pop(); used[v] = false; } }; go(); }
+    const L0 = log[0], lazy = L0 && L0.c ? L0.c.x : small ? -1 : answer, res = answer < 0 ? ["Không có vòng nào: <b>−1</b>.", "There is no cycle: <b>−1</b>."] : [`Vòng ngắn nhất dài <b>${answer}</b> cạnh.`, `The shortest cycle has <b>${answer}</b> edges.`], fin = bestL ? { ring: bestL.ring, tone: "g2" } : {};
+
+    push(0, ["Vòng khép kín ngắn nhất", "The shortest closed loop"], ["Đi theo các cạnh rồi <b>quay về chỗ cũ</b> mà không đi lại cạnh nào: đó là một vòng. Vòng ngắn nhất có bao nhiêu cạnh?", "Walk along edges and <b>come back to the start</b> without reusing any: that is a cycle. How many edges does the shortest one have?"], {});
+    push(0, ["Dài bao nhiêu?", "How long?"], res, { ...fin });
+    push(1, ["Loang từ một đỉnh là đủ?", "Is one starting node enough?"], lazy !== answer ? (lazy < 0 ? [`Loang từ đỉnh 0 thì <b>không gặp vòng nào</b>, vì vòng nằm ở phần khác. Thật ra có vòng dài <b>${answer}</b>.`, `Searching from node 0 <b>meets no cycle</b>, because it lies elsewhere. In fact there is one of length <b>${answer}</b>.`] : [`Loang từ đỉnh 0, cạnh ${L0.c.u} – ${L0.c.v} khép vòng: ${L0.d[L0.c.u]} + ${L0.d[L0.c.v]} + 1 = <b>${lazy}</b>. Nhưng đỉnh 0 không nằm trên vòng ngắn nhất, đúng là <b>${answer}</b>.`, `From node 0, edge ${L0.c.u} – ${L0.c.v} closes a loop: ${L0.d[L0.c.u]} + ${L0.d[L0.c.v]} + 1 = <b>${lazy}</b>. But node 0 is not on a shortest cycle; the truth is <b>${answer}</b>.`]) : answer < 0 ? ["Loang từ đỉnh 0 không gặp vòng nào, và ở đây đúng là không có. Nhưng vòng có thể nằm <b>ở phần khác</b> của đồ thị.", "Searching from node 0 meets no cycle, and here there is none. But a cycle could lie <b>elsewhere</b> in the graph."] : [`Loang từ đỉnh 0 được ${lazy}, đúng vì đỉnh 0 tình cờ ở chỗ thuận lợi. Nếu nó <b>không nằm trên</b> vòng ngắn nhất thì số có thể lớn hơn.`, `From node 0 we get ${lazy}, right because node 0 happens to be well placed. If it is <b>not on</b> a shortest cycle the number may be too large.`], small && L0 ? { d: L0.d, s: 0, tree: L0.tree, ...(L0.c ? { hot: L0.c.e } : {}), tone: lazy !== answer ? "red" : "g1" } : {});
+    push(1, ["Liệt kê mọi vòng?", "List every cycle?"], ["Số vòng có thể tăng theo <b>lũy thừa</b> của số đỉnh. Không liệt kê nổi.", "The number of cycles can grow <b>exponentially</b> with the number of nodes. Too many to list."], {});
+    push(2, ["Loang thì được một cái cây", "The search builds a tree"], ["Loang từ một đỉnh, mỗi đỉnh mới nối với đỉnh đã tìm ra nó: đó là một <b>cây</b>, không có vòng. Vậy vòng nào cũng phải dùng một <b>cạnh thừa</b> ngoài cây.", "Search outwards from a node and link each new node to the one that found it: that is a <b>tree</b>, with no cycles. So every cycle must use an <b>extra edge</b> outside the tree."], small && log.length ? { d: L0.d, s: 0, tree: L0.tree, lines: [1, 2] } : { lines: [1, 2] });
+    push(2, ["Cạnh thừa khép lại một vòng", "An extra edge closes a loop"], ["Cạnh thừa u – v khép vòng dài <b>xa[u] + xa[v] + 1</b>. Nếu hai đường về nguồn <b>chung một đoạn</b> thì con số này hơi lớn, nhưng không bao giờ quá nhỏ. Nguồn nằm trên vòng ngắn nhất thì số ra <b>đúng</b>.", "An extra edge u – v closes a loop of length <b>dist[u] + dist[v] + 1</b>. If the two ways back <b>share a stretch</b>, that is a bit too large, but never too small. When the start lies on a shortest cycle it is <b>exact</b>."], small && log.length ? { d: L0.d, s: 0, tree: L0.tree, ex: L0.cl, lines: [3, 4] } : { lines: [3, 4] });
+    if (pic) log.forEach((l, i) => { const p = i ? log[i - 1].best : Infinity, c = l.c, un = l.d.filter((x) => x < 0).length; push(2, [`Nguồn ${l.s}`, `Start ${l.s}`], c ? [`Cạnh thừa ngắn nhất: ${c.u} – ${c.v}, vòng ${l.d[c.u]} + ${l.d[c.v]} + 1 = <b>${c.x}</b>${l.two ? " (hai đường về có đoạn chung nên số này dư)" : ""}. Ngắn nhất ${l.best < p ? "giờ là" : "vẫn là"} <b>${l.best}</b>.`, `Best extra edge: ${c.u} – ${c.v}, loop ${l.d[c.u]} + ${l.d[c.v]} + 1 = <b>${c.x}</b>${l.two ? " (the ways back overlap, so this is too large)" : ""}. The shortest is ${l.best < p ? "now" : "still"} <b>${l.best}</b>.`] : [`Không có cạnh thừa nào${un ? ` trong ${n - un} đỉnh tới được` : ""}. ${l.best < Infinity ? `Ngắn nhất vẫn là <b>${l.best}</b>.` : "Chưa có vòng nào."}`, `No extra edge${un ? ` among the ${n - un} node${es(n - un)} it reaches` : ""}. ${l.best < Infinity ? `The shortest is still <b>${l.best}</b>.` : "No cycle so far."}`], { d: l.d, s: l.s, tree: l.tree, ex: l.cl, ...(c ? { hot: c.e, tone: "g3" } : {}), best: l.best === Infinity ? "∞" : l.best, lines: c ? [1, 2, 3, 4] : [1, 2] }); }); else push(2, ["Loang từ từng đỉnh", "Search from every node"], [`${n} đỉnh, ${E.length} cạnh.`, `${n} nodes, ${E.length} edges.`], { lines: [1, 2, 3, 4] });
+    const end = { ...fin, done: true, lines: [5] }; push(3, ["Đáp án", "Answer"], res, end);
+    push(3, ["Chi phí", "Cost"], ["1.000 lần loang, mỗi lần qua nhiều nhất 1.000 đỉnh và 1.000 cạnh (nhìn từ hai đầu): khoảng <b>3 triệu</b> bước.", "1,000 searches, each over at most 1,000 nodes and 1,000 edges (seen from both ends): about <b>3 million</b> steps."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Một phép tính có thể <b>dư</b> ở nhiều chỗ, miễn là <b>không bao giờ thiếu</b> và <b>đúng ở ít nhất một chỗ</b>. Khi đó lấy số nhỏ nhất là xong.", "An estimate may be <b>too large</b> in many places, as long as it is <b>never too small</b> and <b>exact at least once</b>. Then the minimum is right."], end);
+    return { n, E, order, pic, answer, steps };
+  },
+
+  draw(st, g, { n, E, order, pic, answer }) {
+    const { W } = g, side = W >= 640, soft = { size: side ? 14 : 13, c: "soft" }; if (!pic) { g.text("b", W / 2, 60, [`${n} đỉnh, ${E.length} cạnh`, `${n} nodes, ${E.length} edges`], soft); g.text("floor", 0, 110, ""); return; }
+    const cx = W / 2, cy = 140, rx = Math.min(side ? 170 : 118, W / 2 - 46), ry = 94, pos = order.map((i) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+    E.forEach(([a, b], e) => { const [x1, y1] = pos[a], [x2, y2] = pos[b], hot = st.hot === e, ring = st.ring && st.ring.includes(e), tr = st.tree && st.tree.includes(e), ex = st.ex && st.ex.includes(e), c = ring || hot ? st.tone : tr ? "g0" : ex ? "g3" : "soft"; g.line("e" + e, x1, y1, x2, y2, { c, w: ring || hot ? 4.5 : tr ? 3.4 : 2, dash: !!st.tree && !tr && !hot, layer: 0 }); });
+    const inR = new Set(); if (st.ring) st.ring.forEach((e) => E[e].forEach((v) => inR.add(v))); pos.forEach(([x, y], i) => { const s = st.s === i, h = st.hot !== undefined && E[st.hot].includes(i), d = st.d ? st.d[i] : -1, c = inR.has(i) ? st.tone : s ? "g1" : h ? st.tone : d >= 0 ? "g0" : "line"; g.box("v" + i, x, y, 36, 36, { t: i, size: 17, bold: true, r: 18, c, ink: "ink", fill: c === "line" ? "pane" : "tint", on: s || h || inR.has(i) }); if (d >= 0) { const top = y < cy + 5, k = Math.sign(Math.round(x - cx)); g.box("d" + i, x + k * 14, y + (top ? -30 : 30), 28, 21, { t: d, size: 14.5, bold: true, r: 10, c: h ? st.tone : "g0", ink: "ink", fill: "none" }); } });
+    const F = 290; g.text("cap", W / 2, F, st.tree ? ["số nhỏ: khoảng cách tới nguồn, nét đứt: cạnh thừa", "small: distance to start, dashed: extra edge"] : st.ring ? ["đậm: một vòng ngắn nhất", "bold: one shortest cycle"] : ["các đỉnh và các cạnh", "nodes and edges"], { ...soft, size: side ? 14 : 12.5 }); if (st.best !== undefined) g.box("best", W / 2, F + 28, 170, 30, { t: [`ngắn nhất ${st.best}`, `shortest ${st.best}`], size: 16, bold: true, r: 8, c: "g3", ink: "ink", fill: "tint" }); if (st.done) g.box("best", W / 2, F + 28, 170, 30, { t: [`đáp án ${String(answer).replace("-", "−")}`, `answer ${String(answer).replace("-", "−")}`], size: 16, bold: true, r: 8, c: answer < 0 ? "red" : "g2", fill: "solid" }); g.text("floor", 0, F + 48, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
