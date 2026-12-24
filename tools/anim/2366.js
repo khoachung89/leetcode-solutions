@@ -1,0 +1,37 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2366, Minimum Replacements to Sort the Array. Walk from the right and split each number into as few and as even pieces as possible under the current limit. Viewers play, pause, step or scrub, switch language, change speed and try random arrays. It reads like a greedy visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[12, 9, 7, 6, 17, 19]] },
+    lc: { name: ["Ba số", "Three numbers"], input: [[3, 9, 3]] },
+    sorted: { name: ["Đã tăng sẵn", "Already sorted"], input: [[1, 2, 3, 4, 5]] },
+  },
+  random() { for (;;) { const n = 4 + Math.floor(Math.random() * 3), A = Array.from({ length: n }, () => 2 + Math.floor(Math.random() * 14)); let l = A[n - 1], m = 1; for (let i = n - 2; i >= 0; i--) { const p = Math.ceil(A[i] / l); m = Math.max(m, p); l = Math.floor(A[i] / p); } if (m <= 5 && m > 1) return [A]; } },
+  code: [
+    ["trần = số cuối cùng", "limit = the last number"],
+    ["đi từ phải sang trái, với mỗi x:", "go right to left, for each x:"],
+    ["    miếng = ⌈x / trần⌉, ít nhất có thể", "    pieces = ⌈x / limit⌉, the fewest possible"],
+    ["    số lần cắt += miếng − 1", "    replacements += pieces − 1"],
+    ["    trần = ⌊x / miếng⌋, miếng nhỏ nhất", "    limit = ⌊x / pieces⌋, the smallest piece"],
+  ],
+
+  record([A]) {
+    const n = A.length, P = Array(n).fill(null), log = []; let lim = A[n - 1], ops = 0, mp = 1; for (let i = n - 2; i >= 0; i--) { const x = A[i], p = Math.ceil(x / lim), o = lim; ops += p - 1; lim = Math.floor(x / p); mp = Math.max(mp, p); log.push({ i, x, p, o, lim, ops }); } const small = n <= 7 && mp <= 5 && A.every((x) => x < 100), parts = (x, p) => { const q = Math.floor(x / p), r = x - q * p; return Array.from({ length: p }, (_, j) => (j < p - r ? q : q + 1)); }; if (small) { P[n - 1] = [A[n - 1]]; log.forEach((l) => (P[l.i] = parts(l.x, l.p))); const flat = P.flat(); if (flat.some((x, i) => i && x < flat[i - 1]) || flat.length - n !== ops) throw new Error("the pieces are not in order"); }
+    if (small && A.every((x) => x <= 20)) { const memo = {}, go = (i, l) => { if (i < 0) return 0; const q = i + "," + l; if (memo[q] !== undefined) return memo[q]; let b = Infinity; for (let s = 1; s <= Math.min(l, A[i]); s++) for (let p = 1; p * s <= A[i]; p++) if (A[i] <= s + (p - 1) * l && (p > 1 || s === A[i])) { b = Math.min(b, p - 1 + go(i - 1, s)); break; } return (memo[q] = b); }; if (go(n - 2, A[n - 1]) !== ops) throw new Error("trying every split disagrees"); }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), f = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, ","), sp = log.find((l) => l.p > 1);
+    push(0, ["Cắt nhỏ để dãy không giảm", "Split until nothing decreases"], ["Mỗi lần được thay một số bằng <b>hai số cộng lại đúng bằng nó</b>. Cần ít nhất mấy lần để dãy <b>không giảm</b> từ trái sang phải?", "One move replaces a number with <b>two numbers adding up to it</b>. How few moves make the array <b>never decrease</b> from left to right?"], {});
+    push(1, ["Cắt miếng to nhất có thể?", "Cut off as much as you can?"], small && sp && sp.x % sp.o ? [`Trần là ${sp.o}: cắt ${sp.x} thành <b>${[sp.x - (sp.p - 1) * sp.o, ...Array(sp.p - 1).fill(sp.o)].join(" + ")}</b> thì hợp lệ, nhưng số ${sp.x - (sp.p - 1) * sp.o} <b>quá nhỏ</b> làm các số bên trái phải cắt vụn.`, `With limit ${sp.o}, splitting ${sp.x} as <b>${[sp.x - (sp.p - 1) * sp.o, ...Array(sp.p - 1).fill(sp.o)].join(" + ")}</b> is allowed, but the ${sp.x - (sp.p - 1) * sp.o} is <b>so small</b> that everything on its left must be shredded.`] : ["Làm vậy hay để lại một <b>miếng rất nhỏ</b>, khiến các số bên trái phải cắt vụn theo.", "That often leaves one <b>tiny piece</b>, and everything on its left must be shredded to match."], {});
+    push(2, ["Đi từ phải sang trái", "Go from right to left"], ["Số cuối <b>không cần cắt</b>. Số trước nó phải thành các miếng không vượt <b>trần</b>: cắt <b>ít miếng nhất</b>, và chia <b>đều nhất</b> để miếng nhỏ nhất còn lớn.", "The last number is <b>never split</b>. The one before must become pieces within the <b>limit</b>: use the <b>fewest</b>, as <b>even as possible</b>, so the smallest stays large."], small ? { k: n - 1, lim: A[n - 1], ops: 0, lines: [0, 1, 2] } : { lines: [0, 1, 2] });
+    if (small) log.forEach((l) => push(2, l.p === 1 ? [`Số ${l.x}: giữ nguyên`, `${l.x}: leave it`] : [`Số ${l.x}: cắt thành ${l.p} miếng`, `${l.x}: split into ${l.p}`], l.p === 1 ? [`${l.x} không vượt trần ${l.o}. Trần mới là <b>${l.lim}</b>.`, `${l.x} is within the limit ${l.o}. The new limit is <b>${l.lim}</b>.`] : [`Mỗi miếng không quá ${l.o}: <b>${P[l.i].join(" + ")}</b>, tốn ${l.p - 1} lần. Trần mới là <b>${l.lim}</b>.`, `Pieces of at most ${l.o}: <b>${P[l.i].join(" + ")}</b>, ${l.p - 1} ${l.p === 2 ? "move" : "moves"}. The new limit is <b>${l.lim}</b>.`], { k: l.i, me: l.i, lim: l.lim, ops: l.ops, calc: l.p > 1 ? [{ t: `⌈${l.x} / ${l.o}⌉ = ${l.p}`, c: "g3" }] : undefined, lines: [1, 2, 3, 4] }));
+    else push(2, ["Lặp tới số đầu tiên", "Repeat to the first number"], ["Mỗi số chỉ cần <b>một phép chia</b>.", "Each number takes <b>one division</b>."], { lines: [1, 2, 3, 4] });
+    const F = small ? { k: 0, ops, end: true } : {}; push(3, [`Kết quả: ${f(ops)}`, `Result: ${e(ops)}`], ops ? small ? [`Dãy mới: <b>${P.flat().join(", ")}</b>.`, `The new array: <b>${P.flat().join(", ")}</b>.`] : [`Cần ít nhất <b>${f(ops)} lần</b> thay.`, `At least <b>${e(ops)} ${ops === 1 ? "move" : "moves"}</b>.`] : ["Dãy <b>đã không giảm</b> sẵn.", "The array <b>never decreases</b> as it is."], F);
+    push(3, ["Chi phí", "Cost"], ["Một lượt từ phải sang trái, <b>O(n)</b>.", "One pass from right to left, <b>O(n)</b>."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Cắt dưới một mức trần: <b>ít miếng nhất, đều nhất</b>. Vừa rẻ nhất vừa để lại trần <b>dễ chịu nhất</b> cho phần sau.", "Splitting under a limit: <b>fewest and most even</b>. It is both cheapest and <b>kindest</b> to what comes next."], F);
+    return { answer: ops, steps, A, P, n, mp, small };
+  },
+
+  draw(st, g, { A, P, n, mp, small }) {
+    const { W } = g; if (!small) { g.text("big", W / 2, 60, [`${n} số`, `${n} ${n === 1 ? "number" : "numbers"}`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const lab = 56, u = Math.min(74, (W - lab - 6) / n), x0 = W / 2 - (lab + n * u) / 2 + lab, X = (i) => x0 + (i + 0.5) * u; g.text("l0", x0 - 8, 28, ["số", "nums"], { size: 14, a: "end" }); if (st.k !== undefined) g.text("l1", x0 - 8, 84, ["miếng", "pieces"], { size: 14, a: "end", c: "g2" }); A.forEach((v, i) => { const me = i === st.me; g.box("a" + i, X(i), 28, u - 10, 42, { t: String(v), size: 19, bold: true, c: me ? "g1" : "g0", fill: st.k !== undefined && i > st.k ? "pane" : "tint", on: me, r: 6 }); if (st.k !== undefined && i >= st.k) P[i].forEach((p, j) => g.box(`p${i}-${j}`, X(i), 84 + j * 32, u - 14, 27, { t: String(p), size: 17, bold: true, c: j === 0 && me ? "g3" : "g2", fill: "tint", on: j === 0 && me, r: 5 })); });
+    const Y = 84 + (mp - 1) * 32 + 42; g.text("lim", W / 2, Y, st.lim !== undefined ? [`trần: ${st.lim}`, `limit: ${st.lim}`] : "", { size: 16, bold: true, c: "g3" }); g.text("ops", W / 2, Y + 28, st.ops !== undefined ? [`số lần thay: ${st.ops}`, `moves: ${st.ops}`] : "", { size: 17, bold: true, c: "g2" }); g.text("floor", 0, Y + 46, "");
+  },
+};

@@ -1,0 +1,38 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2360, Longest Cycle in a Graph. Every node has at most one way out, so walk on and stamp a time on each node; meeting your own stamp closes a cycle. Viewers play, pause, step or scrub, switch language, change speed and try random graphs. It reads like a functional graph visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[3, 3, 4, 2, 3]] },
+    two: { name: ["Hai vòng", "Two cycles"], input: [[1, 2, 0, 4, 5, 6, 3]] },
+    none: { name: ["Không có vòng", "No cycle"], input: [[2, -1, 3, 1]] },
+  },
+  random() { const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), n = R(5, 6); return [Array.from({ length: n }, (_, i) => { if (Math.random() < 0.12) return -1; let j; do j = R(0, n - 1); while (j === i); return j; })]; },
+  code: [
+    ["giờ = 1;  mọi đỉnh chưa có giờ", "clock = 1;  no node has a time"],
+    ["với mỗi đỉnh chưa có giờ, bắt đầu một chuyến:", "for each node with no time, start a walk:"],
+    ["    ghi giờ cho đỉnh, đi theo mũi tên", "    stamp the node, follow its arrow"],
+    ["    gặp đỉnh đã có giờ trong chuyến này:", "    reach a node stamped in this walk:"],
+    ["        độ dài vòng = giờ hiện tại − giờ của nó", "        cycle length = now − its time"],
+    ["    hết đường, hoặc gặp chuyến cũ: dừng", "    dead end, or an older walk: stop"],
+  ],
+
+  record([E]) {
+    const n = E.length, T = Array(n).fill(0), small = n <= 7; let t = 1, best = -1, bc = null; const log = []; for (let s = 0; s < n; s++) { if (T[s]) continue; const t0 = t; let v = s; while (v >= 0 && !T[v]) { T[v] = t; const w = E[v], l = { v, t, t0, w }; if (w < 0) l.k = "end"; else if (!T[w]) l.k = "go"; else if (T[w] >= t0) { l.k = "cyc"; l.len = t + 1 - T[w]; l.tw = T[w]; const c = []; let x = w; do { c.push(x); x = E[x]; } while (x !== w); l.c = c; l.up = l.len > best; if (c.length !== l.len) throw new Error("the walked cycle has another length"); if (l.up) { best = l.len; bc = c; } } else l.k = "old"; l.best = best; if (small) log.push({ ...l, T: [...T] }); t++; v = w; } }
+    { let z = -1; if (n <= 200) for (let s = 0; s < n; s++) { let v = s, k = 0; do { v = E[v]; k++; } while (v >= 0 && v !== s && k <= n); if (v === s) z = Math.max(z, k); } if (n <= 200 && z !== best) throw new Error("walking from every node disagrees"); }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), f = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, ",");
+    push(0, ["Vòng dài nhất", "The longest cycle"], ["Mỗi đỉnh có <b>nhiều nhất một mũi tên đi ra</b>. Tìm vòng khép kín <b>nhiều đỉnh nhất</b>. Không có vòng nào thì trả −1.", "Each node has <b>at most one arrow out</b>. Find the closed loop with <b>the most nodes</b>, or −1 if there is none."], {});
+    push(1, ["Đi thử từ mọi đỉnh?", "Walk from every node?"], ["Mỗi đỉnh đi tới n bước, tổng cộng <b>n² bước</b>. Mà gặp lại đỉnh cũ cũng <b>chưa chắc là vòng</b>: có thể nó thuộc chuyến trước.", "Each walk may take n steps, <b>n² in all</b>. And reaching a seen node is <b>not always a cycle</b>: it may belong to an earlier walk."], {});
+    push(2, ["Đóng dấu giờ lên từng đỉnh", "Stamp a time on each node"], ["Đồng hồ <b>chạy mãi, không quay lại</b>. Gặp đỉnh có giờ <b>từ lúc bắt đầu chuyến này</b> thì là vòng. Giờ nhỏ hơn thì là đường của chuyến cũ.", "The clock <b>never resets</b>. Meeting a time <b>from this walk</b> means a cycle. An earlier time belongs to an older walk."], { lines: [0, 1, 2] });
+    if (small) log.forEach((l) => push(2, l.t === l.t0 ? [`Bắt đầu từ đỉnh ${l.v}`, `Start at node ${l.v}`] : [`Tới đỉnh ${l.v}, giờ ${l.t}`, `Node ${l.v} at time ${l.t}`], l.k === "go" ? [`Ghi giờ <b>${l.t}</b>. Mũi tên chỉ sang đỉnh ${l.w}, chưa có giờ.`, `Stamp <b>${l.t}</b>. The arrow leads to node ${l.w}, not stamped yet.`] : l.k === "end" ? [`Ghi giờ ${l.t}. Đỉnh này <b>không có mũi tên ra</b>: chuyến đi kết thúc.`, `Stamp ${l.t}. This node has <b>no arrow out</b>: the walk ends.`] : l.k === "old" ? [`Ghi giờ ${l.t}. Mũi tên chỉ sang đỉnh ${l.w} của <b>chuyến cũ</b>: không phải vòng mới.`, `Stamp ${l.t}. The arrow leads to node ${l.w} from <b>an older walk</b>: no new cycle.`] : [`Mũi tên quay về đỉnh ${l.w}, mang giờ ${l.tw} <b>của chính chuyến này</b>. Vòng dài <b>${l.len}</b>.`, `The arrow returns to node ${l.w}, stamped ${l.tw} <b>in this very walk</b>. A cycle of <b>${l.len}</b>.`], { ...l, on: true, calc: l.k === "cyc" ? [{ t: `${l.t + 1} − ${l.tw} = ${l.len}`, c: "g2" }] : undefined, lines: l.k === "go" ? [2] : l.k === "cyc" ? [2, 3, 4] : [2, 5] }));
+    else push(2, ["Đi hết các đỉnh", "Cover every node"], ["Mỗi đỉnh được đóng dấu <b>đúng một lần</b>.", "Each node is stamped <b>exactly once</b>."], { lines: [1, 2, 3, 4, 5] });
+    const F = small ? { T, best, c: bc || [], end: true } : {}; push(3, best < 0 ? ["Kết quả: −1", "Result: −1"] : [`Kết quả: ${f(best)}`, `Result: ${e(best)}`], best < 0 ? ["Chuyến nào cũng <b>đi tới ngõ cụt</b>.", "Every walk <b>runs into a dead end</b>."] : small ? [`Vòng <b>${[...bc, bc[0]].join(" → ")}</b>.`, `The cycle <b>${[...bc, bc[0]].join(" → ")}</b>.`] : [`Vòng dài nhất có <b>${f(best)} đỉnh</b>.`, `The longest cycle has <b>${e(best)} nodes</b>.`], F);
+    push(3, ["Chi phí", "Cost"], ["Mỗi đỉnh <b>đi qua một lần</b>: O(n).", "Each node is <b>visited once</b>: O(n)."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Mỗi đỉnh một đường ra: dùng <b>dấu giờ tăng mãi</b> để phân biệt vòng mới với đường cũ, khỏi cần xóa gì.", "With one way out per node, an <b>ever-growing time stamp</b> tells new cycles from old paths, with nothing to reset."], F);
+    return { answer: best, steps, E, n, small };
+  },
+
+  draw(st, g, { E, n, small }) {
+    const { W } = g; if (!small) { g.text("big", W / 2, 60, [`${n} đỉnh`, `${n} nodes`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const rx = Math.min(165, W / 2 - 56), ry = 90, cy = 134, P = E.map((_, i) => { const t = -Math.PI / 2 + ((i + (n % 2 ? 0 : 0.5)) * 2 * Math.PI) / n; return [W / 2 + rx * Math.cos(t), cy + ry * Math.sin(t)]; }), c = st.c || [], R = 21; E.forEach((w, v) => { if (w < 0) return; const [x, y] = P[v], [a, b] = P[w], d = Math.hypot(a - x, b - y), ux = (a - x) / d, uy = (b - y) / d, two = E[w] === v, ic = c.includes(v) && c.includes(w), cur = st.on && st.v === v; g.line("e" + v, x + ux * (R + 2), y + uy * (R + 2), a - ux * (R + 5), b - uy * (R + 5), { arrow: true, bend: two ? 16 : 0, c: ic ? "g2" : cur ? "g1" : st.T?.[v] ? "g0" : "line", w: ic || cur ? 4 : 2, layer: 0 }); });
+    E.forEach((w, v) => { const [x, y] = P[v], t = st.T?.[v], ic = c.includes(v), cur = st.on && st.v === v, old = st.on && t && t < st.t0; g.box("n" + v, x, y, 42, 42, { t: String(v), size: 18, bold: true, c: ic ? "g2" : cur ? "g1" : old ? "soft" : t ? "g0" : "line", ink: t ? undefined : "ink", fill: t ? "tint" : "pane", on: cur || ic, r: 21, layer: 1 }); const dx = x - W / 2, dy = y - cy, q = Math.hypot(dx, dy); g.text("t" + v, x + (dx / q) * 34, y + (dy / q) * 34, t ? String(t) : "", { size: 15, bold: true, c: "g3", layer: 2 }); }); g.text("cap", W / 2, cy + ry + 62, st.T ? ["số tím: giờ đóng dấu", "purple: time stamp"] : ["mỗi đỉnh nhiều nhất một mũi tên ra", "at most one arrow out of each node"], { size: 14, c: st.T ? "g3" : undefined }); g.text("b", W / 2, cy + ry + 90, st.best > 0 ? [`vòng dài nhất: ${st.best}`, `longest cycle: ${st.best}`] : "", { size: 17, bold: true, c: "g2" }); g.text("floor", 0, cy + ry + 106, "");
+  },
+};

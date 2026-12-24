@@ -1,0 +1,39 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2386, Find the K-Sum of an Array. The largest sum takes every positive number, and a heap then hands out the losses from smallest to largest. Viewers play, pause, step or scrub, switch language, change speed and try random arrays. It reads like a heap visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[2, 4, -2], 5] },
+    pos: { name: ["Toàn số dương", "All positive"], input: [[1, 2, 3], 6] },
+    neg: { name: ["Một số âm", "One negative"], input: [[-5], 2] },
+  },
+  random() { const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)); return [Array.from({ length: R(3, 5) }, () => (Math.random() < 0.6 ? 1 : -1) * R(1, 9)), R(3, 6)]; },
+  code: [
+    ["lớn nhất = tổng các số dương", "top = sum of the positive numbers"],
+    ["giá = |số|, xếp tăng dần", "cost = |number|, sorted ascending"],
+    ["đống = [(giá[0], 0)]", "heap = [(cost[0], 0)]"],
+    ["lặp k − 1 lần: lấy (mất, i) nhỏ nhất ra", "k − 1 times: pop the smallest (loss, i)"],
+    ["    thêm (mất + giá[i+1], i + 1)", "    push (loss + cost[i+1], i + 1)"],
+    ["    thêm (mất − giá[i] + giá[i+1], i + 1)", "    push (loss − cost[i] + cost[i+1], i + 1)"],
+    ["return lớn nhất − mất cuối cùng", "return top − the last loss"],
+  ],
+
+  record([A, k]) {
+    const n = A.length, top = A.reduce((a, x) => a + Math.max(0, x), 0), C = A.map(Math.abs).sort((a, b) => a - b), small = n <= 6 && k <= 7 && A.every((x) => Math.abs(x) < 100), H = [[C[0], 0, [0]]], less = (a, b) => a[0] - b[0] || a[1] - b[1], up = (i) => { while (i && less(H[i], H[(i - 1) >> 1]) < 0) { const p = (i - 1) >> 1; [H[i], H[p]] = [H[p], H[i]]; i = p; } }, pop = () => { const r = H[0], l = H.pop(); if (H.length) { H[0] = l; let i = 0; for (;;) { let m = i; for (const c of [2 * i + 1, 2 * i + 2]) if (c < H.length && less(H[c], H[m]) < 0) m = c; if (m === i) break; [H[i], H[m]] = [H[m], H[i]]; i = m; } } return r; }; let loss = 0; const L = [0], log = []; for (let q = 1; q < k; q++) { const [l, i, s] = pop(); loss = l; L.push(l); const add = []; if (i + 1 < n) { const a = [l + C[i + 1], i + 1, small ? [...s, i + 1] : null], b = [l - C[i] + C[i + 1], i + 1, small ? [...s.slice(0, -1), i + 1] : null]; for (const z of [a, b]) { H.push(z); up(H.length - 1); add.push(z[0]); } } if (small) log.push({ q, l, i, s, add, H: [...H].sort(less).map((x) => x[0]) }); } const ans = top - loss;
+    if (n <= 12) { const z = []; for (let m = 0; m < 1 << n; m++) { let s = 0; for (let i = 0; i < n; i++) if ((m >> i) & 1) s += A[i]; z.push(s); } z.sort((a, b) => b - a); if (z[k - 1] !== ans) throw new Error("sorting every subsequence sum disagrees"); }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), I = (x) => (x < 0 ? "−" : "") + String(Math.abs(x)), f = (x) => I(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => I(x).replace(/\B(?=(\d{3})+$)/g, ","), od = (x) => x + (x % 100 > 10 && x % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][x % 10] || "th");
+    push(0, ["Tổng lớn thứ k", "The k-th largest sum"], [`Chọn tùy ý vài số (hoặc không chọn số nào) rồi cộng lại. Xếp mọi tổng từ lớn tới nhỏ, tính cả tổng trùng nhau. Tổng <b>thứ ${f(k)}</b> là bao nhiêu?`, `Pick any of the numbers, or none, and add them. List all the sums from large to small, repeats included. What is the <b>${od(k)}</b>?`], {});
+    push(1, ["Tính hết mọi tổng?", "Work out every sum?"], [`${n} số đã có <b>${n < 40 ? f(2 ** n) : "2ⁿ"} cách chọn</b>. Với 100\u00a0000 số thì không thể.`, `${n === 1 ? "One number has" : `${e(n)} numbers have`} <b>${n < 40 ? e(2 ** n) : "2ⁿ"} choices</b>. With 100,000 numbers it is hopeless.`], {});
+    push(2, ["Bắt đầu từ tổng lớn nhất", "Start from the largest sum"], [`Lấy <b>mọi số dương</b>: ${f(top)}. Muốn tổng khác thì phải <b>bỏ một số dương</b> hoặc <b>thêm một số âm</b>. Cả hai đều mất đúng |số đó|.`, `Take <b>every positive number</b>: ${e(top)}. Any other sum <b>drops a positive</b> or <b>adds a negative</b>. Either way it loses exactly |that number|.`], small ? { c: true, L: 1, lines: [0, 1] } : { lines: [0, 1] });
+    push(2, ["Tìm mức mất nhỏ thứ k", "Find the k-th smallest loss"], ["Mức mất nhỏ nhất là <b>0</b>. Sau đó dùng đống: mỗi nhóm sinh ra hai nhóm, <b>thêm</b> giá kế tiếp, hoặc <b>đổi</b> giá cuối lấy giá kế tiếp.", "The smallest loss is <b>0</b>. Then use a heap: each group makes two, by <b>adding</b> the next cost or <b>swapping</b> its last cost for the next."], small ? { c: true, L: 1, H: [C[0]], lines: [2, 3, 4, 5] } : { lines: [2, 3, 4, 5] });
+    if (small) log.forEach((l) => push(2, [`Mức mất thứ ${l.q + 1}: ${l.l}`, `Loss number ${l.q + 1}: ${l.l}`], l.add.length ? [`Nhóm <b>${l.s.map((i) => C[i]).join(" + ")}</b> ra khỏi đống. Nó sinh ra hai mức mới: ${l.add.join(" và ")}.`, `The group <b>${l.s.map((i) => C[i]).join(" + ")}</b> leaves the heap. It makes two new losses: ${l.add.join(" and ")}.`] : [`Nhóm <b>${l.s.map((i) => C[i]).join(" + ")}</b> ra khỏi đống. Nó đã dùng tới giá cuối nên không sinh thêm.`, `The group <b>${l.s.map((i) => C[i]).join(" + ")}</b> leaves the heap. It already uses the last cost, so nothing new.`], { c: true, s: l.s, H: l.H, L: l.q + 1, calc: [{ t: `${I(top)} − ${l.l} = ${I(top - l.l)}`, c: "g2" }], lines: l.add.length ? [3, 4, 5] : [3] }));
+    const F = small ? { c: true, L: k, end: true } : {}; push(3, [`Kết quả: ${f(ans)}`, `Result: ${e(ans)}`], [`Tổng lớn nhất ${f(top)}, trừ mức mất thứ ${f(k)} là <b>${f(loss)}</b>.`, `The largest sum, ${e(top)}, minus loss number ${e(k)}, which is <b>${e(loss)}</b>.`], { ...F, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Sắp xếp một lần, rồi <b>k lần lấy từ đống</b>. k không quá 2000.", "One sort, then <b>k heap pops</b>. k is at most 2000."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Cần k tổng tốt nhất thì đi từ <b>tổng tốt nhất</b>, và để đống sinh các nhóm theo thứ tự, <b>mỗi nhóm đúng một lần</b>.", "For the k best sums, start at <b>the best one</b> and let a heap create the rest in order, <b>each exactly once</b>."], F);
+    return { answer: ans, steps, A, C, L, top, k, n, small };
+  },
+
+  draw(st, g, { A, C, L, top, k, n, small }) {
+    const { W } = g; if (!small) { g.text("big", W / 2, 60, [`${n} số, k = ${k}`, `${n} ${n === 1 ? "number" : "numbers"}, k = ${k}`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const I = (x) => (x < 0 ? "−" : "") + Math.abs(x), row = (key, m, y, u, t, o) => { for (let i = 0; i < m; i++) g.box(key + i, W / 2 + (i - (m - 1) / 2) * u, y, u - 8, 36, { t: t(i), size: 17, bold: true, r: 6, ...o(i) }); }, u = Math.min(64, (W - 6) / Math.max(n, 5)); g.text("t0", W / 2, 12, ["các số ban đầu", "the numbers"], { size: 14 }); row("a", n, 42, u, (i) => I(A[i]), (i) => ({ c: A[i] > 0 ? "g2" : "g1", fill: st.c && A[i] > 0 ? "tint" : "pane", on: st.c && A[i] > 0 })); if (st.c) { g.text("t1", W / 2, 80, ["giá phải mất, tăng dần", "costs, ascending"], { size: 14, c: "g1" }); row("c", n, 110, u, (i) => String(C[i]), (i) => ({ c: st.s?.includes(i) ? "red" : "g1", fill: st.s?.includes(i) ? "tint" : "pane", on: st.s?.includes(i) })); }
+    if (st.H) { g.text("t2", W / 2, 148, st.H.length ? ["đang chờ trong đống", "waiting in the heap"] : ["đống trống", "the heap is empty"], { size: 14, c: "g3" }); row("h", st.H.length, 178, Math.min(56, (W - 6) / Math.max(1, st.H.length)), (i) => String(st.H[i]), (i) => ({ c: "g3", fill: i ? "pane" : "tint" })); } if (st.L) { g.text("t3", W / 2, 216, ["các tổng, từ lớn xuống", "sums, from the largest"], { size: 14, c: "g2" }); const w = Math.min(60, (W - 6) / k); row("l", k, 246, w, (i) => (i < st.L ? I(top - L[i]) : ""), (i) => ({ c: i < st.L ? "g2" : "line", fill: i < st.L ? "tint" : "pane", on: i === st.L - 1 })); } g.text("floor", 0, 270, "");
+  },
+};
