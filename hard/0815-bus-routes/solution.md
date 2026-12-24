@@ -1,6 +1,6 @@
 # 815. Bus Routes
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/bus-routes/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/bus-routes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
