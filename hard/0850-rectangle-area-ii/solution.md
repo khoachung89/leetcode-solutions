@@ -1,6 +1,6 @@
 # 850. Rectangle Area II
 
-**Difficulty:** Hard · **Tags:** Array, Segment Tree, Sweep Line, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/rectangle-area-ii/)
+**Difficulty:** Hard · **Tags:** Array, Segment Tree, Sweep Line, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/rectangle-area-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

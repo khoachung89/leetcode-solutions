@@ -1,6 +1,6 @@
 # 829. Consecutive Numbers Sum
 
-**Difficulty:** Hard · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/consecutive-numbers-sum/)
+**Difficulty:** Hard · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/consecutive-numbers-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
