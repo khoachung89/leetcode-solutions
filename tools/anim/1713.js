@@ -1,0 +1,40 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1713, Minimum Operations to Make a Subsequence. Numbers turn into their places in the target, and the longest climb of places is what needs no insertion. Viewers play, pause, step or scrub, switch language, change speed and try random arrays. It reads like a longest increasing subsequence visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[6, 4, 8, 1, 3, 2], [4, 7, 6, 2, 3, 8, 6, 1]] },
+    lc: { name: ["Ba số cần có", "Three wanted"], input: [[5, 1, 3], [9, 4, 2, 3, 4]] },
+    zero: { name: ["Có sẵn", "Already there"], input: [[2, 5], [2, 7, 5]] },
+  },
+  random() { const R = (a) => Math.floor(Math.random() * a), p = [1, 2, 3, 4, 5, 6, 7, 8, 9]; for (let i = 8; i; i--) { const j = R(i + 1); [p[i], p[j]] = [p[j], p[i]]; } return [p.slice(0, 4 + R(3)), Array.from({ length: 6 + R(3) }, () => p[R(8)])]; },
+  code: [
+    ["cho[v] = vị trí của v trong target", "place[v] = where v stands in target"],
+    ["for v in arr, nếu có trong target:", "for v in arr, if target has it:"],
+    ["    p = cho[v]", "    p = place[v]"],
+    ["    thay số đầu tiên ≥ p trong duoi, hoặc nối", "    replace the first ≥ p in tails, or append"],
+    ["return len(target) − len(duoi)", "return len(target) − len(tails)"],
+  ],
+
+  record([T, A]) {
+    const pos = new Map(T.map((v, i) => [v, i])), m = T.length, n = A.length, small = m <= 7 && n <= 9 && [...T, ...A].every((v) => v <= 99), steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), P = A.map((v) => (pos.has(v) ? pos.get(v) : -1)), t = [], ti = [], pr = Array(n).fill(-1), log = [];
+    P.forEach((p, i) => { if (p < 0) { if (small) log.push({ i, p, t: [...t] }); return; } let lo = 0, hi = t.length; while (lo < hi) { const q = (lo + hi) >> 1; if (t[q] < p) lo = q + 1; else hi = q; } const old = t[lo]; t[lo] = p; ti[lo] = i; pr[i] = lo ? ti[lo - 1] : -1; if (small) log.push({ i, p, at: lo, old, t: [...t] }); }); const ans = m - t.length, keep = []; if (t.length) for (let i = ti[t.length - 1]; i >= 0; i = pr[i]) keep.unshift(i); if (keep.some((i, k) => k && P[i] <= P[keep[k - 1]]) || keep.length !== t.length) throw new Error("the kept ones do not climb");
+    if (m * n <= 4e5) { let d = Array(n + 1).fill(0); for (let i = 1; i <= m; i++) { const e = [0]; for (let j = 1; j <= n; j++) e[j] = T[i - 1] === A[j - 1] ? d[j - 1] + 1 : Math.max(d[j], e[j - 1]); d = e; } if (m - d[n] !== ans) throw new Error(`the common subsequence table gives ${m - d[n]}, not ${ans}`); }
+    const S = small ? { T: true } : {}, nm = (k) => `${k} ${k === 1 ? "number" : "numbers"}`;
+    push(0, ["Chèn ít nhất", "Insert as few as possible"], ["Được chèn số bất kỳ vào arr ở bất kỳ chỗ nào. Cần chèn <b>ít nhất mấy số</b> để target là <b>dãy con</b> của arr? Các số trong target khác nhau.", "Any number may be inserted anywhere in arr. How <b>few insertions</b> make target a <b>subsequence</b> of arr? The numbers in target are all different."], S);
+    push(1, ["Dãy con chung dài nhất?", "Longest common subsequence?"], ["Số nào có sẵn đúng thứ tự thì khỏi chèn, nên cần <b>dãy con chung dài nhất</b>. Nhưng bảng quen thuộc có tới <b>mười tỉ ô</b>.", "Numbers already in the right order need no insertion, so we want the <b>longest common subsequence</b>. But the usual table has <b>ten billion cells</b>."], S);
+    push(2, ["Đổi số thành vị trí", "Turn numbers into places"], ["Thay mỗi số trong arr bằng <b>vị trí của nó trong target</b>. Đúng thứ tự nghĩa là <b>vị trí tăng dần</b>. Vậy chỉ cần dãy tăng dài nhất.", "Replace each number in arr by its <b>place in target</b>. Right order means <b>climbing places</b>. So all we need is the longest climb."], { ...S, ...(small ? { P: true } : {}), lines: [0] });
+    if (small) log.forEach((e) => push(2, [`Số ${A[e.i]}`, `Number ${A[e.i]}`], e.p < 0 ? [`Target <b>không có ${A[e.i]}</b>, bỏ qua.`, `Target <b>has no ${A[e.i]}</b>, skip it.`] : e.old === undefined ? [`Vị trí ${e.p} lớn hơn mọi số cuối: <b>nối dài thêm</b>, dãy tăng dài ${e.at + 1}.`, `Place ${e.p} is above every ending: <b>one longer</b>, a climb of ${e.at + 1}.`] : e.old === e.p ? [`Vị trí ${e.p} đã là số cuối ở đây: <b>không đổi gì</b>.`, `Place ${e.p} is already the ending here: <b>nothing changes</b>.`] : [`Vị trí ${e.p} thay cho ${e.old}: số cuối nhỏ hơn thì <b>dễ nối tiếp hơn</b>.`, `Place ${e.p} replaces ${e.old}: a smaller ending is <b>easier to extend</b>.`], { T: true, P: true, i: e.i, t: e.t, at: e.at, lines: e.p < 0 ? [1] : [1, 2, 3] }));
+    else push(2, ["Dãy tăng dài nhất", "The longest climb"], ["Với mỗi độ dài, nhớ <b>số cuối nhỏ nhất</b>. Mỗi vị trí tìm chỗ của mình bằng tìm nhị phân.", "For every length remember the <b>smallest ending</b>. Each place finds its spot by binary search."], { lines: [1, 2, 3] });
+    const E = small ? { T: true, P: true, keep, end: true } : {}, k = t.length; push(3, [`Kết quả: ${ans}`, `Result: ${ans}`], ans ? [`Giữ được ${k} số đúng thứ tự, phải chèn <b>${ans} số</b> còn thiếu.`, `${nm(k)} already in order, so <b>${nm(ans)}</b> must be inserted.`] : ["Target có sẵn trong arr: <b>không phải chèn</b>.", "Target is already inside arr: <b>nothing to insert</b>."], { ...E, calc: [{ t: `${m} − ${k} = ${ans}`, c: "g2" }], lines: [4] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi số một lần tra vị trí và một lần tìm nhị phân: <b>n × log n</b>.", "One lookup and one binary search per number: <b>n × log n</b>."], E);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Dãy con chung mà một bên <b>không có số trùng</b>? Đổi số thành vị trí, bài toán hóa thành <b>dãy tăng dài nhất</b>.", "A common subsequence where one side has <b>no repeats</b>? Turn numbers into places, and it becomes the <b>longest increasing subsequence</b>."], E);
+    return { answer: ans, steps, T, A, PP: P, m, n, small };
+  },
+
+  draw(st, g, { T, A, PP, m, n, small }) {
+    const { W } = g, side = W > 640; if (!small) { g.text("big", W / 2, 60, [`target ${m} số, arr ${n} số`, `target of ${m}, arr of ${n}`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const cur = st.i !== undefined ? PP[st.i] : -1, lab = side ? 90 : 50, v = Math.min(56, (W - lab - 4) / n), u = v, x0 = W / 2 + lab / 2 - (n * v) / 2, X = (i) => x0 + (i + 0.5) * v, lb = (k, y, t, c) => g.text(k, x0 - 7, y, t, { size: 14, a: "end", c: c || "soft" });
+    if (st.P) lb("l0", 9, side ? ["vị trí", "place"] : ["chỗ", "place"]); lb("l1", 41, "target"); T.forEach((t, i) => { const kp = st.keep?.some((j) => PP[j] === i), miss = st.end && !kp, on = cur === i; if (st.P) g.text("ti" + i, X(i), 9, String(i), { size: 14, bold: on, c: on ? "g1" : "soft" }); g.box("t" + i, X(i), 41, u - 6, 34, { t: String(t), size: 17, bold: true, c: kp ? "g2" : miss ? "red" : on ? "g1" : "soft", fill: kp || miss || on ? "tint" : "pane", dash: miss, on, r: 5 }); });
+    lb("l2", 98, "arr"); A.forEach((a, i) => { const on = st.i === i, kp = st.keep?.includes(i), no = st.P && PP[i] < 0; g.box("a" + i, X(i), 98, v - 6, 34, { t: String(a), size: 17, bold: on || kp, c: kp ? "g2" : on ? (no ? "red" : "g1") : "soft", fill: kp || on ? "tint" : "pane", on, dim: (no && !on) || (st.end && !kp), r: 5 }); if (st.P) g.box("p" + i, X(i), 135, v - 6, 30, { t: no ? "–" : String(PP[i]), size: 16, bold: on || kp, c: kp ? "g2" : on ? (no ? "red" : "g1") : "soft", fill: kp || on ? "tint" : "none", dim: (no && !on) || (st.end && !kp), r: 5 }); }); if (st.P) lb("l3", 135, side ? ["vị trí", "place"] : ["chỗ", "place"]);
+    if (st.t) { g.text("tl", W / 2, 178, ["vị trí cuối nhỏ nhất của dãy tăng dài 1, 2…", "smallest last place of a climb of 1, 2…"], { size: 14 }); st.t.forEach((q, i) => g.box("s" + i, W / 2 + (i - (st.t.length - 1) / 2) * 50, 210, 42, 34, { t: String(q), size: 17, bold: i === st.at, c: i === st.at ? "g2" : "soft", fill: i === st.at ? "tint" : "pane", on: i === st.at, r: 5 })); } if (st.end) g.text("ek", W / 2, 178, ["xanh: giữ được, đỏ: phải chèn", "green: kept, red: to insert"], { size: 14 }); g.text("floor", 0, 236, "");
+  },
+};
