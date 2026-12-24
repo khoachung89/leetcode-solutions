@@ -1,0 +1,38 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2088, Count Fertile Pyramids in a Land. Each cell learns the tallest pyramid it can crown from three cells of the row below, then the land is read upside down for inverse pyramids. Viewers play, pause, step or scrub, switch language, change speed and try random lands. It reads like a dynamic programming on a grid visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[0, 0, 1, 0, 0], [0, 1, 1, 1, 0], [1, 1, 1, 1, 1]]] },
+    lc: { name: ["Bốn hàng", "Four rows"], input: [[[1, 1, 1, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 0, 0, 1]]] },
+    two: { name: ["Hai hàng", "Two rows"], input: [[[0, 1, 1, 0], [1, 1, 1, 1]]] },
+  },
+  random() { const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), m = R(2, 4), n = R(4, 7); return [Array.from({ length: m }, () => Array.from({ length: n }, () => (Math.random() < 0.82 ? 1 : 0)))]; },
+  code: [
+    ["với mỗi hàng, từ dưới lên:", "for each row, from the bottom up:"],
+    ["    ô cằn: cao[c] = 0", "    barren cell: tall[c] = 0"],
+    ["    ô ở mép: cao[c] = 1", "    cell at the edge: tall[c] = 1"],
+    ["    khác: cao[c] = 1 + min(3 ô ngay dưới)", "    else: tall[c] = 1 + min(the 3 cells below)"],
+    ["    tổng += cao[c] − 1, nếu cao[c] > 1", "    total += tall[c] − 1, when tall[c] > 1"],
+    ["lật ngược mảnh đất, làm lại lần nữa", "turn the land upside down and repeat"],
+  ],
+
+  record([G]) {
+    const m = G.length, n = G[0].length, small = m <= 5 && n <= 7, log = []; let tot = 0; for (let dir = 0; dir < 2; dir++) { let below = null; const H = small ? G.map((r) => r.map(() => null)) : null; for (let k = 0; k < m; k++) { const r = dir ? k : m - 1 - k, cur = Array(n).fill(0); let add = 0; for (let c = 0; c < n; c++) if (G[r][c]) { cur[c] = !below || !c || c === n - 1 ? 1 : 1 + Math.min(below[c - 1], below[c], below[c + 1]); add += cur[c] - 1; } if (small) { H[r] = cur; const mx = Math.max(...cur); log.push({ dir, r, k, H: H.map((x) => x && [...x]), add, o: tot, best: mx > 1 ? [r, cur.indexOf(mx), mx] : null }); } tot += add; below = cur; } }
+    if (m * n <= 900) { let z = 0; for (const s of [1, -1]) for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) for (let h = 0; ; h++) { const y = r + s * h; if (y < 0 || y >= m || c - h < 0 || c + h >= n) break; let ok = true; for (let x = c - h; x <= c + h; x++) if (!G[y][x]) { ok = false; break; } if (!ok) break; if (h) z++; } if (z !== tot) throw new Error("growing every pyramid disagrees"); }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), S = small ? { H: G.map(() => null), tot: 0 } : {}, f = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, ",");
+    push(0, ["Đếm kim tự tháp trên đất", "Count the pyramids"], ["Ô xanh là đất tốt. Một tháp có đỉnh một ô, <b>mỗi hàng dưới rộng thêm hai ô</b>, toàn đất tốt, cao ít nhất 2. Đếm cả tháp <b>chổng ngược</b>.", "Blue cells are fertile. A pyramid starts at one cell and <b>widens by two in each row below</b>, all fertile, at least 2 tall. <b>Upside-down</b> ones count too."], S);
+    push(1, ["Dựng thử từng tháp?", "Grow every pyramid?"], ["Mỗi đỉnh có nhiều chiều cao, mỗi tháp có nhiều ô. Đất rộng tới 100\u00a0000 ô thì <b>đếm lại mãi các ô cũ</b>.", "Each top has many heights and each pyramid many cells. With 100,000 cells you would <b>recheck the same ones again and again</b>."], S);
+    push(2, ["Mỗi ô nhớ tháp cao nhất", "Each cell remembers its tallest"], ["Tháp cao h có đỉnh ở đây khi <b>ba ô ngay dưới</b> đều là đỉnh của tháp cao h − 1. Vậy chỉ cần <b>số nhỏ nhất trong ba ô, cộng 1</b>.", "A pyramid of height h stands here when the <b>three cells below</b> each crown one of height h − 1. So take <b>the smallest of the three, plus 1</b>."], { ...S, lines: [3] });
+    if (small) log.forEach((l) => { const v = l.H[l.r], b = l.best; push(2, l.dir ? [`Tháp ngược: hàng ${l.r + 1}`, `Upside down: row ${l.r + 1}`] : [`Hàng ${l.r + 1}`, `Row ${l.r + 1}`], !l.k ? [`Hàng ${l.dir ? "đầu, giờ đọc từ trên xuống" : "đáy"}: ô tốt nào cũng <b>cao 1</b>, chưa thành tháp.`, `${l.dir ? "The first row, now reading downwards" : "The bottom row"}: every fertile cell has <b>height 1</b>, not a pyramid yet.`] : b ? [`Ô viền đậm cao ${b[2]}, nên là đỉnh của <b>${b[2] - 1} tháp</b>. Cả hàng thêm ${l.add} tháp.`, `The outlined cell has height ${b[2]}, so it crowns <b>${b[2] - 1} ${b[2] === 2 ? "pyramid" : "pyramids"}</b>. The row adds ${l.add}.`] : ["Không ô nào cao quá 1: <b>không có tháp</b> ở hàng này.", "No cell is taller than 1: <b>no pyramid</b> in this row."], { H: l.H, r: l.r, dir: l.dir, best: b, tot: l.o + l.add, calc: l.add ? [{ t: [`tổng: ${l.o} → ${l.o + l.add}`, `total: ${l.o} → ${l.o + l.add}`], c: "g2" }] : undefined, lines: !l.k ? (l.dir ? [5, 2] : [0, 2]) : b ? [3, 4] : [1, 3] }); });
+    else push(2, ["Hai lượt", "Two sweeps"], ["Đi từ dưới lên cho tháp thường, rồi <b>từ trên xuống</b> cho tháp ngược.", "Sweep upwards for normal pyramids, then <b>downwards</b> for the inverse ones."], { lines: [0, 3, 4, 5] });
+    const F = small ? { H: G.map(() => null), tot, end: true } : {}, a = small ? log.filter((l) => !l.dir).reduce((s, l) => s + l.add, 0) : 0; push(3, [`Kết quả: ${f(tot)} tháp`, `Result: ${e(tot)} ${tot === 1 ? "pyramid" : "pyramids"}`], small ? [`Có <b>${a} tháp thường</b> và <b>${tot - a} tháp ngược</b>.`, `<b>${a} upright</b> and <b>${tot - a} upside down</b>.`] : ["Cộng cả <b>tháp thường và tháp ngược</b>.", "That is <b>upright and inverse</b> together."], { ...F, calc: small && a && tot - a ? [{ t: `${a} + ${tot - a} = ${tot}`, c: "g2" }] : undefined, lines: [4] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi ô nhìn <b>ba ô</b>, làm hai lượt: tỉ lệ với diện tích đất.", "Each cell looks at <b>three others</b>, twice over: proportional to the area."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Đếm hình lồng nhau? Tính <b>hình to nhất</b> tại mỗi ô, các hình nhỏ hơn <b>tự có trong đó</b>.", "Counting nested shapes? Find the <b>largest</b> at each cell; the smaller ones <b>come with it</b>."], F);
+    return { answer: tot, steps, G, m, n, small };
+  },
+
+  draw(st, g, { G, m, n, small }) {
+    const { W } = g, side = W > 640; if (!small) { g.text("big", W / 2, 60, [`đất ${m} × ${n} ô`, `a land of ${m} × ${n} cells`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const u = Math.min(side ? 50 : 46, (W - 8) / n), x0 = W / 2 - (n * u) / 2, in3 = (r, c) => { if (!st.best) return false; const [a, b, h] = st.best, d = st.dir ? a - r : r - a; return d >= 0 && d < h && Math.abs(c - b) <= d; }; G.forEach((R, r) => R.forEach((v, c) => { const h = st.H[r]?.[c], top = st.best && st.best[0] === r && st.best[1] === c, tri = in3(r, c); g.box(`c${r}-${c}`, x0 + (c + 0.5) * u, 8 + (r + 0.5) * u, u - 5, u - 5, { t: h == null || !v ? "" : String(h), size: 18, bold: true, c: !v ? "line" : tri ? "g2" : "g0", fill: v ? "tint" : "none", dash: !v, on: top, dim: st.r != null && h == null, r: 6 }); }));
+    const y = 8 + m * u + 22; g.text("t", W / 2, y, st.end || st.tot ? [`tổng: ${st.tot} tháp`, `total: ${st.tot} ${st.tot === 1 ? "pyramid" : "pyramids"}`] : ["ô xanh: đất tốt; ô nét đứt: đất cằn", "blue: fertile; dashed: barren"], { size: 15, bold: !!(st.end || st.tot), c: st.end ? "g2" : "ink" }); g.text("cap", W / 2, y + 23, st.r != null ? ["số trong ô: chiều cao tháp lớn nhất có đỉnh ở đó", "number: height of the tallest pyramid it crowns"] : "", { size: 14 }); g.text("floor", 0, y + 38, "");
+  },
+};
