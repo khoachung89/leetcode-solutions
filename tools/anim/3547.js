@@ -1,0 +1,53 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3547, Maximum Sum of Edge Values in a Graph. With at most two neighbours each, the graph is a path or a cycle; put the largest value in the middle and place the rest alternately on both sides. Viewers play, pause, step or scrub, switch language, change speed and try random graphs. It reads like a greedy placement visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [7, [[3, 6], [2, 0], [4, 5], [0, 5], [1, 4], [6, 1]]] },
+    ring: { name: ["Vòng tròn 6 đỉnh", "A cycle of 6"], input: [6, [[0, 3], [4, 5], [2, 0], [1, 3], [2, 4], [1, 5]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [4, [[0, 1], [1, 2], [2, 3]]] },
+  },
+  random() {
+    const n = 5 + Math.floor(Math.random() * 3), p = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } const E = p.slice(1).map((v, i) => (Math.random() < .5 ? [p[i], v] : [v, p[i]])); if (Math.random() < .5) E.push([p[n - 1], p[0]]); return [n, E.sort(() => Math.random() - .5)];
+  },
+  code: [
+    ["# mỗi đỉnh có nhiều nhất 2 hàng xóm:", "# every node has at most 2 neighbours:"],
+    ["# n-1 cạnh là đường thẳng, n cạnh là vòng tròn", "# n-1 edges make a path, n edges a cycle"],
+    ["order = [n]                 # số lớn nhất ở giữa", "order = [n]                 # largest in the middle"],
+    "for v in n-1, n-2, ..., 1:",
+    ["    đặt v vào đầu phải, rồi đầu trái, luân phiên", "    put v at the right end, then the left, in turns"],
+    ["score = tổng order[i] * order[i+1]", "score = sum of order[i] * order[i+1]"],
+    ["if len(edges) == n: score += hai đầu nhân nhau", "if len(edges) == n: score += product of both ends"],
+  ],
+
+  record([n, edges]) {
+    const steps = [], num = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "."), numE = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","), push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); };
+    const ring = edges.length === n && n > 2, L = [], R = []; for (let v = n - 1; v > 0; v--) ((n - 1 - v) % 2 === 0 ? R : L).push(v); const order = [...L].reverse().concat([n], R), tot = (o) => { let s = 0; for (let i = 0; i + 1 < n; i++) s += o[i] * o[i + 1]; return ring ? s + o[0] * o[n - 1] : s; }, answer = tot(order);
+    if (n <= 7) { let m = 0; const go = (o, k) => { if (k === n) { m = Math.max(m, tot(o)); return; } for (let i = k; i < n; i++) { [o[k], o[i]] = [o[i], o[k]]; go(o, k + 1); [o[k], o[i]] = [o[i], o[k]]; } }; go([...Array(n)].map((_, i) => i + 1), 0); if (m !== answer) throw new Error("placing from the middle differs from trying every order"); }
+    const adj = Array.from({ length: n }, () => []); edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); }); const s0 = ring ? 0 : Math.max(0, adj.findIndex((a) => a.length < 2)), seq = [s0]; for (let p = -1, u = s0; seq.length < n;) { const v = adj[u].find((x) => x !== p && !seq.includes(x)); if (v === undefined) break; p = u; u = v; seq.push(v); }
+    const pic = n >= 2 && n <= 8, inc = [...Array(n)].map((_, i) => i + 1), lazy = tot(inc), bad = lazy !== answer, shape = ring ? ["vòng tròn", "cycle"] : ["đường thẳng", "path"], list = (o) => { const a = []; for (let i = 0; i + 1 < n; i++) a.push(`${o[i]}×${o[i + 1]}`); if (ring) a.push(`${o[n - 1]}×${o[0]}`); return a.join(" + "); };
+
+    push(0, ["Gán số cho các đỉnh", "Give numbers to the nodes"], [`Đồ thị có <b>${num(n)}</b> đỉnh, mỗi đỉnh có nhiều nhất <b>hai</b> hàng xóm. Gán các số 1 tới ${num(n)}, mỗi số một lần.`, `The graph has <b>${numE(n)}</b> node${n === 1 ? "" : "s"}, each with at most <b>two</b> neighbours. Assign the numbers 1 to ${numE(n)}, each once.`], { raw: true });
+    push(0, ["Tổng các tích trên cạnh", "Add the products on the edges"], [`Mỗi cạnh được giá trị bằng <b>tích hai số</b> ở hai đầu. Tổng lớn nhất ở đây: <b>${num(answer)}</b>.`, `Each edge is worth the <b>product of the two numbers</b> at its ends. The largest total here: <b>${numE(answer)}</b>.`], { raw: true, o: order });
+    push(1, ["Xếp 1, 2, 3… dọc theo đường?", "Place 1, 2, 3… along the way?"], bad ? [`Được <b>${num(lazy)}</b>, kém đáp án <b>${num(answer)}</b>. Số lớn nhất nằm ${ring ? "cạnh số 1" : "ở đầu mút, chỉ được tính một lần"}, thật phí.`, `That gives <b>${numE(lazy)}</b>, below the answer <b>${numE(answer)}</b>. The largest number sits ${ring ? "next to the 1" : "at an end and counts only once"}, which is a waste.`] : ["Với ít đỉnh thế này thì xếp kiểu nào cũng như nhau. Nhiều đỉnh hơn thì cách này <b>phí số lớn</b>.", "With so few nodes every order is the same. With more nodes this <b>wastes the large numbers</b>."], { o: inc, bad });
+    push(1, ["Thử mọi cách gán?", "Try every assignment?"], ["Chỉ 20 đỉnh đã có 20! ≈ <b>2,4 tỉ tỉ</b> cách. Đề cho tới 50.000 đỉnh.", "Just 20 nodes have 20! ≈ <b>2.4 billion billion</b> ways. The limit is 50,000 nodes."], { raw: true });
+    push(2, ["Gỡ đồ thị ra", "Untangle the graph"], [`Liên thông và mỗi đỉnh có nhiều nhất hai hàng xóm thì chỉ có thể là <b>một đường thẳng</b> (n − 1 cạnh) hoặc <b>một vòng tròn</b> (n cạnh). Ở đây có ${num(edges.length)} cạnh: ${shape[0]}.`, `Connected, with at most two neighbours each, it can only be <b>one path</b> (n − 1 edges) or <b>one cycle</b> (n edges). Here there ${edges.length === 1 ? "is 1 edge" : `are ${numE(edges.length)} edges`}: a ${shape[1]}.`], { lines: [0, 1] });
+    push(2, ["Số lớn đứng cạnh số lớn", "Large next to large"], ["Tích lớn khi hai số cùng lớn. Đặt số lớn nhất ở giữa, hai số kế tiếp ở hai bên, rồi cứ thế tỏa ra. Số nhỏ bị đẩy ra xa nhất.", "Products are large when both numbers are. Put the largest in the middle, the next two on its sides, and keep spreading out. The small ones end up farthest away."], { lines: [2, 3, 4] });
+    if (pic) for (let v = n; v >= 1; v--) { const o = order.map((x) => (x >= v ? x : 0)), i = order.indexOf(v), nb = [i ? order[i - 1] : ring ? order[n - 1] : 0, i < n - 1 ? order[i + 1] : ring ? order[0] : 0].filter((x) => x > v), add = nb.reduce((a, x) => a + x * v, 0), l = i < order.indexOf(n); let s = 0; order.forEach((x, k) => { const y = k + 1 < n ? order[k + 1] : ring ? order[0] : 0; if (x >= v && y >= v) s += x * y; }); push(2, v === n ? [`Đặt ${v} ở giữa`, `Put ${v} in the middle`] : [`Đặt ${v} ở bên ${l ? "trái" : "phải"}`, `Put ${v} on the ${l ? "left" : "right"}`], v === n ? ["Số lớn nhất cần <b>hai hàng xóm lớn</b>, nên đặt nó trước.", "The largest number wants <b>two large neighbours</b>, so place it first."] : [`Cạnh ${nb.join(" và ")}: thêm ${nb.map((x) => `${x} × ${v}`).join(" + ")} = <b>${add}</b>. Tổng tới giờ <b>${s}</b>.`, `Next to ${nb.join(" and ")}: add ${nb.map((x) => `${x} × ${v}`).join(" + ")} = <b>${add}</b>. Total so far <b>${s}</b>.`], { o, v, s, lines: v === n ? [2] : v === 1 && ring ? [3, 4, 5, 6] : [3, 4, 5] }); } else push(2, ["Đặt lần lượt từ lớn tới nhỏ", "Place from large to small"], [`Đặt ${num(n)} ở giữa, rồi luân phiên hai bên.`, `Put ${numE(n)} in the middle, then alternate sides.`], { lines: [2, 3, 4] });
+    const end = { o: order, s: answer, final: true }; push(3, ["Đáp án", "Answer"], pic ? [`${list(order)} = <b>${answer}</b>.`, `${list(order)} = <b>${answer}</b>.`] : [`Tổng lớn nhất: <b>${num(answer)}</b>.`, `The largest total: <b>${numE(answer)}</b>.`], { ...end, lines: ring ? [5, 6] : [5] });
+    push(3, ["Chi phí", "Cost"], ["Đặt mỗi số một lần rồi cộng một lượt: <b>O(n)</b>. Tổng có thể tới 40 nghìn tỉ, cần số nguyên 64 bit.", "Place each number once and add in one pass: <b>O(n)</b>. The total can reach 40 trillion, so use 64-bit integers."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Đọc kỹ giới hạn: <b>nhiều nhất hai hàng xóm</b> biến một đồ thị rối thành đường thẳng hoặc vòng tròn, và bài toán chỉ còn là xếp số.", "Read the limits closely: <b>at most two neighbours</b> turns a tangled graph into a path or a cycle, and what is left is just ordering numbers."], end);
+    return { n, edges, ring, seq, pic, answer, steps };
+  },
+
+  draw(st, g, { n, edges, ring, seq, pic }) {
+    const { W } = g; if (!pic) { g.text("big", W / 2, 60, [`${n} đỉnh`, `${n} node${n === 1 ? "" : "s"}`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const side = W >= 640, R = 19, cy = 134, F = 324, rr = Math.min(100, W / 2 - 46), at = Array(n), ot = Array(n), ang = (i) => -Math.PI / 2 + 2 * Math.PI * i / n, sp = Math.min(82, (W - 46) / Math.max(1, n - 1));
+    for (let v = 0; v < n; v++) { const i = seq.indexOf(v); if (st.raw) { const t = ang(v); at[v] = [W / 2 + rr * Math.cos(t), cy + rr * .9 * Math.sin(t)]; ot[v] = [Math.cos(t), Math.sin(t)]; } else if (ring) { const t = ang(i - Math.floor((n - 1) / 2)); at[v] = [W / 2 + rr * Math.cos(t), cy + rr * .9 * Math.sin(t)]; ot[v] = [Math.cos(t), Math.sin(t)]; } else { at[v] = [W / 2 + (i - (n - 1) / 2) * sp, cy + (n > 4 ? (i % 2 ? 26 : -26) : 0)]; ot[v] = [0, n > 4 && i % 2 ? 1 : -1]; } }
+    const val = (v) => (st.o ? st.o[seq.indexOf(v)] : 0);
+    edges.forEach(([a, b], k) => { const [x1, y1] = at[a], [x2, y2] = at[b], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, p = val(a) * val(b), hot = p && st.v && (val(a) === st.v || val(b) === st.v), id = Math.min(a, b) + "_" + Math.max(a, b); g.line("e" + id, x1 + ux * R, y1 + uy * R, x2 - ux * R, y2 - uy * R, { c: hot ? "g1" : p && !st.raw ? (st.bad ? "red" : "g2") : "soft", w: hot ? 5 : p && !st.raw ? 3.5 : 2, layer: 0 });
+      if (p && !st.raw) { let mx = (x1 + x2) / 2, my = (y1 + y2) / 2; if (ring) { mx += (W / 2 - mx) * .3; my += (cy - my) * .3; } else my = cy + (n > 4 ? 74 : 40); g.text("p" + id, mx, my, p, { size: 14.5, bold: true, c: hot ? "g1" : "ink" }); } });
+    for (let v = 0; v < n; v++) { const [x, y] = at[v], w = val(v), now = w && w === st.v; g.box("n" + v, x, y, 2 * R, 2 * R, { t: w || "", size: 18, bold: true, r: R, c: !w ? "ink" : now ? "g1" : st.bad ? "red" : "g2", fill: !w ? "pane" : now || st.final ? "solid" : "tint", layer: 1 }); g.text("i" + v, x + ot[v][0] * (R + 11), y + ot[v][1] * (R + 11), v, { size: 12.5, c: "soft" }); }
+    g.text("cap", W / 2, 276, st.raw && !st.o ? ["số nhỏ: tên đỉnh", "small number: the node's name"] : st.raw ? ["số trong đỉnh: số được gán", "in the nodes: assigned numbers"] : ["trong đỉnh: số được gán · bên cạnh: tên đỉnh", "in the node: its number · beside it: its name"], { size: side ? 14 : 12.5, c: "soft" });
+    if (st.s !== undefined) g.text("s", W / 2, 304, [`tổng: ${st.s}`, `total: ${st.s}`], { size: 19, bold: true, c: "g2" });
+    g.text("floor", 0, F, "");
+  },
+};
