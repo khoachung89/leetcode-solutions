@@ -1,6 +1,6 @@
 # 805. Split Array With Same Average
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Meet in the Middle, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/split-array-with-same-average/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Meet in the Middle, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/split-array-with-same-average/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
