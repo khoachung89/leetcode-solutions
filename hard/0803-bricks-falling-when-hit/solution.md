@@ -1,6 +1,6 @@
 # 803. Bricks Falling When Hit
 
-**Difficulty:** Hard · **Tags:** Array, Union-Find, Matrix · [Problem on LeetCode](https://leetcode.com/problems/bricks-falling-when-hit/)
+**Difficulty:** Hard · **Tags:** Array, Union-Find, Matrix · [Problem on LeetCode](https://leetcode.com/problems/bricks-falling-when-hit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
