@@ -1,0 +1,48 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1377, Frog Position After T Seconds. The chance of standing on each vertex is split evenly among its children, second by second. Viewers play, pause, step or scrub, switch language, change speed and try random trees. It reads like a tree and probability visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [8, [[1, 2], [1, 3], [2, 4], [2, 5], [2, 6], [3, 7], [5, 8]], 2, 5] },
+    early: { name: ["Tới sớm rồi đứng yên", "Early, then stays"], input: [7, [[1, 2], [1, 3], [1, 4], [2, 5], [2, 6], [3, 7]], 3, 4] },
+    leave: { name: ["Tới sớm rồi phải đi", "Early, must leave"], input: [6, [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6]], 2, 2] },
+  },
+  random() { const n = 5 + Math.floor(Math.random() * 4), e = [], d = [0, 0]; for (let i = 2; i <= n; i++) { let p; do p = 1 + Math.floor(Math.random() * (i - 1)); while (d[p] > 2); d[i] = d[p] + 1; e.push(Math.random() < 0.5 ? [p, i] : [i, p]); } const target = 2 + Math.floor(Math.random() * (n - 1)); return [n, e, Math.max(1, d[target] - 1 + Math.floor(Math.random() * 3)), target]; },
+  code: [
+    "prob[1] = 1;  depth[1] = 0;  queue = [1]",
+    "while queue:",
+    ["    u = queue.popleft();  kids = các nút kề chưa thăm", "    u = queue.popleft();  kids = unvisited neighbours"],
+    "    for v in kids:",
+    "        depth[v] = depth[u] + 1",
+    "        prob[v] = prob[u] / len(kids)",
+    ["if depth[target] > t: return 0            # chưa kịp tới", "if depth[target] > t: return 0            # too late"],
+    ["if depth[target] < t and target có con: return 0   # đã nhảy đi", "if depth[target] < t and target has kids: return 0   # moved on"],
+    "return prob[target]",
+  ],
+
+  record([n, edges, t, target]) {
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), adj = Array.from({ length: n + 1 }, () => []); edges.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); });
+    const dep = Array(n + 1).fill(-1), par = Array(n + 1).fill(0), kids = Array.from({ length: n + 1 }, () => []), den = Array(n + 1).fill(1), prob = Array(n + 1).fill(0), q = [1]; dep[1] = 0; prob[1] = 1; for (const u of q) { kids[u] = adj[u].filter((v) => dep[v] < 0).sort((a, b) => a - b); for (const v of kids[u]) { dep[v] = dep[u] + 1; par[v] = u; prob[v] = prob[u] / kids[u].length; den[v] = den[u] * kids[u].length; q.push(v); } }
+    const d = dep[target], leaf = !kids[target].length, ans = d > t || (d < t && !leaf) ? 0 : prob[target], fr = (k) => (k === 1 ? "1" : `1/${k}`), deepest = Math.max(...dep), here = (s) => new Set([...Array(n).keys()].map((i) => i + 1).filter((v) => dep[v] === s || (dep[v] < s && !kids[v].length)));
+    { let c = Array(n + 1).fill(0); c[1] = 1; for (let s = 0; s < Math.min(t, n + 1); s++) { const z = Array(n + 1).fill(0); for (let v = 1; v <= n; v++) if (c[v]) { if (kids[v].length) kids[v].forEach((k) => (z[k] += c[v] / kids[v].length)); else z[v] += c[v]; } c = z; } if (Math.abs(c[target] - ans) > 1e-9) throw new Error(`moving second by second gives ${c[target]}, not ${ans}`); }
+    const path = [target]; while (path[0] !== 1) path.unshift(par[path[0]]);
+
+    push(0, ["Chú ếch trên cây", "A frog on a tree"], [`Ếch đứng ở nút 1. Mỗi giây nó nhảy ngẫu nhiên sang <b>một nút kề chưa tới</b>, hết chỗ thì đứng yên. Sau <b>${t} giây</b>, khả năng nó ở nút <b>${target}</b> là bao nhiêu?`, `A frog starts on node 1. Each second it jumps at random to <b>a neighbour not visited yet</b>, or stays when there is none. After <b>${t} ${t === 1 ? "second" : "seconds"}</b>, how likely is it on node <b>${target}</b>?`], {});
+    push(1, ["Tới được là đủ?", "Is getting there enough?"], ["Tính khả năng <b>đi tới</b> nút đó thôi là chưa đủ. Tới sớm mà <b>còn chỗ nhảy</b> thì ếch đi mất, còn <b>chưa kịp tới</b> thì cũng bằng 0.", "The chance of <b>getting to</b> the node is not enough. If the frog is early and <b>can still jump</b>, it leaves. If <b>time runs out</b> first, the chance is 0."], {});
+    push(2, ["Ếch chỉ đi xuống", "The frog only goes down"], ["Treo cây lên từ nút 1. Nút cha đã tới rồi nên ếch <b>chỉ nhảy xuống con</b>, và chỉ có <b>một đường</b> tới mỗi nút.", "Hang the tree from node 1. The parent is already visited, so the frog <b>only jumps to a child</b>, and each node has <b>one way</b> in."], { sec: 0, lines: [0] });
+    const last = Math.min(t, deepest, 6); if (n <= 12) for (let s = 1; s <= last; s++) { const sp = [...here(s - 1)].filter((v) => kids[v].length), stay = [...here(s - 1)].filter((v) => !kids[v].length), a = sp.slice(0, 2); push(2, [`Giây ${s}`, `Second ${s}`], [`${a.map((v) => (kids[v].length === 1 ? `Nút ${v} có một con, chuyển hết <b>${fr(den[v])}</b>` : `Nút ${v} có ${kids[v].length} con, mỗi con nhận <b>${fr(den[kids[v][0]])}</b>`)).join(". ")}.${stay.length ? ` Ếch ở nút ${stay.join(", ")} thì <b>đứng yên</b>.` : ""}`, `${a.map((v) => (kids[v].length === 1 ? `Node ${v} has one child, which gets all of its <b>${fr(den[v])}</b>` : `Node ${v} has ${kids[v].length} children, each getting <b>${fr(den[kids[v][0]])}</b>`)).join(". ")}.${stay.length ? ` A frog on node ${stay.join(", ")} <b>stays put</b>.` : ""}`], { sec: s, from: sp, calc: a.filter((v) => kids[v].length > 1).map((v) => ({ t: `${fr(den[v])} ÷ ${kids[v].length} = ${fr(den[kids[v][0]])}`, c: "g1" })), lines: [1, 2, 3, 4, 5] }); }
+    else push(2, ["Chia dần xuống các con", "Split down to the children"], ["Mỗi nút chia đều phần của mình cho các con, cứ thế tới hết cây.", "Each node splits its share evenly among its children, all the way down."], { lines: [1, 2, 3, 4, 5] });
+    const S = Math.min(t, 1e9), E = { sec: S, end: true, path };
+    push(2, ["So độ sâu với thời gian", "Compare depth and time"], d > t ? [`Nút ${target} ở độ sâu ${d}, mà chỉ có ${t} giây: <b>chưa kịp tới</b>.`, `Node ${target} is ${d} deep but there ${t === 1 ? "is" : "are"} only ${t} ${t === 1 ? "second" : "seconds"}: <b>too late</b>.`] : d === t ? [`Nút ${target} ở độ sâu ${d}, đúng bằng ${t} giây: ếch <b>vừa tới</b> lúc hết giờ.`, `Node ${target} is ${d} deep, the same as ${t} ${t === 1 ? "second" : "seconds"}: the frog <b>arrives just in time</b>.`] : leaf ? [`Ếch tới nút ${target} sau ${d} giây và <b>hết chỗ nhảy</b>, nên đứng yên tới cuối.`, `The frog reaches node ${target} after ${d} ${d === 1 ? "second" : "seconds"} and has <b>nowhere to go</b>, so it stays.`] : [`Ếch tới nút ${target} sau ${d} giây nhưng <b>còn con để nhảy</b>, nên đã rời đi.`, `The frog reaches node ${target} after ${d} ${d === 1 ? "second" : "seconds"} but <b>can still jump</b>, so it has left.`], { ...E, lines: d > t ? [6] : d < t && !leaf ? [6, 7] : [6, 7, 8] });
+    const A = ans ? fr(den[target]) : "0"; push(3, [`Kết quả: ${A}`, `Result: ${A}`], ans ? (den[target] === 1 ? ["Ếch <b>chắc chắn</b> ở đó.", "The frog is <b>surely</b> there."] : [`Trên đường tới nút ${target}, chia lần lượt cho số con: còn <b>${A}</b>, khoảng ${ans.toFixed(3).replace(".", ",")}.`, `Along the way to node ${target}, divide by the number of children: <b>${A}</b>, about ${ans.toFixed(3)}.`]) : [`Lúc hết giờ ếch <b>không thể</b> ở nút ${target}.`, `When time is up the frog <b>cannot</b> be on node ${target}.`], { ...E, lines: d > t ? [6] : ans ? [8] : [7] });
+    push(3, ["Chi phí", "Cost"], ["Đi qua mỗi nút một lần: <b>n bước</b>, dù số giây có lớn đến đâu.", "Every node is visited once: <b>n steps</b>, however many seconds there are."], E);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Cây có <b>gốc cố định</b> thì mỗi nút chỉ có một đường vào: khả năng tới đó là <b>tích các lần chia</b> dọc đường.", "On a tree with <b>a fixed root</b> each node has one way in, so its chance is <b>the product of the splits</b> on the way."], E);
+    return { answer: ans, steps, n, target, dep, par, kids, fr, den, here };
+  },
+
+  draw(st, g, { n, target, dep, par, kids, fr, den, here }) {
+    const { W } = g, side = W > 640, xs = Array(n + 1); let c = 0; const lay = (v) => { if (!kids[v].length) xs[v] = c++; else { kids[v].forEach(lay); xs[v] = (xs[kids[v][0]] + xs[kids[v].at(-1)]) / 2; } }; if (n > 40) { g.text("big", W / 2, 60, [`cây ${n} nút`, `a tree of ${n} nodes`], { size: 16 }); g.text("floor", 0, 200, ""); return; } lay(1);
+    const u = Math.min(side ? 100 : 74, (W - 40) / Math.max(1, c - 1)), X = (v) => W / 2 + (xs[v] - (c - 1) / 2) * u, H = 74, Y = (v) => 22 + dep[v] * H, on = st.sec === undefined ? null : here(st.sec), pt = new Set(st.path || []);
+    for (let v = 2; v <= n; v++) { const hot = st.from?.includes(par[v]), w = pt.has(v); g.line("e" + v, X(par[v]), Y(par[v]) + (on?.has(par[v]) ? 37 : 16), X(v), Y(v) - 17, { c: hot ? "g1" : w ? "g2" : "line", w: hot || w ? 3.5 : 2, arrow: !!hot, layer: 0 }); }
+    for (let v = 1; v <= n; v++) { const h = on?.has(v), tg = v === target, gone = on && !h && dep[v] < st.sec; g.box("n" + v, X(v), Y(v), 34, 32, { t: String(v), size: 17, bold: true, c: tg ? "g2" : h ? "g1" : "soft", fill: h ? "tint" : "pane", on: h || tg, dash: tg && !h, dim: !!gone && !tg, r: 16 }); if (h) g.text("p" + v, X(v), Y(v) + 27, fr(den[v]), { size: 15, bold: true, c: tg ? "g2" : "g1" }); }
+    const foot = 22 + Math.max(...dep) * H + 56; if (st.sec !== undefined) g.text("sec", W / 2, foot, [`sau ${st.sec} giây, số dưới nút là khả năng ếch ở đó`, `after ${st.sec} ${st.sec === 1 ? "second" : "seconds"}; numbers are the chances`], { size: 14 }); else g.text("sec", W / 2, foot, [`nút ${target} là đích`, `node ${target} is the target`], { size: 14, c: "g2" }); g.text("floor", 0, foot + 14, "");
+  },
+};
