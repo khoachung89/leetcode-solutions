@@ -1,6 +1,6 @@
 # 810. Chalkboard XOR Game
 
-**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation, Brainteaser, Game Theory, Zero-Sum Game, Impartial Game · [Problem on LeetCode](https://leetcode.com/problems/chalkboard-xor-game/)
+**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation, Brainteaser, Game Theory, Zero-Sum Game, Impartial Game · [Problem on LeetCode](https://leetcode.com/problems/chalkboard-xor-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
