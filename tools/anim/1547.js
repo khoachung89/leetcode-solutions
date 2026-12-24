@@ -1,0 +1,44 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1547, Minimum Cost to Cut a Stick. Every piece between two marks gets its cheapest order of cuts, from short pieces to the whole stick. Viewers play, pause, step or scrub, switch language, change speed and try random sticks. It reads like an interval dynamic programming visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [19, [14, 1, 5, 9]] },
+    lc: { name: ["Gậy dài 7", "A stick of 7"], input: [7, [1, 3, 4, 5]] },
+    three: { name: ["Ba nhát cắt", "Three cuts"], input: [100, [50, 25, 75]] },
+  },
+  random() { const n = 12 + Math.floor(Math.random() * 9), c = new Set(); while (c.size < 4) { const x = 1 + Math.floor(Math.random() * (n - 1)); if (![...c].some((y) => Math.abs(x - y) < 2)) c.add(x); } return [n, [...c]]; },
+  code: [
+    ["p = [0] + các vết cắt đã xếp + [n]", "p = [0] + sorted cuts + [n]"],
+    ["dp[i][i+1] = 0     # không còn vết nào ở giữa", "dp[i][i+1] = 0     # no mark in between"],
+    ["for khúc ngắn trước, khúc dài sau:", "for short pieces first, long ones later:"],
+    ["    for k in các vết giữa i và j:   # cắt k đầu tiên", "    for k in marks between i and j:   # cut k first"],
+    "        dp[i][j] = min(dp[i][k] + dp[k][j])",
+    "    dp[i][j] += p[j] - p[i]",
+    ["return dp[0][cuối]", "return dp[0][last]"],
+  ],
+
+  record([n, cuts]) {
+    const p = [0, ...cuts.slice().sort((a, b) => a - b), n], m = p.length, small = m <= 6 && n <= 1000, steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), dp = Array.from({ length: m }, () => Array(m).fill(0)), K = Array.from({ length: m }, () => Array(m).fill(0)), ord = []; for (let q = 2; q < m; q++) for (let i = 0; i + q < m; i++) { const j = i + q; let b = Infinity; for (let k = i + 1; k < j; k++) if (dp[i][k] + dp[k][j] < b) { b = dp[i][k] + dp[k][j]; K[i][j] = k; } dp[i][j] = b + p[j] - p[i]; ord.push([i, j]); } const ans = dp[0][m - 1];
+    const cost = (o) => { const at = new Set([0, n]); let t = 0; for (const c of o) { let l = 0, r = n; for (const x of at) { if (x < c && x > l) l = x; if (x > c && x < r) r = x; } t += r - l; at.add(c); } return t; }; if (cuts.length <= 6) { let z = Infinity; const go = (l, rest) => { if (!rest.length) { z = Math.min(z, cost(l)); return; } rest.forEach((x, i) => go([...l, x], rest.filter((_, q) => q !== i))); }; go([], cuts); if (z !== ans) throw new Error(`trying every order gives ${z}, not ${ans}`); }
+    const lr = cost(p.slice(1, -1)), tree = [], walk = (i, j, d) => { if (j - i < 2) return; const k = K[i][j]; tree.push({ i, j, k, d }); walk(i, k, d + 1); walk(k, j, d + 1); }; if (small) walk(0, m - 1, 0); const len = (i, j) => p[j] - p[i];
+
+    push(0, ["Cắt gậy theo thứ tự nào?", "In which order to cut?"], [`Gậy dài ${n}, phải cắt ở ${cuts.length === 1 ? "một vết" : `cả ${cuts.length} vết`}. Mỗi nhát tốn đúng bằng <b>độ dài khúc đang cắt</b>. Chọn thứ tự nào để <b>tổng chi phí nhỏ nhất</b>?`, `The stick is ${n} long, with ${cuts.length === 1 ? "one mark" : `${cuts.length} marks`} to cut. Each cut costs <b>the length of the piece being cut</b>. Which order gives <b>the smallest total</b>?`], {});
+    push(1, ["Cắt từ trái sang phải?", "Cut from left to right?"], lr > ans ? [`Cắt lần lượt từ trái tốn <b>${lr}</b>, chưa phải rẻ nhất: khúc bên phải dài cứ <b>bị tính lại nhiều lần</b>.`, `Left to right costs <b>${lr}</b>, not the cheapest: the long right part is <b>paid for again and again</b>.`] : ["Lần này cắt từ trái cũng rẻ nhất, nhưng thường thì khúc dài bên phải <b>bị tính lại nhiều lần</b>.", "Here it happens to be cheapest, but usually the long right part is <b>paid for again and again</b>."], {});
+    push(2, ["Hỏi nhát cắt đầu tiên", "Ask which cut comes first"], ["Với một khúc, nhát đầu tốn cả độ dài khúc và chia nó thành <b>hai khúc nhỏ độc lập</b>. Biết giá các khúc nhỏ là biết giá khúc lớn.", "The first cut of a piece costs its whole length and leaves <b>two independent smaller pieces</b>. Know the small prices and you know the big one."], small ? { upto: 0, lines: [0, 1] } : { lines: [0, 1] });
+    if (small) ord.forEach(([i, j], q) => { const L = len(i, j), k = K[i][j], one = j - i === 2, a = dp[i][k], b = dp[k][j]; push(2, [`Khúc ${p[i]}–${p[j]}: ${dp[i][j]}`, `Piece ${p[i]}–${p[j]}: ${dp[i][j]}`], one ? [`Chỉ có vết ${p[k]}, nên giá đúng bằng <b>độ dài ${L}</b>.`, `Only the mark at ${p[k]}, so the price is just <b>its length, ${L}</b>.`] : [`Thử từng vết làm nhát đầu: ${Array.from({ length: j - i - 1 }, (_, z) => `${p[i + 1 + z]} thì ${dp[i][i + 1 + z] + dp[i + 1 + z][j]}`).join(", ")}. Cắt <b>${p[k]}</b> trước là rẻ nhất, cộng độ dài ${L}.`, `Try each mark first: ${Array.from({ length: j - i - 1 }, (_, z) => `${p[i + 1 + z]} leaves ${dp[i][i + 1 + z] + dp[i + 1 + z][j]}`).join(", ")}. Cutting <b>${p[k]}</b> first is cheapest; add the length ${L}.`], { upto: q + 1, cur: [i, j, k], calc: one ? [] : [{ t: `${L} + ${a} + ${b} = ${dp[i][j]}`, c: "g2" }], lines: one ? [2, 5] : [2, 3, 4, 5] }); });
+    else push(2, ["Từ khúc ngắn tới khúc dài", "From short pieces to long"], ["Với mỗi khúc, thử mọi vết làm nhát đầu tiên và lấy chỗ rẻ nhất.", "For each piece, try every mark as the first cut and keep the cheapest."], { lines: [2, 3, 4, 5] });
+    const E = small ? { tree: true } : {};
+    push(3, [`Kết quả: ${ans}`, `Result: ${ans}`], small && tree.length > 1 ? [`Tổng độ dài các khúc bị cắt: ${tree.map((t) => len(t.i, t.j)).join(" + ")} = <b>${ans}</b>.`, `Adding the pieces that were cut: ${tree.map((t) => len(t.i, t.j)).join(" + ")} = <b>${ans}</b>.`] : [`Chi phí nhỏ nhất là <b>${ans}</b>.`, `The smallest cost is <b>${ans}</b>.`], { ...E, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Với m vết cắt có khoảng m² khúc, mỗi khúc thử m vết: <b>m³</b>. Độ dài gậy không ảnh hưởng.", "With m marks there are about m² pieces, each trying m cuts: <b>m³</b>. The stick's length does not matter."], E);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Thứ tự thao tác trên một đoạn? Hỏi <b>thao tác đầu tiên (hoặc cuối cùng) là gì</b>, để hai bên tách rời nhau, rồi tính từ đoạn ngắn tới đoạn dài.", "Ordering operations on a range? Ask <b>which one is first (or last)</b> so both sides become independent, then go from short to long."], E);
+    return { answer: ans, steps, p, m, n, dp, ord, tree, small };
+  },
+
+  draw(st, g, { p, m, n, dp, ord, tree, small }) {
+    const { W } = g, side = W > 640; if (!small) { g.text("big", W / 2, 60, [`gậy dài ${n}, ${m - 2} vết`, `length ${n}, ${m - 2} ${m === 3 ? "mark" : "marks"}`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const Z = Math.min(W - 34, 660), X = (v) => W / 2 + (v / n - 0.5) * Z, y = 24, cur = st.cur; const bar = (k, i, j, yy, o) => g.box(k, (X(p[i]) + X(p[j])) / 2, yy, X(p[j]) - X(p[i]) - 3, 26, { r: 4, ...o });
+    bar("st", 0, m - 1, y, { c: "soft", fill: "pane", layer: 0 }); if (cur) { bar("cl", cur[0], cur[2], y, { c: "g0", fill: "tint", layer: 1 }); bar("cr", cur[2], cur[1], y, { c: "g3", fill: "tint", layer: 1 }); } p.forEach((v, i) => { const hot = cur && cur[2] === i, mid = i && i < m - 1; if (mid) g.line("m" + i, X(v), y - 18, X(v), y + 18, { c: hot ? "g1" : "ink", w: hot ? 4 : 2, dash: !hot, layer: 2 }); g.text("p" + i, X(v), y + 32, String(v), { size: 15, bold: true, c: hot ? "g1" : "ink" }); });
+    if (st.tree) { const D = Math.max(...tree.map((t) => t.d)); tree.forEach((t, q) => { const yy = 96 + t.d * 44; bar("t" + q, t.i, t.j, yy, { c: "g2", fill: "tint", t: String(p[t.j] - p[t.i]), size: 16, bold: true, layer: 1 }); g.line("tk" + q, X(p[t.k]), yy + 15, X(p[t.k]), yy + 28, { c: "g1", w: 3 }); }); g.text("tt", W / 2, 96 + D * 44 + 44, ["mỗi hàng: khúc bị cắt, gạch cam là chỗ cắt", "each row: pieces cut, orange shows where"], { size: 14 }); }
+    if (st.upto !== undefined) { const lab = 68, u = Math.min(side ? 66 : 54, (W - lab - 6) / (m - 1)), L = (W - lab - u * (m - 1)) / 2 + lab, y0 = 118, at = (i, j) => [L + (j - 0.5) * u, y0 + i * 34]; g.text("a0", L - 8, y0 - 28, ["từ \\ tới", "from \\ to"], { size: 13, a: "end" }); for (let j = 1; j < m; j++) g.text("a" + j, at(0, j)[0], y0 - 28, String(p[j]), { size: 15, bold: true }); for (let i = 0; i < m - 1; i++) { g.text("b" + i, L - 8, y0 + i * 34, String(p[i]), { size: 15, bold: true, a: "end" }); for (let j = i + 1; j < m; j++) { const q = ord.findIndex((o) => o[0] === i && o[1] === j), kn = j === i + 1 || q < st.upto, hot = cur && cur[0] === i && cur[1] === j, a = cur && cur[0] === i && cur[2] === j, b = cur && cur[2] === i && cur[1] === j, c = hot ? "g2" : a ? "g0" : b ? "g3" : "soft"; g.box(`d${i}-${j}`, ...at(i, j), u - 5, 29, { t: kn ? String(dp[i][j]) : "", size: 16, bold: c !== "soft", c, fill: c === "soft" ? "pane" : "tint", on: hot, r: 5 }); } } }
+    g.text("floor", 0, 278, "");
+  },
+};
