@@ -1,6 +1,6 @@
 # 778. Swim in Rising Water
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Minimax, Heap (Priority Queue), Matrix, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/swim-in-rising-water/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Minimax, Heap (Priority Queue), Matrix, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/swim-in-rising-water/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
