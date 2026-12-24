@@ -261,7 +261,7 @@ def section(folder):
 
 def add_section(body, folder):
     """The page with the section put right after "Bài toán hỏi gì"."""
-    found = re.search(r"^### Cách nghĩ$", body, re.M)
+    found = re.search(r"^### (Giải thích ví dụ|Cách nghĩ)$", body, re.M)
     if not found:
-        raise SystemExit(f"{folder}: the book page has no '### Cách nghĩ' heading")
+        raise SystemExit(f"{folder}: the book page has no '### Giải thích ví dụ' or '### Cách nghĩ' heading")
     return body[:found.start()] + section(folder) + "\n\n" + body[found.start():]

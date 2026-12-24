@@ -363,6 +363,9 @@ to follow without LeetCode and without another page (no bare "like part I"). `to
 `tools/book_examples.py`; do not write that section by hand. It shows the first short cases, so keep the most
 telling ones at the top of `tests.json`.
 
+After it come two hand-written sections: `### Giải thích ví dụ` (why one of those examples, normally the first, gives
+its result; check it again when the first cases of `tests.json` change) and `### Giới hạn` (the input limits).
+
 ## Checks
 
 ```bash
