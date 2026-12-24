@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>887. Super Egg Drop: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 887, Super Egg Drop. A building is split at the floor where an egg is dropped: the floors below if it breaks, the floors above if it survives, and a table of moves by eggs counts how many floors can be settled. Viewers play, pause, step or scrub, switch language, change speed and try random buildings. It reads like a dynamic programming visualizer for the egg drop puzzle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/super-egg-drop/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">887. Super Egg Drop</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 887, Super Egg Drop. A building is split at the floor where an egg is dropped: the floors below if it breaks, the floors above if it survives, and a table of moves by eggs counts how many floors can be settled. Viewers play, pause, step or scrub, switch language, change speed and try random buildings. It reads like a dynamic programming visualizer for the egg drop puzzle.",
+  samples: {
+    main: { name: ["2 trứng, 10 tầng", "2 eggs, 10 floors"], input: [2, 10] },
+    three: { name: ["3 trứng, 14 tầng", "3 eggs, 14 floors"], input: [3, 14] },
+    one: { name: ["Chỉ 1 trứng", "Only 1 egg"], input: [1, 5] },
+  },
+  random() { const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), k = R(1, 3); return [k, k === 1 ? R(2, 6) : R(3, k === 2 ? 15 : 14)]; },
+  code: [
+    "cover = [0] * (k + 1)",
+    "moves = 0",
+    "while cover[k] < n:",
+    "    moves += 1",
+    ["    # j đi từ lớn xuống: cover[j - 1] vẫn là của lượt trước", "    # j goes downwards: cover[j - 1] is still the previous move's"],
+    "    for j in range(k, 0, -1):",
+    ["        # vỡ: j - 1 trứng lo phía dưới; không vỡ: j trứng lo phía trên", "        # broken: j - 1 eggs below; survived: j eggs above"],
+    "        cover[j] = cover[j - 1] + cover[j] + 1",
+    "return moves",
+  ],
+
+  record([k, n]) {
+    const steps = [], small = n <= 20 && k <= 4, pl = (v, w) => `${v} ${w}${v === 1 ? "" : "s"}`, eg = (v) => pl(v, "egg"), fl = (v) => pl(v, "floor"), mv = (v) => pl(v, "drop");
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), solve = [];
+    // cols[m][j]: floors settled with m drops and j eggs, kept for the picture.
+    const cover = new Array(k + 1).fill(0), cols = [[...cover]];
+    let moves = 0;
+    const table = (extra) => ({ table: cols.map((c) => [...c]), ...extra });
+    while (cover[k] < n) {
+      moves++;
+      const old = [...cover];
+      if (small) cols.push(new Array(k + 1).fill(null)), cols[moves][0] = 0;
+      for (let j = k; j > 0; j--) {
+        const below = cover[j - 1], above = cover[j];
+        cover[j] = below + above + 1;
+        if (!small) continue;
+        cols[moves][j] = cover[j];
+        if (moves > 1) solve.push([[`${moves} lượt, ${j} trứng: ${cover[j]} tầng`, `${mv(moves)}, ${eg(j)}: ${fl(cover[j])}`], j === 1 ? [`Chỉ có 1 trứng, vỡ là hết, nên phải thả từ <b>tầng 1</b>. Nếu không vỡ, còn ${moves - 1} lượt lo được ${above} tầng phía trên.`, `With 1 egg a break ends it, so drop from <b>floor 1</b>. If it survives, the remaining ${mv(moves - 1)} ${moves === 2 ? "settles" : "settle"} ${fl(above)} above.`] : [`Thả ở <b>tầng ${below + 1}</b>. Vỡ: ${j - 1} trứng lo ${below} tầng dưới. Không vỡ: ${j} trứng lo ${above} tầng trên. Cả hai đều còn ${moves - 1} lượt.`, `Drop from <b>floor ${below + 1}</b>. Broken: ${eg(j - 1)} for ${fl(below)} below. Survived: ${eg(j)} for ${fl(above)} above. Either way ${mv(moves - 1)} ${moves === 2 ? "is" : "are"} left.`], table({ m: moves, j, below, above, calc: [{ c: "red", t: `${below} + ${above} + 1 = <strong>${cover[j]}</strong>` }], lines: [4, 5, 6, 7] })]);
+      }
+      if (!small) continue;
+      const enough = cover[k] >= n;
+      if (moves === 1) solve.push([["1 lượt: chỉ xét được 1 tầng", "1 drop settles only 1 floor"], [`Thả một lần thì biết được đúng một tầng, dù có bao nhiêu trứng. ${enough ? `Vậy là đủ cho ${n} tầng.` : `1 &lt; ${n}, cần thêm lượt.`}`, `One drop tells us about exactly one floor, however many eggs we have. ${enough ? `That is enough for ${fl(n)}.` : `1 &lt; ${n}, so allow more drops.`}`], table({ m: 1, check: true, lines: [2, 3, 5, 7] })]);
+      else solve.push([enough ? [`${cover[k]} ≥ ${n}: đủ rồi`, `${cover[k]} ≥ ${n}: enough`] : [`${cover[k]} < ${n}: thêm một lượt`, `${cover[k]} < ${n}: one more drop`], enough ? [`${moves} lượt lo được ${cover[k]} tầng, còn ${moves - 1} lượt chỉ được ${old[k]}. Vậy <b>${moves}</b> là số lượt ít nhất.`, `${mv(moves)} settle ${fl(cover[k])}, while ${mv(moves - 1)} ${moves === 2 ? "settles" : "settle"} only ${old[k]}. So <b>${moves}</b> is the fewest.`] : [`Với ${k} trứng, ${moves} lượt mới lo được <b>${cover[k]} tầng</b>, tòa nhà có ${n} tầng.`, `With ${eg(k)}, ${mv(moves)} settle only <b>${fl(cover[k])}</b> and the building has ${n}.`], table({ m: moves, check: true, lines: [2] })]);
+    }
+    if (!small) solve.push([[`Tăng dần tới ${moves} lượt`, `Grow up to ${mv(moves)}`], [`Bảng quá lớn để vẽ. Chạy vòng lặp tới khi ${k} trứng lo được ít nhất ${n} tầng: cần <b>${moves}</b> lượt.`, `The table is too big to draw. Loop until ${eg(k)} settle at least ${fl(n)}: it takes <b>${moves}</b>.`], { lines: [2, 3, 5, 7] }]);
+    const answer = moves;
+
+    // The plan when the egg survives, and the check against the direct table.
+    const plan = [];
+    let half = 0;
+    if (small) {
+      for (let at = 0, left = moves; at < n; left--) { at = Math.min(n, at + cols[left - 1][k - 1] + 1); plan.push(at); }
+      const best = [new Array(n + 1).fill(0).map((_, i) => i ? Infinity : 0)], mid = [best[0]];
+      for (let e = 1; e <= k; e++) {
+        best.push([0]); mid.push([0]);
+        for (let f = 1; f <= n; f++) {
+          let b = Infinity;
+          for (let x = 1; x <= f; x++) b = Math.min(b, 1 + Math.max(best[e - 1][x - 1], best[e][f - x]));
+          best[e][f] = b;
+          const x = f + 1 >> 1;
+          mid[e][f] = e === 1 ? f : 1 + Math.max(mid[e - 1][x - 1], mid[e][f - x]);
+        }
+      }
+      if (best[k][n] !== answer) throw new Error("the table differs from trying every floor");
+      half = mid[k][n];
+    }
+    const f = Math.max(1, Math.round(n * .6)), c = n + 1 >> 1;
+
+    push(0, [`Tòa nhà ${n} tầng, ${k} quả trứng`, `A building with ${fl(n)}, ${eg(k)}`], [`Có một tầng f mà ta chưa biết: thả từ tầng f trở xuống trứng <b>không vỡ</b>, cao hơn thì <b>vỡ</b>. Hình vẽ thử với f = ${f}.`, `There is an unknown floor f: dropped from f or lower an egg <b>survives</b>, from higher it <b>breaks</b>. The picture tries f = ${f}.`], { f });
+    push(0, ["Trứng vỡ thì mất, chưa vỡ dùng tiếp", "A broken egg is gone, a whole one is reused"], [`f có thể là bất kỳ số nào từ 0 đến ${n}. Ta phải tìm ra <b>chính xác f</b>, và chỉ có ${k} quả trứng.`, `f can be anything from 0 to ${n}. We must find <b>exactly which</b>, with only ${eg(k)}.`], { f });
+    push(0, ["Ít lượt nhất cho trường hợp xấu nhất", "Fewest drops in the worst case"], [`Hỏi: cần ít nhất bao nhiêu lượt thả để <b>chắc chắn</b> tìm ra f, dù xui tới đâu? Ở đây đáp án là <b>${answer}</b>.`, `Question: how many drops <b>guarantee</b> finding f, however unlucky we are? Here the answer is <b>${answer}</b>.`], {});
+
+    push(1, ["Cứ thả ở giữa như tìm nhị phân?", "Drop from the middle, as in binary search?"], !small ? ["Nếu vỡ, ta mất một trứng mà bên dưới vẫn còn nhiều tầng. Khi chỉ còn 1 trứng, phải leo <b>từng tầng một</b>.", "If it breaks, an egg is gone and many floors remain below. With a single egg we must climb <b>one floor at a time</b>."] : k === 1 ? [`Thả ở tầng ${c} mà vỡ thì hết trứng, ${c > 1 ? `${c - 1} tầng bên dưới <b>không bao giờ biết được</b>` : "may là bên dưới không còn tầng nào"}. Với 1 trứng, phải leo từng tầng.`, `If it breaks at floor ${c} no egg is left, ${c > 1 ? `and the ${fl(c - 1)} below <b>stay${c === 2 ? "s" : ""} unknown</b>` : "though luckily nothing lies below"}. With 1 egg we must climb floor by floor.`] : half > answer ? [`Thả ở tầng ${c} mà vỡ, ${k === 2 ? `trứng cuối phải leo <b>từng tầng</b> qua ${c - 1} tầng dưới` : `chỉ còn ${k - 1} trứng cho ${c - 1} tầng dưới`}. Luôn thả ở giữa thì xấu nhất mất <b>${half} lượt</b>, không phải ${answer}.`, `If it breaks at floor ${c}, ${k === 2 ? `the last egg must climb the ${fl(c - 1)} below <b>one by one</b>` : `only ${eg(k - 1)} remain for the ${fl(c - 1)} below`}. Always using the middle costs <b>${half}</b> in the worst case, not ${answer}.`] : [`Ở đây thả giữa cũng mất ${half} lượt, nhưng đó là may. Với 2 trứng và 100 tầng, thả ở tầng 50 mà vỡ thì phải leo 49 tầng: <b>50 lượt</b>, trong khi 14 là đủ.`, `Here the middle also needs ${half}, but that is luck. With 2 eggs and 100 floors, a break at floor 50 leaves 49 floors to climb: <b>50 drops</b>, when 14 are enough.`], small ? { below: c - 1, above: n - c, mid: true } : {});
+    push(1, ["Thử hết mọi tầng để thả?", "Try every floor to drop from?"], ["Tính số lượt cho từng cặp (trứng, tầng), mỗi cặp thử mọi tầng thả. Với 100 trứng và 10\u00a0000 tầng là khoảng <b>5 tỷ</b> phép thử.", "Work out the drops for each pair (eggs, floors), trying every floor each time. With 100 eggs and 10,000 floors that is about <b>5 billion</b> tries."], {});
+
+    push(2, ["Lật ngược câu hỏi", "Turn the question around"], ["Thay vì “n tầng cần mấy lượt?”, hãy hỏi: <b>m lượt và j trứng lo được nhiều nhất mấy tầng?</b> Tăng m dần cho tới khi đủ n tầng.", "Instead of “how many drops for n floors?”, ask: <b>how many floors can m drops and j eggs settle?</b> Raise m until it covers n."], { lines: [0, 1, 2] });
+    if (small) {
+      const b = moves > 1 ? cols[moves - 1][k - 1] : 0, a = moves > 1 ? cols[moves - 1][k] : 0;
+      push(2, ["Một lần thả chia đôi tòa nhà", "One drop splits the building"], [`Trứng vỡ thì chỉ còn lo <b>phía dưới</b>, với ít đi một trứng. Không vỡ thì chỉ lo <b>phía trên</b>, vẫn đủ trứng. Cộng thêm 1 là chính tầng vừa thả.`, "If it breaks, only the floors <b>below</b> matter, with one egg fewer. If not, only those <b>above</b>, with every egg left. Plus 1 for the floor itself."], { below: b, above: a, lines: [6, 7] });
+      push(2, ["0 lượt thì chưa biết gì", "With 0 drops we know nothing"], ["Bảng ghi số tầng lo được: mỗi <b>hàng</b> là số trứng, mỗi <b>cột</b> là số lượt. Cột 0 toàn số 0. Đoạn code chỉ cần giữ cột mới nhất.", "The table holds the floors we can settle: <b>rows</b> are eggs, <b>columns</b> are drops. Column 0 is all zeros. The code keeps only the newest column."], { table: [cols[0]], m: 0, lines: [0, 1] });
+    }
+    for (const [title, text, extra] of solve) push(2, title, text, extra);
+
+    const end = small ? { table: cols, m: moves, check: true } : {};
+    if (small) {
+      push(3, ["Nếu trứng cứ không vỡ", "If the egg keeps surviving"], [`Thả lần lượt ở tầng <b>${plan.join(", ")}</b>. ${k > 1 && plan.length > 2 ? "Các bước nhảy ngắn dần, vì số lượt còn lại cũng ít dần." : k === 1 ? "Mỗi lần chỉ lên được một tầng." : "Như vậy là tới tầng trên cùng."}`, `Drop from floor <b>${plan.join(", ")}</b>. ${k > 1 && plan.length > 2 ? "The jumps never get longer, because fewer drops remain." : k === 1 ? "Each drop climbs a single floor." : "That already reaches the top."}`], { plan, table: cols, m: moves });
+    }
+    push(3, [`Đáp án: ${answer} lượt`, `The answer: ${mv(answer)}`], small && k > 1 && plan[0] > 1 ? [`Nếu vỡ ngay ở tầng ${plan[0]}: đã dùng 1 lượt, còn ${moves - 1} lượt và ${k - 1} trứng, đủ cho ${plan[0] - 1} tầng dưới. Luôn xong trong <b>${answer}</b> lượt.`, `If it breaks right at floor ${plan[0]}: 1 drop is used, and ${mv(moves - 1)} with ${eg(k - 1)} can settle the ${fl(plan[0] - 1)} below. Always done within <b>${answer}</b>.`] : [`Với ${k} trứng và ${n} tầng, <b>${answer}</b> lượt luôn đủ, và ít hơn thì không chắc chắn được.`, `With ${eg(k)} and ${fl(n)}, <b>${answer}</b> always ${answer === 1 ? "is" : "are"} enough, and fewer cannot guarantee it.`], { ...end, ...(small ? { below: plan[0] - 1, above: n - plan[0] } : {}), lines: [8] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi lượt cập nhật k ô: <b>O(k · m)</b> với m là đáp án. Có 100 trứng và 10\u00a0000 tầng thì m chỉ là 14. Bộ nhớ <b>O(k)</b>.", "Each drop updates k cells: <b>O(k · m)</b>, where m is the answer. With 100 eggs and 10,000 floors m is only 14. Memory is <b>O(k)</b>."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khi “cần ít nhất bao nhiêu lượt cho n” khó tính, hãy <b>đổi chỗ đáp án và dữ kiện</b>: với m lượt thì làm được nhiều nhất bao nhiêu?", "When “fewest moves for n” is hard, <b>swap the answer and the input</b>: how much can be done with m moves?"], end);
+    return { k, n, size: Math.max(n, small ? cols[moves][k] : 0), cols: moves + 1, answer, steps };
+  },
+
+  draw(st, g, { k, n, size, cols }) {
+    const { W } = g;
+    if (n > 20 || k > 4) return;
+    const wide = W >= 700, big = W >= 900, fh = Math.min(28, (wide ? 300 : 226) / size), bw = wide ? 120 : 80, bx = big ? 240 : wide ? 230 : 84, ground = 14 + fh * size, Y = (i) => ground - (i - .5) * fh, rx = bx + bw / 2 + 12;
+    const split = st.below !== undefined, drop = split ? st.below + 1 : 0, top = split ? drop + st.above : 0;
+    // The building, floor 1 at the bottom. Floors beyond n are outlined only.
+    for (let i = 1; i <= size; i++) {
+      const step = st.plan ? st.plan.indexOf(i) : -1, real = i <= n;
+      if (!real && i > top) continue;
+      const c = split ? i === drop ? "red" : i < drop ? "g0" : i <= top ? "g1" : "line" : step >= 0 ? "red" : st.f ? i <= st.f ? "g2" : "g3" : "line";
+      g.box("f" + i, bx, Y(i), bw, fh - 2, { t: String(i), size: Math.min(16, Math.max(13, fh * .62)), c, fill: c === "line" ? "pane" : "tint", on: i === drop || step >= 0, r: 3, dash: !real });
+      if (step >= 0) g.text("p" + step, rx + 15, Y(i), [`lượt ${step + 1}`, `drop ${step + 1}`], { a: "start", size: Math.min(15, fh), bold: true, c: "red" });
+    }
+    g.line("gr", bx - bw / 2 - 40, ground + 2, bx + bw / 2 + 30, ground + 2, { c: "soft", w: 3 });
+    if (big || !st.table) g.text("bl", bx, ground + 18, [`${n} tầng`, `${n} floor${n === 1 ? "" : "s"}`], { size: 14.5, bold: true });
+    const words = (key, i, w, c) => g.text(key, rx + 15, Y(i), w, { a: "start", size: wide ? 16 : 14, bold: true, c });
+    const eggs = (v) => [`${v} trứng`, `${v} egg${v === 1 ? "" : "s"}`], fl = (v, where) => [`${v} tầng ${where[0]}`, wide ? `${v} floor${v === 1 ? "" : "s"} ${where[1]}` : `${v} ${where[1]}`];
+    const both = (a, b, s) => [0, 1].map((l) => a[l] + s + b[l]);
+    if (split) {
+      const e = st.j || k, left = both(eggs(e - 1), fl(st.below, ["dưới", "below"]), ", "), right = both(eggs(e), fl(st.above, ["trên", "above"]), ", ");
+      if (st.below) words("lw", (1 + st.below) / 2, both(["vỡ: ", "broken: "], left, ""), "g0");
+      words("dw", drop, ["thả ở đây", "drop here"], "red");
+      if (st.above) words("uw", drop + (1 + st.above) / 2, both(["không vỡ: ", "survived: "], right, ""), "g1");
+    } else if (st.f) {
+      words("lw", (1 + st.f) / 2, ["không vỡ", "survives"], "g2");
+      if (st.f < n) words("uw", st.f + (1 + n - st.f) / 2, ["vỡ", "breaks"], "g3");
+      if (st.f > 2) g.text("fw", bx - bw / 2 - 8, Y(st.f), `f = ${st.f}`, { a: "end", size: 15, bold: true, c: "g2" });
+    }
+    // The egg in hand at the floor it is dropped from, the others waiting on the ground.
+    const at = split ? drop : st.plan ? st.plan[0] : 0, have = split && st.j ? st.j : k;
+    for (let i = 0; i < have; i++) {
+      const up = at && i === 0;
+      g.box("egg" + i, up ? rx : bx - bw / 2 - 12 - i * 13, up ? Y(at) : ground - 9, 11, 15, { c: "g4", fill: "solid", r: 6, layer: 2 });
+    }
+    const low = ground + (big || !st.table ? 26 : 6);
+    if (!st.table) { g.text("floor", 0, low, ""); return; }
+    // Floors settled, by drops and eggs.
+    const lab = 62, cw = Math.min(big ? 58 : 46, ((big ? 480 : W) - lab - 6) / cols), rh = big ? 46 : 32, tx = big ? 580 + lab + (480 - lab - cw * cols) / 2 : (W - lab - cw * cols) / 2 + lab, ty = big ? 84 : low + 44, C = (m) => tx + (m + .5) * cw, R = (j) => ty + (j - .5) * rh;
+    g.text("th", big ? tx + cw * cols / 2 : W / 2, ty - (big ? 52 : 31), ["số tầng lo được, theo số lượt thả", "floors settled, by number of drops"], { size: big ? 16 : 14.5, bold: true });
+    for (let m = 0; m < cols; m++) g.text("m" + m, C(m), ty - (big ? 20 : 9), String(m), { size: 14.5, c: st.m === m ? "red" : "soft", bold: st.m === m });
+    for (let j = 1; j <= k; j++) {
+      g.text("j" + j, tx - 8, R(j), eggs(j), { a: "end", size: 15, bold: st.j === j, c: st.j === j ? "red" : "soft" });
+      for (let m = 0; m < cols; m++) {
+        const v = st.table[m] && st.table[m][j], known = v !== null && v !== undefined, now = st.m === m && (st.j === j || st.check && (j === k || m === 1)), lower = st.j > 1 && m === st.m - 1 && j === st.j - 1, upper = st.j && m === st.m - 1 && j === st.j, win = st.check && now && j === k && v >= n;
+        g.box(`c${m}-${j}`, C(m), R(j), cw - 6, rh - 6, { t: known ? String(v) : "", size: big ? 19 : 16, c: win ? "g2" : now ? "red" : lower ? "g0" : upper ? "g1" : "line", fill: win || now || lower || upper ? "tint" : known ? "pane" : "none", on: now });
+      }
+    }
+    const note = big || k < 3, tb = ty + rh * k + (note ? 14 : -4);
+    if (note) g.text("tn", big ? tx + cw * cols / 2 : W / 2, tb, [`cần ít nhất ${n} ở hàng ${k} trứng`, `the ${k}-egg row must reach ${n}`], { size: 14.5 });
+    g.text("floor", 0, Math.max(low, tb), "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
