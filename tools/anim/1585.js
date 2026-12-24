@@ -1,0 +1,43 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1585, Check If String Is Transformable With Substring Sort Operations. Each digit of the target walks to the front past larger digits only, and a smaller one blocks it. Viewers play, pause, step or scrub, switch language, change speed and try random strings. It reads like a bubble sort reachability visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["84532", "34852"] },
+    no: { name: ["Bị chặn", "Blocked"], input: ["34152", "13254"] },
+    lc: { name: ["12345 thành 12435", "12345 to 12435"], input: ["12345", "12435"] },
+  },
+  random() { const a = Array.from({ length: 6 }, () => 1 + Math.floor(Math.random() * 6)), b = a.slice(); const k = 3 + Math.floor(Math.random() * 6); for (let i = 0; i < k; i++) { const j = Math.floor(Math.random() * 5); if (b[j] > b[j + 1] || Math.random() < 0.08) [b[j], b[j + 1]] = [b[j + 1], b[j]]; } return [a.join(""), b.join("")]; },
+  code: [
+    ["pos[d] = các vị trí của chữ số d trong s", "pos[d] = places of digit d in s"],
+    ["for d in t:", "for d in t:"],
+    ["    hết d trong pos: return False", "    no d left in pos: return False"],
+    ["    i = pos[d][0]        # d còn lại ở trái nhất", "    i = pos[d][0]        # leftmost d left"],
+    ["    có số nhỏ hơn d còn lại trước i: return False", "    a smaller digit waits before i: return False"],
+    ["    pos[d].popleft()     # d đi lên đầu được", "    pos[d].popleft()     # d can walk to the front"],
+    "return True",
+  ],
+
+  record([s, t]) {
+    const n = s.length, small = n <= 8, steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), pos = Array.from({ length: 10 }, () => []), log = []; [...s].forEach((c, i) => pos[+c].push(i)); const hd = Array(10).fill(0), used = new Set(); let ans = true;
+    for (let k = 0; k < n; k++) { const d = +t[k], i = pos[d][hd[d]]; if (i === undefined) { ans = false; log.push({ k, d, i: -1, none: true, used: [...(small ? used : [])] }); break; } let bl = -1; for (let x = 0; x < d; x++) { const p = pos[x][hd[x]]; if (p !== undefined && p < i) bl = p; } const pass = []; if (small) for (let q = 0; q < i; q++) if (!used.has(q)) pass.push(q); log.push({ k, d, i, bl, pass, used: [...(small ? used : [])] }); if (bl >= 0) { ans = false; break; } hd[d]++; used.add(i); }
+    if (n <= 7) { const seen = new Set([s]), q = [s]; while (q.length) { const x = q.pop(); for (let i = 0; i + 1 < n; i++) if (x[i] > x[i + 1]) { const y = x.slice(0, i) + x[i + 1] + x[i] + x.slice(i + 2); if (!seen.has(y)) { seen.add(y); q.push(y); } } } if (seen.has(t) !== ans) throw new Error(`trying every swap gives ${seen.has(t)}, not ${ans}`); } const same = [...s].sort().join("") === [...t].sort().join(""), last = log.at(-1);
+
+    push(0, ["Sắp xếp từng đoạn", "Sorting pieces"], small ? [`Mỗi lần được chọn <b>một đoạn liền nhau</b> và sắp tăng dần. Làm nhiều lần tùy ý, có biến <b>${s}</b> thành <b>${t}</b> được không?`, `Each move picks <b>one contiguous piece</b> and sorts it ascending. With as many moves as you like, can <b>${s}</b> become <b>${t}</b>?`] : ["Mỗi lần được chọn <b>một đoạn liền nhau</b> và sắp tăng dần. Có biến chuỗi trên thành chuỗi dưới được không?", "Each move picks <b>one contiguous piece</b> and sorts it ascending. Can the first string become the second?"], {});
+    push(1, ["Cùng bộ chữ số là đủ?", "Are equal digits enough?"], same ? (ans ? ["Hai chuỗi có cùng các chữ số, nhưng <b>chưa đủ</b>: từ 12 không bao giờ ra 21, vì sắp xếp không đưa số lớn lên trước số nhỏ.", "Both strings use the same digits, but that is <b>not enough</b>: 12 can never become 21, since sorting never puts a larger digit ahead."] : ["Hai chuỗi có <b>đúng cùng các chữ số</b>, vậy mà vẫn không đổi được, như ta sẽ thấy.", "Both strings use <b>exactly the same digits</b>, and still it cannot be done, as we will see."]) : ["Lần này hai chuỗi còn <b>khác bộ chữ số</b>, chắc chắn không được. Nhưng cùng bộ chữ số cũng chưa đủ.", "Here the strings do not even <b>use the same digits</b>, so it is hopeless. But equal digits are not enough either."], {});
+    push(2, ["Chỉ cần đổi hai số cạnh nhau", "Neighbour swaps are all we need"], ["Sắp xếp một đoạn cũng là nhiều lần <b>đổi hai số cạnh nhau khi số lớn đứng trước</b>. Vậy một số chỉ đi sang trái qua được <b>số lớn hơn nó</b>.", "Sorting a piece is a series of <b>neighbour swaps where the larger digit is on the left</b>. So a digit can move left only past <b>larger digits</b>."], { lines: [0] });
+    if (small) log.forEach((q) => { const p = [...new Set(q.pass?.map((x) => s[x]))].join(", "); push(2, [`Cần số ${q.d}`, `Next, a ${q.d}`], q.none ? [`Trong s <b>không còn số ${q.d}</b> nào.`, `There is <b>no ${q.d} left</b> in s.`] : q.bl >= 0 ? [`Số ${q.d} trái nhất bị <b>số ${s[q.bl]} nhỏ hơn</b> đứng trước chặn lại. Không qua được.`, `The leftmost ${q.d} is blocked by <b>a smaller ${s[q.bl]}</b> in front. It cannot pass.`] : q.pass.length ? [`Lấy số ${q.d} trái nhất. Trước nó chỉ còn <b>${p}</b>, không có số nào nhỏ hơn, nên nó <b>lên đầu được</b>.`, `Take the leftmost ${q.d}. Only <b>${p}</b> still ${q.pass.length === 1 ? "stands" : "stand"} before it, nothing smaller, so it <b>can walk to the front</b>.`] : [`Số ${q.d} đã <b>đứng đầu</b> phần còn lại.`, `The ${q.d} is <b>already first</b> among what is left.`], { q, lines: q.none ? [1, 2] : q.bl >= 0 ? [1, 3, 4] : [1, 3, 5] }); });
+    else push(2, ["Dựng chuỗi đích từ trái sang", "Build the target left to right"], ["Với mỗi số cần tới, lấy số đó ở trái nhất và xem có số nhỏ hơn nào chặn trước không.", "For each digit needed, take its leftmost copy and check whether a smaller digit waits in front."], { lines: [1, 2, 3, 4, 5] });
+    const E = small ? { end: last } : {};
+    push(3, [ans ? "Kết quả: được" : "Kết quả: không được", ans ? "Result: yes" : "Result: no"], ans ? ["Số nào cũng về đúng chỗ, đáp án là <b>true</b>.", "Every digit reached its place: the answer is <b>true</b>."] : last.none ? ["Thiếu chữ số, đáp án là <b>false</b>.", "A digit is missing: the answer is <b>false</b>."] : ["Có một số không đi qua được, đáp án là <b>false</b>.", "One digit cannot get past: the answer is <b>false</b>."], { ...E, lines: ans ? [6] : last.none ? [2] : [4] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi số chỉ nhìn <b>vị trí đầu tiên</b> của tối đa 9 chữ số nhỏ hơn: khoảng 10 × n bước.", "Each digit looks at the <b>first place</b> of at most 9 smaller digits: about 10 × n steps."], E);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Thao tác phức tạp? <b>Tách thành bước nhỏ nhất</b> rồi hỏi: điều gì không bao giờ đổi. Ở đây số nhỏ đứng trước thì mãi đứng trước.", "A complicated move? <b>Break it into its smallest steps</b> and ask what never changes. Here, a smaller digit in front stays in front."], E);
+    return { answer: ans, steps, s, t, n, ans, small };
+  },
+
+  draw(st, g, { s, t, n, ans, small }) {
+    const { W } = g, side = W > 640; if (!small) { g.text("big", W / 2, 60, [`${n} chữ số`, `${n} digits`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const u = Math.min(side ? 72 : 52, (W - 40) / n), X = (i) => W / 2 + 12 + (i - (n - 1) / 2) * u, q = st.q, e = st.end, done = q ? q.used : e ? (ans ? [...Array(n).keys()] : e.used) : [], k = q ? q.k : e ? (ans ? n : e.k) : 0; g.text("ls", X(0) - u / 2 - 8, 70, "s", { size: 17, bold: true, a: "end" }); g.text("lt", X(0) - u / 2 - 8, 172, "t", { size: 17, bold: true, a: "end" });
+    for (let i = 0; i < n; i++) { const me = q && q.i === i, bl = q && q.bl === i, ps = q && !me && !bl && q.pass?.includes(i), us = done.includes(i), c = me ? (q.bl >= 0 ? "g1" : "g2") : bl ? "red" : ps ? (s[i] > s[q.i] || s[i] === s[q.i] ? "g0" : "red") : "soft"; g.box("s" + i, X(i), 70, u - 8, 42, { t: s[i], size: 21, bold: true, c, fill: me || bl || ps ? "tint" : us ? "none" : "pane", dash: us, dim: us, on: me || bl, r: 6 }); const now = (q && q.k === i) || (e && !ans && e.k === i), ok = i < k; const stop = now && (e || q.none || q.bl >= 0); g.box("t" + i, X(i), 172, u - 8, 42, { t: t[i], size: 21, bold: true, c: stop ? "red" : ok || now ? "g2" : "soft", fill: ok || now ? "tint" : "pane", on: now, r: 6 }); }
+    if (q && q.i >= 0) { const f = q.pass.length ? q.pass[0] : -1, stop = q.bl >= 0 ? q.bl : f; if (stop >= 0) g.line("mv", X(q.i), 46, X(stop) + (q.bl >= 0 ? u / 2 - 6 : 0), 46, { c: q.bl >= 0 ? "red" : "g2", w: 3, arrow: true, bend: -18, layer: 2 }); if (q.bl < 0) g.line("dn", X(q.i), 94, X(q.k), 148, { c: "g2", w: 3, arrow: true }); }
+    g.text("floor", 0, 210, "");
+  },
+};
