@@ -90,10 +90,10 @@ const PROBLEM = {
     }
     const y2 = y1 + h * 2 + 6, all = m - n + 1;
     if (st.hi !== undefined || st.lo !== undefined) g.text("leg", W / 2, y2, st.hi === undefined ? ["cam: đoạn cuối không tăng, tím: i dùng được", "orange: falling tail, purple: i that works"] : st.lo === undefined ? ["xanh: phần đầu giống nhau, tím: i dùng được", "green: common front, purple: i that works"] : ["tím: những i dùng được", "purple: the i that work"], { size: side ? 14 : 13, c: "g3" });
-    const aw = Math.min(56, (W - lab) / Math.max(all, 1)), y3 = y2 + 36;
+    const aw = Math.min(56, (W - lab) / Math.max(all, 1)), y3 = y2 + 48;
     if (st.done.length) {
-      g.text("al", W / 2 - all * aw / 2 - 6 + 20, y3, ["đáp án", "answers"], { a: "end", size: side ? 15 : 13 });
-      for (let k = 0; k < all; k++) g.box("a" + k, W / 2 + 20 + (k - all / 2 + .5) * aw, y3, aw - 6, 30, { t: st.done[k] ?? "", size: 17, c: st.k === k ? "g3" : st.done[k] ? "g2" : "line", fill: st.done[k] ? "tint" : "pane", on: st.k === k, dash: st.done[k] === undefined });
+      g.text("al", W / 2, y3 - 25, ["đáp án của từng cửa sổ", "the answer of each window"], { size: 14 });
+      for (let k = 0; k < all; k++) g.box("a" + k, W / 2 + (k - all / 2 + .5) * aw, y3, aw - 6, 30, { t: st.done[k] ?? "", size: 17, c: st.k === k ? "g3" : st.done[k] ? "g2" : "line", fill: st.done[k] ? "tint" : "pane", on: st.k === k, dash: st.done[k] === undefined });
     }
     g.text("floor", 0, y3 + 8, "");
   },
