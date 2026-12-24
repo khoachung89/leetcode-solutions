@@ -1,0 +1,40 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2402, Meeting Rooms III. One heap keeps the free rooms by number, another the busy rooms by finishing time, and late meetings keep their length. Viewers play, pause, step or scrub, switch language, change speed and try random meetings. It reads like a scheduling timeline visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [2, [[0, 10], [1, 5], [2, 7], [3, 4]]] },
+    three: { name: ["Ba phòng", "Three rooms"], input: [3, [[1, 20], [2, 10], [3, 5], [4, 9], [6, 8]]] },
+    calm: { name: ["Không phải chờ", "Nobody waits"], input: [3, [[0, 1], [1, 2], [2, 3]]] },
+  },
+  random() { const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), S = new Set(); while (S.size < 5) S.add(R(0, 7)); return [R(2, 3), [...S].map((s) => [s, s + R(1, 6)])]; },
+  code: [
+    ["xếp cuộc họp theo giờ bắt đầu", "sort meetings by start time"],
+    ["với mỗi cuộc họp (bắt đầu, kết thúc):", "for each meeting (start, end):"],
+    ["    phòng họp xong trước đó thành phòng trống", "    rooms finished by then become free"],
+    ["    có phòng trống: lấy số nhỏ nhất", "    a free room: take the lowest number"],
+    ["    không có: chờ phòng xong sớm nhất,", "    none: wait for the earliest to finish,"],
+    ["        họp đủ thời lượng cũ", "        keeping the same length"],
+    ["    đếm[phòng] += 1", "    count[room] += 1"],
+  ],
+
+  record([n, M0]) {
+    const M = [...M0].sort((a, b) => a[0] - b[0] || a[1] - b[1]), end = Array(n).fill(0), cnt = Array(n).fill(0), log = [], small = n <= 4 && M.length <= 7, bars = []; for (let i = 0; i < M.length; i++) { const [s, e] = M[i]; let r = end.findIndex((x) => x <= s), at = s; const wait = r < 0; if (wait) { r = 0; for (let j = 1; j < n; j++) if (end[j] < end[r]) r = j; at = end[r]; } end[r] = at + e - s; cnt[r]++; if (small) { bars.push({ i, r, a: at, b: end[r] }); log.push({ i, r, s, e, at, wait, fin: end[r], cnt: [...cnt] }); } } let ans = 0; for (let r = 1; r < n; r++) if (cnt[r] > cnt[ans]) ans = r; const T = Math.max(...end), fit = small && T <= 30;
+    if (fit) { const sch = Array(n).fill(null).map(() => []), q = []; let k = 0, t = 0; while (k < M.length || q.length) { while (k < M.length && M[k][0] <= t) q.push(k++); for (let r = 0; r < n && q.length; r++) if (!sch[r].some(([a, b]) => a <= t && t < b)) { const m = q.shift(); sch[r].push([t, t + M[m][1] - M[m][0]]); } t++; if (t > 200) break; } if (sch.map((x) => x.length).join() !== cnt.join()) throw new Error("running the clock minute by minute disagrees"); }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), f = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, ","), S0 = fit ? { k: 0 } : {};
+    push(0, ["Phòng nào họp nhiều nhất?", "Which room hosts the most?"], [`Có ${f(n)} phòng, đánh số từ 0. Cuộc họp vào <b>phòng trống số nhỏ nhất</b>. Hết phòng thì <b>chờ</b>, và vẫn họp đủ thời lượng. Hỏi phòng họp nhiều lần nhất, hòa thì lấy số nhỏ.`, `There ${n === 1 ? "is 1 room" : `are ${e(n)} rooms`}, numbered from 0. A meeting takes the <b>lowest free room</b>. If none is free it <b>waits</b>, and still lasts just as long. Which room hosts the most? Ties go to the lower number.`], S0);
+    push(1, ["Cho đồng hồ chạy từng phút?", "Run the clock minute by minute?"], ["Thời gian có thể rất dài, mà cuộc họp bị <b>dời lại</b> còn đẩy lùi các cuộc sau. Chạy từng phút thì <b>quá chậm</b>.", "Times can be huge, and a <b>delayed</b> meeting pushes later ones too. Ticking every minute is <b>too slow</b>."], S0);
+    push(2, ["Hai đống phòng", "Two heaps of rooms"], ["Một đống giữ phòng <b>trống</b>, số nhỏ lên trước. Một đống giữ phòng <b>bận</b>, xong sớm lên trước. Chỉ cần nhìn khi có <b>cuộc họp mới</b>.", "One heap holds <b>free</b> rooms, lowest number first. The other holds <b>busy</b> rooms, earliest finish first. Look only when <b>a meeting comes up</b>."], { ...S0, lines: [0, 1, 2] });
+    if (fit) log.forEach((l) => push(2, l.wait ? [`Cuộc ${l.i + 1}: phải chờ tới ${l.at}`, `Meeting ${l.i + 1}: waits until ${l.at}`] : [`Cuộc ${l.i + 1}: vào phòng ${l.r}`, `Meeting ${l.i + 1}: room ${l.r}`], l.wait ? [`Lúc ${l.s} không còn phòng. Phòng ${l.r} <b>xong sớm nhất</b>, lúc ${l.at}. Họp đủ ${l.e - l.s} nên xong lúc <b>${l.fin}</b>.`, `At ${l.s} no room is free. Room ${l.r} <b>finishes first</b>, at ${l.at}. The meeting keeps its length of ${l.e - l.s}, so it ends at <b>${l.fin}</b>.`] : [`Lúc ${l.s}, phòng ${l.r} là <b>phòng trống số nhỏ nhất</b>. Họp tới ${l.fin}.`, `At ${l.s}, room ${l.r} is <b>the lowest free room</b>. It ends at ${l.fin}.`], { k: l.i + 1, cur: l.i, cnt: l.cnt, calc: l.wait ? [{ t: `${l.at} + ${l.e - l.s} = ${l.fin}`, c: "g1" }] : undefined, lines: l.wait ? [1, 2, 4, 5, 6] : [1, 2, 3, 6] }));
+    else push(2, ["Đi hết các cuộc họp", "Go through the meetings"], ["Mỗi cuộc họp chỉ tốn <b>vài thao tác trên đống</b>.", "Each meeting takes just <b>a few heap operations</b>."], { lines: [1, 2, 3, 4, 5, 6] });
+    const F = fit ? { k: M.length, cnt, end: true, best: ans } : {}; push(3, [`Kết quả: phòng ${f(ans)}`, `Result: room ${e(ans)}`], [`Phòng ${f(ans)} họp <b>${f(cnt[ans])} lần</b>` + (cnt.filter((c) => c === cnt[ans]).length > 1 ? ", hòa với phòng khác nhưng số nhỏ hơn." : ", nhiều nhất."), `Room ${e(ans)} hosts <b>${e(cnt[ans])} ${cnt[ans] === 1 ? "meeting" : "meetings"}</b>` + (cnt.filter((c) => c === cnt[ans]).length > 1 ? ", tied but with the lower number." : ", the most.")], F);
+    push(3, ["Chi phí", "Cost"], ["Sắp xếp các cuộc họp, rồi mỗi cuộc <b>vài bước O(log n)</b>.", "Sort the meetings, then <b>a few O(log n) steps</b> for each."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Có hai kiểu ưu tiên khác nhau thì dùng <b>hai đống</b>, và chuyển đồ qua lại khi <b>thời gian trôi tới</b>.", "Two different priorities call for <b>two heaps</b>, moving items across as <b>time reaches them</b>."], F);
+    return { answer: ans, steps, n, M, bars, T, small: fit };
+  },
+
+  draw(st, g, { n, M, bars, T, small }) {
+    const { W } = g; if (!small) { g.text("big", W / 2, 60, [`${n} phòng, ${M.length} cuộc họp`, `${n} ${n === 1 ? "room" : "rooms"}, ${M.length} ${M.length === 1 ? "meeting" : "meetings"}`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const lab = 68, rt = 34, S = Math.min(W, 760), L = W / 2 - S / 2 + lab, u = (S - lab - rt) / T, X = (t) => L + t * u, K = ["g0", "g1", "g3", "g4", "red", "g2", "g0"], m = M.length, h = 25, y0 = 32; g.text("ta", L - 8, 10, ["xin họp", "asked for"], { size: 14, a: "start", c: "soft" }); M.forEach(([s, e], i) => { const Y = y0 + i * h, past = i < st.k; g.text("mi" + i, L - 10, Y, String(i + 1), { size: 14, bold: i === st.cur, c: K[i], a: "end" }); g.box("m" + i, (X(s) + X(e)) / 2, Y, Math.max(6, (e - s) * u - 2), 18, { c: K[i], fill: past && i !== st.cur ? "pane" : "tint", on: i === st.cur, r: 4 }); });
+    const y1 = y0 + m * h + 16, H = 40; for (let r = 0; r < n; r++) { const Y = y1 + 14 + r * H; g.text("rl" + r, L - 8, Y, [`phòng ${r}`, `room ${r}`], { size: 14, a: "end", bold: st.best === r, c: st.best === r ? "g2" : undefined }); g.box("rb" + r, X(T / 2), Y, T * u, H - 6, { c: st.best === r ? "g2" : "line", fill: "pane", r: 5, layer: 0 }); g.text("rc" + r, X(T) + 18, Y, st.cnt ? String(st.cnt[r]) : "", { size: 18, bold: true, c: st.best === r ? "g2" : "ink" }); } bars.slice(0, st.k).forEach((b) => g.box("b" + b.i, (X(b.a) + X(b.b)) / 2, y1 + 14 + b.r * H, (b.b - b.a) * u - 2, H - 14, { t: (b.b - b.a) * u > 16 ? String(b.i + 1) : "", size: 16, bold: true, c: K[b.i], fill: "tint", on: b.i === st.cur, r: 4, layer: 1 }));
+    const y2 = y1 + 14 + n * H - 6, sp = T * 1 <= 12 ? 1 : T <= 24 ? 2 : 5; for (let t = 0; t <= T; t += sp) g.text("x" + t, X(t), y2, String(t), { size: 14, c: "soft" }); g.text("cc", W / 2, y2 + 24, ["bên phải: số lần họp", "on the right: meetings held"], { size: 14 }); g.text("floor", 0, y2 + 38, "");
+  },
+};
