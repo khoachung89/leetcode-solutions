@@ -1,6 +1,6 @@
 # 818. Race Car
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Heuristic Search, A* Search · [Problem on LeetCode](https://leetcode.com/problems/race-car/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Heuristic Search, A* Search · [Problem on LeetCode](https://leetcode.com/problems/race-car/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
