@@ -1,0 +1,39 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2003, Smallest Missing Genetic Value in Each Subtree. Only the ancestors of the node holding 1 can miss anything larger, so one climb with a growing set answers everything. Viewers play, pause, step or scrub, switch language, change speed and try random trees. It reads like a subtree missing value visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[-1, 0, 1, 0, 3, 3], [5, 4, 6, 2, 1, 3]] },
+    lc: { name: ["Bốn nút", "Four nodes"], input: [[-1, 0, 0, 2], [1, 2, 3, 4]] },
+    none: { name: ["Không có số 1", "No 1 at all"], input: [[-1, 0, 0, 1, 1], [2, 3, 4, 5, 6]] },
+  },
+  random() { const R = (a) => Math.floor(Math.random() * a), n = 5 + R(4), p = [-1], d = [0]; for (let i = 1; i < n; i++) { let q; do q = R(i); while (d[q] > 2); p.push(q); d.push(d[q] + 1); } const v = Array.from({ length: n + (R(3) ? 0 : 1) }, (_, i) => i + 1).sort(() => Math.random() - 0.5).slice(0, n); return [p, v]; },
+  code: [
+    ["đáp án = 1 cho mọi nút", "answer = 1 for every node"],
+    ["nút = nơi mang số 1;  không có thì return luôn", "node = the one holding 1;  if none, return"],
+    ["thiếu = 1,  đã thấy = {}", "missing = 1,  seen = {}"],
+    ["đi từ nút đó lên tới gốc:", "climb from that node to the root:"],
+    ["    thêm các số mới trong nhánh của nút", "    add the new values of the node's subtree"],
+    ["    khi thiếu có trong đã thấy: thiếu += 1", "    while missing is in seen: missing += 1"],
+    ["    đáp án[nút] = thiếu", "    answer[node] = missing"],
+  ],
+
+  record([par, V]) {
+    const n = par.length, ch = Array.from({ length: n }, () => []), dep = Array(n).fill(0); for (let i = 1; i < n; i++) ch[par[i]].push(i); const ord = [0]; for (let i = 0; i < ord.length; i++) for (const c of ch[ord[i]]) { dep[c] = dep[ord[i]] + 1; ord.push(c); } const small = n <= 9 && Math.max(...dep) <= 3 && Math.max(...V) <= n + 2, ans = Array(n).fill(1), seen = new Set(), vis = new Uint8Array(n), log = []; let x = V.indexOf(1), m = 1; const at1 = x; while (x >= 0) { const st = [x], nw = []; while (st.length) { const y = st.pop(); if (vis[y]) continue; vis[y] = 1; seen.add(V[y]); if (small) nw.push(y); for (const c of ch[y]) if (!vis[c]) st.push(c); } const o = m; while (seen.has(m)) m++; ans[x] = m; if (small) log.push({ x, nw, o, m, seen: [...seen], ans: [...ans] }); x = par[x]; }
+    if (n <= 200) { const S = V.map((v) => new Set([v])); for (let i = n - 1; i > 0; i--) { const y = ord[i]; for (const v of S[y]) S[par[y]].add(v); } S.forEach((s, i) => { let k = 1; while (s.has(k)) k++; if (k !== ans[i]) throw new Error("collecting every subtree disagrees"); }); }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), S = small ? { seen: [], ans: null } : {};
+    push(0, ["Số nhỏ nhất còn thiếu", "The smallest missing number"], ["Mỗi nút mang một số, <b>không số nào trùng</b>. Với mỗi nút, gom số của nó và mọi nút bên dưới: <b>số dương nhỏ nhất không có mặt</b> là số nào?", "Each node carries a number and <b>none repeat</b>. For each node, gather its number and all below it: which is the <b>smallest positive number missing</b>?"], S);
+    push(1, ["Gom riêng cho từng nút?", "Gather for each node?"], ["Cây có thể là <b>một đường dài 100\u00a0000 nút</b>. Gom lại từ đầu cho mỗi nút là 5 tỉ bước.", "The tree can be <b>one chain of 100,000 nodes</b>. Gathering afresh for each takes 5 billion steps."], S);
+    push(2, ["Ai không có số 1 thì thiếu 1", "No 1 below means 1 is missing"], at1 >= 0 ? ["Nhánh nào không chứa số 1 thì đáp án là <b>1</b> ngay. Chỉ <b>nút mang số 1 và các tổ tiên của nó</b> mới cần tính.", "Any subtree without the 1 answers <b>1</b> at once. Only <b>the node holding 1 and its ancestors</b> need work."] : ["Ở đây <b>không nút nào mang số 1</b>, nên nhánh nào cũng thiếu số 1.", "Here <b>no node holds a 1</b>, so every subtree is missing 1."], { ...S, ...(small ? { ans: Array(n).fill(1), one: at1 } : {}), lines: [0, 1] });
+    if (small) log.forEach((l) => { push(2, [`Nút mang số ${V[l.x]}`, `The node holding ${V[l.x]}`], [`Thêm ${l.nw.length === 1 ? "số" : "các số"} mới <b>${l.nw.map((y) => V[y]).join(", ")}</b>. ${l.m > l.o ? `Đã có đủ từ 1 tới ${l.m - 1}: thiếu <b>${l.m}</b>.` : `Vẫn thiếu <b>${l.m}</b>.`}`, `Add the new ${l.nw.length === 1 ? "value" : "values"} <b>${l.nw.map((y) => V[y]).join(", ")}</b>. ${l.m > l.o ? `Now 1 to ${l.m - 1} are all there: <b>${l.m}</b> is missing.` : `<b>${l.m}</b> is still missing.`}`], { x: l.x, nw: l.nw, seen: l.seen, m: l.m, ans: l.ans, calc: l.m > l.o ? [{ t: [`thiếu: ${l.o} → ${l.m}`, `missing: ${l.o} → ${l.m}`], c: "g2" }] : undefined, lines: [3, 4, 5, 6] }); });
+    else if (at1 >= 0) push(2, ["Leo từ số 1 lên gốc", "Climb from the 1 to the root"], ["Mỗi bước lên chỉ thêm <b>phần nhánh chưa gom</b>, và số còn thiếu <b>chỉ có tăng</b>.", "Each step up only adds <b>branches not gathered yet</b>, and the missing number <b>only grows</b>."], { lines: [2, 3, 4, 5, 6] });
+    const F = small ? { seen: log.length ? log.at(-1).seen : [], m: log.length ? m : 0, ans: [...ans], end: true } : {}; push(3, ["Kết quả", "Result"], n <= 9 ? [`Theo thứ tự nút: <b>${ans.join(", ")}</b>.`, `In node order: <b>${ans.join(", ")}</b>.`] : [`Đã có đáp án cho <b>${n} nút</b>.`, `All <b>${n} nodes</b> are answered.`], { ...F, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi nút được gom <b>đúng một lần</b>, số còn thiếu chỉ tăng: một lượt là xong.", "Each node is gathered <b>once</b> and the missing number only grows: a single pass."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Trước khi tính cho mọi nút, hỏi: <b>nút nào có đáp án tầm thường</b>? Phần còn lại ở đây chỉ là một đường lên gốc.", "Before computing every node, ask: <b>which ones are trivial</b>? What is left here is a single path to the root."], F);
+    return { answer: ans, steps, par, ch, dep, V, n, small };
+  },
+
+  draw(st, g, { par, ch, dep, V, n, small }) {
+    const { W } = g, side = W > 640; if (!small) { g.text("big", W / 2, 60, [`cây có ${n} nút`, `a tree of ${n} ${n === 1 ? "node" : "nodes"}`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const px = Array(n); let nl = 0; const lay = (u) => { if (!ch[u].length) px[u] = nl++; else { ch[u].forEach(lay); px[u] = (px[ch[u][0]] + px[ch[u].at(-1)]) / 2; } }; lay(0); const v = Math.min(100, (W - 76) / Math.max(1, nl - 1)), X = (u) => W / 2 - 10 + (px[u] - (nl - 1) / 2) * v, Y = (u) => 24 + dep[u] * 54, D = Math.max(...dep); const inS = new Set(st.seen); for (let u = 0; u < n; u++) { if (u) g.line("e" + u, X(par[u]), Y(par[u]), X(u), Y(u), { c: "soft", w: 2, layer: 0 }); const nw = st.nw?.includes(u), me = u === st.x || (st.one === u && !st.end); g.box("n" + u, X(u), Y(u), 36, 36, { t: String(V[u]), size: 18, bold: true, r: 18, c: nw || me ? "g1" : inS.has(V[u]) ? "g0" : "soft", fill: nw || inS.has(V[u]) || me ? "tint" : "pane", on: me, layer: 1 }); if (st.ans) g.box("s" + u, X(u) + 31, Y(u), 22, 24, { t: String(st.ans[u]), size: 15, bold: true, c: u === st.x || st.end ? "g2" : "g3", fill: u === st.x ? "tint" : "pane", on: u === st.x, r: 5, layer: 1 }); }
+    const y = Y(0) + D * 54 + 72, k = n + 2, w = Math.min(44, (W - 8) / k); g.text("cs", W / 2, y - 32, ["các số đã gom được", "numbers gathered so far"], { size: 14 }); for (let i = 1; i <= k; i++) { const h = inS.has(i), m = i === st.m; g.box("c" + i, W / 2 + (i - (k + 1) / 2) * w, y, w - 6, 32, { t: String(i), size: 16, bold: true, c: m ? "red" : h ? "g0" : "line", fill: h ? "tint" : "pane", on: m, dash: m, r: 5 }); } g.text("cap", W / 2, y + 36, st.ans ? ["ô vuông cạnh nút: đáp án; viền đỏ: còn thiếu", "square by a node: answer; red: missing"] : ["số trong nút là số nó mang", "each node shows its own number"], { size: 14 }); g.text("floor", 0, y + 50, "");
+  },
+};
