@@ -1,6 +1,6 @@
 # 854. K-Similar Strings
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/k-similar-strings/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/k-similar-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
