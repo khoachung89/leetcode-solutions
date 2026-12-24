@@ -1,6 +1,6 @@
 # 878. Nth Magical Number
 
-**Difficulty:** Hard · **Tags:** Math, Binary Search, Least Common Multiple, Inclusion-Exclusion Principle · [Problem on LeetCode](https://leetcode.com/problems/nth-magical-number/)
+**Difficulty:** Hard · **Tags:** Math, Binary Search, Least Common Multiple, Inclusion-Exclusion Principle · [Problem on LeetCode](https://leetcode.com/problems/nth-magical-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

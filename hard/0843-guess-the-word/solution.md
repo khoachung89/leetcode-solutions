@@ -1,6 +1,6 @@
 # 843. Guess the Word
 
-**Difficulty:** Hard · **Tags:** Array, Math, String, Minimax, Interactive, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/guess-the-word/)
+**Difficulty:** Hard · **Tags:** Array, Math, String, Minimax, Interactive, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/guess-the-word/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
