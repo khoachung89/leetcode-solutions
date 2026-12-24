@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>778. Swim in Rising Water: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 778, Swim in Rising Water. Water rises over a grid of heights, one new cell goes under at each moment, and flooded neighbours join into groups with union-find until the two corners meet. Viewers play, pause, step or scrub, switch language, change speed and try random terrain.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/swim-in-rising-water/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">778. Swim in Rising Water</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 778, Swim in Rising Water. Water rises over a grid of heights, one new cell goes under at each moment, and flooded neighbours join into groups with union-find until the two corners meet. Viewers play, pause, step or scrub, switch language, change speed and try random terrain.",
+  samples: {
+    main: { name: ["Đường vòng", "The long way round"], input: [[[0, 1, 2, 3, 4], [24, 23, 22, 21, 5], [12, 13, 14, 15, 16], [11, 17, 18, 19, 20], [10, 9, 8, 7, 6]]] },
+    ponds: { name: ["Nhiều vũng nước", "Many ponds"], input: [[[3, 12, 1, 6], [8, 14, 10, 15], [0, 13, 5, 2], [9, 4, 11, 7]]] },
+    small: { name: ["Ví dụ nhỏ", "Small example"], input: [[[0, 2], [1, 3]]] },
+  },
+  random() {
+    const n = 3 + Math.floor(Math.random() * 3), x = [...Array(n * n).keys()];
+    for (let i = x.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; }
+    return [Array.from({ length: n }, (_, r) => x.slice(r * n, r * n + n))];
+  },
+  code: [
+    ["pos[grid[r][c]] = r * n + c          # với mọi ô: độ cao -> ô", "pos[grid[r][c]] = r * n + c          # for every cell: height -> cell"],
+    ["parent = list(range(n * n))          # mỗi ô là một nhóm riêng", "parent = list(range(n * n))          # each cell is its own group"],
+    "for t in range(n * n):",
+    ["    idx = pos[t]                     # đúng một ô mới ngập", "    idx = pos[t]                     # exactly one new cell"],
+    "    r, c = divmod(idx, n)",
+    "    for nr, nc in neighbours(r, c):",
+    ["        if grid[nr][nc] <= t:        # ô kề đã ngập", "        if grid[nr][nc] <= t:        # neighbour is under water"],
+    "            parent[find(nr * n + nc)] = find(idx)",
+    "    if find(0) == find(n * n - 1):",
+    "        return t",
+  ],
+
+  record([grid]) {
+    const n = grid.length, N = n * n, steps = [], h = grid.flat(), pos = Array(N), xy = (i) => [Math.floor(i / n), i % n];
+    h.forEach((v, i) => { pos[v] = i; });
+    const near = (i) => { const [r, c] = xy(i); return [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < n && b < n).map(([a, b]) => a * n + b); };
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, t: -1, root: null, ...extra });
+    // The real run. runs[t] = after level t: the root of every flooded cell, and what this level joined.
+    const parent = [...Array(N).keys()], find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }, runs = [];
+    let answer = N - 1;
+    for (let t = 0; t < N; t++) {
+      const idx = pos[t], wet = near(idx).filter((k) => h[k] <= t), joined = new Set(wet.map(find)).size;
+      for (const k of wet) parent[find(k)] = find(idx);
+      runs.push({ idx, wet, joined, root: h.map((v, i) => v <= t ? find(i) : -1) });
+      if (find(0) === find(N - 1)) { answer = t; break; }
+    }
+    // The route inside the flooded part, and an independent check that no lower level connects the corners.
+    const route = (t) => {
+      if (h[0] > t) return null;
+      const from = new Map([[0, -1]]), q = [0];
+      for (const i of q) for (const k of near(i)) if (h[k] <= t && !from.has(k)) { from.set(k, i); q.push(k); }
+      if (!from.has(N - 1)) return { seen: q.length };
+      const path = [];
+      for (let i = N - 1; i >= 0; i = from.get(i)) path.unshift(i);
+      return { seen: q.length, path };
+    };
+    if (!route(answer)?.path || route(answer - 1)?.path) throw new Error("recorded run differs from flood fill");
+    // Best of the shortest paths: only right and down.
+    const low = [], back = [];
+    for (let i = 0; i < N; i++) {
+      const [r, c] = xy(i), c1 = [r && i - n, c && i - 1].filter((k, q) => q ? c : r), b = c1.sort((a, z) => low[a] - low[z])[0];
+      back[i] = c1.length ? b : -1; low[i] = Math.max(h[i], c1.length ? low[b] : 0);
+    }
+    const direct = [];
+    for (let i = N - 1; i >= 0; i = back[i]) direct.unshift(i);
+
+    /* 1. the problem */
+    push(0, ["Nước dâng lên từng chút", "The water keeps rising"], [`Mỗi ô của bảng ${n}×${n} có một độ cao, không ô nào bằng ô nào. Lúc <b>t</b>, mực nước cao đúng bằng t.`, `Each cell of this ${n}×${n} grid has its own height, all different. At time <b>t</b> the water stands at exactly level t.`]);
+    const demo = Math.min(answer, Math.floor(N / 3));
+    push(0, ["Chỉ bơi qua ô đã ngập", "Swim only where it is flooded"], [`Lúc t = ${demo}, những ô có độ cao từ ${demo} trở xuống đã ngập. Bơi giữa hai ô kề nhau đã ngập thì <b>không mất thời gian</b>.`, `At t = ${demo}, every cell of height ${demo} or less is under water. Swimming between two flooded neighbours <b>takes no time</b>.`], { t: demo });
+    push(0, ["Sớm nhất là lúc nào?", "How early can we get there?"], ["Tìm t <b>nhỏ nhất</b> để đi được từ góc trên trái tới góc dưới phải. Chỉ phải chờ nước, không phải đếm bước.", "Find the <b>smallest</b> t that lets us go from the top-left corner to the bottom-right one. We only wait for water, steps cost nothing."], { ends: true });
+
+    /* 2. the trap */
+    const same = low[N - 1] === answer;
+    push(1, ["Đi đường ngắn nhất?", "Take the shortest path?"], same ? [`Chỉ đi sang phải và xuống, ô cao nhất phải qua là ${low[N - 1]}. Ở ví dụ này thì <b>tình cờ đúng</b>, nhưng đường vòng có thể thấp hơn.`, `Going only right and down, the highest cell on the way is ${low[N - 1]}. Here that <b>happens to be right</b>, but a detour can be lower.`]
+      : [`Chỉ đi sang phải và xuống, khéo lắm vẫn phải qua ô cao <b>${low[N - 1]}</b>. Đường vòng chỉ cần chờ tới <b>${answer}</b>. Ít bước không có nghĩa là sớm.`, `Going only right and down, even the best route crosses height <b>${low[N - 1]}</b>. A detour needs only <b>${answer}</b>. Fewer steps does not mean earlier.`], { path: direct, peak: pos[low[N - 1]] });
+    let work = 0;
+    for (let t = 0; t <= answer; t++) work += route(t)?.seen || 0;
+    const again = work - route(answer).seen;
+    push(1, ["Mỗi lúc t lại dò từ đầu?", "Search again at every t?"], [`Đúng, nhưng phí: từ t = 0 tới ${answer} phải thăm tổng cộng <b>${work} lượt ô</b>, trong đó ${again} lượt là ô cũ. Với n = 50, có tới 2500 mức nước, mỗi mức tới 2500 ô.`, `Correct but wasteful: from t = 0 to ${answer} it makes <b>${work} cell visit${work === 1 ? "" : "s"}</b>, ${again} of them to cells already seen. With n = 50 there are up to 2500 levels of up to 2500 cells.`], { t: answer });
+
+    /* 3. the solution */
+    push(2, ["Mỗi lúc chỉ thêm đúng một ô", "Each moment adds just one cell"], [`Độ cao là các số 0 đến ${N - 1}, mỗi số một lần. Nên lúc t chỉ có <b>một ô mới ngập</b>: ô cao t. Giữ nguyên các vũng cũ, chỉ cần nối ô mới vào.`, `Heights are 0 to ${N - 1}, each used once. So at time t exactly <b>one new cell</b> floods: the one of height t. Keep the old ponds and just join the new cell.`], { lines: [0, 1], ends: true });
+    const name = (i) => `(${xy(i).join(", ")})`;
+    const roots = (t) => { const f = (i) => runs[t].root[i] < 0 ? null : h[runs[t].root[i]], a = f(0), b = f(N - 1); return [{ c: "g1", t: a === null ? ["góc đầu: chưa ngập", "start: still dry"] : [`góc đầu thuộc nhóm <strong>${a}</strong>`, `start is in group <strong>${a}</strong>`] }, { c: "g2", t: b === null ? ["góc đích: chưa ngập", "goal: still dry"] : [`góc đích thuộc nhóm <strong>${b}</strong>`, `goal is in group <strong>${b}</strong>`] }]; };
+    for (let t = 0; t <= answer; t++) {
+      const { idx, wet, joined, root } = runs[t], done = t === answer;
+      // Long runs in which the new cell only makes one pond bigger are shown three at a time.
+      let e = t;
+      if (answer > 12 && t > 2) while (e < answer - 1 && e - t < 2 && runs[t].joined === 1 && runs[e + 1].joined === 1) e++;
+      const at = { t: e, root: runs[e].root, fresh: runs.slice(t, e + 1).map((x) => x.idx), calc: roots(e), lines: done ? [2, 3, 4, 5, 6, 7, 8, 9] : wet.length ? [2, 3, 4, 5, 6, 7, 8] : [2, 3, 4, 5, 6, 8] };
+      if (e > t) push(2, [`t = ${t} đến ${e}: vũng lớn dần`, `t = ${t} to ${e}: a pond grows`], [`Tua nhanh ${e - t + 1} ô: mỗi ô mới chỉ chạm đúng một nhóm nên nhập vào nhóm đó. Hai góc vẫn chưa chung nhóm.`, `Fast-forward ${e - t + 1} cells: each new one touches exactly one group and joins it. The corners are still not in one group.`], at);
+      else if (done) push(2, [`t = ${t}: hai góc đã nối!`, `t = ${t}: the corners meet!`], N === 1 ? ["Bảng chỉ có một ô: vừa ngập là đã ở đích.", "There is only one cell: once it floods, we are there."] : [`Ô ${name(idx)} cao ${t} vừa ngập và nối ${joined === 1 ? "vào vũng bên cạnh" : `${joined} vũng thành một`}. Góc đầu và góc đích giờ <b>cùng một nhóm</b>.`, `Cell ${name(idx)} of height ${t} floods and ${joined === 1 ? "joins the pond beside it" : `ties ${joined} ponds into one`}. Start and goal are now <b>in the same group</b>.`], at);
+      else push(2, joined > 1 ? [`t = ${t}: nối ${joined} vũng làm một`, `t = ${t}: ${joined} ponds become one`] : joined ? [`t = ${t}: vũng lớn thêm`, `t = ${t}: a pond grows`] : [`t = ${t}: một vũng mới`, `t = ${t}: a new pond`],
+        joined > 1 ? [`Ô ${name(idx)} chạm ${joined} nhóm khác nhau và <b>gộp chúng lại</b>. Hai góc vẫn chưa chung nhóm.`, `Cell ${name(idx)} touches ${joined} different groups and <b>merges them</b>. The corners are still not in one group.`]
+          : joined ? [`Ô ${name(idx)} chạm một nhóm đã ngập nên nhập vào. Nó thành <b>gốc</b> của nhóm, nên tên nhóm là ${t}.`, `Cell ${name(idx)} touches one flooded group and joins it. It becomes the <b>root</b>, so the group is now called ${t}.`]
+            : [`Ô ${name(idx)} ngập, nhưng ${near(idx).length === 1 ? "ô kề" : "các ô kề"} còn khô. Nó đứng riêng thành nhóm ${t}.`, `Cell ${name(idx)} floods, but its neighbours are still dry. It stands alone as group ${t}.`], at);
+      t = e;
+    }
+
+    /* 4. the result */
+    const path = route(answer).path, end = { t: answer, path, peak: pos[answer] };
+    push(3, [`Kết quả: ${answer}`, `Result: ${answer}`], N === 1 ? ["Vừa xuất phát là đã tới, ngay lúc t = 0.", "We start at the goal, at time t = 0."] : [`Có một đường mà ô cao nhất chỉ là <b>${answer}</b>. Sớm hơn thì không được: lúc t = ${answer - 1} hai góc còn khác nhóm.`, `There is a route whose highest cell is just <b>${answer}</b>. No earlier time works: at t = ${answer - 1} the corners were still in different groups.`], { ...end, lines: [8, 9] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi ô ngập một lần và xem tối đa 4 ô kề: thời gian <b>O(n² · α(n²))</b>, gần như tỉ lệ với số ô. Bộ nhớ O(n²).", "Each cell floods once and looks at up to 4 neighbours: <b>O(n² · α(n²))</b> time, nearly linear in the number of cells. O(n²) memory."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Cần đường đi có <b>điểm cao nhất thấp nhất</b>: thêm các ô từ thấp tới cao và dùng <b>Union-Find</b>, dừng ngay khi hai đầu chung nhóm.", "To find the route whose <b>highest point is lowest</b>, add cells from low to high with <b>Union-Find</b>, and stop as soon as both ends share a group."], end);
+    return { n, h, pos, answer, steps };
+  },
+
+  draw(st, g, { n, h, pos }) {
+    const { W } = g, side = W >= 640, N = n * n, panel = side && st.root, gw = side ? W * .5 : W;
+    const c = Math.min(side ? 82 : 76, (side ? 290 : 256) / n, (gw - 16) / n), mid = panel ? gw / 2 : W / 2, x0 = mid - n * c / 2, y0 = side ? 84 : 92, X = (i) => x0 + (i % n + .5) * c, Y = (i) => y0 + (Math.floor(i / n) + .5) * c, b = c - 10, unit = (b - 4) / N;
+    // The clock: heights 0 .. n*n-1 on a ruler, water reaching t.
+    const rw = Math.min(W - 30, 560), rx = (W - rw) / 2, at = (t) => rx + rw * (t + 1) / N;
+    g.text("clock", W / 2, 11, st.t < 0 ? ["chưa có nước", "no water yet"] : [`mực nước t = ${st.t}`, `water level t = ${st.t}`], { size: 15, c: "g0", bold: true });
+    g.box("ruler", W / 2, 32, rw, 14, { fill: "pane", r: 7, layer: 0 });
+    g.box("level", rx + (at(st.t) - rx) / 2, 32, at(st.t) - rx, 14, { c: "g0", fill: "solid", edge: 0, r: 7 });
+    g.text("r0", rx, 52, 0, { size: 13 });
+    g.text("r1", rx + rw, 52, N - 1, { size: 13 });
+
+    const rs = st.root, color = (i) => rs[i] === rs[0] && rs[0] >= 0 ? "g1" : rs[i] === rs[N - 1] ? "g2" : "g3";
+    g.text("S", x0 + 4, y0 - 12, ["đi từ đây", "start here"], { size: 14, c: "g1", bold: true, a: "start" });
+    g.text("E", x0 + n * c - 4, y0 + n * c + 13, ["đích", "goal"], { size: 14, c: "g2", bold: true, a: "end" });
+    for (let i = 0; i < N; i++) {
+      const v = h[i], x = X(i), y = Y(i), foot = y + b / 2 - 1, wet = v <= st.t, earth = (v + 1) * unit, on = st.path?.includes(i), peak = st.peak === i, fresh = st.fresh?.includes(i), corner = st.ends && (i === 0 || i === N - 1);
+      g.box("e" + i, x, foot - earth / 2, b - 2, earth, { c: "soft", fill: "tint", edge: 0, r: 2, layer: 0 });
+      g.box("w" + i, x, wet ? foot - (earth + (st.t + 1) * unit) / 2 : foot - earth, b - 2, wet ? Math.max(3, (st.t - v) * unit) : 0, { c: "g0", fill: "solid", edge: 0, r: 2, layer: 0, dim: .5 });
+      const col = peak || fresh ? "red" : rs && wet ? color(i) : on ? "red" : corner ? (i ? "g2" : "g1") : wet ? "g0" : "line";
+      g.box("c" + i, x, y, b, b, { c: col, fill: "none", on: on || peak || fresh || corner || (rs && wet), edge: wet ? 2 : 1, pop: fresh });
+      const root = rs && wet && rs[i] === i;
+      if (root) g.box("root" + i, x, y, Math.min(34, b - 6), 26, { c: color(i), fill: "solid", r: 13, edge: 0 });
+      g.text("h" + i, x, y, v, { size: Math.min(20, c * .4), c: root ? "bg" : "ink", bold: root || peak || on });
+      // Bridges between flooded neighbours of one group.
+      if (rs && wet) for (const [k, dx, dy] of [[i + 1, 1, 0], [i + n, 0, 1]]) if ((dx ? (i + 1) % n : k < N) && h[k] <= st.t) g.box("j" + i + "-" + k, x + dx * c / 2, y + dy * c / 2, dx ? 12 : 16, dx ? 16 : 12, { c: color(i), fill: "solid", edge: 0, r: 2 });
+    }
+    if (st.path) st.path.slice(1).forEach((k, q) => { const a = st.path[q], dx = X(k) - X(a), dy = Y(k) - Y(a); g.line("p" + q, X(a) + dx * .33, Y(a) + dy * .33, X(a) + dx * .67, Y(a) + dy * .67, { arrow: true, c: "red", w: 3, layer: 2 }); });
+    const low = y0 + n * c + 13;
+    if (st.path) g.text("peak", mid, low + 20, [`ô cao nhất: ${h[st.peak]}`, `highest cell: ${h[st.peak]}`], { size: 14, c: "red", bold: true });
+    else if (rs) g.text("rootnote", mid, low + 20, ["số trên nền đặc: gốc nhóm", "solid number: group root"], { size: 14 });
+
+    if (panel) {
+      // The groups as union-find sees them, the root first.
+      const px = gw + 20, pw = W - px, groups = new Map(), s = 34, per = Math.floor((pw - 60) / s);
+      for (let t = st.t; t >= 0; t--) { const r = rs[pos[t]]; if (!groups.has(r)) groups.set(r, []); groups.get(r).push(t); }
+      g.text("gt", px, y0 - 12, ["Các nhóm (Union-Find), gốc đứng đầu", "Groups (union-find), root first"], { a: "start", size: 15 });
+      let y = y0 + 22;
+      for (const [r, list] of groups) {
+        const col = color(r);
+        list.sort((a, z) => z - a).forEach((v, q) => {
+          const row = Math.floor(Math.max(0, q - 1) / per), x = q ? px + 60 + ((q - 1) % per + .5) * s : px + 20;
+          g.box("m" + v, x, y + row * 34, q ? 28 : 38, q ? 26 : 30, { t: v, size: q ? 15 : 17, c: col, fill: q ? "tint" : "solid", r: q ? 6 : 15, from: [X(pos[v]), Y(pos[v])] });
+        });
+        if (list.length > 1) g.line("ar" + r, px + 58, y, px + 43, y, { arrow: true, c: col });
+        y += Math.ceil(Math.max(1, list.length - 1) / per) * 34 + 8;
+      }
+    }
+    g.text("floor", 0, low + 24, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
