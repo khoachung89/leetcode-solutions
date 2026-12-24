@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3734. Lexicographically Smallest Palindromic Permutation Greater Than Target: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 3734, Lexicographically Smallest Palindromic Permutation Greater Than Target. Only the first half is free, so copy as much of the target as the letters allow, then raise one letter as far right as possible and fill the rest in order. Viewers play, pause, step or scrub, switch language, change speed and try random strings. It reads like a next palindrome permutation visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/lexicographically-smallest-palindromic-permutation-greater-than-target/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">3734. Lexicographically Smallest Palindromic Permutation Greater Than Target</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3734, Lexicographically Smallest Palindromic Permutation Greater Than Target. Only the first half is free, so copy as much of the target as the letters allow, then raise one letter as far right as possible and fill the rest in order. Viewers play, pause, step or scrub, switch language, change speed and try random strings. It reads like a next palindrome permutation visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["aabbccdde", "badczabcd"] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["baba", "abba"] },
+    none: { name: ["Không có chuỗi nào", "No such string"], input: ["baba", "bbaa"] },
+  },
+  random() {
+    const R = (m) => Math.floor(Math.random() * m), h = 2 + R(3), a = Array.from({ length: h }, () => "abcd"[R(4)]), s = [...a, ...a]; if (R(2)) s.push("abcd"[R(4)]); const mix = (v) => v.map((c) => [Math.random(), c]).sort((p, q) => p[0] - q[0]).map((q) => q[1]).join(""); if (R(9) === 0) s[0] = "e";
+    return [mix(s), R(2) ? mix(s) : s.map(() => "abcd"[R(4)]).join("")];
+  },
+  code: [
+    ["có hơn (n mod 2) chữ lẻ lần: return \"\"", "more than (n mod 2) letters odd: return \"\""],
+    ["half = một nửa số lượng mỗi chữ, mid = chữ lẻ", "half = half of each count, mid = the odd letter"],
+    ["p = phần đầu target dài nhất half chép được", "p = longest target prefix half can copy"],
+    ["if chép trọn nửa đầu và lật ra > target:", "if the whole half copies and mirrors > target:"],
+    ["    return chuỗi đó", "    return it"],
+    ["for i từ min(p, h-1) về 0:", "for i from min(p, h-1) down to 0:"],
+    ["    giữ target[0..i), c = chữ nhỏ nhất > target[i]", "    keep target[0..i), c = smallest left > target[i]"],
+    ["    if có c: phần còn lại xếp tăng dần, lật, return", "    if c exists: sort the rest, mirror, return"],
+    "return \"\"",
+  ],
+
+  record([s, target]) {
+    const n = s.length, h = n >> 1, steps = [], pic = n <= 11, push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); }, cnt = {}; for (const c of [...s].sort()) cnt[c] = (cnt[c] || 0) + 1; const L = Object.keys(cnt), odd = L.filter((c) => cnt[c] % 2), okP = odd.length <= n % 2, mid = odd[0] || "", half = {}; for (const c of L) if (cnt[c] > 1) half[c] = cnt[c] >> 1; const H = Object.keys(half), mir = (f) => f + mid + [...f].reverse().join(""), q = (x) => (x.length > 24 ? x.slice(0, 22) + "…" : x), listed = (o) => Object.keys(o).filter((c) => o[c] > 0).map((c) => (o[c] > 1 ? `${c}×${o[c]}` : c)).join(", ");
+    let answer = "", p = 0, av = { ...half }; const log = []; if (okP) { while (p < h && av[target[p]] > 0) av[target[p++]]--; if (p === h) { const c = mir(target.slice(0, h)); if (c > target) answer = c; log.push({ k: "copy", c, ok: c > target }); } for (let i = Math.min(p, h - 1); i >= 0 && !answer; i--) { const a = { ...half }; for (const c of target.slice(0, i)) a[c]--; const c = H.find((x) => x > target[i] && a[x] > 0), left = { ...a }; if (c) { a[c]--; const rest = H.map((x) => x.repeat(a[x])).join(""); answer = mir(target.slice(0, i) + c + rest); log.push({ k: "raise", i, c, left, rest, ok: true }); } else log.push({ k: "raise", i, left, ok: false }); } }
+    if (h <= 5) { let best = ""; if (okP) { const go = (f, a) => { if (f.length === h) { const c = mir(f); if (c > target && (!best || c < best)) best = c; return; } for (const x of H) if (a[x]) go(f + x, { ...a, [x]: a[x] - 1 }); }; go("", half); } if (best !== answer) throw new Error("the greedy string differs from trying every palindrome"); }
+    const ini = {}, bag = { bag: { ...half } }, full = p === h && okP, c0 = full ? mir(target.slice(0, h)) : "";
+
+    push(0, ["Xếp lại thành chuỗi đối xứng", "Rearrange into a palindrome"], [`Xếp lại các chữ của <b>${q(s)}</b> thành chuỗi <b>đọc xuôi hay ngược đều như nhau</b>.`, `Rearrange the letters of <b>${q(s)}</b> into a string that <b>reads the same both ways</b>.`], { ...ini, src: true });
+    push(0, ["Lớn hơn target, nhưng sít nhất", "Above the target, but only just"], [`Trong các chuỗi đó, tìm chuỗi đứng <b>ngay sau</b> ${q(target)} theo từ điển. ${answer ? `Đáp án: <b>${q(answer)}</b>.` : "Ở đây không có, nên trả về chuỗi rỗng."}`, `Among those strings, find the one that comes <b>right after</b> ${q(target)} in the dictionary. ${answer ? `The answer: <b>${q(answer)}</b>.` : "Here none exists, so return an empty string."}`], answer ? { cand: answer } : {});
+    push(1, ["Lật nửa đầu của target?", "Just mirror the target's first half?"], !okP ? ["Lật nửa đầu của target thì được chuỗi đối xứng, nhưng còn phải <b>đủ đúng các chữ</b>. Ở đây không cách nào đối xứng được.", "Mirroring the target's first half gives a palindrome, but it must also <b>use exactly our letters</b>. Here no palindrome is possible."] : !full ? [`Nửa đầu của target cần những chữ mà ta <b>không có đủ</b>, nên không lật thẳng được.`, `The target's first half needs letters we <b>do not have enough of</b>, so it cannot simply be mirrored.`] : c0 > target ? [`Lật ra được ${q(c0)}, ở đây tình cờ lớn hơn target. Nhưng thường chuỗi lật ra <b>nhỏ hơn hoặc bằng</b> target, hoặc thiếu chữ.`, `Mirroring gives ${q(c0)}, which happens to exceed the target here. Often the mirror is <b>not above</b> the target, or letters are missing.`] : [`Lật ra được <b>${q(c0)}</b>, nhưng nó <b>${c0 === target ? "bằng đúng" : "nhỏ hơn"}</b> target. Cần một chuỗi lớn hơn hẳn.`, `Mirroring gives <b>${q(c0)}</b>, but that is <b>${c0 === target ? "equal to" : "below"}</b> the target. We need something strictly larger.`], full ? { cand: c0, bad: c0 <= target } : { bad: true });
+    push(1, ["Thử mọi cách xếp?", "Try every arrangement?"], ["Với 300 chữ, chỉ riêng nửa đầu đã có số cách xếp dài <b>hàng trăm chữ số</b>.", "With 300 letters, the first half alone has a number of arrangements that is <b>hundreds of digits</b> long."], ini);
+    push(2, ["Chỉ nửa đầu là tự do", "Only the first half is free"], okP ? [`Nửa sau là hình lật của nửa đầu. ${mid ? `Chữ ${mid} xuất hiện lẻ lần nên bắt buộc đứng giữa. ` : ""}Nửa đầu dùng đúng <b>một nửa</b> số lượng mỗi chữ${pic ? `: ${listed(half) || "không có chữ nào"}` : ""}.`, `The second half mirrors the first. ${mid ? `The letter ${mid} appears an odd number of times, so it must sit in the middle. ` : ""}The first half uses exactly <b>half</b> of each letter${pic ? `: ${listed(half) || "nothing"}` : ""}.`] : [`Có ${odd.length} chữ xuất hiện <b>lẻ lần</b>${odd.length <= 5 ? ` (${odd.join(", ")})` : ""}, nhưng chỉ ${n % 2 ? "một chữ" : "không chữ nào"} được đứng giữa. Không thể đối xứng.`, `${odd.length} letters appear an <b>odd</b> number of times${odd.length <= 5 ? ` (${odd.join(", ")})` : ""}, but ${n % 2 ? "only one" : "none"} can sit in the middle. No palindrome is possible.`], okP ? { ...bag, first: "", lines: [0, 1] } : { ...ini, lines: [0] });
+    if (okP) { push(2, [`Chép target được ${p} chữ`, `Copy ${p} letter${p === 1 ? "" : "s"} of the target`], [`Muốn sít target thì phải <b>giống nó càng dài càng tốt</b>. Từ số chữ đang có, chép được ${p} chữ đầu${p < h ? `, rồi thiếu chữ ${target[p]}` : ", trọn nửa đầu"}.`, `To stay close to the target, <b>match it for as long as possible</b>. With our letters we can copy the first ${p}${p < h ? `, then ${target[p]} is missing` : ", the whole half"}.`], { bag: { ...av }, first: target.slice(0, p), miss: p < h ? p : undefined, lines: [2] }); for (const e of log) if (pic || e.ok) push(2, e.k === "copy" ? e.ok ? ["Lật ra lớn hơn target: xong", "The mirror is larger: done"] : ["Lật ra chưa đủ lớn", "The mirror is not large enough"] : e.ok ? [`Vị trí ${e.i}: nâng ${target[e.i]} lên ${e.c}`, `Position ${e.i}: raise ${target[e.i]} to ${e.c}`] : [`Vị trí ${e.i}: không nâng được`, `Position ${e.i}: cannot be raised`], e.k === "copy" ? e.ok ? [`Chép trọn nửa đầu rồi lật: <b>${q(e.c)}</b>. Giống target dài nhất có thể mà vẫn lớn hơn, không gì sít hơn.`, `Copy the whole half and mirror it: <b>${q(e.c)}</b>. It matches the target the longest and is still larger, so nothing is closer.`] : [`Chép trọn nửa đầu rồi lật được <b>${q(e.c)}</b>, ${e.c === target ? "bằng" : "nhỏ hơn"} target. Phải nâng một chữ trong nửa đầu, <b>càng về bên phải càng tốt</b>.`, `Copying the whole half and mirroring gives <b>${q(e.c)}</b>, ${e.c === target ? "equal to" : "below"} the target. One letter of the half must go up, <b>as far right as possible</b>.`] : e.ok ? [`Trong các chữ còn lại (${pic ? listed(e.left) : "…"}), chữ nhỏ nhất lớn hơn ${target[e.i]} là <b>${e.c}</b>. ${e.rest ? `Đã lớn hơn target rồi, nên phần sau xếp <b>tăng dần</b>: ${q(e.rest)}.` : "Vậy là đủ nửa đầu."}`, `Among the letters left (${pic ? listed(e.left) : "…"}), the smallest above ${target[e.i]} is <b>${e.c}</b>. ${e.rest ? `We are already above the target, so the rest goes in <b>rising order</b>: ${q(e.rest)}.` : "That completes the half."}`] : [`Giữ ${e.i} chữ đầu thì còn ${listed(e.left)}. Không có chữ nào lớn hơn <b>${target[e.i]}</b>. Lùi sang trái một chỗ.`, `Keeping the first ${e.i} leaves ${listed(e.left)}. None is larger than <b>${target[e.i]}</b>. Move one place left.`], e.k === "copy" ? { cand: e.c, bad: !e.ok, good: e.ok, lines: e.ok ? [3, 4] : [3] } : e.ok ? { first: target.slice(0, e.i) + e.c + e.rest, at: e.i, bag: { ...e.left }, pick: e.c, cand: answer, lines: [5, 6, 7] } : { first: target.slice(0, e.i), at: e.i, fail: true, bag: { ...e.left }, lines: [5, 6] }); }
+    const end = answer ? { cand: answer, good: true } : { none: true }; push(3, answer ? [`Đáp án: ${q(answer)}`, `Answer: ${q(answer)}`] : ["Đáp án: chuỗi rỗng", "Answer: an empty string"], answer ? [`Ghép nửa đầu${mid ? ", chữ giữa" : ""} và hình lật: <b>${q(answer)}</b>, lớn hơn ${q(target)}.`, `Join the half${mid ? ", the middle letter" : ""} and the mirror: <b>${q(answer)}</b>, which is above ${q(target)}.`] : okP ? ["Không vị trí nào nâng lên được, nên không có chuỗi đối xứng nào lớn hơn target.", "No position can be raised, so no palindrome is above the target."] : ["Các chữ này không xếp được thành chuỗi đối xứng.", "These letters cannot form a palindrome."], { ...end, lines: answer ? log.at(-1).k === "copy" ? [4] : [7] : [8] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi vị trí đếm lại các chữ một lần: <b>O(n²)</b>, với n ≤ 300 chỉ vài chục nghìn bước. Bộ nhớ O(n).", "Each position recounts the letters once: <b>O(n²)</b>, a few tens of thousands of steps for n ≤ 300. Memory is O(n)."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Tìm chuỗi “ngay sau”: <b>giống càng dài càng tốt</b>, nâng một chữ <b>ít nhất có thể</b>, phần còn lại xếp nhỏ nhất. Với chuỗi đối xứng, chỉ cần nghĩ về nửa đầu.", "To find the “next” string: <b>match as long as possible</b>, raise one letter <b>as little as possible</b>, then make the rest smallest. For palindromes, think only about the first half."], end);
+    return { s, target, n, h, mid, pic, L: H, answer, steps };
+  },
+
+  draw(st, g, { s, target, n, h, mid, pic, L }) {
+    const { W } = g, side = W >= 640; if (!pic) { g.text("big", W / 2, 60, [`${n} chữ`, `${n} letters`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const lab = side ? 90 : 0, a = Math.min(54, (W - lab - 4) / n), x0 = W / 2 - (n * a + lab) / 2 + lab, X = (i) => x0 + (i + .5) * a, sz = Math.min(40, a - 5), small = { size: side ? 14 : 12.5, c: "soft" }, y1 = 40, y2 = 104, row = (id, t, vi, en, y) => (side ? g.text(id, x0 - 10, y, [vi, en], { a: "end", ...small }) : g.text(id, W / 2, y - 30, [vi, en], small));
+    row("l1", 0, "target", "target", y1); const cand = st.cand ? [...st.cand] : null, dif = cand && !st.first ? cand.findIndex((c, i) => c !== target[i]) : -1;
+    [...target].forEach((c, i) => { const hot = st.at === i || st.miss === i || dif === i; g.box("t" + i, X(i), y1, sz, sz, { t: c, size: 18, bold: hot || i < h, r: 8, c: hot ? "g1" : "soft", fill: hot ? "tint" : "pane", on: hot }); });
+    const f = st.first, show = st.src ? null : cand; row("l2", 0, st.src ? "các chữ đang có" : "chuỗi của ta", st.src ? "our letters" : "our string", y2); for (let i = 0; i < n; i++) { const m = n % 2 && i === h, back = i >= n - h, j = back ? n - 1 - i : i; let t = "", c = "line", fill = "pane", on = false; if (st.src) { t = s[i]; c = "g0"; fill = "tint"; } else if (f !== undefined) { const v = m ? mid : f[j] ?? ""; t = v; if (v) { c = m ? "g3" : st.at === undefined || j < st.at ? "g0" : j === st.at ? "g1" : "g2"; fill = back ? "pane" : j === st.at ? "solid" : "tint"; } if (!back && !m && (st.fail && i === st.at || st.miss === i)) { t = "?"; c = "red"; fill = "tint"; on = true; } } else if (show) { t = show[i]; c = st.bad ? "red" : m ? "g3" : "g2"; fill = st.good ? "solid" : back ? "pane" : "tint"; if (dif === i) on = true; } else if (st.none) { t = "–"; c = "line"; } g.box("c" + i, X(i), y2, sz, sz, { t, size: 18, bold: true, r: 8, c, fill, on, dash: back && f !== undefined && !!t }); }
+    if (!st.src && n > 1) g.line("ax", X(h - (n % 2 ? 0 : .5)), y2 + sz / 2 + 4, X(h - (n % 2 ? 0 : .5)), y2 + sz / 2 + 14, { c: "g3", w: 2 });
+    const y = 158; if (st.bag) { g.text("bt", W / 2, y, ["chữ còn lại cho nửa đầu", "letters left for the first half"], small); const w = Math.min(64, (W - 4) / Math.max(1, L.length)); L.forEach((c, i) => { const v = st.bag[c] || 0, big = st.at !== undefined && c > target[st.at], pk = st.pick === c; g.box("b" + c, W / 2 + (i - (L.length - 1) / 2) * w, y + 26, w - 8, 30, { t: `${c} × ${v}`, size: Math.min(16, w / 3.6), bold: true, r: 8, c: !v ? "line" : pk ? "g1" : big ? "g2" : "g0", fill: pk ? "solid" : v ? "tint" : "pane", dim: !v && .5 }); }); g.text("bn", W / 2, y + 54, st.at !== undefined ? st.fail ? [`không chữ nào lớn hơn ${target[st.at]}`, `none is above ${target[st.at]}`] : [`cam: chữ được nâng lên`, "orange: the raised letter"] : "", { ...small, c: st.fail ? "red" : "g1" }); } else g.text("cp", W / 2, y + 4, st.src ? ["dùng đúng các chữ này", "use exactly these letters"] : dif >= 0 ? cand[dif] > target[dif] ? [`khác đầu tiên: ${cand[dif]} lớn hơn ${target[dif]}`, `first difference: ${cand[dif]} is above ${target[dif]}`] : [`khác đầu tiên: ${cand[dif]} nhỏ hơn ${target[dif]}`, `first difference: ${cand[dif]} is below ${target[dif]}`] : cand && !st.first ? ["giống hệt target", "identical to the target"] : st.none ? ["không có chuỗi phù hợp", "no string fits"] : "", { ...small, bold: true, c: st.bad ? "red" : "g2" });
+    g.text("floor", 0, y + 66, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
