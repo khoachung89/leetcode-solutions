@@ -1,0 +1,53 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3686, Number of Stable Subsequences. To extend a subsequence only its last parity and the length of its tail matter, so four counters hold them all. Viewers play, pause, step or scrub, switch language, change speed and try random arrays. It reads like a four-counter visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[3, 1, 4, 5, 7, 2]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[2, 3, 4, 2]] },
+    odd: { name: ["Toàn số lẻ", "All odd"], input: [[1, 3, 5]] },
+  },
+  random() {
+    return [Array.from({ length: 4 + Math.floor(Math.random() * 5) }, () => 1 + Math.floor(Math.random() * 20))];
+  },
+  code: [
+    ["one = [0, 0]     # đuôi dài 1, kết thúc chẵn / lẻ", "one = [0, 0]     # tail of 1, ending even / odd"],
+    ["two = [0, 0]     # đuôi dài 2, kết thúc chẵn / lẻ", "two = [0, 0]     # tail of 2, ending even / odd"],
+    "for x in nums:",
+    ["    p = x % 2, q = 1 - p     # q: loại còn lại", "    p = x % 2, q = 1 - p     # q: the other kind"],
+    ["    add1 = one[q] + two[q] + 1   # đổi loại, hoặc bắt đầu", "    add1 = one[q] + two[q] + 1   # switch, or start"],
+    ["    add2 = one[p]                # đuôi 1 thành 2", "    add2 = one[p]                # tail 1 becomes 2"],
+    "    one[p] += add1,  two[p] += add2",
+    ["return tổng bốn ô", "return sum of the four"],
+  ],
+
+  record([nums]) {
+    const Q = 1000000007, n = nums.length, steps = [], pic = n <= 9 && Math.max(...nums) < 1000, num = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "."), numE = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","), es = (x) => (x === 1 ? "" : "s"), push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); };
+    let one = [0, 0], two = [0, 0]; const log = []; nums.forEach((x, i) => { const p = x % 2, q = 1 - p, a1 = (one[q] + two[q] + 1) % Q, a2 = one[p], o = [...one], t = [...two]; one = [...one]; two = [...two]; one[p] = (one[p] + a1) % Q; two[p] = (two[p] + a2) % Q; log.push({ i, x, p, q, a1, a2, o, t, one, two }); }); const answer = (one[0] + one[1] + two[0] + two[1]) % Q;
+    let lazy = null; if (n <= 14) { let c = 0; lazy = 0; for (let m = 1; m < 1 << n; m++) { const s = []; for (let i = 0; i < n; i++) if (m >> i & 1) s.push(i); const same = (k) => nums[s[k]] % 2 === nums[s[k + 1]] % 2 && nums[s[k]] % 2 === nums[s[k + 2]] % 2; let a = true, b = true; for (let k = 0; k + 2 < s.length; k++) if (same(k)) { a = false; if (s[k + 2] === s[k] + 2) b = false; } if (a) c++; if (b) lazy++; } if (c !== answer) throw new Error("the four counters differ from listing every subsequence"); }
+    const bad = lazy !== null && lazy !== answer; let tri = null; for (let i = 0; i < n && n <= 14; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) if (nums[i] % 2 === nums[j] % 2 && nums[j] % 2 === nums[k] % 2 && (!tri || tri[2] === tri[0] + 2 && k > i + 2)) tri = [i, j, k]; const T = tri && tri.map((i) => nums[i]).join(", "), kv = ["chẵn", "lẻ"], ke = ["even", "odd"], good = n > 3 ? [0, 1, ...nums.map((_, i) => i).slice(2).filter((i) => nums[i] % 2 !== nums[1] % 2).slice(0, 1)] : [0];
+
+    push(0, ["Không có ba số cùng loại đứng liền", "No three alike in a row"], [`Chọn vài số theo thứ tự. Cấm <b>ba số đứng liền nhau trong dãy đã chọn</b> cùng chẵn hoặc cùng lẻ.${tri && pic ? ` Ở đây ${T} bị cấm.` : ""}`, `Pick some numbers in order. <b>Three neighbours in the picked row</b> may not be all even or all odd.${tri && pic ? ` Here ${T} is not allowed.` : ""}`], { pick: tri, no: !!tri });
+    push(0, ["Đếm các cách chọn", "Count the ways to pick"], [`Có <b>${num(answer)}</b> cách chọn hợp lệ, lấy dư cho 1.000.000.007.${pic && n > 3 ? ` Ví dụ ${good.map((i) => nums[i]).join(", ")}.` : ""}`, `There are <b>${numE(answer)}</b> valid ways, modulo 1,000,000,007.${pic && n > 3 ? ` For instance ${good.map((i) => nums[i]).join(", ")}.` : ""}`], { pick: n > 3 ? good : null });
+    push(1, ["Chỉ tránh ba số kề nhau trong mảng?", "Avoid only three neighbours of the array?"], bad ? [`Đếm như vậy ra <b>${num(lazy)}</b>, không phải <b>${num(answer)}</b>. Dãy ${T} không kề nhau trong mảng, nhưng <b>bỏ các số ở giữa</b> đi thì chúng đứng liền nhau.`, `That counts <b>${numE(lazy)}</b>, not <b>${numE(answer)}</b>. The numbers ${T} are not neighbours in the array, but once we <b>skip what lies between</b>, they are.`] : ["Ở đây tình cờ đúng. Nhưng với 1, 3, 2, 5, khi <b>bỏ số 2</b> thì 1, 3, 5 đứng liền nhau và bị cấm.", "It happens to work here. But with 1, 3, 2, 5, once we <b>skip the 2</b>, the numbers 1, 3, 5 become neighbours and are not allowed."], { pick: tri, no: !!tri });
+    push(1, ["Thử mọi cách chọn?", "Try every way to pick?"], ["Mỗi số lấy hoặc bỏ: 100.000 số thì số cách dài hơn <b>30.000 chữ số</b>.", "Each number is taken or skipped: with 100,000 numbers the count has over <b>30,000 digits</b>."], {});
+    push(2, ["Chỉ cần nhớ cái đuôi", "Only the tail matters"], ["Muốn nối thêm một số, chỉ cần biết dãy <b>kết thúc bằng số chẵn hay lẻ</b> và <b>đuôi cùng loại dài 1 hay 2</b>. Vậy mọi dãy nằm gọn trong bốn ô đếm.", "To add a number we only need to know whether the row <b>ends even or odd</b> and whether <b>its tail of that kind has length 1 or 2</b>. So four counters hold every row."], { one: [0, 0], two: [0, 0], lines: [0, 1] });
+    push(2, ["Nối số mới vào đâu?", "Where can the new number go?"], ["Nối sau dãy <b>khác loại</b> hoặc đứng một mình: đuôi dài 1. Nối sau đuôi 1 <b>cùng loại</b>: đuôi dài 2. Nối sau đuôi 2 cùng loại thì <b>bị cấm</b>.", "After a row of the <b>other kind</b>, or on its own: tail of 1. After a tail of 1 of the <b>same kind</b>: tail of 2. After a tail of 2 of the same kind: <b>not allowed</b>."], { one: [0, 0], two: [0, 0], lines: [4, 5] });
+    if (pic) log.forEach((s) => push(2, [`Số ${s.x}, là số ${kv[s.p]}`, `Number ${s.x}, ${ke[s.p]}`], [`Đuôi 1 ${kv[s.p]} thêm ${s.o[s.q]} + ${s.t[s.q]} + 1 = <b>${s.a1}</b> dãy. Đuôi 2 ${kv[s.p]} thêm <b>${s.a2}</b>, lấy từ đuôi 1 lúc trước. Các dãy cũ vẫn giữ nguyên.`, `Tail 1 ${ke[s.p]} gains ${s.o[s.q]} + ${s.t[s.q]} + 1 = <b>${s.a1}</b> row${es(s.a1)}. Tail 2 ${ke[s.p]} gains <b>${s.a2}</b>, from the old tail 1. All earlier rows stay.`], { i: s.i, one: s.one, two: s.two, p: s.p, a: [s.a1, s.a2], old: [s.o, s.t], lines: [3, 4, 5, 6] }));
+    const end = { one, two, final: true, i: n }; push(3, [`Đáp án: ${num(answer)}`, `Answer: ${numE(answer)}`], pic ? [`Cộng bốn ô: ${one[0]} + ${two[0]} + ${one[1]} + ${two[1]} = <b>${num(answer)}</b>.`, `Add the four counters: ${one[0]} + ${two[0]} + ${one[1]} + ${two[1]} = <b>${numE(answer)}</b>.`] : [`Cộng bốn ô, lấy dư: <b>${num(answer)}</b>.`, `Add the four counters, modulo the limit: <b>${numE(answer)}</b>.`], { ...end, lines: [7] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi số chỉ vài phép cộng: <b>O(n)</b> thời gian, bộ nhớ đúng <b>bốn số</b>.", "A few additions per number: <b>O(n)</b> time and just <b>four numbers</b> of memory."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Đếm dãy con thì hỏi: để nối tiếp, <b>cần nhớ gì về cái đuôi</b>? Mọi dãy có đuôi giống nhau được gộp vào <b>một ô đếm</b>.", "When counting subsequences, ask <b>what about the tail matters</b> for adding more. All rows with the same tail share <b>one counter</b>."], end);
+    return { nums, pic, answer, steps };
+  },
+
+  draw(st, g, { nums, pic, answer }) {
+    const { W } = g, side = W >= 640, n = nums.length; if (!pic) { g.text("big", W / 2, 60, [`${n} số`, `${n} numbers`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const small = { size: side ? 14 : 12.5, c: "soft" }, a = Math.min(64, (W - 8) / n), X = (i) => W / 2 + (i - (n - 1) / 2) * a, F = 312, C = ["g0", "g1"];
+    nums.forEach((v, i) => { const pk = st.pick?.includes(i), cur = st.i === i; g.box("n" + i, X(i), 30, a - 6, 38, { t: v, size: Math.min(18, (a - 8) * 1.6 / String(v).length), bold: true, r: 8, c: pk && st.no ? "red" : C[v % 2], fill: cur || pk ? "solid" : "tint", dim: (st.pick && !pk || st.i !== undefined && i > st.i) && .4 }); });
+    g.text("key", W / 2, 66, ["xanh: số chẵn · cam: số lẻ", "blue: even · orange: odd"], small);
+    if (!st.one) { if (st.pick) { const P = st.pick, b = 50; P.forEach((i, k) => g.box("q" + k, W / 2 + (k - (P.length - 1) / 2) * b, 150, 42, 42, { t: nums[i], size: Math.min(18, 60 / String(nums[i]).length), bold: true, r: 9, c: st.no ? "red" : C[nums[i] % 2], fill: "tint" })); g.text("ql", W / 2, 114, ["dãy đã chọn", "the picked row"], small); g.text("qr", W / 2, 192, st.no ? [`ba số ${["chẵn", "lẻ"][nums[P[0]] % 2]} đứng liền: cấm`, `three ${["even", "odd"][nums[P[0]] % 2]} in a row: not allowed`] : ["hợp lệ", "allowed"], { size: 15, bold: true, c: st.no ? "red" : "g2" }); } g.text("floor", 0, F, ""); return; }
+    const cw = Math.min(150, (W - 90) / 2), gx = side ? 110 : 50, x0 = W / 2 - (2 * cw + gx) / 2, cx = [x0 + cw / 2, x0 + cw * 1.5 + gx], cy = [140, 236], h = 54, p = st.p, q = 1 - p;
+    g.text("t1", cx[0], 96, ["đuôi dài 1", "tail of 1"], { ...small, bold: true }); g.text("t2", cx[1], 96, ["đuôi dài 2", "tail of 2"], { ...small, bold: true });
+    [0, 1].forEach((r) => { [st.one[r], st.two[r]].forEach((v, k) => { const hit = p === r, src = p !== undefined && (r === q || k === 0 && r === p); g.box(`c${r}${k}`, cx[k], cy[r], cw, h, { t: v, size: Math.min(22, (cw - 10) * 1.6 / String(v).length), bold: true, r: 10, c: st.final ? "g2" : C[r], fill: st.final ? "solid" : "tint", on: hit, layer: 1 }); g.text(`l${r}${k}`, cx[k], cy[r] + (r ? 1 : -1) * 0 + h / 2 + 12, hit ? [`${st.old[k][r]} + ${st.a[k]}`, `${st.old[k][r]} + ${st.a[k]}`] : r ? ["kết thúc lẻ", "ends odd"] : ["kết thúc chẵn", "ends even"], { ...small, bold: hit, c: hit ? C[r] : "soft" }); }); });
+    if (p !== undefined) { const Y = cy[p], Z = cy[q], up = p ? 1 : -1, l0 = cy[0] + h / 2 + 22, l1 = cy[1] - h / 2 - 2; g.line("f1", cx[0] - cw / 2 + 12, p ? cy[0] + h / 2 : cy[1] - h / 2, cx[0] - cw / 2 + 12, p ? cy[1] - h / 2 - 2 : cy[0] + h / 2 + 2, { c: C[q], w: 2.5, arrow: true }); g.line("f2", cx[1] - cw / 2 + 2, p ? cy[0] + h / 2 - 4 : cy[1] - h / 2 + 4, cx[0] + cw / 2 - 2, p ? cy[1] - h / 2 + 4 : cy[0] + h / 2 - 4, { c: C[q], w: 2.5, arrow: true }); g.line("f3", cx[0] + cw / 2 + 2, Y, cx[1] - cw / 2 - 3, Y, { c: C[p], w: 2.5, arrow: true }); }
+    g.text("cap", W / 2, F - 12, st.final ? [`tổng = ${answer}`, `sum = ${answer}`] : p !== undefined ? ["mũi tên: dãy cũ được nối thêm số mới", "arrows: old rows that take the new number"] : "", st.final ? { size: 18, bold: true, c: "g2" } : small); g.text("floor", 0, F, "");
+  },
+};
