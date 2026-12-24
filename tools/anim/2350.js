@@ -1,0 +1,39 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2350, Shortest Impossible Sequence of Rolls. Cut the rolls into blocks that each show every face, and the number of full blocks tells how long a sequence is always there. Viewers play, pause, step or scrub, switch language, change speed and try random rolls. It reads like a greedy subsequence visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 2, 1, 2, 3, 3, 2, 4, 1], 4] },
+    two: { name: ["Hai mặt", "Two faces"], input: [[1, 1, 2, 2], 2] },
+    miss: { name: ["Thiếu một mặt", "A face is missing"], input: [[1, 1, 3, 2, 2, 2, 3, 3], 4] },
+  },
+  random() { const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), k = R(2, 4); return [Array.from({ length: R(8, 10) }, () => R(1, k)), k]; },
+  code: [
+    ["thấy = {},  khối = 0", "seen = {},  blocks = 0"],
+    ["với mỗi lần gieo x:", "for each roll x:"],
+    ["    thêm x vào thấy", "    add x to seen"],
+    ["    nếu thấy đủ k mặt:", "    if seen has all k faces:"],
+    ["        khối += 1;  thấy = {}", "        blocks += 1;  seen = {}"],
+    ["return khối + 1", "return blocks + 1"],
+  ],
+
+  record([A, k]) {
+    const n = A.length, small = n <= 11 && k <= 6, B = [], log = []; let s = new Set(), st = 0; for (let i = 0; i < n; i++) { const nw = !s.has(A[i]); s.add(A[i]); const full = s.size === k; if (small) log.push({ i, st, nw, full, seen: [...s], b: B.length + (full ? 1 : 0) }); if (full) { B.push([st, i]); st = i + 1; s = new Set(); } } const ans = B.length + 1; let miss = 1; while (s.has(miss)) miss++; const bad = small ? [...B.map((b) => A[b[1]]), miss] : [];
+    if (small) { let p = 0; for (const x of A) if (x === bad[p]) p++; if (p === bad.length) throw new Error("the claimed missing sequence is there after all"); if (k ** (ans - 1) <= 5000) { const go = (from, d) => { if (!d) return true; for (let x = 1; x <= k; x++) { const i = A.indexOf(x, from); if (i < 0 || !go(i + 1, d - 1)) return false; } return true; }; if (!go(0, ans - 1)) throw new Error("a shorter sequence is already missing"); } }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), f = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, ","), bl = (x) => `${e(x)} ${x === 1 ? "block" : "blocks"}`;
+    push(0, ["Dãy ngắn nhất không lấy ra được", "The shortest sequence you cannot pick"], [`Xúc xắc ${f(k)} mặt đã gieo ${f(n)} lần. Có thể <b>bỏ bớt</b> vài lần gieo, giữ nguyên thứ tự, để được dãy khác. Dãy ngắn nhất <b>không thể có được</b> dài bao nhiêu?`, `A ${e(k)}-sided die was rolled ${e(n)} times. You may <b>skip</b> rolls, keeping the order, to get other sequences. How long is the shortest one you <b>cannot get</b>?`], {});
+    push(1, ["Thử mọi dãy?", "Try every sequence?"], [`Dãy dài L có <b>${f(k)}ᴸ</b> kiểu. Độ dài cần tìm lại chưa biết trước.`, `There are <b>${e(k)}ᴸ</b> sequences of length L, and the right L is not known in advance.`], {});
+    push(2, ["Cắt thành khối đủ mặt", "Cut into blocks with every face"], [`Cứ gom tới khi <b>thấy đủ ${f(k)} mặt</b> thì đóng một khối. Mỗi khối luôn cho mình chọn <b>mặt nào cũng được</b>.`, `Keep collecting until <b>all ${e(k)} faces</b> appear, then close the block. A block always offers <b>any face you want</b>.`], { lines: [0, 3, 4] });
+    if (small) { let last = -1; log.forEach((l) => { const first = !l.st; if (!first && !l.full && l.i !== n - 1) return; push(2, l.full ? [`Đóng khối thứ ${l.b}`, `Block ${l.b} is complete`] : first ? [`Gieo ra ${A[l.i]}`, `A roll of ${A[l.i]}`] : ["Phần cuối chưa đủ mặt", "The rest is not complete"], l.full ? [`Mặt <b>${A[l.i]}</b> là mặt cuối cùng xuất hiện trong khối này.`, `Face <b>${A[l.i]}</b> is the last to show up in this block.`] : first ? (l.nw ? [`Mặt mới. Đã thấy <b>${l.seen.length} trên ${k} mặt</b>.`, `A new face: <b>${l.seen.length} of ${k}</b> seen.`] : ["Mặt này <b>đã thấy rồi</b>, không thêm gì.", "<b>Seen already</b>, so nothing changes."]) : [`Còn thiếu mặt <b>${miss}</b>, nên không đóng khối.`, `Face <b>${miss}</b> is missing, so the block stays open.`], { u: l.i, st: l.st, seen: l.seen, bs: B.filter((b) => b[1] <= l.i), lines: l.full ? [1, 2, 3, 4] : [1, 2] }); }); }
+    else push(2, ["Đi hết các lần gieo", "Go through the rolls"], ["Chỉ cần nhớ <b>đã thấy mấy mặt</b> trong khối hiện tại.", "Just remember <b>which faces</b> the current block has shown."], { lines: [1, 2, 3, 4] });
+    const F = small ? { u: n, st: n, bs: B, seen: null, bad, end: true } : {}; push(2, B.length ? [`${f(B.length)} khối nói lên điều gì?`, `What ${bl(B.length)} ${B.length === 1 ? "tells" : "tell"} us`] : ["Không có khối nào", "Not a single block"], B.length ? [`Dãy dài ${f(B.length)} nào cũng có: <b>mỗi khối lấy một mặt</b>. Còn dãy gồm <b>mặt cuối của mỗi khối</b> rồi thêm mặt ${f(miss)} thì không có.`, `Any sequence of length ${e(B.length)} is there: <b>take one face per block</b>. But the <b>last face of each block</b>, then face ${e(miss)}, is not.`] : [`Mặt <b>${f(miss)}</b> chưa từng xuất hiện, nên chỉ một lần gieo đã là dãy không có.`, `Face <b>${e(miss)}</b> never appears, so a single roll is already impossible.`], { ...F, lines: [5] });
+    push(3, [`Kết quả: ${f(ans)}`, `Result: ${e(ans)}`], small ? [`Chẳng hạn dãy <b>${bad.join(", ")}</b> không lấy ra được.`, `For example, <b>${bad.join(", ")}</b> cannot be picked out.`] : ["Bằng số khối <b>cộng một</b>.", "The number of blocks <b>plus one</b>."], F);
+    push(3, ["Chi phí", "Cost"], ["Đi qua các lần gieo <b>đúng một lần</b>.", "The rolls are read <b>exactly once</b>."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Hỏi về <b>mọi dãy con</b> thì cắt tham lam thành khối ngắn nhất <b>chứa đủ lựa chọn</b>, rồi đếm khối.", "For questions about <b>all subsequences</b>, greedily cut the shortest blocks that <b>hold every choice</b>, and count them."], F);
+    return { answer: ans, steps, A, k, n, small };
+  },
+
+  draw(st, g, { A, k, n, small }) {
+    const { W } = g; if (!small) { g.text("big", W / 2, 60, [`${n} lần gieo, ${k} mặt`, `${n} ${n === 1 ? "roll" : "rolls"}, ${k} ${k === 1 ? "face" : "faces"}`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const u = Math.min(62, (W - 10) / n), X = (i) => W / 2 + (i - (n - 1) / 2) * u, bs = st.bs || [], Y = 56, ends = new Set(bs.map((b) => b[1])); bs.forEach(([a, b], i) => { g.box("b" + i, (X(a) + X(b)) / 2, Y, X(b) - X(a) + u - 2, 54, { c: "g2", fill: "none", r: 9, layer: 0 }); g.text("bl" + i, (X(a) + X(b)) / 2, 16, [`khối ${i + 1}`, `block ${i + 1}`], { size: 14, c: "g2", bold: true }); }); A.forEach((v, i) => { const cur = st.seen && i >= st.st && i <= st.u && !ends.has(i), inb = bs.some(([a, b]) => i >= a && i <= b), hit = st.bad && ends.has(i); g.box("a" + i, X(i), Y, u - 9, 38, { t: String(v), size: 19, bold: true, c: hit ? "red" : inb ? "g2" : cur ? "g1" : "g0", fill: inb || cur || st.u === undefined ? "tint" : "pane", on: i === st.u || hit, r: 6, layer: 1 }); });
+    if (st.bad) { g.text("m", W / 2, 116, ["dãy không lấy ra được", "a sequence that cannot be picked"], { size: 14, c: "red" }); st.bad.forEach((v, i) => g.box("q" + i, W / 2 + (i - (st.bad.length - 1) / 2) * 54, 150, 44, 40, { t: String(v), size: 20, bold: true, c: "red", fill: "tint", r: 7 })); } else { g.text("m2", W / 2, 116, st.seen ? ["các mặt đã thấy trong khối này", "faces seen in this block"] : ["các mặt của xúc xắc", "the faces of the die"], { size: 14 }); for (let v = 1; v <= k; v++) { const on = st.seen?.includes(v); g.box("s" + v, W / 2 + (v - (k + 1) / 2) * 54, 150, 44, 40, { t: String(v), size: 20, bold: true, c: on ? "g1" : "line", ink: on ? undefined : "soft", fill: on ? "tint" : "pane", on: on && A[st.u] === v, r: 10 }); } } g.text("floor", 0, 182, "");
+  },
+};
