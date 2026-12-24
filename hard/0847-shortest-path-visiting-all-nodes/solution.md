@@ -1,6 +1,6 @@
 # 847. Shortest Path Visiting All Nodes
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Bit Manipulation, Breadth-First Search, Graph Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-visiting-all-nodes/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Bit Manipulation, Breadth-First Search, Graph Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
