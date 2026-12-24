@@ -1,0 +1,39 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2151, Maximum Good People Based on Statements. Every choice of who is good is tested by checking only what the assumed good people said. Viewers play, pause, step or scrub, switch language, change speed and try random statements. It reads like a bitmask enumeration visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[2, 1, 2], [1, 2, 2], [2, 0, 2]]] },
+    two: { name: ["Tố cáo nhau", "Mutual blame"], input: [[[2, 0], [0, 2]]] },
+    four: { name: ["Bốn người", "Four people"], input: [[[2, 1, 0, 2], [2, 2, 2, 0], [2, 2, 2, 2], [0, 2, 2, 2]]] },
+  },
+  random() { const n = 3 + Math.floor(Math.random() * 2); return [Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 2 : [0, 1, 1, 2, 2][Math.floor(Math.random() * 5)])))]; },
+  code: [
+    ["với mỗi nhóm người giả sử là tốt:", "for each group assumed to be good:"],
+    ["    nhóm không đông hơn tốt nhất: bỏ qua", "    no larger than the best: skip"],
+    ["    với mỗi i trong nhóm, mỗi câu i nói về j:", "    for each i in it, each thing i says of j:"],
+    ["        trái với giả sử về j: loại nhóm này", "        it clashes with j's side: reject"],
+    ["    không trái chỗ nào: tốt nhất = số người", "    no clash: best = size of the group"],
+    ["return tốt nhất", "return best"],
+  ],
+
+  record([Q]) {
+    const n = Q.length, small = n <= 4, pc = (x) => { let c = 0; for (; x; x &= x - 1) c++; return c; }; let best = 0, bm = 0; const all = [], F0 = Q.map((r) => { let g = 0, b = 0; r.forEach((s, j) => { if (s === 1) g |= 1 << j; else if (s === 0) b |= 1 << j; }); return [g, b]; }); for (let m = 0; m < 1 << n; m++) { const c = pc(m); if (c <= best) continue; let cl = null; for (let i = 0; i < n && !cl; i++) if ((m >> i) & 1) { const [g, b] = F0[i]; if ((g & ~m) || (b & m)) for (let j = 0; j < n; j++) { const s = Q[i][j]; if (s !== 2 && s !== ((m >> j) & 1)) { cl = [i, j]; break; } } } const o = best; if (!cl) { best = c; bm = m; } if (small) all.push({ m, c, cl, o }); }
+    if (n <= 9) { let z = 0; const go = (i, m) => { if (i === n) { z = Math.max(z, pc(m)); return; } for (const v of [0, 1]) { let ok = true; for (let j = 0; j < i && ok; j++) { const w = (m >> j) & 1; if (v && Q[i][j] !== 2 && Q[i][j] !== w) ok = false; if (w && Q[j][i] !== 2 && Q[j][i] !== v) ok = false; } if (ok && !(v && Q[i][i] === 0)) go(i + 1, m | (v << i)); } }; go(0, 0); if (z !== best) throw new Error("backtracking person by person disagrees"); }
+    const log = []; if (small) { const lim = 7; let bad = 0; const keep = all.filter((x) => !x.cl).length; for (const x of all) { if (x.cl && bad >= lim - keep) continue; if (x.cl) bad++; log.push(x); } } const cut = all.length - log.length;
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), S = small ? { m: null } : {}, f = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, ","), nm = (m) => Q.map((_, i) => i).filter((i) => (m >> i) & 1);
+    push(0, ["Nhiều nhất mấy người tốt?", "How many can be good?"], ["Người tốt <b>luôn nói thật</b>. Người xấu nói sao cũng được. Mỗi hàng là lời của một người về những người khác. Có thể có nhiều nhất bao nhiêu người tốt?", "A good person <b>always tells the truth</b>. A bad one may say anything. Each row is what one person says of the others. At most how many can be good?"], S);
+    push(1, ["Ai được khen nhiều thì tốt?", "Trust whoever is praised most?"], ["Không chắc: lời khen của <b>người xấu chẳng có giá trị</b>. Phải biết ai tốt rồi mới biết <b>nên tin câu nào</b>.", "Not safe: praise from <b>a bad person proves nothing</b>. You need to know who is good before you know <b>which words to trust</b>."], S);
+    push(2, ["Giả sử rồi kiểm tra", "Assume, then check"], [`Chỉ có tối đa 15 người, nên thử hết <b>${f(2 ** n)} cách chọn</b> nhóm tốt. Với mỗi cách, chỉ cần soi <b>lời của người được coi là tốt</b>.`, `With at most 15 people, try all <b>${e(2 ** n)} choices</b> of the good group. For each, check only <b>what the assumed good people say</b>.`], { ...S, lines: [0, 2] });
+    if (small) log.forEach((l) => { const g = nm(l.m); push(2, g.length === 1 ? [`Giả sử chỉ ${g[0]} tốt`, `Assume only ${g[0]} is good`] : [`Giả sử ${g.join(", ")} tốt`, `Assume ${g.join(", ")} are good`], l.cl ? [`${l.cl[0]} nói ${l.cl[1]} <b>${Q[l.cl[0]][l.cl[1]] ? "tốt" : "xấu"}</b>, mà ta đang coi ${l.cl[1]} là ${Q[l.cl[0]][l.cl[1]] ? "xấu" : "tốt"}. <b>Mâu thuẫn</b>.`, `${l.cl[0]} says ${l.cl[1]} is <b>${Q[l.cl[0]][l.cl[1]] ? "good" : "bad"}</b>, but we assumed ${Q[l.cl[0]][l.cl[1]] ? "bad" : "good"}. <b>A contradiction</b>.`] : ["Mọi lời của nhóm này đều <b>khớp với giả sử</b>.", "Everything this group says <b>fits the assumption</b>."], { m: l.m, cl: l.cl, calc: l.cl ? undefined : [{ t: [`tốt nhất: ${l.o} → ${l.c}`, `best: ${l.o} → ${l.c}`], c: "g2" }], lines: l.cl ? [2, 3] : [2, 4] }); });
+    else push(2, ["Thử từng nhóm", "Try each group"], ["Nhóm không đông hơn kỷ lục thì <b>khỏi kiểm tra</b>.", "A group no larger than the record <b>needs no check</b>."], { lines: [0, 1, 2, 3, 4] });
+    const F = small ? { m: bm, end: true } : {}; push(3, [`Kết quả: ${best}`, `Result: ${best}`], !best ? ["<b>Không ai</b> có thể là người tốt.", "<b>Nobody</b> can be good."] : small ? [`Người <b>${nm(bm).join(", ")}</b> có thể cùng tốt.` + (cut ? ` Còn ${cut} nhóm khác cũng đã thử và mâu thuẫn.` : ""), `<b>${nm(bm).join(", ")}</b> can ${best === 1 ? "" : "all "}be good.` + (cut ? ` ${cut} more ${cut === 1 ? "group was" : "groups were"} tried and rejected.` : "")] : [`Nhiều nhất <b>${best} người</b> cùng tốt.`, `At most <b>${best} ${best === 1 ? "person" : "people"}</b> can be good together.`], { ...F, lines: [5] });
+    push(3, ["Chi phí", "Cost"], ["2 mũ 15 nhóm, mỗi nhóm xem tối đa 225 câu: <b>khoảng 7 triệu bước</b>.", "2 to the 15 groups, up to 225 statements each: <b>about 7 million steps</b>."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Biết ai tốt thì kiểm tra dễ, và số người rất ít: hãy <b>đoán hết phần chưa biết</b> bằng dãy bit.", "Checking is easy once you know who is good, and people are few: <b>guess the unknown part</b> with a bitmask."], F);
+    return { answer: best, steps, Q, n, small };
+  },
+
+  draw(st, g, { Q, n, small }) {
+    const { W } = g; if (!small) { g.text("big", W / 2, 60, [`${n} người`, `${n} people`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const u = Math.min(64, (W - 130) / n), lab = 112, x0 = W / 2 - (lab + n * u) / 2 + lab, y0 = 44, h = 42, good = (i) => st.m !== null && ((st.m >> i) & 1) === 1; g.text("hd", x0 - 10, 18, ["nói về →", "says of →"], { size: 14, a: "end" }); for (let j = 0; j < n; j++) g.text("h" + j, x0 + (j + 0.5) * u, 18, String(j), { size: 16, bold: true, c: st.m === null ? "ink" : good(j) ? "g2" : "red" }); Q.forEach((r, i) => { const y = y0 + (i + 0.5) * h, on = good(i); g.box("p" + i, x0 - 60, y, 98, h - 8, { t: st.m === null ? [`người ${i}`, `person ${i}`] : on ? [`${i}: tốt`, `${i}: good`] : [`${i}: xấu`, `${i}: bad`], size: 15, bold: on, c: st.m === null ? "g0" : on ? "g2" : "red", fill: on ? "tint" : "pane", r: 6 }); r.forEach((s, j) => { const cl = st.cl && st.cl[0] === i && st.cl[1] === j; g.box(`q${i}-${j}`, x0 + (j + 0.5) * u, y, u - 6, h - 8, { t: s === 2 ? "" : s ? ["tốt", "good"] : ["xấu", "bad"], size: 15, bold: true, c: s === 2 ? "line" : s ? "g2" : "red", fill: s === 2 ? "none" : cl ? "tint" : "pane", dash: s === 2, on: cl, dim: st.m !== null && !on, r: 6 }); }); });
+    const y = y0 + n * h + 20; g.text("cap", W / 2, y, st.m === null ? ["ô trống: không nói gì", "blank: says nothing"] : ["hàng mờ: lời người xấu, không cần xét", "faded rows: words of the bad, ignored"], { size: 14 }); g.text("floor", 0, y + 15, "");
+  },
+};
