@@ -1,6 +1,6 @@
 # 834. Sum of Distances in Tree
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Graph Theory, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/sum-of-distances-in-tree/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Graph Theory, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/sum-of-distances-in-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
