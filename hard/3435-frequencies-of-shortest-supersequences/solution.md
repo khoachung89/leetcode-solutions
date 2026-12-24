@@ -1,6 +1,6 @@
 # 3435. Frequencies of Shortest Supersequences
 
-**Difficulty:** Hard · **Tags:** Array, String, Bit Manipulation, Graph Theory, Topological Sort, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/frequencies-of-shortest-supersequences/)
+**Difficulty:** Hard · **Tags:** Array, String, Bit Manipulation, Graph Theory, Topological Sort, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/frequencies-of-shortest-supersequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

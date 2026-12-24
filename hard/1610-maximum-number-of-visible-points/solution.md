@@ -1,6 +1,6 @@
 # 1610. Maximum Number of Visible Points
 
-**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-visible-points/)
+**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-visible-points/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

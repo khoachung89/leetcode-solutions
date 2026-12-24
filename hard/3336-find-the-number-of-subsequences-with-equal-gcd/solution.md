@@ -1,6 +1,6 @@
 # 3336. Find the Number of Subsequences With Equal GCD
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-subsequences-with-equal-gcd/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-subsequences-with-equal-gcd/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

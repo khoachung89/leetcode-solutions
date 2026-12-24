@@ -1,6 +1,6 @@
 # 1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits
 
-**Difficulty:** Hard · **Tags:** String, Greedy, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/)
+**Difficulty:** Hard · **Tags:** String, Greedy, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

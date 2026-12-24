@@ -1,6 +1,6 @@
 # 1808. Maximize Number of Nice Divisors
 
-**Difficulty:** Hard · **Tags:** Math, Recursion, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximize-number-of-nice-divisors/)
+**Difficulty:** Hard · **Tags:** Math, Recursion, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximize-number-of-nice-divisors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

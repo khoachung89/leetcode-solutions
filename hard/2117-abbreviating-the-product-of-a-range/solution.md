@@ -1,6 +1,6 @@
 # 2117. Abbreviating the Product of a Range
 
-**Difficulty:** Hard · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/abbreviating-the-product-of-a-range/)
+**Difficulty:** Hard · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/abbreviating-the-product-of-a-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

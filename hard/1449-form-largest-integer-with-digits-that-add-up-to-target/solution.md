@@ -1,6 +1,6 @@
 # 1449. Form Largest Integer With Digits That Add up to Target
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/form-largest-integer-with-digits-that-add-up-to-target/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/form-largest-integer-with-digits-that-add-up-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

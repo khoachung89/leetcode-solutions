@@ -1,6 +1,6 @@
 # 2030. Smallest K-Length Subsequence With Occurrences of a Letter
 
-**Difficulty:** Hard · **Tags:** String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/)
+**Difficulty:** Hard · **Tags:** String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1830. Minimum Number of Operations to Make String Sorted
 
-**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/)
+**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-string-sorted/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

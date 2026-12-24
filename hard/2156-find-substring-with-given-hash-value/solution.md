@@ -1,6 +1,6 @@
 # 2156. Find Substring With Given Hash Value
 
-**Difficulty:** Hard · **Tags:** String, Sliding Window, Rolling Hash, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/find-substring-with-given-hash-value/)
+**Difficulty:** Hard · **Tags:** String, Sliding Window, Rolling Hash, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/find-substring-with-given-hash-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

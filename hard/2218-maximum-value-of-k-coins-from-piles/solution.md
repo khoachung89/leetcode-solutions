@@ -1,6 +1,6 @@
 # 2218. Maximum Value of K Coins From Piles
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-k-coins-from-piles/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-k-coins-from-piles/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

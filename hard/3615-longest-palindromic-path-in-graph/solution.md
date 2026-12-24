@@ -1,6 +1,6 @@
 # 3615. Longest Palindromic Path in Graph
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/longest-palindromic-path-in-graph/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/longest-palindromic-path-in-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

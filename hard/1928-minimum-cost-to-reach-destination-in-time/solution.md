@@ -1,6 +1,6 @@
 # 1928. Minimum Cost to Reach Destination in Time
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Graph Theory, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Graph Theory, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

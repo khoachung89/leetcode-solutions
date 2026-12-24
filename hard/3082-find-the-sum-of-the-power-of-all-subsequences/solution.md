@@ -1,6 +1,6 @@
 # 3082. Find the Sum of the Power of All Subsequences
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/find-the-sum-of-the-power-of-all-subsequences/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/find-the-sum-of-the-power-of-all-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

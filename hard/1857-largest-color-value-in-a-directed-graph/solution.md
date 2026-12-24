@@ -1,6 +1,6 @@
 # 1857. Largest Color Value in a Directed Graph
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Counting, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming, Graph Theory, Topological Sort, Memoization, Counting, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/largest-color-value-in-a-directed-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

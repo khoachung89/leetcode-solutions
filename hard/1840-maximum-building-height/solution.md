@@ -1,6 +1,6 @@
 # 1840. Maximum Building Height
 
-**Difficulty:** Hard · **Tags:** Array, Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-building-height/)
+**Difficulty:** Hard · **Tags:** Array, Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-building-height/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

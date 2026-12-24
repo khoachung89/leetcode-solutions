@@ -1,6 +1,6 @@
 # 1847. Closest Room
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/closest-room/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/closest-room/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

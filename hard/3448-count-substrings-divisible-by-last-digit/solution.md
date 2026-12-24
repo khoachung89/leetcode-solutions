@@ -1,6 +1,6 @@
 # 3448. Count Substrings Divisible By Last Digit
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-divisible-by-last-digit/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-divisible-by-last-digit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

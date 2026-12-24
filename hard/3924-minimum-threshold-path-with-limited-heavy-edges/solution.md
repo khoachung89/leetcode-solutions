@@ -1,6 +1,6 @@
 # 3924. Minimum Threshold Path With Limited Heavy Edges
 
-**Difficulty:** Hard · **Tags:** Binary Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-threshold-path-with-limited-heavy-edges/)
+**Difficulty:** Hard · **Tags:** Binary Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-threshold-path-with-limited-heavy-edges/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In an undirected weighted graph, a threshold splits the edges into light ones (weight at most the threshold) and heavy ones. Find the smallest threshold for which some path from `source` to `target` uses at most `k` heavy edges, or `-1` if the target cannot be reached at all.

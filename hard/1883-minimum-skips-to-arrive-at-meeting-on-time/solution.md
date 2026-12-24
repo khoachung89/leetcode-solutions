@@ -1,6 +1,6 @@
 # 1883. Minimum Skips to Arrive at Meeting On Time
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-skips-to-arrive-at-meeting-on-time/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-skips-to-arrive-at-meeting-on-time/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2060. Check if an Original String Exists Given Two Encoded Strings
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

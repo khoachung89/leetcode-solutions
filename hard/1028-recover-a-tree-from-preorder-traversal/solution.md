@@ -1,6 +1,6 @@
 # 1028. Recover a Tree From Preorder Traversal
 
-**Difficulty:** Hard · **Tags:** String, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/)
+**Difficulty:** Hard · **Tags:** String, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

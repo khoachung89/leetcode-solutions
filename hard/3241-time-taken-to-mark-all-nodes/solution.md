@@ -1,6 +1,6 @@
 # 3241. Time Taken to Mark All Nodes
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Graph Theory, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/time-taken-to-mark-all-nodes/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Graph Theory, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/time-taken-to-mark-all-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

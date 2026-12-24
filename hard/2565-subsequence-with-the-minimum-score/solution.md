@@ -1,6 +1,6 @@
 # 2565. Subsequence With the Minimum Score
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/subsequence-with-the-minimum-score/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/subsequence-with-the-minimum-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2617. Minimum Number of Visited Cells in a Grid
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-visited-cells-in-a-grid/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-visited-cells-in-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

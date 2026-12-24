@@ -1,6 +1,6 @@
 # 2709. Greatest Common Divisor Traversal
 
-**Difficulty:** Hard · **Tags:** Array, Math, Union-Find, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/greatest-common-divisor-traversal/)
+**Difficulty:** Hard · **Tags:** Array, Math, Union-Find, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/greatest-common-divisor-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two indices are linked when their values have a common divisor greater than 1. Decide whether every pair of indices is connected through a chain of such links.

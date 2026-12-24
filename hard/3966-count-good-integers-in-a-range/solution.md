@@ -1,6 +1,6 @@
 # 3966. Count Good Integers in a Range
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-good-integers-in-a-range/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-good-integers-in-a-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the integers in `[l, r]` (up to `10^15`) whose neighbouring digits never differ by more than `k`.

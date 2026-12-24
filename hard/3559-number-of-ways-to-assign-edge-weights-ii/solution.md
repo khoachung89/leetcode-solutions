@@ -1,6 +1,6 @@
 # 3559. Number of Ways to Assign Edge Weights II
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-ii/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

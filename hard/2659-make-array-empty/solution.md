@@ -1,6 +1,6 @@
 # 2659. Make Array Empty
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/make-array-empty/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/make-array-empty/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

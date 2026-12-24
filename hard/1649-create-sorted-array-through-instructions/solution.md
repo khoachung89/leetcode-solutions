@@ -1,6 +1,6 @@
 # 1649. Create Sorted Array through Instructions
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/create-sorted-array-through-instructions/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/create-sorted-array-through-instructions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Numbers are inserted one by one into a sorted container. Inserting a number costs the smaller of two counts: how many numbers already present are strictly smaller, and how many are strictly larger. Return the total cost modulo 1e9+7.

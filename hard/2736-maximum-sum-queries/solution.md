@@ -1,6 +1,6 @@
 # 2736. Maximum Sum Queries
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-queries/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

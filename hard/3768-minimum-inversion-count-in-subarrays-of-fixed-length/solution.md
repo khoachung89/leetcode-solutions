@@ -1,6 +1,6 @@
 # 3768. Minimum Inversion Count in Subarrays of Fixed Length
 
-**Difficulty:** Hard · **Tags:** Array, Segment Tree, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-inversion-count-in-subarrays-of-fixed-length/)
+**Difficulty:** Hard · **Tags:** Array, Segment Tree, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-inversion-count-in-subarrays-of-fixed-length/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

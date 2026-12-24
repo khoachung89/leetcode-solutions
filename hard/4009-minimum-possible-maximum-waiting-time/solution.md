@@ -1,6 +1,6 @@
 # 4009. Minimum Possible Maximum Waiting Time
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-possible-maximum-waiting-time/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-possible-maximum-waiting-time/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

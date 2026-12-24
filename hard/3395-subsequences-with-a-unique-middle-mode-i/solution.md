@@ -1,6 +1,6 @@
 # 3395. Subsequences with a Unique Middle Mode I
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/subsequences-with-a-unique-middle-mode-i/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/subsequences-with-a-unique-middle-mode-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

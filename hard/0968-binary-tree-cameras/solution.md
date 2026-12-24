@@ -1,6 +1,6 @@
 # 968. Binary Tree Cameras
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-cameras/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-cameras/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

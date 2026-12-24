@@ -1,6 +1,6 @@
 # 3317. Find the Number of Possible Ways for an Event
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-possible-ways-for-an-event/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-possible-ways-for-an-event/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

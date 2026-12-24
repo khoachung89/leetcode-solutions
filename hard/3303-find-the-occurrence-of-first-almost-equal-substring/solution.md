@@ -1,6 +1,6 @@
 # 3303. Find the Occurrence of First Almost Equal Substring
 
-**Difficulty:** Hard · **Tags:** String, String Matching, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/)
+**Difficulty:** Hard · **Tags:** String, String Matching, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

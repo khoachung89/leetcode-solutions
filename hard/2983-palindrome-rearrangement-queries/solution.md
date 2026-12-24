@@ -1,6 +1,6 @@
 # 2983. Palindrome Rearrangement Queries
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/palindrome-rearrangement-queries/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/palindrome-rearrangement-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

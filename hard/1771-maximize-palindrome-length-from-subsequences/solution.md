@@ -1,6 +1,6 @@
 # 1771. Maximize Palindrome Length From Subsequences
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximize-palindrome-length-from-subsequences/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximize-palindrome-length-from-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1944. Number of Visible People in a Queue
 
-**Difficulty:** Hard · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/)
+**Difficulty:** Hard · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

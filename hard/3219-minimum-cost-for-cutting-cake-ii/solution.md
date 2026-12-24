@@ -1,6 +1,6 @@
 # 3219. Minimum Cost for Cutting Cake II
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-for-cutting-cake-ii/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-for-cutting-cake-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

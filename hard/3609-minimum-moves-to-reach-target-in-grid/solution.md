@@ -1,6 +1,6 @@
 # 3609. Minimum Moves to Reach Target in Grid
 
-**Difficulty:** Hard · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-reach-target-in-grid/)
+**Difficulty:** Hard · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-reach-target-in-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

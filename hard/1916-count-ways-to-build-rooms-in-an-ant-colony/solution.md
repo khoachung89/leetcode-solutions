@@ -1,6 +1,6 @@
 # 1916. Count Ways to Build Rooms in an Ant Colony
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Tree, Depth-First Search, Graph Theory, Topological Sort, Combinatorics, DP on Trees, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Tree, Depth-First Search, Graph Theory, Topological Sort, Combinatorics, DP on Trees, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-build-rooms-in-an-ant-colony/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Rooms form a tree rooted at room 0: each room can only be built after its parent room. Count the orders in which all rooms can be built, modulo `10^9 + 7`.

@@ -1,6 +1,6 @@
 # 1611. Minimum One Bit Operations to Make Integers Zero
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Bit Manipulation, Recursion, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Bit Manipulation, Recursion, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

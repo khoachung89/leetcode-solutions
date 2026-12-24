@@ -1,6 +1,6 @@
 # 1707. Maximum XOR With an Element From Array
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3995. Minimum Cost to Convert String III
 
-**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-iii/)
+**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Turn `source` into `target` (same length) using rewrite rules. A rule replaces a window that matches its pattern (`*` matches any letter) with a fixed replacement, at a cost of its base cost plus the number of `*` in the pattern. Each position may be part of at most one rule application. Return the cheapest total cost or -1.

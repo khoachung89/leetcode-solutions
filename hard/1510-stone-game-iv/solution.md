@@ -1,6 +1,6 @@
 # 1510. Stone Game IV
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Minimax, Game Theory, Nim Game, Sprague–Grundy Theorem, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-iv/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Minimax, Game Theory, Nim Game, Sprague–Grundy Theorem, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-iv/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

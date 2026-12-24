@@ -1,6 +1,6 @@
 # 3911. K-th Smallest Remaining Even Integer in Subarray Queries
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/k-th-smallest-remaining-even-integer-in-subarray-queries/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/k-th-smallest-remaining-even-integer-in-subarray-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The array is strictly increasing. Each query picks a subarray `nums[l..r]` and a number `k`: from the positive even numbers `2, 4, 6, ...` delete those that occur in the subarray, and report the `k`-th smallest one left.

@@ -1,6 +1,6 @@
 # 3971. Maximum Total Value
 
-**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-value/)
+**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

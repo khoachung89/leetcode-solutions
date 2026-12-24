@@ -1,6 +1,6 @@
 # 2953. Count Complete Substrings
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-complete-substrings/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-complete-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3924. Minimum Threshold Path With Limited Heavy Edges: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 3924, Minimum Threshold Path With Limited Heavy Edges. A higher threshold only turns heavy edges light, so the smallest good threshold is found by halving the sorted weights, and each guess is tested by a 0-1 BFS that counts heavy edges. Viewers play, pause, step or scrub, switch language, change speed and try random graphs. It reads like a binary search and 0-1 BFS visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../08-tim-kiem-nhi-phan.html#p3924">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/minimum-threshold-path-with-limited-heavy-edges/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">3924. Minimum Threshold Path With Limited Heavy Edges</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3924, Minimum Threshold Path With Limited Heavy Edges. A higher threshold only turns heavy edges light, so the smallest good threshold is found by halving the sorted weights, and each guess is tested by a 0-1 BFS that counts heavy edges. Viewers play, pause, step or scrub, switch language, change speed and try random graphs. It reads like a binary search and 0-1 BFS visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [6, [[0, 1, 9], [1, 2, 4], [2, 5, 3], [0, 3, 5], [3, 4, 6], [4, 5, 2], [1, 4, 7]], 0, 5, 1] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [6, [[0, 1, 5], [1, 2, 3], [3, 4, 4], [4, 5, 1], [1, 4, 2]], 0, 3, 1] },
+    none: { name: ["Không tới được", "Out of reach"], input: [6, [[0, 1, 3], [1, 2, 4], [3, 4, 5], [4, 5, 6]], 0, 4, 1] },
+  },
+  random() {
+    const n = 5 + Math.floor(Math.random() * 2), v = (k) => Math.floor(Math.random() * k), E = [];
+    for (let i = 1; i < n; i++) E.push([v(i), i, 1 + v(9)]); for (let z = 0; z < 6 && E.length < n + 2; z++) { const a = v(n), b = v(n); if (a !== b && !E.some((e) => e[0] + e[1] === a + b && (e[0] === a || e[1] === a))) E.push([a, b, 1 + v(9)]); }
+    return [n, E, 0, n - 1, v(3)];
+  },
+  code: [
+    ["def heavy_needed(t):   # BFS 0-1", "def heavy_needed(t):   # 0-1 BFS"],
+    ["    cạnh nặng (w > t) tốn 1, cạnh nhẹ tốn 0", "    heavy edge (w > t) costs 1, light costs 0"],
+    ["    return số cạnh nặng ít nhất tới target", "    return fewest heavy edges to target"],
+    "cands = sorted({0} | {w})",
+    "if heavy_needed(max) > k: return -1",
+    "while lo < hi:",
+    "    mid = (lo + hi) // 2",
+    "    if heavy_needed(cands[mid]) <= k: hi = mid",
+    "    else: lo = mid + 1",
+    "return cands[lo]",
+  ],
+
+  record([n, edges, source, target, k]) {
+    const steps = [], pic = n <= 7 && edges.length <= 9 && edges.every((e) => e[0] !== e[1]), adj = Array.from({ length: n }, () => []), push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); }, es = (x) => (x === 1 ? "" : "s"); edges.forEach(([u, v, w], i) => { adj[u].push([v, w, i]); adj[v].push([u, w, i]); });
+    const bfs = (t) => { const d = Array(n).fill(Infinity), from = []; d[source] = 0; let level = [source]; for (let c = 0; level.length; c++) { const next = []; for (let q = 0; q < level.length; q++) { const u = level[q]; if (d[u] !== c) continue; for (const [v, w, i] of adj[u]) if (w <= t && d[v] > c) { d[v] = c; from[v] = [u, i]; level.push(v); } else if (w > t && d[v] > c + 1) { d[v] = c + 1; from[v] = [u, i]; next.push(v); } } level = next.filter((v) => d[v] === c + 1); } const route = []; if (d[target] < Infinity) for (let v = target; v !== source; v = from[v][0]) route.push(from[v][1]); return { d, route: route.reverse() }; };
+    const cands = [...new Set([0, ...edges.map((e) => e[2])])].sort((a, b) => a - b), big = bfs(cands.at(-1)), no = big.d[target] > k, log = []; let lo = 0, hi = cands.length - 1; if (!no && source !== target) while (lo < hi) { const mid = lo + hi >> 1, r = bfs(cands[mid]), ok = r.d[target] <= k; log.push({ lo, hi, mid, ok, ...r }); if (ok) hi = mid; else lo = mid + 1; }
+    const answer = source === target ? 0 : no ? -1 : cands[lo], best = answer < 0 ? { route: [] } : bfs(answer), nth = (r) => r.map((i) => edges[i][2]).sort((a, b) => b - a)[k] ?? 0;
+    if (n <= 8 && edges.length <= 12) { let m = Infinity; const go = (v, used, ws) => { if (v === target) { m = Math.min(m, [...ws].sort((a, b) => b - a)[k] ?? 0); return; } for (const [u, w] of adj[v]) if (!(used >> u & 1)) go(u, used | 1 << u, [...ws, w]); }; go(source, 1 << source, []); if ((m === Infinity ? -1 : m) !== answer) throw new Error("the halving differs from trying every path"); }
+    const D = Array(n).fill(Infinity), pr = []; D[source] = 0; for (let z = 0; z < Math.min(n, 60); z++) edges.forEach(([u, v, w], i) => { if (D[u] + w < D[v]) { D[v] = D[u] + w; pr[v] = [u, i]; } if (D[v] + w < D[u]) { D[u] = D[v] + w; pr[u] = [v, i]; } }); const cheap = []; if (n <= 60 && D[target] < Infinity) for (let v = target; v !== source; v = pr[v][0]) cheap.push(pr[v][1]); const got = nth(cheap), all = answer < 0 ? {} : { t: answer, route: best.route }, ws = (r) => r.map((i) => edges[i][2]).join(", ");
+
+    push(0, ["Cạnh nặng, cạnh nhẹ", "Heavy edges, light edges"], [`Chọn một <b>ngưỡng</b>: cạnh lớn hơn ngưỡng là <b>nặng</b>, còn lại là nhẹ. Cần đi từ ${source} tới ${target} mà dùng <b>không quá ${k}</b> cạnh nặng.`, `Choose a <b>threshold</b>: edges above it are <b>heavy</b>, the rest are light. Go from ${source} to ${target} using <b>at most ${k}</b> heavy edge${es(k)}.`]);
+    push(0, ["Tìm ngưỡng nhỏ nhất", "Find the smallest threshold"], source === target ? ["Đã đứng sẵn ở đích, không cần cạnh nào: đáp án <b>0</b>.", "We already stand at the target and need no edge: the answer is <b>0</b>."] : answer < 0 ? ["Ở đây không có đường nào tới đích, nên đáp án là <b>−1</b>.", "Here no path reaches the target, so the answer is <b>−1</b>."] : [`Ở đây ngưỡng <b>${answer}</b> là nhỏ nhất: đường tô xanh có các số ${ws(best.route)}, chỉ ${best.d[target]} cạnh lớn hơn ${answer}.`, `Here <b>${answer}</b> is the smallest: the highlighted path has ${ws(best.route)}, with only ${best.d[target]} above ${answer}.`], all);
+    push(1, ["Lấy đường có tổng nhỏ nhất?", "Take the path with the least total?"], answer < 0 || !cheap.length ? ["Đường có tổng nhỏ nhất chưa chắc cần ngưỡng nhỏ nhất, vì ta chỉ quan tâm các cạnh <b>lớn nhất</b> trên đường.", "The path of least total need not give the smallest threshold, since only its <b>largest</b> edges matter."] : got !== answer ? [`Đường có tổng nhỏ nhất gồm ${ws(cheap)}. Bỏ qua ${k} cạnh lớn nhất thì vẫn cần ngưỡng <b>${got}</b>, trong khi đường khác chỉ cần <b>${answer}</b>.`, `The path of least total has ${ws(cheap)}. Forgiving its ${k} largest still needs threshold <b>${got}</b>, while another path needs only <b>${answer}</b>.`] : [`Đường có tổng nhỏ nhất gồm ${ws(cheap)}, cần ngưỡng <b>${got}</b>. Ở đây tình cờ đúng, nhưng tổng nhỏ không có nghĩa là các cạnh lớn nhất nhỏ.`, `The path of least total has ${ws(cheap)} and needs <b>${got}</b>. Here that happens to be right, but a small total does not mean small largest edges.`], { route: cheap, bad: got !== answer });
+    push(1, ["Thử từng ngưỡng?", "Try every threshold?"], ["Ngưỡng có thể tới <b>1 tỉ</b>. Mỗi ngưỡng lại phải dò cả đồ thị, quá lâu.", "The threshold can reach <b>1 billion</b>, and each one needs a search of the whole graph. Too long."]);
+    push(2, ["Chỉ thử các số có trên cạnh", "Only try numbers on the edges"], ["Nâng ngưỡng thì cạnh chỉ có thể từ nặng thành nhẹ, và chỉ đổi khi ngưỡng <b>chạm một số trên cạnh</b>. Nên chỉ cần xét 0 và các số đó. Được ở một ngưỡng thì ngưỡng cao hơn cũng được, nên <b>chia đôi</b>.", "Raising the threshold only turns heavy edges light, and only when it <b>meets a number on an edge</b>. So consider just 0 and those numbers. If one works, all higher ones do, so we <b>halve</b>."], { lo: 0, hi: cands.length - 1, lines: [3, 5, 6] });
+    push(2, ["Đếm ít cạnh nặng nhất", "Count the fewest heavy edges"], ["Với một ngưỡng, cho cạnh nhẹ giá <b>0</b> và cạnh nặng giá <b>1</b>. Đi hết những nơi tới được không tốn gì, rồi mới dùng thêm một cạnh nặng, và cứ thế.", "For one threshold, let light edges cost <b>0</b> and heavy ones <b>1</b>. First visit all places reachable for free, then allow one heavy edge, and so on."], { lo: 0, hi: cands.length - 1, lines: [0, 1, 2] });
+    if (pic && source !== target) {
+      if (no) push(2, ["Thử ngưỡng lớn nhất trước", "Test the largest threshold first"], [`Với ngưỡng ${cands.at(-1)} mọi cạnh đều nhẹ, vậy mà vẫn không tới được ${target}. Không ngưỡng nào giúp được: trả về <b>−1</b>.`, `With threshold ${cands.at(-1)} every edge is light, and still ${target} cannot be reached. No threshold helps: return <b>−1</b>.`], { t: cands.at(-1), d: big.d, lo: 0, hi: cands.length - 1, mid: cands.length - 1, lines: [4] });
+      for (const e of log) {
+        const t = cands[e.mid], base = { t, lo: e.lo, hi: e.hi, mid: e.mid }, top = Math.min(e.d[target] === Infinity ? 0 : e.d[target], k + 1), at = (c) => e.d.map((x, v) => x === c ? v : -1).filter((v) => v >= 0); for (let c = 0; c <= top; c++) push(2, [`Ngưỡng ${t}: dùng ${c} cạnh nặng`, `Threshold ${t}: ${c} heavy edge${es(c)}`], [`${c ? `Thêm một cạnh nặng rồi đi tiếp cạnh nhẹ, tới thêm: <b>${at(c).join(", ")}</b>.` : `Chỉ đi cạnh nhẹ (≤ ${t}) từ ${source}, tới được: <b>${at(0).join(", ")}</b>.`}`, `${c ? `Spend one more heavy edge, then follow light ones, reaching: <b>${at(c).join(", ")}</b>.` : `Only light edges (≤ ${t}) from ${source} reach: <b>${at(0).join(", ")}</b>.`}`], { ...base, d: e.d.map((x) => x <= c ? x : Infinity), now: c, lines: [0, 1] });
+        push(2, e.ok ? [`Ngưỡng ${t}: được`, `Threshold ${t}: works`] : [`Ngưỡng ${t}: không được`, `Threshold ${t}: fails`], e.ok ? [`Tới ${target} chỉ cần ${e.d[target]} cạnh nặng, không quá ${k}. Thử ngưỡng <b>nhỏ hơn</b>.`, `Reaching ${target} takes ${e.d[target]} heavy edge${es(e.d[target])}, no more than ${k}. Try <b>smaller</b> ones.`] : [`Tới ${target} cần ít nhất ${e.d[target]} cạnh nặng, quá ${k}. Phải <b>nâng ngưỡng</b>.`, `Reaching ${target} takes at least ${e.d[target]} heavy edge${es(e.d[target])}, over ${k}. The threshold must <b>go up</b>.`], { t, d: e.d, mid: e.mid, lo: e.ok ? e.lo : e.mid + 1, hi: e.ok ? e.mid : e.hi, route: e.route, bad: !e.ok, lines: [2, e.ok ? 7 : 8] });
+      }
+    }
+    push(3, answer < 0 ? ["Đáp án: −1", "Answer: −1"] : [`Đáp án: ${answer}`, `Answer: ${answer}`], answer < 0 ? ["Không có đường nào tới đích.", "No path reaches the target."] : source === target ? ["Đích trùng với điểm xuất phát.", "The target is the starting point."] : [`Hai đầu gặp nhau ở <b>${answer}</b>. Đường đi có các số ${ws(best.route).slice(0, 60)}, trong đó ${best.d[target]} cạnh nặng.`, `The two ends meet at <b>${answer}</b>. The path has ${ws(best.route).slice(0, 60)}, of which ${best.d[target]} heavy.`], { ...all, ...(answer < 0 || source === target ? {} : { lo, hi }), lines: [answer < 0 ? 4 : 9] });
+    push(3, ["Chi phí", "Cost"], ["Khoảng 10 lần thử ngưỡng, mỗi lần dò đồ thị một lượt: <b>O((n + m) log m)</b>. Bộ nhớ O(n + m).", "About 10 thresholds tried, one pass over the graph each: <b>O((n + m) log m)</b>. Memory is O(n + m)."], all);
+    push(3, ["Điều nên nhớ", "What to remember"], ["“Ngưỡng nhỏ nhất để làm được” thì <b>chia đôi đáp án</b>. Khi giá chỉ là 0 hoặc 1, <b>BFS 0-1</b> là đủ, không cần hàng đợi ưu tiên.", "For “smallest threshold that works”, <b>halve the answer</b>. When costs are only 0 or 1, a <b>0-1 BFS</b> is enough, no priority queue needed."], all);
+    return { n, edges, source, target, k, cands, pic, answer, steps };
+  },
+
+  draw(st, g, { n, edges, source, target, k, cands, pic }) {
+    const { W } = g, side = W >= 640; if (!pic) { g.text("big", W / 2, 60, [`${n} nút, ${edges.length} cạnh`, `${n} nodes, ${edges.length} edges`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const rx = Math.min(side ? 220 : 132, (W - 40) / 2), ry = 74, cy = 100, P = (v) => { const t = Math.PI + 2 * Math.PI * v / n; return [W / 2 + rx * Math.cos(t), cy + ry * Math.sin(t)]; }, put = [], route = new Set(st.route || []), on = new Set((st.route || []).flatMap((i) => edges[i].slice(0, 2))), col = st.bad ? "red" : "g2";
+    edges.forEach(([u, v, w], i) => {
+      const [x1, y1] = P(u), [x2, y2] = P(v), d = Math.hypot(x2 - x1, y2 - y1) || 1, same = edges.slice(0, i).filter((e) => (e[0] === u && e[1] === v) || (e[0] === v && e[1] === u)).length, twin = edges.some((e, z) => z !== i && ((e[0] === u && e[1] === v) || (e[0] === v && e[1] === u))), b = twin ? (same ? -13 : 13) : 0, at = (f) => [x1 + (x2 - x1) * f + (y2 - y1) / d * b * .9, y1 + (y2 - y1) * f - (x2 - x1) / d * b * .9], heavy = st.t !== undefined && w > st.t, hit = route.has(i), seg = (q, a, c) => { const [ax, ay] = P(a), [bx, by] = P(c), L = (bx - ax) ** 2 + (by - ay) ** 2, f = Math.max(0, Math.min(1, ((q[0] - ax) * (bx - ax) + (q[1] - ay) * (by - ay)) / L)); return Math.hypot(q[0] - ax - f * (bx - ax), q[1] - ay - f * (by - ay)); }, room = (q) => Math.min(...edges.filter((e, z) => z !== i && !twin).map((e) => 2 * seg(q, e[0], e[1])), ...put.map((e) => Math.hypot((e[0] - q[0]) * .8, e[1] - q[1])), ...Array.from({ length: n }, (_, z) => Math.hypot(P(z)[0] - q[0], P(z)[1] - q[1]) - 7)), [lx, ly] = [.5, .4, .6, .33, .67, .27, .73].map(at).reduce((a, q) => Math.min(25, room(q)) > Math.min(25, room(a)) ? q : a); put.push([lx, ly]);
+      g.line("e" + i, x1, y1, x2, y2, { c: hit ? col : heavy ? "g1" : st.t !== undefined ? "g0" : "soft", w: hit ? 5 : heavy ? 1.8 : 2.4, dash: heavy, bend: b, layer: 0 });
+      g.box("w" + i, lx, ly, 14 + 7 * String(w).length, 20, { t: w, size: 13, bold: true, r: 9, c: heavy ? "g1" : hit ? col : st.t !== undefined ? "g0" : "line", fill: heavy ? "tint" : "pane", layer: 1 });
+    });
+    for (let v = 0; v < n; v++) { const [x, y] = P(v), d = st.d?.[v], ok = d !== undefined && d < Infinity, now = st.now !== undefined && d === st.now, end = v === source || v === target, out = y > cy + 5 ? 1 : y < cy - 5 ? -1 : 0; g.box("v" + v, x, y, 34, 34, { t: v, size: 17, bold: true, r: 17, c: on.has(v) ? col : now ? "g3" : end ? "g2" : ok ? "g3" : "g0", fill: on.has(v) || now ? "solid" : ok || end ? "tint" : "pane", layer: 1 }); if (st.d) g.text("d" + v, x + (out ? 27 : 0), y + (out ? out * 11 : 27), ok ? d : "?", { size: 14, bold: true, c: ok ? "g3" : "soft" }); }
+    const y0 = cy + ry + 40; g.text("cap", W / 2, y0, st.t !== undefined ? ["đứt: cạnh nặng; tím: số cạnh nặng để tới", "dashed: heavy; purple: heavy edges to get there"] : [`từ ${source} tới ${target}, không quá ${k} cạnh nặng`, `from ${source} to ${target}, at most ${k} heavy`], { size: side ? 14 : 12.5, c: "soft" });
+    const m = cands.length, w = Math.min(side ? 66 : 44, (W - 4) / m); g.text("cl", W / 2, y0 + 26, ["các ngưỡng cần thử", "thresholds to consider"], { size: side ? 14 : 12.5, c: "soft" });
+    cands.forEach((t, i) => { const live = st.lo === undefined || i >= st.lo && i <= st.hi, one = live && st.lo !== undefined && st.lo === st.hi; g.box("c" + i, W / 2 + (i - (m - 1) / 2) * w, y0 + 52, w - 6, 28, { t, size: Math.min(15, (w - 8) * 1.65 / String(t).length), bold: live, r: 8, c: one ? "g2" : live ? "g0" : "line", fill: one ? "solid" : live && st.lo !== undefined ? "tint" : "pane", on: st.mid === i, dim: !live && .7 }); });
+    g.text("floor", 0, y0 + 74, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

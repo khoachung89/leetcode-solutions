@@ -1,6 +1,6 @@
 # 3883. Count Non Decreasing Arrays With Given Digit Sums
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-non-decreasing-arrays-with-given-digit-sums/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-non-decreasing-arrays-with-given-digit-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each position `i` of the array must hold a number from 0 to 5000 whose decimal digits add up to `digitSum[i]`, and the array must never decrease. Count such arrays modulo 10^9 + 7.

@@ -1,6 +1,6 @@
 # 3826. Minimum Partition Score
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Dynamic Programming, Queue, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/minimum-partition-score/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Dynamic Programming, Queue, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/minimum-partition-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

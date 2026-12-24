@@ -1,6 +1,6 @@
 # 2209. Minimum White Tiles After Covering With Carpets
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-white-tiles-after-covering-with-carpets/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-white-tiles-after-covering-with-carpets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

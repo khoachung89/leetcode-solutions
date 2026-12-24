@@ -1,6 +1,6 @@
 # 3398. Smallest Substring With Identical Characters I
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/smallest-substring-with-identical-characters-i/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/smallest-substring-with-identical-characters-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

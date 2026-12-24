@@ -1,6 +1,6 @@
 # 2088. Count Fertile Pyramids in a Land
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

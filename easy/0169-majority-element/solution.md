@@ -1,6 +1,6 @@
 # 169. Majority Element
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Divide and Conquer, Sorting, Counting, Boyer–Moore Majority Vote Algorithm · [Problem on LeetCode](https://leetcode.com/problems/majority-element/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Divide and Conquer, Sorting, Counting, Boyer–Moore Majority Vote Algorithm · [Problem on LeetCode](https://leetcode.com/problems/majority-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

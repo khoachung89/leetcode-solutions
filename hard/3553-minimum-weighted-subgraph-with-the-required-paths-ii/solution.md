@@ -1,6 +1,6 @@
 # 3553. Minimum Weighted Subgraph With the Required Paths II
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths-ii/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

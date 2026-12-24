@@ -1,6 +1,6 @@
 # 1697. Checking Existence of Edge Length Limited Paths
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Union-Find, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Union-Find, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

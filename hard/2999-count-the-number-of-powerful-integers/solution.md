@@ -1,6 +1,6 @@
 # 2999. Count the Number of Powerful Integers
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-powerful-integers/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-powerful-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

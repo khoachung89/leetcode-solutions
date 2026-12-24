@@ -1,6 +1,6 @@
 # 3547. Maximum Sum of Edge Values in a Graph
 
-**Difficulty:** Hard · **Tags:** Math, Greedy, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-edge-values-in-a-graph/)
+**Difficulty:** Hard · **Tags:** Math, Greedy, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-edge-values-in-a-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

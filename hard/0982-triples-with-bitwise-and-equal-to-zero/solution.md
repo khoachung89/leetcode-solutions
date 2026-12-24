@@ -1,6 +1,6 @@
 # 982. Triples with Bitwise AND Equal To Zero
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/triples-with-bitwise-and-equal-to-zero/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/triples-with-bitwise-and-equal-to-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

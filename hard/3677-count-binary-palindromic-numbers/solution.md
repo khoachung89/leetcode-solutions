@@ -1,6 +1,6 @@
 # 3677. Count Binary Palindromic Numbers
 
-**Difficulty:** Hard · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/count-binary-palindromic-numbers/)
+**Difficulty:** Hard · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/count-binary-palindromic-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

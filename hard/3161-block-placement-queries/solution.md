@@ -1,6 +1,6 @@
 # 3161. Block Placement Queries
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Binary Indexed Tree, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/block-placement-queries/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Binary Indexed Tree, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/block-placement-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

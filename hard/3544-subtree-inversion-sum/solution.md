@@ -1,6 +1,6 @@
 # 3544. Subtree Inversion Sum
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/subtree-inversion-sum/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/subtree-inversion-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

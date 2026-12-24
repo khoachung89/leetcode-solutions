@@ -1,6 +1,6 @@
 # 1163. Last Substring in Lexicographical Order
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Lyndon Factorization · [Problem on LeetCode](https://leetcode.com/problems/last-substring-in-lexicographical-order/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Lyndon Factorization · [Problem on LeetCode](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

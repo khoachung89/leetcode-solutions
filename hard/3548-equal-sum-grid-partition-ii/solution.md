@@ -1,6 +1,6 @@
 # 3548. Equal Sum Grid Partition II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Matrix, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Matrix, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

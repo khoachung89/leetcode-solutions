@@ -52,7 +52,7 @@ flowchart TD
 | 101 | [Symmetric Tree](#p0101) | Dễ | Walk mirrored pairs of nodes with a stack |
 | 102 | [Binary Tree Level Order Traversal](#p0102) | Trung bình | BFS one level at a time |
 | 103 | [Binary Tree Zigzag Level Order Traversal](#p0103) | Trung bình | BFS by levels, reversing every other level's values |
-| 104 | [Maximum Depth of Binary Tree](#p0104) | Dễ | BFS counting levels |
+| 104 | [Maximum Depth of Binary Tree](#p0104) · [▶ Hoạt hình](../../easy/0104-maximum-depth-of-binary-tree/animation.html) | Dễ | BFS counting levels |
 | 105 | [Construct Binary Tree from Preorder and Inorder Traversal](#p0105) | Trung bình | Divide and conquer on index ranges with a value-to-inorder-index map |
 | 106 | [Construct Binary Tree from Inorder and Postorder Traversal](#p0106) | Trung bình | Divide and conquer on index ranges with a value-to-inorder-index map |
 | 107 | [Binary Tree Level Order Traversal II](#p0107) | Trung bình | BFS by levels, then reverse the list of levels |
@@ -71,7 +71,7 @@ flowchart TD
 | 145 | [Binary Tree Postorder Traversal](#p0145) | Dễ | Iterative DFS with a stack and a last-visited pointer |
 | 199 | [Binary Tree Right Side View](#p0199) | Trung bình | BFS by level, keeping the last node of each level |
 | 222 | [Count Complete Tree Nodes](#p0222) | Trung bình | Compare subtree heights to skip a perfect half at each level |
-| 226 | [Invert Binary Tree](#p0226) | Dễ | Swap the children of every node during a traversal |
+| 226 | [Invert Binary Tree](#p0226) · [▶ Hoạt hình](../../easy/0226-invert-binary-tree/animation.html) | Dễ | Swap the children of every node during a traversal |
 | 230 | [Kth Smallest Element in a BST](#p0230) | Trung bình | Iterative in-order traversal stopping at the k-th node |
 | 235 | [Lowest Common Ancestor of a Binary Search Tree](#p0235) | Trung bình | Walk down from the root until p and q fall on different sides |
 | 236 | [Lowest Common Ancestor of a Binary Tree](#p0236) | Trung bình | Parent map from an iterative DFS, then intersect the ancestor chains |
@@ -122,17 +122,17 @@ flowchart TD
 | 951 | [Flip Equivalent Binary Trees](#p0951) | Trung bình | Recursive pairing of subtrees (iterative stack) |
 | 958 | [Check Completeness of a Binary Tree](#p0958) | Trung bình | BFS that stops trusting nodes after the first gap |
 | 965 | [Univalued Binary Tree](#p0965) | Dễ | Iterative DFS comparing with the root value |
-| 968 | [Binary Tree Cameras](#p0968) | Khó | Greedy post-order with three node states |
+| 968 | [Binary Tree Cameras](#p0968) · [▶ Hoạt hình](../../hard/0968-binary-tree-cameras/animation.html) | Khó | Greedy post-order with three node states |
 | 971 | [Flip Binary Tree To Match Preorder Traversal](#p0971) | Trung bình | Preorder DFS that flips exactly when the right child is next in voyage |
 | 979 | [Distribute Coins in Binary Tree](#p0979) | Trung bình | Post-order DFS returning each subtree's coin surplus |
-| 987 | [Vertical Order Traversal of a Binary Tree](#p0987) | Khó | DFS with coordinates, then sort by (column, row, value) |
+| 987 | [Vertical Order Traversal of a Binary Tree](#p0987) · [▶ Hoạt hình](../../hard/0987-vertical-order-traversal-of-a-binary-tree/animation.html) | Khó | DFS with coordinates, then sort by (column, row, value) |
 | 988 | [Smallest String Starting From Leaf](#p0988) | Trung bình | DFS carrying the leaf-to-root string, compare full strings at leaves |
 | 993 | [Cousins in Binary Tree](#p0993) | Dễ | Level-order BFS tracking each node's parent |
 | 998 | [Maximum Binary Tree II](#p0998) | Trung bình | Walk the right spine and splice in the new node |
 | 1008 | [Construct Binary Search Tree from Preorder Traversal](#p1008) | Trung bình | Monotonic stack of nodes awaiting a right child |
 | 1022 | [Sum of Root To Leaf Binary Numbers](#p1022) | Dễ | DFS carrying the path's value (shift left, add bit) |
 | 1026 | [Maximum Difference Between Node and Ancestor](#p1026) | Trung bình | DFS carrying the path's min and max |
-| 1028 | [Recover a Tree From Preorder Traversal](#p1028) | Khó | Stack of the current path indexed by depth |
+| 1028 | [Recover a Tree From Preorder Traversal](#p1028) · [▶ Hoạt hình](../../hard/1028-recover-a-tree-from-preorder-traversal/animation.html) | Khó | Stack of the current path indexed by depth |
 | 1038 | [Binary Search Tree to Greater Sum Tree](#p1038) | Trung bình | Reverse in-order traversal with a running sum |
 | 1080 | [Insufficient Nodes in Root to Leaf Paths](#p1080) | Trung bình | Post-order DFS that prunes children with no sufficient path |
 | 1110 | [Delete Nodes And Return Forest](#p1110) | Trung bình | DFS that detaches deleted nodes and collects new roots |
@@ -147,20 +147,20 @@ flowchart TD
 | 1339 | [Maximum Product of Splitted Binary Tree](#p1339) | Trung bình | Subtree sums in post-order, best split near half the total |
 | 1367 | [Linked List in Binary Tree](#p1367) | Trung bình | KMP automaton carried down a tree DFS |
 | 1372 | [Longest ZigZag Path in a Binary Tree](#p1372) | Trung bình | Top-down DFS carrying the zigzag length for each last direction |
-| 1373 | [Maximum Sum BST in Binary Tree](#p1373) | Khó | Post-order DP returning (is BST, min, max, sum) per subtree |
+| 1373 | [Maximum Sum BST in Binary Tree](#p1373) · [▶ Hoạt hình](../../hard/1373-maximum-sum-bst-in-binary-tree/animation.html) | Khó | Post-order DP returning (is BST, min, max, sum) per subtree |
 | 1379 | [Find a Corresponding Node of a Binary Tree in a Clone of That Tree](#p1379) | Dễ | Lockstep DFS over both trees, matching target by identity |
 | 1382 | [Balance a Binary Search Tree](#p1382) | Trung bình | In-order to a sorted list, then rebuild from the middle out |
 | 1448 | [Count Good Nodes in Binary Tree](#p1448) | Trung bình | DFS passing down the path maximum |
 | 1457 | [Pseudo-Palindromic Paths in a Binary Tree](#p1457) | Trung bình | DFS carrying a parity bitmask |
 | 1530 | [Number of Good Leaf Nodes Pairs](#p1530) | Trung bình | Post-order DFS returning leaf counts per depth |
 | 1609 | [Even Odd Tree](#p1609) | Trung bình | Level-order BFS checking parity and strict order per level |
-| 1766 | [Tree of Coprimes](#p1766) | Khó | DFS with a per-value stack of (node, depth) over values 1..50 |
-| 1932 | [Merge BSTs to Create Single BST](#p1932) | Khó | Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds |
-| 2003 | [Smallest Missing Genetic Value in Each Subtree](#p2003) | Khó | Walk up from the node holding 1, DFS new subtrees into a seen set |
+| 1766 | [Tree of Coprimes](#p1766) · [▶ Hoạt hình](../../hard/1766-tree-of-coprimes/animation.html) | Khó | DFS with a per-value stack of (node, depth) over values 1..50 |
+| 1932 | [Merge BSTs to Create Single BST](#p1932) · [▶ Hoạt hình](../../hard/1932-merge-bsts-to-create-single-bst/animation.html) | Khó | Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds |
+| 2003 | [Smallest Missing Genetic Value in Each Subtree](#p2003) · [▶ Hoạt hình](../../hard/2003-smallest-missing-genetic-value-in-each-subtree/animation.html) | Khó | Walk up from the node holding 1, DFS new subtrees into a seen set |
 | 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](#p2096) | Trung bình | Root-to-node paths, strip the common prefix (LCA) |
 | 2196 | [Create Binary Tree From Descriptions](#p2196) | Trung bình | Hash map of nodes; root is the parent that is never a child |
 | 2236 | [Root Equals Sum of Children](#p2236) | Dễ | Direct comparison of the root with its two children |
-| 2246 | [Longest Path With Different Adjacent Characters](#p2246) | Khó | Bottom-up tree DP keeping the two longest valid child chains |
+| 2246 | [Longest Path With Different Adjacent Characters](#p2246) · [▶ Hoạt hình](../../hard/2246-longest-path-with-different-adjacent-characters/animation.html) | Khó | Bottom-up tree DP keeping the two longest valid child chains |
 | 2265 | [Count Nodes Equal to Average of Subtree](#p2265) | Trung bình | Post-order DFS returning (sum, size) |
 | 2331 | [Evaluate Boolean Binary Tree](#p2331) | Dễ | Post-order DFS |
 | 2385 | [Amount of Time for Binary Tree to Be Infected](#p2385) | Trung bình | Parent map, then BFS from the start node |
@@ -169,33 +169,33 @@ flowchart TD
 | 2471 | [Minimum Number of Operations to Sort a Binary Tree by Level](#p2471) | Trung bình | Level-order BFS, then count permutation cycles per level |
 | 2476 | [Closest Nodes Queries in a Binary Search Tree](#p2476) | Trung bình | In-order traversal to a sorted array, then binary search per query |
 | 2509 | [Cycle Length Queries in a Tree](#p2509) | Khó | LCA in a heap-numbered tree by halving labels |
-| 2538 | [Difference Between Maximum and Minimum Price Sum](#p2538) | Khó | Tree DP on paths with one end left out |
-| 2581 | [Count Number of Possible Root Nodes](#p2581) | Khó | Rerooting: count for one root, adjust across each edge |
+| 2538 | [Difference Between Maximum and Minimum Price Sum](#p2538) · [▶ Hoạt hình](../../hard/2538-difference-between-maximum-and-minimum-price-sum/animation.html) | Khó | Tree DP on paths with one end left out |
+| 2581 | [Count Number of Possible Root Nodes](#p2581) · [▶ Hoạt hình](../../hard/2581-count-number-of-possible-root-nodes/animation.html) | Khó | Rerooting: count for one root, adjust across each edge |
 | 2583 | [Kth Largest Sum in a Binary Tree](#p2583) | Trung bình | Level-order BFS, then sort the level sums |
 | 2641 | [Cousins in Binary Tree II](#p2641) | Trung bình | Level-order BFS: next-level sum minus sibling sum |
 | 2673 | [Make Costs of Paths Equal in a Binary Tree](#p2673) | Trung bình | Bottom-up greedy: level each sibling pair |
-| 3425 | [Longest Special Path](#p3425) | Khó | DFS with a sliding window over the root path |
-| 3486 | [Longest Special Path II](#p3486) | Khó | DFS with a two-largest-repeat sliding window |
-| 3544 | [Subtree Inversion Sum](#p3544) | Khó | Tree DP on sign and distance to last inversion |
-| 3553 | [Minimum Weighted Subgraph With the Required Paths II](#p3553) | Khó | LCA distances, half the sum of the three pairwise paths |
+| 3425 | [Longest Special Path](#p3425) · [▶ Hoạt hình](../../hard/3425-longest-special-path/animation.html) | Khó | DFS with a sliding window over the root path |
+| 3486 | [Longest Special Path II](#p3486) · [▶ Hoạt hình](../../hard/3486-longest-special-path-ii/animation.html) | Khó | DFS with a two-largest-repeat sliding window |
+| 3544 | [Subtree Inversion Sum](#p3544) · [▶ Hoạt hình](../../hard/3544-subtree-inversion-sum/animation.html) | Khó | Tree DP on sign and distance to last inversion |
+| 3553 | [Minimum Weighted Subgraph With the Required Paths II](#p3553) · [▶ Hoạt hình](../../hard/3553-minimum-weighted-subgraph-with-the-required-paths-ii/animation.html) | Khó | LCA distances, half the sum of the three pairwise paths |
 | 3558 | [Number of Ways to Assign Edge Weights I](#p3558) | Trung bình | BFS depth, answer 2^(depth-1) |
-| 3562 | [Maximum Profit from Trading Stocks with Discounts](#p3562) | Khó | Tree knapsack DP with parent-bought state |
-| 3575 | [Maximum Good Subtree Score](#p3575) | Khó | Tree DP over digit bitmasks with submask merging |
-| 3585 | [Find Weighted Median Node in Tree](#p3585) | Khó | Binary lifting with LCA and weighted depths |
-| 3590 | [Kth Smallest Path XOR Sum](#p3590) | Khó | Small-to-large (sack) with a Fenwick tree for k-th order |
+| 3562 | [Maximum Profit from Trading Stocks with Discounts](#p3562) · [▶ Hoạt hình](../../hard/3562-maximum-profit-from-trading-stocks-with-discounts/animation.html) | Khó | Tree knapsack DP with parent-bought state |
+| 3575 | [Maximum Good Subtree Score](#p3575) · [▶ Hoạt hình](../../hard/3575-maximum-good-subtree-score/animation.html) | Khó | Tree DP over digit bitmasks with submask merging |
+| 3585 | [Find Weighted Median Node in Tree](#p3585) · [▶ Hoạt hình](../../hard/3585-find-weighted-median-node-in-tree/animation.html) | Khó | Binary lifting with LCA and weighted depths |
+| 3590 | [Kth Smallest Path XOR Sum](#p3590) · [▶ Hoạt hình](../../hard/3590-kth-smallest-path-xor-sum/animation.html) | Khó | Small-to-large (sack) with a Fenwick tree for k-th order |
 | 3593 | [Minimum Increments to Equalize Leaf Paths](#p3593) | Trung bình | Post-order tree DP on the heaviest root-to-leaf sum |
-| 3715 | [Sum of Perfect Square Ancestors](#p3715) | Khó | Square-free kernel counting during DFS |
-| 3772 | [Maximum Subgraph Score in a Tree](#p3772) | Khó | Tree DP with rerooting |
-| 3786 | [Total Sum of Interaction Cost in Tree Groups](#p3786) | Khó | Edge contribution with per-group subtree counts |
-| 3812 | [Minimum Edge Toggles on a Tree](#p3812) | Khó | Leaves-up parity: a node with odd need takes its parent edge |
+| 3715 | [Sum of Perfect Square Ancestors](#p3715) · [▶ Hoạt hình](../../hard/3715-sum-of-perfect-square-ancestors/animation.html) | Khó | Square-free kernel counting during DFS |
+| 3772 | [Maximum Subgraph Score in a Tree](#p3772) · [▶ Hoạt hình](../../hard/3772-maximum-subgraph-score-in-a-tree/animation.html) | Khó | Tree DP with rerooting |
+| 3786 | [Total Sum of Interaction Cost in Tree Groups](#p3786) · [▶ Hoạt hình](../../hard/3786-total-sum-of-interaction-cost-in-tree-groups/animation.html) | Khó | Edge contribution with per-group subtree counts |
+| 3812 | [Minimum Edge Toggles on a Tree](#p3812) · [▶ Hoạt hình](../../hard/3812-minimum-edge-toggles-on-a-tree/animation.html) | Khó | Leaves-up parity: a node with odd need takes its parent edge |
 | 3820 | [Pythagorean Distance Nodes in a Tree](#p3820) | Trung bình | Three BFS runs, then check each node |
-| 3841 | [Palindromic Path Queries in a Tree](#p3841) | Khó | Euler tour + XOR Fenwick tree + binary-lifting LCA |
-| 3939 | [Count Non Adjacent Subsets in a Rooted Tree](#p3939) | Khó | Tree DP (take / skip) over sums modulo k |
+| 3841 | [Palindromic Path Queries in a Tree](#p3841) · [▶ Hoạt hình](../../hard/3841-palindromic-path-queries-in-a-tree/animation.html) | Khó | Euler tour + XOR Fenwick tree + binary-lifting LCA |
+| 3939 | [Count Non Adjacent Subsets in a Rooted Tree](#p3939) · [▶ Hoạt hình](../../hard/3939-count-non-adjacent-subsets-in-a-rooted-tree/animation.html) | Khó | Tree DP (take / skip) over sums modulo k |
 | 3965 | [Finish Time of Tasks I](#p3965) | Trung bình | Post-order tree DP |
 | 3997 | [Count Dominant Nodes in a Binary Tree](#p3997) | Trung bình | Post-order DFS returning subtree maximum |
 | 4015 | [Weighted Sum of a Tree](#p4015) | Trung bình | BFS depths from a parent array, then one weighted sum |
 | 4085 | [Find Root of a Colored Tree](#p4085) | Trung bình | Orient every edge by the colour step |
-| 4100 | [Minimum Cost Path With Even XOR Parity](#p4100) | Khó | Tree DP on popcount parity of downward paths |
+| 4100 | [Minimum Cost Path With Even XOR Parity](#p4100) · [▶ Hoạt hình](../../hard/4100-minimum-cost-path-with-even-xor-parity/animation.html) | Khó | Tree DP on popcount parity of downward paths |
 | 4108 | [Minimum Cost to Make Red Nodes Connected](#p4108) | Trung bình | Tree DP over the topmost red node |
 | 4112 | [Maximize Score After Zeroing Subtrees](#p4112) | Trung bình | Tree DP: drop the weakest child |
 
@@ -1106,7 +1106,7 @@ flowchart TD
 
 ## <a id="p0104"></a>104. Maximum Depth of Binary Tree
 
-**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0104-maximum-depth-of-binary-tree/)
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-depth-of-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0104-maximum-depth-of-binary-tree/) · **[▶ Xem hoạt hình](../../easy/0104-maximum-depth-of-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3284,7 +3284,7 @@ Mỗi bước đi xuống một tầng, và mỗi bước tốn O(log n) để �
 
 ## <a id="p0226"></a>226. Invert Binary Tree
 
-**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/invert-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0226-invert-binary-tree/)
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/invert-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0226-invert-binary-tree/) · **[▶ Xem hoạt hình](../../easy/0226-invert-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8992,7 +8992,7 @@ flowchart TD
 
 ## <a id="p0968"></a>968. Binary Tree Cameras
 
-**Độ khó:** Khó · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-cameras/) · [Lời giải 4 ngôn ngữ](../../hard/0968-binary-tree-cameras/)
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-cameras/) · [Lời giải 4 ngôn ngữ](../../hard/0968-binary-tree-cameras/) · **[▶ Xem hoạt hình](../../hard/0968-binary-tree-cameras/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9329,7 +9329,7 @@ Phần thừa của gốc luôn bằng 0 vì tổng xu bằng số nút; gốc k
 
 ## <a id="p0987"></a>987. Vertical Order Traversal of a Binary Tree
 
-**Độ khó:** Khó · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Sorting, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../hard/0987-vertical-order-traversal-of-a-binary-tree/)
+**Độ khó:** Khó · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Sorting, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../hard/0987-vertical-order-traversal-of-a-binary-tree/) · **[▶ Xem hoạt hình](../../hard/0987-vertical-order-traversal-of-a-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10097,7 +10097,7 @@ flowchart TD
 
 ## <a id="p1028"></a>1028. Recover a Tree From Preorder Traversal
 
-**Độ khó:** Khó · **Tag:** String, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/) · [Lời giải 4 ngôn ngữ](../../hard/1028-recover-a-tree-from-preorder-traversal/)
+**Độ khó:** Khó · **Tag:** String, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/) · [Lời giải 4 ngôn ngữ](../../hard/1028-recover-a-tree-from-preorder-traversal/) · **[▶ Xem hoạt hình](../../hard/1028-recover-a-tree-from-preorder-traversal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11810,7 +11810,7 @@ flowchart LR
 
 ## <a id="p1373"></a>1373. Maximum Sum BST in Binary Tree
 
-**Độ khó:** Khó · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Search Tree, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../hard/1373-maximum-sum-bst-in-binary-tree/)
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Search Tree, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../hard/1373-maximum-sum-bst-in-binary-tree/) · **[▶ Xem hoạt hình](../../hard/1373-maximum-sum-bst-in-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12611,7 +12611,7 @@ flowchart TD
 
 ## <a id="p1766"></a>1766. Tree of Coprimes
 
-**Độ khó:** Khó · **Tag:** Array, Math, Tree, Depth-First Search, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/tree-of-coprimes/) · [Lời giải 4 ngôn ngữ](../../hard/1766-tree-of-coprimes/)
+**Độ khó:** Khó · **Tag:** Array, Math, Tree, Depth-First Search, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/tree-of-coprimes/) · [Lời giải 4 ngôn ngữ](../../hard/1766-tree-of-coprimes/) · **[▶ Xem hoạt hình](../../hard/1766-tree-of-coprimes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12726,7 +12726,7 @@ stateDiagram-v2
 
 ## <a id="p1932"></a>1932. Merge BSTs to Create Single BST
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) · [Lời giải 4 ngôn ngữ](../../hard/1932-merge-bsts-to-create-single-bst/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) · [Lời giải 4 ngôn ngữ](../../hard/1932-merge-bsts-to-create-single-bst/) · **[▶ Xem hoạt hình](../../hard/1932-merge-bsts-to-create-single-bst/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12847,7 +12847,7 @@ flowchart TD
 
 ## <a id="p2003"></a>2003. Smallest Missing Genetic Value in Each Subtree
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/) · [Lời giải 4 ngôn ngữ](../../hard/2003-smallest-missing-genetic-value-in-each-subtree/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/) · [Lời giải 4 ngôn ngữ](../../hard/2003-smallest-missing-genetic-value-in-each-subtree/) · **[▶ Xem hoạt hình](../../hard/2003-smallest-missing-genetic-value-in-each-subtree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13284,7 +13284,7 @@ flowchart LR
 
 ## <a id="p2246"></a>2246. Longest Path With Different Adjacent Characters
 
-**Độ khó:** Khó · **Tag:** Array, String, Tree, Depth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/) · [Lời giải 4 ngôn ngữ](../../hard/2246-longest-path-with-different-adjacent-characters/)
+**Độ khó:** Khó · **Tag:** Array, String, Tree, Depth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/) · [Lời giải 4 ngôn ngữ](../../hard/2246-longest-path-with-different-adjacent-characters/) · **[▶ Xem hoạt hình](../../hard/2246-longest-path-with-different-adjacent-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14319,7 +14319,7 @@ flowchart LR
 
 ## <a id="p2538"></a>2538. Difference Between Maximum and Minimum Price Sum
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/difference-between-maximum-and-minimum-price-sum/) · [Lời giải 4 ngôn ngữ](../../hard/2538-difference-between-maximum-and-minimum-price-sum/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/difference-between-maximum-and-minimum-price-sum/) · [Lời giải 4 ngôn ngữ](../../hard/2538-difference-between-maximum-and-minimum-price-sum/) · **[▶ Xem hoạt hình](../../hard/2538-difference-between-maximum-and-minimum-price-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14435,7 +14435,7 @@ Ví dụ đường thẳng `0 - 1 - 2` với giá `[1, 1, 1]`: đường dài nh
 
 ## <a id="p2581"></a>2581. Count Number of Possible Root Nodes
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-possible-root-nodes/) · [Lời giải 4 ngôn ngữ](../../hard/2581-count-number-of-possible-root-nodes/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-possible-root-nodes/) · [Lời giải 4 ngôn ngữ](../../hard/2581-count-number-of-possible-root-nodes/) · **[▶ Xem hoạt hình](../../hard/2581-count-number-of-possible-root-nodes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14896,7 +14896,7 @@ Mọi đường sau khi chỉnh đều có tổng 9.
 
 ## <a id="p3425"></a>3425. Longest Special Path
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Depth-First Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-special-path/) · [Lời giải 4 ngôn ngữ](../../hard/3425-longest-special-path/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Depth-First Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-special-path/) · [Lời giải 4 ngôn ngữ](../../hard/3425-longest-special-path/) · **[▶ Xem hoạt hình](../../hard/3425-longest-special-path/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15017,7 +15017,7 @@ flowchart TD
 
 ## <a id="p3486"></a>3486. Longest Special Path II
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Depth-First Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-special-path-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3486-longest-special-path-ii/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Depth-First Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-special-path-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3486-longest-special-path-ii/) · **[▶ Xem hoạt hình](../../hard/3486-longest-special-path-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15138,7 +15138,7 @@ flowchart TD
 
 ## <a id="p3544"></a>3544. Subtree Inversion Sum
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/subtree-inversion-sum/) · [Lời giải 4 ngôn ngữ](../../hard/3544-subtree-inversion-sum/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/subtree-inversion-sum/) · [Lời giải 4 ngôn ngữ](../../hard/3544-subtree-inversion-sum/) · **[▶ Xem hoạt hình](../../hard/3544-subtree-inversion-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15256,7 +15256,7 @@ flowchart TD
 
 ## <a id="p3553"></a>3553. Minimum Weighted Subgraph With the Required Paths II
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3553-minimum-weighted-subgraph-with-the-required-paths-ii/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3553-minimum-weighted-subgraph-with-the-required-paths-ii/) · **[▶ Xem hoạt hình](../../hard/3553-minimum-weighted-subgraph-with-the-required-paths-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15477,7 +15477,7 @@ flowchart TD
 
 ## <a id="p3562"></a>3562. Maximum Profit from Trading Stocks with Discounts
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-profit-from-trading-stocks-with-discounts/) · [Lời giải 4 ngôn ngữ](../../hard/3562-maximum-profit-from-trading-stocks-with-discounts/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-profit-from-trading-stocks-with-discounts/) · [Lời giải 4 ngôn ngữ](../../hard/3562-maximum-profit-from-trading-stocks-with-discounts/) · **[▶ Xem hoạt hình](../../hard/3562-maximum-profit-from-trading-stocks-with-discounts/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15603,7 +15603,7 @@ flowchart LR
 
 ## <a id="p3575"></a>3575. Maximum Good Subtree Score
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-good-subtree-score/) · [Lời giải 4 ngôn ngữ](../../hard/3575-maximum-good-subtree-score/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-good-subtree-score/) · [Lời giải 4 ngôn ngữ](../../hard/3575-maximum-good-subtree-score/) · **[▶ Xem hoạt hình](../../hard/3575-maximum-good-subtree-score/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15717,7 +15717,7 @@ Vì `B[0] = 0` luôn đúng, lựa chọn "chỉ dùng phần của A" cũng đ�
 
 ## <a id="p3585"></a>3585. Find Weighted Median Node in Tree
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-weighted-median-node-in-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3585-find-weighted-median-node-in-tree/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-weighted-median-node-in-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3585-find-weighted-median-node-in-tree/) · **[▶ Xem hoạt hình](../../hard/3585-find-weighted-median-node-in-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15842,7 +15842,7 @@ flowchart TD
 
 ## <a id="p3590"></a>3590. Kth Smallest Path XOR Sum
 
-**Độ khó:** Khó · **Tag:** Array, Tree, Depth-First Search, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-path-xor-sum/) · [Lời giải 4 ngôn ngữ](../../hard/3590-kth-smallest-path-xor-sum/)
+**Độ khó:** Khó · **Tag:** Array, Tree, Depth-First Search, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-path-xor-sum/) · [Lời giải 4 ngôn ngữ](../../hard/3590-kth-smallest-path-xor-sum/) · **[▶ Xem hoạt hình](../../hard/3590-kth-smallest-path-xor-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16071,7 +16071,7 @@ flowchart LR
 
 ## <a id="p3715"></a>3715. Sum of Perfect Square Ancestors
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Tree, Depth-First Search, Counting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-perfect-square-ancestors/) · [Lời giải 4 ngôn ngữ](../../hard/3715-sum-of-perfect-square-ancestors/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Tree, Depth-First Search, Counting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-perfect-square-ancestors/) · [Lời giải 4 ngôn ngữ](../../hard/3715-sum-of-perfect-square-ancestors/) · **[▶ Xem hoạt hình](../../hard/3715-sum-of-perfect-square-ancestors/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16182,7 +16182,7 @@ Thao tác "ra" (giảm `count`) bảo đảm các nút ở nhánh anh em không 
 
 ## <a id="p3772"></a>3772. Maximum Subgraph Score in a Tree
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subgraph-score-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3772-maximum-subgraph-score-in-a-tree/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subgraph-score-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3772-maximum-subgraph-score-in-a-tree/) · **[▶ Xem hoạt hình](../../hard/3772-maximum-subgraph-score-in-a-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16303,7 +16303,7 @@ flowchart LR
 
 ## <a id="p3786"></a>3786. Total Sum of Interaction Cost in Tree Groups
 
-**Độ khó:** Khó · **Tag:** Array, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/total-sum-of-interaction-cost-in-tree-groups/) · [Lời giải 4 ngôn ngữ](../../hard/3786-total-sum-of-interaction-cost-in-tree-groups/)
+**Độ khó:** Khó · **Tag:** Array, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/total-sum-of-interaction-cost-in-tree-groups/) · [Lời giải 4 ngôn ngữ](../../hard/3786-total-sum-of-interaction-cost-in-tree-groups/) · **[▶ Xem hoạt hình](../../hard/3786-total-sum-of-interaction-cost-in-tree-groups/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16414,7 +16414,7 @@ Vì ta đi thứ tự DFS từ cuối lên đầu, mọi con đều được x�
 
 ## <a id="p3812"></a>3812. Minimum Edge Toggles on a Tree
 
-**Độ khó:** Khó · **Tag:** Tree, Depth-First Search, Graph Theory, Topological Sort, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-edge-toggles-on-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3812-minimum-edge-toggles-on-a-tree/)
+**Độ khó:** Khó · **Tag:** Tree, Depth-First Search, Graph Theory, Topological Sort, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-edge-toggles-on-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3812-minimum-edge-toggles-on-a-tree/) · **[▶ Xem hoạt hình](../../hard/3812-minimum-edge-toggles-on-a-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16644,7 +16644,7 @@ flowchart TD
 
 ## <a id="p3841"></a>3841. Palindromic Path Queries in a Tree
 
-**Độ khó:** Khó · **Tag:** Array, String, Divide and Conquer, Bit Manipulation, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/palindromic-path-queries-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3841-palindromic-path-queries-in-a-tree/)
+**Độ khó:** Khó · **Tag:** Array, String, Divide and Conquer, Bit Manipulation, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/palindromic-path-queries-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3841-palindromic-path-queries-in-a-tree/) · **[▶ Xem hoạt hình](../../hard/3841-palindromic-path-queries-in-a-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16772,7 +16772,7 @@ flowchart TD
 
 ## <a id="p3939"></a>3939. Count Non Adjacent Subsets in a Rooted Tree
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-non-adjacent-subsets-in-a-rooted-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3939-count-non-adjacent-subsets-in-a-rooted-tree/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/count-non-adjacent-subsets-in-a-rooted-tree/) · [Lời giải 4 ngôn ngữ](../../hard/3939-count-non-adjacent-subsets-in-a-rooted-tree/) · **[▶ Xem hoạt hình](../../hard/3939-count-non-adjacent-subsets-in-a-rooted-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17317,7 +17317,7 @@ flowchart LR
 
 ## <a id="p4100"></a>4100. Minimum Cost Path With Even XOR Parity
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/) · [Lời giải 4 ngôn ngữ](../../hard/4100-minimum-cost-path-with-even-xor-parity/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/) · [Lời giải 4 ngôn ngữ](../../hard/4100-minimum-cost-path-with-even-xor-parity/) · **[▶ Xem hoạt hình](../../hard/4100-minimum-cost-path-with-even-xor-parity/animation.html)**
 
 ### Bài toán hỏi gì
 

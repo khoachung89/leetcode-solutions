@@ -1,6 +1,6 @@
 # 2003. Smallest Missing Genetic Value in Each Subtree
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/smallest-missing-genetic-value-in-each-subtree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

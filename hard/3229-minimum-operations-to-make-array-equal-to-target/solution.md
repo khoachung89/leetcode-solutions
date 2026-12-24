@@ -1,6 +1,6 @@
 # 3229. Minimum Operations to Make Array Equal to Target
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

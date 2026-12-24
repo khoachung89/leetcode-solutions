@@ -1,6 +1,6 @@
 # 21. Merge Two Sorted Lists
 
-**Difficulty:** Easy · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/merge-two-sorted-lists/)
+**Difficulty:** Easy · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/merge-two-sorted-lists/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

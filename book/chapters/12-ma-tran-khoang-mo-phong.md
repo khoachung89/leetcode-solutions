@@ -103,7 +103,7 @@ flowchart TD
 | 2022 | [Convert 1D Array Into 2D Array](#p2022) | Dễ | Size check, then slice row by row (index r * n + c) |
 | 2073 | [Time Needed to Buy Tickets](#p2073) | Dễ | Count each person's purchases before person k finishes, in one pass |
 | 2120 | [Execution of All Suffix Instructions Staying in a Grid](#p2120) | Trung bình | Simulate every suffix |
-| 2132 | [Stamping the Grid](#p2132) | Khó | Greedy placement with 2D prefix sums and a 2D difference array |
+| 2132 | [Stamping the Grid](#p2132) · [▶ Hoạt hình](../../hard/2132-stamping-the-grid/animation.html) | Khó | Greedy placement with 2D prefix sums and a 2D difference array |
 | 2161 | [Partition Array According to Given Pivot](#p2161) | Trung bình | Stable partition with two write pointers |
 | 2164 | [Sort Even and Odd Indices Independently](#p2164) | Dễ | Split by index parity, sort, interleave |
 | 2210 | [Count Hills and Valleys in an Array](#p2210) | Dễ | One pass, comparing each run of equal values with its neighbours |
@@ -135,7 +135,7 @@ flowchart TD
 | 3522 | [Calculate Score After Performing Instructions](#p3522) | Trung bình | Simulation with a visited array |
 | 3537 | [Fill a Special Grid](#p3537) | Trung bình | Recursive quadrant filling (divide and conquer) |
 | 3546 | [Equal Sum Grid Partition I](#p3546) | Trung bình | Prefix sums over rows and columns |
-| 3548 | [Equal Sum Grid Partition II](#p3548) | Khó | Prefix sums with value counts and connectivity cases |
+| 3548 | [Equal Sum Grid Partition II](#p3548) · [▶ Hoạt hình](../../hard/3548-equal-sum-grid-partition-ii/animation.html) | Khó | Prefix sums with value counts and connectivity cases |
 | 3567 | [Minimum Absolute Difference in Sliding Submatrix](#p3567) | Trung bình | Brute force each window, sort and compare neighbours |
 | 3643 | [Flip Square Submatrix Vertically](#p3643) | Dễ | Two pointers on rows |
 | 3701 | [Compute Alternating Sum](#p3701) | Dễ | Single pass with a sign by index parity |
@@ -6698,7 +6698,7 @@ flowchart TD
 
 ## <a id="p2132"></a>2132. Stamping the Grid
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/stamping-the-grid/) · [Lời giải 4 ngôn ngữ](../../hard/2132-stamping-the-grid/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/stamping-the-grid/) · [Lời giải 4 ngôn ngữ](../../hard/2132-stamping-the-grid/) · **[▶ Xem hoạt hình](../../hard/2132-stamping-the-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10148,7 +10148,7 @@ flowchart TD
 
 ## <a id="p3548"></a>3548. Equal Sum Grid Partition II
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Matrix, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3548-equal-sum-grid-partition-ii/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Matrix, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3548-equal-sum-grid-partition-ii/) · **[▶ Xem hoạt hình](../../hard/3548-equal-sum-grid-partition-ii/animation.html)**
 
 ### Bài toán hỏi gì
 

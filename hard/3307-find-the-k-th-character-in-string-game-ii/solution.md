@@ -1,6 +1,6 @@
 # 3307. Find the K-th Character in String Game II
 
-**Difficulty:** Hard · **Tags:** Math, Bit Manipulation, Recursion · [Problem on LeetCode](https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/)
+**Difficulty:** Hard · **Tags:** Math, Bit Manipulation, Recursion · [Problem on LeetCode](https://leetcode.com/problems/find-the-k-th-character-in-string-game-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

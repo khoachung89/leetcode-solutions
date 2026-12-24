@@ -1,6 +1,6 @@
 # 3213. Construct String with Minimum Cost
 
-**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Suffix Array · [Problem on LeetCode](https://leetcode.com/problems/construct-string-with-minimum-cost/)
+**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Suffix Array · [Problem on LeetCode](https://leetcode.com/problems/construct-string-with-minimum-cost/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Starting from an empty string, you may append any word from a list (each with a price, words may be reused) and must end with exactly `target`. Return the cheapest total price, or `-1` if `target` cannot be built.

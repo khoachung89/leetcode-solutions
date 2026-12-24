@@ -1,6 +1,6 @@
 # 3485. Longest Common Prefix of K Strings After Removal
 
-**Difficulty:** Hard · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/longest-common-prefix-of-k-strings-after-removal/)
+**Difficulty:** Hard · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/longest-common-prefix-of-k-strings-after-removal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

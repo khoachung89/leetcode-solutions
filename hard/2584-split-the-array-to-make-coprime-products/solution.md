@@ -1,6 +1,6 @@
 # 2584. Split the Array to Make Coprime Products
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Number Theory, Prime Factorization · [Problem on LeetCode](https://leetcode.com/problems/split-the-array-to-make-coprime-products/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Number Theory, Prime Factorization · [Problem on LeetCode](https://leetcode.com/problems/split-the-array-to-make-coprime-products/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

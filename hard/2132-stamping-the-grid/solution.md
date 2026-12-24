@@ -1,6 +1,6 @@
 # 2132. Stamping the Grid
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/stamping-the-grid/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/stamping-the-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2050. Parallel Courses III
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Graph Theory, Topological Sort, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/parallel-courses-iii/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Graph Theory, Topological Sort, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/parallel-courses-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

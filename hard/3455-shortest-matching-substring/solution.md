@@ -1,6 +1,6 @@
 # 3455. Shortest Matching Substring
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Binary Search, String Matching · [Problem on LeetCode](https://leetcode.com/problems/shortest-matching-substring/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Binary Search, String Matching · [Problem on LeetCode](https://leetcode.com/problems/shortest-matching-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

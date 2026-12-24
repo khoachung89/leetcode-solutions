@@ -1,6 +1,6 @@
 # 3636. Threshold Majority Queries
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Divide and Conquer, Counting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/threshold-majority-queries/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Divide and Conquer, Counting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/threshold-majority-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

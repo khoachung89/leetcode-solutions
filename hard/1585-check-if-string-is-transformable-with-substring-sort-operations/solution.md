@@ -1,6 +1,6 @@
 # 1585. Check If String Is Transformable With Substring Sort Operations
 
-**Difficulty:** Hard · **Tags:** String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-string-is-transformable-with-substring-sort-operations/)
+**Difficulty:** Hard · **Tags:** String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-string-is-transformable-with-substring-sort-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

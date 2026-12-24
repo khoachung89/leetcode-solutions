@@ -1,6 +1,6 @@
 # 4100. Minimum Cost Path With Even XOR Parity
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In a weighted tree whose nodes carry values, find the cheapest path between two different nodes whose XOR of node values has an even number of 1 bits, or -1.

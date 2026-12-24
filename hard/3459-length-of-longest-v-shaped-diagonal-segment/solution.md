@@ -1,6 +1,6 @@
 # 3459. Length of Longest V-Shaped Diagonal Segment
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Memoization, Matrix · [Problem on LeetCode](https://leetcode.com/problems/length-of-longest-v-shaped-diagonal-segment/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Memoization, Matrix · [Problem on LeetCode](https://leetcode.com/problems/length-of-longest-v-shaped-diagonal-segment/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

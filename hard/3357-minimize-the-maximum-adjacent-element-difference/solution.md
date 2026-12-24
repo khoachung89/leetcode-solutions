@@ -1,6 +1,6 @@
 # 3357. Minimize the Maximum Adjacent Element Difference
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-adjacent-element-difference/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-adjacent-element-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

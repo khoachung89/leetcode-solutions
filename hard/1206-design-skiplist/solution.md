@@ -1,6 +1,6 @@
 # 1206. Design Skiplist
 
-**Difficulty:** Hard · **Tags:** Linked List, Design · [Problem on LeetCode](https://leetcode.com/problems/design-skiplist/)
+**Difficulty:** Hard · **Tags:** Linked List, Design · [Problem on LeetCode](https://leetcode.com/problems/design-skiplist/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

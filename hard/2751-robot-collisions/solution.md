@@ -1,6 +1,6 @@
 # 2751. Robot Collisions
 
-**Difficulty:** Hard · **Tags:** Array, Stack, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/robot-collisions/)
+**Difficulty:** Hard · **Tags:** Array, Stack, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/robot-collisions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

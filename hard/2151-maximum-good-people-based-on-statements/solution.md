@@ -1,6 +1,6 @@
 # 2151. Maximum Good People Based on Statements
 
-**Difficulty:** Hard · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-good-people-based-on-statements/)
+**Difficulty:** Hard · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-good-people-based-on-statements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1912. Design Movie Rental System
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/design-movie-rental-system/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/design-movie-rental-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

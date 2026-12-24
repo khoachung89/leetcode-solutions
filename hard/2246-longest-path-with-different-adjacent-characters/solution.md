@@ -1,6 +1,6 @@
 # 2246. Longest Path With Different Adjacent Characters
 
-**Difficulty:** Hard · **Tags:** Array, String, Tree, Depth-First Search, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/)
+**Difficulty:** Hard · **Tags:** Array, String, Tree, Depth-First Search, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/longest-path-with-different-adjacent-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

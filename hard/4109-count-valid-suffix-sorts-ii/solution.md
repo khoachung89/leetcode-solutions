@@ -1,6 +1,6 @@
 # 4109. Count Valid Suffix Sorts II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Sliding Window, Rolling Hash, String Matching, Counting, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Sliding Window, Rolling Hash, String Matching, Counting, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each start index `i` turns `nums` into a new array: the part before `i` stays, the rest is sorted from largest to smallest. `target` is longer than `nums`; for every window of `target` with the length of `nums`, count how many `i` produce exactly that window.

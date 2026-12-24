@@ -1,6 +1,6 @@
 # 1601. Maximum Number of Achievable Transfer Requests
 
-**Difficulty:** Hard · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/)
+**Difficulty:** Hard · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

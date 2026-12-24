@@ -1,6 +1,6 @@
 # 3901. Good Subsequence Queries
 
-**Difficulty:** Hard · **Tags:** Array, Math, Segment Tree, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/good-subsequence-queries/)
+**Difficulty:** Hard · **Tags:** Array, Math, Segment Tree, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/good-subsequence-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

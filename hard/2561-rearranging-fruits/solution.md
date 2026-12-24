@@ -1,6 +1,6 @@
 # 2561. Rearranging Fruits
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Sort · [Problem on LeetCode](https://leetcode.com/problems/rearranging-fruits/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Sort · [Problem on LeetCode](https://leetcode.com/problems/rearranging-fruits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

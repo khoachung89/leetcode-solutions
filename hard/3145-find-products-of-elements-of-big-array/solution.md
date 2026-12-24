@@ -1,6 +1,6 @@
 # 3145. Find Products of Elements of Big Array
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-products-of-elements-of-big-array/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-products-of-elements-of-big-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

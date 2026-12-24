@@ -1,6 +1,6 @@
 # 3203. Find Minimum Diameter After Merging Two Trees
 
-**Difficulty:** Hard · **Tags:** Tree, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-minimum-diameter-after-merging-two-trees/)
+**Difficulty:** Hard · **Tags:** Tree, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-minimum-diameter-after-merging-two-trees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two separate trees are given by their edge lists. Add one edge between a node of the first tree and a node of the second so that the diameter (longest path, in edges) of the combined tree is as small as possible, and return that diameter.

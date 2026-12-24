@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>847. Shortest Path Visiting All Nodes: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 847, Shortest Path Visiting All Nodes. A walk moves over a small graph while a table of states, where we stand and which nodes we have visited, fills level by level with breadth-first search until every node is visited. Viewers play, pause, step or scrub, switch language, change speed and try random graphs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../14-do-thi-bfs-dfs.html#p0847">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">847. Shortest Path Visiting All Nodes</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 847, Shortest Path Visiting All Nodes. A walk moves over a small graph while a table of states, where we stand and which nodes we have visited, fills level by level with breadth-first search until every node is visited. Viewers play, pause, step or scrub, switch language, change speed and try random graphs.",
+  samples: {
+    main: { name: ["Hình sao (LeetCode 1)", "Star (LeetCode 1)"], input: [[[1, 2, 3], [0], [0], [0]]] },
+    two: { name: ["LeetCode 2", "LeetCode 2"], input: [[[1], [0, 2, 4], [1, 3, 4], [2], [1, 2]]] },
+    fork: { name: ["Cây 5 node", "Tree with 5 nodes"], input: [[[1], [0, 2, 3], [1], [1, 4], [3]]] },
+  },
+  random() {
+    const R = (k) => Math.floor(Math.random() * k), n = 4 + R(2), near = Array.from({ length: n }, () => new Set());
+    for (let i = 1; i < n; i++) { const j = R(i); near[i].add(j); near[j].add(i); }
+    for (let k = R(3); k--;) { const a = R(n), b = R(n); if (a !== b) { near[a].add(b); near[b].add(a); } }
+    return [near.map((s) => [...s].sort((a, b) => a - b))];
+  },
+  code: [
+    "full = (1 << n) - 1",
+    ["for v in range(n):               # bắt đầu ở đâu cũng được", "for v in range(n):               # we may start anywhere"],
+    "    seen[v][1 << v] = True; queue.append((v, 1 << v))",
+    "steps = 0",
+    "while queue:",
+    "    steps += 1",
+    ["    for _ in range(len(queue)):  # cả một mức", "    for _ in range(len(queue)):  # one whole level"],
+    "        node, mask = queue.popleft()",
+    "        for nxt in graph[node]:",
+    ["            nmask = mask | (1 << nxt)    # đánh dấu nxt đã thăm", "            nmask = mask | (1 << nxt)    # mark nxt as visited"],
+    "            if nmask == full: return steps",
+    "            if not seen[nxt][nmask]:",
+    "                seen[nxt][nmask] = True; queue.append((nxt, nmask))",
+  ],
+
+  record([graph]) {
+    const n = graph.length, full = (1 << n) - 1, steps = [], K = (v, m) => m * n + v, bits = (m) => graph.map((_, i) => i).filter((i) => m >> i & 1);
+    const maskOf = (path) => path.reduce((m, v) => m | 1 << v, 0), set = (m) => `{${bits(m).join(", ")}}`, name = (v, m) => `(${v}, ${set(m)})`, way = (p) => p.join(" → ");
+
+    // The run: breadth-first search over (node, visited set), level by level.
+    const dist = new Map(), from = new Map(), levels = [[]], dups = [];
+    const pathTo = (k) => { const p = []; for (; k !== undefined; k = from.get(k)) p.unshift(k % n); return p; };
+    for (let v = 0; v < n; v++) { dist.set(K(v, 1 << v), 0); levels[0].push(K(v, 1 << v)); }
+    let answer = n === 1 ? 0 : -1, goal = n === 1 ? K(0, 1) : null;
+    while (answer < 0 && levels.at(-1).length) {
+      const step = levels.length, now = [];
+      search: for (const k of levels.at(-1)) for (const nxt of graph[k % n]) {
+        const mask = (k - k % n) / n | 1 << nxt, to = K(nxt, mask);
+        if (mask === full) { answer = step; goal = to; if (!dist.has(to)) { dist.set(to, step); from.set(to, k); now.push(to); } break search; }
+        if (!dist.has(to)) { dist.set(to, step); from.set(to, k); now.push(to); }
+        else if (n <= 6) dups.push({ to, step, path: [...pathTo(k), nxt], old: pathTo(to) });
+      }
+      levels.push(now);
+    }
+    const best = pathTo(goal);
+    if (best.length - 1 !== answer || maskOf(best) !== full || best.some((v, i) => i && !graph[v].includes(best[i - 1]))) throw new Error("the walk is not valid");
+
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, path: [], upto: -1, ...extra });
+    const many = (k, vi, en, ens = en + "s") => [`${k} ${vi}`, `${k} ${k === 1 ? en : ens}`];
+    const moves = many(answer, "bước", "step");
+
+    /* 1. the problem */
+    push(0, ["Đi qua mọi node, càng ngắn càng tốt", "Visit every node, as short as possible"], [`Đồ thị có ${n} node. Tìm đường đi <b>ngắn nhất</b> chạm mọi node. Bắt đầu và kết thúc ở đâu cũng được.`, `The graph has ${many(n, "", "node")[1].replace("  ", " ")}. Find the <b>shortest</b> walk that touches every node. It may start and end anywhere.`]);
+    push(0, [`Ở đây cần ${moves[0]}`, `Here it takes ${moves[1]}`], [answer ? `Một đường ngắn nhất: <b>${way(best)}</b>. Được phép quay lại node cũ và đi lại cạnh cũ.` : "Chỉ có một node, đứng ở đó là xong: <b>0 bước</b>.", answer ? `One shortest walk: <b>${way(best)}</b>. Going back to a node or using an edge again is allowed.` : "There is only one node. Standing on it is enough: <b>0 steps</b>."], { path: best });
+
+    /* 2. the trap */
+    let simple = [];
+    if (n <= 7) { const go = (p, m) => { if (p.length > simple.length) simple = [...p]; if (simple.length < n) for (const x of graph[p.at(-1)]) if (!(m >> x & 1)) go([...p, x], m | 1 << x); }; for (let v = 0; v < n && simple.length < n; v++) go([v], 1 << v); }
+    if (simple.length && simple.length < n) push(1, ["BFS thường: không quay lại node cũ", "Plain BFS: never go back to a node"], [`Đường dài nhất không lặp node là ${way(simple)}, chỉ chạm <b>${simple.length} trên ${n}</b> node rồi kẹt. Muốn thăm hết thì <b>buộc phải quay lại</b>.`, `The longest walk without repeats is ${way(simple)}. It touches <b>${simple.length} of ${n}</b> nodes, then it is stuck. To see them all we <b>must go back</b>.`], { path: simple, stuck: true });
+    else push(1, ["BFS thường: không quay lại node cũ", "Plain BFS: never go back to a node"], [`Đồ thị này may mắn đi hết được mà không cần lặp node. Nhưng với hình sao, từ một cánh ra cánh khác <b>buộc phải quay lại</b> node giữa.`, `This graph happens to allow a walk without repeats. But in a star, getting from one tip to the next <b>forces us back</b> through the middle.`], { path: simple });
+    push(1, ["Vậy cho quay lại thoải mái?", "So allow going back freely?"], [`Khi đó số đường đi bùng nổ. Với 12 node nối nhau đôi một, riêng số đường dài 11 bước đã là 12 × 11¹¹, khoảng <b>3.400 tỷ</b>. Cần biết lúc nào hai đường là như nhau.`, `Then the number of walks explodes. With 12 nodes all joined to each other, walks of 11 steps alone number 12 × 11¹¹, about <b>3.4 trillion</b>. We need to know when two walks are the same.`]);
+
+    /* 3. the solution */
+    const twin = dups.find((d) => d.path.length === d.old.length && d.path.length > 3) || dups.find((d) => d.path.length === d.old.length) || dups[0];
+    if (twin) {
+      const [v, m] = [twin.to % n, (twin.to - twin.to % n) / n], a = twin.old, b = twin.path;
+      push(2, ["Nhìn một đường đang đi dở", "Look at one unfinished walk"], [`Đi ${way(a)}: ta đang <b>đứng ở ${v}</b> và <b>đã thăm ${set(m)}</b>.`, `Walk ${way(a)}: we <b>stand at ${v}</b> and <b>have visited ${set(m)}</b>.`], { path: a, focus: twin.to });
+      push(2, ["Đường khác, tình thế y hệt", "Another walk, the same situation"], [`Đi ${way(b)} cũng đứng ở ${v}, cũng đã thăm ${set(m)}. Từ đây trở đi hai đường có <b>cùng tương lai</b>, chỉ cần giữ đường ngắn nhất.`, `Walk ${way(b)} also stands at ${v} with ${set(m)} visited. From here on both have <b>the same future</b>, so keep only the shortest.`], { path: b, focus: twin.to });
+    }
+    push(2, ["Trạng thái = đang ở đâu + đã thăm gì", "State = where we are + what we visited"], [`Mỗi <b>cột</b> là một tập node đã thăm, mỗi <b>ô</b> trong cột là node đang đứng. Chỉ có ${n * 2 ** (n - 1)} ô. Đi một bước là nhảy từ ô này sang ô khác.`, `Each <b>column</b> is a set of visited nodes, each <b>box</b> in it is the node we stand on. There ${n === 1 ? "is only 1 box" : `are only ${n * 2 ** (n - 1)} boxes`}. One step jumps from box to box.`], { lines: [0] });
+    const chip = (s, k) => [{ c: "g0", t: `steps = <strong>${s}</strong>` }, { c: "g0", t: [`hàng đợi: <strong>${k}</strong> trạng thái`, `queue: <strong>${k}</strong> state${k === 1 ? "" : "s"}`] }];
+    push(2, ["Mức 0: xuất phát từ mọi node", "Level 0: start from every node"], [n > 1 ? `Bắt đầu ở đâu cũng được, nên đưa cả ${n} trạng thái xuất phát vào hàng đợi, mỗi cái <b>0 bước</b>.` : "Chỉ có một node, và nó đã được thăm ngay khi bắt đầu.", n > 1 ? `We may start anywhere, so all ${n} starting states enter the queue with <b>0 steps</b>.` : "There is only one node, and it is visited from the start."], { upto: 0, fresh: levels[0], calc: chip(0, levels[0].length), lines: [1, 2, 3] });
+    const shown = dups.find((d) => d.step < answer || d.step === answer);
+    for (let L = 1; L < levels.length; L++) {
+      const now = levels[L], last = L === answer;
+      if (L === 1 && !last) {
+        const s = levels[0].slice().sort((a, b) => graph[b % n].length - graph[a % n].length)[0] % n, mine = now.filter((k) => from.get(k) === K(s, 1 << s));
+        push(2, [`Mức 1: từ node ${s} đi một bước`, `Level 1: one step from node ${s}`], [`Từ ${name(s, 1 << s)} đi được tới ${mine.map((k) => k % n).join(", ")}. Mỗi bước thêm node vừa tới vào tập đã thăm, nên <b>sang cột có 2 node</b>.`, `From ${name(s, 1 << s)} we can reach ${mine.map((k) => k % n).join(", ")}. Each step adds the new node to the visited set, so we <b>move to a column with 2 nodes</b>.`], { upto: 0, fresh: mine, fan: s, extra: 1, calc: [chip(1, 0)[0]], lines: [4, 5, 6, 7, 8, 9, 11, 12] });
+      }
+      if (shown && shown.step === L) push(2, ["Trạng thái đã có: bỏ qua", "State already seen: skip it"], [`Đi ${way(shown.path)} thì tới ${name(shown.to % n, (shown.to - shown.to % n) / n)}. Ô này đã có số <b>${dist.get(shown.to)}</b> từ trước, đến lại không nhanh hơn.`, `Walking ${way(shown.path)} leads to ${name(shown.to % n, (shown.to - shown.to % n) / n)}. This box already holds <b>${dist.get(shown.to)}</b>, and coming back is no faster.`], { upto: L - 1, path: shown.path, dup: shown.to, calc: chip(L, levels[L - 1].length), lines: [9, 11] });
+      if (!last) push(2, [`Mức ${L}: ${now.length} trạng thái mới`, `Level ${L}: ${many(now.length, "", "new state")[1].replace("  ", " ")}`], [`Từ mọi ô mức ${L - 1}, đi thêm một bước. Các ô chưa có số nhận số <b>${L}</b>. Ví dụ đường ${way(pathTo(now[now.length - 1]))}.`, `From every box of level ${L - 1}, take one more step. Boxes without a number get <b>${L}</b>. For example the walk ${way(pathTo(now[now.length - 1]))}.`], { upto: L, fresh: now, path: pathTo(now[now.length - 1]), focus: now[now.length - 1], calc: chip(L, now.length), lines: [5, 6, 7, 8, 9, 11, 12] });
+      else push(2, [`Mức ${L}: đã thăm đủ, dừng!`, `Level ${L}: all visited, stop!`], [`Đường ${way(best)} chạm tới <b>cột cuối</b>, đủ ${n} node. BFS đi theo từng mức nên lần đầu tới đây là <b>ngắn nhất</b>.`, `The walk ${way(best)} reaches the <b>last column</b>, all ${n} nodes. BFS goes level by level, so the first arrival is <b>the shortest</b>.`], { upto: L, fresh: [goal], path: best, focus: goal, win: true, calc: [chip(L, 0)[0]], lines: [9, 10] });
+    }
+
+    /* 4. the result */
+    const end = { upto: answer, path: best, focus: goal, win: true };
+    push(3, [`Đáp án: ${moves[0]}`, `Answer: ${moves[1]}`], [answer ? `Đường ${way(best)}. Code chỉ trả về số bước; muốn có đường đi thì nhớ thêm mỗi ô tới từ ô nào.` : "Một node thì không cần đi đâu cả.", answer ? `The walk ${way(best)}. The code returns only the number of steps; to get the walk itself, also remember where each box came from.` : "With a single node there is nowhere to go."], { ...end });
+    push(3, ["Chi phí", "Cost"], ["Bảng seen có n · 2ⁿ ô, mỗi ô xét tối đa n hàng xóm: thời gian <b>O(2ⁿ · n²)</b>, bộ nhớ O(n · 2ⁿ). Với 12 node là 49.152 ô, thay vì hàng nghìn tỷ đường.", "The table seen has n · 2ⁿ cells, each looking at up to n neighbours: <b>O(2ⁿ · n²)</b> time, O(n · 2ⁿ) memory. For 12 nodes that is 49,152 cells instead of trillions of walks."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khi vị trí thôi chưa đủ mô tả tình thế, hãy <b>đưa thêm thông tin vào trạng thái</b> rồi chạy BFS như thường. Tập nhỏ thì lưu bằng bitmask.", "When the position alone does not describe the situation, <b>put more into the state</b> and run BFS as usual. Store a small set as a bitmask."], end);
+    return { answer, steps, graph, dist, n };
+  },
+
+  draw(st, g, { graph, dist, n }) {
+    const { W } = g, side = W >= 900, count = (m) => { let c = 0; for (; m; m &= m - 1) c++; return c; };
+    // Columns of the table: visited sets, ordered by how many nodes they hold.
+    const cols = Array.from({ length: 2 ** n - 1 }, (_, i) => i + 1).sort((a, b) => count(a) - count(b) || a - b);
+    const lab = side ? 40 : 24, gap = side ? 14 : 5, room = side ? W - 330 : W, banks = [];
+    const fits = (list) => (room - lab - gap * (count(list.at(-1)) - count(list[0]))) / list.length;
+    if (fits(cols) >= 19) banks.push(cols); else { const k = cols.filter((m) => count(m) <= n / 2).length; banks.push(cols.slice(0, k), cols.slice(k)); }
+    const cw = Math.min(side ? 46 : 40, ...banks.map(fits)), ch = Math.min(side ? 40 : 28, Math.max(banks.length > 1 && !side ? 18 : 21, cw * (banks.length > 1 && !side ? .9 : 1))), sq = [cw - (cw > 30 ? 6 : 2), ch - (ch > 30 ? 6 : 2)];
+    const bankW = Math.max(...banks.map((b) => lab + b.length * cw + gap * (count(b.at(-1)) - count(b[0])))), hd = side ? 24 : 20, bankH = hd + n * ch, bg = side ? 14 : 6, tableH = banks.length * (bankH + bg);
+
+    // The graph: a node joined to all others goes in the middle.
+    const d = side ? 46 : 32, hub = n > 3 ? graph.findIndex((x) => x.length === n - 1) : -1, ring = graph.map((_, i) => i).filter((i) => i !== hub), rx = side ? 120 : 112, ry = side ? 108 : ring.length === 3 ? 54 : 47;
+    const total = side ? 290 + 40 + bankW : W, gx = side ? (W - total) / 2 + 145 : W / 2, gy = side ? Math.max(ry + d / 2 + 6, (tableH + 20) / 2) : ry + d / 2 + 4;
+    const P = (v) => { if (ring.length === 3) return v === hub ? [gx, gy + ry * .5] : [[gx, gy - ry], [gx + rx, gy + ry * .9], [gx - rx, gy + ry * .9]][ring.indexOf(v)]; if (v === hub || n === 1) return [gx, gy]; const a = -Math.PI / 2 + 2 * Math.PI * (ring.indexOf(v) + (ring.length % 2 ? 0 : .5)) / ring.length, f = ring.length === 4 ? 1.2 : 1; return [gx + rx * f * Math.cos(a), gy + ry * f * Math.sin(a)]; };
+    graph.forEach((list, a) => list.forEach((b) => { if (a < b) g.line(`e${a}_${b}`, ...P(a), ...P(b), { c: "line", w: 3 }); }));
+    const visited = new Set(st.path), at = st.path.at(-1), hue = st.stuck || st.dup !== undefined ? "g1" : "red";
+    const arrow = (key, a, b, words) => {
+      const [x1, y1] = P(a), [x2, y2] = P(b), len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, r = d / 2 + 3, bend = side ? 14 : 9;
+      const ox = uy * bend * .45, oy = -ux * bend * .45;
+      g.line(key, x1 + ux * r + ox, y1 + uy * r + oy, x2 - ux * r + ox, y2 - uy * r + oy, { arrow: true, bend: bend * .7, c: hue, w: 3, layer: 1 });
+      const go = r + (len - 2 * r) * .28, out = bend * 1.1, dot = side ? 21 : 17;
+      if (words) g.box(key + "t", x1 + ux * go + uy * out, y1 + uy * go - ux * out, dot, dot, { t: words, size: side ? 15 : 13, r: dot / 2, c: hue, bold: true, edge: 1, layer: 2 });
+    };
+    st.path.forEach((v, i) => { if (i) arrow("a" + i, st.path[i - 1], v, String(i)); });
+    if (st.fan !== undefined) graph[st.fan].forEach((v, i) => arrow("f" + i, st.fan, v));
+    graph.forEach((_, v) => {
+      const [x, y] = P(v), me = v === at || v === st.fan, on = visited.has(v);
+      g.box("n" + v, x, y, d, d, { t: String(v), size: side ? 20 : 16, r: d / 2, c: me ? hue : on ? "g2" : "soft", fill: me ? "solid" : on ? "tint" : "pane", on: me || on, edge: 1.5, bold: true, layer: 2 });
+    });
+
+    // The table: a box exists only where the node belongs to the set, so a column of boxes is the set itself.
+    const x0 = side ? (W - total) / 2 + 330 : (W - bankW) / 2, y0 = side ? Math.max(4, gy - tableH / 2) : gy + ry + d / 2 + 9, fresh = new Set(st.fresh || []);
+    const off = st.part < 1 || st.part === 1;
+    banks.forEach((bank, b) => {
+      const top = y0 + b * (bankH + bg), c0 = count(bank[0]), X = (i) => x0 + lab + (i + .5) * cw + gap * (count(bank[i]) - c0), Y = (v) => top + hd + (v + .5) * ch;
+      for (let v = 0; v < n; v++) g.text(`v${b}_${v}`, x0 + lab / 2 - 2, Y(v), String(v), { size: side ? 16 : 14, dim: off && .4 });
+      g.text("at" + b, x0 + lab / 2 - 2, top + hd / 2 - 1, ["ở", "at"], { size: 14, dim: off && .4 });
+      for (let c = c0; c <= count(bank.at(-1)); c++) {
+        const own = bank.map((m, i) => [m, i]).filter(([m]) => count(m) === c), a = X(own[0][1]), z = X(own.at(-1)[1]), wide = z - a + cw;
+        g.text("c" + c, (a + z) / 2, top + hd / 2 - 1, wide > 90 ? [`đã thăm ${c}`, `${c} visited`] : c === n && wide < 60 ? ["đủ", "all"] : String(c), { size: 14, dim: off && .4, c: c === n && st.win ? "red" : "soft", bold: c === n && st.win });
+        if (c > c0) g.line("d" + c, a - cw / 2 - gap / 2, top + hd, a - cw / 2 - gap / 2, top + bankH - 2, { c: "line", w: 1 });
+      }
+      bank.forEach((m, i) => {
+        for (let v = 0; v < n; v++) if (m >> v & 1) {
+          const k = m * n + v, has = dist.has(k) && dist.get(k) <= st.upto || st.extra && fresh.has(k), now = fresh.has(k), focus = st.focus === k, dup = st.dup === k;
+          g.box("s" + k, X(i), Y(v), ...sq, { t: has ? String(dist.get(k)) : "", size: side && cw > 28 ? 17 : 14, r: 3, c: dup ? "g1" : now || focus ? "red" : has ? "g0" : "line", fill: focus && now ? "solid" : has ? "tint" : "pane", on: now || focus || dup, dim: off && .4, bold: now || focus, pop: dup || focus });
+        }
+      });
+    });
+    g.text("floor", 0, Math.max(y0 + tableH - 8, side ? gy + ry * 1.05 + d / 2 : 0), "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

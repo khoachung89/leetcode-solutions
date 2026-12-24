@@ -1,6 +1,6 @@
 # 2272. Substring With Largest Variance
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/substring-with-largest-variance/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/substring-with-largest-variance/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 26. Remove Duplicates from Sorted Array
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

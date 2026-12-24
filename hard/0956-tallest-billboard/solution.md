@@ -1,6 +1,6 @@
 # 956. Tallest Billboard
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem · [Problem on LeetCode](https://leetcode.com/problems/tallest-billboard/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem · [Problem on LeetCode](https://leetcode.com/problems/tallest-billboard/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

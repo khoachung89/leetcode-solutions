@@ -1,6 +1,6 @@
 # 1096. Brace Expansion II
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/brace-expansion-ii/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/brace-expansion-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

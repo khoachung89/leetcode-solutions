@@ -1,6 +1,6 @@
 # 3569. Maximize Count of Distinct Primes After Split
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Segment Tree, Number Theory, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximize-count-of-distinct-primes-after-split/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Segment Tree, Number Theory, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximize-count-of-distinct-primes-after-split/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

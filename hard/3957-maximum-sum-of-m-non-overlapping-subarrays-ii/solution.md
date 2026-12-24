@@ -1,6 +1,6 @@
 # 3957. Maximum Sum of M Non-Overlapping Subarrays II
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-m-non-overlapping-subarrays-ii/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-m-non-overlapping-subarrays-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The same task as part I (pick 1 to `m` disjoint subarrays of length in `[l, r]` with the largest total), but now `n` and `m` go up to `10^5`, so the O(n * m) layered DP is too slow.

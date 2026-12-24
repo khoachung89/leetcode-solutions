@@ -1,6 +1,6 @@
 # 2608. Shortest Cycle in a Graph
 
-**Difficulty:** Hard · **Tags:** Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/shortest-cycle-in-a-graph/)
+**Difficulty:** Hard · **Tags:** Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/shortest-cycle-in-a-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -37,7 +37,7 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 20 | [Valid Parentheses](#p0020) | Dễ | Stack of open brackets, matched against each closer |
+| 20 | [Valid Parentheses](#p0020) · [▶ Hoạt hình](../../easy/0020-valid-parentheses/animation.html) | Dễ | Stack of open brackets, matched against each closer |
 | 32 | [Longest Valid Parentheses](#p0032) · [▶ Hoạt hình](../../hard/0032-longest-valid-parentheses/animation.html) | Khó | Stack of indices with a sentinel marking the last unmatched position |
 | 71 | [Simplify Path](#p0071) | Trung bình | Split on slashes and keep a stack of directory names |
 | 84 | [Largest Rectangle in Histogram](#p0084) · [▶ Hoạt hình](../../hard/0084-largest-rectangle-in-histogram/animation.html) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
@@ -71,7 +71,7 @@ flowchart TD
 | 1021 | [Remove Outermost Parentheses](#p1021) | Dễ | Depth counter instead of a stack |
 | 1047 | [Remove All Adjacent Duplicates In String](#p1047) | Dễ | Stack of kept characters |
 | 1081 | [Smallest Subsequence of Distinct Characters](#p1081) | Trung bình | Greedy monotonic stack with last-occurrence indexes |
-| 1106 | [Parsing A Boolean Expression](#p1106) | Khó | Stack: reduce each group when its ')' arrives |
+| 1106 | [Parsing A Boolean Expression](#p1106) · [▶ Hoạt hình](../../hard/1106-parsing-a-boolean-expression/animation.html) | Khó | Stack: reduce each group when its ')' arrives |
 | 1111 | [Maximum Nesting Depth of Two Valid Parentheses Strings](#p1111) | Trung bình | Split by parity of nesting level |
 | 1130 | [Minimum Cost Tree From Leaf Values](#p1130) | Trung bình | Greedy: remove the smallest leaf first, with a decreasing monotonic stack |
 | 1190 | [Reverse Substrings Between Each Pair of Parentheses](#p1190) | Trung bình | Stack-matched pairs, then a wormhole walk that flips direction |
@@ -83,15 +83,15 @@ flowchart TD
 | 1504 | [Count Submatrices With All Ones](#p1504) | Trung bình | Column heights per row plus a monotonic stack counting submatrices per bottom-right corner |
 | 1673 | [Find the Most Competitive Subsequence](#p1673) | Trung bình | Monotonic increasing stack with a length budget |
 | 1696 | [Jump Game VI](#p1696) | Trung bình | DP with a monotonic deque over the last k states |
-| 1776 | [Car Fleet II](#p1776) | Khó | Monotonic stack from the front car backwards |
+| 1776 | [Car Fleet II](#p1776) · [▶ Hoạt hình](../../hard/1776-car-fleet-ii/animation.html) | Khó | Monotonic stack from the front car backwards |
 | 1856 | [Maximum Subarray Min-Product](#p1856) | Trung bình | Monotonic stack with prefix sums |
-| 1896 | [Minimum Cost to Change the Final Value of Expression](#p1896) | Khó | Stack evaluation of (value, flip cost) pairs |
+| 1896 | [Minimum Cost to Change the Final Value of Expression](#p1896) · [▶ Hoạt hình](../../hard/1896-minimum-cost-to-change-the-final-value-of-expression/animation.html) | Khó | Stack evaluation of (value, flip cost) pairs |
 | 1910 | [Remove All Occurrences of a Substring](#p1910) | Trung bình | Stack of characters, pop when the top spells the pattern |
-| 1944 | [Number of Visible People in a Queue](#p1944) | Khó | Monotonic decreasing stack scanned from the right |
+| 1944 | [Number of Visible People in a Queue](#p1944) · [▶ Hoạt hình](../../hard/1944-number-of-visible-people-in-a-queue/animation.html) | Khó | Monotonic decreasing stack scanned from the right |
 | 1963 | [Minimum Number of Swaps to Make the String Balanced](#p1963) | Trung bình | Greedy bracket matching: count unmatched closers |
 | 2104 | [Sum of Subarray Ranges](#p2104) | Trung bình | Monotonic stack: contribution of each element as max and as min |
 | 2116 | [Check if a Parentheses String Can Be Valid](#p2116) | Trung bình | Two greedy balance scans (left and right) |
-| 2197 | [Replace Non-Coprime Numbers in Array](#p2197) | Khó | Stack merging with gcd/lcm |
+| 2197 | [Replace Non-Coprime Numbers in Array](#p2197) · [▶ Hoạt hình](../../hard/2197-replace-non-coprime-numbers-in-array/animation.html) | Khó | Stack merging with gcd/lcm |
 | 2211 | [Count Collisions on a Road](#p2211) | Trung bình | Trim escaping cars at both ends, count the remaining movers |
 | 2281 | [Sum of Total Strength of Wizards](#p2281) | Khó | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
 | 2289 | [Steps to Make Array Non-decreasing](#p2289) | Trung bình | Monotonic stack storing the step each value is removed |
@@ -100,19 +100,19 @@ flowchart TD
 | 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) | Trung bình | Greedy stack with suffix minimums |
 | 2454 | [Next Greater Element IV](#p2454) | Khó | Two monotonic stacks (waiting for first and second greater) |
 | 2696 | [Minimum String Length After Removing Substrings](#p2696) | Dễ | Stack cancels matching pairs |
-| 2736 | [Maximum Sum Queries](#p2736) | Khó | Offline queries sorted by x with a monotonic stack and binary search |
-| 2751 | [Robot Collisions](#p2751) | Khó | Sort by position, stack of right-moving robots |
-| 2818 | [Apply Operations to Maximize Score](#p2818) | Khó | Prime-factor sieve, monotonic stack for subarray counts, greedy by value with fast power |
+| 2736 | [Maximum Sum Queries](#p2736) · [▶ Hoạt hình](../../hard/2736-maximum-sum-queries/animation.html) | Khó | Offline queries sorted by x with a monotonic stack and binary search |
+| 2751 | [Robot Collisions](#p2751) · [▶ Hoạt hình](../../hard/2751-robot-collisions/animation.html) | Khó | Sort by position, stack of right-moving robots |
+| 2818 | [Apply Operations to Maximize Score](#p2818) · [▶ Hoạt hình](../../hard/2818-apply-operations-to-maximize-score/animation.html) | Khó | Prime-factor sieve, monotonic stack for subarray counts, greedy by value with fast power |
 | 2865 | [Beautiful Towers I](#p2865) | Trung bình | Try every peak, spread running minimums outward |
 | 2866 | [Beautiful Towers II](#p2866) | Trung bình | Monotonic stack for prefix and suffix mountain sums |
-| 2940 | [Find Building Where Alice and Bob Can Meet](#p2940) | Khó | Offline queries, right-to-left monotonic stack with binary search |
-| 2945 | [Find Maximum Non-decreasing Array Length](#p2945) | Khó | Prefix-sum DP with a monotonic queue of split points |
-| 3113 | [Find the Number of Subarrays Where Boundary Elements Are Maximum](#p3113) | Khó | Monotonic decreasing stack with counts of equal values |
+| 2940 | [Find Building Where Alice and Bob Can Meet](#p2940) · [▶ Hoạt hình](../../hard/2940-find-building-where-alice-and-bob-can-meet/animation.html) | Khó | Offline queries, right-to-left monotonic stack with binary search |
+| 2945 | [Find Maximum Non-decreasing Array Length](#p2945) · [▶ Hoạt hình](../../hard/2945-find-maximum-non-decreasing-array-length/animation.html) | Khó | Prefix-sum DP with a monotonic queue of split points |
+| 3113 | [Find the Number of Subarrays Where Boundary Elements Are Maximum](#p3113) · [▶ Hoạt hình](../../hard/3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum/animation.html) | Khó | Monotonic decreasing stack with counts of equal values |
 | 3170 | [Lexicographically Minimum String After Removing Stars](#p3170) | Trung bình | Greedy with one stack of positions per letter |
-| 3229 | [Minimum Operations to Make Array Equal to Target](#p3229) | Khó | Greedy on the difference array (rising edges) |
+| 3229 | [Minimum Operations to Make Array Equal to Target](#p3229) · [▶ Hoạt hình](../../hard/3229-minimum-operations-to-make-array-equal-to-target/animation.html) | Khó | Greedy on the difference array (rising edges) |
 | 3412 | [Find Mirror Score of a String](#p3412) | Trung bình | One stack of unmarked indexes per letter |
-| 3420 | [Count Non-Decreasing Subarrays After K Operations](#p3420) | Khó | Two pointers with a deque of prefix-maximum blocks |
-| 3430 | [Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) | Khó | Monotonic stack contribution with a length cap |
+| 3420 | [Count Non-Decreasing Subarrays After K Operations](#p3420) · [▶ Hoạt hình](../../hard/3420-count-non-decreasing-subarrays-after-k-operations/animation.html) | Khó | Two pointers with a deque of prefix-maximum blocks |
+| 3430 | [Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) · [▶ Hoạt hình](../../hard/3430-maximum-and-minimum-sums-of-at-most-size-k-subarrays/animation.html) | Khó | Monotonic stack contribution with a length cap |
 | 3523 | [Make Array Non-decreasing](#p3523) | Trung bình | Greedy: count prefix-maximum elements |
 | 3542 | [Minimum Operations to Convert All Elements to Zero](#p3542) | Trung bình | Monotonic stack |
 | 3561 | [Resulting String After Adjacent Removals](#p3561) | Trung bình | Stack cancellation |
@@ -120,17 +120,17 @@ flowchart TD
 | 3703 | [Remove K-Balanced Substrings](#p3703) | Trung bình | Stack of character runs |
 | 3746 | [Minimum String Length After Balanced Removals](#p3746) | Trung bình | Counting: balanced removals cancel a/b pairs |
 | 3834 | [Merge Adjacent Equal Elements](#p3834) | Trung bình | Stack that merges the top pair while equal |
-| 3878 | [Count Good Subarrays](#p3878) | Khó | Contribution counting with per-bit nearest blockers |
+| 3878 | [Count Good Subarrays](#p3878) · [▶ Hoạt hình](../../hard/3878-count-good-subarrays/animation.html) | Khó | Contribution counting with per-bit nearest blockers |
 | 4045 | [Count Robot Groups](#p4045) | Trung bình | Right-to-left monotonic stack with exact catch-up times |
 | 4054 | [Count Shadow Pairs I](#p4054) | Trung bình | Next smaller element with a monotonic stack |
 | 4103 | [Remove Elements by Type and Color](#p4103) | Trung bình | Stack of runs (confluent removal) |
-| 4151 | [Sum of Subarray Extremum Ratios IV](#p4151) | Khó | Min contribution, harmonic thresholds, offline DSU |
+| 4151 | [Sum of Subarray Extremum Ratios IV](#p4151) · [▶ Hoạt hình](../../hard/4151-sum-of-subarray-extremum-ratios-iv/animation.html) | Khó | Min contribution, harmonic thresholds, offline DSU |
 
 ---
 
 ## <a id="p0020"></a>20. Valid Parentheses
 
-**Độ khó:** Dễ · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-parentheses/) · [Lời giải 4 ngôn ngữ](../../easy/0020-valid-parentheses/)
+**Độ khó:** Dễ · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-parentheses/) · [Lời giải 4 ngôn ngữ](../../easy/0020-valid-parentheses/) · **[▶ Xem hoạt hình](../../easy/0020-valid-parentheses/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3881,7 +3881,7 @@ Tại bước gặp `b` thứ hai, `d > b` nhưng `d` không xuất hiện nữa
 
 ## <a id="p1106"></a>1106. Parsing A Boolean Expression
 
-**Độ khó:** Khó · **Tag:** String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/parsing-a-boolean-expression/) · [Lời giải 4 ngôn ngữ](../../hard/1106-parsing-a-boolean-expression/)
+**Độ khó:** Khó · **Tag:** String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/parsing-a-boolean-expression/) · [Lời giải 4 ngôn ngữ](../../hard/1106-parsing-a-boolean-expression/) · **[▶ Xem hoạt hình](../../hard/1106-parsing-a-boolean-expression/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5217,7 +5217,7 @@ flowchart LR
 
 ## <a id="p1776"></a>1776. Car Fleet II
 
-**Độ khó:** Khó · **Tag:** Array, Math, Stack, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/car-fleet-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1776-car-fleet-ii/)
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/car-fleet-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1776-car-fleet-ii/) · **[▶ Xem hoạt hình](../../hard/1776-car-fleet-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5446,7 +5446,7 @@ Với các giá trị bằng nhau, bản sao đầu tiên bị lấy ra sớm n�
 
 ## <a id="p1896"></a>1896. Minimum Cost to Change the Final Value of Expression
 
-**Độ khó:** Khó · **Tag:** Math, String, Dynamic Programming, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/) · [Lời giải 4 ngôn ngữ](../../hard/1896-minimum-cost-to-change-the-final-value-of-expression/)
+**Độ khó:** Khó · **Tag:** Math, String, Dynamic Programming, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/) · [Lời giải 4 ngôn ngữ](../../hard/1896-minimum-cost-to-change-the-final-value-of-expression/) · **[▶ Xem hoạt hình](../../hard/1896-minimum-cost-to-change-the-final-value-of-expression/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5681,7 +5681,7 @@ flowchart LR
 
 ## <a id="p1944"></a>1944. Number of Visible People in a Queue
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) · [Lời giải 4 ngôn ngữ](../../hard/1944-number-of-visible-people-in-a-queue/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-visible-people-in-a-queue/) · [Lời giải 4 ngôn ngữ](../../hard/1944-number-of-visible-people-in-a-queue/) · **[▶ Xem hoạt hình](../../hard/1944-number-of-visible-people-in-a-queue/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6122,7 +6122,7 @@ flowchart TD
 
 ## <a id="p2197"></a>2197. Replace Non-Coprime Numbers in Array
 
-**Độ khó:** Khó · **Tag:** Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-non-coprime-numbers-in-array/) · [Lời giải 4 ngôn ngữ](../../hard/2197-replace-non-coprime-numbers-in-array/)
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-non-coprime-numbers-in-array/) · [Lời giải 4 ngôn ngữ](../../hard/2197-replace-non-coprime-numbers-in-array/) · **[▶ Xem hoạt hình](../../hard/2197-replace-non-coprime-numbers-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7095,7 +7095,7 @@ flowchart LR
 
 ## <a id="p2736"></a>2736. Maximum Sum Queries
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2736-maximum-sum-queries/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2736-maximum-sum-queries/) · **[▶ Xem hoạt hình](../../hard/2736-maximum-sum-queries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7214,7 +7214,7 @@ flowchart TD
 
 ## <a id="p2751"></a>2751. Robot Collisions
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/robot-collisions/) · [Lời giải 4 ngôn ngữ](../../hard/2751-robot-collisions/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/robot-collisions/) · [Lời giải 4 ngôn ngữ](../../hard/2751-robot-collisions/) · **[▶ Xem hoạt hình](../../hard/2751-robot-collisions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7327,7 +7327,7 @@ flowchart TD
 
 ## <a id="p2818"></a>2818. Apply Operations to Maximize Score
 
-**Độ khó:** Khó · **Tag:** Array, Math, Stack, Greedy, Sorting, Monotonic Stack, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-maximize-score/) · [Lời giải 4 ngôn ngữ](../../hard/2818-apply-operations-to-maximize-score/)
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Greedy, Sorting, Monotonic Stack, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-maximize-score/) · [Lời giải 4 ngôn ngữ](../../hard/2818-apply-operations-to-maximize-score/) · **[▶ Xem hoạt hình](../../hard/2818-apply-operations-to-maximize-score/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7653,7 +7653,7 @@ Làm tương tự từ phải được `right = [21, 15, 10, 13, 4, 7]` (với `
 
 ## <a id="p2940"></a>2940. Find Building Where Alice and Bob Can Meet
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/) · [Lời giải 4 ngôn ngữ](../../hard/2940-find-building-where-alice-and-bob-can-meet/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/) · [Lời giải 4 ngôn ngữ](../../hard/2940-find-building-where-alice-and-bob-can-meet/) · **[▶ Xem hoạt hình](../../hard/2940-find-building-where-alice-and-bob-can-meet/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7767,7 +7767,7 @@ Sau khi trả lời, ở `i = 3` ta bỏ tòa 4 (cao 2 ≤ 5) rồi đẩy 3, ng
 
 ## <a id="p2945"></a>2945. Find Maximum Non-decreasing Array Length
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Stack, Queue, Monotonic Stack, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-non-decreasing-array-length/) · [Lời giải 4 ngôn ngữ](../../hard/2945-find-maximum-non-decreasing-array-length/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Stack, Queue, Monotonic Stack, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-non-decreasing-array-length/) · [Lời giải 4 ngôn ngữ](../../hard/2945-find-maximum-non-decreasing-array-length/) · **[▶ Xem hoạt hình](../../hard/2945-find-maximum-non-decreasing-array-length/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7875,7 +7875,7 @@ flowchart LR
 
 ## <a id="p3113"></a>3113. Find the Number of Subarrays Where Boundary Elements Are Maximum
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-number-of-subarrays-where-boundary-elements-are-maximum/) · [Lời giải 4 ngôn ngữ](../../hard/3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-number-of-subarrays-where-boundary-elements-are-maximum/) · [Lời giải 4 ngôn ngữ](../../hard/3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum/) · **[▶ Xem hoạt hình](../../hard/3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8087,7 +8087,7 @@ flowchart TD
 
 ## <a id="p3229"></a>3229. Minimum Operations to Make Array Equal to Target
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/) · [Lời giải 4 ngôn ngữ](../../hard/3229-minimum-operations-to-make-array-equal-to-target/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-equal-to-target/) · [Lời giải 4 ngôn ngữ](../../hard/3229-minimum-operations-to-make-array-equal-to-target/) · **[▶ Xem hoạt hình](../../hard/3229-minimum-operations-to-make-array-equal-to-target/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8304,7 +8304,7 @@ flowchart LR
 
 ## <a id="p3420"></a>3420. Count Non-Decreasing Subarrays After K Operations
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Segment Tree, Queue, Sliding Window, Monotonic Stack, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) · [Lời giải 4 ngôn ngữ](../../hard/3420-count-non-decreasing-subarrays-after-k-operations/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Segment Tree, Queue, Sliding Window, Monotonic Stack, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) · [Lời giải 4 ngôn ngữ](../../hard/3420-count-non-decreasing-subarrays-after-k-operations/) · **[▶ Xem hoạt hình](../../hard/3420-count-non-decreasing-subarrays-after-k-operations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8411,7 +8411,7 @@ flowchart TD
 
 ## <a id="p3430"></a>3430. Maximum and Minimum Sums of at Most Size K Subarrays
 
-**Độ khó:** Khó · **Tag:** Array, Math, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3430-maximum-and-minimum-sums-of-at-most-size-k-subarrays/)
+**Độ khó:** Khó · **Tag:** Array, Math, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3430-maximum-and-minimum-sums-of-at-most-size-k-subarrays/) · **[▶ Xem hoạt hình](../../hard/3430-maximum-and-minimum-sums-of-at-most-size-k-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9242,7 +9242,7 @@ Ví dụ dây chuyền `[2, 2, 4]`: `2, 2` gộp thành 4, lại bằng 4 kế t
 
 ## <a id="p3878"></a>3878. Count Good Subarrays
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Bit Manipulation, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3878-count-good-subarrays/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Bit Manipulation, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/3878-count-good-subarrays/) · **[▶ Xem hoạt hình](../../hard/3878-count-good-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9678,7 +9678,7 @@ Một điểm dễ sai: khối dài hơn `g` không bao giờ xuất hiện trê
 
 ## <a id="p4151"></a>4151. Sum of Subarray Extremum Ratios IV
 
-**Độ khó:** Khó · **Tag:** Array, Math, Monotonic Stack, Union Find · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iv/) · [Lời giải 4 ngôn ngữ](../../hard/4151-sum-of-subarray-extremum-ratios-iv/)
+**Độ khó:** Khó · **Tag:** Array, Math, Monotonic Stack, Union Find · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iv/) · [Lời giải 4 ngôn ngữ](../../hard/4151-sum-of-subarray-extremum-ratios-iv/) · **[▶ Xem hoạt hình](../../hard/4151-sum-of-subarray-extremum-ratios-iv/animation.html)**
 
 ### Bài toán hỏi gì
 

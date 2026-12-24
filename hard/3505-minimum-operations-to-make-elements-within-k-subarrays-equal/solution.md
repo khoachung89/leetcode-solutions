@@ -1,6 +1,6 @@
 # 3505. Minimum Operations to Make Elements Within K Subarrays Equal
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Dynamic Programming, Sliding Window, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-elements-within-k-subarrays-equal/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Dynamic Programming, Sliding Window, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-elements-within-k-subarrays-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

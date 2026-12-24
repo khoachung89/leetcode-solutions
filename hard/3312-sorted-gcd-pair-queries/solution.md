@@ -1,6 +1,6 @@
 # 3312. Sorted GCD Pair Queries
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Binary Search, Combinatorics, Counting, Number Theory, Prefix Sum, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/sorted-gcd-pair-queries/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Binary Search, Combinatorics, Counting, Number Theory, Prefix Sum, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/sorted-gcd-pair-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

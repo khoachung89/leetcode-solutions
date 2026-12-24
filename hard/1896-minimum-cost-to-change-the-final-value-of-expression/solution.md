@@ -1,6 +1,6 @@
 # 1896. Minimum Cost to Change the Final Value of Expression
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-change-the-final-value-of-expression/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

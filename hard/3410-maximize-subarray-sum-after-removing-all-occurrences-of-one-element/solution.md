@@ -1,6 +1,6 @@
 # 3410. Maximize Subarray Sum After Removing All Occurrences of One Element
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Dynamic Programming, Segment Tree, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-subarray-sum-after-removing-all-occurrences-of-one-element/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Dynamic Programming, Segment Tree, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-subarray-sum-after-removing-all-occurrences-of-one-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

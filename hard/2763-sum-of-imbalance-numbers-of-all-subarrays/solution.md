@@ -1,6 +1,6 @@
 # 2763. Sum of Imbalance Numbers of All Subarrays
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-imbalance-numbers-of-all-subarrays/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-imbalance-numbers-of-all-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

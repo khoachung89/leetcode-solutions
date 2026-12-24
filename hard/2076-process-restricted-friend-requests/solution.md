@@ -1,6 +1,6 @@
 # 2076. Process Restricted Friend Requests
 
-**Difficulty:** Hard · **Tags:** Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/process-restricted-friend-requests/)
+**Difficulty:** Hard · **Tags:** Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/process-restricted-friend-requests/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4023. Elevator Requests II
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/elevator-requests-ii/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/elevator-requests-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 An elevator on floor `start` must visit a set of distinct floors, moving one floor per second; each request costs the time at which it is reached. Minimise the total.

@@ -1,6 +1,6 @@
 # 3574. Maximize Subarray GCD Score
 
-**Difficulty:** Hard · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximize-subarray-gcd-score/)
+**Difficulty:** Hard · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximize-subarray-gcd-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

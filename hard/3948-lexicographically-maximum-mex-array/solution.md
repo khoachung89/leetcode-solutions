@@ -1,6 +1,6 @@
 # 3948. Lexicographically Maximum MEX Array
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Queue · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-maximum-mex-array/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Queue · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Cut the array into consecutive non-empty pieces from left to right and write down the MEX (smallest missing non-negative integer) of each piece. Among all ways to cut, return the lexicographically largest list of MEX values (a longer list wins when one is a prefix of the other).

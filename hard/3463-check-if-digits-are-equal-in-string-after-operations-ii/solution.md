@@ -1,6 +1,6 @@
 # 3463. Check If Digits Are Equal in String After Operations II
 
-**Difficulty:** Hard · **Tags:** Math, String, Combinatorics, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-ii/)
+**Difficulty:** Hard · **Tags:** Math, String, Combinatorics, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

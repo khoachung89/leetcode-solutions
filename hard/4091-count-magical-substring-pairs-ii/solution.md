@@ -1,6 +1,6 @@
 # 4091. Count Magical Substring Pairs II
 
-**Difficulty:** Hard · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/count-magical-substring-pairs-ii/)
+**Difficulty:** Hard · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/count-magical-substring-pairs-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For every way to cut the string into a left piece ending at `j` and a right piece starting at `j + 1`, count the choices of both pieces' outer ends for which the two pieces have the same number of distinct letters.

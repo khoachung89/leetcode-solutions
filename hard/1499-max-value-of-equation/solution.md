@@ -1,6 +1,6 @@
 # 1499. Max Value of Equation
 
-**Difficulty:** Hard · **Tags:** Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/max-value-of-equation/)
+**Difficulty:** Hard · **Tags:** Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/max-value-of-equation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

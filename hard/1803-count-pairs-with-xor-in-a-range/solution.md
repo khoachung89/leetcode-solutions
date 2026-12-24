@@ -1,6 +1,6 @@
 # 1803. Count Pairs With XOR in a Range
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2262. Total Appeal of A String
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/total-appeal-of-a-string/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/total-appeal-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3841. Palindromic Path Queries in a Tree
 
-**Difficulty:** Hard · **Tags:** Array, String, Divide and Conquer, Bit Manipulation, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/palindromic-path-queries-in-a-tree/)
+**Difficulty:** Hard · **Tags:** Array, String, Divide and Conquer, Bit Manipulation, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/palindromic-path-queries-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A tree has one letter per node. Process a list of commands: either change the letter of a node, or ask whether the letters on the path between two nodes can be rearranged into a palindrome. Return the answers to the questions in order.

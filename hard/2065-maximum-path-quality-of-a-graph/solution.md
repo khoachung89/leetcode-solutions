@@ -1,6 +1,6 @@
 # 2065. Maximum Path Quality of a Graph
 
-**Difficulty:** Hard · **Tags:** Array, Backtracking, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-path-quality-of-a-graph/)
+**Difficulty:** Hard · **Tags:** Array, Backtracking, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-path-quality-of-a-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

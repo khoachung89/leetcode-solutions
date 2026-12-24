@@ -1,6 +1,6 @@
 # 1330. Reverse Subarray To Maximize Array Value
 
-**Difficulty:** Hard · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/reverse-subarray-to-maximize-array-value/)
+**Difficulty:** Hard · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/reverse-subarray-to-maximize-array-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

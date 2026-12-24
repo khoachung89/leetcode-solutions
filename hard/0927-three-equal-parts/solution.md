@@ -1,6 +1,6 @@
 # 927. Three Equal Parts
 
-**Difficulty:** Hard · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/three-equal-parts/)
+**Difficulty:** Hard · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/three-equal-parts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

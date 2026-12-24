@@ -1,6 +1,6 @@
 # 3777. Minimum Deletions to Make Alternating Substring
 
-**Difficulty:** Hard · **Tags:** String, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-alternating-substring/)
+**Difficulty:** Hard · **Tags:** String, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-alternating-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

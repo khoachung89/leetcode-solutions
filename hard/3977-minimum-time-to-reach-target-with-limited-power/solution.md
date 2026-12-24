@@ -1,6 +1,6 @@
 # 3977. Minimum Time to Reach Target With Limited Power
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-reach-target-with-limited-power/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

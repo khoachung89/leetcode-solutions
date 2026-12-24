@@ -1,6 +1,6 @@
 # 1515. Best Position for a Service Centre
 
-**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Randomized · [Problem on LeetCode](https://leetcode.com/problems/best-position-for-a-service-centre/)
+**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Randomized · [Problem on LeetCode](https://leetcode.com/problems/best-position-for-a-service-centre/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

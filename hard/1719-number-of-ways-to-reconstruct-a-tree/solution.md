@@ -1,6 +1,6 @@
 # 1719. Number Of Ways To Reconstruct A Tree
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Tree, Graph Theory, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Tree, Graph Theory, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-reconstruct-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

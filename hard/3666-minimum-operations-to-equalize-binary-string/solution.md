@@ -1,6 +1,6 @@
 # 3666. Minimum Operations to Equalize Binary String
 
-**Difficulty:** Hard · **Tags:** Math, String, Breadth-First Search, Union-Find, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-equalize-binary-string/)
+**Difficulty:** Hard · **Tags:** Math, String, Breadth-First Search, Union-Find, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-equalize-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

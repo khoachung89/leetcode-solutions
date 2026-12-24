@@ -1,6 +1,6 @@
 # 4114. Count Consistent Subarrays II
 
-**Difficulty:** Hard · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/count-consistent-subarrays-ii/)
+**Difficulty:** Hard · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/count-consistent-subarrays-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the subarrays whose bitwise AND equals their smallest element, now for arrays of up to 2 * 10^5 values, so the answer needs 64 bits.

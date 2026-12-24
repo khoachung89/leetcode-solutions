@@ -1,6 +1,6 @@
 # 3209. Number of Subarrays With AND Value of K
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the non-empty contiguous subarrays whose bitwise AND of all elements equals `k`.

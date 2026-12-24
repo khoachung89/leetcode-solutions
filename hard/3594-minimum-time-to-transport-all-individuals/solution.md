@@ -1,6 +1,6 @@
 # 3594. Minimum Time to Transport All Individuals
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Graph Theory, Heap (Priority Queue), Shortest Path, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Graph Theory, Heap (Priority Queue), Shortest Path, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

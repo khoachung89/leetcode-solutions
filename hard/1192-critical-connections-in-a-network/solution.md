@@ -1,6 +1,6 @@
 # 1192. Critical Connections in a Network
 
-**Difficulty:** Hard · **Tags:** Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph) · [Problem on LeetCode](https://leetcode.com/problems/critical-connections-in-a-network/)
+**Difficulty:** Hard · **Tags:** Depth-First Search, Graph Theory, Biconnected Component, Bridge (Graph) · [Problem on LeetCode](https://leetcode.com/problems/critical-connections-in-a-network/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

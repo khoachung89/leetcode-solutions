@@ -1,6 +1,6 @@
 # 2920. Maximum Points After Collecting Coins From All Nodes
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Memoization, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-after-collecting-coins-from-all-nodes/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Memoization, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-after-collecting-coins-from-all-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

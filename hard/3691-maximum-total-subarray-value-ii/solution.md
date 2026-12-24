@@ -1,6 +1,6 @@
 # 3691. Maximum Total Subarray Value II
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Segment Tree, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-subarray-value-ii/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Segment Tree, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-subarray-value-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

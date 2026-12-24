@@ -1,6 +1,6 @@
 # 2102. Sequentially Ordinal Rank Tracker
 
-**Difficulty:** Hard · **Tags:** Design, Heap (Priority Queue), Data Stream, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/)
+**Difficulty:** Hard · **Tags:** Design, Heap (Priority Queue), Data Stream, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

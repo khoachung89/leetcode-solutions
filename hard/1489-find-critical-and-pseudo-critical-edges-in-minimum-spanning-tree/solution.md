@@ -1,6 +1,6 @@
 # 1489. Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree
 
-**Difficulty:** Hard · **Tags:** Union-Find, Graph Theory, Sorting, Minimum Spanning Tree · [Problem on LeetCode](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/)
+**Difficulty:** Hard · **Tags:** Union-Find, Graph Theory, Sorting, Minimum Spanning Tree · [Problem on LeetCode](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

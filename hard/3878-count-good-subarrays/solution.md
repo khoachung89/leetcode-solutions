@@ -1,6 +1,6 @@
 # 3878. Count Good Subarrays
 
-**Difficulty:** Hard · **Tags:** Array, Stack, Bit Manipulation, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-good-subarrays/)
+**Difficulty:** Hard · **Tags:** Array, Stack, Bit Manipulation, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-good-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A subarray is good when the bitwise OR of its elements equals one of its own elements. Count the good subarrays.

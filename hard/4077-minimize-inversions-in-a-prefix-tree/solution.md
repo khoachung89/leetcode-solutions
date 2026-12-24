@@ -1,6 +1,6 @@
 # 4077. Minimize Inversions in a Prefix Tree
 
-**Difficulty:** Hard · **Tags:** Array, String, Trie, Dynamic Programming, Bitmask, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/)
+**Difficulty:** Hard · **Tags:** Array, String, Trie, Dynamic Programming, Bitmask, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Put the words in a trie and choose, at every node, the order in which its children are visited. The pre-order list of word indices is compared with a target order; return the fewest inversions (pairs out of target order) any choice of child orders can give.

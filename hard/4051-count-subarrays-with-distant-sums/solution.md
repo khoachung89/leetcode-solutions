@@ -1,6 +1,6 @@
 # 4051. Count Subarrays with Distant Sums
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Binary Indexed Tree, Segment Tree, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-distant-sums/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Binary Indexed Tree, Segment Tree, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-distant-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the non-empty subarrays whose sum differs from `goal` by at least `k` (in absolute value). Values may be negative.

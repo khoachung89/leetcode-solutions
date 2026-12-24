@@ -1,6 +1,6 @@
 # 2197. Replace Non-Coprime Numbers in Array
 
-**Difficulty:** Hard · **Tags:** Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/replace-non-coprime-numbers-in-array/)
+**Difficulty:** Hard · **Tags:** Array, Math, Stack, Number Theory, Least Common Multiple, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/replace-non-coprime-numbers-in-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

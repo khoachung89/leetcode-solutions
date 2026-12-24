@@ -1,6 +1,6 @@
 # 1568. Minimum Number of Days to Disconnect Island
 
-**Difficulty:** Hard · **Tags:** Array, Depth-First Search, Breadth-First Search, Matrix, Strongly Connected Component, Articulation Point · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/)
+**Difficulty:** Hard · **Tags:** Array, Depth-First Search, Breadth-First Search, Matrix, Strongly Connected Component, Articulation Point · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-disconnect-island/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

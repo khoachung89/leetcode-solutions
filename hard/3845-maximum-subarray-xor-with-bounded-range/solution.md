@@ -1,6 +1,6 @@
 # 3845. Maximum Subarray XOR with Bounded Range
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Trie, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-xor-with-bounded-range/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Trie, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-xor-with-bounded-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Among subarrays whose largest and smallest elements differ by at most `k`, find the largest XOR of all elements of the subarray.

@@ -1,6 +1,6 @@
 # 2009. Minimum Number of Operations to Make Array Continuous
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

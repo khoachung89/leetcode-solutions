@@ -1,6 +1,6 @@
 # 1354. Construct Target Array With Multiple Sums
 
-**Difficulty:** Hard · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/construct-target-array-with-multiple-sums/)
+**Difficulty:** Hard · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/construct-target-array-with-multiple-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2851. String Transformation
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, String Matching · [Problem on LeetCode](https://leetcode.com/problems/string-transformation/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, String Matching · [Problem on LeetCode](https://leetcode.com/problems/string-transformation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

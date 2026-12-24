@@ -47,23 +47,23 @@ flowchart TD
 | 720 | [Longest Word in Dictionary](#p0720) | Trung bình | Sorting with a set of buildable prefixes |
 | 745 | [Prefix and Suffix Search](#p0745) · [▶ Hoạt hình](../../hard/0745-prefix-and-suffix-search/animation.html) | Khó | Hash map of every prefix#suffix pair |
 | 820 | [Short Encoding of Words](#p0820) | Trung bình | Hash set: drop every word that is a proper suffix of another |
-| 1032 | [Stream of Characters](#p1032) | Khó | Trie of reversed words, walked from the newest letter |
+| 1032 | [Stream of Characters](#p1032) · [▶ Hoạt hình](../../hard/1032-stream-of-characters/animation.html) | Khó | Trie of reversed words, walked from the newest letter |
 | 1268 | [Search Suggestions System](#p1268) | Trung bình | Sort, then lower-bound binary search per prefix |
-| 1707 | [Maximum XOR With an Element From Array](#p1707) | Khó | Offline queries sorted by limit + binary trie, greedy from the top bit |
-| 1803 | [Count Pairs With XOR in a Range](#p1803) | Khó | Binary trie counting pairs with XOR below a limit |
-| 1938 | [Maximum Genetic Difference Query](#p1938) | Khó | Offline DFS with a binary trie that holds the root-to-node path |
-| 1948 | [Delete Duplicate Folders in System](#p1948) | Khó | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
-| 2227 | [Encrypt and Decrypt Strings](#p2227) | Khó | Encrypt the dictionary up front and count the results |
+| 1707 | [Maximum XOR With an Element From Array](#p1707) · [▶ Hoạt hình](../../hard/1707-maximum-xor-with-an-element-from-array/animation.html) | Khó | Offline queries sorted by limit + binary trie, greedy from the top bit |
+| 1803 | [Count Pairs With XOR in a Range](#p1803) · [▶ Hoạt hình](../../hard/1803-count-pairs-with-xor-in-a-range/animation.html) | Khó | Binary trie counting pairs with XOR below a limit |
+| 1938 | [Maximum Genetic Difference Query](#p1938) · [▶ Hoạt hình](../../hard/1938-maximum-genetic-difference-query/animation.html) | Khó | Offline DFS with a binary trie that holds the root-to-node path |
+| 1948 | [Delete Duplicate Folders in System](#p1948) · [▶ Hoạt hình](../../hard/1948-delete-duplicate-folders-in-system/animation.html) | Khó | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
+| 2227 | [Encrypt and Decrypt Strings](#p2227) · [▶ Hoạt hình](../../hard/2227-encrypt-and-decrypt-strings/animation.html) | Khó | Encrypt the dictionary up front and count the results |
 | 2261 | [K Divisible Elements Subarrays](#p2261) | Trung bình | Trie of subarrays: count new nodes while extending each start |
 | 2416 | [Sum of Prefix Scores of Strings](#p2416) | Khó | Trie with a pass-through counter on every node |
-| 2935 | [Maximum Strong Pair XOR II](#p2935) | Khó | Sorted sliding window with a binary trie that supports deletion |
+| 2935 | [Maximum Strong Pair XOR II](#p2935) · [▶ Hoạt hình](../../hard/2935-maximum-strong-pair-xor-ii/animation.html) | Khó | Sorted sliding window with a binary trie that supports deletion |
 | 3042 | [Count Prefix and Suffix Pairs I](#p3042) | Dễ | Check every pair |
-| 3045 | [Count Prefix and Suffix Pairs II](#p3045) | Khó | Trie over (prefix char, suffix char) pairs |
-| 3093 | [Longest Common Suffix Queries](#p3093) | Khó | Trie of reversed words storing the best index per node |
-| 3485 | [Longest Common Prefix of K Strings After Removal](#p3485) | Khó | Trie with prefix counts per depth |
+| 3045 | [Count Prefix and Suffix Pairs II](#p3045) · [▶ Hoạt hình](../../hard/3045-count-prefix-and-suffix-pairs-ii/animation.html) | Khó | Trie over (prefix char, suffix char) pairs |
+| 3093 | [Longest Common Suffix Queries](#p3093) · [▶ Hoạt hình](../../hard/3093-longest-common-suffix-queries/animation.html) | Khó | Trie of reversed words storing the best index per node |
+| 3485 | [Longest Common Prefix of K Strings After Removal](#p3485) · [▶ Hoạt hình](../../hard/3485-longest-common-prefix-of-k-strings-after-removal/animation.html) | Khó | Trie with prefix counts per depth |
 | 3597 | [Partition String](#p3597) | Trung bình | Trie walk, cut when a new node is created |
-| 3845 | [Maximum Subarray XOR with Bounded Range](#p3845) | Khó | Sliding window with monotonic deques and a counted binary trie |
-| 4077 | [Minimize Inversions in a Prefix Tree](#p4077) | Khó | Trie + bitmask DP over child orders |
+| 3845 | [Maximum Subarray XOR with Bounded Range](#p3845) · [▶ Hoạt hình](../../hard/3845-maximum-subarray-xor-with-bounded-range/animation.html) | Khó | Sliding window with monotonic deques and a counted binary trie |
+| 4077 | [Minimize Inversions in a Prefix Tree](#p4077) · [▶ Hoạt hình](../../hard/4077-minimize-inversions-in-a-prefix-tree/animation.html) | Khó | Trie + bitmask DP over child orders |
 
 ---
 
@@ -1570,7 +1570,7 @@ Tổng (độ sâu lá + 1) = 5 + 5 = 10.
 
 ## <a id="p1032"></a>1032. Stream of Characters
 
-**Độ khó:** Khó · **Tag:** Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/stream-of-characters/) · [Lời giải 4 ngôn ngữ](../../hard/1032-stream-of-characters/)
+**Độ khó:** Khó · **Tag:** Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/stream-of-characters/) · [Lời giải 4 ngôn ngữ](../../hard/1032-stream-of-characters/) · **[▶ Xem hoạt hình](../../hard/1032-stream-of-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1810,7 +1810,7 @@ Lưu ý: khi một tiền tố không còn khớp từ nào, mọi tiền tố d
 
 ## <a id="p1707"></a>1707. Maximum XOR With an Element From Array
 
-**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) · [Lời giải 4 ngôn ngữ](../../hard/1707-maximum-xor-with-an-element-from-array/)
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-xor-with-an-element-from-array/) · [Lời giải 4 ngôn ngữ](../../hard/1707-maximum-xor-with-an-element-from-array/) · **[▶ Xem hoạt hình](../../hard/1707-maximum-xor-with-an-element-from-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1922,7 +1922,7 @@ flowchart LR
 
 ## <a id="p1803"></a>1803. Count Pairs With XOR in a Range
 
-**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/) · [Lời giải 4 ngôn ngữ](../../hard/1803-count-pairs-with-xor-in-a-range/)
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-with-xor-in-a-range/) · [Lời giải 4 ngôn ngữ](../../hard/1803-count-pairs-with-xor-in-a-range/) · **[▶ Xem hoạt hình](../../hard/1803-count-pairs-with-xor-in-a-range/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2034,7 +2034,7 @@ Kiểm tra lại: `2 ^ 1 = 3 < 4` được đếm, `2 ^ 4 = 6` không. Đúng.
 
 ## <a id="p1938"></a>1938. Maximum Genetic Difference Query
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Bit Manipulation, Depth-First Search, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-genetic-difference-query/) · [Lời giải 4 ngôn ngữ](../../hard/1938-maximum-genetic-difference-query/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Bit Manipulation, Depth-First Search, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-genetic-difference-query/) · [Lời giải 4 ngôn ngữ](../../hard/1938-maximum-genetic-difference-query/) · **[▶ Xem hoạt hình](../../hard/1938-maximum-genetic-difference-query/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2149,7 +2149,7 @@ Nhãn và giá trị đều nhỏ hơn 2^18, nên trie chỉ có 18 tầng. Đ�
 
 ## <a id="p1948"></a>1948. Delete Duplicate Folders in System
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-duplicate-folders-in-system/) · [Lời giải 4 ngôn ngữ](../../hard/1948-delete-duplicate-folders-in-system/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-duplicate-folders-in-system/) · [Lời giải 4 ngôn ngữ](../../hard/1948-delete-duplicate-folders-in-system/) · **[▶ Xem hoạt hình](../../hard/1948-delete-duplicate-folders-in-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2267,7 +2267,7 @@ flowchart LR
 
 ## <a id="p2227"></a>2227. Encrypt and Decrypt Strings
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/encrypt-and-decrypt-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2227-encrypt-and-decrypt-strings/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/encrypt-and-decrypt-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2227-encrypt-and-decrypt-strings/) · **[▶ Xem hoạt hình](../../hard/2227-encrypt-and-decrypt-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2617,7 +2617,7 @@ flowchart LR
 
 ## <a id="p2935"></a>2935. Maximum Strong Pair XOR II
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Bit Manipulation, Trie, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-strong-pair-xor-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2935-maximum-strong-pair-xor-ii/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Bit Manipulation, Trie, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-strong-pair-xor-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2935-maximum-strong-pair-xor-ii/) · **[▶ Xem hoạt hình](../../hard/2935-maximum-strong-pair-xor-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2825,7 +2825,7 @@ flowchart TD
 
 ## <a id="p3045"></a>3045. Count Prefix and Suffix Pairs II
 
-**Độ khó:** Khó · **Tag:** Array, String, Trie, Rolling Hash, String Matching, Hash Function, Z Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3045-count-prefix-and-suffix-pairs-ii/)
+**Độ khó:** Khó · **Tag:** Array, String, Trie, Rolling Hash, String Matching, Hash Function, Z Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3045-count-prefix-and-suffix-pairs-ii/) · **[▶ Xem hoạt hình](../../hard/3045-count-prefix-and-suffix-pairs-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2940,7 +2940,7 @@ Cộng `ends` trong lúc đi và chỉ tăng `ends` sau khi đi xong đảm bả
 
 ## <a id="p3093"></a>3093. Longest Common Suffix Queries
 
-**Độ khó:** Khó · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-suffix-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3093-longest-common-suffix-queries/)
+**Độ khó:** Khó · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-suffix-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3093-longest-common-suffix-queries/) · **[▶ Xem hoạt hình](../../hard/3093-longest-common-suffix-queries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3049,7 +3049,7 @@ flowchart TD
 
 ## <a id="p3485"></a>3485. Longest Common Prefix of K Strings After Removal
 
-**Độ khó:** Khó · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-prefix-of-k-strings-after-removal/) · [Lời giải 4 ngôn ngữ](../../hard/3485-longest-common-prefix-of-k-strings-after-removal/)
+**Độ khó:** Khó · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-prefix-of-k-strings-after-removal/) · [Lời giải 4 ngôn ngữ](../../hard/3485-longest-common-prefix-of-k-strings-after-removal/) · **[▶ Xem hoạt hình](../../hard/3485-longest-common-prefix-of-k-strings-after-removal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3258,7 +3258,7 @@ flowchart TD
 
 ## <a id="p3845"></a>3845. Maximum Subarray XOR with Bounded Range
 
-**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-xor-with-bounded-range/) · [Lời giải 4 ngôn ngữ](../../hard/3845-maximum-subarray-xor-with-bounded-range/)
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Trie, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-xor-with-bounded-range/) · [Lời giải 4 ngôn ngữ](../../hard/3845-maximum-subarray-xor-with-bounded-range/) · **[▶ Xem hoạt hình](../../hard/3845-maximum-subarray-xor-with-bounded-range/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3367,7 +3367,7 @@ Ví dụ `nums = [5, 4, 5, 6]`, `k = 2`: cả mảng hợp lệ (6 - 4 = 2), và
 
 ## <a id="p4077"></a>4077. Minimize Inversions in a Prefix Tree
 
-**Độ khó:** Khó · **Tag:** Array, String, Trie, Dynamic Programming, Bitmask, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/) · [Lời giải 4 ngôn ngữ](../../hard/4077-minimize-inversions-in-a-prefix-tree/)
+**Độ khó:** Khó · **Tag:** Array, String, Trie, Dynamic Programming, Bitmask, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/) · [Lời giải 4 ngôn ngữ](../../hard/4077-minimize-inversions-in-a-prefix-tree/) · **[▶ Xem hoạt hình](../../hard/4077-minimize-inversions-in-a-prefix-tree/animation.html)**
 
 ### Bài toán hỏi gì
 

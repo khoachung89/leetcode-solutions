@@ -1,6 +1,6 @@
 # 3420. Count Non-Decreasing Subarrays After K Operations
 
-**Difficulty:** Hard · **Tags:** Array, Stack, Segment Tree, Queue, Sliding Window, Monotonic Stack, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/)
+**Difficulty:** Hard · **Tags:** Array, Stack, Segment Tree, Queue, Sliding Window, Monotonic Stack, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

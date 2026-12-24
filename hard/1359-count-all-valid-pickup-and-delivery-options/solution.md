@@ -1,6 +1,6 @@
 # 1359. Count All Valid Pickup and Delivery Options
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-all-valid-pickup-and-delivery-options/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-all-valid-pickup-and-delivery-options/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

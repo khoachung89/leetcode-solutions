@@ -1,6 +1,6 @@
 # 2911. Minimum Changes to Make K Semi-palindromes
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-changes-to-make-k-semi-palindromes/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-changes-to-make-k-semi-palindromes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3939. Count Non Adjacent Subsets in a Rooted Tree
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-non-adjacent-subsets-in-a-rooted-tree/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-non-adjacent-subsets-in-a-rooted-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In a rooted tree with node values, count the non-empty sets of nodes that contain no parent-child pair and whose values add up to a multiple of `k`. Return the count modulo 10^9 + 7.

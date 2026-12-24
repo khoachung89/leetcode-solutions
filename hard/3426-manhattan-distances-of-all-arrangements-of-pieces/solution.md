@@ -1,6 +1,6 @@
 # 3426. Manhattan Distances of All Arrangements of Pieces
 
-**Difficulty:** Hard · **Tags:** Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/manhattan-distances-of-all-arrangements-of-pieces/)
+**Difficulty:** Hard · **Tags:** Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/manhattan-distances-of-all-arrangements-of-pieces/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

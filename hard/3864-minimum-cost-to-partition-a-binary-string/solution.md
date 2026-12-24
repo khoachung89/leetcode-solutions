@@ -1,6 +1,6 @@
 # 3864. Minimum Cost to Partition a Binary String
 
-**Difficulty:** Hard · **Tags:** String, Divide and Conquer, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/)
+**Difficulty:** Hard · **Tags:** String, Divide and Conquer, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

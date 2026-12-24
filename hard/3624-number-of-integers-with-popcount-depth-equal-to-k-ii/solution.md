@@ -1,6 +1,6 @@
 # 3624. Number of Integers With Popcount-Depth Equal to K II
 
-**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-ii/)
+**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

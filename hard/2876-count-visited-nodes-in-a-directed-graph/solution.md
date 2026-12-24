@@ -1,6 +1,6 @@
 # 2876. Count Visited Nodes in a Directed Graph
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Depth-First Search, Graph Theory, Topological Sort, Memoization, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Problem on LeetCode](https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Depth-First Search, Graph Theory, Topological Sort, Memoization, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Problem on LeetCode](https://leetcode.com/problems/count-visited-nodes-in-a-directed-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3445. Maximum Difference Between Even and Odd Frequency II
 
-**Difficulty:** Hard · **Tags:** String, Sliding Window, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-ii/)
+**Difficulty:** Hard · **Tags:** String, Sliding Window, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

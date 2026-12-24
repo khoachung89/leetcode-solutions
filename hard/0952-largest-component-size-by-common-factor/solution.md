@@ -1,6 +1,6 @@
 # 952. Largest Component Size by Common Factor
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Union-Find, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/largest-component-size-by-common-factor/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Union-Find, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/largest-component-size-by-common-factor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

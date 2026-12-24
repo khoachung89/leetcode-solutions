@@ -1,6 +1,6 @@
 # 1862. Sum of Floored Pairs
 
-**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Counting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-floored-pairs/)
+**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Counting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-floored-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

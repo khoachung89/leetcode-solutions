@@ -1,6 +1,6 @@
 # 4033. Valid K-Unique Subarrays I
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Binary Indexed Tree, Segment Tree, Sliding Window, Hash Function, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/valid-k-unique-subarrays-i/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Binary Indexed Tree, Segment Tree, Sliding Window, Hash Function, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/valid-k-unique-subarrays-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For each query range of an array, decide whether that subarray holds exactly `k` different values and every value inside it occurs an even number of times.

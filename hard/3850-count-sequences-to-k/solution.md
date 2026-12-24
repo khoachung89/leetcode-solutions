@@ -1,6 +1,6 @@
 # 3850. Count Sequences to K
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Memoization, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/count-sequences-to-k/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Memoization, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/count-sequences-to-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Start at 1. For each array value (1 to 6), multiply by it, divide by it, or do nothing. Count the choice sequences whose final exact rational value is `k`.

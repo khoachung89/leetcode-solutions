@@ -1,6 +1,6 @@
 # 3261. Count Substrings That Satisfy K-Constraint II
 
-**Difficulty:** Hard · **Tags:** Array, String, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-that-satisfy-k-constraint-ii/)
+**Difficulty:** Hard · **Tags:** Array, String, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-that-satisfy-k-constraint-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

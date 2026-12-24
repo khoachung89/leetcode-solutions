@@ -1,6 +1,6 @@
 # 3630. Partition Array for Maximum XOR and AND
 
-**Difficulty:** Hard · **Tags:** Array, Math, Greedy, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/partition-array-for-maximum-xor-and-and/)
+**Difficulty:** Hard · **Tags:** Array, Math, Greedy, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/partition-array-for-maximum-xor-and-and/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3244. Shortest Distance After Road Addition Queries II
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Graph Theory, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/shortest-distance-after-road-addition-queries-ii/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Graph Theory, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/shortest-distance-after-road-addition-queries-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2959. Number of Possible Sets of Closing Branches
 
-**Difficulty:** Hard · **Tags:** Bit Manipulation, Graph Theory, Heap (Priority Queue), Enumeration, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/number-of-possible-sets-of-closing-branches/)
+**Difficulty:** Hard · **Tags:** Bit Manipulation, Graph Theory, Heap (Priority Queue), Enumeration, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/number-of-possible-sets-of-closing-branches/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

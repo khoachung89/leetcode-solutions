@@ -1,6 +1,6 @@
 # 906. Super Palindromes
 
-**Difficulty:** Hard · **Tags:** Math, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/super-palindromes/)
+**Difficulty:** Hard · **Tags:** Math, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/super-palindromes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

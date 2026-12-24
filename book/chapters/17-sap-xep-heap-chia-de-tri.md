@@ -51,23 +51,23 @@ flowchart TD
 | 1200 | [Minimum Absolute Difference](#p1200) | Dễ | Sort, then scan adjacent gaps |
 | 1333 | [Filter Restaurants by Vegan-Friendly, Price and Distance](#p1333) | Trung bình | Filter, then sort by a composite key |
 | 1337 | [The K Weakest Rows in a Matrix](#p1337) | Dễ | Binary search soldier counts, sort by (count, index) |
-| 1569 | [Number of Ways to Reorder Array to Get Same BST](#p1569) | Khó | Divide and conquer with binomial interleavings |
-| 1606 | [Find Servers That Handled Most Number of Requests](#p1606) | Khó | Simulation with two heaps (busy by end time, free by rotated index) |
-| 1675 | [Minimize Deviation in Array](#p1675) | Khó | Double the odds, then keep halving the maximum with a max-heap |
+| 1569 | [Number of Ways to Reorder Array to Get Same BST](#p1569) · [▶ Hoạt hình](../../hard/1569-number-of-ways-to-reorder-array-to-get-same-bst/animation.html) | Khó | Divide and conquer with binomial interleavings |
+| 1606 | [Find Servers That Handled Most Number of Requests](#p1606) · [▶ Hoạt hình](../../hard/1606-find-servers-that-handled-most-number-of-requests/animation.html) | Khó | Simulation with two heaps (busy by end time, free by rotated index) |
+| 1675 | [Minimize Deviation in Array](#p1675) · [▶ Hoạt hình](../../hard/1675-minimize-deviation-in-array/animation.html) | Khó | Double the odds, then keep halving the maximum with a max-heap |
 | 1705 | [Maximum Number of Eaten Apples](#p1705) | Trung bình | Greedy: min-heap by rot day, eat the apple that rots first |
 | 1738 | [Find Kth Largest XOR Coordinate Value](#p1738) | Trung bình | 2D prefix XOR, then sort the values |
 | 1792 | [Maximum Average Pass Ratio](#p1792) | Trung bình | Greedy with a max-heap on marginal gain |
 | 1801 | [Number of Orders in the Backlog](#p1801) | Trung bình | Order book with a max-heap of buys and a min-heap of sells |
 | 1834 | [Single-Threaded CPU](#p1834) | Trung bình | Event simulation with a min-heap |
-| 1847 | [Closest Room](#p1847) | Khó | Offline queries by size descending; Fenwick tree as an ordered set of room ids |
-| 1851 | [Minimum Interval to Include Each Query](#p1851) | Khó | Offline sweep over sorted queries with a min-heap of interval sizes |
+| 1847 | [Closest Room](#p1847) · [▶ Hoạt hình](../../hard/1847-closest-room/animation.html) | Khó | Offline queries by size descending; Fenwick tree as an ordered set of room ids |
+| 1851 | [Minimum Interval to Include Each Query](#p1851) · [▶ Hoạt hình](../../hard/1851-minimum-interval-to-include-each-query/animation.html) | Khó | Offline sweep over sorted queries with a min-heap of interval sizes |
 | 1882 | [Process Tasks Using Servers](#p1882) | Trung bình | Two heaps (free and busy servers) with a time jump |
 | 1942 | [The Number of the Smallest Unoccupied Chair](#p1942) | Trung bình | Event sweep with two min-heaps (free chairs, leaving times) |
 | 1962 | [Remove Stones to Minimize the Total](#p1962) | Trung bình | Greedy: always halve the largest pile (bucket counts as a max-heap) |
 | 2054 | [Two Best Non-Overlapping Events](#p2054) | Trung bình | Sort by start, suffix maximum and binary search |
-| 2102 | [Sequentially Ordinal Rank Tracker](#p2102) | Khó | Two heaps split at the query rank |
+| 2102 | [Sequentially Ordinal Rank Tracker](#p2102) · [▶ Hoạt hình](../../hard/2102-sequentially-ordinal-rank-tracker/animation.html) | Khó | Two heaps split at the query rank |
 | 2144 | [Minimum Cost of Buying Candies With Discount](#p2144) | Dễ | Sort descending, every third item is free |
-| 2163 | [Minimum Difference in Sums After Removal of Elements](#p2163) | Khó | Prefix min-sums and suffix max-sums with heaps |
+| 2163 | [Minimum Difference in Sums After Removal of Elements](#p2163) · [▶ Hoạt hình](../../hard/2163-minimum-difference-in-sums-after-removal-of-elements/animation.html) | Khó | Prefix min-sums and suffix max-sums with heaps |
 | 2191 | [Sort the Jumbled Numbers](#p2191) | Trung bình | Precompute mapped keys, then stable sort |
 | 2208 | [Minimum Operations to Halve Array Sum](#p2208) | Trung bình | Greedy with a max-heap: always halve the largest |
 | 2231 | [Largest Number After Digit Swaps by Parity](#p2231) | Dễ | Sort each parity's digits descending and refill their positions |
@@ -81,16 +81,16 @@ flowchart TD
 | 2462 | [Total Cost to Hire K Workers](#p2462) | Trung bình | Min-heap over two candidate ends with two pointers |
 | 2500 | [Delete Greatest Value in Each Row](#p2500) | Dễ | Sort each row, sum column maxima |
 | 2530 | [Maximal Score After Applying K Operations](#p2530) | Trung bình | Greedy with a max-heap |
-| 2532 | [Time to Cross a Bridge](#p2532) | Khó | Event simulation with four priority queues |
+| 2532 | [Time to Cross a Bridge](#p2532) · [▶ Hoạt hình](../../hard/2532-time-to-cross-a-bridge/animation.html) | Khó | Event simulation with four priority queues |
 | 2542 | [Maximum Subsequence Score](#p2542) | Trung bình | Sort by the minimum factor, min-heap of the k largest sums |
 | 2545 | [Sort the Students by Their Kth Score](#p2545) | Trung bình | Sort rows by a key column |
-| 2551 | [Put Marbles in Bags](#p2551) | Khó | Greedy: sort boundary pair sums |
+| 2551 | [Put Marbles in Bags](#p2551) · [▶ Hoạt hình](../../hard/2551-put-marbles-in-bags/animation.html) | Khó | Greedy: sort boundary pair sums |
 | 2558 | [Take Gifts From the Richest Pile](#p2558) | Dễ | Max-heap simulation |
 | 2593 | [Find Score of an Array After Marking All Elements](#p2593) | Trung bình | Sort indices by (value, index) and simulate marking |
-| 4055 | [Count Shadow Pairs II](#p4055) | Khó | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
+| 4055 | [Count Shadow Pairs II](#p4055) · [▶ Hoạt hình](../../hard/4055-count-shadow-pairs-ii/animation.html) | Khó | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
 | 4065 | [Rearrange Array by Removing Distinct Values](#p4065) | Dễ | Counting, then round-by-round output |
 | 4099 | [Minimum Operations to Sort With Locked Indices](#p4099) | Trung bình | Forced unlocks plus inversion count (Fenwick tree) |
-| 4147 | [Sum of Subarray Extremum Ratios II](#p4147) | Khó | Divide and conquer with prefix sums |
+| 4147 | [Sum of Subarray Extremum Ratios II](#p4147) · [▶ Hoạt hình](../../hard/4147-sum-of-subarray-extremum-ratios-ii/animation.html) | Khó | Divide and conquer with prefix sums |
 
 ---
 
@@ -1955,7 +1955,7 @@ Hàng 0 và hàng 3 cùng 2 lính, hàng 0 có chỉ số nhỏ hơn nên đứn
 
 ## <a id="p1569"></a>1569. Number of Ways to Reorder Array to Get Same BST
 
-**Độ khó:** Khó · **Tag:** Array, Math, Divide and Conquer, Dynamic Programming, Tree, Union-Find, Binary Search Tree, Memoization, Combinatorics, Binary Tree, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/) · [Lời giải 4 ngôn ngữ](../../hard/1569-number-of-ways-to-reorder-array-to-get-same-bst/)
+**Độ khó:** Khó · **Tag:** Array, Math, Divide and Conquer, Dynamic Programming, Tree, Union-Find, Binary Search Tree, Memoization, Combinatorics, Binary Tree, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-reorder-array-to-get-same-bst/) · [Lời giải 4 ngôn ngữ](../../hard/1569-number-of-ways-to-reorder-array-to-get-same-bst/) · **[▶ Xem hoạt hình](../../hard/1569-number-of-ways-to-reorder-array-to-get-same-bst/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2065,7 +2065,7 @@ flowchart LR
 
 ## <a id="p1606"></a>1606. Find Servers That Handled Most Number of Requests
 
-**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/) · [Lời giải 4 ngôn ngữ](../../hard/1606-find-servers-that-handled-most-number-of-requests/)
+**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/find-servers-that-handled-most-number-of-requests/) · [Lời giải 4 ngôn ngữ](../../hard/1606-find-servers-that-handled-most-number-of-requests/) · **[▶ Xem hoạt hình](../../hard/1606-find-servers-that-handled-most-number-of-requests/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2179,7 +2179,7 @@ flowchart TD
 
 ## <a id="p1675"></a>1675. Minimize Deviation in Array
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-deviation-in-array/) · [Lời giải 4 ngôn ngữ](../../hard/1675-minimize-deviation-in-array/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-deviation-in-array/) · [Lời giải 4 ngôn ngữ](../../hard/1675-minimize-deviation-in-array/) · **[▶ Xem hoạt hình](../../hard/1675-minimize-deviation-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2853,7 +2853,7 @@ flowchart LR
 
 ## <a id="p1847"></a>1847. Closest Room
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-room/) · [Lời giải 4 ngôn ngữ](../../hard/1847-closest-room/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-room/) · [Lời giải 4 ngôn ngữ](../../hard/1847-closest-room/) · **[▶ Xem hoạt hình](../../hard/1847-closest-room/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2969,7 +2969,7 @@ flowchart LR
 
 ## <a id="p1851"></a>1851. Minimum Interval to Include Each Query
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Sweep Line, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-interval-to-include-each-query/) · [Lời giải 4 ngôn ngữ](../../hard/1851-minimum-interval-to-include-each-query/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sweep Line, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-interval-to-include-each-query/) · [Lời giải 4 ngôn ngữ](../../hard/1851-minimum-interval-to-include-each-query/) · **[▶ Xem hoạt hình](../../hard/1851-minimum-interval-to-include-each-query/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3530,7 +3530,7 @@ Chú ý điều kiện là `start > end`, **không phải** `>=`: đầu mút đ
 
 ## <a id="p2102"></a>2102. Sequentially Ordinal Rank Tracker
 
-**Độ khó:** Khó · **Tag:** Design, Heap (Priority Queue), Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) · [Lời giải 4 ngôn ngữ](../../hard/2102-sequentially-ordinal-rank-tracker/)
+**Độ khó:** Khó · **Tag:** Design, Heap (Priority Queue), Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/sequentially-ordinal-rank-tracker/) · [Lời giải 4 ngôn ngữ](../../hard/2102-sequentially-ordinal-rank-tracker/) · **[▶ Xem hoạt hình](../../hard/2102-sequentially-ordinal-rank-tracker/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3757,7 +3757,7 @@ flowchart TD
 
 ## <a id="p2163"></a>2163. Minimum Difference in Sums After Removal of Elements
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-difference-in-sums-after-removal-of-elements/) · [Lời giải 4 ngôn ngữ](../../hard/2163-minimum-difference-in-sums-after-removal-of-elements/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-difference-in-sums-after-removal-of-elements/) · [Lời giải 4 ngôn ngữ](../../hard/2163-minimum-difference-in-sums-after-removal-of-elements/) · **[▶ Xem hoạt hình](../../hard/2163-minimum-difference-in-sums-after-removal-of-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5252,7 +5252,7 @@ flowchart LR
 
 ## <a id="p2532"></a>2532. Time to Cross a Bridge
 
-**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-to-cross-a-bridge/) · [Lời giải 4 ngôn ngữ](../../hard/2532-time-to-cross-a-bridge/)
+**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-to-cross-a-bridge/) · [Lời giải 4 ngôn ngữ](../../hard/2532-time-to-cross-a-bridge/) · **[▶ Xem hoạt hình](../../hard/2532-time-to-cross-a-bridge/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5587,7 +5587,7 @@ flowchart TD
 
 ## <a id="p2551"></a>2551. Put Marbles in Bags
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/put-marbles-in-bags/) · [Lời giải 4 ngôn ngữ](../../hard/2551-put-marbles-in-bags/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/put-marbles-in-bags/) · [Lời giải 4 ngôn ngữ](../../hard/2551-put-marbles-in-bags/) · **[▶ Xem hoạt hình](../../hard/2551-put-marbles-in-bags/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5900,7 +5900,7 @@ flowchart TD
 
 ## <a id="p4055"></a>4055. Count Shadow Pairs II
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-shadow-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4055-count-shadow-pairs-ii/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-shadow-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4055-count-shadow-pairs-ii/) · **[▶ Xem hoạt hình](../../hard/4055-count-shadow-pairs-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6223,7 +6223,7 @@ flowchart TD
 
 ## <a id="p4147"></a>4147. Sum of Subarray Extremum Ratios II
 
-**Độ khó:** Khó · **Tag:** Array, Math, Divide and Conquer, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4147-sum-of-subarray-extremum-ratios-ii/)
+**Độ khó:** Khó · **Tag:** Array, Math, Divide and Conquer, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4147-sum-of-subarray-extremum-ratios-ii/) · **[▶ Xem hoạt hình](../../hard/4147-sum-of-subarray-extremum-ratios-ii/animation.html)**
 
 ### Bài toán hỏi gì
 

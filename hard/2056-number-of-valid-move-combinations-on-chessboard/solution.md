@@ -1,6 +1,6 @@
 # 2056. Number of Valid Move Combinations On Chessboard
 
-**Difficulty:** Hard · **Tags:** Array, String, Backtracking, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/)
+**Difficulty:** Hard · **Tags:** Array, String, Backtracking, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

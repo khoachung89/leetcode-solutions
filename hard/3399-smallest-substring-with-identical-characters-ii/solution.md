@@ -1,6 +1,6 @@
 # 3399. Smallest Substring With Identical Characters II
 
-**Difficulty:** Hard · **Tags:** String, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/smallest-substring-with-identical-characters-ii/)
+**Difficulty:** Hard · **Tags:** String, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/smallest-substring-with-identical-characters-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

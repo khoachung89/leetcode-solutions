@@ -1,6 +1,6 @@
 # 4027. Elevator Requests III
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Sorting, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/elevator-requests-iii/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Sorting, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/elevator-requests-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Requests appear on floors at given times; an elevator starting at `start` may move one floor per second or stay. Return the earliest time by which every request has been served (a request only counts once it has arrived).

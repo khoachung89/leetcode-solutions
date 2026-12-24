@@ -1,6 +1,6 @@
 # 2781. Length of the Longest Valid Substring
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-valid-substring/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-valid-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

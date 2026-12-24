@@ -1,6 +1,6 @@
 # 2141. Maximum Running Time of N Computers
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-running-time-of-n-computers/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-running-time-of-n-computers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

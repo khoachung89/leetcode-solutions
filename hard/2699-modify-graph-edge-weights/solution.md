@@ -1,6 +1,6 @@
 # 2699. Modify Graph Edge Weights
 
-**Difficulty:** Hard · **Tags:** Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/modify-graph-edge-weights/)
+**Difficulty:** Hard · **Tags:** Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/modify-graph-edge-weights/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

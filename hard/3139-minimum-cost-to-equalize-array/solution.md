@@ -1,6 +1,6 @@
 # 3139. Minimum Cost to Equalize Array
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-equalize-array/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-equalize-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

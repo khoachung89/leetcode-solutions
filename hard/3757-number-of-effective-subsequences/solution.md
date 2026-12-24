@@ -1,6 +1,6 @@
 # 3757. Number of Effective Subsequences
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/number-of-effective-subsequences/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/number-of-effective-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

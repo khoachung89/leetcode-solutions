@@ -1,6 +1,6 @@
 # 3928. Minimum Cost to Buy Apples II
 
-**Difficulty:** Hard · **Tags:** Array, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/)
+**Difficulty:** Hard · **Tags:** Array, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Shops are joined by two-way roads. From each shop you can buy apples there, or travel without apples to another shop (paying each road's base cost), buy there, and come back carrying apples (paying base cost times the road's tax on each road). The two trips may use different routes. Report, for every shop, the cheapest way to end up home with apples.

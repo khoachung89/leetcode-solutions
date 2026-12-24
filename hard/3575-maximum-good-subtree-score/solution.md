@@ -1,6 +1,6 @@
 # 3575. Maximum Good Subtree Score
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximum-good-subtree-score/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximum-good-subtree-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

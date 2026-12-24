@@ -1,6 +1,6 @@
 # 3108. Minimum Cost Walk in Weighted Graph
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-walk-in-weighted-graph/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-walk-in-weighted-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2552. Count Increasing Quadruplets
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Binary Indexed Tree, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-increasing-quadruplets/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Binary Indexed Tree, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-increasing-quadruplets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

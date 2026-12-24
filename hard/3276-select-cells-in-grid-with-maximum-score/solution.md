@@ -1,6 +1,6 @@
 # 3276. Select Cells in Grid With Maximum Score
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/select-cells-in-grid-with-maximum-score/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/select-cells-in-grid-with-maximum-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 960. Delete Columns to Make Sorted III
 
-**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/delete-columns-to-make-sorted-iii/)
+**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/delete-columns-to-make-sorted-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

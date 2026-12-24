@@ -1,6 +1,6 @@
 # 3272. Find the Count of Good Integers
 
-**Difficulty:** Hard · **Tags:** Hash Table, Math, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-count-of-good-integers/)
+**Difficulty:** Hard · **Tags:** Hash Table, Math, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-count-of-good-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

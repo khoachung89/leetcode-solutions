@@ -1,6 +1,6 @@
 # 2040. Kth Smallest Product of Two Sorted Arrays
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-product-of-two-sorted-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

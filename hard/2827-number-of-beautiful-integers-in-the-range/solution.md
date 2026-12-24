@@ -1,6 +1,6 @@
 # 2827. Number of Beautiful Integers in the Range
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/number-of-beautiful-integers-in-the-range/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/number-of-beautiful-integers-in-the-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

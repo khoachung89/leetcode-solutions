@@ -1,6 +1,6 @@
 # 1835. Find XOR Sum of All Pairs Bitwise AND
 
-**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-xor-sum-of-all-pairs-bitwise-and/)
+**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-xor-sum-of-all-pairs-bitwise-and/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

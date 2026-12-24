@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3256. Maximum Value Sum by Placing Three Rooks I: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 3256, Maximum Value Sum by Placing Three Rooks I. The three rooks stand in an upper, a middle and a lower row. The three best columns of the rows above and of the rows below are merged row by row, then every middle row tries 27 combinations. Viewers play, pause, step or scrub, switch language, change speed and try random boards. It reads like a board and top three lists visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../10-quy-hoach-dong.html#p3256">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/maximum-value-sum-by-placing-three-rooks-i/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">3256. Maximum Value Sum by Placing Three Rooks I</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3256, Maximum Value Sum by Placing Three Rooks I. The three rooks stand in an upper, a middle and a lower row. The three best columns of the rows above and of the rows below are merged row by row, then every middle row tries 27 combinations. Viewers play, pause, step or scrub, switch language, change speed and try random boards. It reads like a board and top three lists visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[8, 2, 0, 6, -1], [7, 4, 2, 5, -2], [3, 2, 7, 8, 8], [9, 7, 2, 2, 0], [9, 4, 7, 8, 5]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[[-3, 1, 1, 1], [-3, 1, -3, 1], [-3, 2, 1, 1]]] },
+    col: { name: ["Số lớn chung một cột", "Large ones in one column"], input: [[[10, 1, 1], [10, 1, 1], [10, 1, 1], [1, 1, 10]]] },
+  },
+  random() { const m = 4 + Math.floor(Math.random() * 2), n = 4 + Math.floor(Math.random() * 2); return [Array.from({ length: m }, () => Array.from({ length: n }, () => -2 + Math.floor(Math.random() * 12)))]; },
+  code: [
+    ["rows[i] = 3 ô lớn nhất của hàng i", "rows[i] = the 3 largest cells of row i"],
+    ["pre[i] = 3 cột tốt nhất trong các hàng 0..i", "pre[i] = the 3 best columns in rows 0..i"],
+    ["suf[i] = 3 cột tốt nhất trong các hàng i..m-1", "suf[i] = the 3 best columns in rows i..m-1"],
+    ["for mỗi hàng giữa i = 1..m-2:", "for each middle row i = 1..m-2:"],
+    ["    for a trong pre[i-1], b trong rows[i], c trong suf[i+1]:", "    for a in pre[i-1], b in rows[i], c in suf[i+1]:"],
+    ["        nếu ba cột khác nhau: best = max(best, a+b+c)", "        if the columns differ: best = max(best, a+b+c)"],
+    "return best",
+  ],
+
+  record([G]) {
+    const m = G.length, n = G[0].length, steps = [], neg = (s) => s.replace("-", "−"), num = (z) => neg(String(z).replace(/\B(?=(\d{3})+(?!\d))/g, ".")), numE = (z) => neg(String(z).replace(/\B(?=(\d{3})+(?!\d))/g, ",")), push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); };
+    const top = (L) => { const B = new Map(); for (const c of L) if (!B.has(c[1]) || c[0] > B.get(c[1])[0]) B.set(c[1], c); return [...B.values()].sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 3); }, R = G.map((r, i) => top(r.map((v, c) => [v, c, i]))), pre = [R[0]], suf = Array(m); for (let i = 1; i < m; i++) pre.push(top([...pre[i - 1], ...R[i]])); suf[m - 1] = R[m - 1]; for (let i = m - 2; i >= 0; i--) suf[i] = top([...suf[i + 1], ...R[i]]);
+    let best = null; const log = []; for (let i = 1; i < m - 1; i++) { let b = null; for (const a of pre[i - 1]) for (const x of R[i]) if (x[1] !== a[1]) for (const c of suf[i + 1]) if (c[1] !== a[1] && c[1] !== x[1]) { const s = a[0] + x[0] + c[0]; if (!b || s > b.s) b = { s, p: [a, x, c] }; } const up = !best || b.s > best.s; if (up) best = b; log.push({ i, b, up, best: best.s }); } const answer = best.s, pic = m <= 6 && n <= 6 && G.flat().every((v) => Math.abs(v) < 100);
+    if (m <= 6 && n <= 6) { let b = -Infinity; for (let i = 0; i < m; i++) for (let j = i + 1; j < m; j++) for (let k = j + 1; k < m; k++) for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) if (y !== x) for (let z = 0; z < n; z++) if (z !== x && z !== y) b = Math.max(b, G[i][x] + G[j][y] + G[k][z]); if (b !== answer) throw new Error("three candidates differ from trying all placements"); }
+    const gp = []; { for (let t = 0; t < 3; t++) { let b = null; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) if (!gp.some((p) => p[2] === i || p[1] === j) && (!b || G[i][j] > b[0])) b = [G[i][j], j, i]; gp.push(b); } } const lazy = gp.reduce((a, p) => a + p[0], 0), bad = lazy !== answer, sum = (P, f) => P.map((p) => (p[0] < 0 ? `(${f(p[0])})` : f(p[0]))).join(" + ");
+
+    push(0, ["Đặt ba quân xe", "Place three rooks"], ["Đặt ba quân xe sao cho <b>không hai quân nào cùng hàng hay cùng cột</b>. Muốn tổng ba ô lớn nhất.", "Place three rooks so that <b>no two share a row or a column</b>. We want the largest sum of their cells."], {});
+    push(0, ["Tổng lớn nhất là bao nhiêu?", "What is the largest sum?"], [`Ở đây là <b>${sum(best.p, num)} = ${num(answer)}</b>.`, `Here it is <b>${sum(best.p, numE)} = ${numE(answer)}</b>.`], pic ? { P: best.p } : {});
+    push(1, ["Cứ lấy ô lớn nhất?", "Take the largest cell?"], bad ? [`Lần lượt lấy ô lớn nhất còn được phép: ${sum(gp, num)} = <b>${num(lazy)}</b>, không phải <b>${num(answer)}</b>. Một ô lớn có thể <b>chặn mất hai ô khá lớn</b>.`, `Repeatedly taking the largest allowed cell gives ${sum(gp, numE)} = <b>${numE(lazy)}</b>, not <b>${numE(answer)}</b>. One large cell can <b>block two fairly large ones</b>.`] : ["Ở đây tình cờ đúng. Nói chung, một ô lớn có thể <b>chặn mất hai ô khá lớn</b>.", "It happens to be right here. In general one large cell can <b>block two fairly large ones</b>."], pic && bad ? { P: gp, wrong: true } : {});
+    push(1, ["Thử mọi cách đặt?", "Try every placement?"], ["Bảng 100 × 100 đã có khoảng <b>157 tỉ</b> cách đặt ba quân.", "A 100 × 100 board already has about <b>157 billion</b> placements."], {});
+    push(2, ["Ba ứng viên là đủ", "Three candidates are enough"], ["Hàng đã khác nhau thì một quân chỉ bị <b>hai cột</b> của hai quân kia cản. Trong <b>ba cột tốt nhất</b>, luôn còn ít nhất một cột trống, nên không cần xét cột thứ tư.", "With rows already different, a rook is blocked only by <b>the two columns</b> of the others. Among <b>its three best columns</b> at least one is free, so a fourth is never needed."], { lines: [0, 1, 2] });
+    push(2, ["Quân trên, quân giữa, quân dưới", "Upper, middle, lower"], ["Ba quân ở ba hàng khác nhau. Chọn <b>hàng của quân giữa</b> trước, rồi quân trên lấy từ các hàng phía trên, quân dưới từ các hàng phía dưới. Trong hình, c2 là cột 2.", "The rooks are in three different rows. Fix <b>the middle rook's row</b>, then the upper one comes from the rows above and the lower one from the rows below. In the picture, c2 means column 2."], { ...(pic ? { i: 1 } : {}), lines: [3] });
+    if (pic) { const f = (L, u) => L.map((p) => u(p[0])).join(", "); for (let i = 0; i < m - 2; i++) { const nw = i ? pre[i].filter((p) => p[2] === i).length : 3; push(2, [i ? `Phía trên: thêm hàng ${i}` : "Phía trên: hàng 0", i ? `Above: add row ${i}` : "Above: row 0"], [i ? `Mỗi cột giữ số lớn hơn, rồi lấy lại ba cột tốt nhất: <b>${f(pre[i], num)}</b>. ${nw ? `Có ${nw} số mới` : "Không có gì mới"}.` : `Ba số lớn nhất: <b>${f(pre[0], num)}</b>.`, i ? `Keep the larger of each column, then the best three again: <b>${f(pre[i], numE)}</b>. ${nw ? `${nw} new number${nw === 1 ? "" : "s"}` : "Nothing new"}.` : `The three largest: <b>${f(pre[0], numE)}</b>.`], { i: i + .5, L: [pre[i], null, null], lines: [0, 1] }); } push(2, ["Phía dưới: làm ngược lại", "Below: the other way"], [`Đi từ hàng ${m - 1} lên tới hàng 2, cũng gộp như vậy. Ví dụ các hàng từ 2 trở xuống: <b>${f(suf[2], num)}</b>.`, `Go from row ${m - 1} up to row 2, merging the same way. For example rows 2 and below give <b>${f(suf[2], numE)}</b>.`], { i: 1.5, L: [null, null, suf[2]], lines: [2] });
+      log.forEach(({ i, b, up, best: z }) => push(2, [`Quân giữa ở hàng ${i}`, `Middle rook in row ${i}`], [`Thử 27 cách ghép, bỏ cách trùng cột. Tốt nhất: ${sum(b.p, num)} = <b>${num(b.s)}</b>. ${up ? "Kỷ lục mới" : `Không hơn ${num(z)}`}.`, `Try 27 combinations, skipping repeated columns. The best: ${sum(b.p, numE)} = <b>${numE(b.s)}</b>. ${up ? "A new record" : `Not above ${numE(z)}`}.`], { i, L: [pre[i - 1], R[i], suf[i + 1]], P: b.p, best: z, lines: [3, 4, 5] })); } else push(2, ["Lần lượt từng hàng giữa", "Each middle row in turn"], [`Có <b>${num(m - 2)}</b> hàng giữa, mỗi hàng thử 27 cách ghép. Lớn nhất là <b>${num(answer)}</b>.`, `<b>${numE(m - 2)}</b> middle row${m === 3 ? "" : "s"}, 27 combinations each. The largest is <b>${numE(answer)}</b>.`], { lines: [3, 4, 5] });
+    const end = { ...(pic ? { P: best.p, best: answer, final: true } : {}) }; push(3, ["Đáp án", "Answer"], [`${sum(best.p, num)} = <b>${num(answer)}</b>.`, `${sum(best.p, numE)} = <b>${numE(answer)}</b>.`], end);
+    push(3, ["Chi phí", "Cost"], ["Đọc bảng 10.000 ô vài lần, cộng 100 × 27 cách ghép: khoảng <b>50.000</b> bước.", "Read the 10,000 cells a few times, plus 100 × 27 combinations: about <b>50,000</b> steps."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Nếu mỗi lựa chọn chỉ bị cản bởi <b>tối đa hai thứ</b> thì giữ <b>ba ứng viên tốt nhất</b> là đủ. Có ba món thì <b>cố định món ở giữa</b>.", "If a choice can be blocked by <b>at most two things</b>, keeping <b>the three best candidates</b> is enough. With three items, <b>fix the middle one</b>."], end);
+    return { G, m, n, pic, answer, steps };
+  },
+
+  draw(st, g, { G, m, n, pic }) {
+    const { W } = g, side = W >= 640; if (!pic) { g.text("big", W / 2, 60, [`Bảng ${m} × ${n}`, `A ${m} × ${n} board`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const small = { size: side ? 14 : 12.5, c: "soft" }, neg = (v) => String(v).replace("-", "−"), c = 46, h = 35, bw = n * c, bx = side ? W / 2 - bw / 2 - 150 : W / 2 - bw / 2 + 10, X = (j) => bx + (j + .5) * c, Y = (i) => 40 + i * h, P = st.P || [], pal = ["g0", "g1", "g3"], zone = (i) => (st.i === undefined ? -1 : i < st.i ? 0 : i === st.i ? 1 : 2);
+    for (let j = 0; j < n; j++) g.text("ci" + j, X(j), 13, j, { size: 12.5, c: "soft" }); for (let i = 0; i < m; i++) { const z = zone(i); g.text("ri" + i, bx - 10, Y(i), i, { size: 12.5, bold: z === 1, c: z >= 0 ? pal[z] : "soft" }); for (let j = 0; j < n; j++) { const cand = st.L && st.L[z] && st.L[z].some((p) => p[1] === j && p[2] === i), rk = P.some((p) => p[1] === j && p[2] === i), col = st.wrong ? "red" : z >= 0 ? pal[z] : "g2"; g.box(`c${i}_${j}`, X(j), Y(i), c - 5, h - 5, { t: neg(G[i][j]), size: 16.5, bold: cand || rk, r: 7, c: rk || cand ? col : "line", ink: rk ? undefined : "ink", fill: rk ? "solid" : cand ? "tint" : "pane" }); } }
+    if (Number.isInteger(st.i)) g.box("mid", bx + bw / 2 - 1, Y(st.i), bw + 4, h + 1, { t: "", r: 8, c: "g1", fill: "none", layer: 2 });
+    const yl = side ? 58 : Y(m) + 6, lx = side ? bx + bw + 130 : W / 2 - 40, F = side ? Math.max(Y(m), 230) : yl + 3 * 34 + 44; if (st.L) { [["phía trên", "above"], ["hàng giữa", "middle row"], ["phía dưới", "below"]].forEach((t, z) => { g.text("lt" + z, lx - 38, yl + z * 34, t, { ...small, a: "end", c: pal[z], bold: true }); if (st.L[z]) st.L[z].forEach((p, q) => { const on = P.includes(p); g.box(`l${z}_${q}`, lx + q * 70, yl + z * 34, 64, 28, { t: [`${neg(p[0])} · c${p[1]}`, `${neg(p[0])} · c${p[1]}`], size: 14, bold: true, r: 7, c: pal[z], fill: on ? "solid" : "tint" }); }); }); }
+    if (st.best !== undefined) g.box("best", side ? lx + 34 : W / 2, yl + (st.L || side ? 3 * 34 + 12 : 14), 150, 32, { t: [`tốt nhất ${neg(st.best)}`, `best ${neg(st.best)}`], size: 16, bold: true, r: 8, c: "g2", fill: st.final ? "solid" : "tint" });
+    g.text("floor", 0, F, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

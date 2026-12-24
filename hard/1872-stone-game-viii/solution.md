@@ -1,6 +1,6 @@
 # 1872. Stone Game VIII
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-viii/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Minimax, Prefix Sum, Game Theory, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-viii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

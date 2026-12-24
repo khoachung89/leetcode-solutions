@@ -1,6 +1,6 @@
 # 2732. Find a Good Subset of the Matrix
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-a-good-subset-of-the-matrix/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-a-good-subset-of-the-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

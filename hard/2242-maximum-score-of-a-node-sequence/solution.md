@@ -1,6 +1,6 @@
 # 2242. Maximum Score of a Node Sequence
 
-**Difficulty:** Hard · **Tags:** Array, Graph Theory, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-of-a-node-sequence/)
+**Difficulty:** Hard · **Tags:** Array, Graph Theory, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-of-a-node-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

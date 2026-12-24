@@ -1,6 +1,6 @@
 # 1298. Maximum Candies You Can Get from Boxes
 
-**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/)
+**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-candies-you-can-get-from-boxes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

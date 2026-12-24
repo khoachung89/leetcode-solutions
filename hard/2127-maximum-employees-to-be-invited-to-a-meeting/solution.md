@@ -1,6 +1,6 @@
 # 2127. Maximum Employees to Be Invited to a Meeting
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Depth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Problem on LeetCode](https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Depth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Problem on LeetCode](https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

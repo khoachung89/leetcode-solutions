@@ -1,6 +1,6 @@
 # 2646. Minimize the Total Price of the Trips
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-total-price-of-the-trips/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-total-price-of-the-trips/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

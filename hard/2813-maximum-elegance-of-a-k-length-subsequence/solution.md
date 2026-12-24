@@ -1,6 +1,6 @@
 # 2813. Maximum Elegance of a K-Length Subsequence
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Stack, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-elegance-of-a-k-length-subsequence/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Stack, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-elegance-of-a-k-length-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2234. Maximum Total Beauty of the Gardens
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

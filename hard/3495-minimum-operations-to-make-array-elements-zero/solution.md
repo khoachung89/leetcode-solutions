@@ -1,6 +1,6 @@
 # 3495. Minimum Operations to Make Array Elements Zero
 
-**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-elements-zero/)
+**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-elements-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

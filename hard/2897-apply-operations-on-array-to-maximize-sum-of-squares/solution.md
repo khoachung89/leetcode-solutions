@@ -1,6 +1,6 @@
 # 2897. Apply Operations on Array to Maximize Sum of Squares
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-on-array-to-maximize-sum-of-squares/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-on-array-to-maximize-sum-of-squares/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2835. Minimum Operations to Form Subsequence With Target Sum
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subsequence-with-target-sum/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subsequence-with-target-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

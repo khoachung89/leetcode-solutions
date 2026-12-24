@@ -1,6 +1,6 @@
 # 1521. Find a Value of a Mysterious Function Closest to Target
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation, Segment Tree, Sparse Table · [Problem on LeetCode](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation, Segment Tree, Sparse Table · [Problem on LeetCode](https://leetcode.com/problems/find-a-value-of-a-mysterious-function-closest-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The "mysterious function" is the bitwise AND of a contiguous, non-empty subarray. Over all subarrays, return the smallest possible absolute difference between that AND and a given target.

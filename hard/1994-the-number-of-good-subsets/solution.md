@@ -1,6 +1,6 @@
 # 1994. The Number of Good Subsets
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Counting, Number Theory, Bitmask, Sieve Theory · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-good-subsets/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Dynamic Programming, Bit Manipulation, Counting, Number Theory, Bitmask, Sieve Theory · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-good-subsets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

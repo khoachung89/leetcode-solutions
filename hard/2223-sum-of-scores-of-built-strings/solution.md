@@ -1,6 +1,6 @@
 # 2223. Sum of Scores of Built Strings
 
-**Difficulty:** Hard · **Tags:** String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/sum-of-scores-of-built-strings/)
+**Difficulty:** Hard · **Tags:** String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/sum-of-scores-of-built-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

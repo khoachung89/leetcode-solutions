@@ -1,6 +1,6 @@
 # 2227. Encrypt and Decrypt Strings
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/encrypt-and-decrypt-strings/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/encrypt-and-decrypt-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

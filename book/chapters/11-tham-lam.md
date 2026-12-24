@@ -61,7 +61,7 @@ flowchart TD
 | 765 | [Couples Holding Hands](#p0765) · [▶ Hoạt hình](../../hard/0765-couples-holding-hands/animation.html) | Khó | Greedy swap with a position index (cycles of couples) |
 | 767 | [Reorganize String](#p0767) | Trung bình | Count letters, fill even slots then odd slots starting with the commonest |
 | 846 | [Hand of Straights](#p0846) | Trung bình | Greedy: the smallest card left must start a group |
-| 857 | [Minimum Cost to Hire K Workers](#p0857) | Khó | Sort by wage/quality ratio, max-heap keeps the k smallest qualities |
+| 857 | [Minimum Cost to Hire K Workers](#p0857) · [▶ Hoạt hình](../../hard/0857-minimum-cost-to-hire-k-workers/animation.html) | Khó | Sort by wage/quality ratio, max-heap keeps the k smallest qualities |
 | 860 | [Lemonade Change](#p0860) | Dễ | Greedy change-making, paying back a 10 before two 5s |
 | 861 | [Score After Flipping Matrix](#p0861) | Trung bình | Greedy: make every row start with 1, then flip columns to a majority of 1s |
 | 870 | [Advantage Shuffle](#p0870) | Trung bình | Greedy: strongest beats strongest it can, else sacrifice the weakest |
@@ -77,20 +77,20 @@ flowchart TD
 | 1253 | [Reconstruct a 2-Row Binary Matrix](#p1253) | Trung bình | Greedy: place the forced 2-columns, then split the 1-columns |
 | 1288 | [Remove Covered Intervals](#p1288) | Trung bình | Sort by start, longest first, and track the furthest end |
 | 1296 | [Divide Array in Sets of K Consecutive Numbers](#p1296) | Trung bình | Greedy from the smallest value with a count map |
-| 1326 | [Minimum Number of Taps to Open to Water a Garden](#p1326) | Khó | Interval cover as Jump Game II greedy |
+| 1326 | [Minimum Number of Taps to Open to Water a Garden](#p1326) · [▶ Hoạt hình](../../hard/1326-minimum-number-of-taps-to-open-to-water-a-garden/animation.html) | Khó | Interval cover as Jump Game II greedy |
 | 1338 | [Reduce Array Size to The Half](#p1338) | Trung bình | Greedy: remove the most frequent values first |
 | 1353 | [Maximum Number of Events That Can Be Attended](#p1353) | Trung bình | Day sweep with a min-heap of end days (earliest deadline first) |
-| 1354 | [Construct Target Array With Multiple Sums](#p1354) | Khó | Reverse simulation with a max-heap and modulo |
-| 1383 | [Maximum Performance of a Team](#p1383) | Khó | Sort by efficiency and keep top-k speeds in a min-heap |
+| 1354 | [Construct Target Array With Multiple Sums](#p1354) · [▶ Hoạt hình](../../hard/1354-construct-target-array-with-multiple-sums/animation.html) | Khó | Reverse simulation with a max-heap and modulo |
+| 1383 | [Maximum Performance of a Team](#p1383) · [▶ Hoạt hình](../../hard/1383-maximum-performance-of-a-team/animation.html) | Khó | Sort by efficiency and keep top-k speeds in a min-heap |
 | 1386 | [Cinema Seat Allocation](#p1386) | Trung bình | Per-row bitmask of reserved seats |
-| 1402 | [Reducing Dishes](#p1402) | Khó | Sort descending, add dishes while the running suffix sum stays positive |
+| 1402 | [Reducing Dishes](#p1402) · [▶ Hoạt hình](../../hard/1402-reducing-dishes/animation.html) | Khó | Sort descending, add dishes while the running suffix sum stays positive |
 | 1403 | [Minimum Subsequence in Non-Increasing Order](#p1403) | Dễ | Sort descending, take largest until sum exceeds the rest |
 | 1465 | [Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts](#p1465) | Trung bình | Sort cuts, multiply the widest gap in each direction |
 | 1488 | [Avoid Flood in The City](#p1488) | Trung bình | Greedy: earliest free dry day after the lake filled, found with union-find |
 | 1502 | [Can Make Arithmetic Progression From Sequence](#p1502) | Dễ | Sort, then check every gap equals the first |
-| 1505 | [Minimum Possible Integer After at Most K Adjacent Swaps On Digits](#p1505) | Khó | Greedy smallest reachable digit, with a Fenwick tree for its current distance |
+| 1505 | [Minimum Possible Integer After at Most K Adjacent Swaps On Digits](#p1505) · [▶ Hoạt hình](../../hard/1505-minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/animation.html) | Khó | Greedy smallest reachable digit, with a Fenwick tree for its current distance |
 | 1509 | [Minimum Difference Between Largest and Smallest Value in Three Moves](#p1509) | Trung bình | Sort and try the four ways to drop three extremes |
-| 1526 | [Minimum Number of Increments on Subarrays to Form a Target Array](#p1526) | Khó | Greedy: sum of the rises between neighbours |
+| 1526 | [Minimum Number of Increments on Subarrays to Form a Target Array](#p1526) · [▶ Hoạt hình](../../hard/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array/animation.html) | Khó | Greedy: sum of the rises between neighbours |
 | 1529 | [Minimum Suffix Flips](#p1529) | Trung bình | Count the changes between neighbours, starting from '0' |
 | 1535 | [Find the Winner of an Array Game](#p1535) | Trung bình | One-pass champion tracking with a win streak counter |
 | 1536 | [Minimum Swaps to Arrange a Binary Grid](#p1536) | Trung bình | Greedy: trailing-zero counts, bubble the nearest fitting row up |
@@ -104,7 +104,7 @@ flowchart TD
 | 1647 | [Minimum Deletions to Make Character Frequencies Unique](#p1647) | Trung bình | Greedy over sorted frequencies with a shrinking cap |
 | 1653 | [Minimum Deletions to Make String Balanced](#p1653) | Trung bình | One-pass DP: delete this 'a' or all earlier 'b's |
 | 1663 | [Smallest String With A Given Numeric Value](#p1663) | Trung bình | Greedy: start with all 'a', pour the rest into the right end |
-| 1665 | [Minimum Initial Energy to Finish Tasks](#p1665) | Khó | Greedy: sort by slack (minimum - actual), exchange argument |
+| 1665 | [Minimum Initial Energy to Finish Tasks](#p1665) · [▶ Hoạt hình](../../hard/1665-minimum-initial-energy-to-finish-tasks/animation.html) | Khó | Greedy: sort by slack (minimum - actual), exchange argument |
 | 1686 | [Stone Game VI](#p1686) | Trung bình | Greedy by combined value a + b |
 | 1701 | [Average Waiting Time](#p1701) | Trung bình | Simulate the chef's clock in one pass |
 | 1710 | [Maximum Units on a Truck](#p1710) | Dễ | Greedy: sort by units per box, fill from the top |
@@ -113,7 +113,7 @@ flowchart TD
 | 1798 | [Maximum Number of Consecutive Values You Can Make](#p1798) | Trung bình | Sort and grow the reachable prefix |
 | 1827 | [Minimum Operations to Make the Array Increasing](#p1827) | Dễ | Greedy: raise each element to just above its predecessor |
 | 1833 | [Maximum Ice Cream Bars](#p1833) | Trung bình | Greedy cheapest-first with counting sort |
-| 1840 | [Maximum Building Height](#p1840) | Khó | Sort limits, propagate them left and right, then peak between neighbours |
+| 1840 | [Maximum Building Height](#p1840) · [▶ Hoạt hình](../../hard/1840-maximum-building-height/animation.html) | Khó | Sort limits, propagate them left and right, then peak between neighbours |
 | 1887 | [Reduction Operations to Make the Array Elements Equal](#p1887) | Trung bình | Sort, then count distinct values below each element |
 | 1894 | [Find the Student that Will Replace the Chalk](#p1894) | Trung bình | Skip full rounds with modulo, then one scan |
 | 1899 | [Merge Triplets to Form Target Triplet](#p1899) | Trung bình | Greedy: keep only triplets bounded by the target |
@@ -124,7 +124,7 @@ flowchart TD
 | 1953 | [Maximum Number of Weeks for Which You Can Work](#p1953) | Trung bình | Greedy: compare the largest count with the sum of the rest |
 | 1968 | [Array With Elements Not Equal to Average of Neighbors](#p1968) | Trung bình | Sort, then swap neighbouring pairs to make a zigzag |
 | 1975 | [Maximum Matrix Sum](#p1975) | Trung bình | Greedy: parity of negatives, sacrifice the smallest magnitude |
-| 1982 | [Find Array Given Subset Sums](#p1982) | Khó | Peel one element per round: gap of the two smallest sums, split into pairs, keep the half with 0 |
+| 1982 | [Find Array Given Subset Sums](#p1982) · [▶ Hoạt hình](../../hard/1982-find-array-given-subset-sums/animation.html) | Khó | Peel one element per round: gap of the two smallest sums, split into pairs, keep the half with 0 |
 | 2016 | [Maximum Difference Between Increasing Elements](#p2016) | Dễ | One pass keeping the running minimum |
 | 2017 | [Grid Game](#p2017) | Trung bình | Try every turn column with prefix and suffix sums, minimize the max |
 | 2033 | [Minimum Operations to Make a Uni-Value Grid](#p2033) | Trung bình | Same remainder check, then move everything to the median |
@@ -135,7 +135,7 @@ flowchart TD
 | 2099 | [Find Subsequence of Length K With the Largest Sum](#p2099) | Dễ | Pick the k largest by index, then restore original order |
 | 2126 | [Destroying Asteroids](#p2126) | Trung bình | Sort and absorb the smallest first (greedy) |
 | 2131 | [Longest Palindrome by Concatenating Two Letter Words](#p2131) | Trung bình | Count words, pair each with its reverse |
-| 2136 | [Earliest Possible Day of Full Bloom](#p2136) | Khó | Greedy: sort by grow time descending (exchange argument) |
+| 2136 | [Earliest Possible Day of Full Bloom](#p2136) · [▶ Hoạt hình](../../hard/2136-earliest-possible-day-of-full-bloom/animation.html) | Khó | Greedy: sort by grow time descending (exchange argument) |
 | 2139 | [Minimum Moves to Reach Target Score](#p2139) | Trung bình | Greedy backwards: halve when even, else subtract one |
 | 2145 | [Count the Hidden Sequences](#p2145) | Trung bình | Prefix sums: span of the shape versus the allowed range |
 | 2171 | [Removing Minimum Number of Magic Beans](#p2171) | Trung bình | Sort, then try each value as the common level |
@@ -144,7 +144,7 @@ flowchart TD
 | 2202 | [Maximize the Topmost Element After K Moves](#p2202) | Trung bình | Case analysis on k: max of first k-1 or nums[k] |
 | 2216 | [Minimum Deletions to Make Array Beautiful](#p2216) | Trung bình | Greedy scan tracking the shifted index parity |
 | 2224 | [Minimum Number of Operations to Convert Time](#p2224) | Dễ | Greedy with the largest step first |
-| 2234 | [Maximum Total Beauty of the Gardens](#p2234) | Khó | Enumerate how many gardens to complete; binary search the best minimum over prefix sums |
+| 2234 | [Maximum Total Beauty of the Gardens](#p2234) · [▶ Hoạt hình](../../hard/2234-maximum-total-beauty-of-the-gardens/animation.html) | Khó | Enumerate how many gardens to complete; binary search the best minimum over prefix sums |
 | 2279 | [Maximum Bags With Full Capacity of Rocks](#p2279) | Trung bình | Greedy: fill the bags needing the fewest rocks first |
 | 2285 | [Maximum Total Importance of Roads](#p2285) | Trung bình | Greedy: larger values to higher-degree cities after sorting degrees |
 | 2294 | [Partition Array Such That Maximum Difference Is K](#p2294) | Trung bình | Sort, then greedily open a group at the smallest unplaced value |
@@ -165,15 +165,15 @@ flowchart TD
 | 2499 | [Minimum Total Cost to Make Arrays Unequal](#p2499) | Khó | Majority value among clashes, cheapest helpers greedily |
 | 2541 | [Minimum Operations to Make Array Equal II](#p2541) | Trung bình | Balance of surplus and deficit in steps of k |
 | 2554 | [Maximum Number of Integers to Choose From a Range I](#p2554) | Trung bình | Greedy: take smallest allowed numbers first |
-| 2561 | [Rearranging Fruits](#p2561) | Khó | Count surplus, pair cheapest with dearest, or swap via the global minimum |
+| 2561 | [Rearranging Fruits](#p2561) · [▶ Hoạt hình](../../hard/2561-rearranging-fruits/animation.html) | Khó | Count surplus, pair cheapest with dearest, or swap via the global minimum |
 | 2567 | [Minimum Score by Changing Two Elements](#p2567) | Trung bình | Sort and try the three ways to drop two extremes |
 | 2576 | [Find the Maximum Number of Marked Indices](#p2576) | Trung bình | Sort, then greedily pair the smaller half with the larger half |
 | 2587 | [Rearrange Array to Maximize Prefix Score](#p2587) | Trung bình | Greedy: sort descending, count positive prefix sums |
-| 2589 | [Minimum Time to Complete All Tasks](#p2589) | Khó | Greedy by end time, fill latest free seconds |
+| 2589 | [Minimum Time to Complete All Tasks](#p2589) · [▶ Hoạt hình](../../hard/2589-minimum-time-to-complete-all-tasks/animation.html) | Khó | Greedy by end time, fill latest free seconds |
 | 2607 | [Make K-Subarray Sums Equal](#p2607) | Trung bình | Split into gcd(n, k) cyclic classes, move each to its median |
 | 2611 | [Mice and Cheese](#p2611) | Trung bình | Give mouse 2 everything, then switch the k largest differences |
 | 2656 | [Maximum Sum With Exactly K Elements](#p2656) | Dễ | Greedy: always take the maximum (arithmetic series) |
-| 2663 | [Lexicographically Smallest Beautiful String](#p2663) | Khó | Greedy: bump the rightmost possible character, refill with the smallest letters |
+| 2663 | [Lexicographically Smallest Beautiful String](#p2663) · [▶ Hoạt hình](../../hard/2663-lexicographically-smallest-beautiful-string/animation.html) | Khó | Greedy: bump the rightmost possible character, refill with the smallest letters |
 | 2679 | [Sum in a Matrix](#p2679) | Trung bình | Sort each row, then take column maxima |
 | 2680 | [Maximum OR](#p2680) | Trung bình | Greedy: all doublings on one element, prefix and suffix OR |
 | 2706 | [Buy Two Chocolates](#p2706) | Dễ | One pass for the two smallest values |
@@ -181,31 +181,31 @@ flowchart TD
 | 2734 | [Lexicographically Smallest String After Substring Operation](#p2734) | Trung bình | Greedy: decrement the first run of non-'a' letters |
 | 2745 | [Construct the Longest New String](#p2745) | Trung bình | Closed-form count: alternate AA/BB, append all AB |
 | 2789 | [Largest Element in an Array after Merge Operations](#p2789) | Trung bình | Greedy right-to-left accumulation |
-| 2813 | [Maximum Elegance of a K-Length Subsequence](#p2813) | Khó | Greedy top-k by profit, then swap cheapest duplicates for new categories |
-| 2835 | [Minimum Operations to Form Subsequence With Target Sum](#p2835) | Khó | Greedy over target bits from low to high, carrying spare powers up |
-| 2842 | [Count K-Subsequences of a String With Maximum Beauty](#p2842) | Khó | Greedy top-k frequencies with combinations |
+| 2813 | [Maximum Elegance of a K-Length Subsequence](#p2813) · [▶ Hoạt hình](../../hard/2813-maximum-elegance-of-a-k-length-subsequence/animation.html) | Khó | Greedy top-k by profit, then swap cheapest duplicates for new categories |
+| 2835 | [Minimum Operations to Form Subsequence With Target Sum](#p2835) · [▶ Hoạt hình](../../hard/2835-minimum-operations-to-form-subsequence-with-target-sum/animation.html) | Khó | Greedy over target bits from low to high, carrying spare powers up |
+| 2842 | [Count K-Subsequences of a String With Maximum Beauty](#p2842) · [▶ Hoạt hình](../../hard/2842-count-k-subsequences-of-a-string-with-maximum-beauty/animation.html) | Khó | Greedy top-k frequencies with combinations |
 | 2895 | [Minimum Processing Time](#p2895) | Trung bình | Sort both, pair earliest processor with longest tasks |
 | 2918 | [Minimum Equal Sum of Two Arrays After Replacing Zeros](#p2918) | Trung bình | Compare minimum sums with zeros set to 1 |
-| 2931 | [Maximum Spending After Buying Items](#p2931) | Khó | Greedy: buy cheapest first, by sorting all items |
+| 2931 | [Maximum Spending After Buying Items](#p2931) · [▶ Hoạt hình](../../hard/2931-maximum-spending-after-buying-items/animation.html) | Khó | Greedy: buy cheapest first, by sorting all items |
 | 2934 | [Minimum Operations to Maximize Last Elements in Arrays](#p2934) | Trung bình | Enumerate whether the last pair is swapped, then greedy per index |
 | 2943 | [Maximize Area of Square Hole in Grid](#p2943) | Trung bình | Sort and find the longest run of consecutive bars |
 | 2952 | [Minimum Number of Coins to be Added](#p2952) | Trung bình | Greedy reachable-sum range (patching) |
 | 2966 | [Divide Array Into Arrays With Max Difference](#p2966) | Trung bình | Sort, then cut into consecutive triples |
 | 2971 | [Find Polygon With the Largest Perimeter](#p2971) | Trung bình | Sort, then prefix sum check for the longest side |
 | 3066 | [Minimum Operations to Exceed Threshold Value II](#p3066) | Trung bình | Min-heap simulation |
-| 3068 | [Find the Maximum Sum of Node Values](#p3068) | Khó | Greedy XOR with parity fix-up |
+| 3068 | [Find the Maximum Sum of Node Values](#p3068) · [▶ Hoạt hình](../../hard/3068-find-the-maximum-sum-of-node-values/animation.html) | Khó | Greedy XOR with parity fix-up |
 | 3075 | [Maximize Happiness of Selected Children](#p3075) | Trung bình | Sort descending, greedy |
 | 3081 | [Replace Question Marks in String to Minimize Its Value](#p3081) | Trung bình | Greedy least-frequent letter, then sort |
 | 3092 | [Most Frequent IDs](#p3092) | Trung bình | Max-heap with lazy deletion |
 | 3106 | [Lexicographically Smallest String After Operations With Constraint](#p3106) | Trung bình | Greedy left to right with cyclic distance |
 | 3107 | [Minimum Operations to Make Median of Array Equal to K](#p3107) | Trung bình | Sort, then fix the median and the values that cross k |
 | 3111 | [Minimum Rectangles to Cover Points](#p3111) | Trung bình | Sort x-coordinates, greedy interval covering |
-| 3139 | [Minimum Cost to Equalize Array](#p3139) | Khó | Enumerate the final value, pair increments greedily |
-| 3219 | [Minimum Cost for Cutting Cake II](#p3219) | Khó | Greedy: cut the most expensive line first |
+| 3139 | [Minimum Cost to Equalize Array](#p3139) · [▶ Hoạt hình](../../hard/3139-minimum-cost-to-equalize-array/animation.html) | Khó | Enumerate the final value, pair increments greedily |
+| 3219 | [Minimum Cost for Cutting Cake II](#p3219) · [▶ Hoạt hình](../../hard/3219-minimum-cost-for-cutting-cake-ii/animation.html) | Khó | Greedy: cut the most expensive line first |
 | 3228 | [Maximum Number of Operations to Move Ones to the End](#p3228) | Trung bình | Greedy counting of ones before each zero block |
 | 3264 | [Final Array State After K Multiplication Operations I](#p3264) | Dễ | Simulation: multiply the first minimum k times |
-| 3266 | [Final Array State After K Multiplication Operations II](#p3266) | Khó | Heap simulation until a round-robin cycle, then fast power |
-| 3273 | [Minimum Amount of Damage Dealt to Bob](#p3273) | Khó | Exchange-argument greedy sort |
+| 3266 | [Final Array State After K Multiplication Operations II](#p3266) · [▶ Hoạt hình](../../hard/3266-final-array-state-after-k-multiplication-operations-ii/animation.html) | Khó | Heap simulation until a round-robin cycle, then fast power |
+| 3273 | [Minimum Amount of Damage Dealt to Bob](#p3273) · [▶ Hoạt hình](../../hard/3273-minimum-amount-of-damage-dealt-to-bob/animation.html) | Khó | Exchange-argument greedy sort |
 | 3301 | [Maximize the Total Height of Unique Towers](#p3301) | Trung bình | Sort descending and cap each height |
 | 3362 | [Zero Array Transformation III](#p3362) | Trung bình | Sweep with a max-heap of right ends, greedily keeping the farthest-reaching queries |
 | 3397 | [Maximum Number of Distinct Elements After Operations](#p3397) | Trung bình | Sort and greedily take the smallest free value |
@@ -214,13 +214,13 @@ flowchart TD
 | 3457 | [Eat Pizzas!](#p3457) | Trung bình | Sort, then greedily take the heaviest for odd days |
 | 3462 | [Maximum Sum With at Most K Elements](#p3462) | Trung bình | Take each row's best, then the global top k |
 | 3478 | [Choose K Elements With Maximum Sum](#p3478) | Trung bình | Sort by key and keep top k in a min-heap |
-| 3547 | [Maximum Sum of Edge Values in a Graph](#p3547) | Khó | Greedy zigzag placement around the largest value |
+| 3547 | [Maximum Sum of Edge Values in a Graph](#p3547) · [▶ Hoạt hình](../../hard/3547-maximum-sum-of-edge-values-in-a-graph/animation.html) | Khó | Greedy zigzag placement around the largest value |
 | 3576 | [Transform Array to All Equal Elements](#p3576) | Trung bình | Greedy left-to-right pair flips for each target |
 | 3587 | [Minimum Adjacent Swaps to Alternate Parity](#p3587) | Trung bình | Greedy matching of evens to target slots |
 | 3627 | [Maximum Median Sum of Subsequences of Size 3](#p3627) | Trung bình | Sort + greedy pick of every second largest |
 | 3638 | [Maximum Balanced Shipments](#p3638) | Trung bình | Greedy: close at first drop |
 | 3689 | [Maximum Total Subarray Value I](#p3689) | Trung bình | Greedy: reuse the whole array k times |
-| 3695 | [Maximize Alternating Sum Using Swaps](#p3695) | Khó | Union-Find components, largest values to even slots |
+| 3695 | [Maximize Alternating Sum Using Swaps](#p3695) · [▶ Hoạt hình](../../hard/3695-maximize-alternating-sum-using-swaps/animation.html) | Khó | Union-Find components, largest values to even slots |
 | 3698 | [Split Array With Minimum Difference](#p3698) | Trung bình | Prefix/suffix monotonic flags with prefix sums |
 | 3724 | [Minimum Operations to Transform Array](#p3724) | Trung bình | Sum of distances plus the cheapest moment to copy |
 | 3727 | [Maximum Alternating Sum of Squares](#p3727) | Trung bình | Sort squares, largest half gets the plus signs |
@@ -233,28 +233,28 @@ flowchart TD
 | 3854 | [Minimum Operations to Make Array Parity Alternating](#p3854) | Trung bình | Count mismatches per pattern, then smallest window covering every element's candidates |
 | 3868 | [Minimum Cost to Equalize Arrays Using Swaps](#p3868) | Trung bình | Counting surplus copies per value |
 | 3872 | [Longest Arithmetic Sequence After Changing At Most One Element](#p3872) | Trung bình | Prefix and suffix runs, enumerate the changed element |
-| 3897 | [Maximum Value of Concatenated Binary Segments](#p3897) | Khó | Greedy ordering of segments |
+| 3897 | [Maximum Value of Concatenated Binary Segments](#p3897) · [▶ Hoạt hình](../../hard/3897-maximum-value-of-concatenated-binary-segments/animation.html) | Khó | Greedy ordering of segments |
 | 3914 | [Minimum Operations to Make Array Non Decreasing](#p3914) | Trung bình | Sum of drops in the difference array |
 | 3919 | [Minimum Cost to Move Between Indices](#p3919) | Trung bình | Per-gap cheapest crossing cost with directional prefix sums |
 | 3937 | [Minimum Operations to Make Array Modulo Alternating I](#p3937) | Trung bình | Per-parity cost table, enumerate remainder pairs |
 | 3942 | [Minimum Operations to Sort a Permutation](#p3942) | Trung bình | BFS over (direction, offset) states |
 | 3947 | [Maximum Number of Items From Sale II](#p3947) | Trung bình | Exchange argument: cheapest doubles, then cheapest singles |
-| 3948 | [Lexicographically Maximum MEX Array](#p3948) | Khó | Greedy: suffix MEX, shortest prefix reaching it |
+| 3948 | [Lexicographically Maximum MEX Array](#p3948) · [▶ Hoạt hình](../../hard/3948-lexicographically-maximum-mex-array/animation.html) | Khó | Greedy: suffix MEX, shortest prefix reaching it |
 | 3951 | [Minimum Energy to Maintain Brightness](#p3951) | Trung bình | Bulbs per unit times merged interval length |
 | 3961 | [Maximize Sum of Device Ratings](#p3961) | Trung bình | Greedy exchange argument with a single sink device |
-| 3962 | [Maximum Subarray Sum After at Most K Swaps](#p3962) | Khó | Fenwick tree order statistics over value ranks |
+| 3962 | [Maximum Subarray Sum After at Most K Swaps](#p3962) · [▶ Hoạt hình](../../hard/3962-maximum-subarray-sum-after-at-most-k-swaps/animation.html) | Khó | Fenwick tree order statistics over value ranks |
 | 3974 | [Maximum Total Sum of K Selected Elements](#p3974) | Trung bình | Sort and pair largest values with largest multipliers |
 | 3975 | [Filter Occupied Intervals](#p3975) | Trung bình | Sort and merge intervals, then cut out one window |
 | 3994 | [Minimum Adjacent Swaps to Partition Array](#p3994) | Trung bình | Count inversions of three labels |
 | 4025 | [Minimize the Maximum Waiting Time at Synchronized Traffic Lights](#p4025) | Trung bình | Greedy: longest green |
 | 4036 | [Lexicographically Largest String After Pair Transformations](#p4036) | Trung bình | Greedy binary decomposition capped at z |
-| 4059 | [Lexicographically Largest Power Array](#p4059) | Khó | Greedy block refinement from the highest bit |
+| 4059 | [Lexicographically Largest Power Array](#p4059) · [▶ Hoạt hình](../../hard/4059-lexicographically-largest-power-array/animation.html) | Khó | Greedy block refinement from the highest bit |
 | 4083 | [Minimum Deletions to Make Array Sharp](#p4083) | Dễ | Count equal neighbours |
-| 4086 | [Minimum Interval Selection to Cover Target Intervals](#p4086) | Khó | Merge targets + greedy furthest reach |
+| 4086 | [Minimum Interval Selection to Cover Target Intervals](#p4086) · [▶ Hoạt hình](../../hard/4086-minimum-interval-selection-to-cover-target-intervals/animation.html) | Khó | Merge targets + greedy furthest reach |
 | 4093 | [Maximize Sum After At Most K Digit Rearrangements](#p4093) | Trung bình | Greedy: take the k largest rearrangement gains |
 | 4117 | [Minimum Range After Sum Operations](#p4117) | Trung bình | Invariant after the first move |
 | 4121 | [Minimum Cost to Make All Array Elements Equal](#p4121) | Trung bình | Keep the longest usable run of equal values |
-| 4123 | [Minimum Cost to Delete Array](#p4123) | Khó | Nested deletions: pick an even number of interior endpoints |
+| 4123 | [Minimum Cost to Delete Array](#p4123) · [▶ Hoạt hình](../../hard/4123-minimum-cost-to-delete-array/animation.html) | Khó | Nested deletions: pick an even number of interior endpoints |
 | 4132 | [Valid Prefix Sum Rearrangement](#p4132) | Trung bình | Sort ascending, then fix the one prefix that hits k with a swap |
 
 ---
@@ -3089,7 +3089,7 @@ flowchart TD
 
 ## <a id="p0857"></a>857. Minimum Cost to Hire K Workers
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/) · [Lời giải 4 ngôn ngữ](../../hard/0857-minimum-cost-to-hire-k-workers/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/) · [Lời giải 4 ngôn ngữ](../../hard/0857-minimum-cost-to-hire-k-workers/) · **[▶ Xem hoạt hình](../../hard/0857-minimum-cost-to-hire-k-workers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4820,7 +4820,7 @@ Kiểm tra sớm: nếu độ dài mảng không chia hết cho `k` thì trả v
 
 ## <a id="p1326"></a>1326. Minimum Number of Taps to Open to Water a Garden
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/) · [Lời giải 4 ngôn ngữ](../../hard/1326-minimum-number-of-taps-to-open-to-water-a-garden/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/) · [Lời giải 4 ngôn ngữ](../../hard/1326-minimum-number-of-taps-to-open-to-water-a-garden/) · **[▶ Xem hoạt hình](../../hard/1326-minimum-number-of-taps-to-open-to-water-a-garden/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5151,7 +5151,7 @@ Nếu ngày 2 ta lỡ chọn sự kiện hạn 3 thay vì hạn 2, sự kiện h
 
 ## <a id="p1354"></a>1354. Construct Target Array With Multiple Sums
 
-**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-target-array-with-multiple-sums/) · [Lời giải 4 ngôn ngữ](../../hard/1354-construct-target-array-with-multiple-sums/)
+**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-target-array-with-multiple-sums/) · [Lời giải 4 ngôn ngữ](../../hard/1354-construct-target-array-with-multiple-sums/) · **[▶ Xem hoạt hình](../../hard/1354-construct-target-array-with-multiple-sums/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5268,7 +5268,7 @@ Giải thích các nhánh:
 
 ## <a id="p1383"></a>1383. Maximum Performance of a Team
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-performance-of-a-team/) · [Lời giải 4 ngôn ngữ](../../hard/1383-maximum-performance-of-a-team/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-performance-of-a-team/) · [Lời giải 4 ngôn ngữ](../../hard/1383-maximum-performance-of-a-team/) · **[▶ Xem hoạt hình](../../hard/1383-maximum-performance-of-a-team/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5504,7 +5504,7 @@ Ví dụ 3 hàng, đặt (1,2), (1,3), (1,8), (2,6), (3,1), (3,10): hàng 1 bị
 
 ## <a id="p1402"></a>1402. Reducing Dishes
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/reducing-dishes/) · [Lời giải 4 ngôn ngữ](../../hard/1402-reducing-dishes/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/reducing-dishes/) · [Lời giải 4 ngôn ngữ](../../hard/1402-reducing-dishes/) · **[▶ Xem hoạt hình](../../hard/1402-reducing-dishes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6048,7 +6048,7 @@ flowchart TD
 
 ## <a id="p1505"></a>1505. Minimum Possible Integer After at Most K Adjacent Swaps On Digits
 
-**Độ khó:** Khó · **Tag:** String, Greedy, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/) · [Lời giải 4 ngôn ngữ](../../hard/1505-minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/)
+**Độ khó:** Khó · **Tag:** String, Greedy, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/) · [Lời giải 4 ngôn ngữ](../../hard/1505-minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/) · **[▶ Xem hoạt hình](../../hard/1505-minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6265,7 +6265,7 @@ flowchart LR
 
 ## <a id="p1526"></a>1526. Minimum Number of Increments on Subarrays to Form a Target Array
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/) · [Lời giải 4 ngôn ngữ](../../hard/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/) · [Lời giải 4 ngôn ngữ](../../hard/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array/) · **[▶ Xem hoạt hình](../../hard/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7744,7 +7744,7 @@ flowchart TD
 
 ## <a id="p1665"></a>1665. Minimum Initial Energy to Finish Tasks
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/) · [Lời giải 4 ngôn ngữ](../../hard/1665-minimum-initial-energy-to-finish-tasks/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/) · [Lời giải 4 ngôn ngữ](../../hard/1665-minimum-initial-energy-to-finish-tasks/) · **[▶ Xem hoạt hình](../../hard/1665-minimum-initial-energy-to-finish-tasks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8685,7 +8685,7 @@ flowchart TD
 
 ## <a id="p1840"></a>1840. Maximum Building Height
 
-**Độ khó:** Khó · **Tag:** Array, Math, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-building-height/) · [Lời giải 4 ngôn ngữ](../../hard/1840-maximum-building-height/)
+**Độ khó:** Khó · **Tag:** Array, Math, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-building-height/) · [Lời giải 4 ngôn ngữ](../../hard/1840-maximum-building-height/) · **[▶ Xem hoạt hình](../../hard/1840-maximum-building-height/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9861,7 +9861,7 @@ Ví dụ `[[1, 2, 3], [-1, -2, -3], [1, 2, 3]]`: tổng trị tuyệt đối 18,
 
 ## <a id="p1982"></a>1982. Find Array Given Subset Sums
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-array-given-subset-sums/) · [Lời giải 4 ngôn ngữ](../../hard/1982-find-array-given-subset-sums/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-array-given-subset-sums/) · [Lời giải 4 ngôn ngữ](../../hard/1982-find-array-given-subset-sums/) · **[▶ Xem hoạt hình](../../hard/1982-find-array-given-subset-sums/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11061,7 +11061,7 @@ flowchart LR
 
 ## <a id="p2136"></a>2136. Earliest Possible Day of Full Bloom
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-possible-day-of-full-bloom/) · [Lời giải 4 ngôn ngữ](../../hard/2136-earliest-possible-day-of-full-bloom/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-possible-day-of-full-bloom/) · [Lời giải 4 ngôn ngữ](../../hard/2136-earliest-possible-day-of-full-bloom/) · **[▶ Xem hoạt hình](../../hard/2136-earliest-possible-day-of-full-bloom/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12008,7 +12008,7 @@ flowchart TD
 
 ## <a id="p2234"></a>2234. Maximum Total Beauty of the Gardens
 
-**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/) · [Lời giải 4 ngôn ngữ](../../hard/2234-maximum-total-beauty-of-the-gardens/)
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-beauty-of-the-gardens/) · [Lời giải 4 ngôn ngữ](../../hard/2234-maximum-total-beauty-of-the-gardens/) · **[▶ Xem hoạt hình](../../hard/2234-maximum-total-beauty-of-the-gardens/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14277,7 +14277,7 @@ flowchart TD
 
 ## <a id="p2561"></a>2561. Rearranging Fruits
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/rearranging-fruits/) · [Lời giải 4 ngôn ngữ](../../hard/2561-rearranging-fruits/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/rearranging-fruits/) · [Lời giải 4 ngôn ngữ](../../hard/2561-rearranging-fruits/) · **[▶ Xem hoạt hình](../../hard/2561-rearranging-fruits/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14702,7 +14702,7 @@ flowchart TD
 
 ## <a id="p2589"></a>2589. Minimum Time to Complete All Tasks
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-tasks/) · [Lời giải 4 ngôn ngữ](../../hard/2589-minimum-time-to-complete-all-tasks/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-tasks/) · [Lời giải 4 ngôn ngữ](../../hard/2589-minimum-time-to-complete-all-tasks/) · **[▶ Xem hoạt hình](../../hard/2589-minimum-time-to-complete-all-tasks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15105,7 +15105,7 @@ Không cần quan tâm tới các phần tử khác: chúng không bao giờ đ�
 
 ## <a id="p2663"></a>2663. Lexicographically Smallest Beautiful String
 
-**Độ khó:** Khó · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-beautiful-string/) · [Lời giải 4 ngôn ngữ](../../hard/2663-lexicographically-smallest-beautiful-string/)
+**Độ khó:** Khó · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-beautiful-string/) · [Lời giải 4 ngôn ngữ](../../hard/2663-lexicographically-smallest-beautiful-string/) · **[▶ Xem hoạt hình](../../hard/2663-lexicographically-smallest-beautiful-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15941,7 +15941,7 @@ flowchart TD
 
 ## <a id="p2813"></a>2813. Maximum Elegance of a K-Length Subsequence
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Stack, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-elegance-of-a-k-length-subsequence/) · [Lời giải 4 ngôn ngữ](../../hard/2813-maximum-elegance-of-a-k-length-subsequence/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Stack, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-elegance-of-a-k-length-subsequence/) · [Lời giải 4 ngôn ngữ](../../hard/2813-maximum-elegance-of-a-k-length-subsequence/) · **[▶ Xem hoạt hình](../../hard/2813-maximum-elegance-of-a-k-length-subsequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16054,7 +16054,7 @@ flowchart LR
 
 ## <a id="p2835"></a>2835. Minimum Operations to Form Subsequence With Target Sum
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subsequence-with-target-sum/) · [Lời giải 4 ngôn ngữ](../../hard/2835-minimum-operations-to-form-subsequence-with-target-sum/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subsequence-with-target-sum/) · [Lời giải 4 ngôn ngữ](../../hard/2835-minimum-operations-to-form-subsequence-with-target-sum/) · **[▶ Xem hoạt hình](../../hard/2835-minimum-operations-to-form-subsequence-with-target-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16167,7 +16167,7 @@ flowchart LR
 
 ## <a id="p2842"></a>2842. Count K-Subsequences of a String With Maximum Beauty
 
-**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Greedy, Sorting, Combinatorics, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/count-k-subsequences-of-a-string-with-maximum-beauty/) · [Lời giải 4 ngôn ngữ](../../hard/2842-count-k-subsequences-of-a-string-with-maximum-beauty/)
+**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Greedy, Sorting, Combinatorics, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/count-k-subsequences-of-a-string-with-maximum-beauty/) · [Lời giải 4 ngôn ngữ](../../hard/2842-count-k-subsequences-of-a-string-with-maximum-beauty/) · **[▶ Xem hoạt hình](../../hard/2842-count-k-subsequences-of-a-string-with-maximum-beauty/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16485,7 +16485,7 @@ flowchart LR
 
 ## <a id="p2931"></a>2931. Maximum Spending After Buying Items
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-spending-after-buying-items/) · [Lời giải 4 ngôn ngữ](../../hard/2931-maximum-spending-after-buying-items/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-spending-after-buying-items/) · [Lời giải 4 ngôn ngữ](../../hard/2931-maximum-spending-after-buying-items/) · **[▶ Xem hoạt hình](../../hard/2931-maximum-spending-after-buying-items/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17230,7 +17230,7 @@ flowchart TD
 
 ## <a id="p3068"></a>3068. Find the Maximum Sum of Node Values
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Greedy, Bit Manipulation, Tree, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-maximum-sum-of-node-values/) · [Lời giải 4 ngôn ngữ](../../hard/3068-find-the-maximum-sum-of-node-values/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Greedy, Bit Manipulation, Tree, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-maximum-sum-of-node-values/) · [Lời giải 4 ngôn ngữ](../../hard/3068-find-the-maximum-sum-of-node-values/) · **[▶ Xem hoạt hình](../../hard/3068-find-the-maximum-sum-of-node-values/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17966,7 +17966,7 @@ flowchart TD
 
 ## <a id="p3139"></a>3139. Minimum Cost to Equalize Array
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-equalize-array/) · [Lời giải 4 ngôn ngữ](../../hard/3139-minimum-cost-to-equalize-array/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-equalize-array/) · [Lời giải 4 ngôn ngữ](../../hard/3139-minimum-cost-to-equalize-array/) · **[▶ Xem hoạt hình](../../hard/3139-minimum-cost-to-equalize-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18079,7 +18079,7 @@ flowchart TD
 
 ## <a id="p3219"></a>3219. Minimum Cost for Cutting Cake II
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-for-cutting-cake-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3219-minimum-cost-for-cutting-cake-ii/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-for-cutting-cake-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3219-minimum-cost-for-cutting-cake-ii/) · **[▶ Xem hoạt hình](../../hard/3219-minimum-cost-for-cutting-cake-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18392,7 +18392,7 @@ flowchart TD
 
 ## <a id="p3266"></a>3266. Final Array State After K Multiplication Operations II
 
-**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3266-final-array-state-after-k-multiplication-operations-ii/)
+**Độ khó:** Khó · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3266-final-array-state-after-k-multiplication-operations-ii/) · **[▶ Xem hoạt hình](../../hard/3266-final-array-state-after-k-multiplication-operations-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18504,7 +18504,7 @@ flowchart LR
 
 ## <a id="p3273"></a>3273. Minimum Amount of Damage Dealt to Bob
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-amount-of-damage-dealt-to-bob/) · [Lời giải 4 ngôn ngữ](../../hard/3273-minimum-amount-of-damage-dealt-to-bob/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-amount-of-damage-dealt-to-bob/) · [Lời giải 4 ngôn ngữ](../../hard/3273-minimum-amount-of-damage-dealt-to-bob/) · **[▶ Xem hoạt hình](../../hard/3273-minimum-amount-of-damage-dealt-to-bob/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19461,7 +19461,7 @@ flowchart TD
 
 ## <a id="p3547"></a>3547. Maximum Sum of Edge Values in a Graph
 
-**Độ khó:** Khó · **Tag:** Math, Greedy, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-edge-values-in-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/3547-maximum-sum-of-edge-values-in-a-graph/)
+**Độ khó:** Khó · **Tag:** Math, Greedy, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-edge-values-in-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/3547-maximum-sum-of-edge-values-in-a-graph/) · **[▶ Xem hoạt hình](../../hard/3547-maximum-sum-of-edge-values-in-a-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20086,7 +20086,7 @@ flowchart LR
 
 ## <a id="p3695"></a>3695. Maximize Alternating Sum Using Swaps
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-alternating-sum-using-swaps/) · [Lời giải 4 ngôn ngữ](../../hard/3695-maximize-alternating-sum-using-swaps/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-alternating-sum-using-swaps/) · [Lời giải 4 ngôn ngữ](../../hard/3695-maximize-alternating-sum-using-swaps/) · **[▶ Xem hoạt hình](../../hard/3695-maximize-alternating-sum-using-swaps/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21454,7 +21454,7 @@ flowchart TD
 
 ## <a id="p3897"></a>3897. Maximum Value of Concatenated Binary Segments
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-concatenated-binary-segments/) · [Lời giải 4 ngôn ngữ](../../hard/3897-maximum-value-of-concatenated-binary-segments/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-concatenated-binary-segments/) · [Lời giải 4 ngôn ngữ](../../hard/3897-maximum-value-of-concatenated-binary-segments/) · **[▶ Xem hoạt hình](../../hard/3897-maximum-value-of-concatenated-binary-segments/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22096,7 +22096,7 @@ flowchart LR
 
 ## <a id="p3948"></a>3948. Lexicographically Maximum MEX Array
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [Lời giải 4 ngôn ngữ](../../hard/3948-lexicographically-maximum-mex-array/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-maximum-mex-array/) · [Lời giải 4 ngôn ngữ](../../hard/3948-lexicographically-maximum-mex-array/) · **[▶ Xem hoạt hình](../../hard/3948-lexicographically-maximum-mex-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22422,7 +22422,7 @@ flowchart TD
 
 ## <a id="p3962"></a>3962. Maximum Subarray Sum After at Most K Swaps
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Binary Indexed Tree, Sorting, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-after-at-most-k-swaps/) · [Lời giải 4 ngôn ngữ](../../hard/3962-maximum-subarray-sum-after-at-most-k-swaps/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Binary Indexed Tree, Sorting, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-after-at-most-k-swaps/) · [Lời giải 4 ngôn ngữ](../../hard/3962-maximum-subarray-sum-after-at-most-k-swaps/) · **[▶ Xem hoạt hình](../../hard/3962-maximum-subarray-sum-after-at-most-k-swaps/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23057,7 +23057,7 @@ flowchart TD
 
 ## <a id="p4059"></a>4059. Lexicographically Largest Power Array
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-largest-power-array/) · [Lời giải 4 ngôn ngữ](../../hard/4059-lexicographically-largest-power-array/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-largest-power-array/) · [Lời giải 4 ngôn ngữ](../../hard/4059-lexicographically-largest-power-array/) · **[▶ Xem hoạt hình](../../hard/4059-lexicographically-largest-power-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23259,7 +23259,7 @@ flowchart TD
 
 ## <a id="p4086"></a>4086. Minimum Interval Selection to Cover Target Intervals
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-interval-selection-to-cover-target-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/4086-minimum-interval-selection-to-cover-target-intervals/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-interval-selection-to-cover-target-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/4086-minimum-interval-selection-to-cover-target-intervals/) · **[▶ Xem hoạt hình](../../hard/4086-minimum-interval-selection-to-cover-target-intervals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23665,7 +23665,7 @@ flowchart TD
 
 ## <a id="p4123"></a>4123. Minimum Cost to Delete Array
 
-**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-delete-array/) · [Lời giải 4 ngôn ngữ](../../hard/4123-minimum-cost-to-delete-array/)
+**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-delete-array/) · [Lời giải 4 ngôn ngữ](../../hard/4123-minimum-cost-to-delete-array/) · **[▶ Xem hoạt hình](../../hard/4123-minimum-cost-to-delete-array/animation.html)**
 
 ### Bài toán hỏi gì
 

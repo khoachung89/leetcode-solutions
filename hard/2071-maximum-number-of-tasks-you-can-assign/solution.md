@@ -1,6 +1,6 @@
 # 2071. Maximum Number of Tasks You Can Assign
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Greedy, Queue, Sorting, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Greedy, Queue, Sorting, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-tasks-you-can-assign/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

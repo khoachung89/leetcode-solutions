@@ -1,6 +1,6 @@
 # 141. Linked List Cycle
 
-**Difficulty:** Easy · **Tags:** Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/linked-list-cycle/)
+**Difficulty:** Easy · **Tags:** Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/linked-list-cycle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

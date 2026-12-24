@@ -1,6 +1,6 @@
 # 3352. Count K-Reducible Numbers Less Than N
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-k-reducible-numbers-less-than-n/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-k-reducible-numbers-less-than-n/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

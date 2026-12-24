@@ -1,6 +1,6 @@
 # 3625. Count Number of Trapezoids II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-trapezoids-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-trapezoids-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

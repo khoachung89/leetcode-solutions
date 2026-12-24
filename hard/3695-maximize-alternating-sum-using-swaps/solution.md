@@ -1,6 +1,6 @@
 # 3695. Maximize Alternating Sum Using Swaps
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Union-Find, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-alternating-sum-using-swaps/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Union-Find, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-alternating-sum-using-swaps/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

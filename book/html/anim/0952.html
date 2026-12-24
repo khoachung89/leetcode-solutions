@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>952. Largest Component Size by Common Factor: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 952, Largest Component Size by Common Factor. Every number is tied to its prime factors, which act as meeting points, and the groups merge as numbers arrive. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a union-find visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../14-do-thi-bfs-dfs.html#p0952">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/largest-component-size-by-common-factor/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">952. Largest Component Size by Common Factor</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 952, Largest Component Size by Common Factor. Every number is tied to its prime factors, which act as meeting points, and the groups merge as numbers arrive. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a union-find visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 9, 22, 49, 26, 15, 35]] },
+    bridge: { name: ["Một số nối tất cả", "One number joins all"], input: [[8, 27, 25, 14, 33, 30]] },
+    alone: { name: ["Không ai chung", "Nothing shared"], input: [[1, 8, 9, 25, 7, 13]] },
+  },
+  random() {
+    const R = (a) => Math.floor(Math.random() * a);
+    for (;;) {
+      const s = new Set();
+      while (s.size < 6 + R(2)) s.add(2 + R(50));
+      const a = [...s];
+      if (new Set(a.flatMap((x) => [...new Set(split(x))])).size <= 7) return [a];
+    }
+  },
+  code: [
+    "parent = list(range(max(nums) + 1))",
+    "for x in nums:",
+    ["    for p in primes(x):          # chia thử tới căn bậc hai", "    for p in primes(x):          # trial division to sqrt"],
+    ["        union(x, p)              # nối x với thừa số p", "        union(x, p)              # tie x to its factor p"],
+    ["count = numbers per root         # đếm số trong mỗi cụm", "count = numbers per root         # numbers in each group"],
+    "return max(count)",
+  ],
+
+  record([nums]) {
+    const n = nums.length, steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), fac = nums.map(split), own = fac.map((f) => [...new Set(f)]);
+    const primes = [...new Set(own.flat())].sort((a, b) => a - b), gcd = (a, b) => b ? gcd(b, a % b) : a, arcs = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (gcd(nums[i], nums[j]) > 1) arcs.push([i, j]);
+    // groups: lists of { nums: indexes, primes }
+    let groups = [];
+    const copy = () => groups.map((c) => ({ nums: [...c.nums].sort((a, b) => a - b), primes: [...c.primes] }));
+    const log = nums.map((x, i) => {
+      const hit = groups.filter((c) => own[i].some((p) => c.primes.has(p)));
+      groups = groups.filter((c) => !hit.includes(c));
+      groups.push({ nums: [...hit.flatMap((c) => c.nums), i], primes: new Set([...hit.flatMap((c) => [...c.primes]), ...own[i]]) });
+      return { i, hit: hit.map((c) => ({ nums: c.nums, primes: [...c.primes] })), groups: copy() };
+    });
+    const answer = Math.max(...groups.map((c) => c.nums.length));
+    // Check with a plain walk over the pairs.
+    const near = nums.map(() => []); for (const [a, b] of arcs) { near[a].push(b); near[b].push(a); }
+    const seen = new Set(); let top = 0;
+    for (let i = 0; i < n; i++) if (!seen.has(i)) { const q = [i]; seen.add(i); for (const u of q) for (const v of near[u]) if (!seen.has(v)) { seen.add(v); q.push(v); } top = Math.max(top, q.length); }
+    if (top !== answer) throw new Error("pair walk disagrees");
+    const [a, b] = arcs[0] || [0, Math.min(1, n - 1)], g0 = gcd(nums[a], nums[b]), big = copy().find((c) => c.nums.length === answer), L = (v) => v.join(", ");
+    let far = null;
+    for (const c of groups) for (const i of c.nums) for (const j of c.nums) if (!far && i < j && gcd(nums[i], nums[j]) === 1) { const via = c.nums.find((k) => k !== i && k !== j); far = [nums[i], nums[j], via]; }
+
+    push(0, ["Vài con số khác nhau", "Some different numbers"], [`Mỗi số là một điểm: <b>${L(nums)}</b>.`, `Each number is a point: <b>${L(nums)}</b>.`]);
+    push(0, ["Nối khi có ước chung", "Linked by a common factor"], arcs.length ? [`Hai số có <b>ước chung lớn hơn 1</b> thì nối với nhau. Ví dụ ${nums[a]} và ${nums[b]} cùng chia hết cho ${g0}.`, `Two numbers sharing a <b>factor above 1</b> are linked. For example ${nums[a]} and ${nums[b]} are both divisible by ${g0}.`] : ["Hai số có <b>ước chung lớn hơn 1</b> thì nối với nhau. Ở đây không cặp nào như vậy.", "Two numbers sharing a <b>factor above 1</b> are linked. Here no pair does."], { arcs: true, hot: arcs.length ? [a, b] : undefined });
+    push(0, ["Tìm cụm đông nhất", "Find the largest group"], far ? [`Nối qua trung gian cũng cùng cụm: ${far[0]} và ${far[1]} không có ước chung nhưng <b>vẫn chung cụm</b>. Trả về số lượng của cụm đông nhất.`, `Links through others count too: ${far[0]} and ${far[1]} share nothing, yet they are <b>in the same group</b>. Return the size of the largest group.`] : ["Các số nối với nhau, kể cả <b>qua trung gian</b>, tạo thành cụm. Trả về số lượng của cụm đông nhất.", "Numbers linked to each other, even <b>through others</b>, form a group. Return the size of the largest one."], { arcs: true });
+    push(1, ["So từng cặp?", "Compare every pair?"], [`${n} số đã có ${n * (n - 1) / 2} cặp phải tìm ước chung. Với 20.000 số là gần <b>200 triệu cặp</b>.`, `${n} number${n === 1 ? "" : "s"} already give${n === 1 ? "s" : ""} ${n * (n - 1) / 2} pair${n === 2 ? "" : "s"} to check. With 20,000 numbers there are almost <b>200 million</b>.`], { arcs: true });
+    const pop = primes.map((p) => [p, own.filter((o) => o.includes(p)).length]).sort((x, y) => y[1] - x[1])[0];
+    push(1, ["Chỉ đếm bội của một số?", "Just count multiples?"], pop ? pop[1] < answer ? [`Nhiều nhất là ${pop[1]} số cùng chia hết cho ${pop[0]}. Nhưng đáp án là ${answer}, vì một số có nhiều thừa số sẽ <b>bắc cầu</b> giữa các nhóm.`, `At most ${pop[1]} number${pop[1] === 1 ? "" : "s"} share the factor ${pop[0]}. Yet the answer is ${answer}, because a number with several factors <b>bridges</b> the groups.`] : [`Ở đây ${pop[1]} số chia hết cho ${pop[0]} là đúng đáp án. Nhưng nói chung một số có nhiều thừa số có thể <b>bắc cầu</b> giữa các nhóm.`, `Here the ${pop[1]} divisible by ${pop[0]} happen to be the answer. In general a number with several factors can <b>bridge</b> the groups.`] : ["Số 1 không có thừa số nào, nên nó <b>luôn đứng một mình</b>.", "The number 1 has no factors, so it <b>always stands alone</b>."], { arcs: true });
+    push(2, ["Lấy số nguyên tố làm điểm hẹn", "Primes as meeting points"], ["Hai số có ước chung thì chắc chắn chung một <b>thừa số nguyên tố</b>. Vậy không cần so các số với nhau, chỉ cần nối mỗi số với thừa số của nó.", "Two numbers with a common factor surely share a <b>prime factor</b>. So never compare numbers, just tie each one to its own primes."], { hubs: true, groups: [], lines: [0] });
+    log.forEach(({ i, hit, groups: gs }) => {
+      const x = nums[i], f = own[i], eq = f.length ? `${x} = ${fac[i].join(" · ")}` : "", w = hit.map((c) => L(c.nums.map((k) => nums[k])));
+      push(2, [f.length ? eq : `${x}`, f.length ? eq : `${x}`], !f.length ? ["Số 1 <b>không có thừa số nguyên tố</b>, nên đứng một mình.", "1 has <b>no prime factors</b>, so it stands alone."]
+        : !hit.length ? [`Chưa số nào hẹn ở ${L(f)}, nên ${x} <b>mở cụm mới</b>.`, `No number has met at ${L(f)} yet, so ${x} <b>opens a new group</b>.`]
+          : hit.length === 1 ? [`Gặp ${w[0]} qua điểm hẹn ${L(f.filter((p) => hit[0].primes.includes(p)))}, nên ${x} <b>vào cùng cụm</b>.`, `It meets ${w[0]} at ${L(f.filter((p) => hit[0].primes.includes(p)))}, so ${x} <b>joins that group</b>.`]
+            : [`${x} chạm tới ${hit.length} cụm: ${w.map((t) => `{${t}}`).join(" và ")}. Các cụm đó <b>nhập làm một</b>.`, `${x} touches ${hit.length} groups: ${w.map((t) => `{${t}}`).join(" and ")}. They <b>merge into one</b>.`], { hubs: true, groups: gs, at: i, upto: i, lines: [1, 2, 3] });
+    });
+    const fin = { hubs: true, groups: copy(), upto: n - 1, count: true };
+    push(2, ["Đếm số trong mỗi cụm", "Count each group"], ["Chỉ đếm các <b>số đã cho</b>, không đếm điểm hẹn. Dòng dưới cùng là các cụm và số lượng.", "Count only the <b>given numbers</b>, not the meeting points. The bottom line lists the groups with their sizes."], { ...fin, lines: [4] });
+    const end = { ...fin, best: big.nums };
+    push(3, [`Kết quả: ${answer}`, `Result: ${answer}`], [`Cụm đông nhất là <b>${L(big.nums.map((i) => nums[i]))}</b>.`, `The largest group is <b>${L(big.nums.map((i) => nums[i]))}</b>.`], { ...end, lines: [5] });
+    push(3, ["Chi phí", "Cost"], ["Phân tích mỗi số chỉ cần thử tới căn bậc hai: <b>O(n · √M)</b> với M là số lớn nhất. Bộ nhớ O(M).", "Factoring a number only tries divisors up to its square root: <b>O(n · √M)</b>, where M is the largest number. Memory O(M)."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khi quan hệ là “có chung thứ gì đó”, hãy biến <b>thứ chung ấy thành một điểm</b>. So từng cặp trở thành nối từng số.", "When the relation is “share something”, turn <b>that something into a point</b>. Comparing pairs becomes tying single items."], end);
+    return { answer, steps, nums, n, primes, own, arcs };
+  },
+
+  draw(st, g, { nums, n, primes, own, arcs }) {
+    const { W } = g, bw = Math.min(W, 700), u = Math.min(88, bw / n), X = (i) => W / 2 + (i - (n - 1) / 2) * u, nw = Math.min(46, u - 6), y = st.arcs ? 118 : 26, m = primes.length, v = Math.min(92, bw / Math.max(1, m)), PX = (k) => W / 2 + (k - (m - 1) / 2) * v, py = 146, col = ["g0", "g1", "g3", "g2", "g4"];
+    g.text("floor", 0, 246, "");
+    const mine = (i) => st.groups?.find((c) => c.nums.includes(i)), at = (p) => st.groups?.find((c) => c.primes.includes(p)), crowd = (st.groups || []).filter((c) => c.nums.length > 1).map((c) => c.nums[0]).sort((a, b) => a - b);
+    const tone = (c) => c && c.nums.length > 1 ? col[crowd.indexOf(c.nums[0]) % 5] : undefined;
+    if (st.arcs) arcs.forEach(([a, b]) => { const hot = st.hot?.[0] === a && st.hot?.[1] === b; g.line(`a${a}_${b}`, X(a), y - 18, X(b), y - 18, { c: hot ? "red" : "soft", w: hot ? 3 : 1.8, bend: (10 + (b - a) * Math.min(12, u * .24)) }); });
+    if (st.hubs) {
+      nums.forEach((x, i) => own[i].forEach((p) => {
+        const on = st.upto !== undefined && i <= st.upto, now = st.at === i;
+        if (on) g.line(`l${i}_${p}`, X(i), y + 18, PX(primes.indexOf(p)), py - 18, { c: now ? "red" : tone(mine(i)) || "soft", w: now ? 3 : 2, dim: st.best && !st.best.includes(i) && .3 });
+      }));
+      primes.forEach((p, k) => { const c = at(p), off = st.best && !(c && c.nums.includes(st.best[0])); g.box("p" + p, PX(k), py, 36, 36, { t: String(p), size: 16, bold: true, r: 18, c: tone(c) || (c ? "ink" : "line"), fill: tone(c) ? "tint" : "pane", dim: off && .35 }); });
+      g.text("pl", W / 2, py + 34, m ? ["Điểm hẹn: các số nguyên tố", "Meeting points: the primes"] : ["Không có thừa số nào", "No factors at all"], { size: 14 });
+    }
+    nums.forEach((x, i) => {
+      const c = tone(mine(i)), hot = st.hot?.includes(i), wait = st.hubs && (st.upto === undefined || i > st.upto), off = st.best && !st.best.includes(i);
+      g.box("n" + i, X(i), y, nw, 36, { t: String(x), size: String(x).length > 3 ? 13 : 18, bold: true, c: hot ? "red" : wait ? "line" : c || "ink", fill: hot || c ? "tint" : "pane", on: st.at === i || hot || !!st.best && !off, pop: st.at === i, r: 6, dim: off && .35 });
+    });
+    if (!st.count) return;
+    const wide = (c) => c.nums.reduce((s, i) => s + String(nums[i]).length * 9 + 7, 11), list = [...st.groups].sort((a, b) => b.nums.length - a.nums.length || a.nums[0] - b.nums[0]), sum = list.reduce((s, c) => s + wide(c) + 6, -6);
+    let x = W / 2 - sum / 2;
+    list.forEach((c) => {
+      const w = wide(c), win = st.best?.includes(c.nums[0]);
+      g.box("c" + c.nums[0], x + w / 2, 208, w, 26, { t: c.nums.map((i) => nums[i]).join(" "), size: 15, c: tone(c) || "line", fill: tone(c) ? "tint" : "pane", on: win, dim: st.best && !win && .45, r: 6 });
+      g.text("k" + c.nums[0], x + w / 2, 234, String(c.nums.length), { size: 17, bold: true, c: win ? "g2" : "ink" });
+      x += w + 6;
+    });
+  },
+};
+
+function split(x) {
+  const f = [];
+  for (let p = 2; p * p <= x; p++) while (x % p === 0) { f.push(p); x /= p; }
+  if (x > 1) f.push(x);
+  return f;
+}
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

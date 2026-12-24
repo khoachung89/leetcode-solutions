@@ -1,6 +1,6 @@
 # 1643. Kth Smallest Instructions
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-instructions/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-instructions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A walk from the top-left corner to a target cell uses only right moves (`H`) and down moves (`V`). Among all such move strings, sorted alphabetically, return the k-th one (1-based).

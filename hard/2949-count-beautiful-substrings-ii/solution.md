@@ -1,6 +1,6 @@
 # 2949. Count Beautiful Substrings II
 
-**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Number Theory, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-beautiful-substrings-ii/)
+**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Number Theory, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-beautiful-substrings-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

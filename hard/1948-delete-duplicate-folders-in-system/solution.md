@@ -1,6 +1,6 @@
 # 1948. Delete Duplicate Folders in System
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/delete-duplicate-folders-in-system/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Depth-First Search, Trie, Sorting, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/delete-duplicate-folders-in-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3920. Maximize Fixed Points After Deletions
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-fixed-points-after-deletions/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-fixed-points-after-deletions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Delete any elements of an array (the rest close up). A position is "fixed" when its value equals its index. Find the largest number of fixed positions you can end with.

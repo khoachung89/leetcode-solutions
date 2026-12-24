@@ -1,6 +1,6 @@
 # 4041. Minimum Operations to Form Subset Sum II
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subset-sum-ii/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subset-sum-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Same as problem 4040, but doublings and halvings may now be mixed in any order. Find the fewest operations so that a subset sums to `sum`, or `-1`.

@@ -1,6 +1,6 @@
 # 3260. Find the Largest Palindrome Divisible by K
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/find-the-largest-palindrome-divisible-by-k/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/find-the-largest-palindrome-divisible-by-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

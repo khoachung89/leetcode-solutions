@@ -1,6 +1,6 @@
 # 2603. Collect Coins in a Tree
 
-**Difficulty:** Hard · **Tags:** Array, Tree, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/collect-coins-in-a-tree/)
+**Difficulty:** Hard · **Tags:** Array, Tree, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/collect-coins-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

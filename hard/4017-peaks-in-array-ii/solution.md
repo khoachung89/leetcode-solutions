@@ -1,6 +1,6 @@
 # 4017. Peaks in Array II
 
-**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/peaks-in-array-ii/)
+**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/peaks-in-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Process point updates and range queries on an array; a query asks how many subarrays inside `[l, r]` (length at least 3) contain an index strictly inside them that is larger than both its neighbours.

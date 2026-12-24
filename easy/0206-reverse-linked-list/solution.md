@@ -1,6 +1,6 @@
 # 206. Reverse Linked List
 
-**Difficulty:** Easy · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/reverse-linked-list/)
+**Difficulty:** Easy · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/reverse-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

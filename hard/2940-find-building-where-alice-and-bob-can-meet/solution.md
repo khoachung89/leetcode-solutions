@@ -1,6 +1,6 @@
 # 2940. Find Building Where Alice and Bob Can Meet
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/find-building-where-alice-and-bob-can-meet/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

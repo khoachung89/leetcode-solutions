@@ -1,6 +1,6 @@
 # 3197. Find the Minimum Area to Cover All Ones II
 
-**Difficulty:** Hard · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-minimum-area-to-cover-all-ones-ii/)
+**Difficulty:** Hard · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-minimum-area-to-cover-all-ones-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

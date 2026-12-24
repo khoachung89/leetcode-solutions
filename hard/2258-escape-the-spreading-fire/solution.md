@@ -1,6 +1,6 @@
 # 2258. Escape the Spreading Fire
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/escape-the-spreading-fire/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/escape-the-spreading-fire/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

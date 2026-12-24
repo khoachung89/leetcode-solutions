@@ -1,6 +1,6 @@
 # 1388. Pizza With 3n Slices
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/pizza-with-3n-slices/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/pizza-with-3n-slices/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2719. Count of Integers
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-of-integers/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-of-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Given two huge numbers as strings and a range of allowed digit sums, count the integers between the two numbers (inclusive) whose digit sum falls in that range, modulo 10^9 + 7.

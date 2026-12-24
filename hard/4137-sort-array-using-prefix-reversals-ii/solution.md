@@ -1,6 +1,6 @@
 # 4137. Sort Array Using Prefix Reversals II
 
-**Difficulty:** Hard · **Tags:** Array, Graph, Breadth-First Search, Shortest Path, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/sort-array-using-prefix-reversals-ii/)
+**Difficulty:** Hard · **Tags:** Array, Graph, Breadth-First Search, Shortest Path, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/sort-array-using-prefix-reversals-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

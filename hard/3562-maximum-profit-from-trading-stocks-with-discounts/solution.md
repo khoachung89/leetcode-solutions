@@ -1,6 +1,6 @@
 # 3562. Maximum Profit from Trading Stocks with Discounts
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-profit-from-trading-stocks-with-discounts/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-profit-from-trading-stocks-with-discounts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

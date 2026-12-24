@@ -1,6 +1,6 @@
 # 1932. Merge BSTs to Create Single BST
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/merge-bsts-to-create-single-bst/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/merge-bsts-to-create-single-bst/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

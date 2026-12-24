@@ -1,6 +1,6 @@
 # 2251. Number of Flowers in Full Bloom
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Sorting, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/number-of-flowers-in-full-bloom/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Sorting, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/number-of-flowers-in-full-bloom/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

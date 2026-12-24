@@ -1,6 +1,6 @@
 # 3518. Smallest Palindromic Rearrangement II
 
-**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Combinatorics, Counting · [Problem on LeetCode](https://leetcode.com/problems/smallest-palindromic-rearrangement-ii/)
+**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Combinatorics, Counting · [Problem on LeetCode](https://leetcode.com/problems/smallest-palindromic-rearrangement-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

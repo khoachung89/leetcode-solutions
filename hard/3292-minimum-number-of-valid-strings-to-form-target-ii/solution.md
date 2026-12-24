@@ -1,6 +1,6 @@
 # 3292. Minimum Number of Valid Strings to Form Target II
 
-**Difficulty:** Hard · **Tags:** Array, String, Binary Search, Dynamic Programming, Greedy, Segment Tree, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/)
+**Difficulty:** Hard · **Tags:** Array, String, Binary Search, Dynamic Programming, Greedy, Segment Tree, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2585. Number of Ways to Earn Points
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem, Multiple Knapsack · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-earn-points/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Knapsack Problem, Multiple Knapsack · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-earn-points/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

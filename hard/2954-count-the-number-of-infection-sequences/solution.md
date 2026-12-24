@@ -1,6 +1,6 @@
 # 2954. Count the Number of Infection Sequences
 
-**Difficulty:** Hard · **Tags:** Array, Math, Combinatorics, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-infection-sequences/)
+**Difficulty:** Hard · **Tags:** Array, Math, Combinatorics, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-infection-sequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

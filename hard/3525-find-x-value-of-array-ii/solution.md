@@ -1,6 +1,6 @@
 # 3525. Find X Value of Array II
 
-**Difficulty:** Hard · **Tags:** Array, Math, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/find-x-value-of-array-ii/)
+**Difficulty:** Hard · **Tags:** Array, Math, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/find-x-value-of-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2935. Maximum Strong Pair XOR II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Trie, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-strong-pair-xor-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Trie, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-strong-pair-xor-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
