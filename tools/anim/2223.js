@@ -1,0 +1,40 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2223, Sum of Scores of Built Strings. The Z-function finds how far each suffix agrees with the start of the string, reusing what a previous match already compared. Viewers play, pause, step or scrub, switch language, change speed and try random strings. It reads like a Z-algorithm visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["azbazbzaz"] },
+    lc: { name: ["Năm chữ", "Five letters"], input: ["babab"] },
+    same: { name: ["Toàn chữ a", "All a"], input: ["aaaaaa"] },
+  },
+  random() { const p = "ab".repeat(2) + "c", m = 2 + Math.floor(Math.random() * 2), b = Array.from({ length: m }, () => p[Math.floor(Math.random() * 5)]).join(""); let s = b.repeat(4).slice(0, 6 + Math.floor(Math.random() * 4)).split(""); if (Math.random() < 0.7) s[2 + Math.floor(Math.random() * (s.length - 2))] = "abc"[Math.floor(Math.random() * 3)]; return [s.join("")]; },
+  code: [
+    ["tổng = n   (cả chuỗi khớp với chính nó)", "total = n   (the whole string matches itself)"],
+    ["với i từ 1 tới n − 1:", "for i from 1 to n − 1:"],
+    ["    i nằm trong đoạn đã khớp [trái, phải):", "    i is inside the known match [left, right):"],
+    ["        z[i] = min(phải − i, z[i − trái])", "        z[i] = min(right − i, z[i − left])"],
+    ["    còn giống thì so tiếp: z[i] += 1", "    while letters agree: z[i] += 1"],
+    ["    vươn xa hơn: đoạn = [i, i + z[i])", "    reaches further: segment = [i, i + z[i])"],
+    ["    tổng += z[i]", "    total += z[i]"],
+  ],
+
+  record([s]) {
+    const n = s.length, z = new Int32Array(n), small = n <= 10, log = []; let l = 0, r = 0, tot = n; for (let i = 1; i < n; i++) { const ol = l, or = r, o = tot; let free = 0; if (i < r) free = z[i] = Math.min(r - i, z[i - l]); let cmp = 0; while (i + z[i] < n && s[z[i]] === s[i + z[i]]) { z[i]++; cmp++; } const miss = i + z[i] < n; if (i + z[i] > r) { l = i; r = i + z[i]; } tot += z[i]; if (small) log.push({ i, z: z[i], free, cmp, miss, ol, or, l, r, o, tot, in: i < or }); }
+    if (n <= 400) { let q = 0; for (let i = 0; i < n; i++) { let k = 0; while (i + k < n && s[k] === s[i + k]) k++; q += k; } if (q !== tot) throw new Error("comparing every suffix by hand disagrees"); }
+    const steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), S = small ? { i: null, up: 0 } : {}, f = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), e = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, ","), le = (k) => `${k} ${k === 1 ? "letter" : "letters"}`;
+    push(0, ["Tổng điểm của mọi đuôi chuỗi", "The total score of all endings"], ["Chuỗi được dựng dần bằng cách thêm chữ <b>vào đầu</b>, nên các chuỗi dọc đường chính là các <b>phần đuôi</b>. Điểm của một đuôi: số chữ đầu của nó <b>trùng với đầu cả chuỗi</b>. Tính tổng.", "The string is built by adding letters <b>at the front</b>, so the strings along the way are its <b>endings</b>. An ending scores the number of its first letters that <b>match the start of the whole</b>. Add them up."], S);
+    push(1, ["So từng đuôi từ đầu?", "Compare each ending afresh?"], ["Chuỗi toàn chữ a dài 100\u00a0000 cần tới <b>5 tỉ phép so</b>. Trong đó gần hết là <b>so lại chỗ đã biết</b>.", "A string of 100,000 a's needs <b>5 billion comparisons</b>. Nearly all of them <b>repeat what is known</b>."], S);
+    push(2, ["Nhớ đoạn khớp vươn xa nhất", "Remember the match reaching furthest"], ["Nếu đoạn [trái, phải) đã khớp với đầu chuỗi thì bên trong nó <b>là bản sao của đầu chuỗi</b>. Điểm ở đó <b>chép lại được</b>, khỏi so.", "If [left, right) matched the start of the string, its inside <b>is a copy of the start</b>. Scores there <b>can be copied</b> without comparing."], { ...S, lines: [0, 1, 2, 3] });
+    if (small) log.forEach((x) => push(2, [`Đuôi bắt đầu ở vị trí ${x.i}`, `The ending at position ${x.i}`], [(x.in ? (x.free ? `Nằm trong đoạn đã khớp: <b>chép được ${x.free}</b> từ vị trí ${x.i - x.ol}. ` : `Nằm trong đoạn đã khớp: chép 0 từ vị trí ${x.i - x.ol}. `) : "Ngoài đoạn đã biết nên so từ đầu. ") + (x.cmp ? `So thêm được <b>${x.cmp} chữ</b>.` : x.miss ? "So thêm một chữ thì <b>khác ngay</b>." : "Đã tới <b>cuối chuỗi</b>."), (x.in ? (x.free ? `Inside the known match: <b>copy ${x.free}</b> from position ${x.i - x.ol}. ` : `Inside the known match: copy 0 from position ${x.i - x.ol}. `) : "Outside what is known, so compare from scratch. ") + (x.cmp ? `<b>${x.cmp} more ${x.cmp === 1 ? "letter agrees" : "letters agree"}</b>.` : x.miss ? "The next letter <b>differs at once</b>." : "This reaches <b>the end of the string</b>.")], { i: x.i, up: x.i, L: x.l, R: x.r, zi: x.z, free: x.free, src: x.in ? x.i - x.ol : null, tot: x.tot, calc: x.z ? [{ t: [`tổng: ${x.o} → ${x.tot}`, `total: ${x.o} → ${x.tot}`], c: "g2" }] : undefined, lines: [1, ...(x.in ? [2, 3] : []), ...(x.cmp ? [4] : []), ...(x.i + x.z > x.or && x.z ? [5] : []), 6] }));
+    else push(2, ["Đi hết chuỗi", "Go along the string"], ["Đầu phải của đoạn khớp <b>chỉ tiến, không lùi</b>, nên tổng số lần so không quá 2n.", "The right end of the match <b>only moves forward</b>, so there are at most about 2n comparisons."], { lines: [1, 2, 3, 4, 5, 6] });
+    const F = small ? { i: null, up: n, tot, end: true } : {}; push(3, [`Kết quả: ${f(tot)}`, `Result: ${e(tot)}`], small ? (n > 1 ? [`Cộng cả hàng z: <b>${[n, ...z.slice(1)].join(" + ")} = ${tot}</b>.`, `Add the z row: <b>${[n, ...z.slice(1)].join(" + ")} = ${tot}</b>.`] : ["Chỉ có một chữ, <b>điểm là 1</b>.", "A single letter <b>scores 1</b>."]) : [`Tổng điểm của <b>${f(n)} đuôi</b>.`, `The scores of <b>${e(n)} endings</b> added up.`], { ...F, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Đầu phải chỉ tiến nên tổng cộng <b>chừng 2n phép so</b>.", "The right end only advances: <b>about 2n comparisons</b> in total."], F);
+    push(3, ["Điều nên nhớ", "What to remember"], ["<b>Hàm Z</b>: chỗ nào đã biết giống đầu chuỗi thì <b>chép kết quả của đầu chuỗi</b>, chỉ so phần chưa thấy.", "The <b>Z-function</b>: where the text is known to equal the start, <b>copy the start's results</b> and compare only what is new."], F);
+    return { answer: tot, steps, s, n, z: small ? [n, ...z.slice(1)] : [], small };
+  },
+
+  draw(st, g, { s, n, z, small }) {
+    const { W } = g; if (!small) { g.text("big", W / 2, 60, [`chuỗi ${n} chữ`, `${n} letters`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const u = Math.min(66, (W - 8) / n), X = (i) => W / 2 + (i - (n - 1) / 2) * u, y = 34, k = st.i !== null ? st.zi : 0; if (st.i !== null && st.R > st.L) g.box("seg", (X(st.L) + X(st.R - 1)) / 2, y, (st.R - st.L) * u, 56, { c: "g3", fill: "none", r: 10, layer: 0 }); for (let i = 0; i < n; i++) { const a = st.i !== null && i < k, b = st.i !== null && i >= st.i && i < st.i + k, me = i === st.i; g.text("i" + i, X(i), y + 42, String(i), { size: 14, c: "soft" }); g.box("c" + i, X(i), y, u - 9, 40, { t: s[i], size: 19, bold: true, c: b ? "g1" : a ? "g0" : "line", fill: a || b ? "tint" : "pane", on: me, r: 6 }); }
+    const y2 = 122; for (let i = 0; i < n; i++) { const v = st.end || i <= st.up ? (i || st.up || st.end ? String(z[i]) : "") : "", me = i === st.i, sr = i === st.src; g.box("z" + i, X(i), y2, u - 9, 34, { t: v, size: 17, bold: true, c: v === "" ? "line" : me ? "g2" : sr ? "g3" : "g2", fill: v !== "" ? "tint" : "pane", on: me || sr, r: 6 }); } if (st.src !== null && st.src !== undefined && st.i !== st.src) g.line("cp", X(st.src), y2 + 20, X(st.i), y2 + 20, { bend: -Math.min(26, (st.i - st.src) * 9), arrow: true, c: "g3", w: 2.5 });
+    g.text("cap", W / 2, y2 + 60, st.i !== null ? ["tím: đoạn đã khớp; cam: phần trùng đầu", "purple: known match; orange: agrees"] : ["hàng dưới: điểm z của từng vị trí", "bottom row: the score z of each position"], { size: 14 }); g.text("tot", W / 2, y2 + 86, st.tot !== undefined ? [`tổng: ${st.tot}`, `total: ${st.tot}`] : "", { size: 18, bold: true, c: "g2" }); g.text("floor", 0, y2 + 104, "");
+  },
+};

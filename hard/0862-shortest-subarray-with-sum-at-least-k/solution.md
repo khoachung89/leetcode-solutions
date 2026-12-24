@@ -1,6 +1,6 @@
 # 862. Shortest Subarray with Sum at Least K
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
