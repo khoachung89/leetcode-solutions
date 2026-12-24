@@ -1,0 +1,53 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3845, Maximum Subarray XOR with Bounded Range. A sliding window keeps the starts whose spread stays within k, and a small binary trie with counters holds their prefix XORs so that the best partner is found bit by bit. Viewers play, pause, step or scrub, switch language, change speed and try random rows. It reads like a sliding window plus trie visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[5, 4, 5, 6, 1, 2], 2] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[5, 4, 5, 6], 2] },
+    zero: { name: ["Phải bằng nhau", "All must be equal"], input: [[7, 7, 3], 0] },
+  },
+  random() {
+    return [Array.from({ length: 5 + Math.floor(Math.random() * 3) }, () => Math.floor(Math.random() * 8)), 1 + Math.floor(Math.random() * 4)];
+  },
+  code: [
+    ["P[i+1] = P[i] ^ nums[i]     # XOR cộng dồn", "P[i+1] = P[i] ^ nums[i]     # running XOR"],
+    "for r in range(n):",
+    ["    chèn P[r] vào cây bit", "    insert P[r] into the bit tree"],
+    ["    while max - min > k của cửa sổ:", "    while max - min > k in the window:"],
+    ["        gỡ P[left] khỏi cây; left += 1", "        remove P[left] from the tree; left += 1"],
+    ["    đi xuống cây với P[r+1], ưu tiên bit ngược", "    walk down with P[r+1], preferring the opposite bit"],
+    ["    ans = max(ans, XOR tìm được)", "    ans = max(ans, the XOR found)"],
+  ],
+
+  record([nums, k]) {
+    const n = nums.length, steps = [], P = [0]; nums.forEach((x) => P.push(P.at(-1) ^ x)); const pic = n <= 8 && Math.max(...nums) < 8, B = pic ? 3 : 15, push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); }, bin = (x) => x.toString(2).padStart(B, "0");
+    const cnt = new Map(), upd = (x, d) => { for (let b = 0; b <= B; b++) { const key = b * 65536 + (x >> B - b); cnt.set(key, (cnt.get(key) || 0) + d); } }, find = (x) => { let v = 0; const way = [0]; for (let b = 1; b <= B; b++) { const w = x >> B - b & 1 ^ 1, a = v * 2 + w; v = cnt.get(b * 65536 + a) > 0 ? a : a ^ 1; way.push(v); } return { y: v, way }; };
+    const mx = [], mn = [], log = []; let left = 0, answer = -1, arg = null, whole = -1, wArg = null; nums.forEach((x, r) => { while (mx.length && nums[mx.at(-1)] <= x) mx.pop(); mx.push(r); while (mn.length && nums[mn.at(-1)] >= x) mn.pop(); mn.push(r); upd(P[r], 1); const old = left, hi0 = nums[mx[0]], lo0 = nums[mn[0]]; while (nums[mx[0]] - nums[mn[0]] > k) { upd(P[left++], -1); if (mx[0] < left) mx.shift(); if (mn[0] < left) mn.shift(); } const q = find(P[r + 1]), v = P[r + 1] ^ q.y; let l = r; while (P[l] !== q.y) l--; const best = v > answer; if (best) { answer = v; arg = [l, r]; } const wh = P[r + 1] ^ P[left]; if (wh > whole) { whole = wh; wArg = [left, r]; } if (pic) log.push({ r, x, old, left, hi0, lo0, hi: nums[mx[0]], lo: nums[mn[0]], q, v, l, best, answer, arg: [...arg], cnt: Object.fromEntries(cnt) }); });
+    if (n <= 200) { let c = -1; for (let a = 0; a < n; a++) { let X = 0, hi = -1, lo = 1e9; for (let b = a; b < n; b++) { X ^= nums[b]; hi = Math.max(hi, nums[b]); lo = Math.min(lo, nums[b]); if (hi - lo <= k) c = Math.max(c, X); } } if (c !== answer) throw new Error("the trie differs from testing every run"); } const S = ([a, b]) => `[${nums.slice(a, b + 1).slice(0, 10).join(", ")}${b - a > 9 ? ", …" : ""}]`, end = { run: arg };
+
+    push(0, ["XOR của một đoạn", "The XOR of a run"], [`Chọn một đoạn liền nhau có số lớn nhất trừ số nhỏ nhất <b>không quá ${k}</b>. Giá trị của đoạn là <b>XOR</b> của các số: bit nào có số lẻ lần 1 thì ra 1.`, `Choose a run whose largest minus smallest is <b>at most ${k}</b>. Its value is the <b>XOR</b> of its numbers: a bit is 1 when it occurs an odd number of times.`]);
+    push(0, ["Tìm XOR lớn nhất", "Find the largest XOR"], [`Tốt nhất ở đây là <b>${S(arg)}</b> với XOR bằng <b>${answer}</b>.`, `The best here is <b>${S(arg)}</b> with XOR <b>${answer}</b>.`], end);
+    push(1, ["Đoạn càng dài càng tốt?", "The longer the better?"], whole !== answer ? [`XOR không như tổng: thêm số có thể làm nó <b>nhỏ đi</b>. Chỉ xét đoạn dài nhất cho mỗi đầu phải thì được <b>${whole}</b> (đoạn ${S(wArg)}), kém ${answer}.`, `XOR is not like a sum: adding a number may <b>shrink</b> it. Taking only the longest run for each right end gives <b>${whole}</b> (run ${S(wArg)}), below ${answer}.`] : [`XOR không như tổng: thêm số có thể làm nó <b>nhỏ đi</b>. Ở đây chỉ xét đoạn dài nhất tình cờ vẫn ra ${whole}.`, `XOR is not like a sum: adding a number may <b>shrink</b> it. Here taking only the longest runs happens to give ${whole}.`], { run: wArg, bad: whole !== answer });
+    push(1, ["Thử mọi đoạn?", "Try every run?"], ["40.000 số có <b>800 triệu</b> đoạn, đoạn nào cũng phải tính lớn nhất, nhỏ nhất và XOR.", "40,000 numbers have <b>800 million</b> runs, each needing its largest, smallest and XOR."]);
+    push(2, ["Đoạn thành một cặp số", "A run becomes a pair"], ["Ghi XOR cộng dồn P từ đầu dãy. XOR của đoạn từ l đến r bằng <b>P[r+1] xor P[l]</b>. Vậy với mỗi r, cần tìm P[l] <b>khác P[r+1] nhiều nhất</b> ở các bit cao.", "Write the running XOR P from the start. The XOR of the run l to r is <b>P[r+1] xor P[l]</b>. So for each r we want the P[l] that <b>differs most from P[r+1]</b> in the high bits."], { P: true, lines: [0] });
+    push(2, ["Cửa sổ và cây bit", "A window and a bit tree"], [`Đầu trái được phép tạo thành một cửa sổ <b>chỉ trượt sang phải</b>. Cất các P[l] đó trong cây theo từng bit, mỗi nút đếm còn bao nhiêu số. Đi xuống thì luôn <b>chọn bit ngược</b> nếu còn.`, `The allowed starts form a window that <b>only slides right</b>. Keep those P[l] in a tree by bits, each node counting what is left. Walking down, always <b>take the opposite bit</b> if there is one.`], { P: true, tree: {}, lines: [2, 4, 5] });
+    for (const e of log) { const gone = e.left - e.old, from = P[e.r + 1]; push(2, [`r = ${e.r}, số ${e.x}: cập nhật cửa sổ`, `r = ${e.r}, number ${e.x}: update the window`], [`Chèn P[${e.r}] = ${P[e.r]}. ${gone ? `Chênh lệch ${e.hi0} − ${e.lo0} vượt ${k}, nên gỡ ${gone} đầu trái; còn ${e.left}–${e.r}.` : `Chênh lệch ${e.hi} − ${e.lo} không quá ${k}, giữ nguyên các đầu trái ${e.left}–${e.r}.`}`, `Insert P[${e.r}] = ${P[e.r]}. ${gone ? `The spread ${e.hi0} − ${e.lo0} exceeds ${k}, so remove ${gone} start${gone === 1 ? "" : "s"}; ${e.left}–${e.r} remain.` : `The spread ${e.hi} − ${e.lo} is within ${k}, so starts ${e.left}–${e.r} all stay.`}`], { P: true, tree: e.cnt, win: [e.left, e.r], lines: gone ? [2, 3, 4] : [1, 2, 3] });
+      push(2, [`Tìm bạn cho ${from} (${bin(from)})`, `Find a partner for ${from} (${bin(from)})`], [`Muốn bit ngược là ${bin(from ^ 2 ** B - 1)}, đi theo nhánh còn số thì tới <b>${e.q.y}</b> (${bin(e.q.y)}). ${from} xor ${e.q.y} = <b>${e.v}</b>${e.best ? ", kỷ lục mới." : `, không hơn ${e.answer}.`}`, `The opposite bits are ${bin(from ^ 2 ** B - 1)}; following branches that still hold numbers we reach <b>${e.q.y}</b> (${bin(e.q.y)}). ${from} xor ${e.q.y} = <b>${e.v}</b>${e.best ? ", a new best." : `, not above ${e.answer}.`}`], { P: true, tree: e.cnt, win: [e.left, e.r], way: e.q.way, pair: [e.l, e.r + 1], calc: [{ c: "g2", t: [`Tốt nhất: <strong>${e.answer}</strong>`, `Best: <strong>${e.answer}</strong>`] }], lines: [5, 6] }); }
+    push(3, [`Đáp án: ${answer}`, `Answer: ${answer}`], [`Đoạn ${S(arg)} cho XOR lớn nhất, <b>${answer}</b>.`, `The run ${S(arg)} gives the largest XOR, <b>${answer}</b>.`], { ...end, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi P vào cây một lần, ra một lần, tìm một lần, mỗi lượt 15 bit: <b>O(15 · n)</b>. Bộ nhớ O(15 · n).", "Each P enters the tree once, leaves once and is searched once, 15 bits each: <b>O(15 · n)</b>. Memory is O(15 · n)."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["XOR của đoạn thành XOR của <b>hai số cộng dồn</b>. Cần cặp có XOR lớn nhất thì dùng <b>cây bit</b>; thêm bộ đếm là gỡ ra được, ghép vừa với cửa sổ trượt.", "The XOR of a run is the XOR of <b>two running values</b>. For the largest XOR pair use a <b>bit tree</b>; with counters it also allows removal, which suits a sliding window."], end);
+    return { nums, k, n, P: P.slice(0, 10), pic, answer, steps };
+  },
+
+  draw(st, g, { nums, k, n, P, pic }) {
+    const { W } = g, side = W >= 640; if (!pic) { g.text("big", W / 2, 60, [`dãy ${n} số, k = ${k}`, `a row of ${n} numbers, k = ${k}`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const a = Math.min(side ? 62 : 44, (W - 34) / (n + 1)), x0 = W / 2 - (n + 1) * a / 2 + 12, X = (i) => x0 + (i + 1) * a, Q = (i) => x0 + (i + .5) * a, small = { size: side ? 14 : 12.5, c: "soft" }, box = st.run || (st.win ? st.win : null);
+    if (box) g.box("rn", (X(box[0]) + X(box[1])) / 2, 32, (box[1] - box[0] + 1) * a - 2, 44, { c: st.bad ? "red" : st.run ? "g2" : "g1", fill: "tint", r: 9, layer: 0, dash: !st.run });
+    nums.forEach((v, i) => { const inn = box && i >= box[0] && i <= box[1], late = st.win && i > st.win[1]; g.box("n" + i, X(i), 32, a - 9, 32, { t: v, size: 17, bold: true, r: 7, c: inn && st.run ? st.bad ? "red" : "g2" : "g0", fill: "pane", dim: (late || st.run && !inn) && .5 }); });
+    if (st.P) { g.text("lp", x0 - 3, 82, "P", { a: "end", size: 14, bold: true, c: "g3" }); P.forEach((v, i) => { const ok = st.win && i >= st.win[0] && i <= st.win[1], tip = st.pair?.[1] === i, mate = st.pair?.[0] === i; g.box("p" + i, Q(i), 82, a - 9, 28, { t: v, size: 16, bold: true, r: 6, c: tip ? "g1" : mate ? "g2" : "g3", fill: tip || mate ? "solid" : ok ? "tint" : "pane", dim: st.win && !ok && !tip && .5 }); }); }
+    else g.text("cap", W / 2, 82, [`chênh lệch không quá ${k}`, `spread at most ${k}`], small);
+    if (st.tree) {
+      const tw = Math.min(W - 6, side ? 460 : 330), y0 = 128, dy = 38, TX = (b, v) => W / 2 + ((v + .5) / 2 ** b - .5) * tw; for (let b = 3; b >= 0; b--) for (let v = 0; v < 2 ** b; v++) { const c = st.tree[b * 65536 + v] || 0, on = st.way && st.way[b] === v, x = TX(b, v), y = y0 + b * dy; if (b) { g.line(`e${b}-${v}`, TX(b - 1, v >> 1), y - dy + 12, x, y - 12, { c: on ? "g2" : c ? "g3" : "line", w: on ? 4 : c ? 2.5 : 1.2, layer: 0 }); } g.box(`t${b}-${v}`, x, y, 26, 24, { t: c || "", size: 14, bold: true, r: 8, c: on ? "g2" : c ? "g3" : "line", fill: on ? "solid" : c ? "tint" : "pane" }); if (b === 3) { g.text("lf" + v, x, y + 22, v, { size: 14, bold: on, c: on ? "g2" : c ? "ink" : "soft" }); g.text("lb" + v, x, y + 37, v.toString(2).padStart(3, "0"), { size: 11, c: "soft" }); } }
+    }
+    g.text("floor", 0, 288, "");
+  },
+};
