@@ -1,0 +1,52 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3878, Count Good Subarrays. A subarray is good when one element, its owner, contains every bit of the others, so each element counts the stretch it can own between the nearest elements holding a bit it lacks. Viewers play, pause, step or scrub, switch language, change speed and try random rows. It reads like a contribution counting visualizer on a bit grid.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[2, 6, 4, 6, 1, 7, 3]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[4, 2, 3]] },
+    same: { name: ["Toàn số giống nhau", "All equal"], input: [[5, 5, 5, 5]] },
+  },
+  random() {
+    const m = Math.random() < .5 ? 7 : 15;
+    return [Array.from({ length: 5 + Math.floor(Math.random() * 4) }, () => { const a = Math.floor(Math.random() * (m + 1)); return Math.random() < .4 ? a | Math.floor(Math.random() * (m + 1)) : a; })];
+  },
+  code: [
+    ["for i, v in enumerate(nums):      # trái sang phải", "for i, v in enumerate(nums):      # left to right"],
+    ["    L[i] = max(chỗ gần nhất có bit mà v thiếu,", "    L[i] = max(nearest place with a bit v lacks,"],
+    ["               chỗ gần nhất cũng bằng v)", "               nearest place equal to v)"],
+    ["for i from n-1 down to 0:         # phải sang trái", "for i from n-1 down to 0:         # right to left"],
+    ["    R = min(chỗ gần nhất có bit mà v thiếu)", "    R = min(nearest place with a bit v lacks)"],
+    "    total += (i - L[i]) * (R - i)",
+    "return total",
+  ],
+
+  record([nums]) {
+    const n = nums.length, steps = [], B = Math.max(1, 32 - Math.clz32(Math.max(...nums))), pic = n <= 10 && B <= 5, push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); }, has = (v, k) => v >> k & 1;
+    const L = [], L0 = [], R = [], lb = Array(31).fill(-1), same = new Map(), nb = Array(31).fill(n), whoL = [], whoR = []; nums.forEach((v, i) => { let b = -1; for (let k = 0; k < 31; k++) if (!has(v, k)) b = Math.max(b, lb[k]); L0[i] = b; whoL[i] = same.has(v) && same.get(v) > b ? "same" : "bit"; L[i] = Math.max(b, same.get(v) ?? -1); same.set(v, i); for (let k = 0; k < 31; k++) if (has(v, k)) lb[k] = i; }); for (let i = n - 1; i >= 0; i--) { let r = n; for (let k = 0; k < 31; k++) if (!has(nums[i], k)) r = Math.min(r, nb[k]); R[i] = r; for (let k = 0; k < 31; k++) if (has(nums[i], k)) nb[k] = i; }
+    let answer = 0, twice = 0; nums.forEach((_, i) => { answer += (i - L[i]) * (R[i] - i); twice += (i - L0[i]) * (R[i] - i); }); let ex = null, no = null; if (n <= 300) { let c = 0; for (let a = 0; a < n; a++) { let o = 0; const s = new Set(); for (let b = a; b < n; b++) { o |= nums[b]; s.add(nums[b]); if (s.has(o)) { c++; if (!ex || b - a > ex[1] - ex[0]) ex = [a, b, o]; } else if (!no) no = [a, b, o]; } } if (c !== answer) throw new Error("the owner count differs from testing every subarray"); }
+    const S = (a, b) => `[${nums.slice(a, b + 1).slice(0, 12).join(", ")}${b - a > 11 ? ", …" : ""}]`, bits = (v) => Array.from({ length: B }, (_, k) => B - 1 - k).filter((k) => !has(v, k)).map((k) => 1 << k), dup = nums.findIndex((_, i) => L[i] !== L0[i]);
+
+    push(0, ["OR của đoạn nằm trong đoạn", "The OR sits inside the piece"], ["<b>OR</b> gộp mọi bit của các số lại. Một đoạn liền nhau là <b>tốt</b> khi OR của cả đoạn bằng đúng <b>một số có trong đoạn</b>.", "<b>OR</b> gathers all the bits of the numbers. A run of neighbours is <b>good</b> when the OR of the run equals <b>a number inside it</b>."]);
+    push(0, ["Đếm các đoạn tốt", "Count the good runs"], [`${ex ? `${S(ex[0], ex[1])} có OR là ${ex[2]}: tốt. ` : ""}${no ? `${S(no[0], no[1])} có OR là ${no[2]}, không có trong đoạn: không tốt. ` : ""}Tất cả có <b>${answer}</b> đoạn tốt.`, `${ex ? `${S(ex[0], ex[1])} has OR ${ex[2]}: good. ` : ""}${no ? `${S(no[0], no[1])} has OR ${no[2]}, which is not in it: not good. ` : ""}In all <b>${answer}</b> run${answer === 1 ? " is" : "s are"} good.`], ex ? { range: [ex[0], ex[1]], own: nums.indexOf(ex[2], ex[0]) } : {});
+    push(1, ["Đếm theo từng số bao trùm?", "Count by each covering number?"], twice !== answer ? [`Mỗi đoạn tốt có một số <b>chứa hết bit</b> của các số khác. Nhưng nếu số đó xuất hiện hai lần trong đoạn thì đoạn bị <b>đếm hai lần</b>: ra ${twice} thay vì <b>${answer}</b>.`, `Each good run has a number <b>holding all the bits</b> of the others. But if that number appears twice in the run, the run is <b>counted twice</b>: ${twice} instead of <b>${answer}</b>.`] : [`Mỗi đoạn tốt có một số <b>chứa hết bit</b> của các số khác. Ở đây đếm vậy là đúng, nhưng nếu số đó xuất hiện hai lần thì đoạn sẽ bị <b>đếm hai lần</b>.`, `Each good run has a number <b>holding all the bits</b> of the others. Here that count is right, but if the number appears twice, the run is <b>counted twice</b>.`], dup >= 0 && pic ? { range: [L0[dup] + 1, R[dup] - 1], twins: nums.map((v, i) => i).filter((i) => nums[i] === nums[dup] && i > L0[dup] && i < R[dup]), bad: twice !== answer } : {});
+    push(1, ["Thử mọi đoạn?", "Try every run?"], ["100.000 số có <b>5 tỉ</b> đoạn liền nhau, chưa kể việc tính OR.", "100,000 numbers have <b>5 billion</b> runs, before even computing an OR."]);
+    push(2, ["Mỗi đoạn tốt có một chủ", "Each good run has one owner"], ["Chủ là số chứa hết bit của cả đoạn. Nếu có nhiều số như vậy thì chọn số <b>đứng bên trái nhất</b>. Thế là mỗi đoạn tốt thuộc về <b>đúng một</b> số.", "The owner is the number holding every bit of the run. If several do, choose the <b>leftmost</b>. Now each good run belongs to <b>exactly one</b> number."], { lines: [0, 3] });
+    push(2, ["Số nào chặn được chủ?", "What stops an owner?"], ["Đi sang hai bên cho tới khi gặp số có <b>bit mà chủ thiếu</b>. Bên trái còn dừng khi gặp <b>số bằng chủ</b>, vì khi đó số kia mới là chủ. Nhớ chỗ gần nhất của từng bit thì tìm chỗ chặn rất nhanh.", "Walk outwards until a number has <b>a bit the owner lacks</b>. On the left also stop at <b>an equal number</b>, since that one would be the owner. Remembering the latest place of each bit finds the stops quickly."], { lines: [1, 2, 4] });
+    if (pic) { let tot = 0; nums.forEach((v, i) => { const l = i - L[i], r = R[i] - i, m = bits(v); tot += l * r; push(2, [`Chủ là ${v} ở chỗ ${i}: ${l} × ${r} = ${l * r}`, `Owner ${v} at place ${i}: ${l} × ${r} = ${l * r}`], [`${m.length ? `${v} thiếu bit ${m.join(", ")}. ` : `${v} có đủ mọi bit. `}${L[i] < 0 ? "Trái không bị chặn" : whoL[i] === "same" ? `Trái dừng trước số ${v} ở chỗ ${L[i]}` : `Trái dừng trước ${nums[L[i]]}`}, ${R[i] === n ? "phải không bị chặn" : `phải dừng trước ${nums[R[i]]}`}. Có ${l} chỗ bắt đầu, ${r} chỗ kết thúc.`, `${m.length ? `${v} lacks bit${m.length === 1 ? "" : "s"} ${m.join(", ")}. ` : `${v} has every bit. `}${L[i] < 0 ? "Nothing stops it on the left" : whoL[i] === "same" ? `The left stops before the ${v} at place ${L[i]}` : `The left stops before ${nums[L[i]]}`}, ${R[i] === n ? "nothing on the right" : `the right before ${nums[R[i]]}`}. That is ${l} start${l === 1 ? "" : "s"} and ${r} end${r === 1 ? "" : "s"}.`], { own: i, range: [L[i] + 1, R[i] - 1], stop: [L[i], R[i]], lack: true, calc: [{ c: "g2", t: [`Tổng: <strong>${tot}</strong>`, `Total: <strong>${tot}</strong>`] }], lines: [1, 2, 4, 5] }); }); }
+    push(3, [`Đáp án: ${answer}`, `Answer: ${answer}`], [`Cộng phần của mọi chủ được <b>${answer}</b> đoạn tốt.`, `Adding every owner's share gives <b>${answer}</b> good run${answer === 1 ? "" : "s"}.`], { cnt: true, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi số xem 31 bit, hai lượt: <b>O(31 · n)</b>. Bộ nhớ O(n).", "Each number checks 31 bits, twice: <b>O(31 · n)</b>. Memory is O(n)."], { cnt: true });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Đếm đoạn thì hỏi <b>“ai chịu trách nhiệm cho đoạn này?”</b>, rồi đếm theo từng chủ. Nhớ quy ước khi bằng nhau để <b>không đếm trùng</b>.", "To count runs, ask <b>“who is responsible for this run?”</b> and count per owner. Settle ties so that <b>nothing is counted twice</b>."], { cnt: true });
+    return { nums, n, B, L, R, pic, answer, steps };
+  },
+
+  draw(st, g, { nums, n, B, L, R, pic }) {
+    const { W } = g, side = W >= 640; if (!pic) { g.text("big", W / 2, 60, [`dãy ${n} số`, `a row of ${n} numbers`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const lab = side ? 70 : 34, a = Math.min(side ? 64 : 46, (W - lab - 4) / n), x0 = W / 2 - (lab + n * a) / 2 + lab, X = (i) => x0 + (i + .5) * a, C = a - 8, y0 = 72, h = 30, Y = (k) => y0 + (B - 1 - k) * h, bottom = y0 + (B - 1) * h, small = { size: side ? 14 : 12.5, c: "soft" };
+    if (st.range && st.range[1] >= st.range[0]) g.box("rng", (X(st.range[0]) + X(st.range[1])) / 2, (8 + bottom + 18) / 2, (st.range[1] - st.range[0] + 1) * a - 1, bottom + 10, { c: st.bad ? "red" : "g2", fill: "tint", r: 9, layer: 0 });
+    nums.forEach((v, i) => { const own = st.own === i || st.twins?.includes(i), stop = st.stop?.includes(i), out = st.range && (i < st.range[0] || i > st.range[1]); g.box("n" + i, X(i), 30, C, 32, { t: v, size: Math.min(18, C * 1.5 / String(v).length), bold: true, r: 7, c: own ? st.bad ? "red" : "g2" : stop ? "red" : "g0", fill: own || stop ? "solid" : "pane", dim: out && !stop && .5 });
+      for (let k = 0; k < B; k++) { const on = nums[i] >> k & 1, need = st.lack && st.own !== undefined && !(nums[st.own] >> k & 1), hit = stop && need && on; g.box(`c${i}-${k}`, X(i), Y(k), C, h - 7, { t: on, size: 14, bold: !!on, r: 5, c: hit ? "red" : on ? "g0" : "line", fill: hit ? "solid" : on ? "tint" : "pane", dim: out && !hit && .5 }); } });
+    for (let k = 0; k < B; k++) { const need = st.lack && st.own !== undefined && !(nums[st.own] >> k & 1); g.text("b" + k, x0 - 6, Y(k), side ? ["bit " + (1 << k), "bit " + (1 << k)] : 1 << k, { a: "end", size: side ? 14 : 13, bold: need, c: need ? "red" : "soft" }); }
+    const y = bottom + 36; if (st.cnt) { nums.forEach((_, i) => g.box("s" + i, X(i), y + 6, C, 28, { t: (i - L[i]) * (R[i] - i), size: 16, bold: true, r: 6, c: "g2", fill: "tint" })); g.text("cap", W / 2, y + 32, ["số đoạn mỗi số làm chủ", "runs owned by each number"], small); }
+    else g.text("cap", W / 2, y + 2, st.lack ? ["đỏ: bit mà chủ thiếu, và số chặn", "red: bits the owner lacks, and who stops it"] : ["mỗi cột: các bit của số ở trên", "each column: the bits of the number above"], small);
+    g.text("floor", 0, y + 44, "");
+  },
+};
