@@ -65,7 +65,7 @@ flowchart TD
 | 114 | [Flatten Binary Tree to Linked List](#p0114) | Trung bình | Morris-style rewiring: splice the left subtree in before the right one |
 | 116 | [Populating Next Right Pointers in Each Node](#p0116) | Trung bình | Level walk over next pointers already set, O(1) space |
 | 117 | [Populating Next Right Pointers in Each Node II](#p0117) | Trung bình | Level walk over next pointers, building the next level behind a dummy head |
-| 124 | [Binary Tree Maximum Path Sum](#p0124) | Khó | Post-order DFS: best downward gain per node, answer bends at some node |
+| 124 | [Binary Tree Maximum Path Sum](#p0124) · [▶ Hoạt hình](../../hard/0124-binary-tree-maximum-path-sum/animation.html) | Khó | Post-order DFS: best downward gain per node, answer bends at some node |
 | 129 | [Sum Root to Leaf Numbers](#p0129) | Trung bình | DFS carrying the number built so far (value * 10 + digit) |
 | 144 | [Binary Tree Preorder Traversal](#p0144) | Dễ | Iterative DFS with an explicit stack (push right, then left) |
 | 145 | [Binary Tree Postorder Traversal](#p0145) | Dễ | Iterative DFS with a stack and a last-visited pointer |
@@ -2052,7 +2052,7 @@ flowchart TD
 
 ## <a id="p0124"></a>124. Binary Tree Maximum Path Sum
 
-**Độ khó:** Khó · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-maximum-path-sum/) · [Lời giải 4 ngôn ngữ](../../hard/0124-binary-tree-maximum-path-sum/)
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-maximum-path-sum/) · [Lời giải 4 ngôn ngữ](../../hard/0124-binary-tree-maximum-path-sum/) · **[▶ Xem hoạt hình](../../hard/0124-binary-tree-maximum-path-sum/animation.html)**
 
 ### Bài toán hỏi gì
 

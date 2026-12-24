@@ -39,34 +39,34 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 126 | [Word Ladder II](#p0126) | Khó | Level BFS recording parents, then backtrack from the end word |
-| 127 | [Word Ladder](#p0127) | Khó | Bidirectional BFS over one-letter changes |
+| 126 | [Word Ladder II](#p0126) · [▶ Hoạt hình](../../hard/0126-word-ladder-ii/animation.html) | Khó | Level BFS recording parents, then backtrack from the end word |
+| 127 | [Word Ladder](#p0127) · [▶ Hoạt hình](../../hard/0127-word-ladder/animation.html) | Khó | Bidirectional BFS over one-letter changes |
 | 130 | [Surrounded Regions](#p0130) | Trung bình | Flood fill from the border, then flip what was not reached |
 | 133 | [Clone Graph](#p0133) | Trung bình | BFS with an original-to-copy hash map |
 | 200 | [Number of Islands](#p0200) | Trung bình | Flood fill (iterative DFS) that sinks each island when first found |
 | 207 | [Course Schedule](#p0207) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
 | 210 | [Course Schedule II](#p0210) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
 | 310 | [Minimum Height Trees](#p0310) | Trung bình | Trim leaves layer by layer (topological peeling) to reach the centre |
-| 329 | [Longest Increasing Path in a Matrix](#p0329) | Khó | Topological sort by layers on the cell DAG |
-| 332 | [Reconstruct Itinerary](#p0332) | Khó | Hierholzer's Eulerian path with sorted adjacency |
+| 329 | [Longest Increasing Path in a Matrix](#p0329) · [▶ Hoạt hình](../../hard/0329-longest-increasing-path-in-a-matrix/animation.html) | Khó | Topological sort by layers on the cell DAG |
+| 332 | [Reconstruct Itinerary](#p0332) · [▶ Hoạt hình](../../hard/0332-reconstruct-itinerary/animation.html) | Khó | Hierholzer's Eulerian path with sorted adjacency |
 | 399 | [Evaluate Division](#p0399) | Trung bình | Weighted union-find (ratio to root) |
-| 407 | [Trapping Rain Water II](#p0407) | Khó | Min-heap flood fill from the border inward |
+| 407 | [Trapping Rain Water II](#p0407) · [▶ Hoạt hình](../../hard/0407-trapping-rain-water-ii/animation.html) | Khó | Min-heap flood fill from the border inward |
 | 417 | [Pacific Atlantic Water Flow](#p0417) | Trung bình | Reverse DFS uphill from each ocean, then intersect |
 | 433 | [Minimum Genetic Mutation](#p0433) | Trung bình | Level-by-level BFS over one-letter changes |
 | 463 | [Island Perimeter](#p0463) | Dễ | Count land cells and shared edges |
-| 488 | [Zuma Game](#p0488) | Khó | BFS over board states with pruned insertions |
+| 488 | [Zuma Game](#p0488) · [▶ Hoạt hình](../../hard/0488-zuma-game/animation.html) | Khó | BFS over board states with pruned insertions |
 | 542 | [01 Matrix](#p0542) | Trung bình | Multi-source BFS starting from every 0 |
 | 547 | [Number of Provinces](#p0547) | Trung bình | Union-Find; count successful unions |
-| 675 | [Cut Off Trees for Golf Event](#p0675) | Khó | Sort trees by height, then BFS for the shortest walk between consecutive targets |
+| 675 | [Cut Off Trees for Golf Event](#p0675) · [▶ Hoạt hình](../../hard/0675-cut-off-trees-for-golf-event/animation.html) | Khó | Sort trees by height, then BFS for the shortest walk between consecutive targets |
 | 684 | [Redundant Connection](#p0684) | Trung bình | Union-Find: the first edge joining two already connected nodes |
-| 685 | [Redundant Connection II](#p0685) | Khó | Two-parent candidates plus union-find cycle check |
+| 685 | [Redundant Connection II](#p0685) · [▶ Hoạt hình](../../hard/0685-redundant-connection-ii/animation.html) | Khó | Two-parent candidates plus union-find cycle check |
 | 690 | [Employee Importance](#p0690) | Trung bình | Hash map by id + DFS over subordinates |
 | 695 | [Max Area of Island](#p0695) | Trung bình | Flood fill with an explicit stack |
 | 721 | [Accounts Merge](#p0721) | Trung bình | Union-find over emails |
 | 743 | [Network Delay Time](#p0743) | Trung bình | Dijkstra's shortest paths (dense version) |
-| 749 | [Contain Virus](#p0749) | Khó | Repeated flood fill simulation |
+| 749 | [Contain Virus](#p0749) · [▶ Hoạt hình](../../hard/0749-contain-virus/animation.html) | Khó | Repeated flood fill simulation |
 | 752 | [Open the Lock](#p0752) | Trung bình | Breadth-first search over lock states |
-| 753 | [Cracking the Safe](#p0753) | Khó | Euler circuit on the de Bruijn graph (Hierholzer) |
+| 753 | [Cracking the Safe](#p0753) · [▶ Hoạt hình](../../hard/0753-cracking-the-safe/animation.html) | Khó | Euler circuit on the de Bruijn graph (Hierholzer) |
 | 773 | [Sliding Puzzle](#p0773) | Khó | BFS over board states |
 | 778 | [Swim in Rising Water](#p0778) | Khó | Union-find, flooding cells in order of elevation |
 | 785 | [Is Graph Bipartite?](#p0785) | Trung bình | BFS two-colouring |
@@ -274,7 +274,7 @@ flowchart TD
 
 ## <a id="p0126"></a>126. Word Ladder II
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Backtracking, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/word-ladder-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0126-word-ladder-ii/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Backtracking, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/word-ladder-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0126-word-ladder-ii/) · **[▶ Xem hoạt hình](../../hard/0126-word-ladder-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -365,7 +365,7 @@ flowchart TD
 
 ## <a id="p0127"></a>127. Word Ladder
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/word-ladder/) · [Lời giải 4 ngôn ngữ](../../hard/0127-word-ladder/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/word-ladder/) · [Lời giải 4 ngôn ngữ](../../hard/0127-word-ladder/) · **[▶ Xem hoạt hình](../../hard/0127-word-ladder/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -992,7 +992,7 @@ flowchart TD
 
 ## <a id="p0329"></a>329. Longest Increasing Path in a Matrix
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../hard/0329-longest-increasing-path-in-a-matrix/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../hard/0329-longest-increasing-path-in-a-matrix/) · **[▶ Xem hoạt hình](../../hard/0329-longest-increasing-path-in-a-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1076,7 +1076,7 @@ flowchart TD
 
 ## <a id="p0332"></a>332. Reconstruct Itinerary
 
-**Độ khó:** Khó · **Tag:** Array, String, Depth-First Search, Graph Theory, Sorting, Heap (Priority Queue), Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/reconstruct-itinerary/) · [Lời giải 4 ngôn ngữ](../../hard/0332-reconstruct-itinerary/)
+**Độ khó:** Khó · **Tag:** Array, String, Depth-First Search, Graph Theory, Sorting, Heap (Priority Queue), Eulerian Circuit, Eulerian Path, Semi-Eulerian Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/reconstruct-itinerary/) · [Lời giải 4 ngôn ngữ](../../hard/0332-reconstruct-itinerary/) · **[▶ Xem hoạt hình](../../hard/0332-reconstruct-itinerary/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1244,7 +1244,7 @@ flowchart TD
 
 ## <a id="p0407"></a>407. Trapping Rain Water II
 
-**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/trapping-rain-water-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0407-trapping-rain-water-ii/)
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/trapping-rain-water-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0407-trapping-rain-water-ii/) · **[▶ Xem hoạt hình](../../hard/0407-trapping-rain-water-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1582,7 +1582,7 @@ Kiểm tra bằng mắt: hình chữ nhật 1 × 4 có chu vi `2 × (1 + 4) = 10
 
 ## <a id="p0488"></a>488. Zuma Game
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Stack, Breadth-First Search, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/zuma-game/) · [Lời giải 4 ngôn ngữ](../../hard/0488-zuma-game/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Stack, Breadth-First Search, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/zuma-game/) · [Lời giải 4 ngôn ngữ](../../hard/0488-zuma-game/) · **[▶ Xem hoạt hình](../../hard/0488-zuma-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1835,7 +1835,7 @@ flowchart TD
 
 ## <a id="p0675"></a>675. Cut Off Trees for Golf Event
 
-**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/cut-off-trees-for-golf-event/) · [Lời giải 4 ngôn ngữ](../../hard/0675-cut-off-trees-for-golf-event/)
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/cut-off-trees-for-golf-event/) · [Lời giải 4 ngôn ngữ](../../hard/0675-cut-off-trees-for-golf-event/) · **[▶ Xem hoạt hình](../../hard/0675-cut-off-trees-for-golf-event/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2006,7 +2006,7 @@ flowchart LR
 
 ## <a id="p0685"></a>685. Redundant Connection II
 
-**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/redundant-connection-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0685-redundant-connection-ii/)
+**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/redundant-connection-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0685-redundant-connection-ii/) · **[▶ Xem hoạt hình](../../hard/0685-redundant-connection-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2445,7 +2445,7 @@ flowchart TD
 
 ## <a id="p0749"></a>749. Contain Virus
 
-**Độ khó:** Khó · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/contain-virus/) · [Lời giải 4 ngôn ngữ](../../hard/0749-contain-virus/)
+**Độ khó:** Khó · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/contain-virus/) · [Lời giải 4 ngôn ngữ](../../hard/0749-contain-virus/) · **[▶ Xem hoạt hình](../../hard/0749-contain-virus/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2622,7 +2622,7 @@ Ví dụ đích `0009` với tổ hợp cấm `8888`: `0009` là hàng xóm tr�
 
 ## <a id="p0753"></a>753. Cracking the Safe
 
-**Độ khó:** Khó · **Tag:** String, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Eulerian Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/cracking-the-safe/) · [Lời giải 4 ngôn ngữ](../../hard/0753-cracking-the-safe/)
+**Độ khó:** Khó · **Tag:** String, Depth-First Search, Graph Theory, Eulerian Circuit, Eulerian Path, Eulerian Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/cracking-the-safe/) · [Lời giải 4 ngôn ngữ](../../hard/0753-cracking-the-safe/) · **[▶ Xem hoạt hình](../../hard/0753-cracking-the-safe/animation.html)**
 
 ### Bài toán hỏi gì
 

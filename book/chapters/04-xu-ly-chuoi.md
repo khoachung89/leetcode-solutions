@@ -46,17 +46,17 @@ flowchart TD
 | 38 | [Count and Say](#p0038) | Trung bình | Iterative run-length encoding of the previous term |
 | 43 | [Multiply Strings](#p0043) | Trung bình | Grade-school multiplication into an array of m + n digit positions |
 | 58 | [Length of Last Word](#p0058) | Dễ | Scan from the end: skip trailing spaces, then count letters |
-| 65 | [Valid Number](#p0065) | Khó | Single scan with flags for digit, dot and exponent |
+| 65 | [Valid Number](#p0065) · [▶ Hoạt hình](../../hard/0065-valid-number/animation.html) | Khó | Single scan with flags for digit, dot and exponent |
 | 67 | [Add Binary](#p0067) | Trung bình | Column addition from the right with a carry bit |
-| 68 | [Text Justification](#p0068) | Khó | Greedy line packing, then spread spaces with divmod (extra to the left) |
-| 214 | [Shortest Palindrome](#p0214) | Khó | KMP failure function on s + '#' + reverse(s) |
-| 273 | [Integer to English Words](#p0273) | Khó | Split into 3-digit groups with scale words |
+| 68 | [Text Justification](#p0068) · [▶ Hoạt hình](../../hard/0068-text-justification/animation.html) | Khó | Greedy line packing, then spread spaces with divmod (extra to the left) |
+| 214 | [Shortest Palindrome](#p0214) · [▶ Hoạt hình](../../hard/0214-shortest-palindrome/animation.html) | Khó | KMP failure function on s + '#' + reverse(s) |
+| 273 | [Integer to English Words](#p0273) · [▶ Hoạt hình](../../hard/0273-integer-to-english-words/animation.html) | Khó | Split into 3-digit groups with scale words |
 | 306 | [Additive Number](#p0306) | Trung bình | Try every length of the first two numbers, then the sequence is forced |
 | 331 | [Verify Preorder Serialization of a Binary Tree](#p0331) | Trung bình | Count open child slots |
-| 336 | [Palindrome Pairs](#p0336) | Khó | Hash map of reversed words, split each word at every cut |
+| 336 | [Palindrome Pairs](#p0336) · [▶ Hoạt hình](../../hard/0336-palindrome-pairs/animation.html) | Khó | Hash map of reversed words, split each word at every cut |
 | 393 | [UTF-8 Validation](#p0393) | Trung bình | Count pending continuation bytes with bit masks |
 | 415 | [Add Strings](#p0415) | Dễ | Digit-by-digit addition with carry |
-| 420 | [Strong Password Checker](#p0420) | Khó | Case analysis on length with greedy deletions on runs by length mod 3 |
+| 420 | [Strong Password Checker](#p0420) · [▶ Hoạt hình](../../hard/0420-strong-password-checker/animation.html) | Khó | Case analysis on length with greedy deletions on runs by length mod 3 |
 | 434 | [Number of Segments in a String](#p0434) | Dễ | Count positions where a segment starts |
 | 459 | [Repeated Substring Pattern](#p0459) | Dễ | KMP prefix function |
 | 468 | [Validate IP Address](#p0468) | Trung bình | Split on the separator and check each part |
@@ -65,17 +65,17 @@ flowchart TD
 | 521 | [Longest Uncommon Subsequence I](#p0521) | Dễ | Case analysis: equal strings or the longer string |
 | 537 | [Complex Number Multiplication](#p0537) | Trung bình | Parse both parts, apply (ac - bd) + (ad + bc)i |
 | 551 | [Student Attendance Record I](#p0551) | Dễ | One pass counting absences and the current late streak |
-| 591 | [Tag Validator](#p0591) | Khó | Left-to-right parser with a stack of open tags |
+| 591 | [Tag Validator](#p0591) · [▶ Hoạt hình](../../hard/0591-tag-validator/animation.html) | Khó | Left-to-right parser with a stack of open tags |
 | 606 | [Construct String from Binary Tree](#p0606) | Trung bình | Preorder DFS that keeps empty () only before a right child |
 | 640 | [Solve the Equation](#p0640) | Trung bình | Parse each side into (x coefficient, constant) |
 | 657 | [Robot Return to Origin](#p0657) | Dễ | Track the net displacement on both axes |
 | 686 | [Repeated String Match](#p0686) | Trung bình | KMP over the virtually repeated string |
 | 709 | [To Lower Case](#p0709) | Dễ | ASCII offset for 'A'..'Z' |
 | 722 | [Remove Comments](#p0722) | Trung bình | Character scan with a block-comment state |
-| 726 | [Number of Atoms](#p0726) | Khó | Stack of counters for nested groups |
-| 736 | [Parse Lisp Expression](#p0736) | Khó | Recursive descent parser with a scope stack |
-| 761 | [Special Binary String](#p0761) | Khó | Divide and conquer: split into top-level special blocks, recurse, sort descending |
-| 770 | [Basic Calculator IV](#p0770) | Khó | Recursive descent parser over polynomials keyed by sorted variable lists |
+| 726 | [Number of Atoms](#p0726) · [▶ Hoạt hình](../../hard/0726-number-of-atoms/animation.html) | Khó | Stack of counters for nested groups |
+| 736 | [Parse Lisp Expression](#p0736) · [▶ Hoạt hình](../../hard/0736-parse-lisp-expression/animation.html) | Khó | Recursive descent parser with a scope stack |
+| 761 | [Special Binary String](#p0761) · [▶ Hoạt hình](../../hard/0761-special-binary-string/animation.html) | Khó | Divide and conquer: split into top-level special blocks, recurse, sort descending |
+| 770 | [Basic Calculator IV](#p0770) · [▶ Hoạt hình](../../hard/0770-basic-calculator-iv/animation.html) | Khó | Recursive descent parser over polynomials keyed by sorted variable lists |
 | 796 | [Rotate String](#p0796) | Dễ | Search goal inside s + s |
 | 816 | [Ambiguous Coordinates](#p0816) | Trung bình | Enumerate the comma split, then the valid decimal forms of each side |
 | 824 | [Goat Latin](#p0824) | Dễ | String simulation word by word |
@@ -877,7 +877,7 @@ flowchart TD
 
 ## <a id="p0065"></a>65. Valid Number
 
-**Độ khó:** Khó · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-number/) · [Lời giải 4 ngôn ngữ](../../hard/0065-valid-number/)
+**Độ khó:** Khó · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-number/) · [Lời giải 4 ngôn ngữ](../../hard/0065-valid-number/) · **[▶ Xem hoạt hình](../../hard/0065-valid-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1060,7 +1060,7 @@ flowchart LR
 
 ## <a id="p0068"></a>68. Text Justification
 
-**Độ khó:** Khó · **Tag:** Array, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/text-justification/) · [Lời giải 4 ngôn ngữ](../../hard/0068-text-justification/)
+**Độ khó:** Khó · **Tag:** Array, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/text-justification/) · [Lời giải 4 ngôn ngữ](../../hard/0068-text-justification/) · **[▶ Xem hoạt hình](../../hard/0068-text-justification/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1144,7 +1144,7 @@ flowchart LR
 
 ## <a id="p0214"></a>214. Shortest Palindrome
 
-**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-palindrome/) · [Lời giải 4 ngôn ngữ](../../hard/0214-shortest-palindrome/)
+**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function, Manacher, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-palindrome/) · [Lời giải 4 ngôn ngữ](../../hard/0214-shortest-palindrome/) · **[▶ Xem hoạt hình](../../hard/0214-shortest-palindrome/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1224,7 +1224,7 @@ Giá trị cuối là 3: tiền tố đối xứng dài nhất là `"aba"`. Đu�
 
 ## <a id="p0273"></a>273. Integer to English Words
 
-**Độ khó:** Khó · **Tag:** Math, String, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/integer-to-english-words/) · [Lời giải 4 ngôn ngữ](../../hard/0273-integer-to-english-words/)
+**Độ khó:** Khó · **Tag:** Math, String, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/integer-to-english-words/) · [Lời giải 4 ngôn ngữ](../../hard/0273-integer-to-english-words/) · **[▶ Xem hoạt hình](../../hard/0273-integer-to-english-words/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1483,7 +1483,7 @@ Chuỗi `1,#` kết thúc với 1 chỗ trống (con phải bị thiếu) nên s
 
 ## <a id="p0336"></a>336. Palindrome Pairs
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Trie, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-pairs/) · [Lời giải 4 ngôn ngữ](../../hard/0336-palindrome-pairs/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Trie, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-pairs/) · [Lời giải 4 ngôn ngữ](../../hard/0336-palindrome-pairs/) · **[▶ Xem hoạt hình](../../hard/0336-palindrome-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1740,7 +1740,7 @@ flowchart TD
 
 ## <a id="p0420"></a>420. Strong Password Checker
 
-**Độ khó:** Khó · **Tag:** String, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/strong-password-checker/) · [Lời giải 4 ngôn ngữ](../../hard/0420-strong-password-checker/)
+**Độ khó:** Khó · **Tag:** String, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/strong-password-checker/) · [Lời giải 4 ngôn ngữ](../../hard/0420-strong-password-checker/) · **[▶ Xem hoạt hình](../../hard/0420-strong-password-checker/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2459,7 +2459,7 @@ flowchart TD
 
 ## <a id="p0591"></a>591. Tag Validator
 
-**Độ khó:** Khó · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/tag-validator/) · [Lời giải 4 ngôn ngữ](../../hard/0591-tag-validator/)
+**Độ khó:** Khó · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/tag-validator/) · [Lời giải 4 ngôn ngữ](../../hard/0591-tag-validator/) · **[▶ Xem hoạt hình](../../hard/0591-tag-validator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3066,7 +3066,7 @@ Nếu thay bằng `["a/*x", "y*/b"]` thì sau khi thoát khối ta còn đọc t
 
 ## <a id="p0726"></a>726. Number of Atoms
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-atoms/) · [Lời giải 4 ngôn ngữ](../../hard/0726-number-of-atoms/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-atoms/) · [Lời giải 4 ngôn ngữ](../../hard/0726-number-of-atoms/) · **[▶ Xem hoạt hình](../../hard/0726-number-of-atoms/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3153,7 +3153,7 @@ flowchart TD
 
 ## <a id="p0736"></a>736. Parse Lisp Expression
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/parse-lisp-expression/) · [Lời giải 4 ngôn ngữ](../../hard/0736-parse-lisp-expression/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/parse-lisp-expression/) · [Lời giải 4 ngôn ngữ](../../hard/0736-parse-lisp-expression/) · **[▶ Xem hoạt hình](../../hard/0736-parse-lisp-expression/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3241,7 +3241,7 @@ flowchart TD
 
 ## <a id="p0761"></a>761. Special Binary String
 
-**Độ khó:** Khó · **Tag:** String, Divide and Conquer, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/special-binary-string/) · [Lời giải 4 ngôn ngữ](../../hard/0761-special-binary-string/)
+**Độ khó:** Khó · **Tag:** String, Divide and Conquer, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/special-binary-string/) · [Lời giải 4 ngôn ngữ](../../hard/0761-special-binary-string/) · **[▶ Xem hoạt hình](../../hard/0761-special-binary-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3327,7 +3327,7 @@ flowchart LR
 
 ## <a id="p0770"></a>770. Basic Calculator IV
 
-**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator-iv/) · [Lời giải 4 ngôn ngữ](../../hard/0770-basic-calculator-iv/)
+**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator-iv/) · [Lời giải 4 ngôn ngữ](../../hard/0770-basic-calculator-iv/) · **[▶ Xem hoạt hình](../../hard/0770-basic-calculator-iv/animation.html)**
 
 ### Bài toán hỏi gì
 

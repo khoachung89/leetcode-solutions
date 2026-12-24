@@ -55,22 +55,22 @@ flowchart TD
 | 64 | [Minimum Path Sum](#p0064) | Trung bình | Grid DP over one rolling row: min of top and left plus the cell |
 | 70 | [Climbing Stairs](#p0070) | Dễ | Fibonacci recurrence with two rolling variables |
 | 72 | [Edit Distance](#p0072) | Trung bình | Levenshtein DP over prefixes, one rolling row |
-| 87 | [Scramble String](#p0087) | Khó | Interval DP over (length, start in s1, start in s2), trying every split kept or swapped |
+| 87 | [Scramble String](#p0087) · [▶ Hoạt hình](../../hard/0087-scramble-string/animation.html) | Khó | Interval DP over (length, start in s1, start in s2), trying every split kept or swapped |
 | 91 | [Decode Ways](#p0091) | Trung bình | Fibonacci-style DP over one- and two-digit endings |
 | 96 | [Unique Binary Search Trees](#p0096) | Trung bình | Catalan-number DP: sum over the root of left count times right count |
 | 97 | [Interleaving String](#p0097) | Trung bình | 2D prefix DP (rolled into one row): last char of s3 comes from s1 or s2 |
-| 115 | [Distinct Subsequences](#p0115) | Khó | Prefix-count DP on a 1D array, updated right to left |
+| 115 | [Distinct Subsequences](#p0115) · [▶ Hoạt hình](../../hard/0115-distinct-subsequences/animation.html) | Khó | Prefix-count DP on a 1D array, updated right to left |
 | 118 | [Pascal's Triangle](#p0118) | Dễ | Build each row from the previous one |
 | 119 | [Pascal's Triangle II](#p0119) | Dễ | One array updated in place from right to left |
 | 120 | [Triangle](#p0120) | Trung bình | Bottom-up DP from the last row, one row of memory |
 | 121 | [Best Time to Buy and Sell Stock](#p0121) | Dễ | One pass tracking the running minimum price |
-| 123 | [Best Time to Buy and Sell Stock III](#p0123) | Khó | State-machine DP with four running balances |
-| 132 | [Palindrome Partitioning II](#p0132) | Khó | Prefix DP on minimum cuts, palindromes found by expanding around centers |
+| 123 | [Best Time to Buy and Sell Stock III](#p0123) · [▶ Hoạt hình](../../hard/0123-best-time-to-buy-and-sell-stock-iii/animation.html) | Khó | State-machine DP with four running balances |
+| 132 | [Palindrome Partitioning II](#p0132) · [▶ Hoạt hình](../../hard/0132-palindrome-partitioning-ii/animation.html) | Khó | Prefix DP on minimum cuts, palindromes found by expanding around centers |
 | 139 | [Word Break](#p0139) | Trung bình | Prefix DP over end positions, trying each word length |
-| 140 | [Word Break II](#p0140) | Khó | Backtracking with memoization on the suffix start index |
+| 140 | [Word Break II](#p0140) · [▶ Hoạt hình](../../hard/0140-word-break-ii/animation.html) | Khó | Backtracking with memoization on the suffix start index |
 | 152 | [Maximum Product Subarray](#p0152) | Trung bình | DP tracking both the largest and smallest product ending here |
-| 174 | [Dungeon Game](#p0174) | Khó | Backward DP from the goal, one row of state |
-| 188 | [Best Time to Buy and Sell Stock IV](#p0188) | Khó | State-machine DP with k buy/sell pairs |
+| 174 | [Dungeon Game](#p0174) · [▶ Hoạt hình](../../hard/0174-dungeon-game/animation.html) | Khó | Backward DP from the goal, one row of state |
+| 188 | [Best Time to Buy and Sell Stock IV](#p0188) · [▶ Hoạt hình](../../hard/0188-best-time-to-buy-and-sell-stock-iv/animation.html) | Khó | State-machine DP with k buy/sell pairs |
 | 198 | [House Robber](#p0198) | Trung bình | Bottom-up DP keeping only the last two best totals |
 | 213 | [House Robber II](#p0213) | Trung bình | Linear house-robber DP run twice, excluding the first or the last house |
 | 221 | [Maximal Square](#p0221) | Trung bình | Bottom-up DP on the square ending at each cell, one rolling row |
@@ -79,44 +79,44 @@ flowchart TD
 | 279 | [Perfect Squares](#p0279) | Trung bình | Bottom-up DP (complete knapsack over square numbers) |
 | 300 | [Longest Increasing Subsequence](#p0300) | Trung bình | Patience sorting: smallest tails plus binary search |
 | 309 | [Best Time to Buy and Sell Stock with Cooldown](#p0309) | Trung bình | State-machine DP (hold, sold, rest) |
-| 312 | [Burst Balloons](#p0312) | Khó | Interval DP choosing the last balloon burst in each interval |
+| 312 | [Burst Balloons](#p0312) · [▶ Hoạt hình](../../hard/0312-burst-balloons/animation.html) | Khó | Interval DP choosing the last balloon burst in each interval |
 | 322 | [Coin Change](#p0322) | Trung bình | Bottom-up DP over amounts (unbounded knapsack) |
-| 354 | [Russian Doll Envelopes](#p0354) | Khó | Sort by width asc / height desc, then LIS on heights with binary search |
+| 354 | [Russian Doll Envelopes](#p0354) · [▶ Hoạt hình](../../hard/0354-russian-doll-envelopes/animation.html) | Khó | Sort by width asc / height desc, then LIS on heights with binary search |
 | 368 | [Largest Divisible Subset](#p0368) | Trung bình | Sort + LIS-style DP with parent pointers |
 | 375 | [Guess Number Higher or Lower II](#p0375) | Trung bình | Interval DP with minimax |
 | 377 | [Combination Sum IV](#p0377) | Trung bình | Bottom-up DP over the target, counting ordered sequences |
-| 403 | [Frog Jump](#p0403) | Khó | DP over (stone, last jump) with hash sets |
+| 403 | [Frog Jump](#p0403) · [▶ Hoạt hình](../../hard/0403-frog-jump/animation.html) | Khó | DP over (stone, last jump) with hash sets |
 | 413 | [Arithmetic Slices](#p0413) | Trung bình | DP on slices ending at each index |
 | 416 | [Partition Equal Subset Sum](#p0416) | Trung bình | 0/1 knapsack subset-sum DP on one array |
-| 446 | [Arithmetic Slices II - Subsequence](#p0446) | Khó | DP over (end index, difference) with hash maps |
+| 446 | [Arithmetic Slices II - Subsequence](#p0446) · [▶ Hoạt hình](../../hard/0446-arithmetic-slices-ii-subsequence/animation.html) | Khó | DP over (end index, difference) with hash maps |
 | 464 | [Can I Win](#p0464) | Trung bình | Minimax over a bitmask of used numbers with memoization |
 | 467 | [Unique Substrings in Wraparound String](#p0467) | Trung bình | Longest consecutive run ending at each letter |
 | 474 | [Ones and Zeroes](#p0474) | Trung bình | 0/1 knapsack with two capacities |
 | 486 | [Predict the Winner](#p0486) | Trung bình | Interval DP on score difference |
 | 494 | [Target Sum](#p0494) | Trung bình | Reduce to subset sum, 0/1 knapsack count |
-| 514 | [Freedom Trail](#p0514) | Khó | DP over key letters and ring positions of each letter |
+| 514 | [Freedom Trail](#p0514) · [▶ Hoạt hình](../../hard/0514-freedom-trail/animation.html) | Khó | DP over key letters and ring positions of each letter |
 | 516 | [Longest Palindromic Subsequence](#p0516) | Trung bình | Interval DP with a rolling row |
 | 518 | [Coin Change II](#p0518) | Trung bình | Unbounded knapsack counting, coins in the outer loop |
-| 546 | [Remove Boxes](#p0546) | Khó | Interval DP with an extra 'glued boxes' dimension (memoized) |
-| 552 | [Student Attendance Record II](#p0552) | Khó | Bottom-up DP over (absences, trailing lates) states |
+| 546 | [Remove Boxes](#p0546) · [▶ Hoạt hình](../../hard/0546-remove-boxes/animation.html) | Khó | Interval DP with an extra 'glued boxes' dimension (memoized) |
+| 552 | [Student Attendance Record II](#p0552) · [▶ Hoạt hình](../../hard/0552-student-attendance-record-ii/animation.html) | Khó | Bottom-up DP over (absences, trailing lates) states |
 | 576 | [Out of Boundary Paths](#p0576) | Trung bình | DP over moves: count ways per cell, layer by layer |
 | 583 | [Delete Operation for Two Strings](#p0583) | Trung bình | Longest common subsequence DP (one row) |
-| 600 | [Non-negative Integers without Consecutive Ones](#p0600) | Khó | Digit DP on bits with Fibonacci counts |
-| 629 | [K Inverse Pairs Array](#p0629) | Khó | DP over inserting the largest number, with a sliding-window sum |
+| 600 | [Non-negative Integers without Consecutive Ones](#p0600) · [▶ Hoạt hình](../../hard/0600-non-negative-integers-without-consecutive-ones/animation.html) | Khó | Digit DP on bits with Fibonacci counts |
+| 629 | [K Inverse Pairs Array](#p0629) · [▶ Hoạt hình](../../hard/0629-k-inverse-pairs-array/animation.html) | Khó | DP over inserting the largest number, with a sliding-window sum |
 | 638 | [Shopping Offers](#p0638) | Trung bình | DFS with memoization over remaining needs |
-| 639 | [Decode Ways II](#p0639) | Khó | Linear DP with per-character and per-pair counts |
+| 639 | [Decode Ways II](#p0639) · [▶ Hoạt hình](../../hard/0639-decode-ways-ii/animation.html) | Khó | Linear DP with per-character and per-pair counts |
 | 646 | [Maximum Length of Pair Chain](#p0646) | Trung bình | Greedy by earliest right end (interval scheduling) |
 | 647 | [Palindromic Substrings](#p0647) | Trung bình | Expand around every center |
 | 650 | [2 Keys Keyboard](#p0650) | Trung bình | Sum of prime factors |
-| 664 | [Strange Printer](#p0664) | Khó | Interval DP: the last letter joins the turn of an earlier equal letter |
+| 664 | [Strange Printer](#p0664) · [▶ Hoạt hình](../../hard/0664-strange-printer/animation.html) | Khó | Interval DP: the last letter joins the turn of an earlier equal letter |
 | 673 | [Number of Longest Increasing Subsequence](#p0673) | Trung bình | O(n^2) DP keeping both the best length and its count for each end index |
 | 688 | [Knight Probability in Chessboard](#p0688) | Trung bình | Probability DP over moves, one board layer per step |
-| 691 | [Stickers to Spell Word](#p0691) | Khó | Bitmask DP over covered target positions |
+| 691 | [Stickers to Spell Word](#p0691) · [▶ Hoạt hình](../../hard/0691-stickers-to-spell-word/animation.html) | Khó | Bitmask DP over covered target positions |
 | 712 | [Minimum ASCII Delete Sum for Two Strings](#p0712) | Trung bình | LCS-style 2D DP on prefixes, kept in one row |
 | 714 | [Best Time to Buy and Sell Stock with Transaction Fee](#p0714) | Trung bình | Two-state DP (cash / hold) in O(1) space |
-| 730 | [Count Different Palindromic Subsequences](#p0730) | Khó | Interval DP over distinct palindromes |
+| 730 | [Count Different Palindromic Subsequences](#p0730) · [▶ Hoạt hình](../../hard/0730-count-different-palindromic-subsequences/animation.html) | Khó | Interval DP over distinct palindromes |
 | 740 | [Delete and Earn](#p0740) | Trung bình | Value buckets plus House Robber DP |
-| 741 | [Cherry Pickup](#p0741) | Khó | DP on two simultaneous walkers by step count |
+| 741 | [Cherry Pickup](#p0741) · [▶ Hoạt hình](../../hard/0741-cherry-pickup/animation.html) | Khó | DP on two simultaneous walkers by step count |
 | 746 | [Min Cost Climbing Stairs](#p0746) | Dễ | Bottom-up DP with two rolling values |
 | 764 | [Largest Plus Sign](#p0764) | Trung bình | Four-direction DP of consecutive ones arm lengths |
 | 790 | [Domino and Tromino Tiling](#p0790) | Trung bình | Linear DP with the recurrence f(n) = 2 f(n-1) + f(n-3) |
@@ -1187,7 +1187,7 @@ flowchart TD
 
 ## <a id="p0087"></a>87. Scramble String
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/scramble-string/) · [Lời giải 4 ngôn ngữ](../../hard/0087-scramble-string/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/scramble-string/) · [Lời giải 4 ngôn ngữ](../../hard/0087-scramble-string/) · **[▶ Xem hoạt hình](../../hard/0087-scramble-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1520,7 +1520,7 @@ Khi cuộn còn một mảng `ok` dài `n + 1`: trước khi ghi `ok[j]`, nó v�
 
 ## <a id="p0115"></a>115. Distinct Subsequences
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/0115-distinct-subsequences/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/0115-distinct-subsequences/) · **[▶ Xem hoạt hình](../../hard/0115-distinct-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1930,7 +1930,7 @@ Cập nhật `lowest` trước rồi mới tính lãi cũng không sao: nếu h�
 
 ## <a id="p0123"></a>123. Best Time to Buy and Sell Stock III
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0123-best-time-to-buy-and-sell-stock-iii/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0123-best-time-to-buy-and-sell-stock-iii/) · **[▶ Xem hoạt hình](../../hard/0123-best-time-to-buy-and-sell-stock-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2021,7 +2021,7 @@ flowchart LR
 
 ## <a id="p0132"></a>132. Palindrome Partitioning II
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-partitioning-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0132-palindrome-partitioning-ii/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-partitioning-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0132-palindrome-partitioning-ii/) · **[▶ Xem hoạt hình](../../hard/0132-palindrome-partitioning-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2187,7 +2187,7 @@ Nút `ok[7]` được hai đường cùng đi tới: quay lui thường sẽ xé
 
 ## <a id="p0140"></a>140. Word Break II
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/word-break-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0140-word-break-ii/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Trie, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/word-break-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0140-word-break-ii/) · **[▶ Xem hoạt hình](../../hard/0140-word-break-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2372,7 +2372,7 @@ flowchart TD
 
 ## <a id="p0174"></a>174. Dungeon Game
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/dungeon-game/) · [Lời giải 4 ngôn ngữ](../../hard/0174-dungeon-game/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/dungeon-game/) · [Lời giải 4 ngôn ngữ](../../hard/0174-dungeon-game/) · **[▶ Xem hoạt hình](../../hard/0174-dungeon-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2465,7 +2465,7 @@ Vì mỗi hàng chỉ cần hàng ngay bên dưới, ta giữ một mảng `need
 
 ## <a id="p0188"></a>188. Best Time to Buy and Sell Stock IV
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/) · [Lời giải 4 ngôn ngữ](../../hard/0188-best-time-to-buy-and-sell-stock-iv/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/) · [Lời giải 4 ngôn ngữ](../../hard/0188-best-time-to-buy-and-sell-stock-iv/) · **[▶ Xem hoạt hình](../../hard/0188-best-time-to-buy-and-sell-stock-iv/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3259,7 +3259,7 @@ flowchart LR
 
 ## <a id="p0312"></a>312. Burst Balloons
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/burst-balloons/) · [Lời giải 4 ngôn ngữ](../../hard/0312-burst-balloons/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/burst-balloons/) · [Lời giải 4 ngôn ngữ](../../hard/0312-burst-balloons/) · **[▶ Xem hoạt hình](../../hard/0312-burst-balloons/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3423,7 +3423,7 @@ Dùng `amount + 1` làm "vô cùng": không lời giải nào cần nhiều hơn
 
 ## <a id="p0354"></a>354. Russian Doll Envelopes
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/russian-doll-envelopes/) · [Lời giải 4 ngôn ngữ](../../hard/0354-russian-doll-envelopes/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Đề bài trên LeetCode](https://leetcode.com/problems/russian-doll-envelopes/) · [Lời giải 4 ngôn ngữ](../../hard/0354-russian-doll-envelopes/) · **[▶ Xem hoạt hình](../../hard/0354-russian-doll-envelopes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3759,7 +3759,7 @@ flowchart TD
 
 ## <a id="p0403"></a>403. Frog Jump
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/frog-jump/) · [Lời giải 4 ngôn ngữ](../../hard/0403-frog-jump/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/frog-jump/) · [Lời giải 4 ngôn ngữ](../../hard/0403-frog-jump/) · **[▶ Xem hoạt hình](../../hard/0403-frog-jump/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4004,7 +4004,7 @@ flowchart LR
 
 ## <a id="p0446"></a>446. Arithmetic Slices II - Subsequence
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/) · [Lời giải 4 ngôn ngữ](../../hard/0446-arithmetic-slices-ii-subsequence/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/) · [Lời giải 4 ngôn ngữ](../../hard/0446-arithmetic-slices-ii-subsequence/) · **[▶ Xem hoạt hình](../../hard/0446-arithmetic-slices-ii-subsequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4510,7 +4510,7 @@ Bảng chính là các hệ số nhị thức: chọn 4 trong 5 số để mang 
 
 ## <a id="p0514"></a>514. Freedom Trail
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/freedom-trail/) · [Lời giải 4 ngôn ngữ](../../hard/0514-freedom-trail/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/freedom-trail/) · [Lời giải 4 ngôn ngữ](../../hard/0514-freedom-trail/) · **[▶ Xem hoạt hình](../../hard/0514-freedom-trail/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4759,7 +4759,7 @@ flowchart LR
 
 ## <a id="p0546"></a>546. Remove Boxes
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-boxes/) · [Lời giải 4 ngôn ngữ](../../hard/0546-remove-boxes/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-boxes/) · [Lời giải 4 ngôn ngữ](../../hard/0546-remove-boxes/) · **[▶ Xem hoạt hình](../../hard/0546-remove-boxes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4850,7 +4850,7 @@ flowchart TD
 
 ## <a id="p0552"></a>552. Student Attendance Record II
 
-**Độ khó:** Khó · **Tag:** Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/student-attendance-record-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0552-student-attendance-record-ii/)
+**Độ khó:** Khó · **Tag:** Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/student-attendance-record-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0552-student-attendance-record-ii/) · **[▶ Xem hoạt hình](../../hard/0552-student-attendance-record-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5109,7 +5109,7 @@ Khi chỉ giữ một hàng `dp[j]`, giá trị cũ của `dp[j]` trước khi g
 
 ## <a id="p0600"></a>600. Non-negative Integers without Consecutive Ones
 
-**Độ khó:** Khó · **Tag:** Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) · [Lời giải 4 ngôn ngữ](../../hard/0600-non-negative-integers-without-consecutive-ones/)
+**Độ khó:** Khó · **Tag:** Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) · [Lời giải 4 ngôn ngữ](../../hard/0600-non-negative-integers-without-consecutive-ones/) · **[▶ Xem hoạt hình](../../hard/0600-non-negative-integers-without-consecutive-ones/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5194,7 +5194,7 @@ Năm số đó là 0, 1, 2, 4, 5 (số 3 = `11` bị loại).
 
 ## <a id="p0629"></a>629. K Inverse Pairs Array
 
-**Độ khó:** Khó · **Tag:** Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/k-inverse-pairs-array/) · [Lời giải 4 ngôn ngữ](../../hard/0629-k-inverse-pairs-array/)
+**Độ khó:** Khó · **Tag:** Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/k-inverse-pairs-array/) · [Lời giải 4 ngôn ngữ](../../hard/0629-k-inverse-pairs-array/) · **[▶ Xem hoạt hình](../../hard/0629-k-inverse-pairs-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5372,7 +5372,7 @@ flowchart TD
 
 ## <a id="p0639"></a>639. Decode Ways II
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/decode-ways-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0639-decode-ways-ii/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/decode-ways-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0639-decode-ways-ii/) · **[▶ Xem hoạt hình](../../hard/0639-decode-ways-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5708,7 +5708,7 @@ flowchart TD
 
 ## <a id="p0664"></a>664. Strange Printer
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/strange-printer/) · [Lời giải 4 ngôn ngữ](../../hard/0664-strange-printer/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/strange-printer/) · [Lời giải 4 ngôn ngữ](../../hard/0664-strange-printer/) · **[▶ Xem hoạt hình](../../hard/0664-strange-printer/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5969,7 +5969,7 @@ flowchart TD
 
 ## <a id="p0691"></a>691. Stickers to Spell Word
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/stickers-to-spell-word/) · [Lời giải 4 ngôn ngữ](../../hard/0691-stickers-to-spell-word/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/stickers-to-spell-word/) · [Lời giải 4 ngôn ngữ](../../hard/0691-stickers-to-spell-word/) · **[▶ Xem hoạt hình](../../hard/0691-stickers-to-spell-word/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6224,7 +6224,7 @@ flowchart LR
 
 ## <a id="p0730"></a>730. Count Different Palindromic Subsequences
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-different-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/0730-count-different-palindromic-subsequences/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-different-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/0730-count-different-palindromic-subsequences/) · **[▶ Xem hoạt hình](../../hard/0730-count-different-palindromic-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6393,7 +6393,7 @@ flowchart TD
 
 ## <a id="p0741"></a>741. Cherry Pickup
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/cherry-pickup/) · [Lời giải 4 ngôn ngữ](../../hard/0741-cherry-pickup/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/cherry-pickup/) · [Lời giải 4 ngôn ngữ](../../hard/0741-cherry-pickup/) · **[▶ Xem hoạt hình](../../hard/0741-cherry-pickup/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -40,14 +40,14 @@ flowchart TD
 | 303 | [Range Sum Query - Immutable](#p0303) | Dễ | Prefix sums; a range is a difference of two prefixes |
 | 304 | [Range Sum Query 2D - Immutable](#p0304) | Trung bình | 2D prefix sums with inclusion-exclusion |
 | 307 | [Range Sum Query - Mutable](#p0307) | Trung bình | Fenwick tree (binary indexed tree) for point update and prefix sum |
-| 315 | [Count of Smaller Numbers After Self](#p0315) | Khó | Right-to-left scan with a Fenwick tree over compressed values |
-| 327 | [Count of Range Sum](#p0327) | Khó | Merge sort on prefix sums, counting across halves |
+| 315 | [Count of Smaller Numbers After Self](#p0315) · [▶ Hoạt hình](../../hard/0315-count-of-smaller-numbers-after-self/animation.html) | Khó | Right-to-left scan with a Fenwick tree over compressed values |
+| 327 | [Count of Range Sum](#p0327) · [▶ Hoạt hình](../../hard/0327-count-of-range-sum/animation.html) | Khó | Merge sort on prefix sums, counting across halves |
 | 523 | [Continuous Subarray Sum](#p0523) | Trung bình | Prefix sums modulo k with the earliest index per remainder |
 | 525 | [Contiguous Array](#p0525) | Trung bình | Map 0 to -1, earliest index of each prefix sum |
 | 560 | [Subarray Sum Equals K](#p0560) | Trung bình | Prefix sum with a hash map of counts |
-| 699 | [Falling Squares](#p0699) | Khó | Coordinate compression + segment tree with range assign / range max |
+| 699 | [Falling Squares](#p0699) · [▶ Hoạt hình](../../hard/0699-falling-squares/animation.html) | Khó | Coordinate compression + segment tree with range assign / range max |
 | 724 | [Find Pivot Index](#p0724) | Dễ | Prefix sum against the total |
-| 732 | [My Calendar III](#p0732) | Khó | Sweep line over a sorted map of +1/-1 events |
+| 732 | [My Calendar III](#p0732) · [▶ Hoạt hình](../../hard/0732-my-calendar-iii/animation.html) | Khó | Sweep line over a sorted map of +1/-1 events |
 | 798 | [Smallest Rotation with Highest Score](#p0798) | Khó | Difference array over rotations (each element scores on a cyclic range of k) |
 | 848 | [Shifting Letters](#p0848) | Trung bình | Suffix sum of shifts, kept modulo 26 |
 | 850 | [Rectangle Area II](#p0850) | Khó | Sweep line over x with coordinate-compressed y coverage counts |
@@ -413,7 +413,7 @@ flowchart LR
 
 ## <a id="p0315"></a>315. Count of Smaller Numbers After Self
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) · [Lời giải 4 ngôn ngữ](../../hard/0315-count-of-smaller-numbers-after-self/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) · [Lời giải 4 ngôn ngữ](../../hard/0315-count-of-smaller-numbers-after-self/) · **[▶ Xem hoạt hình](../../hard/0315-count-of-smaller-numbers-after-self/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -494,7 +494,7 @@ flowchart TD
 
 ## <a id="p0327"></a>327. Count of Range Sum
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-range-sum/) · [Lời giải 4 ngôn ngữ](../../hard/0327-count-of-range-sum/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-range-sum/) · [Lời giải 4 ngôn ngữ](../../hard/0327-count-of-range-sum/) · **[▶ Xem hoạt hình](../../hard/0327-count-of-range-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -829,7 +829,7 @@ flowchart TD
 
 ## <a id="p0699"></a>699. Falling Squares
 
-**Độ khó:** Khó · **Tag:** Array, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/falling-squares/) · [Lời giải 4 ngôn ngữ](../../hard/0699-falling-squares/)
+**Độ khó:** Khó · **Tag:** Array, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/falling-squares/) · [Lời giải 4 ngôn ngữ](../../hard/0699-falling-squares/) · **[▶ Xem hoạt hình](../../hard/0699-falling-squares/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -991,7 +991,7 @@ flowchart TD
 
 ## <a id="p0732"></a>732. My Calendar III
 
-**Độ khó:** Khó · **Tag:** Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/my-calendar-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0732-my-calendar-iii/)
+**Độ khó:** Khó · **Tag:** Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/my-calendar-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0732-my-calendar-iii/) · **[▶ Xem hoạt hình](../../hard/0732-my-calendar-iii/animation.html)**
 
 ### Bài toán hỏi gì
 

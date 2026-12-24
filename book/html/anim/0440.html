@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>440. K-th Smallest in Lexicographical Order: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 440, K-th Smallest in Lexicographical Order. A tree of prefixes opens level by level, whole subtrees are counted and skipped, and a bar shows how much of the dictionary order is behind us. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a trie visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../16-cay-tien-to-trie.html#p0440">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">440. K-th Smallest in Lexicographical Order</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 440, K-th Smallest in Lexicographical Order. A tree of prefixes opens level by level, whole subtrees are counted and skipped, and a bar shows how much of the dictionary order is behind us. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a trie visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [300, 150] },
+    big: { name: ["n lớn hơn", "A larger n"], input: [5000, 2500] },
+    tiny: { name: ["Đề bài", "From the problem"], input: [13, 2] },
+  },
+  random() {
+    const n = [20, 200, 900, 6000][Math.floor(Math.random() * 4)] + Math.floor(Math.random() * 100);
+    return [n, 1 + Math.floor(Math.random() * n)];
+  },
+  code: [
+    ["def size(p):                  # bao nhiêu số bắt đầu bằng p", "def size(p):                  # how many numbers start with p"],
+    "    count, first, last = 0, p, p",
+    "    while first <= n:",
+    "        count += min(n, last) - first + 1",
+    "        first, last = first * 10, last * 10 + 9",
+    "    return count",
+    ["cur = 1; k -= 1               # đang đứng ở số đầu tiên", "cur = 1; k -= 1               # already on the 1st number"],
+    "while k > 0:",
+    "    if size(cur) <= k:",
+    ["        k -= size(cur); cur += 1   # bỏ qua cả cây con", "        k -= size(cur); cur += 1   # skip the whole subtree"],
+    "    else:",
+    ["        k -= 1; cur *= 10          # bước xuống con đầu", "        k -= 1; cur *= 10          # step down to the first child"],
+    "return cur",
+  ],
+
+  record([n, k]) {
+    const steps = [], goal = k, num = (x) => [x.toLocaleString("vi-VN"), x.toLocaleString("en-US")], [nv, ne] = num(n), [kv, ke] = num(k);
+    const next = (x) => { if (x * 10 <= n) return x * 10; while (x % 10 === 9 || x + 1 > n) x = Math.floor(x / 10); return x + 1; };
+    const head = [1]; while (head.length < Math.min(n, 19)) head.push(next(head.at(-1)));
+    const levels = (p) => { const out = []; for (let a = p, b = p; a <= n; a *= 10, b = b * 10 + 9) out.push({ a, b: Math.min(b, n), cut: b > n, c: Math.min(b, n) - a + 1 }); return out; };
+    const size = (p) => levels(p).reduce((s, l) => s + l.c, 0);
+    // rows: opened levels of the tree. pos: how many numbers come before cur.
+    let rows = [1], cur = 1, left = k - 1, pos = 0;
+    const gone = {};
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, rows: [...rows], gone: { ...gone }, cur, pos, ...extra });
+    const chips = () => [{ c: "g1", t: [`đang đứng ở <strong>${cur}</strong>`, `standing on <strong>${cur}</strong>`] }, { c: "g0", t: [`còn phải đi <strong>${num(left)[0]}</strong> số`, `still to go: <strong>${num(left)[1]}</strong>`] }];
+
+    push(0, ["Xếp số như xếp từ điển", "Numbers in dictionary order"], [`Xếp các số 1 đến ${nv} theo <b>từng chữ số từ trái sang</b>, như từ trong từ điển${n >= 10 ? ": 10 đứng trước 2" : ""}. Đây là đoạn đầu của dãy.`, `Sort 1 to ${ne} <b>digit by digit from the left</b>, like words in a dictionary${n >= 10 ? ": 10 comes before 2" : ""}. This is the start of the order.`], { list: head });
+    push(0, [`Số thứ ${kv} là số nào?`, `Which number is number ${ke}?`], [`Cho n = <b>${nv}</b>, k = <b>${kv}</b>. Tìm số đứng thứ k trong dãy từ điển đó.`, `Given n = <b>${ne}</b> and k = <b>${ke}</b>, find the number in position k of that order.`], { list: head, mark: k });
+    push(1, ["Đi từng số một thì quá lâu", "Walking one by one is too slow"], [`Từ một số có thể tính ra số kế tiếp, nên đi ${num(k - 1)[0]} bước là tới. Nhưng n và k có thể tới <b>1 tỉ</b>: một tỉ bước là quá chậm.`, `From one number we can compute the next, so ${num(k - 1)[1]} step${k === 2 ? "" : "s"} would get there. But n and k can reach <b>1 billion</b>: a billion steps is too slow.`], { list: head, mark: k, walk: true });
+    push(1, ["Sắp xếp thì càng tốn", "Sorting costs even more"], ["Đổi mọi số ra chuỗi rồi sắp xếp: với n = 1 tỉ là một tỉ chuỗi, riêng các chữ số đã gần <b>9 GB</b>. Cần cách <b>nhảy qua cả khối</b> số.", "Turn every number into a string and sort: for n = 1 billion that is a billion strings, almost <b>9 GB</b> of digits alone. We need to <b>jump over whole blocks</b>."], { list: head, mark: k });
+
+    const deep = n >= 100 ? [1, 10, 100] : n >= 10 ? [1, 10] : [1];
+    push(2, ["Ý chính: dãy từ điển là một cái cây", "Key idea: the order is a tree"], [n >= 10 ? "Con của x là các số x0 đến x9, tức <b>x thêm một chữ số</b>. Đọc cha trước, rồi các con từ trái sang phải, là đúng thứ tự từ điển." : "Con của x là các số x0 đến x9. Ở đây n nhỏ hơn 10 nên cây chỉ có một tầng.", n >= 10 ? "The children of x are x0 to x9, that is <b>x with one more digit</b>. Read the parent first, then its children from left to right: exactly dictionary order." : "The children of x are x0 to x9. Here n is below 10, so the tree has a single level."], { rows: deep, cur: null });
+    const L1 = levels(1), s1 = size(1);
+    push(2, ["Đếm một cây con mà không cần đi", "Count a subtree without walking it"], [`Số bắt đầu bằng 1 ở mỗi tầng là <b>một đoạn liền nhau</b>: ${L1.map((l) => l.a === l.b ? l.a : `${l.a} đến ${l.b}`).slice(0, 4).join(", ")}${L1.length > 4 ? "…" : ""}. Cắt ở n rồi cộng độ dài: <b>${num(s1)[0]}</b> số.`, `The numbers starting with 1 form <b>one unbroken range</b> per level: ${L1.map((l) => l.a === l.b ? l.a : `${l.a} to ${l.b}`).slice(0, 4).join(", ")}${L1.length > 4 ? "…" : ""}. Cut at n and add the lengths: <b>${num(s1)[1]}</b>.`], { count: 1, lines: [0, 1, 2, 3, 4, 5] });
+    push(2, ["Bắt đầu ở số 1", "Start on the number 1"], [`Số 1 là số đầu tiên, nên còn phải đi k − 1 = <b>${num(left)[0]}</b> số nữa.`, `1 is the first number, so there are k − 1 = <b>${num(left)[1]}</b> more to go.`], { calc: chips(), lines: [6] });
+    while (left > 0) {
+      const run = [];
+      let c = cur, l = left;
+      while (l > 0) { const z = size(c); if (z > l) break; run.push([c, z]); l -= z; c++; }
+      const alone = run.length > 3 ? 1 : run.length;
+      run.forEach(([p, z], i) => {
+        const [zv, ze] = num(z), before = num(left);
+        gone[p] = z; left -= z; pos += z; cur = p + 1;
+        if (i < alone) push(2, [`Bỏ qua cả cây con của ${p}`, `Skip the whole subtree of ${p}`], z === 1 ? [`Cây con của ${p} chỉ có chính nó. 1 ≤ ${before[0]} nên bước sang số bên cạnh, <b>${cur}</b>.`, `The subtree of ${p} is just itself. 1 ≤ ${before[1]}, so step to its neighbour, <b>${cur}</b>.`] : [`Cây con của ${p} có ${zv} số. ${zv} ≤ ${before[0]} nên đích nằm sau nó: nhảy sang <b>${cur}</b> trong một bước.`, `The subtree of ${p} holds ${ze} numbers. ${ze} ≤ ${before[1]}, so the target lies beyond it: jump to <b>${cur}</b> in one move.`], { count: p, calc: chips(), lines: [7, 8, 9] });
+        else if (i === run.length - 1) push(2, [`Tương tự: bỏ qua ${run[alone][0]} đến ${p}`, `Likewise: skip ${run[alone][0]} to ${p}`], [`Thêm ${run.length - alone} lần nhảy như vậy, đếm từng cây con rồi trừ. Giờ đứng ở <b>${cur}</b>.`, `${run.length - alone} more jumps of the same kind, counting and subtracting each subtree. Now we stand on <b>${cur}</b>.`], { count: p, calc: chips(), lines: [7, 8, 9] });
+      });
+      if (left > 0) {
+        const z = size(cur), p = cur, before = num(left);
+        gone[p] = 1; left--; pos++; cur *= 10; rows.push(cur);
+        push(2, [`Đích nằm trong cây con của ${p}`, `The target is inside the subtree of ${p}`], [`Cây con của ${p} có ${num(z)[0]} số, lớn hơn ${before[0]}. Không được nhảy qua: đi qua chính ${p} rồi <b>xuống con đầu tiên, ${cur}</b>.`, `The subtree of ${p} holds ${num(z)[1]} numbers, more than ${before[1]}. Do not jump: pass ${p} itself and <b>go down to its first child, ${cur}</b>.`], { count: p, calc: chips(), lines: [7, 10, 11] });
+      }
+    }
+    if (n <= 7000) { let x = 1; for (let i = 1; i < goal; i++) x = next(x); if (x !== cur) throw new Error("recorded run differs from the plain walk"); }
+    const moves = Object.keys(gone).length;
+    push(2, ["Không còn phải đi nữa", "Nothing left to walk"], [`Đã có đúng ${num(goal - 1)[0]} số đứng trước, nên số đang đứng, <b>${cur}</b>, là số thứ ${kv}.`, `Exactly ${num(goal - 1)[1]} number${goal === 2 ? " comes" : "s come"} before us, so the one we stand on, <b>${cur}</b>, is number ${ke}.`], { calc: chips(), won: true, lines: [7, 12] });
+    push(3, [`Kết quả: ${cur}`, `Result: ${cur}`], [`Chỉ cần <b>${moves} lần di chuyển</b> thay vì đi qua ${num(goal - 1)[0]} số.`, `It took <b>${moves} move${moves === 1 ? "" : "s"}</b>, where plain walking takes ${num(goal - 1)[1]}.`], { won: true });
+    push(3, ["Chi phí", "Cost"], ["Mỗi tầng nhảy ngang nhiều nhất 9 lần, có khoảng log n tầng, mỗi lần đếm mất log n: <b>O(log² n)</b>. Bộ nhớ <b>O(1)</b>.", "At most 9 sideways jumps per level, about log n levels, and log n work per count: <b>O(log² n)</b>. Memory is <b>O(1)</b>."], { won: true });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Muốn tìm phần tử thứ k trong dãy quá dài, hãy <b>đếm cả khối</b>: khối nằm trọn trước k thì bỏ qua, khối chứa k thì đi vào trong.", "To find item k of a huge order, <b>count whole blocks</b>: skip a block that ends before k, and step inside the block that holds it."], { won: true });
+    return { n, k: goal, answer: cur, steps, levels, high: Math.max(...steps.map((s) => s.rows.length), 1), tall: L1.length };
+  },
+
+  draw(st, g, { n, k, levels, high, tall }) {
+    const { W } = g, wide = W > 900, tw = wide ? 640 : Math.min(W, 640), cw = Math.min(62, (tw - 2) / 10), bh = 30, rowH = high > 3 && !wide ? 53 : 58, X = (i) => (wide ? 20 : (W - tw) / 2 + 1) + cw * (i + .5) + (tw - cw * 10) / 2 * (wide ? 0 : 1);
+    // The whole order as one bar: what is behind us, and where k is.
+    const bx = 8, bw = W - 16, by = 40, at = (p) => bx + bw * Math.min(1, p / n);
+    g.box("bar", W / 2, by, bw, 14, { r: 4, layer: 0 });
+    if (st.pos) g.box("past", (bx + at(st.pos)) / 2, by, at(st.pos) - bx, 14, { r: 4, c: "g2", fill: "tint", on: true });
+    const kx = at(k - .5), tag = `k = ${k}`, tx = Math.max(34, Math.min(W - 34, kx));
+    g.line("kl", kx, by - 12, kx, by + 10, { c: "red", w: 3, layer: 2 });
+    g.text("kt", tx, by - 23, tag, { c: "red", bold: true, size: 14 });
+    g.text("bl", bx, by + 21, st.pos ? [`đã qua ${st.pos} trong ${n} số`, `${st.pos} of ${n} numbers passed`] : [`${n} số xếp theo từ điển`, `${n} numbers in dictionary order`], { a: "start", size: 14, c: st.pos ? "g2" : "soft" });
+    const top = 98, bottom = wide ? top + Math.max(high, 1) * rowH - 6 : top + high * rowH + 14 + tall * 25 + 4;
+    if (st.list) {
+      const per = Math.min(10, Math.floor((W - 8) / 33)), p = Math.min(56, (W - 8) / per), more = n > st.list.length;
+      [...st.list, ...(more ? ["…"] : [])].forEach((v, i) => {
+        const r = Math.floor(i / per), hit = st.mark === i + 1, dots = v === "…";
+        g.box("i" + i, W / 2 + (i % per - (per - 1) / 2) * p, top + 6 + r * 58, p - 4, 30, { t: String(v), size: 15, c: hit ? "red" : st.walk && i + 1 < st.mark ? "g2" : "line", on: hit, fill: dots ? "none" : hit || st.walk && i + 1 < st.mark ? "tint" : "pane", edge: dots ? 0 : 1 });
+        if (!dots) g.text("p" + i, W / 2 + (i % per - (per - 1) / 2) * p, top + 30 + r * 58, String(i + 1), { size: 13, c: hit ? "red" : "soft", bold: hit });
+      });
+      g.text("lt", W / 2, top + 6 + 2 * 58, ["số nhỏ bên dưới: vị trí trong dãy", "small number below: position in the order"], { size: 14 });
+      g.text("floor", 0, bottom, "");
+      return;
+    }
+    st.rows.forEach((first, r) => {
+      const y = top + r * rowH, base = r ? first : 1, len = r ? Math.min(10, n - first + 1) : Math.min(9, n), up = r ? first / 10 : 0;
+      if (r) {
+        const pi = r === 1 ? up - 1 : up % 10;
+        g.line("down" + r, X(pi), y - rowH + bh / 2 + 1, X(pi), y - bh / 2 - 4, { c: "g1", w: 3 });
+        g.line("span" + r, X(0) - cw / 2 + 2, y - bh / 2 - 3, X(len - 1) + cw / 2 - 2, y - bh / 2 - 3, { c: "g1", w: 2 });
+      }
+      for (let i = 0; i < len; i++) {
+        const v = base + i, gone = st.gone[v], path = st.rows.includes(v * 10), here = st.cur === v, size = Math.min(17, (cw - 6) / String(v).length * 1.75);
+        g.box("t" + v, X(i), y, cw - 4, bh, { t: String(v), size, c: here ? "red" : path ? "g1" : gone ? "g2" : "line", on: here || st.count === v, fill: here && st.won ? "solid" : here || path || gone ? "tint" : "pane", pop: here });
+        if (gone && !path && st.cur !== null) g.text("g" + v, X(i), y + bh / 2 + 9, String(gone), { size: 13, c: "g2", bold: true });
+      }
+    });
+    if (st.count) {
+      const list = levels(st.count), px = wide ? 700 : W / 2 - Math.min(W, 460) / 2, pw = wide ? W - 708 : Math.min(W, 460), py = wide ? top - 12 : top + high * rowH, most = Math.max(...list.map((l) => l.c));
+      g.text("pt", px, py, [`cây con của ${st.count}:`, `subtree of ${st.count}:`], { a: "start", bold: true, c: "ink", size: 15 });
+      g.text("ps", px + pw, py, [`tổng ${list.reduce((s, l) => s + l.c, 0)}`, `total ${list.reduce((s, l) => s + l.c, 0)}`], { a: "end", bold: true, c: "g3", size: 15 });
+      list.forEach((l, i) => {
+        const y = py + 24 + i * 25, full = pw - 58;
+        g.box("lb" + i, px + full * .5, y, Math.max(100, full * (.34 + .66 * (i + 1) / list.length)), 23, { t: l.a === l.b ? `${l.a}` : `${l.a} … ${l.b}${l.cut ? " (n)" : ""}`, size: 14, c: "g3", fill: "tint" });
+        g.text("lc" + i, px + pw, y, `${l.c}`, { a: "end", size: 15, c: "g3", bold: true });
+      });
+    }
+    g.text("floor", 0, bottom, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

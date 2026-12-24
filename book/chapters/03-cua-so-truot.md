@@ -38,17 +38,17 @@ flowchart TD
 |---:|---|---|---|
 | 3 | [Longest Substring Without Repeating Characters](#p0003) | Trung bình | Sliding window with a last-seen index map |
 | 30 | [Substring with Concatenation of All Words](#p0030) · [▶ Hoạt hình](../../hard/0030-substring-with-concatenation-of-all-words/animation.html) | Khó | Word-sized sliding window with count maps, one pass per offset |
-| 76 | [Minimum Window Substring](#p0076) | Khó | Sliding window with a need-count table and a missing counter |
+| 76 | [Minimum Window Substring](#p0076) · [▶ Hoạt hình](../../hard/0076-minimum-window-substring/animation.html) | Khó | Sliding window with a need-count table and a missing counter |
 | 209 | [Minimum Size Subarray Sum](#p0209) | Trung bình | Variable-size sliding window |
-| 220 | [Contains Duplicate III](#p0220) | Khó | Sliding window of value buckets of width valueDiff + 1 |
-| 239 | [Sliding Window Maximum](#p0239) | Khó | Monotonic deque of indices with decreasing values |
+| 220 | [Contains Duplicate III](#p0220) · [▶ Hoạt hình](../../hard/0220-contains-duplicate-iii/animation.html) | Khó | Sliding window of value buckets of width valueDiff + 1 |
+| 239 | [Sliding Window Maximum](#p0239) · [▶ Hoạt hình](../../hard/0239-sliding-window-maximum/animation.html) | Khó | Monotonic deque of indices with decreasing values |
 | 424 | [Longest Repeating Character Replacement](#p0424) | Trung bình | Sliding window that never shrinks, tracking the top letter count |
 | 438 | [Find All Anagrams in a String](#p0438) | Trung bình | Fixed-size sliding window with a count of matched letters |
-| 480 | [Sliding Window Median](#p0480) | Khó | Two heaps with lazy deletion |
+| 480 | [Sliding Window Median](#p0480) · [▶ Hoạt hình](../../hard/0480-sliding-window-median/animation.html) | Khó | Two heaps with lazy deletion |
 | 567 | [Permutation in String](#p0567) | Trung bình | Fixed-size sliding window with letter counts |
-| 632 | [Smallest Range Covering Elements from K Lists](#p0632) | Khó | K-way merge with a min-heap and a running maximum |
+| 632 | [Smallest Range Covering Elements from K Lists](#p0632) · [▶ Hoạt hình](../../hard/0632-smallest-range-covering-elements-from-k-lists/animation.html) | Khó | K-way merge with a min-heap and a running maximum |
 | 643 | [Maximum Average Subarray I](#p0643) | Dễ | Fixed-size sliding window sum |
-| 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) | Khó | Window sums with best-left and best-right arrays |
+| 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) · [▶ Hoạt hình](../../hard/0689-maximum-sum-of-3-non-overlapping-subarrays/animation.html) | Khó | Window sums with best-left and best-right arrays |
 | 713 | [Subarray Product Less Than K](#p0713) | Trung bình | Variable-size sliding window on the product |
 | 718 | [Maximum Length of Repeated Subarray](#p0718) | Trung bình | Longest common substring DP, one row filled right to left |
 | 862 | [Shortest Subarray with Sum at Least K](#p0862) | Khó | Prefix sums with a monotonic deque of increasing prefix values |
@@ -335,7 +335,7 @@ Xử lý khi một từ bị thừa: giả sử cần `{foo:1, bar:1}` mà cửa
 
 ## <a id="p0076"></a>76. Minimum Window Substring
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-window-substring/) · [Lời giải 4 ngôn ngữ](../../hard/0076-minimum-window-substring/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-window-substring/) · [Lời giải 4 ngôn ngữ](../../hard/0076-minimum-window-substring/) · **[▶ Xem hoạt hình](../../hard/0076-minimum-window-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -513,7 +513,7 @@ flowchart LR
 
 ## <a id="p0220"></a>220. Contains Duplicate III
 
-**Độ khó:** Khó · **Tag:** Array, Sliding Window, Sorting, Bucket Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0220-contains-duplicate-iii/)
+**Độ khó:** Khó · **Tag:** Array, Sliding Window, Sorting, Bucket Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0220-contains-duplicate-iii/) · **[▶ Xem hoạt hình](../../hard/0220-contains-duplicate-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -604,7 +604,7 @@ flowchart TD
 
 ## <a id="p0239"></a>239. Sliding Window Maximum
 
-**Độ khó:** Khó · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue, Range Minimum/Maximum Query · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-window-maximum/) · [Lời giải 4 ngôn ngữ](../../hard/0239-sliding-window-maximum/)
+**Độ khó:** Khó · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue, Range Minimum/Maximum Query · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-window-maximum/) · [Lời giải 4 ngôn ngữ](../../hard/0239-sliding-window-maximum/) · **[▶ Xem hoạt hình](../../hard/0239-sliding-window-maximum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -859,7 +859,7 @@ flowchart TD
 
 ## <a id="p0480"></a>480. Sliding Window Median
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Sliding Window, Heap (Priority Queue), Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-window-median/) · [Lời giải 4 ngôn ngữ](../../hard/0480-sliding-window-median/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sliding Window, Heap (Priority Queue), Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-window-median/) · [Lời giải 4 ngôn ngữ](../../hard/0480-sliding-window-median/) · **[▶ Xem hoạt hình](../../hard/0480-sliding-window-median/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1034,7 +1034,7 @@ Chữ vào cửa sổ có `delta = -1`, chữ ra khỏi cửa sổ có `delta = 
 
 ## <a id="p0632"></a>632. Smallest Range Covering Elements from K Lists
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Sliding Window, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) · [Lời giải 4 ngôn ngữ](../../hard/0632-smallest-range-covering-elements-from-k-lists/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Greedy, Sliding Window, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) · [Lời giải 4 ngôn ngữ](../../hard/0632-smallest-range-covering-elements-from-k-lists/) · **[▶ Xem hoạt hình](../../hard/0632-smallest-range-covering-elements-from-k-lists/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1200,7 +1200,7 @@ flowchart TD
 
 ## <a id="p0689"></a>689. Maximum Sum of 3 Non-Overlapping Subarrays
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/0689-maximum-sum-of-3-non-overlapping-subarrays/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/) · [Lời giải 4 ngôn ngữ](../../hard/0689-maximum-sum-of-3-non-overlapping-subarrays/) · **[▶ Xem hoạt hình](../../hard/0689-maximum-sum-of-3-non-overlapping-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 

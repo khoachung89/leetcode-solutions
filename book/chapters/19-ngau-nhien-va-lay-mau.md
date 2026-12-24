@@ -46,7 +46,7 @@ flowchart TD
 | 497 | [Random Point in Non-overlapping Rectangles](#p0497) | Trung bình | Prefix sums of point counts plus binary search on one random ticket |
 | 519 | [Random Flip Matrix](#p0519) | Trung bình | Virtual Fisher-Yates shuffle with a hash map of moved slots |
 | 528 | [Random Pick with Weight](#p0528) | Trung bình | Prefix sums plus binary search on one random ticket |
-| 710 | [Random Pick with Blacklist](#p0710) | Khó | Draw from a shrunk range and remap blacklisted numbers to the tail |
+| 710 | [Random Pick with Blacklist](#p0710) · [▶ Hoạt hình](../../hard/0710-random-pick-with-blacklist/animation.html) | Khó | Draw from a shrunk range and remap blacklisted numbers to the tail |
 
 ---
 
@@ -698,7 +698,7 @@ Bộ kiểm thử của repo gọi `pickIndex` hàng chục nghìn lần và so 
 
 ## <a id="p0710"></a>710. Random Pick with Blacklist
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Binary Search, Sorting, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-with-blacklist/) · [Lời giải 4 ngôn ngữ](../../hard/0710-random-pick-with-blacklist/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Binary Search, Sorting, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-with-blacklist/) · [Lời giải 4 ngôn ngữ](../../hard/0710-random-pick-with-blacklist/) · **[▶ Xem hoạt hình](../../hard/0710-random-pick-with-blacklist/animation.html)**
 
 ### Bài toán hỏi gì
 

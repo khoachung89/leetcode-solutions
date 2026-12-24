@@ -64,7 +64,7 @@ flowchart TD
 | 443 | [String Compression](#p0443) | Trung bình | Read and write pointers over runs, in place |
 | 455 | [Assign Cookies](#p0455) | Dễ | Greedy two pointers after sorting |
 | 457 | [Circular Array Loop](#p0457) | Trung bình | Floyd cycle detection with direction check |
-| 466 | [Count The Repetitions](#p0466) | Khó | Greedy matching with cycle detection on the position in s2 |
+| 466 | [Count The Repetitions](#p0466) · [▶ Hoạt hình](../../hard/0466-count-the-repetitions/animation.html) | Khó | Greedy matching with cycle detection on the position in s2 |
 | 475 | [Heaters](#p0475) | Trung bình | Sort both lists, two pointers to the nearest heater |
 | 481 | [Magical String](#p0481) | Trung bình | Generate the string with a read pointer and a write end |
 | 522 | [Longest Uncommon Subsequence II](#p0522) | Trung bình | Check each whole string with a two-pointer subsequence test |
@@ -77,7 +77,7 @@ flowchart TD
 | 658 | [Find K Closest Elements](#p0658) | Trung bình | Binary search on the left edge of the k-wide window |
 | 680 | [Valid Palindrome II](#p0680) | Dễ | Two pointers; at the first mismatch try skipping either side once |
 | 696 | [Count Binary Substrings](#p0696) | Dễ | Run-length groups, add min of neighbouring runs |
-| 719 | [Find K-th Smallest Pair Distance](#p0719) | Khó | Binary search on the answer with a sliding-window count |
+| 719 | [Find K-th Smallest Pair Distance](#p0719) · [▶ Hoạt hình](../../hard/0719-find-k-th-smallest-pair-distance/animation.html) | Khó | Binary search on the answer with a sliding-window count |
 | 777 | [Swap Adjacent in LR String](#p0777) | Trung bình | Two pointers over the non-X characters |
 | 786 | [K-th Smallest Prime Fraction](#p0786) | Trung bình | Binary search on the fraction value with a two-pointer count |
 | 795 | [Number of Subarrays with Bounded Maximum](#p0795) | Trung bình | One pass tracking the last too-big and last in-range index |
@@ -2154,7 +2154,7 @@ flowchart TD
 
 ## <a id="p0466"></a>466. Count The Repetitions
 
-**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-repetitions/) · [Lời giải 4 ngôn ngữ](../../hard/0466-count-the-repetitions/)
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-repetitions/) · [Lời giải 4 ngôn ngữ](../../hard/0466-count-the-repetitions/) · **[▶ Xem hoạt hình](../../hard/0466-count-the-repetitions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3206,7 +3206,7 @@ flowchart TD
 
 ## <a id="p0719"></a>719. Find K-th Smallest Pair Distance
 
-**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) · [Lời giải 4 ngôn ngữ](../../hard/0719-find-k-th-smallest-pair-distance/)
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-th-smallest-pair-distance/) · [Lời giải 4 ngôn ngữ](../../hard/0719-find-k-th-smallest-pair-distance/) · **[▶ Xem hoạt hình](../../hard/0719-find-k-th-smallest-pair-distance/animation.html)**
 
 ### Bài toán hỏi gì
 

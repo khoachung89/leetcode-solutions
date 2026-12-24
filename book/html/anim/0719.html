@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>719. Find K-th Smallest Pair Distance: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 719, Find K-th Smallest Pair Distance. Numbers sit as dots on a line, a ruler of length d slides over them to count close pairs, and a binary search picks the next ruler. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a binary search on the answer visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../02-hai-con-tro.html#p0719">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/find-k-th-smallest-pair-distance/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">719. Find K-th Smallest Pair Distance</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 719, Find K-th Smallest Pair Distance. Numbers sit as dots on a line, a ruler of length d slides over them to count close pairs, and a binary search picks the next ruler. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a binary search on the answer visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[9, 1, 4, 7, 3, 12], 6] },
+    twins: { name: ["Nhiều số trùng", "Equal numbers"], input: [[2, 2, 2, 8, 8], 7] },
+    book: { name: ["Ví dụ của đề", "LeetCode example"], input: [[1, 3, 1], 1] },
+  },
+  random() {
+    const n = 4 + Math.floor(Math.random() * 3);
+    return [Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 12)), 1 + Math.floor(Math.random() * n * (n - 1) / 2)];
+  },
+  code: [
+    "nums = sorted(nums)",
+    "def count_at_most(d):",
+    "    count = left = 0",
+    "    for right in range(n):",
+    "        while nums[right] - nums[left] > d: left += 1",
+    ["        count += right - left      # số cặp có right là đầu lớn", "        count += right - left      # pairs whose larger end is right"],
+    "    return count",
+    "lo, hi = 0, nums[-1] - nums[0]",
+    "while lo < hi:",
+    "    mid = (lo + hi) // 2",
+    "    if count_at_most(mid) >= k: hi = mid",
+    "    else: lo = mid + 1",
+    "return lo",
+  ],
+
+  record([nums, k]) {
+    const a = [...nums].sort((x, y) => x - y), n = a.length, total = n * (n - 1) / 2, top = a[n - 1] - a[0], steps = [];
+    const dist = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) dist.push(a[j] - a[i]);
+    dist.sort((x, y) => x - y);
+    const answer = dist[k - 1], count = (d) => dist.filter((x) => x <= d).length;
+    const seen = {};
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, arcs: [], seen: { ...seen }, calc: [], ...extra });
+    const pairs = (d, r) => { const out = []; for (let j = 0; j < n; j++) for (let i = 0; i < j; i++) if (a[j] - a[i] <= d && (r === undefined || j === r)) out.push([i, j]); return out; };
+    const at = pairs(answer).filter(([i, j]) => a[j] - a[i] === answer)[0], th = (x) => x + (x % 10 === 1 && x % 100 !== 11 ? "st" : x % 10 === 2 && x % 100 !== 12 ? "nd" : x % 10 === 3 && x % 100 !== 13 ? "rd" : "th"), P = (x) => x === 1 ? "pair" : "pairs";
+
+    push(0, ["Khoảng cách của từng cặp", "The distance of every pair"], [`${n} số nằm trên một trục. Cặp nào cũng có khoảng cách là <b>hiệu của hai số</b>. Ví dụ ${a[0]} và ${a[1]} cách nhau ${a[1] - a[0]}.`, `${n} numbers sit on a line. Every pair has a distance, <b>the difference of the two</b>. For example ${a[0]} and ${a[1]} are ${a[1] - a[0]} apart.`], { arcs: [[0, 1]], plain: true });
+    push(0, [`Tất cả có ${total} cặp`, total === 1 ? "There is 1 pair" : `There are ${total} pairs`], [`Xếp các khoảng cách từ nhỏ tới lớn. Khoảng cách trùng nhau vẫn <b>đếm riêng từng cặp</b>.`, `Line up the distances from small to large. Equal distances still <b>count once per pair</b>.`], { arcs: pairs(top), plain: true, list: true });
+    push(0, [`Cần khoảng cách nhỏ thứ ${k}`, `We want the ${th(k)} smallest`], [`Đứng thứ ${k} trong hàng là <b>${answer}</b>, chẳng hạn cặp ${a[at[0]]} và ${a[at[1]]}.`, `Number ${k} in the row is <b>${answer}</b>, for instance the pair ${a[at[0]]} and ${a[at[1]]}.`], { arcs: [at], list: true, pick: k - 1 });
+
+    push(1, ["Liệt kê hết rồi sắp xếp?", "List them all and sort?"], [`Ở đây chỉ ${total} cặp. Nhưng với 10 000 số thì có tới <b>49 995 000 cặp</b>. Vừa tốn bộ nhớ vừa tốn thời gian sắp xếp.`, `Here there ${total === 1 ? "is" : "are"} only ${total}. But 10,000 numbers make <b>49,995,000 pairs</b>: too much to store and to sort.`], { arcs: pairs(top), plain: true, list: true });
+    push(1, ["Đổi câu hỏi: đếm thay vì liệt kê", "Turn it around: count, do not list"], [`Hỏi ngược lại: <b>có bao nhiêu cặp cách nhau không quá d?</b> Với d = ${answer} là ${count(answer)} cặp, đủ ${k}. Nhưng thử từng d từ 0 lên thì có thể tới 1 000 000 lần đếm.`, `Ask the reverse: <b>how many pairs are at most d apart?</b> For d = ${answer} it is ${count(answer)}, enough for ${k}. But trying d = 0, 1, 2, … could take 1,000,000 counts.`], { arcs: pairs(answer), d: answer, list: true, upto: count(answer) });
+
+    push(2, ["Thước càng dài, đếm càng nhiều", "A longer ruler never counts fewer"], [`Khi d tăng, số cặp chỉ <b>tăng hoặc giữ nguyên</b>. Vậy tìm nhị phân được: tìm d <b>nhỏ nhất</b> có ít nhất ${k} cặp, trong khoảng 0 đến ${top}.`, `As d grows, the count only <b>rises or stays</b>. So binary search works: find the <b>smallest</b> d with at least ${k} ${P(k)}, between 0 and ${top}.`], { lo: 0, hi: top, lines: [0, 7] });
+    let lo = 0, hi = top, round = 0;
+    while (lo < hi) {
+      const mid = lo + hi >> 1, C = count(mid);
+      const base = { lo, hi, mid, d: mid };
+      push(2, [`Thử d = ${mid}`, `Try d = ${mid}`], [`${mid} ở giữa ${lo} và ${hi}. ${round ? "Lại trượt thước" : "Lấy một cái thước"} dài ${mid} để đếm các cặp nằm lọt trong thước.`, `${mid} is halfway between ${lo} and ${hi}. ${round ? "Slide the ruler again, now" : "Take a ruler"} ${mid} long, and count the pairs that fit inside it.`], { ...base, lines: [8, 9] });
+      let sum = 0, left = 0;
+      const parts = [];
+      for (let right = 0; right < n; right++) {
+        const was = left;
+        while (a[right] - a[left] > mid) left++;
+        sum += right - left; parts.push(right - left);
+        if (round || !right) continue;                    // later rounds go in one step
+        push(2, right === left ? [`right ở ${a[right]}: không có cặp`, `right at ${a[right]}: no pair`] : [`right ở ${a[right]}: thêm ${right - left} cặp`, `right at ${a[right]}: ${right - left} more ${P(right - left)}`], [`${left > was ? `Thước không với tới ${[...new Set(a.slice(was, left))].join(", ")}, nên <b>left tiến lên</b>. ` : "left đứng yên. "}${right === left ? "Trong thước chỉ có mình nó." : `Trong thước có ${right - left} số khác, mỗi số ghép với ${a[right]} thành một cặp.`}`, `${left > was ? `The ruler no longer reaches ${[...new Set(a.slice(was, left))].join(", ")}, so <b>left moves up</b>. ` : "left stays. "}${right === left ? "It is alone inside the ruler." : `The ruler holds ${right - left} other number${right - left === 1 ? ", which makes" : "s, each making"} a pair with ${a[right]}.`}`], { ...base, left, right, arcs: pairs(mid, right), old: pairs(mid).filter((p) => p[1] < right), calc: [{ c: "g0", t: [`đếm = <strong>${sum}</strong>`, `count = <strong>${sum}</strong>`] }], lines: [3, 4, 5] });
+      }
+      if (sum !== C) throw new Error("sliding window count differs from the list of distances");
+      seen[mid] = C;
+      const ok = C >= k, tally = [{ c: "g0", t: [`đếm = ${parts.join(" + ")} = <strong>${C}</strong>`, `count = ${parts.join(" + ")} = <strong>${C}</strong>`] }];
+      if (ok) hi = mid; else lo = mid + 1;
+      const rest = lo === hi ? [`Chỉ còn d = ${lo}.`, `Only d = ${lo} is left.`] : [`Còn ${lo} đến ${hi}.`, `Left: ${lo} to ${hi}.`];
+      push(2, ok ? [`${C} ≥ ${k}: đủ rồi, thử ngắn hơn`, `${C} ≥ ${k}: enough, try shorter`] : [`${C} < ${k}: chưa đủ, cần dài hơn`, `${C} < ${k}: too few, go longer`], [`${round ? "Đếm nhanh cả lượt: " : ""}d = ${mid} được ${C} cặp. ${ok ? `Đáp án là ${mid} <b>hoặc nhỏ hơn</b>, nên hi = ${mid}.` : `Đáp án <b>phải lớn hơn</b> ${mid}, nên lo = ${mid + 1}.`} ${rest[0]}`, `${round ? "The whole pass at once: " : ""}d = ${mid} gives ${C} ${P(C)}. ${ok ? `The answer is ${mid} <b>or smaller</b>, so hi = ${mid}.` : `The answer <b>must be larger</b> than ${mid}, so lo = ${mid + 1}.`} ${rest[1]}`], { d: mid, mid, lo, hi, arcs: pairs(mid), calc: tally, lines: ok ? [10] : [11] });
+      round++;
+    }
+    if (lo !== answer) throw new Error("binary search differs from sorting every distance");
+    push(2, [`lo = hi = ${lo}: dừng`, `lo = hi = ${lo}: stop`], [`${lo ? `d = ${lo - 1} chưa đủ ${k} cặp, d = ${lo} thì đủ. Vậy ở mức ${lo} có <b>cặp mới xuất hiện</b>, nên ${lo} đúng là một khoảng cách có thật.` : `Ngay d = 0 đã đủ ${k} cặp, tức là có số trùng nhau. Không thể nhỏ hơn 0.`}`, `${lo ? `d = ${lo - 1} gives fewer than ${k}, d = ${lo} gives enough. So <b>new pairs appear</b> at ${lo}, which means ${lo} really is a distance.` : `Even d = 0 gives ${k} ${P(k)}, so some numbers are equal. Nothing is below 0.`}`], { d: lo, lo, hi, arcs: pairs(lo).filter(([i, j]) => a[j] - a[i] === lo), lines: [12] });
+
+    push(3, [`Đáp án: ${answer}`, `The answer: ${answer}`], [`Khoảng cách nhỏ thứ ${k} là <b>${answer}</b>. Nhìn lại hàng đã xếp: đúng vị trí thứ ${k}.`, `The ${th(k)} smallest distance is <b>${answer}</b>. Check the sorted row: it stands at place ${k}.`], { arcs: [at], list: true, pick: k - 1 });
+    push(3, ["Chi phí", "Cost"], ["Sắp xếp <b>O(n log n)</b>. Mỗi lần đếm chỉ một lượt trượt thước, và có khoảng log W lần thử: <b>O(n log W)</b>, với W là hiệu lớn nhất. Bộ nhớ O(n).", "Sorting is <b>O(n log n)</b>. Each count is a single slide of the ruler, and there are about log W tries: <b>O(n log W)</b>, where W is the largest gap. O(n) memory."], { arcs: [at], list: true, pick: k - 1 });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khó tìm “phần tử thứ k”? Thử <b>đoán đáp án rồi đếm</b>. Nếu số đếm chỉ tăng theo đáp án đoán, tìm nhị phân sẽ dẫn thẳng tới đích.", "Hard to find the “k-th” directly? <b>Guess the answer and count</b>. If the count only grows with the guess, binary search leads you straight there."], { arcs: [at], list: true, pick: k - 1 });
+    return { a, n, k, top, dist, answer, steps };
+  },
+
+  draw(st, g, { a, n, k, top, dist }) {
+    const { W } = g, side = W >= 640, r = side ? 18 : 13, unit = Math.min(74, (W - 2 * r - 6) / Math.max(top, 1)), x0 = (W - top * unit) / 2, X = (v) => x0 + (v - a[0]) * unit;
+    // Dots; equal (or very close) numbers are stacked.
+    const lift = [];
+    a.forEach((v, i) => { let q = 0; while (lift.some((l, j) => l === q && Math.abs(X(a[j]) - X(v)) < 2 * r)) q++; lift[i] = q; });
+    const pile = Math.max(...lift), room = side ? 96 : 84, y = room + pile * (2 * r + 2) + r, Y = (i) => y - lift[i] * (2 * r + 2);
+    g.line("axis", Math.max(2, X(a[0]) - r - 4), y + r + 3, Math.min(W - 2, X(a[n - 1]) + r + 4), y + r + 3, { c: "soft", w: 1.5 });
+    if (st.d !== undefined) {
+      // The ruler lies under the axis and ends at `right` (or shows its length at the left end).
+      const to = st.right === undefined ? a[0] + st.d : a[st.right], from = Math.max(x0 - r, X(to - st.d)), end = Math.max(X(to), from + 3);
+      g.box("ruler", (from + end) / 2, y + r + 11, Math.max(5, end - from), 10, { c: "red", fill: "solid", r: 2 });
+    }
+    const arc = (i, j, o) => {
+      const same = X(a[i]) === X(a[j]);
+      if (same) { const e = X(a[i]) > W / 2 ? -1 : 1; return g.line(`a${i}-${j}`, X(a[i]) + e * (r + 1), Y(i), X(a[j]) + e * (r + 1), Y(j), { bend: -e * 9 * (j - i), ...o }); }
+      const len = X(a[j]) - X(a[i]);
+      g.line(`a${i}-${j}`, X(a[i]), Y(i) - r - 1, X(a[j]), Y(j) - r - 1, { bend: Math.min(room - 14, 10 + len * .22), ...o });
+    };
+    (st.old || []).forEach(([i, j]) => arc(i, j, { c: "g0", w: 1.5, dim: true }));
+    const near = {};
+    st.arcs.forEach(([i, j]) => { near[i] = near[j] = true; arc(i, j, { c: "g0", w: st.plain ? 1.8 : 3 }); });
+    a.forEach((v, i) => { const now = st.right === i; g.box("n" + i, X(v), Y(i), 2 * r, 2 * r, { t: String(v), r, size: side ? 18 : 15, c: now ? "red" : near[i] ? "g0" : "soft", fill: now || near[i] && !st.plain ? "tint" : "pane", on: now, edge: 1.5 }); });
+    const yt = y + r + 34;
+    if (st.right !== undefined) {
+      const xl = X(a[st.left]), xr = X(a[st.right]), clash = xr - xl < 44;
+      if (st.left === st.right) g.text("pr", Math.max(36, Math.min(W - 36, xr)), yt, "left = right", { size: 14, c: "red", bold: true });
+      else { const lx = Math.max(14, clash ? Math.min(xl, xr - 42) : xl); g.text("pl", lx, yt, "left", { size: 14, c: "g3", bold: true }); g.text("pr", Math.max(lx + 40, Math.min(W - 17, xr)), yt, "right", { size: 14, c: "red", bold: true }); }
+    } else if (st.d !== undefined) g.text("rl", Math.max(56, X(a[0]) - r + 40), yt, [`thước d = ${st.d}`, `ruler d = ${st.d}`], { size: 14, c: "red", bold: true });
+
+    const t0 = yt + 40;
+    if (st.list) {
+      // Every distance in order.
+      const m = dist.length, cw = Math.min(side ? 52 : 40, (W - 2) / m), xl = (W - m * cw) / 2;
+      g.text("lt", W / 2, t0 - 4, ["mọi khoảng cách, từ nhỏ tới lớn", "every distance, small to large"], { size: 14 });
+      dist.forEach((v, i) => { const hit = st.pick === i, inside = st.upto > i; g.box("d" + i, xl + (i + .5) * cw, t0 + 26, cw - 3, 32, { t: String(v), size: Math.min(17, cw * .68), c: hit ? "red" : inside ? "g0" : "line", fill: hit || inside ? "tint" : "pane", on: hit }); });
+      if (st.pick !== undefined || st.upto) g.text("dk", Math.max(30, Math.min(W - 30, xl + (k - .5) * cw)), t0 + 56, [`thứ ${k}`, `no. ${k}`], { size: 14, c: "red", bold: true });
+    } else if (st.lo !== undefined) {
+      // The candidates for d.
+      const m = top + 1, cw = Math.min(side ? 62 : 44, (W - 2) / m), xl = (W - m * cw) / 2, C = (d) => xl + (d + .5) * cw;
+      g.text("lt", W / 2, t0 - 4, ["các độ dài d có thể, và số cặp đã đếm", "possible lengths d, and pairs counted"], { size: 14 });
+      for (let d = 0; d < m; d++) {
+        const out = d < st.lo || d > st.hi, mid = st.mid === d;
+        g.box("c" + d, C(d), t0 + 26, cw - 3, 32, { t: String(d), size: Math.min(17, cw * .6), c: mid ? "red" : out ? "line" : "g2", fill: out && !mid ? "none" : "tint", on: mid, dim: out && !mid });
+        if (d in st.seen) g.text("s" + d, C(d), t0 + 54, String(st.seen[d]), { size: 14, c: "g0", bold: true });
+      }
+      if (st.lo === st.hi) g.text("tlo", Math.max(30, Math.min(W - 30, C(st.lo))), t0 + 76, "lo = hi", { size: 14, c: "g2", bold: true });
+      else { g.text("tlo", Math.max(10, C(st.lo)), t0 + 76, "lo", { size: 14, c: "g2", bold: true }); g.text("thi", Math.min(W - 10, C(st.hi)), t0 + 76, "hi", { size: 14, c: "g2", bold: true }); }
+    }
+    g.text("floor", 0, t0 + 76, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

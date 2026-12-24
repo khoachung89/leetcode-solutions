@@ -44,11 +44,11 @@ flowchart TD
 | 9 | [Palindrome Number](#p0009) | Dễ | Reverse the second half of the digits and compare |
 | 29 | [Divide Two Integers](#p0029) | Trung bình | Repeated doubling of the divisor, computed in negative numbers to avoid overflow |
 | 50 | [Pow(x, n)](#p0050) | Trung bình | Binary exponentiation (repeated squaring), negative n via 1/x |
-| 60 | [Permutation Sequence](#p0060) | Khó | Factorial number system: pick each digit by dividing the rank by (n-1)! |
+| 60 | [Permutation Sequence](#p0060) · [▶ Hoạt hình](../../hard/0060-permutation-sequence/animation.html) | Khó | Factorial number system: pick each digit by dividing the rank by (n-1)! |
 | 89 | [Gray Code](#p0089) | Trung bình | Reflected binary code: the i-th value is i XOR (i >> 1) |
 | 136 | [Single Number](#p0136) | Dễ | XOR of all elements |
 | 137 | [Single Number II](#p0137) | Trung bình | Per-bit counting modulo 3 with two bit masks |
-| 149 | [Max Points on a Line](#p0149) | Khó | Fix an anchor point and count reduced slopes in a hash map |
+| 149 | [Max Points on a Line](#p0149) · [▶ Hoạt hình](../../hard/0149-max-points-on-a-line/animation.html) | Khó | Fix an anchor point and count reduced slopes in a hash map |
 | 166 | [Fraction to Recurring Decimal](#p0166) | Trung bình | Long division, remembering where each remainder first appeared |
 | 168 | [Excel Sheet Column Title](#p0168) | Dễ | Bijective base-26 conversion (subtract 1 before each digit) |
 | 171 | [Excel Sheet Column Number](#p0171) | Dễ | Horner's rule in bijective base 26 |
@@ -60,7 +60,7 @@ flowchart TD
 | 204 | [Count Primes](#p0204) | Trung bình | Sieve of Eratosthenes starting each prime's sweep at its square |
 | 223 | [Rectangle Area](#p0223) | Trung bình | Inclusion-exclusion with the clamped overlap rectangle |
 | 231 | [Power of Two](#p0231) | Dễ | Single set bit check with n & (n - 1) |
-| 233 | [Number of Digit One](#p0233) | Khó | Count ones per decimal position from the high, current and low parts |
+| 233 | [Number of Digit One](#p0233) · [▶ Hoạt hình](../../hard/0233-number-of-digit-one/animation.html) | Khó | Count ones per decimal position from the high, current and low parts |
 | 258 | [Add Digits](#p0258) | Dễ | Digital root formula (mod 9) |
 | 260 | [Single Number III](#p0260) | Trung bình | XOR, then split by the lowest differing bit |
 | 263 | [Ugly Number](#p0263) | Dễ | Divide out the factors 2, 3 and 5 |
@@ -68,7 +68,7 @@ flowchart TD
 | 318 | [Maximum Product of Word Lengths](#p0318) | Trung bình | 26-bit letter masks; disjoint words have AND equal to 0 |
 | 319 | [Bulb Switcher](#p0319) | Trung bình | Count perfect squares: answer is the integer square root of n |
 | 326 | [Power of Three](#p0326) | Dễ | Divisor of the largest 32-bit power of three |
-| 335 | [Self Crossing](#p0335) | Khó | Check the three local crossing patterns |
+| 335 | [Self Crossing](#p0335) · [▶ Hoạt hình](../../hard/0335-self-crossing/animation.html) | Khó | Check the three local crossing patterns |
 | 338 | [Counting Bits](#p0338) | Dễ | DP on bits: bits(i) = bits(i >> 1) + (i & 1) |
 | 342 | [Power of Four](#p0342) | Dễ | Single set bit at an even position (bit mask 0x55555555) |
 | 343 | [Integer Break](#p0343) | Trung bình | Greedy split into as many 3s as possible (derived from the DP) |
@@ -85,12 +85,12 @@ flowchart TD
 | 401 | [Binary Watch](#p0401) | Dễ | Enumerate all times and count set bits |
 | 405 | [Convert a Number to Hexadecimal](#p0405) | Dễ | Read 4 bits at a time from the unsigned 32-bit value |
 | 453 | [Minimum Moves to Equal Array Elements](#p0453) | Trung bình | Math: raise n-1 equals lower one |
-| 458 | [Poor Pigs](#p0458) | Khó | Math: each pig is a base-(T+1) digit |
+| 458 | [Poor Pigs](#p0458) · [▶ Hoạt hình](../../hard/0458-poor-pigs/animation.html) | Khó | Math: each pig is a base-(T+1) digit |
 | 461 | [Hamming Distance](#p0461) | Dễ | XOR and bit count |
 | 462 | [Minimum Moves to Equal Array Elements II](#p0462) | Trung bình | Sort and move everything to the median |
 | 476 | [Number Complement](#p0476) | Dễ | XOR with an all-ones mask of the same width |
 | 477 | [Total Hamming Distance](#p0477) | Trung bình | Count ones per bit position |
-| 479 | [Largest Palindrome Product](#p0479) | Khó | Enumerate palindromes from the top and solve a quadratic for the factors |
+| 479 | [Largest Palindrome Product](#p0479) · [▶ Hoạt hình](../../hard/0479-largest-palindrome-product/animation.html) | Khó | Enumerate palindromes from the top and solve a quadratic for the factors |
 | 492 | [Construct the Rectangle](#p0492) | Dễ | Scan widths down from the square root |
 | 504 | [Base 7](#p0504) | Dễ | Repeated division by 7 |
 | 507 | [Perfect Number](#p0507) | Dễ | Sum divisors in pairs up to the square root |
@@ -99,8 +99,8 @@ flowchart TD
 | 553 | [Optimal Division](#p0553) | Trung bình | Math observation: divide by the smallest denominator |
 | 556 | [Next Greater Element III](#p0556) | Trung bình | Next permutation of the digits |
 | 561 | [Array Partition](#p0561) | Dễ | Sort and sum every other element |
-| 564 | [Find the Closest Palindrome](#p0564) | Khó | Candidate palindromes from the mirrored left half |
-| 587 | [Erect the Fence](#p0587) | Khó | Andrew's monotone chain keeping collinear points |
+| 564 | [Find the Closest Palindrome](#p0564) · [▶ Hoạt hình](../../hard/0564-find-the-closest-palindrome/animation.html) | Khó | Candidate palindromes from the mirrored left half |
+| 587 | [Erect the Fence](#p0587) · [▶ Hoạt hình](../../hard/0587-erect-the-fence/animation.html) | Khó | Andrew's monotone chain keeping collinear points |
 | 592 | [Fraction Addition and Subtraction](#p0592) | Trung bình | Parse fractions and keep a reduced running sum with gcd |
 | 593 | [Valid Square](#p0593) | Trung bình | Sort the six squared pairwise distances |
 | 598 | [Range Addition II](#p0598) | Dễ | Intersect the rectangles: min rows times min columns |
@@ -108,7 +108,7 @@ flowchart TD
 | 667 | [Beautiful Arrangement II](#p0667) | Trung bình | Constructive: ascending prefix, then a low-high zigzag for k distinct gaps |
 | 670 | [Maximum Swap](#p0670) | Trung bình | Greedy: first digit that has a bigger digit later, swapped with that digit's last copy |
 | 672 | [Bulb Switcher II](#p0672) | Trung bình | Only button parities matter; enumerate the 16 parity choices on the first 6 bulbs |
-| 679 | [24 Game](#p0679) | Khó | Backtracking: merge any two numbers with any operation until one value is left |
+| 679 | [24 Game](#p0679) · [▶ Hoạt hình](../../hard/0679-24-game/animation.html) | Khó | Backtracking: merge any two numbers with any operation until one value is left |
 | 693 | [Binary Number with Alternating Bits](#p0693) | Dễ | XOR with a shifted copy, then all-ones test |
 | 728 | [Self Dividing Numbers](#p0728) | Dễ | Digit check by brute force |
 | 738 | [Monotone Increasing Digits](#p0738) | Trung bình | Greedy digit scan from the right |
@@ -871,7 +871,7 @@ Mũi tên liền là lời gọi (n giảm một nửa), mũi tên đứt là gi
 
 ## <a id="p0060"></a>60. Permutation Sequence
 
-**Độ khó:** Khó · **Tag:** Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/permutation-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/0060-permutation-sequence/)
+**Độ khó:** Khó · **Tag:** Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/permutation-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/0060-permutation-sequence/) · **[▶ Xem hoạt hình](../../hard/0060-permutation-sequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1200,7 +1200,7 @@ Với `nums = [2, 2, 3, 2]` (nhị phân `10, 10, 11, 10`): bit 1 bật bốn l�
 
 ## <a id="p0149"></a>149. Max Points on a Line
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor · [Đề bài trên LeetCode](https://leetcode.com/problems/max-points-on-a-line/) · [Lời giải 4 ngôn ngữ](../../hard/0149-max-points-on-a-line/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Geometry, Euclidean Algorithm, Greatest Common Divisor · [Đề bài trên LeetCode](https://leetcode.com/problems/max-points-on-a-line/) · [Lời giải 4 ngôn ngữ](../../hard/0149-max-points-on-a-line/) · **[▶ Xem hoạt hình](../../hard/0149-max-points-on-a-line/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2188,7 +2188,7 @@ flowchart TD
 
 ## <a id="p0233"></a>233. Number of Digit One
 
-**Độ khó:** Khó · **Tag:** Math, Dynamic Programming, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-digit-one/) · [Lời giải 4 ngôn ngữ](../../hard/0233-number-of-digit-one/)
+**Độ khó:** Khó · **Tag:** Math, Dynamic Programming, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-digit-one/) · [Lời giải 4 ngôn ngữ](../../hard/0233-number-of-digit-one/) · **[▶ Xem hoạt hình](../../hard/0233-number-of-digit-one/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2839,7 +2839,7 @@ flowchart LR
 
 ## <a id="p0335"></a>335. Self Crossing
 
-**Độ khó:** Khó · **Tag:** Array, Math, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/self-crossing/) · [Lời giải 4 ngôn ngữ](../../hard/0335-self-crossing/)
+**Độ khó:** Khó · **Tag:** Array, Math, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/self-crossing/) · [Lời giải 4 ngôn ngữ](../../hard/0335-self-crossing/) · **[▶ Xem hoạt hình](../../hard/0335-self-crossing/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4219,7 +4219,7 @@ flowchart TD
 
 ## <a id="p0458"></a>458. Poor Pigs
 
-**Độ khó:** Khó · **Tag:** Math, Dynamic Programming, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/poor-pigs/) · [Lời giải 4 ngôn ngữ](../../hard/0458-poor-pigs/)
+**Độ khó:** Khó · **Tag:** Math, Dynamic Programming, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/poor-pigs/) · [Lời giải 4 ngôn ngữ](../../hard/0458-poor-pigs/) · **[▶ Xem hoạt hình](../../hard/0458-poor-pigs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4621,7 +4621,7 @@ flowchart TD
 
 ## <a id="p0479"></a>479. Largest Palindrome Product
 
-**Độ khó:** Khó · **Tag:** Math, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-palindrome-product/) · [Lời giải 4 ngôn ngữ](../../hard/0479-largest-palindrome-product/)
+**Độ khó:** Khó · **Tag:** Math, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-palindrome-product/) · [Lời giải 4 ngôn ngữ](../../hard/0479-largest-palindrome-product/) · **[▶ Xem hoạt hình](../../hard/0479-largest-palindrome-product/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5338,7 +5338,7 @@ So sánh với một cách ghép tệ hơn: `(1,6) (2,6) (2,5)` cho `1 + 2 + 2 =
 
 ## <a id="p0564"></a>564. Find the Closest Palindrome
 
-**Độ khó:** Khó · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-closest-palindrome/) · [Lời giải 4 ngôn ngữ](../../hard/0564-find-the-closest-palindrome/)
+**Độ khó:** Khó · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-closest-palindrome/) · [Lời giải 4 ngôn ngữ](../../hard/0564-find-the-closest-palindrome/) · **[▶ Xem hoạt hình](../../hard/0564-find-the-closest-palindrome/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5432,7 +5432,7 @@ Ví dụ biên: `n = 11` đã đối xứng, nên ứng viên `11` bị loại; 
 
 ## <a id="p0587"></a>587. Erect the Fence
 
-**Độ khó:** Khó · **Tag:** Array, Math, Geometry, Convex Hull, Polygons · [Đề bài trên LeetCode](https://leetcode.com/problems/erect-the-fence/) · [Lời giải 4 ngôn ngữ](../../hard/0587-erect-the-fence/)
+**Độ khó:** Khó · **Tag:** Array, Math, Geometry, Convex Hull, Polygons · [Đề bài trên LeetCode](https://leetcode.com/problems/erect-the-fence/) · [Lời giải 4 ngôn ngữ](../../hard/0587-erect-the-fence/) · **[▶ Xem hoạt hình](../../hard/0587-erect-the-fence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6096,7 +6096,7 @@ Ví dụ `n = 3`, `presses = 1`: bốn tập con một nút cho bốn trạng th
 
 ## <a id="p0679"></a>679. 24 Game
 
-**Độ khó:** Khó · **Tag:** Array, Math, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/24-game/) · [Lời giải 4 ngôn ngữ](../../hard/0679-24-game/)
+**Độ khó:** Khó · **Tag:** Array, Math, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/24-game/) · [Lời giải 4 ngôn ngữ](../../hard/0679-24-game/) · **[▶ Xem hoạt hình](../../hard/0679-24-game/animation.html)**
 
 ### Bài toán hỏi gì
 

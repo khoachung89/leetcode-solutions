@@ -36,13 +36,13 @@ flowchart TD
 |---:|---|---|---|
 | 164 | [Maximum Gap](#p0164) | Trung bình | Pigeonhole buckets keeping only each bucket's min and max |
 | 215 | [Kth Largest Element in an Array](#p0215) | Trung bình | Quickselect with a random pivot and three-way partition |
-| 218 | [The Skyline Problem](#p0218) | Khó | Divide and conquer: merge two skylines like merge sort |
+| 218 | [The Skyline Problem](#p0218) · [▶ Hoạt hình](../../hard/0218-the-skyline-problem/animation.html) | Khó | Divide and conquer: merge two skylines like merge sort |
 | 313 | [Super Ugly Number](#p0313) | Trung bình | One pointer per prime merging the sorted multiples (k-way merge DP) |
 | 324 | [Wiggle Sort II](#p0324) | Trung bình | Sort, then interleave both halves in reverse |
 | 373 | [Find K Pairs with Smallest Sums](#p0373) | Trung bình | K-way merge with a min-heap |
 | 395 | [Longest Substring with At Least K Repeating Characters](#p0395) | Trung bình | Divide and conquer on letters that occur fewer than k times |
 | 451 | [Sort Characters By Frequency](#p0451) | Trung bình | Counting and bucket sort by frequency |
-| 493 | [Reverse Pairs](#p0493) | Khó | Merge sort counting across halves |
+| 493 | [Reverse Pairs](#p0493) · [▶ Hoạt hình](../../hard/0493-reverse-pairs/animation.html) | Khó | Merge sort counting across halves |
 | 912 | [Sort an Array](#p0912) | Trung bình | Merge sort with a reusable buffer |
 | 973 | [K Closest Points to Origin](#p0973) | Trung bình | Quickselect on squared distance |
 | 1046 | [Last Stone Weight](#p1046) | Dễ | Max-heap simulation |
@@ -266,7 +266,7 @@ flowchart LR
 
 ## <a id="p0218"></a>218. The Skyline Problem
 
-**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/the-skyline-problem/) · [Lời giải 4 ngôn ngữ](../../hard/0218-the-skyline-problem/)
+**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Sweep Line, Sorting, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/the-skyline-problem/) · [Lời giải 4 ngôn ngữ](../../hard/0218-the-skyline-problem/) · **[▶ Xem hoạt hình](../../hard/0218-the-skyline-problem/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -769,7 +769,7 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 
 ## <a id="p0493"></a>493. Reverse Pairs
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-pairs/) · [Lời giải 4 ngôn ngữ](../../hard/0493-reverse-pairs/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-pairs/) · [Lời giải 4 ngôn ngữ](../../hard/0493-reverse-pairs/) · **[▶ Xem hoạt hình](../../hard/0493-reverse-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 

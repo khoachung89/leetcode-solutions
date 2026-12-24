@@ -47,19 +47,19 @@ flowchart TD
 | 74 | [Search a 2D Matrix](#p0074) | Trung bình | Binary search over the matrix read as one flat sorted array |
 | 81 | [Search in Rotated Sorted Array II](#p0081) | Trung bình | Binary search on the sorted half, shrinking both ends when duplicates hide it |
 | 153 | [Find Minimum in Rotated Sorted Array](#p0153) | Trung bình | Binary search comparing the middle with the right end |
-| 154 | [Find Minimum in Rotated Sorted Array II](#p0154) | Khó | Binary search against the right end, shrinking by one on ties |
+| 154 | [Find Minimum in Rotated Sorted Array II](#p0154) · [▶ Hoạt hình](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/animation.html) | Khó | Binary search against the right end, shrinking by one on ties |
 | 162 | [Find Peak Element](#p0162) | Trung bình | Binary search on the slope (compare mid with mid + 1) |
 | 240 | [Search a 2D Matrix II](#p0240) | Trung bình | Staircase search from the top-right corner |
 | 275 | [H-Index II](#p0275) | Trung bình | Binary search for the first i with citations[i] >= n - i |
 | 278 | [First Bad Version](#p0278) | Dễ | Binary search for the first true of a monotone predicate |
 | 374 | [Guess Number Higher or Lower](#p0374) | Dễ | Binary search on a three-way answer |
 | 378 | [Kth Smallest Element in a Sorted Matrix](#p0378) | Trung bình | Binary search on the value + staircase count |
-| 410 | [Split Array Largest Sum](#p0410) | Khó | Binary search on the answer with a greedy check |
+| 410 | [Split Array Largest Sum](#p0410) · [▶ Hoạt hình](../../hard/0410-split-array-largest-sum/animation.html) | Khó | Binary search on the answer with a greedy check |
 | 436 | [Find Right Interval](#p0436) | Trung bình | Sort starts with indices, binary search each end |
 | 441 | [Arranging Coins](#p0441) | Dễ | Binary search on the number of full rows |
-| 483 | [Smallest Good Base](#p0483) | Khó | Try each digit count, binary search the base |
+| 483 | [Smallest Good Base](#p0483) · [▶ Hoạt hình](../../hard/0483-smallest-good-base/animation.html) | Khó | Try each digit count, binary search the base |
 | 540 | [Single Element in a Sorted Array](#p0540) | Trung bình | Binary search on even indices by pair alignment |
-| 668 | [Kth Smallest Number in Multiplication Table](#p0668) | Khó | Binary search on the answer, counting entries <= mid row by row |
+| 668 | [Kth Smallest Number in Multiplication Table](#p0668) · [▶ Hoạt hình](../../hard/0668-kth-smallest-number-in-multiplication-table/animation.html) | Khó | Binary search on the answer, counting entries <= mid row by row |
 | 704 | [Binary Search](#p0704) | Dễ | Classic binary search on a closed interval |
 | 744 | [Find Smallest Letter Greater Than Target](#p0744) | Dễ | Binary search for the first greater letter with wrap-around |
 | 852 | [Peak Index in a Mountain Array](#p0852) | Trung bình | Binary search on the slope: compare arr[mid] with arr[mid + 1] |
@@ -834,7 +834,7 @@ Vì các giá trị khác nhau và `mid < hi`, trường hợp `nums[mid] == num
 
 ## <a id="p0154"></a>154. Find Minimum in Rotated Sorted Array II
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/) · **[▶ Xem hoạt hình](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1424,7 +1424,7 @@ flowchart LR
 
 ## <a id="p0410"></a>410. Split Array Largest Sum
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-largest-sum/) · [Lời giải 4 ngôn ngữ](../../hard/0410-split-array-largest-sum/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Dynamic Programming, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-largest-sum/) · [Lời giải 4 ngôn ngữ](../../hard/0410-split-array-largest-sum/) · **[▶ Xem hoạt hình](../../hard/0410-split-array-largest-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1666,7 +1666,7 @@ flowchart TD
 
 ## <a id="p0483"></a>483. Smallest Good Base
 
-**Độ khó:** Khó · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-good-base/) · [Lời giải 4 ngôn ngữ](../../hard/0483-smallest-good-base/)
+**Độ khó:** Khó · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-good-base/) · [Lời giải 4 ngôn ngữ](../../hard/0483-smallest-good-base/) · **[▶ Xem hoạt hình](../../hard/0483-smallest-good-base/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1837,7 +1837,7 @@ flowchart TD
 
 ## <a id="p0668"></a>668. Kth Smallest Number in Multiplication Table
 
-**Độ khó:** Khó · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) · [Lời giải 4 ngôn ngữ](../../hard/0668-kth-smallest-number-in-multiplication-table/)
+**Độ khó:** Khó · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/) · [Lời giải 4 ngôn ngữ](../../hard/0668-kth-smallest-number-in-multiplication-table/) · **[▶ Xem hoạt hình](../../hard/0668-kth-smallest-number-in-multiplication-table/animation.html)**
 
 ### Bài toán hỏi gì
 

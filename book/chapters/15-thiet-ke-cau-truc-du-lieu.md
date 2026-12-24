@@ -42,14 +42,14 @@ flowchart TD
 | 225 | [Implement Stack using Queues](#p0225) | Dễ | Single queue rotated after each push |
 | 232 | [Implement Queue using Stacks](#p0232) | Dễ | Inbox and outbox stacks, refill outbox only when empty |
 | 284 | [Peeking Iterator](#p0284) | Trung bình | Read one item ahead into a buffer |
-| 295 | [Find Median from Data Stream](#p0295) | Khó | Two heaps: max-heap for the lower half, min-heap for the upper half |
-| 297 | [Serialize and Deserialize Binary Tree](#p0297) | Khó | Level-order encoding with a null marker, rebuilt with a queue |
+| 295 | [Find Median from Data Stream](#p0295) · [▶ Hoạt hình](../../hard/0295-find-median-from-data-stream/animation.html) | Khó | Two heaps: max-heap for the lower half, min-heap for the upper half |
+| 297 | [Serialize and Deserialize Binary Tree](#p0297) · [▶ Hoạt hình](../../hard/0297-serialize-and-deserialize-binary-tree/animation.html) | Khó | Level-order encoding with a null marker, rebuilt with a queue |
 | 341 | [Flatten Nested List Iterator](#p0341) | Trung bình | Lazy DFS with an explicit stack of (list, index) frames |
 | 355 | [Design Twitter](#p0355) | Trung bình | Per-user timestamped tweet lists merged with a max-heap (k-way merge) |
 | 380 | [Insert Delete GetRandom O(1)](#p0380) | Trung bình | Array plus value-to-index map, swap with last on delete |
-| 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) | Khó | Array plus value-to-index-set map, swap with last on delete |
-| 432 | [All O`one Data Structure](#p0432) | Khó | Hash map into a doubly linked list of count buckets |
-| 460 | [LFU Cache](#p0460) | Khó | Hash maps of key nodes and frequency lists |
+| 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) · [▶ Hoạt hình](../../hard/0381-insert-delete-getrandom-o1-duplicates-allowed/animation.html) | Khó | Array plus value-to-index-set map, swap with last on delete |
+| 432 | [All O`one Data Structure](#p0432) · [▶ Hoạt hình](../../hard/0432-all-oone-data-structure/animation.html) | Khó | Hash map into a doubly linked list of count buckets |
+| 460 | [LFU Cache](#p0460) · [▶ Hoạt hình](../../hard/0460-lfu-cache/animation.html) | Khó | Hash maps of key nodes and frequency lists |
 | 535 | [Encode and Decode TinyURL](#p0535) | Trung bình | Counter in base 62 with two hash maps |
 | 622 | [Design Circular Queue](#p0622) | Trung bình | Ring buffer with head index and count |
 | 641 | [Design Circular Deque](#p0641) | Trung bình | Ring buffer with head index and count |
@@ -620,7 +620,7 @@ Lưu ý riêng cho C#: trên LeetCode, `IEnumerator<int>` được truyền vào
 
 ## <a id="p0295"></a>295. Find Median from Data Stream
 
-**Độ khó:** Khó · **Tag:** Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/find-median-from-data-stream/) · [Lời giải 4 ngôn ngữ](../../hard/0295-find-median-from-data-stream/)
+**Độ khó:** Khó · **Tag:** Two Pointers, Design, Sorting, Heap (Priority Queue), Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/find-median-from-data-stream/) · [Lời giải 4 ngôn ngữ](../../hard/0295-find-median-from-data-stream/) · **[▶ Xem hoạt hình](../../hard/0295-find-median-from-data-stream/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -716,7 +716,7 @@ flowchart LR
 
 ## <a id="p0297"></a>297. Serialize and Deserialize Binary Tree
 
-**Độ khó:** Khó · **Tag:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) · [Lời giải 4 ngôn ngữ](../../hard/0297-serialize-and-deserialize-binary-tree/)
+**Độ khó:** Khó · **Tag:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/) · [Lời giải 4 ngôn ngữ](../../hard/0297-serialize-and-deserialize-binary-tree/) · **[▶ Xem hoạt hình](../../hard/0297-serialize-and-deserialize-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1078,7 +1078,7 @@ Kiểm thử bài ngẫu nhiên thế nào? Không thể đòi một giá trị 
 
 ## <a id="p0381"></a>381. Insert Delete GetRandom O(1) - Duplicates allowed
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) · [Lời giải 4 ngôn ngữ](../../hard/0381-insert-delete-getrandom-o1-duplicates-allowed/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) · [Lời giải 4 ngôn ngữ](../../hard/0381-insert-delete-getrandom-o1-duplicates-allowed/) · **[▶ Xem hoạt hình](../../hard/0381-insert-delete-getrandom-o1-duplicates-allowed/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1162,7 +1162,7 @@ Kiểm thử: một lần `getRandom` được chấp nhận nếu là một tro
 
 ## <a id="p0432"></a>432. All O`one Data Structure
 
-**Độ khó:** Khó · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/all-oone-data-structure/) · [Lời giải 4 ngôn ngữ](../../hard/0432-all-oone-data-structure/)
+**Độ khó:** Khó · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/all-oone-data-structure/) · [Lời giải 4 ngôn ngữ](../../hard/0432-all-oone-data-structure/) · **[▶ Xem hoạt hình](../../hard/0432-all-oone-data-structure/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1244,7 +1244,7 @@ flowchart TD
 
 ## <a id="p0460"></a>460. LFU Cache
 
-**Độ khó:** Khó · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/lfu-cache/) · [Lời giải 4 ngôn ngữ](../../hard/0460-lfu-cache/)
+**Độ khó:** Khó · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/lfu-cache/) · [Lời giải 4 ngôn ngữ](../../hard/0460-lfu-cache/) · **[▶ Xem hoạt hình](../../hard/0460-lfu-cache/animation.html)**
 
 ### Bài toán hỏi gì
 

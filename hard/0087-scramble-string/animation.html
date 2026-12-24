@@ -94,7 +94,7 @@ h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; m
 <header>
   <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/scramble-string/">Đề LeetCode</a>
     <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
-  <h1>87. Scramble String</h1>
+  <h1 id="title">87. Scramble String</h1>
 </header>
 <nav id="parts"></nav>
 <main>
@@ -488,7 +488,7 @@ function step(d) { playing = false; show(at + d); }
 
 function words() {
   document.documentElement.lang = lang ? "en" : "vi";
-  document.title = `87. Scramble String: ${t(UI.doc)}`;
+  document.title = $("title").textContent + ": " + t(UI.doc);
   [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
   $("back").textContent = lang ? backEn : backVi;
   $("leet").textContent = t(UI.leet);

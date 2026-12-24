@@ -39,26 +39,26 @@ flowchart TD
 | 55 | [Jump Game](#p0055) | Trung bình | Greedy scan tracking the farthest reachable index |
 | 122 | [Best Time to Buy and Sell Stock II](#p0122) | Trung bình | Greedy: sum every positive day-to-day difference |
 | 134 | [Gas Station](#p0134) | Trung bình | Greedy single pass: reset the start when the tank goes negative |
-| 135 | [Candy](#p0135) | Khó | Two greedy passes, left-to-right then right-to-left |
+| 135 | [Candy](#p0135) · [▶ Hoạt hình](../../hard/0135-candy/animation.html) | Khó | Two greedy passes, left-to-right then right-to-left |
 | 179 | [Largest Number](#p0179) | Trung bình | Sort by the concatenation comparator a+b vs b+a |
-| 321 | [Create Maximum Number](#p0321) | Khó | Split k, monotonic-stack pick, greedy suffix merge |
-| 330 | [Patching Array](#p0330) | Khó | Greedy reach of covered sums [1, miss) |
+| 321 | [Create Maximum Number](#p0321) · [▶ Hoạt hình](../../hard/0321-create-maximum-number/animation.html) | Khó | Split k, monotonic-stack pick, greedy suffix merge |
+| 330 | [Patching Array](#p0330) · [▶ Hoạt hình](../../hard/0330-patching-array/animation.html) | Khó | Greedy reach of covered sums [1, miss) |
 | 334 | [Increasing Triplet Subsequence](#p0334) | Trung bình | Greedy: track smallest first and second |
 | 376 | [Wiggle Subsequence](#p0376) | Trung bình | Two-state DP (last step up / down) in O(1) space |
 | 406 | [Queue Reconstruction by Height](#p0406) | Trung bình | Sort tallest first, insert at index k |
 | 435 | [Non-overlapping Intervals](#p0435) | Trung bình | Greedy: sort by end, keep the earliest-ending compatible interval |
 | 452 | [Minimum Number of Arrows to Burst Balloons](#p0452) | Trung bình | Greedy by earliest end after sorting |
-| 502 | [IPO](#p0502) | Khó | Greedy: sort by capital, max-heap of affordable profits |
-| 517 | [Super Washing Machines](#p0517) | Khó | Greedy bound on boundary flow and per-machine surplus |
+| 502 | [IPO](#p0502) · [▶ Hoạt hình](../../hard/0502-ipo/animation.html) | Khó | Greedy: sort by capital, max-heap of affordable profits |
+| 517 | [Super Washing Machines](#p0517) · [▶ Hoạt hình](../../hard/0517-super-washing-machines/animation.html) | Khó | Greedy bound on boundary flow and per-machine surplus |
 | 605 | [Can Place Flowers](#p0605) | Dễ | Greedy left-to-right planting at every legal empty plot |
 | 621 | [Task Scheduler](#p0621) | Trung bình | Counting formula: frames built around the most frequent task |
-| 630 | [Course Schedule III](#p0630) | Khó | Sort by deadline, max-heap of durations, drop the longest when late |
+| 630 | [Course Schedule III](#p0630) · [▶ Hoạt hình](../../hard/0630-course-schedule-iii/animation.html) | Khó | Sort by deadline, max-heap of durations, drop the longest when late |
 | 649 | [Dota2 Senate](#p0649) | Trung bình | Two queues of turn indices (greedy ban of the next opponent) |
 | 659 | [Split Array into Consecutive Subsequences](#p0659) | Trung bình | Greedy with counts of unused values and of runs ending at each value |
 | 665 | [Non-decreasing Array](#p0665) | Trung bình | Greedy single pass: at the one drop, lower the left value if possible, else raise the right |
-| 757 | [Set Intersection Size At Least Two](#p0757) | Khó | Greedy by right end, keeping the two largest chosen points |
+| 757 | [Set Intersection Size At Least Two](#p0757) · [▶ Hoạt hình](../../hard/0757-set-intersection-size-at-least-two/animation.html) | Khó | Greedy by right end, keeping the two largest chosen points |
 | 763 | [Partition Labels](#p0763) | Trung bình | Greedy scan using each letter's last occurrence |
-| 765 | [Couples Holding Hands](#p0765) | Khó | Greedy swap with a position index (cycles of couples) |
+| 765 | [Couples Holding Hands](#p0765) · [▶ Hoạt hình](../../hard/0765-couples-holding-hands/animation.html) | Khó | Greedy swap with a position index (cycles of couples) |
 | 767 | [Reorganize String](#p0767) | Trung bình | Count letters, fill even slots then odd slots starting with the commonest |
 | 846 | [Hand of Straights](#p0846) | Trung bình | Greedy: the smallest card left must start a group |
 | 857 | [Minimum Cost to Hire K Workers](#p0857) | Khó | Sort by wage/quality ratio, max-heap keeps the k smallest qualities |
@@ -610,7 +610,7 @@ flowchart TD
 
 ## <a id="p0135"></a>135. Candy
 
-**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/candy/) · [Lời giải 4 ngôn ngữ](../../hard/0135-candy/)
+**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/candy/) · [Lời giải 4 ngôn ngữ](../../hard/0135-candy/) · **[▶ Xem hoạt hình](../../hard/0135-candy/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -771,7 +771,7 @@ Cặp `[121, 12]` cũng đáng chú ý: `'12112'` < `'12121'`, nên 12 đứng t
 
 ## <a id="p0321"></a>321. Create Maximum Number
 
-**Độ khó:** Khó · **Tag:** Array, Two Pointers, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/create-maximum-number/) · [Lời giải 4 ngôn ngữ](../../hard/0321-create-maximum-number/)
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/create-maximum-number/) · [Lời giải 4 ngôn ngữ](../../hard/0321-create-maximum-number/) · **[▶ Xem hoạt hình](../../hard/0321-create-maximum-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -860,7 +860,7 @@ flowchart LR
 
 ## <a id="p0330"></a>330. Patching Array
 
-**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/patching-array/) · [Lời giải 4 ngôn ngữ](../../hard/0330-patching-array/)
+**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/patching-array/) · [Lời giải 4 ngôn ngữ](../../hard/0330-patching-array/) · **[▶ Xem hoạt hình](../../hard/0330-patching-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1352,7 +1352,7 @@ flowchart LR
 
 ## <a id="p0502"></a>502. IPO
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/ipo/) · [Lời giải 4 ngôn ngữ](../../hard/0502-ipo/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/ipo/) · [Lời giải 4 ngôn ngữ](../../hard/0502-ipo/) · **[▶ Xem hoạt hình](../../hard/0502-ipo/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1441,7 +1441,7 @@ flowchart TD
 
 ## <a id="p0517"></a>517. Super Washing Machines
 
-**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/super-washing-machines/) · [Lời giải 4 ngôn ngữ](../../hard/0517-super-washing-machines/)
+**Độ khó:** Khó · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/super-washing-machines/) · [Lời giải 4 ngôn ngữ](../../hard/0517-super-washing-machines/) · **[▶ Xem hoạt hình](../../hard/0517-super-washing-machines/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1689,7 +1689,7 @@ flowchart TD
 
 ## <a id="p0630"></a>630. Course Schedule III
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0630-course-schedule-iii/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0630-course-schedule-iii/) · **[▶ Xem hoạt hình](../../hard/0630-course-schedule-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2029,7 +2029,7 @@ flowchart LR
 
 ## <a id="p0757"></a>757. Set Intersection Size At Least Two
 
-**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/set-intersection-size-at-least-two/) · [Lời giải 4 ngôn ngữ](../../hard/0757-set-intersection-size-at-least-two/)
+**Độ khó:** Khó · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/set-intersection-size-at-least-two/) · [Lời giải 4 ngôn ngữ](../../hard/0757-set-intersection-size-at-least-two/) · **[▶ Xem hoạt hình](../../hard/0757-set-intersection-size-at-least-two/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2192,7 +2192,7 @@ flowchart TD
 
 ## <a id="p0765"></a>765. Couples Holding Hands
 
-**Độ khó:** Khó · **Tag:** Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/couples-holding-hands/) · [Lời giải 4 ngôn ngữ](../../hard/0765-couples-holding-hands/)
+**Độ khó:** Khó · **Tag:** Greedy, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/couples-holding-hands/) · [Lời giải 4 ngôn ngữ](../../hard/0765-couples-holding-hands/) · **[▶ Xem hoạt hình](../../hard/0765-couples-holding-hands/animation.html)**
 
 ### Bài toán hỏi gì
 

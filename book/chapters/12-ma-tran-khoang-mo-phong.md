@@ -49,9 +49,9 @@ flowchart TD
 | 57 | [Insert Interval](#p0057) | Trung bình | Three-phase linear scan: copy before, absorb overlaps, copy after |
 | 59 | [Spiral Matrix II](#p0059) | Trung bình | Fill ring by ring with four shrinking boundaries |
 | 289 | [Game of Life](#p0289) | Trung bình | In-place simulation storing the next state in a second bit |
-| 352 | [Data Stream as Disjoint Intervals](#p0352) | Khó | Sorted list of disjoint intervals, binary search and merge with neighbours |
-| 363 | [Max Sum of Rectangle No Larger Than K](#p0363) | Khó | Row band compression + sorted prefix sums with binary search |
-| 391 | [Perfect Rectangle](#p0391) | Khó | Area sum plus odd-corner set |
+| 352 | [Data Stream as Disjoint Intervals](#p0352) · [▶ Hoạt hình](../../hard/0352-data-stream-as-disjoint-intervals/animation.html) | Khó | Sorted list of disjoint intervals, binary search and merge with neighbours |
+| 363 | [Max Sum of Rectangle No Larger Than K](#p0363) · [▶ Hoạt hình](../../hard/0363-max-sum-of-rectangle-no-larger-than-k/animation.html) | Khó | Row band compression + sorted prefix sums with binary search |
+| 391 | [Perfect Rectangle](#p0391) · [▶ Hoạt hình](../../hard/0391-perfect-rectangle/animation.html) | Khó | Area sum plus odd-corner set |
 | 412 | [Fizz Buzz](#p0412) | Dễ | Simulation by concatenating labels |
 | 419 | [Battleships in a Board](#p0419) | Trung bình | Count ship heads in one pass |
 | 495 | [Teemo Attacking](#p0495) | Dễ | Add the non-overlapping part of each interval |
@@ -60,7 +60,7 @@ flowchart TD
 | 566 | [Reshape the Matrix](#p0566) | Dễ | Row-major index mapping |
 | 661 | [Image Smoother](#p0661) | Dễ | Clamp the 3x3 neighbourhood to the grid and average it |
 | 674 | [Longest Continuous Increasing Subsequence](#p0674) | Dễ | One pass tracking the length of the current rising run |
-| 715 | [Range Module](#p0715) | Khó | Sorted disjoint intervals, merge on add and split on remove |
+| 715 | [Range Module](#p0715) · [▶ Hoạt hình](../../hard/0715-range-module/animation.html) | Khó | Sorted disjoint intervals, merge on add and split on remove |
 | 729 | [My Calendar I](#p0729) | Trung bình | Sorted disjoint intervals, binary search for the neighbours |
 | 731 | [My Calendar II](#p0731) | Trung bình | Keep bookings and their pairwise overlaps; reject anything touching an overlap |
 | 733 | [Flood Fill](#p0733) | Dễ | Iterative DFS on the grid |
@@ -665,7 +665,7 @@ Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xó
 
 ## <a id="p0352"></a>352. Data Stream as Disjoint Intervals
 
-**Độ khó:** Khó · **Tag:** Hash Table, Binary Search, Union-Find, Design, Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/0352-data-stream-as-disjoint-intervals/)
+**Độ khó:** Khó · **Tag:** Hash Table, Binary Search, Union-Find, Design, Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/0352-data-stream-as-disjoint-intervals/) · **[▶ Xem hoạt hình](../../hard/0352-data-stream-as-disjoint-intervals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -752,7 +752,7 @@ flowchart LR
 
 ## <a id="p0363"></a>363. Max Sum of Rectangle No Larger Than K
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Matrix, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/) · [Lời giải 4 ngôn ngữ](../../hard/0363-max-sum-of-rectangle-no-larger-than-k/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Matrix, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/) · [Lời giải 4 ngôn ngữ](../../hard/0363-max-sum-of-rectangle-no-larger-than-k/) · **[▶ Xem hoạt hình](../../hard/0363-max-sum-of-rectangle-no-larger-than-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -838,7 +838,7 @@ flowchart LR
 
 ## <a id="p0391"></a>391. Perfect Rectangle
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Geometry, Sweep Line · [Đề bài trên LeetCode](https://leetcode.com/problems/perfect-rectangle/) · [Lời giải 4 ngôn ngữ](../../hard/0391-perfect-rectangle/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Geometry, Sweep Line · [Đề bài trên LeetCode](https://leetcode.com/problems/perfect-rectangle/) · [Lời giải 4 ngôn ngữ](../../hard/0391-perfect-rectangle/) · **[▶ Xem hoạt hình](../../hard/0391-perfect-rectangle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1545,7 +1545,7 @@ flowchart TD
 
 ## <a id="p0715"></a>715. Range Module
 
-**Độ khó:** Khó · **Tag:** Design, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/range-module/) · [Lời giải 4 ngôn ngữ](../../hard/0715-range-module/)
+**Độ khó:** Khó · **Tag:** Design, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/range-module/) · [Lời giải 4 ngôn ngữ](../../hard/0715-range-module/) · **[▶ Xem hoạt hình](../../hard/0715-range-module/animation.html)**
 
 ### Bài toán hỏi gì
 

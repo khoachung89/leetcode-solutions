@@ -40,10 +40,10 @@ flowchart TD
 | 20 | [Valid Parentheses](#p0020) | Dễ | Stack of open brackets, matched against each closer |
 | 32 | [Longest Valid Parentheses](#p0032) · [▶ Hoạt hình](../../hard/0032-longest-valid-parentheses/animation.html) | Khó | Stack of indices with a sentinel marking the last unmatched position |
 | 71 | [Simplify Path](#p0071) | Trung bình | Split on slashes and keep a stack of directory names |
-| 84 | [Largest Rectangle in Histogram](#p0084) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
-| 85 | [Maximal Rectangle](#p0085) | Khó | Row-by-row column heights, then largest rectangle in a histogram per row |
+| 84 | [Largest Rectangle in Histogram](#p0084) · [▶ Hoạt hình](../../hard/0084-largest-rectangle-in-histogram/animation.html) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
+| 85 | [Maximal Rectangle](#p0085) · [▶ Hoạt hình](../../hard/0085-maximal-rectangle/animation.html) | Khó | Row-by-row column heights, then largest rectangle in a histogram per row |
 | 150 | [Evaluate Reverse Polish Notation](#p0150) | Trung bình | Operand stack: pop two on each operator |
-| 224 | [Basic Calculator](#p0224) | Khó | Running sum with a stack saving (result, sign) at each parenthesis |
+| 224 | [Basic Calculator](#p0224) · [▶ Hoạt hình](../../hard/0224-basic-calculator/animation.html) | Khó | Running sum with a stack saving (result, sign) at each parenthesis |
 | 227 | [Basic Calculator II](#p0227) | Trung bình | One pass keeping the pending term instead of a stack |
 | 316 | [Remove Duplicate Letters](#p0316) | Trung bình | Greedy monotonic stack using each letter's last occurrence |
 | 385 | [Mini Parser](#p0385) | Trung bình | Stack of open lists while scanning the string |
@@ -58,7 +58,7 @@ flowchart TD
 | 682 | [Baseball Game](#p0682) | Dễ | Simulate the record with a stack of scores |
 | 735 | [Asteroid Collision](#p0735) | Trung bình | Stack simulation |
 | 739 | [Daily Temperatures](#p0739) | Trung bình | Monotonic decreasing stack of indices |
-| 768 | [Max Chunks To Make Sorted II](#p0768) | Khó | Monotonic stack of chunk maxima |
+| 768 | [Max Chunks To Make Sorted II](#p0768) · [▶ Hoạt hình](../../hard/0768-max-chunks-to-make-sorted-ii/animation.html) | Khó | Monotonic stack of chunk maxima |
 | 769 | [Max Chunks To Make Sorted](#p0769) | Trung bình | Prefix maximum equals index |
 | 853 | [Car Fleet](#p0853) | Trung bình | Sort by position from the target back, count strictly slower arrival times |
 | 901 | [Online Stock Span](#p0901) | Trung bình | Monotonic decreasing stack of (price, span) pairs |
@@ -390,7 +390,7 @@ Kết quả là `"/"` nối với các phần tử ngăn xếp bằng `"/"`; ng�
 
 ## <a id="p0084"></a>84. Largest Rectangle in Histogram
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack, Range Minimum/Maximum Query · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-rectangle-in-histogram/) · [Lời giải 4 ngôn ngữ](../../hard/0084-largest-rectangle-in-histogram/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack, Range Minimum/Maximum Query · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-rectangle-in-histogram/) · [Lời giải 4 ngôn ngữ](../../hard/0084-largest-rectangle-in-histogram/) · **[▶ Xem hoạt hình](../../hard/0084-largest-rectangle-in-histogram/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -478,7 +478,7 @@ Với các cột cao bằng nhau, lấy ra khi `>=` vẫn đúng: cột bị l�
 
 ## <a id="p0085"></a>85. Maximal Rectangle
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-rectangle/) · [Lời giải 4 ngôn ngữ](../../hard/0085-maximal-rectangle/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-rectangle/) · [Lời giải 4 ngôn ngữ](../../hard/0085-maximal-rectangle/) · **[▶ Xem hoạt hình](../../hard/0085-maximal-rectangle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -649,7 +649,7 @@ Duyệt hậu thứ tự cây trên (con trái, con phải, rồi nút) cho đú
 
 ## <a id="p0224"></a>224. Basic Calculator
 
-**Độ khó:** Khó · **Tag:** Math, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator/) · [Lời giải 4 ngôn ngữ](../../hard/0224-basic-calculator/)
+**Độ khó:** Khó · **Tag:** Math, String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator/) · [Lời giải 4 ngôn ngữ](../../hard/0224-basic-calculator/) · **[▶ Xem hoạt hình](../../hard/0224-basic-calculator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1942,7 +1942,7 @@ flowchart TD
 
 ## <a id="p0768"></a>768. Max Chunks To Make Sorted II
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0768-max-chunks-to-make-sorted-ii/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/max-chunks-to-make-sorted-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0768-max-chunks-to-make-sorted-ii/) · **[▶ Xem hoạt hình](../../hard/0768-max-chunks-to-make-sorted-ii/animation.html)**
 
 ### Bài toán hỏi gì
 

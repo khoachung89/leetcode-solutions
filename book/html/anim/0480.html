@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>480. Sliding Window Median: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 480, Sliding Window Median. A window slides over the numbers while two heaps hold the smaller and the larger half with the median between them; numbers that left stay crossed out until they reach a top. Viewers play, pause, step or scrub, switch language, change speed and try random arrays. It reads like a two heaps visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../03-cua-so-truot.html#p0480">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/sliding-window-median/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">480. Sliding Window Median</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 480, Sliding Window Median. A window slides over the numbers while two heaps hold the smaller and the larger half with the median between them; numbers that left stay crossed out until they reach a top. Viewers play, pause, step or scrub, switch language, change speed and try random arrays. It reads like a two heaps visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[1, 3, -1, -3, 5, 3, 6, 7], 3] },
+    even: { name: ["k chẵn", "Even k"], input: [[5, 2, 8, 1, 9, 4, 7], 4] },
+    stale: { name: ["Số cũ nằm lại lâu", "Old numbers linger"], input: [[9, 6, 1, 3, 5, 7, 9, 2], 3] },
+  },
+  random() {
+    const n = 6 + Math.floor(Math.random() * 3);
+    return [Array.from({ length: n }, () => Math.floor(Math.random() * 16) - 4), 2 + Math.floor(Math.random() * 3)];
+  },
+  code: [
+    "for i, x in enumerate(nums):",
+    "    if not low or x <= top(low): push(low, x)",
+    "    else: push(high, x)",
+    ["    rebalance()              # low bằng high, hoặc hơn một", "    rebalance()              # low equals high, or has one more"],
+    "    if i >= k:",
+    "        old = nums[i - k]; delayed[old] += 1",
+    "        shrink(half_of(old)); prune(half_of(old)); rebalance()",
+    "    if i >= k - 1:",
+    "        if k % 2: result.append(top(low))",
+    "        else: result.append((top(low) + top(high)) / 2)",
+    "def prune(heap):",
+    ["    while heap and delayed[top(heap)]:   # số rác ở đỉnh", "    while heap and delayed[top(heap)]:   # a stale top"],
+    "        delayed[top(heap)] -= 1; pop(heap)",
+  ],
+
+  record([nums, k]) {
+    const n = nums.length, steps = [], S = (v) => String(v).replace("-", "−"), item = (i) => ({ id: i, v: nums[i], old: false }), by = (a, b) => a.v - b.v || a.id - b.id;
+    let low = [], high = [], win = null;
+    const size = [0, 0], result = [], delayed = new Map();
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, low: low.map((x) => ({ ...x })), high: high.map((x) => ({ ...x })), win, result: [...result], size: [...size], ...extra });
+    const med = (a) => { const s = [...a].sort((p, q) => p - q), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+    const first = nums.slice(0, k).map((_, i) => item(i)).sort(by), many = n - k + 1, midv = k % 2 ? S(first[k >> 1].v) : `(${S(first[k / 2 - 1].v)} + ${S(first[k / 2].v)}) / 2 = ${S(med(nums.slice(0, k)))}`;
+
+    win = [0, k - 1];
+    push(0, ["Một cửa sổ trượt qua dãy số", "A window slides over the numbers"], [`Cửa sổ dài k = <b>${k}</b>, mỗi lần trượt sang phải một ô. Ở mỗi vị trí hãy cho biết <b>trung vị</b> của các số trong cửa sổ.`, `The window covers k = <b>${k}</b> number${k > 1 ? "s" : ""} and moves right one cell at a time. At every position report the <b>median</b> of what is inside.`]);
+    push(0, ["Trung vị là số đứng giữa", "The median is the middle value"], [`Xếp cửa sổ đầu theo thứ tự rồi lấy số ở giữa: <b>${midv}</b>.${k % 2 ? "" : " Vì k chẵn, có hai số ở giữa nên lấy trung bình."}`, `Sort the first window and take the middle: <b>${midv}</b>.${k % 2 ? "" : " As k is even there are two middle values, so take their average."}`], { sorted: first });
+    push(1, ["Xếp lại từng cửa sổ thì lâu", "Sorting every window is slow"], [`Ở đây có ${many} cửa sổ, mỗi cửa sổ xếp lại ${k} số. Với 100.000 số và k = 50.000 thì chỉ đọc các cửa sổ đã tốn <b>2,5 tỉ</b> lượt.`, `Here there ${many === 1 ? "is 1 window" : `are ${many} windows`} of ${k} number${k > 1 ? "s" : ""} to sort. With 100,000 numbers and k = 50,000, just reading the windows takes <b>2.5 billion</b> looks.`], { sorted: first });
+
+    // The two halves. low is kept ascending (its top is last), high ascending (its top is first).
+    const topL = () => low.at(-1), topH = () => high[0];
+    const prune = (side) => { const out = []; for (;;) { const heap = side ? high : low, t = side ? topH() : topL(); if (!t || !delayed.get(t.v)) return out; const at = heap.findIndex((x) => x.v === t.v && x.old), cut = heap.splice(at < 0 ? (side ? 0 : heap.length - 1) : at, 1)[0]; delayed.set(t.v, delayed.get(t.v) - 1); out.push(cut); } };
+    const balance = () => {
+      if (size[0] > size[1] + 1) { const x = low.pop(); high.push(x); high.sort(by); size[0]--; size[1]++; return { x, to: 1, gone: prune(0) }; }
+      if (size[0] < size[1]) { const x = high.shift(); low.push(x); low.sort(by); size[0]++; size[1]--; return { x, to: 0, gone: prune(1) }; }
+      return { gone: [] };
+    };
+    const add = (i) => { const x = item(i), side = !low.length || x.v <= topL().v ? 0 : 1; (side ? high : low).push(x); (side ? high : low).sort(by); size[side]++; const t = side ? null : low.at(-1); return { side, t, ...balance() }; };
+    const NAME = ["low", "high"], moved = (r) => r.x ? [` ${r.to ? "low nhiều hơn hai số" : "high nhiều hơn low"}, nên chuyển <b>${S(r.x.v)}</b> từ đỉnh sang ${NAME[r.to]}.`, ` ${r.to ? "low is two ahead" : "high is ahead"}, so its top <b>${S(r.x.v)}</b> moves to ${NAME[r.to]}.`] : ["", ""];
+    const swept = (a) => a.length ? [` Số rác ${a.map((x) => S(x.v)).join(", ")} lên tới đỉnh thì bị bỏ hẳn.`, ` Stale ${a.map((x) => S(x.v)).join(", ")} surfaced at a top and is thrown out.`] : ["", ""];
+
+    // Show the first window's heaps for the second trap, then start over.
+    for (let i = 0; i < k; i++) add(i);
+    push(1, ["Hai heap, nhưng xóa thế nào?", "Two heaps, but how to delete?"], [`Hai heap giữ nửa nhỏ và nửa lớn thì đọc ngay được số giữa. Nhưng khi trượt, số <b>${S(nums[0])}</b> phải rời đi. Heap chỉ cho lấy <b>đỉnh</b>, còn số cần xóa có thể nằm bất cứ đâu.`, `Two heaps with the smaller and larger half give the middle at once. But when the window slides, <b>${S(nums[0])}</b> must leave. A heap only gives up its <b>top</b>, and the number to delete may sit anywhere.`], { heaps: true, look: [0] });
+    low = []; high = []; size[0] = size[1] = 0; delayed.clear(); win = null;
+
+    push(2, ["Ý 1: chia cửa sổ làm hai nửa", "Idea 1: split the window in two"], ["<b>low</b> giữ nửa nhỏ, đỉnh là số lớn nhất. <b>high</b> giữ nửa lớn, đỉnh là số nhỏ nhất. Cho low bằng high hoặc hơn đúng một số, thì trung vị luôn nằm ở <b>hai đỉnh</b>.", "<b>low</b> holds the smaller half, its largest on top. <b>high</b> holds the larger half, its smallest on top. Keep low equal to high or one ahead, and the median always sits at the <b>two tops</b>."], { heaps: true, lines: [0, 1, 2, 3] });
+    push(2, ["Ý 2: xóa lười", "Idea 2: delete lazily"], ["Số rời cửa sổ chỉ bị <b>gạch tên</b> và không được đếm nữa. Nó nằm im trong heap, vì chỉ gây hại khi lên tới <b>đỉnh</b>. Khi đó mới bỏ nó đi.", "A number that leaves is only <b>crossed out</b> and no longer counted. It may stay inside the heap, as it can do harm only at the <b>top</b>. Only then is it thrown away."], { heaps: true, lines: [4, 5, 6, 10, 11, 12] });
+    let lazy = 0;
+    for (let i = 0; i < n; i++) {
+      win = [Math.max(0, i - k + 1), i];
+      const wide = i >= k;
+      if (wide) win = [i - k, i];
+      const a = add(i), m = moved(a), s1 = swept(a.gone);
+      const over = i === k ? [` Cửa sổ tạm có ${k + 1} số, bước sau sẽ bỏ số bên trái.`, ` The window briefly holds ${k + 1} numbers; the left one goes next.`] : ["", ""];
+      push(2, [`Thêm ${S(nums[i])} vào ${NAME[a.side]}`, `Add ${S(nums[i])} to ${NAME[a.side]}`], [`${a.side ? `${S(nums[i])} lớn hơn đỉnh của low` : size[0] + size[1] === 1 ? "low đang trống" : `${S(nums[i])} không lớn hơn đỉnh của low`}, nên vào <b>${NAME[a.side]}</b>.${m[0]}${s1[0]}${over[0]}`, `${a.side ? `${S(nums[i])} is larger than the top of low` : size[0] + size[1] === 1 ? "low is empty" : `${S(nums[i])} is not larger than the top of low`}, so it goes to <b>${NAME[a.side]}</b>.${m[1]}${s1[1]}${over[1]}`], { heaps: true, hot: i, moved: a.x?.id, lines: a.side ? [0, 2, 3] : [0, 1, 3] });
+      if (wide) {
+        const o = i - k, v = nums[o], side = v <= topL().v ? 0 : 1, heap = side ? high : low;
+        // Equal values are interchangeable: make sure this copy is the one in the right half.
+        if (!heap.some((x) => x.id === o)) { const twin = heap.find((x) => x.v === v && !x.old), me = (side ? low : high).find((x) => x.id === o); [twin.id, me.id] = [me.id, twin.id]; }
+        heap.find((x) => x.id === o).old = true;
+        delayed.set(v, (delayed.get(v) || 0) + 1); size[side]--;
+        const atTop = v === (side ? topH() : topL()).v, g1 = atTop ? prune(side) : [], b = balance(), mv = moved(b), s0 = swept(g1.slice(1)), s2 = swept(b.gone);
+        if (!atTop) lazy++;
+        win = [o + 1, i];
+        push(2, [`Số ${S(v)} rời cửa sổ`, `${S(v)} leaves the window`], [`${atTop ? `${S(v)} đang ở đỉnh ${NAME[side]} nên bỏ được ngay.` : `${S(v)} nằm sâu trong ${NAME[side]}: chỉ <b>gạch tên</b>, để đó.`}${s0[0]}${mv[0]}${s2[0]}`, `${atTop ? `${S(v)} is at the top of ${NAME[side]}, so it can go at once.` : `${S(v)} is deep inside ${NAME[side]}: just <b>cross it out</b> and leave it.`}${s0[1]}${mv[1]}${s2[1]}`], { heaps: true, moved: b.x?.id, left: o, lines: [4, 5, 6, 10, 11, 12] });
+      }
+      if (i >= k - 1) {
+        const M = k % 2 ? topL().v : (topL().v + topH().v) / 2, live = [...low, ...high].filter((x) => !x.old).map((x) => x.id).sort((p, q) => p - q);
+        if (M !== med(nums.slice(i - k + 1, i + 1)) || live.length !== k || live.some((id) => nums[id] === undefined)) throw new Error("the heaps differ from sorting the window");
+        result.push(M);
+        push(2, [`Trung vị: ${S(M)}`, `Median: ${S(M)}`], k % 2 ? [`k lẻ, low hơn high một số, nên số giữa chính là đỉnh của low: <b>${S(M)}</b>.`, `k is odd and low is one ahead, so the middle is the top of low: <b>${S(M)}</b>.`] : [`k chẵn, lấy trung bình hai đỉnh: (${S(topL().v)} + ${S(topH().v)}) / 2 = <b>${S(M)}</b>.`, `k is even, so average the two tops: (${S(topL().v)} + ${S(topH().v)}) / 2 = <b>${S(M)}</b>.`], { heaps: true, median: S(M), lines: k % 2 ? [7, 8] : [7, 9] });
+      }
+    }
+    push(3, ["Xong", "Done"], [`${result.length > 12 ? `Có ${result.length} trung vị` : `Các trung vị: <b>${result.map(S).join(", ")}</b>`}. ${lazy ? `Có <b>${lazy}</b> lần số rời đi không nằm ở đỉnh, chỉ bị gạch tên chứ không phải tìm để xóa.` : "Lần này số rời đi luôn nằm ngay ở đỉnh, hoặc không có số nào phải rời."}`, `${result.length > 12 ? `${result.length} medians were found` : `The median${result.length === 1 ? " is" : "s are"} <b>${result.map(S).join(", ")}</b>`}. ${lazy ? `<b>${lazy}</b> time${lazy === 1 ? "" : "s"} the leaving number was not at a top and was just crossed out, never searched for.` : "This time every leaving number was right at a top, or none had to leave."}`], { heaps: true });
+    push(3, ["Chi phí", "Cost"], ["Mỗi số vào ra heap một số lần cố định, mỗi lần O(log n): tổng <b>O(n log n)</b>. Số rác có thể nằm lại, nên bộ nhớ xấu nhất là <b>O(n)</b>.", "Each number enters and leaves the heaps a constant number of times (amortized), at O(log n) each: <b>O(n log n)</b>. Stale numbers may linger, so memory is <b>O(n)</b> at worst."], { heaps: true });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Cần số ở giữa: dùng <b>hai heap úp đỉnh vào nhau</b>. Cần xóa khỏi heap: <b>đánh dấu trước, bỏ sau</b> khi nó lên tới đỉnh.", "Need the middle: use <b>two heaps, top to top</b>. Need to delete from a heap: <b>mark now, remove later</b>, when it reaches the top."], { heaps: true });
+    return { nums, k, answer: result, steps, wide: Math.max(1, ...steps.flatMap((s) => [s.low.length, s.high.length])) };
+  },
+
+  draw(st, g, { nums, k, wide }) {
+    const { W } = g, n = nums.length, S = (v) => String(v).replace("-", "−"), cw = Math.min(72, (W - 6) / n), c = Math.min(46, cw - 5), X = (i) => W / 2 + (i - (n - 1) / 2) * cw, y = 30;
+    if (st.win) g.box("win", (X(st.win[0]) + X(st.win[1])) / 2, y, (st.win[1] - st.win[0]) * cw + c + 9, 52, { c: "red", on: true, fill: "none", layer: 0, r: 9 });
+    nums.forEach((v, i) => {
+      const inside = st.win && i >= st.win[0] && i <= st.win[1], leaves = st.win && inside && st.win[1] - st.win[0] === k;
+      g.box("n" + i, X(i), y, c, 38, { t: S(v), size: Math.min(19, c * .5), c: st.hot === i ? "red" : "line", on: st.hot === i, dash: leaves && i === st.win[0], dim: st.part >= 2 && !inside && .45 });
+    });
+    // One median under the middle of every window.
+    const ry = 84;
+    st.result.forEach((v, r) => { const t = S(v), now = st.median && r === st.result.length - 1; g.box("r" + r, X(r + (k - 1) / 2), ry, Math.min(cw - 4, 54), 28, { t, size: Math.min(16, (cw - 8) / t.length * 1.8), c: "g2", fill: now ? "solid" : "tint", r: 14, from: [W / 2, 200] }); });
+    g.text("rt", W / 2, ry + 27, st.result.length ? ["trung vị của từng cửa sổ", "the median of each window"] : "", { size: 14, c: "g2" });
+    const top = 134, hy = top + 62, bottom = top + 126, side = Math.min(W / 2 - 4, 440);
+    if (st.sorted) {
+      const p = Math.min(56, (W - 8) / k), mid = k % 2 ? [k >> 1] : [k / 2 - 1, k / 2];
+      g.text("st", W / 2, top + 14, ["cửa sổ đầu, đã xếp thứ tự", "the first window, sorted"], { size: 14 });
+      st.sorted.forEach((x, i) => g.box("s" + x.id, W / 2 + (i - (k - 1) / 2) * p, hy, p - 5, 38, { t: S(x.v), size: Math.min(19, p * .42), c: mid.includes(i) ? "g2" : "line", fill: mid.includes(i) ? "tint" : "pane", on: mid.includes(i), from: [X(x.id), y] }));
+      g.text("sm", W / 2, hy + 36, ["ở giữa", "middle"], { size: 14, bold: true, c: "g2" });
+    }
+    if (st.heaps) {
+      const p = Math.min(52, (side - 14) / wide), w = p - 4, zone = (s) => W / 2 + (s ? 1 : -1) * (side / 2 + 2);
+      for (const s of [0, 1]) {
+        g.box("z" + s, zone(s), top + 56, side, 96, { layer: 0, c: s ? "g1" : "g0" });
+        g.text("zt" + s, zone(s), top + 22, s ? ["high: nửa lớn", "high: larger half"] : ["low: nửa nhỏ", "low: smaller half"], { size: 15, bold: true, c: s ? "g1" : "g0" });
+        const heap = s ? st.high : st.low;
+        heap.forEach((x, i) => {
+          const far = s ? i : heap.length - 1 - i, px = W / 2 + (s ? 1 : -1) * (12 + p * (far + .5)), peak = far === 0;
+          const hot = st.hot === x.id || st.moved === x.id || st.look?.includes(x.id);
+          g.box("h" + x.id, px, hy, w, 36, { t: S(x.v), size: Math.min(18, w * .5), c: x.old ? "line" : hot ? "red" : s ? "g1" : "g0", fill: x.old ? "pane" : "tint", on: !x.old && (peak || hot), dash: x.old, dim: x.old && .55, from: [X(x.id), y] });
+          if (x.old) g.line("x" + x.id, px - w / 2 + 3, hy + 14, px + w / 2 - 3, hy - 14, { c: "red", w: 3, layer: 2 });
+        });
+        if (heap.length) g.text("pk" + s, W / 2 + (s ? 1 : -1) * (12 + p / 2 + (p < 40 ? 4 : 0)), hy + 29, ["đỉnh", "top"], { size: 14, c: s ? "g1" : "g0", bold: true });
+      }
+      const stale = st.low.concat(st.high).some((x) => x.old);
+      g.text("cap", W / 2, bottom - 6, st.median ? [`trung vị = ${st.median}`, `median = ${st.median}`] : stale ? ["gạch chéo: đã rời cửa sổ, không được đếm", "crossed out: left the window, not counted"] : ["heap vẽ theo thứ tự cho dễ nhìn", "heaps are drawn sorted, for easy reading"], { size: st.median ? 17 : 14, bold: !!st.median, c: st.median ? "g2" : "soft" });
+    }
+    g.text("floor", 0, bottom + 4, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

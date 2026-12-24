@@ -51,8 +51,8 @@ flowchart TD
 | 40 | [Combination Sum II](#p0040) | Trung bình | Backtracking over sorted input, skipping equal values at the same depth |
 | 46 | [Permutations](#p0046) | Trung bình | Backtracking with a used[] flag per position |
 | 47 | [Permutations II](#p0047) | Trung bình | Sort, then backtrack using equal values only in index order |
-| 51 | [N-Queens](#p0051) | Khó | Row-by-row backtracking with column and diagonal occupancy sets |
-| 52 | [N-Queens II](#p0052) | Khó | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
+| 51 | [N-Queens](#p0051) · [▶ Hoạt hình](../../hard/0051-n-queens/animation.html) | Khó | Row-by-row backtracking with column and diagonal occupancy sets |
+| 52 | [N-Queens II](#p0052) · [▶ Hoạt hình](../../hard/0052-n-queens-ii/animation.html) | Khó | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
 | 77 | [Combinations](#p0077) | Trung bình | Backtracking over increasing numbers, pruned when too few remain |
 | 78 | [Subsets](#p0078) | Trung bình | Iterative doubling: copy every subset so far and add the next number |
 | 79 | [Word Search](#p0079) | Trung bình | DFS backtracking from every cell, marking cells on the current path |
@@ -60,8 +60,8 @@ flowchart TD
 | 93 | [Restore IP Addresses](#p0093) | Trung bình | Backtrack over four 1-3 digit parts, pruning by remaining length |
 | 131 | [Palindrome Partitioning](#p0131) | Trung bình | Backtracking over cut points with a precomputed palindrome table |
 | 216 | [Combination Sum III](#p0216) | Trung bình | Backtracking over increasing digits with sum pruning |
-| 282 | [Expression Add Operators](#p0282) | Khó | Backtracking that tracks the running value and the last term |
-| 301 | [Remove Invalid Parentheses](#p0301) | Khó | Count the required removals, then backtrack keep/drop with a set |
+| 282 | [Expression Add Operators](#p0282) · [▶ Hoạt hình](../../hard/0282-expression-add-operators/animation.html) | Khó | Backtracking that tracks the running value and the last term |
+| 301 | [Remove Invalid Parentheses](#p0301) · [▶ Hoạt hình](../../hard/0301-remove-invalid-parentheses/animation.html) | Khó | Count the required removals, then backtrack keep/drop with a set |
 | 473 | [Matchsticks to Square](#p0473) | Trung bình | Backtracking into four sides, longest sticks first, skipping equal sides |
 | 491 | [Non-decreasing Subsequences](#p0491) | Trung bình | Backtracking with a per-level used set |
 | 526 | [Beautiful Arrangement](#p0526) | Trung bình | Bitmask DP over the set of used numbers |
@@ -717,7 +717,7 @@ flowchart LR
 
 ## <a id="p0051"></a>51. N-Queens
 
-**Độ khó:** Khó · **Tag:** Array, Backtracking, Algorithm X · [Đề bài trên LeetCode](https://leetcode.com/problems/n-queens/) · [Lời giải 4 ngôn ngữ](../../hard/0051-n-queens/)
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Algorithm X · [Đề bài trên LeetCode](https://leetcode.com/problems/n-queens/) · [Lời giải 4 ngôn ngữ](../../hard/0051-n-queens/) · **[▶ Xem hoạt hình](../../hard/0051-n-queens/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -801,7 +801,7 @@ flowchart TD
 
 ## <a id="p0052"></a>52. N-Queens II
 
-**Độ khó:** Khó · **Tag:** Backtracking, Algorithm X · [Đề bài trên LeetCode](https://leetcode.com/problems/n-queens-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0052-n-queens-ii/)
+**Độ khó:** Khó · **Tag:** Backtracking, Algorithm X · [Đề bài trên LeetCode](https://leetcode.com/problems/n-queens-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0052-n-queens-ii/) · **[▶ Xem hoạt hình](../../hard/0052-n-queens-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1495,7 +1495,7 @@ flowchart TD
 
 ## <a id="p0282"></a>282. Expression Add Operators
 
-**Độ khó:** Khó · **Tag:** Math, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/expression-add-operators/) · [Lời giải 4 ngôn ngữ](../../hard/0282-expression-add-operators/)
+**Độ khó:** Khó · **Tag:** Math, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/expression-add-operators/) · [Lời giải 4 ngôn ngữ](../../hard/0282-expression-add-operators/) · **[▶ Xem hoạt hình](../../hard/0282-expression-add-operators/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1590,7 +1590,7 @@ Ví dụ `1+2*3`: sau `1+2` có `value = 3`, `last = 2`. Gặp `*3`: bỏ `2` ra
 
 ## <a id="p0301"></a>301. Remove Invalid Parentheses
 
-**Độ khó:** Khó · **Tag:** String, Backtracking, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-invalid-parentheses/) · [Lời giải 4 ngôn ngữ](../../hard/0301-remove-invalid-parentheses/)
+**Độ khó:** Khó · **Tag:** String, Backtracking, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-invalid-parentheses/) · [Lời giải 4 ngôn ngữ](../../hard/0301-remove-invalid-parentheses/) · **[▶ Xem hoạt hình](../../hard/0301-remove-invalid-parentheses/animation.html)**
 
 ### Bài toán hỏi gì
 

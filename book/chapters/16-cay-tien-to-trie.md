@@ -36,16 +36,16 @@ flowchart TD
 |---:|---|---|---|
 | 208 | [Implement Trie (Prefix Tree)](#p0208) | Trung bình | Trie of child links with an end-of-word flag |
 | 211 | [Design Add and Search Words Data Structure](#p0211) | Trung bình | Trie with depth-first search branching on wildcards |
-| 212 | [Word Search II](#p0212) | Khó | Trie-guided backtracking with branch pruning |
+| 212 | [Word Search II](#p0212) · [▶ Hoạt hình](../../hard/0212-word-search-ii/animation.html) | Khó | Trie-guided backtracking with branch pruning |
 | 386 | [Lexicographical Numbers](#p0386) | Trung bình | Iterative pre-order walk of the implicit digit trie |
 | 421 | [Maximum XOR of Two Numbers in an Array](#p0421) | Trung bình | Greedy bit by bit with a hash set of prefixes |
-| 440 | [K-th Smallest in Lexicographical Order](#p0440) | Khó | Walk an implicit denary trie, skipping whole subtrees by size |
-| 472 | [Concatenated Words](#p0472) | Khó | Sort by length, then word-break DP against shorter words |
+| 440 | [K-th Smallest in Lexicographical Order](#p0440) · [▶ Hoạt hình](../../hard/0440-k-th-smallest-in-lexicographical-order/animation.html) | Khó | Walk an implicit denary trie, skipping whole subtrees by size |
+| 472 | [Concatenated Words](#p0472) · [▶ Hoạt hình](../../hard/0472-concatenated-words/animation.html) | Khó | Sort by length, then word-break DP against shorter words |
 | 648 | [Replace Words](#p0648) | Trung bình | Trie lookup of the shortest prefix |
 | 676 | [Implement Magic Dictionary](#p0676) | Trung bình | Wildcard pattern counts in a hash map |
 | 677 | [Map Sum Pairs](#p0677) | Trung bình | Trie with prefix sums updated by the change in value |
 | 720 | [Longest Word in Dictionary](#p0720) | Trung bình | Sorting with a set of buildable prefixes |
-| 745 | [Prefix and Suffix Search](#p0745) | Khó | Hash map of every prefix#suffix pair |
+| 745 | [Prefix and Suffix Search](#p0745) · [▶ Hoạt hình](../../hard/0745-prefix-and-suffix-search/animation.html) | Khó | Hash map of every prefix#suffix pair |
 | 820 | [Short Encoding of Words](#p0820) | Trung bình | Hash set: drop every word that is a proper suffix of another |
 | 1032 | [Stream of Characters](#p1032) | Khó | Trie of reversed words, walked from the newest letter |
 | 1268 | [Search Suggestions System](#p1268) | Trung bình | Sort, then lower-bound binary search per prefix |
@@ -243,7 +243,7 @@ flowchart TD
 
 ## <a id="p0212"></a>212. Word Search II
 
-**Độ khó:** Khó · **Tag:** Array, String, Backtracking, Trie, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/word-search-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0212-word-search-ii/)
+**Độ khó:** Khó · **Tag:** Array, String, Backtracking, Trie, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/word-search-ii/) · [Lời giải 4 ngôn ngữ](../../hard/0212-word-search-ii/) · **[▶ Xem hoạt hình](../../hard/0212-word-search-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -509,7 +509,7 @@ flowchart LR
 
 ## <a id="p0440"></a>440. K-th Smallest in Lexicographical Order
 
-**Độ khó:** Khó · **Tag:** Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) · [Lời giải 4 ngôn ngữ](../../hard/0440-k-th-smallest-in-lexicographical-order/)
+**Độ khó:** Khó · **Tag:** Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) · [Lời giải 4 ngôn ngữ](../../hard/0440-k-th-smallest-in-lexicographical-order/) · **[▶ Xem hoạt hình](../../hard/0440-k-th-smallest-in-lexicographical-order/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -604,7 +604,7 @@ flowchart TD
 
 ## <a id="p0472"></a>472. Concatenated Words
 
-**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Depth-First Search, Trie, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/concatenated-words/) · [Lời giải 4 ngôn ngữ](../../hard/0472-concatenated-words/)
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Depth-First Search, Trie, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/concatenated-words/) · [Lời giải 4 ngôn ngữ](../../hard/0472-concatenated-words/) · **[▶ Xem hoạt hình](../../hard/0472-concatenated-words/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1016,7 +1016,7 @@ flowchart TD
 
 ## <a id="p0745"></a>745. Prefix and Suffix Search
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/prefix-and-suffix-search/) · [Lời giải 4 ngôn ngữ](../../hard/0745-prefix-and-suffix-search/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/prefix-and-suffix-search/) · [Lời giải 4 ngôn ngữ](../../hard/0745-prefix-and-suffix-search/) · **[▶ Xem hoạt hình](../../hard/0745-prefix-and-suffix-search/animation.html)**
 
 ### Bài toán hỏi gì
 
