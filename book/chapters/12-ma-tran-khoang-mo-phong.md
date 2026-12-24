@@ -181,6 +181,16 @@ matrix = [[1]]
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Xoay 90° theo chiều kim đồng hồ thì hàng đầu `1, 2, 3` trở thành cột bên phải, còn cột đầu đọc từ dưới lên `7, 4, 1` trở thành hàng đầu. Số 5 ở tâm không đổi chỗ.
+
+### Giới hạn
+
+- `n = matrix.length = matrix[i].length`
+- `1 ≤ n ≤ 20`
+- `-1000 ≤ matrix[i][j] ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tạo ma trận mới `res[j][n-1-i] = matrix[i][j]` rồi chép lại. Dễ, nhưng tốn O(n²) bộ nhớ phụ, vi phạm yêu cầu.
@@ -276,6 +286,17 @@ matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
 matrix = [[7]]
 → [7]
 ```
+
+### Giải thích ví dụ
+
+Đi dọc hàng trên được `1, 2, 3`, xuống cạnh phải được `6, 9`, ngược lại hàng dưới được `8, 7`, lên cạnh trái được `4`, cuối cùng vào tâm lấy `5`.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 10`
+- `-100 ≤ matrix[i][j] ≤ 100`
 
 ### Cách nghĩ
 
@@ -383,6 +404,16 @@ intervals = [[4, 7], [1, 4]]
 → [[1, 7]]
 ```
 
+### Giải thích ví dụ
+
+`[1, 3]` và `[2, 6]` cùng phủ đoạn từ 2 đến 3 nên gộp thành `[1, 6]`. Hai khoảng `[8, 10]` và `[15, 18]` không chạm khoảng nào khác nên giữ nguyên.
+
+### Giới hạn
+
+- `1 ≤ intervals.length ≤ 10⁴`
+- `intervals[i].length = 2`
+- `0 ≤ start_i ≤ end_i ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** so mọi cặp khoảng, gộp khi chồng lấn, lặp lại tới khi không còn gì để gộp. O(n²) hoặc tệ hơn, và dễ sót vì gộp hai khoảng có thể tạo ra khoảng mới chồng với khoảng thứ ba.
@@ -476,6 +507,19 @@ newInterval = [4, 8]
 intervals = [], newInterval = [5, 7]
 → [[5, 7]]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, khoảng mới `[4, 8]` chồng lấn với `[3, 5]`, `[6, 7]` và chạm `[8, 10]` tại điểm 8. Bốn khoảng này gộp thành `[3, 10]`; còn `[1, 2]` và `[12, 16]` nằm ngoài nên giữ nguyên.
+
+### Giới hạn
+
+- `0 ≤ intervals.length ≤ 10⁴`
+- `intervals[i].length = 2`
+- `0 ≤ start_i ≤ end_i ≤ 10⁵`
+- `intervals` được sắp xếp tăng dần theo `start_i`
+- `newInterval.length = 2`
+- `0 ≤ start ≤ end ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -588,6 +632,14 @@ n = 2
 → [[1, 2], [4, 3]]
 ```
 
+### Giải thích ví dụ
+
+Các số từ 1 đến 9 được rải theo đường xoắn ốc: `1, 2, 3` trên hàng đầu, `4, 5` xuống cạnh phải, `6, 7` ngược sang trái ở hàng dưới, `8` đi lên, và `9` nằm ở tâm.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 20`
+
 ### Cách nghĩ
 
 - **Nhận ra bài cũ:** đây chính là [54. Spiral Matrix](#p0054) chạy ngược. Bài 54 đi theo đường xoắn ốc và **đọc** giá trị; bài này đi theo cùng đường đó và **ghi** một bộ đếm tăng dần. Thứ tự đi không đổi, chỉ đổi việc làm tại mỗi ô.
@@ -684,6 +736,17 @@ board = [[1]]
 ```
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
+### Giải thích ví dụ
+
+Ô sống tiếp tục sống khi có 2 hoặc 3 ô sống lân cận, ô chết sống lại khi có đúng 3. Ô sống ở hàng đầu chỉ có 1 ô sống lân cận là `(1, 2)` nên chết. Ô chết `(1, 0)` có đúng 3 ô sống lân cận là `(0, 1)`, `(2, 0)`, `(2, 1)` nên sống lại, và ô `(3, 1)` cũng sống lại nhờ ba ô sống ở hàng `2`.
+
+### Giới hạn
+
+- `m = board.length`
+- `n = board[i].length`
+- `1 ≤ m, n ≤ 25`
+- `board[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -798,6 +861,16 @@ addNum(6)
 getIntervals() → [[1, 3], [6, 7]]
 ```
 
+### Giải thích ví dụ
+
+Sau khi nhận `1`, `3`, `7`, ba số rời nhau nên mỗi số là một đoạn riêng. Thêm `2` lấp chỗ trống giữa `1` và `3`, gộp thành đoạn `[1, 3]`. Thêm `6` liền trước `7`, nên đoạn cuối thành `[6, 7]`.
+
+### Giới hạn
+
+- `0 ≤ value ≤ 10⁴`
+- Có tối đa `3·10⁴` lệnh gọi `addNum` và `getIntervals`
+- Có tối đa `10²` lệnh gọi `getIntervals`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu tập các số; mỗi lần hỏi thì sắp xếp rồi gom số liên tiếp. Thêm O(1) nhưng hỏi O(n log n) (hoặc O(miền giá trị) nếu dùng mảng đánh dấu). Tệ khi hỏi nhiều.
@@ -899,6 +972,18 @@ matrix = [[2, 2, -1]], k = 3
 matrix = [[5]], k = 5
 → 5
 ```
+
+### Giải thích ví dụ
+
+Hình chữ nhật gồm hai cột cuối của cả hai hàng, `[[0, 1], [-2, 3]]`, có tổng `0 + 1 - 2 + 3 = 2`. Tổng này đúng bằng ngưỡng `k = 2` nên không thể có tổng hợp lệ nào lớn hơn.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 100`
+- `-100 ≤ matrix[i][j] ≤ 100`
+- `-10⁵ ≤ k ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -1005,6 +1090,17 @@ rectangles = [[1, 1, 3, 3], [3, 1, 4, 2], [1, 3, 2, 4], [2, 2, 4, 4]]
 → false
 ```
 
+### Giải thích ví dụ
+
+Năm hình có diện tích `4 + 1 + 2 + 1 + 1 = 9`, phủ khít hình vuông `3 × 3` từ `(1, 1)` tới `(4, 4)`. Ở ví dụ thứ hai, dải có `x` từ 2 đến 3 bị bỏ trống. Ở ví dụ thứ ba, hình `[1, 1, 3, 3]` và `[2, 2, 4, 4]` chồng lên nhau ở ô vuông từ `(2, 2)` tới `(3, 3)`.
+
+### Giới hạn
+
+- `1 ≤ rectangles.length ≤ 2·10⁴`
+- `rectangles[i].length = 4`
+- `-10⁵ ≤ x_i < a_i ≤ 10⁵`
+- `-10⁵ ≤ y_i < b_i ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tô từng ô đơn vị lên lưới rồi kiểm tra mỗi ô được phủ đúng một lần. Tọa độ tới 10⁵ nên lưới có thể có 10¹⁰ ô, không khả thi.
@@ -1105,6 +1201,14 @@ n = 15
 → ["1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz", "13", "14", "FizzBuzz"]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, `3`, `6`, `9`, `12` chia hết cho 3 nên thành `"Fizz"`, `5` và `10` chia hết cho 5 nên thành `"Buzz"`, còn `15` chia hết cho cả hai nên thành `"FizzBuzz"`. Các số khác giữ nguyên dưới dạng chuỗi.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Cách viết thường gặp:** chuỗi `if / else if` với bốn nhánh. Bẫy kinh điển: nếu kiểm tra "chia hết cho 3" **trước** "chia hết cho 15", số 15 sẽ bị gán "Fizz" và không bao giờ tới nhánh "FizzBuzz". Thứ tự các nhánh trở thành chỗ dễ sai.
@@ -1201,6 +1305,17 @@ board = [["X"]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Ô `X` ở góc trên trái đứng riêng, là chiến hạm dài 1. Ba ô `X` ở cột cuối nối nhau theo chiều dọc, là một chiến hạm dài 3. Vậy có 2 chiến hạm.
+
+### Giới hạn
+
+- `m = board.length`
+- `n = board[i].length`
+- `1 ≤ m, n ≤ 200`
+- `board[i][j]` là `'.'` hoặc `'X'`
+
 ### Cách nghĩ
 
 - **Hướng quen thuộc:** đây giống bài đếm đảo [200. Number of Islands](14-do-thi-bfs-dfs.md#p0200): gặp ô `'X'` chưa thăm thì tăng đếm và loang DFS đánh dấu cả con tàu. O(mn) thời gian, nhưng cần mảng đánh dấu (hoặc sửa bàn cờ) và ngăn xếp.
@@ -1295,6 +1410,16 @@ timeSeries = [5], duration = 10
 → 10
 ```
 
+### Giải thích ví dụ
+
+Đòn ở giây 1 gây độc trong các giây 1 và 2, đòn ở giây 4 gây độc trong các giây 4 và 5, tổng 4 giây. Ở ví dụ thứ hai, đòn ở giây 2 đến khi độc cũ chưa hết và tính lại từ đầu, nên chỉ có các giây 1, 2, 3 bị trúng độc.
+
+### Giới hạn
+
+- `1 ≤ timeSeries.length ≤ 10⁴`
+- `0 ≤ timeSeries[i], duration ≤ 10⁷`
+- `timeSeries` được sắp xếp không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đánh dấu từng giây bị trúng độc vào một tập hợp rồi đếm. Thời gian và `duration` có thể tới 10⁷, nên tốn bộ nhớ và thời gian vô ích.
@@ -1376,6 +1501,18 @@ mat = [[1, 2], [3, 4]]
 mat = [[7]]
 → [7]
 ```
+
+### Giải thích ví dụ
+
+Các đường chéo lần lượt là `1`; rồi `2, 4` đi xuống; `7, 5, 3` đi lên; `6, 8` đi xuống; và cuối cùng `9`. Nối lại được `[1, 2, 4, 7, 5, 3, 6, 8, 9]`.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 10⁴`
+- `1 ≤ m * n ≤ 10⁴`
+- `-10⁵ ≤ mat[i][j] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -1483,6 +1620,21 @@ board = [["M"]], click = [0, 0]
 → [["X"]]
 ```
 
+### Giải thích ví dụ
+
+Ô được nhấp ở góc dưới trái không kề mìn nên thành `B` và mở lan sang các ô kề. Tám ô bao quanh quả mìn ở hàng 1, cột 2 đều kề đúng một mìn; bảy ô trong số đó được mở và mang số `1`. Riêng ô ngay trên quả mìn vẫn là `E`, vì xung quanh nó chỉ có mìn và các ô số, mà ô số thì không mở lan tiếp.
+
+### Giới hạn
+
+- `m = board.length`
+- `n = board[i].length`
+- `1 ≤ m, n ≤ 50`
+- `board[i][j]` là `'M'`, `'E'`, `'B'` hoặc một chữ số từ `'1'` đến `'8'`
+- `click.length = 2`
+- `0 ≤ click_r < m`
+- `0 ≤ click_c < n`
+- `board[click_r][click_c]` là `'M'` hoặc `'E'`
+
 ### Cách nghĩ
 
 - **Hai trường hợp ở ô được nhấp:**
@@ -1587,6 +1739,18 @@ mat = [[1, 2, 3, 4, 5, 6]], r = 3, c = 2
 → [[1, 2], [3, 4], [5, 6]]
 ```
 
+### Giải thích ví dụ
+
+Ma trận cũ có 4 phần tử, bằng `1 · 4`, nên đổi được. Đọc từng hàng thu được 1, 2, 3, 4, xếp vào một hàng duy nhất thành `[[1, 2, 3, 4]]`. Ở ví dụ thứ hai, kích thước `2 x 4` cần 8 phần tử nên ma trận cũ được giữ nguyên.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 100`
+- `-1000 ≤ mat[i][j] ≤ 1000`
+- `1 ≤ r, c ≤ 300`
+
 ### Cách nghĩ
 
 - **Cách trực quan:** trải phẳng ma trận thành một mảng một chiều, rồi cắt mảng đó thành `r` hàng, mỗi hàng `c` phần tử. Đúng, nhưng tốn thêm một mảng trung gian.
@@ -1675,6 +1839,17 @@ img = [[100, 200, 100], [200, 50, 200], [100, 200, 100]]
 img = [[7]]
 → [[7]]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, ô góc trên trái lấy trung bình 4 ô: `(100 + 200 + 200 + 50) / 4 = 137.5`, làm tròn xuống `137`. Ô giữa cạnh trên có 6 ô, tổng 850, cho `141`. Ô chính giữa có đủ 9 ô, tổng 1250, cho `138`.
+
+### Giới hạn
+
+- `m = img.length`
+- `n = img[i].length`
+- `1 ≤ m, n ≤ 200`
+- `0 ≤ img[i][j] ≤ 255`
 
 ### Cách nghĩ
 
@@ -1767,6 +1942,15 @@ nums = [2, 2, 2, 2, 2]
 nums = [5]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Đoạn đầu `[1, 3, 5]` tăng ngặt và dài 3. Đến số 4 thì bị giảm nên đoạn mới bắt đầu, `[4, 7]` chỉ dài 2. Dãy `1, 3, 5, 7` không được tính vì không liên tiếp.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -1870,6 +2054,15 @@ queryRange(13, 15) → false
 queryRange(16, 17) → true
 ```
 
+### Giải thích ví dụ
+
+Sau hai lệnh đầu, các khoảng đang theo dõi là `[10, 14)` và `[16, 20)`. `queryRange(10, 14)` nằm trọn trong khoảng đầu nên cho `true`. `queryRange(13, 15)` hỏi cả phần từ 14 đến 15 đã bị bỏ nên cho `false`. `queryRange(16, 17)` cho `true` vì lệnh xóa không đụng đến số 16.
+
+### Giới hạn
+
+- `1 ≤ left < right ≤ 10⁹`
+- Có tối đa `10⁴` lệnh gọi `addRange`, `queryRange` và `removeRange`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đánh dấu từng số nguyên trong một mảng hay tập hợp. Toạ độ tới `10^9` và mỗi khoảng có thể dài cả tỉ: không khả thi.
@@ -1970,6 +2163,15 @@ book(10, 20) → true
 book(15, 25) → false
 book(20, 30) → true
 ```
+
+### Giải thích ví dụ
+
+Lượt `[15, 25)` trùng với `[10, 20)` ở phần từ 15 đến 20 nên bị từ chối. Lượt `[20, 30)` được nhận vì `[10, 20)` không bao gồm thời điểm 20, và lượt `[15, 25)` đã bị từ chối nên không chiếm chỗ.
+
+### Giới hạn
+
+- `0 ≤ startTime < endTime ≤ 10⁹`
+- Có tối đa `1000` lệnh gọi `book`
 
 ### Cách nghĩ
 
@@ -2072,6 +2274,15 @@ book(5, 10) → true
 book(25, 55) → true
 ```
 
+### Giải thích ví dụ
+
+Sau ba lượt đầu, khoảng từ 10 đến 20 đã được đặt hai lần. Lượt `[5, 15)` sẽ làm phần từ 10 đến 15 bị đặt ba lần nên bị từ chối. Lượt `[5, 10)` dừng ngay trước đó nên được nhận. Lượt `[25, 55)` chỉ chồng lên `[10, 40)` và `[50, 60)` ở hai phần riêng biệt, mỗi phần thành hai lần, nên cũng được nhận.
+
+### Giới hạn
+
+- `0 ≤ startTime < endTime ≤ 10⁹`
+- Có tối đa `1000` lệnh gọi `book`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi lượt mới, tính độ chồng lấn lớn nhất trong `[start, end)` bằng cách xét mọi lượt cũ, chẳng hạn đếm số lượt phủ tại từng đầu mút. Đúng nhưng tốn O(n²) mỗi lần.
@@ -2168,6 +2379,19 @@ image = [[0, 0, 0], [0, 0, 0]], sr = 0, sc = 0, color = 0
 image = [[5]], sr = 0, sc = 0, color = 7
 → [[7]]
 ```
+
+### Giải thích ví dụ
+
+Ô bắt đầu ở chính giữa có màu 1. Năm ô màu 1 khác nối được với nó qua các ô kề cạnh nên đều đổi thành 2. Ô góc dưới phải cũng màu 1 nhưng hai ô kề nó đều màu 0, chỉ chạm ô giữa theo đường chéo, nên giữ nguyên.
+
+### Giới hạn
+
+- `m = image.length`
+- `n = image[i].length`
+- `1 ≤ m, n ≤ 50`
+- `0 ≤ image[i][j], color < 2¹⁶`
+- `0 ≤ sr < m`
+- `0 ≤ sc < n`
 
 ### Cách nghĩ
 
@@ -2270,6 +2494,17 @@ matrix = [[7]]
 → true
 ```
 
+### Giải thích ví dụ
+
+Mỗi đường chéo chỉ có một giá trị: đường chính là `1, 1, 1`, hai đường phía trên là `2, 2, 2` và `3, 3`, phía dưới là `5, 5`, còn các góc `4` và `9` đứng một mình. Ở ví dụ thứ hai, đường chính là `1, 2`, khác nhau, nên cho `false`.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 20`
+- `0 ≤ matrix[i][j] ≤ 99`
+
 ### Cách nghĩ
 
 - **Cách trực tiếp:** liệt kê từng đường chéo (bắt đầu từ mỗi ô của hàng đầu và cột đầu), đi dọc theo nó và so sánh mọi phần tử với phần tử đầu tiên. Đúng, nhưng phải viết hai vòng khởi đầu và tính toán điểm dừng.
@@ -2362,6 +2597,16 @@ board = ["XOX", " X ", "   "]
 board = ["XOX", "O O", "XOX"]
 → true
 ```
+
+### Giải thích ví dụ
+
+Bàn cờ chỉ có đúng một quân `O` và chưa có quân `X` nào. Vì X luôn đi trước nên khi O đã đi một nước thì trên bàn phải có sẵn một quân `X`; thế cờ này không thể xảy ra.
+
+### Giới hạn
+
+- `board.length = 3`
+- `board[i].length = 3`
+- `board[i][j]` là `'X'`, `'O'` hoặc `' '`
 
 ### Cách nghĩ
 
@@ -2462,6 +2707,17 @@ s = "a"
 → [1, 10]
 ```
 
+### Giải thích ví dụ
+
+Mỗi chữ rộng 10 điểm ảnh nên một dòng 100 điểm ảnh chứa vừa 10 chữ. 26 chữ cái chiếm hai dòng đầy (20 chữ), dòng thứ ba còn 6 chữ rộng `6 * 10 = 60`, vậy kết quả là `[3, 60]`.
+
+### Giới hạn
+
+- `widths.length = 26`
+- `2 ≤ widths[i] ≤ 10`
+- `1 ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng tham lam**: luôn nhét chữ vào dòng hiện tại nếu còn vừa. Đề đã cố định quy tắc nên không có lựa chọn nào khác để tối ưu.
@@ -2545,6 +2801,17 @@ grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
 grid = [[5, 5], [5, 5]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Giá trị lớn nhất của các hàng là 8, 7, 9, 3 và của các cột là 9, 4, 8, 7. Mỗi tòa nhà chỉ được cao tới số nhỏ hơn trong hai mức của hàng và cột chứa nó, nên lưới sau khi nâng là `[[8, 4, 8, 7], [7, 4, 7, 7], [9, 4, 8, 7], [3, 3, 3, 3]]`. Phần tăng theo từng hàng là `12 + 7 + 8 + 8 = 35`.
+
+### Giới hạn
+
+- `n = grid.length`
+- `n = grid[r].length`
+- `2 ≤ n ≤ 50`
+- `0 ≤ grid[r][c] ≤ 100`
 
 ### Cách nghĩ
 
@@ -2637,6 +2904,18 @@ img1 = [[1]], img2 = [[1]]
 img1 = [[0]], img2 = [[0]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Trượt `img1` sang phải 1 ô và xuống 1 ô thì ba số 1 ở `(0, 0)`, `(0, 1)`, `(1, 1)` chuyển tới `(1, 1)`, `(1, 2)`, `(2, 2)`, đúng ba ô có số 1 của `img2`. `img2` chỉ có ba số 1 nên 3 là tối đa.
+
+### Giới hạn
+
+- `n = img1.length = img1[i].length`
+- `n = img2.length = img2[i].length`
+- `1 ≤ n ≤ 30`
+- `img1[i][j]` là `0` hoặc `1`
+- `img2[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -2734,6 +3013,18 @@ matrix = [[5]]
 → [[5]]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, ma trận 2 hàng 3 cột trở thành 3 hàng 2 cột: cột đầu gồm 1 và 4 thành hàng `[1, 4]`, cột hai thành `[2, 5]`, cột ba thành `[3, 6]`.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 1000`
+- `1 ≤ m * n ≤ 10⁵`
+- `-10⁹ ≤ matrix[i][j] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - Chuyển vị của ma trận `m x n` là ma trận `n x m` với `result[j][i] = matrix[i][j]`. Không có thuật toán phức tạp, chỉ cần đặt đúng chỉ số.
@@ -2819,6 +3110,18 @@ commands = [4, -1, 4, -2, 4], obstacles = [[2, 4]]
 commands = [6, -1, -1, 6], obstacles = [[0, 0]]
 → 36
 ```
+
+### Giải thích ví dụ
+
+Robot đi lên hướng bắc 4 bước tới `(0, 4)`, lệnh `-1` cho nó rẽ phải sang hướng đông, rồi đi 3 bước tới `(3, 4)`. Đây là điểm xa gốc nhất, bình phương khoảng cách là `3 * 3 + 4 * 4 = 25`.
+
+### Giới hạn
+
+- `1 ≤ commands.length ≤ 10⁴`
+- `commands[i]` là `-2`, `-1` hoặc một số nguyên trong khoảng `[1, 9]`
+- `0 ≤ obstacles.length ≤ 10⁴`
+- `-3·10⁴ ≤ x_i, y_i ≤ 3·10⁴`
+- Đảm bảo đáp án nhỏ hơn `2³¹`
 
 ### Cách nghĩ
 
@@ -2921,6 +3224,16 @@ rows = 2, cols = 2, rStart = 1, cStart = 1
 → [[1, 1], [1, 0], [0, 0], [0, 1]]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, từ ô `(1, 1)` bước sang đông là ra ngoài lưới, xuống nam rồi đi về tây vẫn ở ngoài lưới. Khi rẽ lên bắc, đường đi vào lại lưới qua `(1, 0)` rồi `(0, 0)`, sau đó rẽ sang đông tới `(0, 1)`. Các ô được ghi theo đúng thứ tự ghé đó.
+
+### Giới hạn
+
+- `1 ≤ rows, cols ≤ 100`
+- `0 ≤ rStart < rows`
+- `0 ≤ cStart < cols`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** cố gắng "đi xoắn ốc nhưng chỉ trong lưới", tức là phải tính chỗ rẽ, chỗ nhảy cóc khi đường xoắn ốc tạm ra ngoài biên. Rất dễ sai ở các góc và các trường hợp ô xuất phát nằm sát biên.
@@ -3017,6 +3330,16 @@ deck = [42]
 → [42]
 ```
 
+### Giải thích ví dụ
+
+Với bộ bài `[2, 13, 3, 11, 5, 17, 7]`: lật 2, chuyển 13 xuống đáy; lật 3, chuyển 11; lật 5, chuyển 17; lật 7, chuyển 13. Còn lại `[11, 17, 13]`: lật 11, chuyển 17, rồi lật 13 và cuối cùng là 17. Thứ tự lật ra đúng là 2, 3, 5, 7, 11, 13, 17.
+
+### Giới hạn
+
+- `1 ≤ deck.length ≤ 1000`
+- `1 ≤ deck[i] ≤ 10⁶`
+- Các giá trị trong `deck` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi hoán vị rồi mô phỏng, O(n! · n). Hoặc cố "đi ngược" quy trình một cách mò mẫm.
@@ -3111,6 +3434,18 @@ nums = [1], queries = [[4, 0]]
 nums = [0], queries = [[0, 0], [1, 0], [-1, 0]]
 → [0, 0, 0]
 ```
+
+### Giải thích ví dụ
+
+Sau truy vấn đầu, mảng là `[2, 2, 3, 4]`, tổng các số chẵn là `2 + 2 + 4 = 8`. Tiếp theo `[2, -1, 3, 4]` cho `2 + 4 = 6`, `[-2, -1, 3, 4]` cho `-2 + 4 = 2`, và `[-2, -1, 3, 6]` cho `-2 + 6 = 4`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- `1 ≤ queries.length ≤ 10⁴`
+- `-10⁴ ≤ val_i ≤ 10⁴`
+- `0 ≤ index_i < nums.length`
 
 ### Cách nghĩ
 
@@ -3209,6 +3544,17 @@ board = [[".", ".", ".", ".", ".", ".", ".", "."],
 → 3
 ```
 
+### Giải thích ví dụ
+
+Xe đứng ở hàng 2, cột 3. Đi lên gặp ngay tốt ở hàng 1, đi xuống gặp tốt ở hàng 5, đi sang phải gặp tốt ở cột 7, và giữa đường không có quân nào chắn. Bên trái không có tốt, nên xe tấn công được 3 quân.
+
+### Giới hạn
+
+- `board.length = 8`
+- `board[i].length = 8`
+- `board[i][j]` là `'R'`, `'.'`, `'B'` hoặc `'p'`
+- Có đúng một ô với `board[i][j] = 'R'`
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: không cần thuật toán phức tạp, chỉ cần mô hình đúng luật.
@@ -3304,6 +3650,16 @@ rows = 2, cols = 3, rCenter = 1, cCenter = 2
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, tâm là ô `(0, 1)` với khoảng cách 0. Hai ô `(0, 0)` và `(1, 1)` cùng cách tâm 1 nên đứng tiếp theo, đổi chỗ cho nhau cũng được. Ô `(1, 0)` cách tâm `1 + 1 = 2` nên đứng cuối.
+
+### Giới hạn
+
+- `1 ≤ rows, cols ≤ 100`
+- `0 ≤ rCenter < rows`
+- `0 ≤ cCenter < cols`
 
 ### Cách nghĩ
 
@@ -3404,6 +3760,15 @@ instructions = "GL"
 → true
 ```
 
+### Giải thích ví dụ
+
+Robot đi lên 2 bước tới `(0, 2)`, quay trái hai lần thành hướng nam, rồi đi 2 bước về đúng `(0, 0)`. Lượt sau nó đi xuống `(0, -2)` rồi lại quay về gốc. Nó cứ lặp như vậy và không bao giờ đi xa, nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ instructions.length ≤ 100`
+- `instructions[i]` là `'G'`, `'L'` hoặc `'R'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng thật nhiều lần và xem robot có đi xa không. Nhưng "nhiều" là bao nhiêu? Không có ngưỡng rõ ràng, nên cần một lập luận.
@@ -3501,6 +3866,17 @@ queens = [[5, 6]], king = [0, 0]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Vua ở `(0, 0)`. Hậu `(0, 1)` cùng hàng, `(1, 0)` cùng cột và `(3, 3)` cùng đường chéo, đều không bị chắn. Hậu `(0, 4)` bị `(0, 1)` chắn, hậu `(4, 0)` bị `(1, 0)` chắn, còn `(2, 4)` không cùng đường nào với vua.
+
+### Giới hạn
+
+- `1 ≤ queens.length < 64`
+- `queens[i].length = king.length = 2`
+- `0 ≤ xQueen_i, yQueen_i, xKing, yKing < 8`
+- Các vị trí đã cho đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -3609,6 +3985,19 @@ grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]], k = 9
 → [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 ```
 
+### Giải thích ví dụ
+
+Mỗi phần tử tiến một ô. Số 3 ở cuối hàng đầu sang đầu hàng hai, số 6 sang đầu hàng ba, còn số 9 ở cuối lưới quay về ô đầu tiên. Lưới thành `[[9, 1, 2], [3, 4, 5], [6, 7, 8]]`.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m ≤ 50`
+- `1 ≤ n ≤ 50`
+- `-1000 ≤ grid[i][j] ≤ 1000`
+- `0 ≤ k ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng `k` lần, mỗi lần dịch cả lưới O(m·n). Tổng O(k·m·n), và `k` có thể lớn hơn nhiều so với kích thước lưới.
@@ -3699,6 +4088,18 @@ moves = [[0, 0], [1, 1], [0, 1], [0, 2], [1, 0], [2, 0]]
 moves = [[0, 0], [1, 1], [2, 0], [1, 0], [1, 2], [2, 1], [0, 1], [0, 2], [2, 2]]
 → "Draw"
 ```
+
+### Giải thích ví dụ
+
+A đánh các ô `(0, 0)`, `(1, 1)`, `(2, 2)`, đủ ba ô trên một đường chéo nên thắng. B mới chỉ có `(2, 0)` và `(2, 1)`.
+
+### Giới hạn
+
+- `1 ≤ moves.length ≤ 9`
+- `moves[i].length = 2`
+- `0 ≤ row_i, col_i ≤ 2`
+- Không có phần tử lặp lại trong `moves`
+- `moves` tuân theo luật chơi cờ caro 3 × 3
 
 ### Cách nghĩ
 
@@ -3810,6 +4211,17 @@ mat = [[7]]
 → [[7]]
 ```
 
+### Giải thích ví dụ
+
+Đường chéo bắt đầu ở góc trên trái là `3, 2, 1`, sắp lại thành `1, 2, 3`. Đường chéo ngay bên phải là `3, 1, 2`, cũng thành `1, 2, 3`. Đường chéo ngay phía dưới là `2, 1`, thành `1, 2`; các đường còn lại đã đúng thứ tự.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 100`
+- `1 ≤ mat[i][j] ≤ 100`
+
 ### Cách nghĩ
 
 - **Vấn đề thật sự** không nằm ở việc sắp xếp, mà ở việc **duyệt đúng** từng đường chéo.
@@ -3912,6 +4324,18 @@ matrix = [[7, 8], [1, 2]]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Số 15 nhỏ nhất trong hàng `15, 16, 17` và lớn nhất trong cột `3, 9, 15`, nên là số cần tìm. Số nhỏ nhất của hai hàng kia là 3 và 9, đều thua 15 trong cùng cột đó.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ n, m ≤ 50`
+- `1 ≤ matrix[i][j] ≤ 10⁵`
+- Mọi phần tử trong ma trận đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ô, quét cả hàng và cả cột để kiểm tra. Mỗi ô mất O(m + n), tổng O(m·n·(m + n)). Chạy được với ma trận nhỏ nhưng làm lặp lại rất nhiều.
@@ -4003,6 +4427,17 @@ nums = [[1, 2, 3, 4, 5], [6, 7], [8], [9, 10, 11], [12, 13, 14, 15, 16]]
 nums = [[5]]
 → [5]
 ```
+
+### Giải thích ví dụ
+
+Đường chéo đầu chỉ có `1`. Đường tiếp theo đọc từ dưới lên là `4, 2`, rồi `7, 5, 3`, rồi `8, 6`, cuối cùng là `9`. Nối lại được `[1, 4, 2, 7, 5, 3, 8, 6, 9]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i].length ≤ 10⁵`
+- `1 ≤ sum(nums[i].length) ≤ 10⁵`
+- `1 ≤ nums[i][j] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -4096,6 +4531,17 @@ arr = [3, 1, 5, 4, 2], m = 2
 arr = [1], m = 1
 → 1
 ```
+
+### Giải thích ví dụ
+
+Sau từng bước chuỗi lần lượt là `00100`, `00101`, `10101`, `11101`, `11111`. Ở bước 4 vẫn còn số 1 đứng riêng ở cuối, tức một khối dài đúng 1; sang bước 5 mọi số 1 dính thành khối dài 5. Vậy bước cuối cùng thỏa mãn là 4.
+
+### Giới hạn
+
+- `n = arr.length`
+- `1 ≤ m ≤ n ≤ 10⁵`
+- `1 ≤ arr[i] ≤ n`
+- Các số nguyên trong `arr` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -4197,6 +4643,16 @@ mat = [[5]]
 → 5
 ```
 
+### Giải thích ví dụ
+
+Chéo chính gồm 1, 5, 9 và chéo phụ gồm 3, 5, 7. Số 5 ở giữa nằm trên cả hai nên chỉ tính một lần: `1 + 5 + 9 + 3 + 7 = 25`.
+
+### Giới hạn
+
+- `n = mat.length = mat[i].length`
+- `1 ≤ n ≤ 100`
+- `1 ≤ mat[i][j] ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả ma trận n x n, kiểm tra từng ô có nằm trên đường chéo không: O(n²). Chạy được nhưng lãng phí.
@@ -4282,6 +4738,17 @@ mat = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 mat = [[0]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Số 1 ở ô `(1, 2)` là số 1 duy nhất trên hàng 1 và cột 2 nên được tính. Hai số 1 ở `(0, 0)` và `(2, 0)` cùng nằm trên cột 0 nên đều bị loại, còn lại 1 ô.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 100`
+- `mat[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -4386,6 +4853,25 @@ pairs = [[1, 3], [0, 2]]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Người 1 đang ghép với 0 nhưng thích 3 hơn, và người 3 đang ghép với 2 cũng thích 1 hơn, nên cả 1 lẫn 3 đều không vui. Người 0 và người 2 đã được ghép với người đứng đầu danh sách của mình nên hài lòng. Kết quả là 2.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 500`
+- `n` là số chẵn
+- `preferences.length = n`
+- `preferences[i].length = n - 1`
+- `0 ≤ preferences[i][j] ≤ n - 1`
+- `preferences[i]` không chứa `i`
+- Các giá trị trong `preferences[i]` đôi một khác nhau
+- `pairs.length = n/2`
+- `pairs[i].length = 2`
+- `x_i ≠ y_i`
+- `0 ≤ x_i, y_i ≤ n - 1`
+- Mỗi người xuất hiện trong đúng một cặp
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `x`, thử mọi `u`, và mỗi lần so sánh "a thích b hơn c?" lại tìm vị trí của `b`, `c` trong danh sách của `a` bằng cách quét, mất O(n). Tổng O(n³), thừa thãi.
@@ -4482,6 +4968,20 @@ r = [4, 4, 9, 7, 9, 10]
 nums = [7, 7, 7, 7], l = [0, 1], r = [3, 2]
 → [true, true]
 ```
+
+### Giải thích ví dụ
+
+Đoạn `[0, 2]` gồm 4, 6, 5, xếp lại thành `4, 5, 6` cách đều 1. Đoạn `[0, 3]` có thêm 9, xếp thành `4, 5, 6, 9` thì bước cuối nhảy 3 nên không được. Đoạn `[2, 5]` gồm 5, 9, 3, 7, xếp thành `3, 5, 7, 9` cách đều 2.
+
+### Giới hạn
+
+- `n = nums.length`
+- `m = l.length`
+- `m = r.length`
+- `2 ≤ n ≤ 500`
+- `1 ≤ m ≤ 500`
+- `0 ≤ l[i] < r[i] < n`
+- `-10⁵ ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -4582,6 +5082,17 @@ nums = [1, 2, 2, 1], limit = 2
 nums = [1, 2, 1, 2], limit = 2
 → 0
 ```
+
+### Giải thích ví dụ
+
+Hai cặp là `(1, 3)` có tổng 4 và `(2, 4)` có tổng 6. Thay số 4 bằng 2 thì cặp thứ hai cũng có tổng 4, mảng thành `[1, 2, 2, 3]`. Chỉ cần 1 bước.
+
+### Giới hạn
+
+- `n = nums.length`
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ nums[i] ≤ limit ≤ 10⁵`
+- `n` là số chẵn
 
 ### Cách nghĩ
 
@@ -4687,6 +5198,17 @@ grid = [[1, 1, 1, 1, 1, 1],
 → [0, 1, 2, 3, 4, -1]
 ```
 
+### Giải thích ví dụ
+
+Viên bi thả ở cột 0 lần lượt sang cột 1, cột 2, về cột 1, sang cột 2 rồi về cột 1, và rơi ra ở cột 1. Bốn viên còn lại đều gặp chỗ hai tấm ván cột 2 và cột 3 chụm vào nhau thành hình chữ V ở hai hàng đầu nên bị kẹt, kết quả là -1.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 100`
+- `grid[i][j]` là `1` hoặc `-1`
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng** thuần túy: kích thước lưới nhỏ (tối đa 100 × 100), nên thả từng viên bi và theo nó qua từng hàng là đủ nhanh: O(m·n).
@@ -4785,6 +5307,17 @@ matrix = [[1, 1, 0], [1, 0, 1]]
 → 2
 ```
 
+### Giải thích ví dụ
+
+Đưa cột cuối vào cạnh cột đầu, hai hàng dưới thành `[1, 1, 1]` và `[1, 1, 0]`. Hai cột đầu của hai hàng này tạo thành hình vuông 2 x 2 toàn số 1, diện tích 4.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m * n ≤ 10⁵`
+- `matrix[i][j]` là `0` hoặc `1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi hoán vị cột rồi tìm hình chữ nhật toàn 1, số hoán vị là n!, vô vọng.
@@ -4878,6 +5411,16 @@ gain = [7]
 → 7
 ```
 
+### Giải thích ví dụ
+
+Độ cao lần lượt là `0, -5, -4, 1, 1, -6`. Giá trị lớn nhất từng đạt là 1, sau khi cộng thêm 5 vào độ cao -4.
+
+### Giới hạn
+
+- `n = gain.length`
+- `1 ≤ n ≤ 100`
+- `-100 ≤ gain[i] ≤ 100`
+
 ### Cách nghĩ
 
 - Độ cao tại mỗi điểm **không được cho trực tiếp**, chỉ có "chênh lệch". Câu hỏi tự nhiên: làm sao đi từ chênh lệch về giá trị thật? Trả lời: cộng dồn, tức là **tổng tiền tố**.
@@ -4969,6 +5512,16 @@ x = 3, y = 4, points = [[2, 3]]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Các điểm hợp lệ là `(3, 1)` cách 3, `(2, 4)` cách 1 và `(4, 4)` cách 1. Hai điểm cùng cách 1 có chỉ số 2 và 4, lấy chỉ số nhỏ hơn là 2.
+
+### Giới hạn
+
+- `1 ≤ points.length ≤ 10⁴`
+- `points[i].length = 2`
+- `1 ≤ x, y, a_i, b_i ≤ 10⁴`
+
 ### Cách nghĩ
 
 - Đây là bài **"tìm phần tử tốt nhất theo điều kiện"** cơ bản: một lượt duyệt, lọc theo điều kiện, giữ lại ứng viên tốt nhất.
@@ -5053,6 +5606,14 @@ memory1 = 8, memory2 = 11
 memory1 = 0, memory2 = 0
 → [1, 0, 0]
 ```
+
+### Giải thích ví dụ
+
+Giây 1 hai thanh bằng nhau nên lấy 1 từ thanh thứ nhất, còn `(1, 2)`. Giây 2 thanh thứ hai trống nhiều hơn, lấy 2, còn `(1, 0)`. Giây 3 thanh nhiều nhất chỉ còn 1 đơn vị, không đủ 3, chương trình sập và trả về `[3, 1, 0]`.
+
+### Giới hạn
+
+- `0 ≤ memory1, memory2 ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -5153,6 +5714,17 @@ boxGrid = [["#", "#", "*", ".", "*", "."],
            ["#", "#", "#", ".", "#", "."]]
 → [[".", "#", "#"], [".", "#", "#"], ["#", "#", "*"], ["#", "*", "."], ["#", ".", "*"], ["#", ".", "."]]
 ```
+
+### Giải thích ví dụ
+
+Sau khi xoay, hàng ngang `# . #` dựng thành một cột với đầu bên phải nằm dưới đáy: từ trên xuống là `#`, `.`, `#`. Viên đá ở trên rơi xuống ô trống giữa rồi dừng lại trên viên đá ở đáy, nên cột thành `.`, `#`, `#`.
+
+### Giới hạn
+
+- `m = boxGrid.length`
+- `n = boxGrid[i].length`
+- `1 ≤ m, n ≤ 500`
+- `boxGrid[i][j]` là `'#'`, `'*'` hoặc `'.'`
 
 ### Cách nghĩ
 
@@ -5259,6 +5831,17 @@ grid = [[7, 7, 7]]
 → [7]
 ```
 
+### Giải thích ví dụ
+
+Hình thoi có bốn đỉnh 3 (trên), 20 (trái), 200 (phải), 5 (dưới) cho tổng `3 + 20 + 200 + 5 = 228`. Hai tổng tiếp theo cũng dùng ô 200: `2 + 200 + 10 + 4 = 216` khi ô này là đỉnh trái, và `200 + 5 + 4 + 2 = 211` khi ô này là đỉnh trên.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 50`
+- `1 ≤ grid[i][j] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Mô tả một hình thoi bằng con số:** chọn đỉnh trên `(r, c)` và nửa bề rộng `k`. Hai đỉnh bên là `(r + k, c - k)` và `(r + k, c + k)`, đỉnh dưới là `(r + 2k, c)`. Hình thoi hợp lệ khi ba đỉnh này nằm trong lưới. Có thể liệt kê đầy đủ mà không bỏ sót hay lặp.
@@ -5360,6 +5943,17 @@ grid = [[5, 1, 3, 1], [9, 3, 3, 1], [1, 3, 3, 8]]
 grid = [[42]]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Hình vuông 3 × 3 gồm các hàng 1 đến 3 và các cột 1 đến 3 là `[5, 1, 6]`, `[5, 4, 3]`, `[2, 7, 3]`. Mọi hàng, mọi cột và hai đường chéo (`5 + 4 + 3` và `6 + 4 + 2`) đều có tổng 12. Cả hai hình vuông 4 × 4 đều có các hàng lệch tổng nhau, nên cạnh lớn nhất là 3.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 50`
+- `1 ≤ grid[i][j] ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -5470,6 +6064,19 @@ grid = [[1, 2], [3, 4]], k = 4
 → [[1, 2], [3, 4]]
 ```
 
+### Giải thích ví dụ
+
+Lưới 2 × 2 chỉ có một vòng. Xoay ngược chiều kim đồng hồ một bước thì 10 sang góc trên trái, 40 xuống góc dưới trái, 30 sang góc dưới phải và 20 lên góc trên phải, được `[[10, 20], [40, 30]]`.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `2 ≤ m, n ≤ 50`
+- Cả `m` và `n` đều là số chẵn
+- `1 ≤ grid[i][j] ≤ 5000`
+- `1 ≤ k ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng bước một: mỗi bước dịch cả vòng mất O(độ dài vòng), làm `k` lần. Nhưng `k` có thể tới 10^9, nên cách này quá chậm.
@@ -5568,6 +6175,17 @@ cMove = 3
 color = "B"
 → true
 ```
+
+### Giải thích ví dụ
+
+Đặt quân `B` vào ô `(4, 3)` rồi nhìn thẳng lên trên: ba ô `(3, 3)`, `(2, 3)`, `(1, 3)` đều là `W`, và ô `(0, 3)` là `B`. Đoạn dài 5 ô này có hai đầu `B` kẹp toàn `W` ở giữa, nên nước đi hợp lệ.
+
+### Giới hạn
+
+- `board.length = board[r].length = 8`
+- `0 ≤ rMove, cMove < 8`
+- `board[rMove][cMove] = '.'`
+- `color` là `'B'` hoặc `'W'`
 
 ### Cách nghĩ
 
@@ -5676,6 +6294,19 @@ word = "ca"
 → true
 ```
 
+### Giải thích ví dụ
+
+Cột giữa đọc từ trên xuống là hai ô trống rồi tới `c`, cả hai đầu đều là mép bảng. Điền `a` và `b` vào hai ô trống thì cột thành `"abc"`, chữ `c` có sẵn khớp với từ, nên trả về `true`.
+
+### Giới hạn
+
+- `m = board.length`
+- `n = board[i].length`
+- `1 ≤ m * n ≤ 2·10⁵`
+- `board[i][j]` là `' '`, `'#'` hoặc một chữ cái tiếng Anh viết thường
+- `1 ≤ word.length ≤ max(m, n)`
+- `word` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi ô làm điểm bắt đầu, mọi hướng trong 4 hướng, kiểm tra ô trước điểm đầu và ô sau điểm cuối có bị chặn không, rồi so từng chữ. Làm được, nhưng rất dễ sai ở các điều kiện biên.
@@ -5771,6 +6402,16 @@ original = [1, 2], m = 1, n = 1
 → []
 ```
 
+### Giải thích ví dụ
+
+Mảng có 4 phần tử, vừa đủ cho `2 * 2` ô. Hai số đầu 1, 2 lấp hàng thứ nhất, hai số sau 3, 4 lấp hàng thứ hai, được `[[1, 2], [3, 4]]`.
+
+### Giới hạn
+
+- `1 ≤ original.length ≤ 5·10⁴`
+- `1 ≤ original[i] ≤ 10⁵`
+- `1 ≤ m, n ≤ 4·10⁴`
+
 ### Cách nghĩ
 
 - Bài không có "mẹo" thuật toán; điều cần thấy là **mảng phẳng và ma trận theo hàng (row-major) là cùng một dữ liệu**: ô `(r, c)` nằm ở chỉ số phẳng `r · n + c`, và ngược lại chỉ số `i` ứng với ô `(i / n, i % n)`.
@@ -5860,6 +6501,17 @@ tickets = [5, 1, 1, 1], k = 0
 tickets = [1], k = 0
 → 1
 ```
+
+### Giải thích ví dụ
+
+Vòng đầu cả ba người mỗi người mua một vé, mất 3 giây, còn lại `[1, 2, 1]`. Vòng hai người 0, người 1 rồi người 2 lần lượt mua, tới giây thứ 6 thì người 2 mua xong vé cuối của mình.
+
+### Giới hạn
+
+- `n = tickets.length`
+- `1 ≤ n ≤ 100`
+- `1 ≤ tickets[i] ≤ 100`
+- `0 ≤ k < n`
 
 ### Cách nghĩ
 
@@ -5951,6 +6603,18 @@ n = 2, startPos = [1, 1], s = "LURD"
 n = 1, startPos = [0, 0], s = "LRUD"
 → [0, 0, 0, 0]
 ```
+
+### Giải thích ví dụ
+
+Bắt đầu từ lệnh 0, robot sang phải tới `(0, 2)` rồi lệnh `R` tiếp theo đưa nó ra ngoài: chỉ được 1 lệnh. Bắt đầu từ lệnh 1, chuỗi `RDDLU` đi qua `(0, 2)`, `(1, 2)`, `(2, 2)`, `(2, 1)`, `(1, 1)`, làm trọn 5 lệnh. Riêng lệnh cuối `U` đi lên từ hàng 0 nên ra ngoài ngay, kết quả 0.
+
+### Giới hạn
+
+- `m = s.length`
+- `1 ≤ n, m ≤ 500`
+- `startPos.length = 2`
+- `0 ≤ start_row, start_col < n`
+- `s` chỉ gồm các ký tự `'L'`, `'R'`, `'U'` và `'D'`
 
 ### Cách nghĩ
 
@@ -6063,6 +6727,19 @@ grid = [[1, 1], [1, 1]], stampHeight = 3, stampWidth = 3
 → true
 ```
 
+### Giải thích ví dụ
+
+Các ô trống chiếm trọn cột 1 đến 3 trên cả 5 hàng. Một tem `4 × 3` đặt ở hàng 0 đến 3 và một tem nữa ở hàng 1 đến 4, chồng nhau ở ba hàng giữa, là phủ kín mọi ô trống mà không đụng cột 0.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[r].length`
+- `1 ≤ m, n ≤ 10⁵`
+- `1 ≤ m * n ≤ 2·10⁵`
+- `grid[r][c]` là `0` hoặc `1`
+- `1 ≤ stampHeight, stampWidth ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử chọn tập vị trí đặt tem, hoặc với mỗi ô trống thử mọi vị trí tem có thể chứa nó và kiểm tra từng ô trong tem. Kiểm tra một vị trí tốn O(h·w), tổng cộng O(m·n·h·w), quá chậm khi lưới tới 10^5 ô.
@@ -6166,6 +6843,16 @@ nums = [7], pivot = 7
 → [7]
 ```
 
+### Giải thích ví dụ
+
+Các số nhỏ hơn 10 theo thứ tự gốc là `9, 5, 3`; có hai số bằng 10; các số lớn hơn 10 là `12, 14`. Nối ba khối lại được `[9, 5, 3, 10, 10, 12, 14]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁶ ≤ nums[i] ≤ 10⁶`
+- `pivot` bằng một phần tử của `nums`
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên:** đây là phân hoạch ba phần kiểu cờ Hà Lan ([75. Sort Colors](02-hai-con-tro.md#p0075)). Nhưng phân hoạch bằng hoán đổi tại chỗ **không ổn định**: nó làm xáo trộn thứ tự các phần tử cùng khối. Đề lại yêu cầu ổn định.
@@ -6264,6 +6951,15 @@ nums = [5]
 → [5]
 ```
 
+### Giải thích ví dụ
+
+Vị trí chẵn chứa `4, 2`, xếp tăng thành `2, 4`. Vị trí lẻ chứa `1, 3`, xếp giảm thành `3, 1`. Đặt lại đúng các vị trí chẵn, lẻ được `[2, 3, 4, 1]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 100`
+- `1 ≤ nums[i] ≤ 100`
+
 ### Cách nghĩ
 
 - **Quan sát chính:** hai nhóm vị trí chẵn và lẻ **không bao giờ tương tác**. Một giá trị ở vị trí chẵn chỉ đổi chỗ với giá trị ở vị trí chẵn khác. Vậy đây thực chất là **hai bài sắp xếp độc lập** đặt xen kẽ trên cùng một mảng.
@@ -6355,6 +7051,15 @@ nums = [6, 6, 5, 5, 4, 1]
 nums = [1, 2, 3]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Số `4` nằm giữa `2` và `1`, là một đồi. Đoạn `1, 1` nằm giữa `4` và `6`, là một thung lũng (chỉ tính một lần). Số `6` nằm giữa `1` và `5`, là một đồi. Hai đầu mảng không tính, nên tổng là 3.
+
+### Giới hạn
+
+- `3 ≤ nums.length ≤ 100`
+- `1 ≤ nums[i] ≤ 100`
 
 ### Cách nghĩ
 
@@ -6456,6 +7161,18 @@ grid = [[4, 3, 2], [7, 6, 1], [8, 8, 8]]
 grid = [[7]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đi xuống theo cột 2 qua `15, 20, 6, 1`, rồi rẽ phải sang `10`. Tích là `15 × 20 × 6 × 1 × 10 = 18000`, có 3 chữ số 0 ở cuối, và không đường nào cho nhiều hơn.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 10⁵`
+- `1 ≤ m * n ≤ 10⁵`
+- `1 ≤ grid[i][j] ≤ 1000`
 
 ### Cách nghĩ
 
@@ -6566,6 +7283,21 @@ m = 1, n = 2, guards = [[0, 0]], walls = [[0, 1]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Các ô trống không bị ai nhìn thấy là `(0, 2)`, `(0, 4)`, `(0, 5)`, `(1, 5)`, `(3, 2)`, `(3, 4)`, `(3, 5)`, tổng cộng 7. Chẳng hạn `(1, 5)` nằm cùng hàng với lính gác `(1, 1)` nhưng bị tường `(1, 4)` che, còn hàng 0 bị tường `(0, 1)` chắn ngay cạnh lính gác `(0, 0)`.
+
+### Giới hạn
+
+- `1 ≤ m, n ≤ 10⁵`
+- `2 ≤ m * n ≤ 10⁵`
+- `1 ≤ guards.length, walls.length ≤ 5·10⁴`
+- `2 ≤ guards.length + walls.length ≤ m * n`
+- `guards[i].length = walls[j].length = 2`
+- `0 ≤ row_i, row_j < m`
+- `0 ≤ col_i, col_j < n`
+- Các vị trí trong `guards` và `walls` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi lính gác bắn bốn "tia" cho tới khi bị chặn. Nghe ổn, nhưng nếu có nhiều lính gác cùng nhìn dọc một hành lang dài, các tia đi lại trên cùng những ô đó nhiều lần; trường hợp xấu gần O(m·n·(m + n)).
@@ -6665,6 +7397,16 @@ count() → 6
 add(5, 8)
 count() → 8
 ```
+
+### Giải thích ví dụ
+
+Hai đoạn `[2, 3]` và `[7, 10]` phủ `2 + 4 = 6` số. Đoạn `[5, 8]` thêm vào chỉ mang tới hai số mới là 5 và 6, vì 7 và 8 đã được phủ, nên `count()` tăng lên 8.
+
+### Giới hạn
+
+- `1 ≤ left ≤ right ≤ 10⁹`
+- Có tối đa `10⁵` lệnh gọi tính chung cho `add` và `count`
+- Có ít nhất một lệnh gọi `count`
 
 ### Cách nghĩ
 
@@ -6772,6 +7514,16 @@ nums = [9, 4]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Vòng một gộp bốn cặp: `min(1, 3) = 1`, `max(5, 2) = 5`, `min(4, 8) = 4`, `max(2, 2) = 2`. Vòng hai có `min(1, 5) = 1`, `max(4, 2) = 4`. Vòng ba có `min(1, 4) = 1`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1024`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `nums.length` là một luỹ thừa của `2`
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng** thuần tuý: đề đã mô tả chính xác quy trình, ta chỉ cần làm đúng và gọn.
@@ -6864,6 +7616,20 @@ brackets = [[2, 50]], income = 0
 ```
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
+
+### Giải thích ví dụ
+
+Thu nhập 10 được chia theo bậc: 3 đồng đầu chịu thuế 50% là `1,5`; 4 đồng tiếp theo (từ 3 đến 7) chịu 10% là `0,4`; 3 đồng cuối (từ 7 đến 10) chịu 25% là `0,75`. Tổng là `1,5 + 0,4 + 0,75 = 2,65`.
+
+### Giới hạn
+
+- `1 ≤ brackets.length ≤ 100`
+- `1 ≤ upper_i ≤ 1000`
+- `0 ≤ percent_i ≤ 100`
+- `0 ≤ income ≤ 1000`
+- Dãy `upper_i` được sắp xếp tăng dần
+- Các giá trị `upper_i` đôi một khác nhau
+- Mức trần của bậc thuế cuối cùng lớn hơn hoặc bằng `income`
 
 ### Cách nghĩ
 
@@ -6958,6 +7724,16 @@ grid = [[1, 0, 2], [0, 3, 0], [4, 0, 5]]
 → true
 ```
 
+### Giải thích ví dụ
+
+Đường chéo chính là `2, 3, 2, 2`, đường chéo phụ là `1, 1, 5, 4`, không có số 0 nào. Tám ô còn lại đều bằng 0, nên đây là ma trận X. Ở ví dụ thứ hai, góc trên phải bằng 0 nên không đạt.
+
+### Giới hạn
+
+- `n = grid.length = grid[i].length`
+- `3 ≤ n ≤ 100`
+- `0 ≤ grid[i][j] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - Bài này không có thuật toán "thông minh hơn" việc xem từng ô, vì ô nào cũng có thể phá điều kiện. Điểm cần nghĩ là **mô tả hai đường chéo bằng chỉ số** cho chính xác.
@@ -7050,6 +7826,17 @@ m = 1, n = 1, head = [7]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Hàng đầu nhận `3, 0, 2, 6, 8`, cột phải đi xuống nhận `1, 7`, hàng cuối đi ngược sang trái nhận `9, 4, 2, 5`. Sau đó đi lên cột trái nhận `5`, rẽ vào trong nhận `0` là hết danh sách, nên hai ô còn lại mang `-1`.
+
+### Giới hạn
+
+- `1 ≤ m, n ≤ 10⁵`
+- `1 ≤ m * n ≤ 10⁵`
+- Số nút của danh sách nằm trong khoảng `[1, m * n]`
+- `0 ≤ Node.val ≤ 1000`
 
 ### Cách nghĩ
 
@@ -7158,6 +7945,16 @@ grid = [[5]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Ba cột đọc từ trên xuống là `[3, 1, 2]`, `[2, 7, 7]` và `[1, 6, 7]`. Trong ba hàng, chỉ hàng cuối `[2, 7, 7]` trùng với một cột (cột giữa), nên có đúng 1 cặp.
+
+### Giới hạn
+
+- `n = grid.length = grid[i].length`
+- `1 ≤ n ≤ 200`
+- `1 ≤ grid[i][j] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** có `n²` cặp (hàng, cột), mỗi cặp so sánh `n` phần tử: O(n³). Với `n = 200` là 8 triệu phép so sánh, vẫn chạy được, nhưng có cách gọn hơn.
@@ -7263,6 +8060,16 @@ tasks = [7], space = 5
 → 1
 ```
 
+### Giải thích ví dụ
+
+Ngày 1 làm việc loại 1, ngày 2 làm loại 2, rồi nghỉ ngày 3 và 4 vì loại 1 phải chờ đủ 3 ngày. Ngày 5, 6, 7 lần lượt làm loại 1, 2, 3; nghỉ ngày 8; ngày 9 mới làm được việc loại 1 cuối cùng.
+
+### Giới hạn
+
+- `1 ≤ tasks.length ≤ 10⁵`
+- `1 ≤ tasks[i] ≤ 10⁹`
+- `1 ≤ space ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng ngày một: mỗi ngày xem việc kế tiếp có được làm chưa, nếu chưa thì nghỉ. Số ngày có thể lên tới khoảng `n · (space + 1)`, tức 10¹⁰ khi `n` và `space` cỡ 10⁵. Quá chậm.
@@ -7365,6 +8172,16 @@ grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 → [[9]]
 ```
 
+### Giải thích ví dụ
+
+Lưới 4 × 4 có bốn khối 3 × 3. Hai khối phía trên đều chứa số 9 ở hàng đầu nên cho `[9, 9]`. Khối dưới bên trái có giá trị lớn nhất là 8, khối dưới bên phải chỉ có lớn nhất là 6, nên hàng sau là `[8, 6]`.
+
+### Giới hạn
+
+- `n = grid.length = grid[i].length`
+- `3 ≤ n ≤ 100`
+- `1 ≤ grid[i][j] ≤ 100`
+
 ### Cách nghĩ
 
 - **Cách trực tiếp:** mỗi ô kết quả chỉ nhìn đúng 9 ô của lưới gốc. Tính thẳng tốn `9 · (n − 2)²` phép so sánh. Với `n ≤ 100` đó là chưa tới 10⁵ phép tính: quá đủ nhanh.
@@ -7457,6 +8274,17 @@ grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đồng hồ cát ở góc trên bên trái gồm `6, 2, 1` ở hàng đầu, số 2 ở giữa và `9, 2, 8` ở hàng dưới, tổng là `9 + 2 + 19 = 30`. Ba đồng hồ cát còn lại có tổng 24, 16 và 28, đều nhỏ hơn.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `3 ≤ m, n ≤ 150`
+- `0 ≤ grid[i][j] ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -7562,6 +8390,20 @@ n = 2, logs = [[0, 10], [1, 20]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Bốn việc kéo dài lần lượt `3`, `5 - 3 = 2`, `9 - 5 = 4` và `15 - 9 = 6`. Việc lâu nhất là việc cuối, do nhân viên 1 làm. Nhân viên 0 có hai việc nhưng chỉ xét từng việc riêng nên lâu nhất là 4.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 500`
+- `1 ≤ logs.length ≤ 500`
+- `logs[i].length = 2`
+- `0 ≤ id_i ≤ n - 1`
+- `1 ≤ leaveTime_i ≤ 500`
+- `id_i ≠ id_i+1`
+- `leaveTime_i` được sắp xếp tăng nghiêm ngặt
+
 ### Cách nghĩ
 
 - **Dữ liệu cho thời điểm kết thúc, không cho thời lượng.** Câu hỏi đầu tiên là: việc thứ `i` bắt đầu khi nào? Vì các việc nối tiếp liền nhau, nó bắt đầu đúng lúc việc trước kết thúc. Vậy thời lượng = `leave_i − leave_{i−1}`, với việc đầu tiên thì "kết thúc trước đó" là 0.
@@ -7660,6 +8502,15 @@ nums = [0, 0]
 → [0, 0]
 ```
 
+### Giải thích ví dụ
+
+Ở chỉ số 1, hai số 2 bằng nhau nên thành 4 và 0. Ở chỉ số 3, hai số 1 bằng nhau nên thành 2 và 0. Mảng lúc này là `[1, 4, 0, 2, 0, 0]`, dồn các số 0 về cuối được `[1, 4, 2, 0, 0, 0]`.
+
+### Giới hạn
+
+- `2 ≤ nums.length ≤ 2000`
+- `0 ≤ nums[i] ≤ 1000`
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: chỉ cần làm đúng những gì mô tả, nhưng phải để ý hai chỗ dễ sai.
@@ -7754,6 +8605,16 @@ nums = [7, 7, 7, 7]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Rút 0 và 5 được trung bình 2.5, rút 1 và 4 cũng được 2.5, rút 3 và 4 được 3.5. Có hai giá trị khác nhau là 2.5 và 3.5.
+
+### Giới hạn
+
+- `2 ≤ nums.length ≤ 100`
+- `nums.length` là số chẵn
+- `0 ≤ nums[i] ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đúng như đề: mỗi lượt tìm min và max (O(n)) rồi xóa khỏi mảng. Tổng O(n²): chạy được với n nhỏ nhưng làm thừa việc.
@@ -7840,6 +8701,18 @@ grid = [[1, 1, 1], [1, 1, 1]]
 grid = [[0]]
 → [[-2]]
 ```
+
+### Giải thích ví dụ
+
+Ô `(0, 0)`: hàng 0 có hai số 1 và một số 0, cột 0 có một số 1 và hai số 0, nên giá trị là `2 + 1 - 1 - 2 = 0`. Ô `(0, 2)`: cột 2 toàn số 1, nên giá trị là `2 + 3 - 1 - 0 = 4`. Ô `(2, 0)`: hàng và cột đều có một số 1 và hai số 0, nên là `1 + 1 - 2 - 2 = -2`.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 10⁵`
+- `1 ≤ m * n ≤ 10⁵`
+- `grid[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -7931,6 +8804,16 @@ ranges = [[1, 3], [10, 20], [2, 5], [4, 8]]
 ranges = [[0, 0]]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Hai đoạn `[6, 10]` và `[5, 15]` có điểm chung (ví dụ số 6) nên phải ở cùng nhóm. Cả hai cùng vào nhóm 1 hoặc cùng vào nhóm 2, tức 2 cách.
+
+### Giới hạn
+
+- `1 ≤ ranges.length ≤ 10⁵`
+- `ranges[i].length = 2`
+- `0 ≤ start_i ≤ end_i ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -8029,6 +8912,16 @@ player1 = [2, 3], player2 = [4, 1]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Người thứ nhất đổ 10 ki ở lượt 2 nên hai lượt sau được gấp đôi: `4 + 10 + 2·7 + 2·9 = 46`. Người thứ hai không có lượt nào đủ 10 ki, được `6 + 5 + 2 + 3 = 16`. Vì `46 > 16` nên trả về 1.
+
+### Giới hạn
+
+- `n = player1.length = player2.length`
+- `1 ≤ n ≤ 1000`
+- `0 ≤ player1[i], player2[i] ≤ 10`
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng thuần**: không có mẹo, chỉ cần cài đúng luật.
@@ -8116,6 +9009,16 @@ nums = [2, 4, 1, 3]
 nums = [1, 3, 4, 2, 5]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đổi chỗ `2` và `1` để số 1 lên đầu, rồi đổi chỗ `4` và `3` để số 4 xuống cuối, được `[1, 2, 3, 4]` sau 2 lần. Hai việc nằm ở hai cặp riêng biệt nên một lần đổi không đủ.
+
+### Giới hạn
+
+- `2 ≤ nums.length = n ≤ 50`
+- `1 ≤ nums[i] ≤ 50`
+- `nums` là một hoán vị của các số nguyên từ `1` đến `n`
 
 ### Cách nghĩ
 
@@ -8209,6 +9112,14 @@ mainTank = 4, additionalTank = 100
 → 40
 ```
 
+### Giải thích ví dụ
+
+Dùng hết 5 lít trong bình chính đi được 50 km, lúc đó 1 lít từ bình phụ được chuyển sang. Lít này đi thêm 10 km rồi bình chính cạn, chưa dùng đủ 5 lít nữa nên không được chuyển thêm. Tổng là 60 km.
+
+### Giới hạn
+
+- `1 ≤ mainTank, additionalTank ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng lít một, đếm số lít đã dùng và chuyển nhiên liệu đúng lúc. Được, nhưng dễ nhầm điều kiện "đúng 5 lít".
@@ -8295,6 +9206,17 @@ grid = [[12345], [2], [1]]
 grid = [[7]]
 → [[1]]
 ```
+
+### Giải thích ví dụ
+
+Ô đầu là tích ba ô còn lại `2 · 3 · 4 = 24`, các ô tiếp theo là `1 · 3 · 4 = 12`, `1 · 2 · 4 = 8` và `1 · 2 · 3 = 6`. Ở ví dụ thứ hai, hai ô sau có tích chứa thừa số 12345 nên lấy modulo ra 0.
+
+### Giới hạn
+
+- `1 ≤ n = grid.length ≤ 10⁵`
+- `1 ≤ m = grid[i].length ≤ 10⁵`
+- `2 ≤ n * m ≤ 10⁵` (ví dụ thứ ba dùng ma trận một ô để thử trường hợp biên)
+- `1 ≤ grid[i][j] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -8392,6 +9314,17 @@ grid = [[5, 7, 9]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Cột đầu 3, 1, 3, 0 phải thành 3, 4, 5, 6, cần thêm `3 + 2 + 6 = 11`. Cột sau 2, 3, 4, 1 chỉ cần nâng số cuối lên 5, thêm 4. Tổng là `11 + 4 = 15`.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 50`
+- `0 ≤ grid[i][j] < 2500`
+
 ### Cách nghĩ
 
 - **Quan sát 1:** thao tác chỉ đụng đến một ô, và điều kiện chỉ nói về từng cột. Vậy các cột **độc lập**: tổng chi phí là tổng chi phí từng cột.
@@ -8483,6 +9416,16 @@ grid = [[2, 1], [2, 1], [2, 1]]
 grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 → [1, 3, 5, 7, 9]
 ```
+
+### Giải thích ví dụ
+
+Đi hàng đầu từ trái sang phải gặp 1, 2, rồi hàng sau từ phải sang trái gặp 4, 3. Lấy ô thứ nhất và thứ ba trong thứ tự 1, 2, 4, 3 được `[1, 4]`.
+
+### Giới hạn
+
+- `2 ≤ n = grid.length ≤ 50`
+- `2 ≤ m = grid[i].length ≤ 50`
+- `1 ≤ grid[i][j] ≤ 2500`
 
 ### Cách nghĩ
 
@@ -8586,6 +9529,21 @@ events = [["OFFLINE", "10", "0"], ["MESSAGE", "12", "HERE"]]
 → [0, 1]
 ```
 
+### Giải thích ví dụ
+
+Lúc 10, tin nhắn nhắc cả `id1` và `id0`, mỗi người được 1 lần. Người 0 ngoại tuyến lúc 11 và trực tuyến lại lúc `11 + 60 = 71`. Tin nhắn `HERE` lúc 71 vì thế nhắc cả hai người, kết quả là `[2, 2]`.
+
+### Giới hạn
+
+- `1 ≤ numberOfUsers ≤ 100`
+- `1 ≤ events.length ≤ 100`
+- `events[i].length = 3`
+- `events[i][0]` là `MESSAGE` hoặc `OFFLINE`
+- `1 ≤ int(events[i][1]) ≤ 10⁵`
+- Số lượt nhắc dạng `id<number>` trong mỗi sự kiện `"MESSAGE"` nằm trong khoảng từ `1` đến `100`
+- `0 ≤ <number> ≤ numberOfUsers - 1`
+- Đề đảm bảo người dùng được nêu trong sự kiện `OFFLINE` đang trực tuyến tại thời điểm xảy ra sự kiện
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: phát lại các sự kiện theo đúng thứ tự thời gian, giữ trạng thái từng người.
@@ -8677,6 +9635,16 @@ grid = [[0, 1], [1, 2]]
 grid = [[1]]
 → [[1]]
 ```
+
+### Giải thích ví dụ
+
+Đường chéo chính `1, 8, 6` xếp giảm dần thành `8, 6, 1`; đường chéo bên dưới `9, 5` vốn đã giảm dần nên giữ nguyên. Phía trên, đường chéo `7, 2` xếp tăng dần thành `2, 7`. Hai góc `4` và `3` đứng một mình nên không đổi.
+
+### Giới hạn
+
+- `grid.length = grid[i].length = n`
+- `1 ≤ n ≤ 10`
+- `-10⁵ ≤ grid[i][j] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -8781,6 +9749,17 @@ skill = [1, 2, 3, 4], mana = [1, 2]
 → 21
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, lọ đầu (`mana = 1`) lần lượt xong ở các phù thủy vào lúc `1, 3, 6, 10`. Lọ thứ hai bắt đầu lúc `1` thì đến các phù thủy vào lúc `1, 3, 7, 13`, khi đó ai cũng đã rảnh. Lọ này cần `(1 + 2 + 3 + 4) · 2 = 20` đơn vị nên xong lúc `21`.
+
+### Giới hạn
+
+- `n = skill.length`
+- `m = mana.length`
+- `1 ≤ n, m ≤ 5000`
+- `1 ≤ mana[i], skill[i] ≤ 5000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng mốc thời gian, hoặc thử dời thời điểm bắt đầu của mỗi lọ từng đơn vị một cho tới khi không xung đột. Thời gian có thể lên tới cỡ 10^14, nên không thể đi từng bước.
@@ -8881,6 +9860,17 @@ instructions = ["jump", "add", "add"], values = [3, 1, 1]
 instructions = ["jump"], values = [0]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Lệnh 0 nhảy 2 tới lệnh 2, cộng `3`; lệnh 3 nhảy 1 tới lệnh 4, cộng `-2`, điểm còn `1`. Lệnh 5 nhảy `-3` về lệnh 2 đã chạy rồi nên chương trình dừng với điểm `1`.
+
+### Giới hạn
+
+- `n = instructions.length = values.length`
+- `1 ≤ n ≤ 10⁵`
+- `instructions[i]` là `"add"` hoặc `"jump"`
+- `-10⁵ ≤ values[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -8983,6 +9973,14 @@ N = 2
    [10, 9, 6, 5]]
 ```
 
+### Giải thích ví dụ
+
+Với `N = 1`, mỗi góc phần tư chỉ có một ô. Theo thứ tự tăng dần trên-phải, dưới-phải, dưới-trái, trên-trái, ta điền `0, 1, 2, 3`, được `[[3, 0], [2, 1]]`. Ở `N = 2`, bốn góc lần lượt nhận các nhóm số `0..3`, `4..7`, `8..11`, `12..15` và mỗi nhóm lại xếp theo đúng kiểu đó.
+
+### Giới hạn
+
+- `0 ≤ N ≤ 10`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử hoán vị rồi kiểm tra là vô vọng; nhưng đề thực ra gần như "đọc" luôn lời giải.
@@ -9078,6 +10076,17 @@ grid = [[5, 5]]
 → true
 ```
 
+### Giải thích ví dụ
+
+Cắt ngang giữa hai hàng: hàng trên có tổng `1 + 4 = 5`, hàng dưới có tổng `2 + 3 = 5`. Hai phần bằng nhau nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ m = grid.length ≤ 10⁵`
+- `1 ≤ n = grid[i].length ≤ 10⁵`
+- `2 ≤ m * n ≤ 10⁵`
+- `1 ≤ grid[i][j] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí cắt, cộng lại cả hai phần: O((m + n) · m · n).
@@ -9159,6 +10168,17 @@ grid = [[1, 2], [3, 4]]
 grid = [[1, 2, 4], [2, 3, 5]]
 → false
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cắt dọc giữa hai cột được các tổng `1 + 3 = 4` và `2 + 4 = 6`. Bỏ qua ô `2` ở cột phải thì cột đó còn `4`, một ô duy nhất nên vẫn liên thông, và hai tổng bằng nhau.
+
+### Giới hạn
+
+- `1 ≤ m = grid.length ≤ 10⁵`
+- `1 ≤ n = grid[i].length ≤ 10⁵`
+- `2 ≤ m * n ≤ 10⁵`
+- `1 ≤ grid[i][j] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -9263,6 +10283,17 @@ grid = [[1, -2, 3], [2, 3, 5]], k = 2
 → [[1, 2]]
 ```
 
+### Giải thích ví dụ
+
+Chỉ có một ô vuông con là cả lưới, gồm các giá trị `-2, 1, 3, 8` khi xếp tăng dần. Các hiệu giữa hai giá trị kề nhau là `3, 2, 5`, nhỏ nhất là `3 - 1 = 2`.
+
+### Giới hạn
+
+- `1 ≤ m = grid.length ≤ 30`
+- `1 ≤ n = grid[i].length ≤ 30`
+- `-10⁵ ≤ grid[i][j] ≤ 10⁵`
+- `1 ≤ k ≤ min(m, n)`
+
 ### Cách nghĩ
 
 - **Đọc giới hạn:** lưới tối đa 30 x 30. Số cửa sổ tối đa vài trăm, mỗi cửa sổ tối đa 900 ô. Làm trực tiếp từng cửa sổ là đủ nhanh, không cần cấu trúc trượt phức tạp.
@@ -9366,6 +10397,20 @@ grid = [[7]], x = 0, y = 0, k = 1
 → [[7]]
 ```
 
+### Giải thích ví dụ
+
+Ô vuông `3 × 3` bắt đầu ở `(1, 0)` gồm các hàng `[5, 6, 7]`, `[9, 10, 11]`, `[13, 14, 15]`. Hàng đầu đổi chỗ với hàng cuối, hàng giữa giữ nguyên. Cột cuối cùng `4, 8, 12, 16` nằm ngoài ô vuông nên không đổi.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 50`
+- `1 ≤ grid[i][j] ≤ 100`
+- `0 ≤ x < m`
+- `0 ≤ y < n`
+- `1 ≤ k ≤ min(m - x, n - y)`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sao chép ô vuông ra một mảng tạm, rồi ghi ngược lại. Đúng, nhưng tốn thêm O(k²) bộ nhớ.
@@ -9455,6 +10500,15 @@ nums = [100]
 nums = [1, 1]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Chỉ số chẵn giữ các số 1 và 5, chỉ số lẻ giữ 3 và 7. Tổng xen kẽ là `1 - 3 + 5 - 7 = -4`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 100`
+- `1 ≤ nums[i] ≤ 100`
 
 ### Cách nghĩ
 
@@ -9551,6 +10605,16 @@ matrix = [[1, 2], [3, 4]]
 matrix = [[1, 0, 1], [0, 1, 0], [1, 0, 1]]
 → 5
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, ô 4 không có ô nào lớn hơn nên được đếm. Ô 1 xét các ô cách không quá 1 hàng và 1 cột, bỏ ô 4 vì nằm ở góc, nhưng vẫn thấy 2 và 3 lớn hơn. Ô 2 và ô 3 đều thấy ô 4 lớn hơn. Vậy chỉ có 1 ô.
+
+### Giới hạn
+
+- `1 ≤ n = matrix.length ≤ 200`
+- `1 ≤ m = matrix[i].length ≤ 200`
+- `0 ≤ matrix[i][j] ≤ 200`
 
 ### Cách nghĩ
 
@@ -9658,6 +10722,15 @@ lights = [0]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Cả bốn vị trí đều tối và mỗi bóng mới chỉ sáng tối đa 3 vị trí, nên một bóng không đủ. Đặt hai bóng ở vị trí 1 và 2 (đánh số từ 0): bóng đầu phủ 0 đến 2, bóng sau phủ 1 đến 3, cả con đường đều sáng.
+
+### Giới hạn
+
+- `1 ≤ n = lights.length ≤ 10⁵`
+- `0 ≤ lights[i] ≤ n`
+
 ### Cách nghĩ
 
 - **Bước 1, biết chỗ nào đã sáng.** Mỗi bóng sẵn có chiếu sáng một đoạn `[i - v, i + v]` (cắt theo biên). Tô từng đoạn là O(n²) trong trường hợp xấu. Mẹo **mảng hiệu**: cộng 1 ở đầu đoạn, trừ 1 ngay sau cuối đoạn, rồi lấy tổng tiền tố; vị trí nào có tổng dương là đã sáng. Tất cả O(n).
@@ -9747,6 +10820,16 @@ n = 3, requests = [2, 0, 0]
 n = 1, requests = [0]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Thang máy đi `0 → 2 → 1 → 4 → 3`, số tầng phải qua lần lượt là `2, 1, 3, 1`, tổng cộng 7 giây.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 100`
+- `1 ≤ requests.length ≤ 100`
+- `0 ≤ requests[i] ≤ n - 1`
 
 ### Cách nghĩ
 
@@ -9838,6 +10921,17 @@ n = 1, grid = [[42]], rowShift = [0], colShift = [0]
 → [[42]]
 ```
 
+### Giải thích ví dụ
+
+Hàng 0 xoay trái 1 bước thành `[2, 1]`, hàng 1 giữ nguyên `[3, 4]`. Sau đó cột 0 giữ nguyên, còn cột 1 đang là `1, 4` xoay lên 1 bước thành `4, 1`. Kết quả là `[[2, 4], [3, 1]]`.
+
+### Giới hạn
+
+- `1 ≤ n = grid.length = grid[i].length ≤ 10`
+- `1 ≤ grid[i][j] ≤ 100`
+- `rowShift.length = colShift.length = n`
+- `0 ≤ rowShift[i], colShift[i] < n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dịch từng bước một (mỗi lần dịch một ô) rồi lặp `k` lần: đúng nhưng rườm rà và dễ sai.
@@ -9923,6 +11017,17 @@ grid = [["R", "R", "R"]]
 grid = [["L"]]
 → [0, 0]
 ```
+
+### Giải thích ví dụ
+
+Từ `(0, 0)` sang phải tới `(0, 1)`, xuống `(1, 1)`, sang trái tới `(1, 0)`. Ô này ghi `U`, nhưng đi lên sẽ quay lại `(0, 0)` đã đi qua, nên dừng ở `[1, 0]`.
+
+### Giới hạn
+
+- `1 ≤ m = grid.length ≤ 10⁵`
+- `1 ≤ n = grid[i].length ≤ 10⁵`
+- `m * n ≤ 10⁵`
+- `grid[i][j]` là một trong `'L'`, `'R'`, `'U'` hoặc `'D'`
 
 ### Cách nghĩ
 
@@ -10013,6 +11118,15 @@ rain = [1]
 → ["Bob"]
 ```
 
+### Giải thích ví dụ
+
+Ngày đầu cả hai đều cần ô, số lần nhận đang bằng nhau nên Alice được ưu tiên. Ngày thứ hai mưa nhưng hôm sau tạnh, nên chỉ Bob cần. Ngày thứ ba không mưa. Ngày thứ tư cả hai lại cần, mỗi người đã nhận 1 lần nên Alice được ô, và ngày cuối chỉ Bob cần.
+
+### Giới hạn
+
+- `1 ≤ n = rain.length ≤ 100`
+- `rain[i]` là 0 hoặc 1
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: quy tắc mỗi ngày chỉ phụ thuộc vào ngày hôm nay, ngày mai và hai bộ đếm. Không có gì để tối ưu, chỉ cần làm đúng thứ tự kiểm tra.
@@ -10093,6 +11207,14 @@ numAdults = 6, numChildren = 16
 numAdults = 7, numChildren = 3
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ở phút 0, 8 trẻ đầu tiên và 4 người lớn nhận kẹo. Còn lại 7 trẻ, ít hơn 8 viên dành cho trẻ em ở lượt phút 5, nên Bob đứng thứ 15 nhận kẹo vào phút 5.
+
+### Giới hạn
+
+- `0 ≤ numAdults, numChildren ≤ 100`
 
 ### Cách nghĩ
 
@@ -10185,6 +11307,16 @@ nums = [1, 1, 2, 2], k = 2
 nums = [5, 5], k = 3
 → [2, 7]
 ```
+
+### Giải thích ví dụ
+
+Số `1` không lớn hơn số `2` bên phải nên giảm thành 0. Số `2` ở giữa vừa lớn hơn `1` bên trái (tăng 1), vừa không lớn hơn `4` bên phải (giảm 1), nên giữ nguyên. Số `4` lớn hơn `2` bên trái nên thành 5. Hai số ở hai đầu không đổi, được `[3, 0, 2, 5, 2]`.
+
+### Giới hạn
+
+- `2 ≤ n = nums.length ≤ 100`
+- `1 ≤ nums[i] ≤ 100`
+- `1 ≤ k ≤ 100`
 
 ### Cách nghĩ
 

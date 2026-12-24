@@ -329,6 +329,15 @@ s = "a"
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+`"bab"` đọc xuôi hay ngược đều như nhau và dài 3; `"aba"` cũng dài 3 nên cũng là đáp án đúng. Không có đoạn dài hơn: `"baba"` và `"abad"` đọc ngược thành `"abab"` và `"daba"`, còn cả chuỗi `"babad"` đọc ngược thành `"dabab"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ số và chữ cái tiếng Anh
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đoạn `s[i..j]` (O(n²) đoạn) và kiểm tra từng đoạn có đối xứng không (O(n)). Tổng O(n³), quá chậm khi n cỡ 1000.
@@ -429,6 +438,16 @@ s = "A", numRows = 1
 → "A"
 ```
 
+### Giải thích ví dụ
+
+Viết chuỗi qua 3 hàng theo hình răng cưa thì hàng đầu nhận `PAHN`, hàng giữa nhận `APLSIIG`, hàng cuối nhận `YIR`. Nối ba hàng từ trên xuống được `"PAHNAPLSIIGYIR"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` gồm chữ cái tiếng Anh (viết thường và viết hoa), `','` và `'.'`
+- `1 ≤ numRows ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng hẳn một lưới hai chiều đủ rộng, đặt từng ký tự vào đúng ô (đi xuống một cột, rồi đi chéo lên), sau đó đọc lưới theo hàng và bỏ ô trống. Đúng, nhưng tốn bộ nhớ cho cả lưới và phải tính tọa độ cột rắc rối.
@@ -522,6 +541,15 @@ s = " -042"
 s = "1337c0d3"
 → 1337
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, dấu cách ở đầu bị bỏ qua, dấu `-` cho biết số âm, rồi các chữ số `042` được đọc thành 42, nên kết quả là `-42`. Ở ví dụ thứ ba, việc đọc dừng ngay tại chữ `c`, chỉ lấy được 1337.
+
+### Giới hạn
+
+- `0 ≤ s.length ≤ 200`
+- `s` gồm chữ cái tiếng Anh (viết thường và viết hoa), chữ số (`0 - 9`), `' '`, `'+'`, `'-'` và `'.'`
 
 ### Cách nghĩ
 
@@ -629,6 +657,15 @@ haystack = "a", needle = "a"
 → 0
 ```
 
+### Giải thích ví dụ
+
+`"sad"` xuất hiện trong `"sadbutsad"` ở vị trí 0 và vị trí 6; đề hỏi lần đầu tiên nên trả về 0. Ở ví dụ thứ hai, `"leetcode"` có `"leet"` nhưng ký tự tiếp theo là `c` chứ không phải `o`, nên trả về `-1`.
+
+### Giới hạn
+
+- `1 ≤ haystack.length, needle.length ≤ 10⁴`
+- `haystack` và `needle` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí bắt đầu `i`, so từng ký tự của mẫu. Trường hợp xấu là O(n·m): tìm `"aaab"` trong `"aaaaaaaa..."`, lần nào cũng khớp gần hết rồi mới hỏng ở ký tự cuối, rồi lại lùi về `i + 1` và so lại gần như y hệt.
@@ -727,6 +764,14 @@ n = 2
 → "11"
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, dãy bắt đầu là `"1"`. Đọc "một số 1" được `"11"`, đọc "hai số 1" được `"21"`, đọc "một số 2, một số 1" được `"1211"`, chính là số hạng thứ 4.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 30`
+
 ### Cách nghĩ
 
 - Đề nghe có vẻ đánh đố, nhưng câu hỏi đúng là: *"đọc to" thực chất là phép biến đổi nào?* Đọc `"1211"` thành "một số 1, một số 2, hai số 1" chính là **mã hóa độ dài loạt** (run-length encoding): chia chuỗi thành các loạt ký tự giống nhau dài nhất, thay mỗi loạt bằng (độ dài, ký tự).
@@ -819,6 +864,16 @@ num1 = "123", num2 = "456"
 num1 = "0", num2 = "52"
 → "0"
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `123 × 456 = 123 × 400 + 123 × 50 + 123 × 6 = 49200 + 6150 + 738 = 56088`, trả về dưới dạng chuỗi `"56088"`.
+
+### Giới hạn
+
+- `1 ≤ num1.length, num2.length ≤ 200`
+- `num1` và `num2` chỉ gồm chữ số
+- Cả `num1` và `num2` đều không có chữ số 0 thừa ở đầu, trừ chính số `0`
 
 ### Cách nghĩ
 
@@ -917,6 +972,16 @@ s = "luffy is still joyboy"
 → 6
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, sau từ cuối cùng còn hai dấu cách thừa, chúng không được tính. Từ cuối là `"moon"` nên đáp án là 4. Ở ví dụ đầu, từ cuối `"World"` có 5 ký tự.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁴`
+- `s` chỉ gồm chữ cái tiếng Anh và dấu cách `' '`
+- `s` có ít nhất một từ
+
 ### Cách nghĩ
 
 - **Cách dễ nghĩ nhất:** tách chuỗi thành danh sách từ (`split`) rồi lấy độ dài phần tử cuối. Đúng và ngắn, nhưng tạo ra **mọi** từ chỉ để nhìn từ cuối, tốn O(n) bộ nhớ.
@@ -1004,6 +1069,15 @@ s = "e"
 s = "."
 → false
 ```
+
+### Giải thích ví dụ
+
+`"0"` là một chữ số nên là số hợp lệ. `"e"` không có số nào đứng trước hay đứng sau, còn `"."` không có chữ số nào ở hai bên dấu chấm, nên cả hai đều trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 20`
+- `s` chỉ gồm chữ cái tiếng Anh (viết hoa và viết thường), chữ số (`0-9`), dấu cộng `'+'`, dấu trừ `'-'` hoặc dấu chấm `'.'`
 
 ### Cách nghĩ
 
@@ -1122,6 +1196,16 @@ a = "0", b = "0"
 → "0"
 ```
 
+### Giải thích ví dụ
+
+`"11"` là 3 và `"1"` là 1, tổng bằng 4, viết theo hệ nhị phân là `"100"`. Ở ví dụ thứ hai, `10 + 11 = 21`, tức `"10101"`.
+
+### Giới hạn
+
+- `1 ≤ a.length, b.length ≤ 10⁴`
+- `a` và `b` chỉ gồm các ký tự `'0'` hoặc `'1'`
+- Mỗi chuỗi không có số 0 thừa ở đầu, trừ chính số 0
+
 ### Cách nghĩ
 
 - **Cách lười:** đổi hai chuỗi sang số nguyên, cộng, rồi đổi lại sang nhị phân. Trong Python chạy được vì số nguyên không giới hạn, nhưng chuỗi có thể dài hàng nghìn ký tự, vượt xa 64 bit trong C#, JavaScript và TypeScript. Đây cũng không phải điều bài muốn kiểm tra.
@@ -1219,6 +1303,18 @@ maxWidth = 16
 words = ["a"], maxWidth = 1
 → ["a"]
 ```
+
+### Giải thích ví dụ
+
+Dòng đầu có `This`, `is`, `an` dài tổng cộng 8 ký tự, còn 8 dấu cách chia đều cho hai khe, mỗi khe 4. Dòng hai có 13 chữ cái, dư 3 dấu cách nên khe trái nhận 2, khe phải nhận 1. Dòng cuối chỉ có `justification.` dài 14 nên căn trái và thêm 2 dấu cách vào bên phải.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 300`
+- `1 ≤ words[i].length ≤ 20`
+- `words[i]` chỉ gồm chữ cái tiếng Anh và ký hiệu
+- `1 ≤ maxWidth ≤ 100`
+- `words[i].length ≤ maxWidth`
 
 ### Cách nghĩ
 
@@ -1319,6 +1415,15 @@ s = ""
 → ""
 ```
 
+### Giải thích ví dụ
+
+Thêm một chữ `a` vào đầu `"aacecaaa"` được `"aaacecaaa"`, đọc xuôi ngược như nhau; bản thân chuỗi ban đầu chưa đối xứng nên ít nhất phải thêm một ký tự. Ở ví dụ thứ hai, phải thêm cả `"dcb"` vào trước `"abcd"`.
+
+### Giới hạn
+
+- `0 ≤ s.length ≤ 5·10⁴`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Quy về câu hỏi đơn giản hơn:** kết quả có dạng `X + s` và phải đối xứng. Phần thêm vào `X` phải là ảnh gương của đuôi `s`. Đuôi nào? Phần nằm sau **tiền tố đối xứng dài nhất** của `s`. Nếu `s = p + t` với `p` đối xứng dài nhất, đáp án là `đảo(t) + p + t`.
@@ -1413,6 +1518,14 @@ num = 12345
 num = 1234567
 → "One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven"
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `12345` tách thành `12` nghìn và `345`. Phần nghìn đọc là `Twelve Thousand`, phần còn lại gồm 3 trăm, 40 và 5, đọc là `Three Hundred Forty Five`. Ghép lại được cả câu, không có chữ "and".
+
+### Giới hạn
+
+- `0 ≤ num ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -1523,6 +1636,15 @@ num = "1023"
 → false
 ```
 
+### Giải thích ví dụ
+
+Cắt chuỗi thành `1, 1, 2, 3, 5, 8`: `1+1 = 2`, `1+2 = 3`, `2+3 = 5`, `3+5 = 8`, nên thỏa. Ở ví dụ thứ hai, cách cắt `1, 99, 100, 199` cũng đúng vì `1+99 = 100` và `99+100 = 199`.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 35`
+- `num` chỉ gồm các chữ số
+
 ### Cách nghĩ
 
 - **Vét cạn:** thử mọi cách cắt chuỗi thành nhiều đoạn rồi kiểm tra. Số cách cắt là 2ⁿ⁻¹, quá nhiều.
@@ -1620,6 +1742,15 @@ preorder = "1,#"
 preorder = "9,#,#,1"
 → false
 ```
+
+### Giải thích ví dụ
+
+Gốc `9` có con trái `3` và con phải `2`. Nút `3` có hai con là các lá `4` và `1`, nút `2` có con trái rỗng và con phải là lá `6`, vừa hết chuỗi nên hợp lệ. Ở ví dụ thứ hai, `"1,#"` chỉ ghi con trái của nút `1`, thiếu con phải.
+
+### Giới hạn
+
+- `1 ≤ preorder.length ≤ 10⁴`
+- `preorder` gồm các số nguyên trong khoảng `[0, 100]` và ký hiệu `'#'`, cách nhau bởi dấu phẩy `','`
 
 ### Cách nghĩ
 
@@ -1719,6 +1850,16 @@ words = ["a", ""]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Bốn cặp cho chuỗi đối xứng là: `[0, 1]` ghép thành `"abcddcba"`, `[1, 0]` thành `"dcbaabcd"`, `[3, 2]` thành `"slls"`, và `[2, 4]` thành `"llssssll"`. Đổi thứ tự hai từ thường làm mất tính đối xứng, ví dụ `[2, 3]` cho `"llss"`.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 5000`
+- `0 ≤ words[i].length ≤ 300`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -1822,6 +1963,15 @@ data = [235, 140, 4]
 data = [0]
 → true
 ```
+
+### Giải thích ví dụ
+
+Viết theo nhị phân, `197 = 11000101` mở đầu một ký tự 2 byte, `130 = 10000010` là byte nối tiếp hợp lệ, `1 = 00000001` là ký tự 1 byte. Ở ví dụ thứ hai, `235 = 11101011` báo ký tự 3 byte, nhưng byte thứ ba `4 = 00000100` không bắt đầu bằng `10` nên không hợp lệ.
+
+### Giới hạn
+
+- `1 ≤ data.length ≤ 2·10⁴`
+- `0 ≤ data[i] ≤ 255`
 
 ### Cách nghĩ
 
@@ -1929,6 +2079,16 @@ num1 = "0", num2 = "0"
 → "0"
 ```
 
+### Giải thích ví dụ
+
+`11 + 123 = 134`. Ở ví dụ thứ hai có nhớ: `6 + 7 = 13` viết `3` nhớ 1, `5 + 7 + 1 = 13` viết `3` nhớ 1, rồi `4 + 1 = 5`, được `"533"`.
+
+### Giới hạn
+
+- `1 ≤ num1.length, num2.length ≤ 10⁴`
+- `num1` và `num2` chỉ gồm các chữ số
+- `num1` và `num2` không có số 0 ở đầu, trừ trường hợp chính nó là số 0
+
 ### Cách nghĩ
 
 - **Ngây thơ:** `int(num1) + int(num2)`. Đề cấm, và trong C#/JS các số dài như vậy cũng tràn kiểu số thường.
@@ -2021,6 +2181,15 @@ password = "aA1"
 password = "1337C0d3"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Mật khẩu `"a"` chỉ có 1 ký tự nên phải chèn ít nhất 5 ký tự nữa cho đủ 6. Trong 5 ký tự đó có thể gồm sẵn chữ hoa và chữ số, ví dụ `"aB1cde"`, nên 5 thao tác là đủ. Ở ví dụ thứ ba, `"1337C0d3"` đã thỏa mọi điều kiện, trả về `0`.
+
+### Giới hạn
+
+- `1 ≤ password.length ≤ 50`
+- `password` gồm chữ cái, chữ số, dấu chấm `'.'` hoặc dấu chấm than `'!'`
 
 ### Cách nghĩ
 
@@ -2126,6 +2295,16 @@ s = ""
 → 0
 ```
 
+### Giải thích ví dụ
+
+Dấu cách chia chuỗi thành năm đoạn: `Hello,`, `my`, `name`, `is`, `John`. Dấu phẩy không phải dấu cách nên nó thuộc luôn vào đoạn đầu.
+
+### Giới hạn
+
+- `0 ≤ s.length ≤ 300`
+- `s` gồm chữ cái tiếng Anh viết thường và viết hoa, chữ số, hoặc một trong các ký tự `"!@#$%^&*()_+-=',.:"`
+- Ký tự khoảng trắng duy nhất trong `s` là `' '`
+
 ### Cách nghĩ
 
 - **Cách nhanh:** tách chuỗi theo khoảng trắng rồi đếm. Phải cẩn thận với dấu cách ở đầu, ở cuối và nhiều dấu cách liền nhau, vì một số hàm `split` sinh ra chuỗi rỗng; ngoài ra còn tốn bộ nhớ cho danh sách kết quả.
@@ -2213,6 +2392,15 @@ s = "aba"
 s = "abcabcabcabc"
 → true
 ```
+
+### Giải thích ví dụ
+
+`"abab"` là hai lần `"ab"` ghép lại. Ở ví dụ thứ hai, `"aba"` dài 3 nên chỉ có thể là ba lần một chữ cái, nhưng các chữ không giống nhau, vì vậy kết quả là `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁴`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -2312,6 +2500,14 @@ queryIP = "2001:0db8:85a3:0:0:8A2E:0370:7334"
 queryIP = "256.256.256.256"
 → "Neither"
 ```
+
+### Giải thích ví dụ
+
+`"172.16.254.1"` có đúng bốn số từ 0 đến 255, không có số 0 thừa ở đầu, nên là IPv4. Ở ví dụ thứ hai có tám nhóm, mỗi nhóm từ 1 đến 4 chữ số thập lục phân, nên là IPv6. Ở ví dụ thứ ba, `256` vượt quá 255 nên trả về `"Neither"`.
+
+### Giới hạn
+
+- `queryIP` chỉ gồm chữ cái tiếng Anh, chữ số và các ký tự `'.'` và `':'`
 
 ### Cách nghĩ
 
@@ -2419,6 +2615,16 @@ s = "---", k = 3
 → ""
 ```
 
+### Giải thích ví dụ
+
+Bỏ các dấu gạch và viết hoa được `5F3Z2E9W`, có 8 ký tự, chia vừa hai nhóm 4 ký tự: `5F3Z-2E9W`. Ở ví dụ thứ hai có 5 ký tự `25G3J`, chia nhóm 2 thì nhóm đầu chỉ có một ký tự: `2-5G-3J`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` gồm chữ cái tiếng Anh, chữ số và dấu gạch ngang `'-'`
+- `1 ≤ k ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Dấu gạch cũ không mang thông tin:** vị trí của chúng sẽ bị thay hoàn toàn. Bước đầu tiên là bỏ hết dấu gạch và đổi sang chữ in hoa.
@@ -2517,6 +2723,15 @@ word = "a"
 → true
 ```
 
+### Giải thích ví dụ
+
+`"USA"` viết hoa toàn bộ, đúng một trong ba kiểu, nên hợp lệ. Ngược lại, `"FlaG"` có chữ hoa ở đầu và ở cuối nhưng hai chữ giữa lại viết thường, không khớp kiểu nào nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ word.length ≤ 100`
+- `word` chỉ gồm chữ cái tiếng Anh viết thường và viết hoa
+
 ### Cách nghĩ
 
 - **Cách thẳng thắn:** viết ba hàm kiểm tra cho ba kiểu, rồi lấy "hoặc". Đúng, nhưng phải duyệt từ nhiều lần và dễ viết sai điều kiện biên (từ chỉ có một chữ).
@@ -2602,6 +2817,15 @@ a = "aaa", b = "aaa"
 → -1
 ```
 
+### Giải thích ví dụ
+
+Lấy cả chuỗi `"aba"`: nó là dãy con của chính `a`, nhưng không phải của `"cdc"` vì chuỗi này không có chữ `a` nào. Độ dài 3 cũng là lớn nhất có thể vì cả hai chuỗi chỉ dài 3.
+
+### Giới hạn
+
+- `1 ≤ a.length, b.length ≤ 100`
+- `a` và `b` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Vét cạn:** liệt kê mọi dãy con của `a` và `b` (2ⁿ mỗi chuỗi), kiểm tra từng cái. Quá đắt và hoàn toàn không cần thiết.
@@ -2686,6 +2910,14 @@ num1 = "1+-1i", num2 = "1+-1i"
 num1 = "0+0i", num2 = "5+7i"
 → "0+0i"
 ```
+
+### Giải thích ví dụ
+
+Khai triển `(1 + i)(1 + i) = 1 + 2i + i²`. Vì `i² = -1` nên phần thực là `1 - 1 = 0`, phần ảo là `2`, viết theo dạng yêu cầu thành `"0+2i"`.
+
+### Giới hạn
+
+- `num1` và `num2` là các số phức hợp lệ
 
 ### Cách nghĩ
 
@@ -2778,6 +3010,15 @@ s = "PPALLL"
 s = "A"
 → true
 ```
+
+### Giải thích ví dụ
+
+`"PPALLP"` chỉ có một chữ `A` và dải `L` dài nhất là 2, nên học sinh được khen. Chuỗi `"PPALLL"` ở ví dụ thứ hai cũng có một chữ `A` nhưng kết thúc bằng ba chữ `L` liền nhau, nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s[i]` là `'A'`, `'L'` hoặc `'P'`
 
 ### Cách nghĩ
 
@@ -2875,6 +3116,15 @@ code = "<DIV>>>  ![cdata[]] <![CDATA[<div>]>]]>]]>>]</DIV>"
 code = "<A>  <B> </A>   </B>"
 → false
 ```
+
+### Giải thích ví dụ
+
+Cả đoạn mã nằm trong một cặp `<DIV>` và `</DIV>`, tên thẻ có 3 chữ in hoa. Phần `<div>` viết thường tuy không phải tên thẻ hợp lệ nhưng nằm trong `<![CDATA[...]]>` nên chỉ là văn bản thô. Ngược lại, ở ví dụ thứ ba, `</A>` xuất hiện khi thẻ `B` còn chưa đóng, sai thứ tự lồng nhau nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ code.length ≤ 500`
+- `code` gồm chữ cái tiếng Anh, chữ số, `'<'`, `'>'`, `'/'`, `'!'`, `'['`, `']'`, `'.'` và `' '`
 
 ### Cách nghĩ
 
@@ -2992,6 +3242,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, nút `2` chỉ có con phải là `4`. Phải giữ cặp ngoặc rỗng trong `2()(4)` để biết chỗ con trái bị trống; nếu bỏ đi thì `4` sẽ bị hiểu là con trái. Các ngoặc rỗng khác, như sau `3` hay `4`, không cần thiết nên được bỏ.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Phần dễ:** tiền thứ tự cho ngay khuôn `giá_trị(trái)(phải)`. Viết đệ quy là xong.
@@ -3100,6 +3359,17 @@ equation = "2x=x"
 → "x=0"
 ```
 
+### Giải thích ví dụ
+
+Vế trái rút gọn thành `2x + 2`, vế phải thành `x + 4`. Chuyển vế được `x = 2`. Ở ví dụ thứ hai, `x = x` đúng với mọi giá trị nên trả về `Infinite solutions`.
+
+### Giới hạn
+
+- `3 ≤ equation.length ≤ 1000`
+- `equation` có đúng một dấu `'='`
+- `equation` gồm biến `'x'` và các số nguyên có giá trị tuyệt đối trong khoảng `[0, 100]`, không có chữ số 0 ở đầu
+- Dữ liệu được sinh sao cho nếu có nghiệm duy nhất thì đó là số nguyên
+
 ### Cách nghĩ
 
 - Đây là bài **phân tích chuỗi** khoác áo toán. Phần toán rất đơn giản; phần khó là đọc đúng các hạng tử như `x`, `-x`, `0x`, `12x`, `-3`.
@@ -3202,6 +3472,15 @@ moves = "U"
 → false
 ```
 
+### Giải thích ví dụ
+
+Lệnh `U` đưa robot lên một bước, `D` đưa nó xuống lại một bước, nên robot về đúng gốc tọa độ. Với `"LL"`, robot kết thúc cách điểm xuất phát 2 bước về bên trái nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ moves.length ≤ 2·10⁴`
+- `moves` chỉ chứa các ký tự `'U'`, `'D'`, `'L'` và `'R'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng bước, ghi lại toạ độ. Cách này đã là O(n) và hoàn toàn ổn.
@@ -3296,6 +3575,15 @@ a = "a", b = "aa"
 a = "abc", b = "abc"
 → 1
 ```
+
+### Giải thích ví dụ
+
+Ghép ba bản được `"abcdabcdabcd"`, trong đó có `"cdabcdab"` bắt đầu từ chỉ số 2. Hai bản chỉ cho `"abcdabcd"`, cũng dài 8 như `b` nhưng khác `b`, nên cần ít nhất `3`.
+
+### Giới hạn
+
+- `1 ≤ a.length, b.length ≤ 10⁴`
+- `a` và `b` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -3396,6 +3684,15 @@ s = "LOVELY"
 → "lovely"
 ```
 
+### Giải thích ví dụ
+
+Trong `"Hello"` chỉ có chữ `H` là chữ hoa nên chỉ chữ này đổi thành `h`, bốn chữ còn lại giữ nguyên. Ở ví dụ thứ ba, cả sáu chữ của `"LOVELY"` đều được đổi.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` gồm các ký tự ASCII in được
+
 ### Cách nghĩ
 
 - Cách nhanh nhất là gọi hàm có sẵn (`lower()`, `toLowerCase()`, `ToLower()`). Bài dễ này có giá trị ở chỗ khác: hiểu **ký tự thực chất là số**.
@@ -3486,6 +3783,18 @@ source = ["a/*comment", "line", "more_comment*/b"]
 source = ["a//*b*/c", "d"]
 → ["a", "d"]
 ```
+
+### Giải thích ví dụ
+
+Dòng đầu là một chú thích khối trọn vẹn nên biến mất. Dòng thứ tư mất phần từ `//` trở đi, chỉ còn hai dấu cách, vẫn không rỗng nên được giữ lại. Bốn dòng từ `/* This is a test` đến `testing */` thuộc cùng một chú thích khối nên bị xóa hết.
+
+### Giới hạn
+
+- `1 ≤ source.length ≤ 100`
+- `0 ≤ source[i].length ≤ 80`
+- `source[i]` gồm các ký tự ASCII in được
+- Mọi chú thích khối đã mở đều được đóng lại sau đó
+- Đầu vào không có dấu nháy đơn hoặc nháy kép
 
 ### Cách nghĩ
 
@@ -3590,6 +3899,16 @@ formula = "K4(ON(SO3)2)2"
 → "K4N2O14S4"
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, hệ số 2 sau ngoặc nhân cho cả `O` và `H` nên có 2 nguyên tử `O`, 2 nguyên tử `H`, còn `Mg` chỉ có 1. Xếp theo từ điển là `H`, `Mg`, `O`, và số 1 của `Mg` không ghi ra, thành `"H2MgO2"`.
+
+### Giới hạn
+
+- `1 ≤ formula.length ≤ 1000`
+- `formula` gồm chữ cái tiếng Anh, chữ số, `'('` và `')'`
+- `formula` luôn hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** khai triển ngoặc bằng cách lặp lại chuỗi bên trong nhiều lần rồi đếm. Hệ số có thể lớn và lồng nhiều tầng, chuỗi khai triển phình theo cấp số nhân.
@@ -3691,6 +4010,18 @@ expression = "(let x 3 x 2 x)"
 expression = "(let x 1 y 2 x (add x y) (add x y))"
 → 5
 ```
+
+### Giải thích ví dụ
+
+Bên ngoài `x = 2`. Trong `let` bên trong, `x` được gán lại thành 3 và `y` là 4 nên `(add x y)` bằng 7. Còn `x` đứng ngay sau `mult` nằm ngoài phạm vi đó nên vẫn là 2, kết quả là `2 · 7 = 14`.
+
+### Giới hạn
+
+- `1 ≤ expression.length ≤ 2000`
+- Không có dấu cách ở đầu hoặc cuối trong `expression`
+- Các thành phần trong `expression` cách nhau đúng một dấu cách
+- Đáp án và mọi kết quả tính trung gian được bảo đảm nằm trong phạm vi số nguyên 32 bit
+- Biểu thức được bảo đảm hợp lệ và có giá trị là một số nguyên
 
 ### Cách nghĩ
 
@@ -3795,6 +4126,16 @@ s = "101100"
 → "110010"
 ```
 
+### Giải thích ví dụ
+
+Trong `"11011000"`, bỏ cặp ngoài cùng `1...0` thì bên trong là hai chuỗi đặc biệt liền kề `10` và `1100`. Đổi chỗ chúng thành `1100` rồi `10`, ghép lại được `"11100100"`, lớn hơn chuỗi ban đầu.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 50`
+- `s[i]` là `'0'` hoặc `'1'`
+- `s` là một chuỗi nhị phân đặc biệt
+
 ### Cách nghĩ
 
 - **Đổi góc nhìn:** coi `1` là dấu mở ngoặc và `0` là dấu đóng ngoặc. Chuỗi đặc biệt chính là một **dãy ngoặc hợp lệ**. Bài toán trở thành sắp xếp lại cấu trúc ngoặc lồng nhau.
@@ -3897,6 +4238,22 @@ evalints = [1, 12]
 expression = "(e + 8) * (e - 8)", evalvars = [], evalints = []
 → ["1*e*e", "-64"]
 ```
+
+### Giải thích ví dụ
+
+Thay `e = 1` thì biểu thức thành `1 + 8 - a + 5`. Các hằng số cộng lại là 14, còn `- a` là hạng tử có hệ số -1 nên viết thành `"-1*a"`. Hạng tử chứa biến đứng trước, hằng số `"14"` đứng cuối.
+
+### Giới hạn
+
+- `1 ≤ expression.length ≤ 250`
+- `expression` gồm chữ cái tiếng Anh viết thường, chữ số, `'+'`, `'-'`, `'*'`, `'('`, `')'`, `' '`
+- `expression` không có dấu cách ở đầu hoặc cuối
+- Các thành phần trong `expression` cách nhau đúng một dấu cách
+- `0 ≤ evalvars.length ≤ 100`
+- `1 ≤ evalvars[i].length ≤ 20`
+- `evalvars[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `evalints.length = evalvars.length`
+- `-100 ≤ evalints[i] ≤ 100`
 
 ### Cách nghĩ
 
@@ -4006,6 +4363,15 @@ s = "a", goal = "a"
 → true
 ```
 
+### Giải thích ví dụ
+
+Chuyển `a` xuống cuối thì `"abcde"` thành `"bcdea"`, chuyển tiếp `b` thì được `"cdeab"`, đúng bằng `goal`. Chỉ cần 2 lần chuyển nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ s.length, goal.length ≤ 100`
+- `s` và `goal` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử cả `n` phép xoay, mỗi lần tạo chuỗi mới và so sánh với `goal`. O(n²), với chuỗi ngắn thì vẫn ổn.
@@ -4098,6 +4464,16 @@ s = "(00011)"
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Dấu phẩy có thể nằm sau chữ số 1 hoặc sau chữ số 2. Tách thành `1` và `23` thì phần sau viết được là `23` hoặc `2.3`; tách thành `12` và `3` thì phần trước viết được là `12` hoặc `1.2`. Tổng cộng 4 cách.
+
+### Giới hạn
+
+- `4 ≤ s.length ≤ 12`
+- `s[0] = '('` và `s[s.length - 1] = ')'`
+- Các ký tự còn lại của `s` đều là chữ số
 
 ### Cách nghĩ
 
@@ -4202,6 +4578,17 @@ sentence = "a"
 → "amaa"
 ```
 
+### Giải thích ví dụ
+
+`I` là nguyên âm nên giữ nguyên, thêm `ma` và một chữ `a` thành `Imaa`. `speak` bắt đầu bằng phụ âm nên đổi thành `peaks`, thêm `ma` và hai chữ `a` thành `peaksmaaa`. Tương tự, `Goat` thành `oatG` với ba chữ `a`, `Latin` thành `atinL` với bốn chữ `a` sau `ma`.
+
+### Giới hạn
+
+- `1 ≤ sentence.length ≤ 150`
+- `sentence` chỉ gồm chữ cái tiếng Anh và dấu cách
+- `sentence` không có dấu cách ở đầu hoặc cuối
+- Các từ trong `sentence` cách nhau đúng một dấu cách
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: chỉ cần làm đúng từng luật. Mỗi từ biến đổi độc lập, chỉ dựa vào chính nó và **vị trí** của nó trong câu.
@@ -4297,6 +4684,15 @@ s = "abc"
 s = "abcdddeeeeaabbbcd"
 → [[3, 5], [6, 9], [12, 14]]
 ```
+
+### Giải thích ví dụ
+
+Chuỗi được chia thành các nhóm `a`, `bb`, `xxxx`, `zz`, `y`. Chỉ nhóm `xxxx` dài từ 3 trở lên; nó bắt đầu ở chỉ số 3 và kết thúc ở chỉ số 6, nên kết quả là `[[3, 6]]`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -4394,6 +4790,16 @@ s = "AB@qq.com"
 s = "1(234)567-890"
 → "***-***-7890"
 ```
+
+### Giải thích ví dụ
+
+Đây là email nên mọi chữ được chuyển về viết thường. Phần tên `leetcode` chỉ còn chữ đầu `l` và chữ cuối `e`, ở giữa là năm dấu sao; phần sau `@` giữ nguyên thành `leetcode.com`.
+
+### Giới hạn
+
+- `s` là một email hợp lệ hoặc một số điện thoại hợp lệ
+- Nếu `s` là email: `8 ≤ s.length ≤ 40`; `s` gồm chữ cái tiếng Anh viết hoa, viết thường, đúng một ký tự `'@'` và một ký tự `'.'`
+- Nếu `s` là số điện thoại: `10 ≤ s.length ≤ 20`; `s` gồm chữ số, dấu cách và các ký tự `'('`, `')'`, `'-'`, `'+'`
 
 ### Cách nghĩ
 
@@ -4499,6 +4905,20 @@ targets = ["s", "so", "bfr"]
 → "vbfrssozp"
 ```
 
+### Giải thích ví dụ
+
+Tại vị trí 0 của `"abcd"` có đúng `"a"` nên thay bằng `"eee"`; tại vị trí 2 có đúng `"cd"` nên thay bằng `"ffff"`. Chữ `b` ở giữa không bị đụng tới, ghép lại được `"eeebffff"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `k = indices.length = sources.length = targets.length`
+- `1 ≤ k ≤ 100`
+- `0 ≤ indices[i] < s.length`
+- `1 ≤ sources[i].length, targets[i].length ≤ 50`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `sources[i]` và `targets[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Cách sai thường gặp:** thực hiện thay thế lần lượt trên chuỗi. Sau mỗi lần thay, độ dài thay đổi nên các vị trí phía sau bị lệch, và có thể khớp nhầm với phần chữ vừa chèn vào.
@@ -4597,6 +5017,16 @@ dominoes = ".L.R...LR..L.."
 dominoes = "."
 → "."
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, quân `L` ở chỉ số 1 làm đổ quân đầu tiên sang trái. Giữa `R` ở chỉ số 3 và `L` ở chỉ số 7 có ba quân: quân sát mỗi bên đổ theo bên đó, quân chính giữa bị đẩy từ hai phía cùng lúc nên vẫn đứng. Giữa `R` ở chỉ số 8 và `L` ở chỉ số 11 có hai quân, mỗi quân đổ theo một bên; hai quân cuối không bị ai đẩy.
+
+### Giới hạn
+
+- `n = dominoes.length`
+- `1 ≤ n ≤ 10⁵`
+- `dominoes[i]` là `'L'`, `'R'` hoặc `'.'`
 
 ### Cách nghĩ
 
@@ -4700,6 +5130,15 @@ num = "0123"
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Cắt `"1101111"` thành `11`, `0`, `11`, `11`: ta có `11 + 0 = 11` và `0 + 11 = 11`, đúng yêu cầu từ số thứ ba trở đi. Số `0` đứng một mình nên không phạm luật về số 0 ở đầu.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 200`
+- `num` chỉ gồm chữ số
 
 ### Cách nghĩ
 
@@ -4807,6 +5246,16 @@ s = "()()"
 → 2
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cặp ngoặc bên trong `()` được 1 điểm, cặp bên ngoài bọc nó lại nên điểm nhân đôi thành 2. Ở ví dụ thứ ba, hai cặp `()` đứng cạnh nhau nên cộng lại: `1 + 1 = 2`.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 50`
+- `s` chỉ gồm `'('` và `')'`
+- `s` là một chuỗi ngoặc cân bằng
+
 ### Cách nghĩ
 
 - **Cách 1, đệ quy theo định nghĩa:** tách chuỗi thành các khối cân bằng ở tầng ngoài cùng, mỗi khối `(X)` có điểm `2 · điểm(X)` (hoặc 1 nếu `X` rỗng). Đúng nhưng có thể O(n²) khi quét lại chuỗi con.
@@ -4904,6 +5353,19 @@ s = "ha22", k = 5
 s = "a2345678999999999999999", k = 1
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Đọc `leet` rồi gặp `2`, băng thành `leetleet`; viết thêm `code` thì được `leetleetcode` dài 12; gặp `3` thì băng lặp lại ba lần. Chữ thứ 10 nằm trong bản đầu tiên: 8 chữ `leetleet`, rồi `c`, rồi `o`.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 100`
+- `s` gồm chữ cái tiếng Anh viết thường và các chữ số từ `2` đến `9`
+- `s` bắt đầu bằng một chữ cái
+- `1 ≤ k ≤ 10⁹`
+- Đảm bảo `k` không vượt quá độ dài của chuỗi đã giải
+- Đảm bảo chuỗi đã giải có ít hơn `2⁶³` chữ cái
 
 ### Cách nghĩ
 
@@ -5008,6 +5470,15 @@ s = "a", k = 1
 → "a"
 ```
 
+### Giải thích ví dụ
+
+Với `k = 1`, mỗi bước chỉ được chuyển chữ đầu xuống cuối: `"cba"` thành `"bac"`, rồi thành `"acb"`, rồi quay về `"cba"`. Trong ba chuỗi có thể đạt được, `"acb"` nhỏ nhất theo thứ tự từ điển.
+
+### Giới hạn
+
+- `1 ≤ k ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** coi mỗi chuỗi là một trạng thái, BFS qua các nước đi. Số trạng thái có thể tới `n!`, không khả thi.
@@ -5108,6 +5579,15 @@ stamp = "abc", target = "abc"
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Đóng dấu ở vị trí 1 được `?abc?`, đóng ở vị trí 0 đè lên thành `abcc?`, cuối cùng đóng ở vị trí 2 đè lên thành `ababc`, đúng bằng `target` (dấu `?` là ô còn trống).
+
+### Giới hạn
+
+- `1 ≤ stamp.length ≤ target.length ≤ 1000`
+- `stamp` và `target` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -5211,6 +5691,17 @@ logs = ["x1 5 5"]
 → ["x1 5 5"]
 ```
 
+### Giải thích ví dụ
+
+Ba dòng chữ xếp theo nội dung: `art can`, `art zero`, `own kit dig`, nên thứ tự là `let1`, `let3`, `let2`. Hai dòng số `dig1` và `dig2` đứng sau và giữ nguyên thứ tự ban đầu.
+
+### Giới hạn
+
+- `1 ≤ logs.length ≤ 100`
+- `3 ≤ logs[i].length ≤ 100`
+- Các phần trong `logs[i]` cách nhau đúng một dấu cách
+- `logs[i]` được đảm bảo có mã định danh và ít nhất một từ đứng sau mã đó
+
 ### Cách nghĩ
 
 - Đây không phải bài thuật toán khó mà là bài **diễn đạt quy tắc sắp xếp cho chính xác**. Có ba quy tắc lồng nhau, và cách nghĩ gọn nhất là tách chúng ra.
@@ -5307,6 +5798,17 @@ strs = ["zyx", "wvu", "tsr"]
 → 3
 ```
 
+### Giải thích ví dụ
+
+Đọc từ trên xuống, cột đầu là `c, d, g` và cột cuối là `a, f, i`, đều đúng thứ tự. Cột giữa là `b, a, h`, đi từ `b` xuống `a` là giảm, nên chỉ cần xóa 1 cột này.
+
+### Giới hạn
+
+- `n = strs.length`
+- `1 ≤ n ≤ 100`
+- `1 ≤ strs[i].length ≤ 1000`
+- `strs[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Tên bài nghe như phải chọn khéo cột nào để xóa, nhưng hãy hỏi: *việc xóa một cột có ảnh hưởng tới cột khác không?* Không. Mỗi cột được xét **độc lập**: nó tự sắp xếp hoặc không, bất kể các cột khác.
@@ -5398,6 +5900,17 @@ strs = ["xc", "yb", "za"]
 strs = ["zyx", "wvu", "tsr"]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Ban đầu `"ca"` đứng trước `"bb"` là sai thứ tự vì `c > b`. Xóa cột đầu thì các chuỗi còn `"a"`, `"b"`, `"c"`, đã đúng thứ tự, nên chỉ cần xóa 1 cột.
+
+### Giới hạn
+
+- `n = strs.length`
+- `1 ≤ n ≤ 100`
+- `1 ≤ strs[i].length ≤ 100`
+- `strs[i]` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -5496,6 +6009,18 @@ s = "0.1666(6)", t = "0.166(66)"
 s = "0.9(9)", t = "1."
 → true
 ```
+
+### Giải thích ví dụ
+
+`0.(52)` là `0.525252...`, còn `0.5(25)` là 5 rồi lặp lại 25, tức `0.5252525...`. Hai dãy chữ số sau dấu phẩy trùng nhau mãi mãi nên cùng là một số.
+
+### Giới hạn
+
+- Mỗi phần chỉ gồm chữ số
+- `<IntegerPart>` không có chữ số 0 ở đầu (trừ khi nó chính là số 0)
+- `1 ≤ <IntegerPart>.length ≤ 4`
+- `0 ≤ <NonRepeatingPart>.length ≤ 4`
+- `1 ≤ <RepeatingPart>.length ≤ 4`
 
 ### Cách nghĩ
 
@@ -5596,6 +6121,15 @@ a = 0, b = 0
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai có 4 chữ `a` và 1 chữ `b`. Đặt `b` ở giữa để tách thành hai cụm `aa`, được `"aabaa"`, không có ba chữ `a` nào liền nhau. Nếu đặt `b` ở chỗ khác thì một bên sẽ có ít nhất 3 chữ `a`.
+
+### Giới hạn
+
+- `0 ≤ a, b ≤ 100`
+- Đảm bảo luôn tồn tại chuỗi `s` như vậy với `a` và `b` đã cho
+
 ### Cách nghĩ
 
 - **Ngây thơ:** viết xen kẽ `ab` rồi đổ phần dư vào cuối. Sai ngay khi một chữ nhiều hơn hẳn: phần dư dồn lại thành chuỗi dài như `aaaa`.
@@ -5694,6 +6228,16 @@ s = "0110", n = 4
 s = "1", n = 1
 → true
 ```
+
+### Giải thích ví dụ
+
+Các số từ 1 đến 3 viết ở hệ nhị phân là `1`, `10`, `11`. Trong `"0110"`, chuỗi `11` nằm ở chỉ số 1 đến 2, chuỗi `10` ở chỉ số 2 đến 3, còn `1` thì hiển nhiên có, nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s[i]` là `'0'` hoặc `'1'`
+- `1 ≤ n ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -5794,6 +6338,15 @@ s = "aa"
 → "a"
 ```
 
+### Giải thích ví dụ
+
+Chuỗi `"ana"` xuất hiện ở chỉ số 1 đến 3 và ở chỉ số 3 đến 5, hai lần này chung nhau chữ `a` ở giữa. Các chuỗi con dài 4 là `"bana"`, `"anan"`, `"nana"` đều chỉ xuất hiện một lần, nên không có đáp án dài hơn.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 3·10⁴`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mọi độ dài `L` và mọi vị trí, đưa chuỗi con vào tập hợp để phát hiện trùng. Có O(n²) chuỗi con, mỗi chuỗi tốn O(L) để băm hoặc so sánh, tổng O(n³), quá chậm với n = 3·10⁴.
@@ -5892,6 +6445,15 @@ str1 = "LEET", str2 = "CODE"
 → ""
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"ABABAB"` là `"AB"` lặp 3 lần và `"ABAB"` là `"AB"` lặp 2 lần, nên `"AB"` chia hết cả hai. Chuỗi `"ABAB"` tuy dài hơn nhưng lặp lại không thể ra `"ABABAB"`, nên không được.
+
+### Giới hạn
+
+- `1 ≤ str1.length, str2.length ≤ 1000`
+- `str1` và `str2` chỉ gồm chữ cái tiếng Anh viết hoa
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tiền tố của chuỗi ngắn hơn, từ dài đến ngắn, kiểm tra xem nó có lặp lại thành cả hai chuỗi không. Có tới `min(n, m)` ứng viên, mỗi lần kiểm tra O(n + m): O(min(n, m) · (n + m)).
@@ -5984,6 +6546,19 @@ text = "a b", first = "a", second = "b"
 → []
 ```
 
+### Giải thích ví dụ
+
+Cặp `"a good"` xuất hiện hai lần trong câu. Lần đầu từ đứng ngay sau là `"girl"`, lần sau là `"student"`, nên kết quả là hai từ này theo đúng thứ tự.
+
+### Giới hạn
+
+- `1 ≤ text.length ≤ 1000`
+- `text` chỉ gồm chữ cái tiếng Anh viết thường và dấu cách
+- Các từ trong `text` cách nhau bởi đúng một dấu cách
+- `1 ≤ first.length, second.length ≤ 10`
+- `first` và `second` chỉ gồm chữ cái tiếng Anh viết thường
+- `text` không có dấu cách ở đầu hay cuối
+
 ### Cách nghĩ
 
 - **Đổi đơn vị xử lý:** đề nói về từ, không phải ký tự. Việc đầu tiên là tách câu thành mảng từ; sau đó bài toán trên chuỗi trở thành bài toán trên mảng.
@@ -6066,6 +6641,14 @@ address = "255.100.50.0"
 address = "0.0.0.0"
 → "0[.]0[.]0[.]0"
 ```
+
+### Giải thích ví dụ
+
+Địa chỉ `1.1.1.1` có ba dấu chấm, mỗi dấu được thay bằng `[.]`, các chữ số giữ nguyên, thành `1[.]1[.]1[.]1`.
+
+### Giới hạn
+
+- `address` đã cho là một địa chỉ IPv4 hợp lệ
 
 ### Cách nghĩ
 
@@ -6159,6 +6742,15 @@ target = "z"
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Từ `a`, đi xuống 2 và sang phải 1 tới `l`, bấm `!`. Đi lên 2 và sang phải 3 tới `e`, bấm `!` hai lần vì từ có hai chữ `e`. Cuối cùng đi xuống 3 tới `t` rồi bấm `!`.
+
+### Giới hạn
+
+- `1 ≤ target.length ≤ 100`
+- `target` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -6268,6 +6860,15 @@ text = "antaprezatepzapreanta"
 → 11
 ```
 
+### Giải thích ví dụ
+
+Chuỗi được cắt thành `ghi`, `abcdef`, `hello`, `adam`, `hello`, `abcdef`, `ghi`. Mảnh đầu bằng mảnh cuối, mảnh thứ hai bằng mảnh áp chót, hai mảnh `hello` bằng nhau, còn `adam` đứng một mình ở giữa, tổng cộng 7 mảnh.
+
+### Giới hạn
+
+- `1 ≤ text.length ≤ 1000`
+- `text` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** quy hoạch động trên đoạn `[i, j)`: thử mọi độ dài cho cặp mảnh ngoài cùng rồi đệ quy vào trong. Có O(n) trạng thái (vì `i + j` luôn bằng `n`, đoạn còn lại luôn nằm giữa), mỗi trạng thái thử O(n) độ dài và so sánh O(n): O(n³). Chạy được nhưng nặng.
@@ -6368,6 +6969,15 @@ text = "aaabaaa"
 text = "aaaaa"
 → 5
 ```
+
+### Giải thích ví dụ
+
+Đổi chỗ ký tự ở chỉ số 0 với ký tự ở chỉ số 3, chuỗi `"ababa"` thành `"bbaaa"`, có ba chữ `a` liền nhau. Cả chuỗi chỉ có ba chữ `a` và hai chữ `b` nên không thể dài hơn 3.
+
+### Giới hạn
+
+- `1 ≤ text.length ≤ 2·10⁴`
+- `text` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -6470,6 +7080,15 @@ s = "leetcode"
 s = "a"
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Các chuỗi con khác nhau của `"abab"` xếp theo thứ tự từ điển là `a`, `ab`, `aba`, `abab`, `b`, `ba`, `bab`. Chuỗi đứng cuối là `"bab"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 4·10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -6574,6 +7193,16 @@ s = "LLLLRRRR"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Cắt chuỗi thành `RL`, `RRLL`, `RL`, `RL`. Mỗi đoạn có số chữ `L` bằng số chữ `R`, và đoạn `RRLL` không thể cắt nhỏ hơn, nên được 4 đoạn.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 1000`
+- `s[i]` là `'L'` hoặc `'R'`
+- `s` là một chuỗi cân bằng
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách đặt vết cắt, hoặc DP "số đoạn tối đa cho tiền tố i". Làm được nhưng thừa.
@@ -6676,6 +7305,18 @@ folder = ["/a/b/c", "/a/b/ca", "/a/b/d"]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+`"/a/b"` nằm trong `"/a"` và `"/c/d/e"` nằm trong `"/c/d"` nên bị bỏ. `"/c/f"` được giữ, vì thư mục `"/c"` không có trong danh sách và nó cũng không nằm trong `"/c/d"`.
+
+### Giới hạn
+
+- `1 ≤ folder.length ≤ 4·10⁴`
+- `2 ≤ folder[i].length ≤ 100`
+- `folder[i]` chỉ gồm chữ cái viết thường và `'/'`
+- `folder[i]` luôn bắt đầu bằng ký tự `'/'`
+- Các tên thư mục đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi đường dẫn, so với mọi đường dẫn khác xem có phải thư mục cha không: O(n²) phép so sánh chuỗi, quá chậm với 4·10⁴ đường dẫn.
@@ -6769,6 +7410,16 @@ s1 = "xy", s2 = "yx"
 s1 = "xx", s2 = "xy"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Đổi ký tự đầu của `s1` với ký tự cuối của `s2`: `s1` thành `"yx"` và `s2` cũng thành `"yx"`. Hai chuỗi giống nhau sau 1 lượt.
+
+### Giới hạn
+
+- `1 ≤ s1.length, s2.length ≤ 1000`
+- `s1.length = s2.length`
+- `s1, s2` chỉ chứa `'x'` hoặc `'y'`
 
 ### Cách nghĩ
 
@@ -6866,6 +7517,16 @@ s = "1326#"
 s = "1"
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Chuỗi được tách thành `10#`, `11#`, `1`, `2`, lần lượt ứng với `j`, `k`, `a`, `b`. Hai chữ số cuối không có dấu `#` phía sau nên mỗi chữ số là một chữ cái riêng.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ số và ký tự `'#'`
+- `s` là một chuỗi hợp lệ, luôn giải mã được
 
 ### Cách nghĩ
 
@@ -6968,6 +7629,15 @@ text = "a"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ba chuỗi con dạng `xx` là `"abcabc"` (lặp `abc`), `"bcabca"` (lặp `bca`) và `"cabcab"` (lặp `cab`). `"abcabc"` còn xuất hiện lần nữa từ chỉ số 3 nhưng chỉ tính một lần, nên kết quả là 3.
+
+### Giới hạn
+
+- `1 ≤ text.length ≤ 2000`
+- `text` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí bắt đầu `i` và mọi nửa độ dài `L`, so sánh hai nửa ký tự-theo-ký tự, rồi bỏ chuỗi tìm được vào một tập hợp. Có O(n²) cặp `(i, L)`, mỗi lần so sánh và băm chuỗi tốn O(n), tổng O(n³): với `n = 2000` là quá chậm, nhất là với chuỗi như `"aaaa..."`.
@@ -7069,6 +7739,16 @@ s = "CONTEST IS COMING"
 → ["CIC", "OSO", "N M", "T I", "E N", "S G", "T"]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chữ thứ nhất của sáu từ ghép thành `"TBONTB"`, chữ thứ hai thành `"OEROOE"`. Chỉ `NOT` có chữ thứ ba, nên hàng cuối có ba dấu cách cho ba từ đứng trước rồi tới `T`; phần trống phía sau `T` bị bỏ.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 200`
+- `s` chỉ gồm chữ cái tiếng Anh viết hoa
+- Đảm bảo giữa hai từ chỉ có đúng một dấu cách
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: không có thuật toán ẩn, cái khó nằm ở việc mô tả chính xác đầu ra.
@@ -7167,6 +7847,15 @@ palindrome = "aa"
 → "ab"
 ```
 
+### Giải thích ví dụ
+
+Đổi `b` ở vị trí thứ hai thành `a` được `"aaccba"`, không còn đối xứng vì ký tự thứ hai là `a` còn ký tự áp chót là `b`. Đây là chuỗi nhỏ nhất: `a` đầu tiên vốn đã nhỏ nhất, và vị trí thứ hai cũng được hạ xuống `a`.
+
+### Giới hạn
+
+- `1 ≤ palindrome.length ≤ 1000`
+- `palindrome` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí `i` và mọi chữ cái `c`, tạo chuỗi mới, kiểm tra có còn đối xứng không, giữ chuỗi nhỏ nhất. Mất O(26 · n²). Đúng nhưng thừa.
@@ -7264,6 +7953,14 @@ n = 7
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Chuỗi `"aaab"` có đúng 4 ký tự, trong đó `a` xuất hiện 3 lần và `b` xuất hiện 1 lần, đều là số lẻ. Chuỗi `"aaaa"` thì không được vì `a` xuất hiện 4 lần.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 500`
+
 ### Cách nghĩ
 
 - **Đừng vội tìm kiếm:** bài không cho dữ liệu nào ngoài `n`, và ta được chọn chữ cái tùy ý. Đây là bài **xây dựng**; câu hỏi là *cách chia `n` thành các số lẻ đơn giản nhất là gì?*
@@ -7354,6 +8051,15 @@ s = "ababab"
 s = "a"
 → ""
 ```
+
+### Giải thích ví dụ
+
+`"level"` bắt đầu và kết thúc bằng `"l"`. Các độ dài lớn hơn đều không khớp: `"le"` khác `"el"`, `"lev"` khác `"vel"`, `"leve"` khác `"evel"`. Vậy đáp án là `"l"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -7457,6 +8163,16 @@ s = "true", k = 4
 → true
 ```
 
+### Giải thích ví dụ
+
+Các chữ cái của `"annabelle"` chia được thành hai chuỗi đối xứng `"anna"` và `"elble"`, dùng hết mọi chữ, mỗi chữ đúng một lần.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ k ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử chia chữ cái vào `k` nhóm theo mọi cách rồi kiểm tra từng nhóm: bùng nổ tổ hợp.
@@ -7554,6 +8270,16 @@ s = "10"
 s = "1"
 → 0
 ```
+
+### Giải thích ví dụ
+
+`"1101"` là số 13. Các bước là `13 → 14 → 7 → 8 → 4 → 2 → 1`: số lẻ thì cộng 1, số chẵn thì chia đôi, tổng cộng 6 thao tác.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 500`
+- `s` gồm các ký tự '0' hoặc '1'
+- `s[0] = '1'`
 
 ### Cách nghĩ
 
@@ -7658,6 +8384,15 @@ a = 0, b = 0, c = 0
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Chỉ có một `a` và một `b` để ngăn cách, nên các chữ `c` chia thành nhiều nhất ba cụm, mỗi cụm tối đa hai chữ, tức dùng được 6 chữ `c`. Chuỗi `"ccaccbcc"` dài `6 + 1 + 1 = 8`, là dài nhất có thể.
+
+### Giới hạn
+
+- `0 ≤ a, b, c ≤ 100`
+- `a + b + c > 0` (ví dụ thứ ba có cả ba số bằng 0, là trường hợp biên thêm vào)
+
 ### Cách nghĩ
 
 - **Ngây thơ:** quay lui thử mọi chuỗi, hoặc DP trên `(a, b, c, hai ký tự cuối)`. DP đúng nhưng có tới 100³ trạng thái, quá nặng cho một bài chỉ có ba loại ký tự.
@@ -7760,6 +8495,17 @@ words = ["blue", "green", "bu"]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+`"as"` nằm trong `"mass"`, còn `"hero"` nằm trong `"superhero"`. Hai từ `"mass"` và `"superhero"` không nằm trong từ nào khác nên không được trả về.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 30`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Các chuỗi trong `words` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ và đủ tốt:** với mỗi từ, so với mọi từ khác bằng hàm tìm chuỗi con có sẵn. Có tối đa 100 từ, mỗi từ dài tối đa 30 ký tự, nên kể cả O(n² · L²) vẫn chỉ vài triệu phép so sánh.
@@ -7854,6 +8600,15 @@ text = "and I quote: &quot;...&quot;"
 text = "&amp;gt;"
 → "&gt;"
 ```
+
+### Giải thích ví dụ
+
+`&amp;` là một trong sáu thực thể nên được đổi thành `&`. Còn `&ambassador;` không thuộc danh sách, dù cũng bắt đầu bằng `&` và kết thúc bằng dấu chấm phẩy, nên giữ nguyên.
+
+### Giới hạn
+
+- `1 ≤ text.length ≤ 10⁵`
+- Chuỗi có thể chứa bất kỳ ký tự nào trong 256 ký tự ASCII
 
 ### Cách nghĩ
 
@@ -7960,6 +8715,15 @@ n = 3, k = 9
 → "cab"
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, có 4 chuỗi vui bắt đầu bằng `a` (`aba`, `abc`, `aca`, `acb`) và 4 chuỗi bắt đầu bằng `b` (`bab`, `bac`, `bca`, `bcb`). Chuỗi thứ 9 vì thế là chuỗi nhỏ nhất bắt đầu bằng `c`, tức `"cab"`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10`
+- `1 ≤ k ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** quay lui sinh lần lượt mọi chuỗi vui theo thứ tự `a < b < c`, đếm tới chuỗi thứ `k` thì dừng. Cách này đúng và đủ nhanh với `n` nhỏ, nhưng trong trường hợp xấu phải sinh gần hết `3 · 2^(n-1)` chuỗi.
@@ -8060,6 +8824,15 @@ s = "1229857369"
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+`"a0b1c2"` có ba chữ cái và ba chữ số, vốn đã xen kẽ nhau nên hợp lệ ngay. Ở ví dụ thứ hai, `"leetcode"` toàn chữ cái, xếp kiểu gì cũng có hai chữ cái đứng cạnh nhau nên trả về chuỗi rỗng.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 500`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và/hoặc chữ số
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử các hoán vị cho tới khi gặp cách hợp lệ: O(n!), vô nghĩa.
@@ -8145,6 +8918,15 @@ croakOfFrogs = "crcoakroak"
 croakOfFrogs = "croakcrook"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chữ `c` thứ hai vang lên khi con ếch đầu mới kêu tới `cr`, nên phải có con ếch thứ hai. Con đầu kêu các chữ ở vị trí 0, 1, 3, 4, 5, con thứ hai kêu ở vị trí 2, 6, 7, 8, 9, vừa đủ 2 con.
+
+### Giới hạn
+
+- `1 ≤ croakOfFrogs.length ≤ 10⁵`
+- Mỗi ký tự của `croakOfFrogs` là `'c'`, `'r'`, `'o'`, `'a'` hoặc `'k'`
 
 ### Cách nghĩ
 
@@ -8248,6 +9030,15 @@ s = "1111"
 → 3
 ```
 
+### Giải thích ví dụ
+
+Cắt thành `"0"` và `"11101"`: phần trái có một chữ `'0'`, phần phải có bốn chữ `'1'`, điểm là `1 + 4 = 5`. Các chỗ cắt khác cho điểm thấp hơn.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 500`
+- Chuỗi `s` chỉ gồm các ký tự `'0'` và `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí cắt, mỗi lần đếm lại hai phần: O(n²). Với chuỗi ngắn vẫn chạy, nhưng có cách gọn hơn nhiều.
@@ -8333,6 +9124,17 @@ s1 = "abe", s2 = "acd"
 s1 = "leetcodee", s2 = "interview"
 → true
 ```
+
+### Giải thích ví dụ
+
+Hoán vị `s2` thành `"axy"` rồi so với `"abc"`: `a ≥ a`, `x ≥ b`, `y ≥ c`. Vị trí nào `s2` cũng không nhỏ hơn, nên trả về `true`.
+
+### Giới hạn
+
+- `s1.length = n`
+- `s2.length = n`
+- `1 ≤ n ≤ 10⁵`
+- Mọi chuỗi chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -8443,6 +9245,15 @@ s = "a"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Trong `"leetcode"`, chỉ có hai chữ `e` ở vị trí thứ hai và thứ ba là đứng liền nhau. Mọi chữ khác đều đứng lẻ, nên khối dài nhất là `"ee"` với độ dài 2.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 500`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi vị trí, đếm xem chữ đó lặp lại bao xa: O(n²) trong trường hợp xấu.
@@ -8528,6 +9339,15 @@ text = "To be or not to be"
 → "To be or to be not"
 ```
 
+### Giải thích ví dụ
+
+Độ dài các từ `Leetcode`, `is`, `cool` là 8, 2, 4, nên thứ tự mới là `is`, `cool`, `leetcode`. Chữ `I` đứng đầu câu được viết hoa, còn `leetcode` không ở đầu nữa nên viết thường.
+
+### Giới hạn
+
+- `text` bắt đầu bằng một chữ cái viết hoa, sau đó gồm các chữ cái viết thường và đúng một dấu cách giữa các từ
+- `1 ≤ text.length ≤ 10⁵`
+
 ### Cách nghĩ
 
 - Yêu cầu "các từ bằng độ dài giữ thứ tự cũ" chính là định nghĩa của **sắp xếp ổn định (stable sort)**. Không cần tự gắn chỉ số làm khóa phụ nếu thư viện đã đảm bảo tính ổn định.
@@ -8611,6 +9431,17 @@ sentence = "this problem is an easy problem", searchWord = "pro"
 sentence = "i am tired", searchWord = "you"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Từ thứ tư `"burger"` bắt đầu bằng `"burg"`. Ba từ đứng trước là `i`, `love`, `eating` đều không bắt đầu như vậy, nên trả về 4.
+
+### Giới hạn
+
+- `1 ≤ sentence.length ≤ 100`
+- `1 ≤ searchWord.length ≤ 10`
+- `sentence` chỉ gồm chữ cái tiếng Anh viết thường và dấu cách
+- `searchWord` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -8705,6 +9536,16 @@ s = "0110", k = 1
 s = "0110", k = 2
 → false
 ```
+
+### Giải thích ví dụ
+
+Bốn chuỗi nhị phân dài 2 đều xuất hiện trong `"00110110"`: `"00"` ở vị trí 0, `"01"` ở vị trí 1, `"11"` ở vị trí 2 và `"10"` ở vị trí 3. Vì vậy trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 5·10⁵`
+- `s[i]` là `'0'` hoặc `'1'`
+- `1 ≤ k ≤ 20`
 
 ### Cách nghĩ
 
@@ -8804,6 +9645,14 @@ date = "26th May 1960"
 → "1960-05-26"
 ```
 
+### Giải thích ví dụ
+
+Bỏ hậu tố `th` của `20th` còn ngày 20, `Oct` là tháng 10, năm là 2052, viết lại thành `"2052-10-20"`. Ở ví dụ thứ hai, ngày 6 và tháng 6 đều phải thêm số 0 ở trước thành `06`.
+
+### Giới hạn
+
+- Đảm bảo các ngày đã cho đều hợp lệ nên không cần xử lý lỗi
+
 ### Cách nghĩ
 
 - **Đừng vội nghĩ tới thư viện ngày giờ:** `datetime.strptime` hay `Date.parse` có thể làm được, nhưng hậu tố `st`, `nd`, `rd`, `th` không phải định dạng chuẩn, và việc phụ thuộc vào locale dễ gây lỗi ngầm. Bài này nhỏ, tự xử lý sẽ rõ ràng hơn.
@@ -8897,6 +9746,15 @@ s = "a"
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Chữ `e` và `f` chỉ xuất hiện một lần nên `"e"` và `"f"` tự đứng riêng được; ba chữ `c` nằm liền nhau tạo thành `"ccc"`. Nếu chọn xâu con chứa mọi chữ `a` hoặc mọi chữ `d` thì phải lấy cả đoạn `"adefadda"`, nuốt mất cả `e` lẫn `f`, nên chỉ còn ít xâu hơn.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -9002,6 +9860,16 @@ s = "aaaaaaaaaaa", k = 0
 → 3
 ```
 
+### Giải thích ví dụ
+
+Xóa hai ký tự đứng lẻ là `b` và `d`, còn lại `"aaaccc"`, nén thành `"a3c3"` dài 4. Nếu không xóa gì thì chuỗi nén là `"a3bc3d"` dài 6.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `0 ≤ k ≤ s.length`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập ký tự cần xóa, có tới C(n, k) cách, không khả thi với `n = 100`.
@@ -9104,6 +9972,15 @@ s = "))())("
 → 3
 ```
 
+### Giải thích ví dụ
+
+Dấu `(` thứ hai được đóng bằng hai dấu `)` ngay sau nó. Dấu `(` đầu tiên chỉ còn một dấu `)` cuối chuỗi, thiếu một dấu nữa, nên cần chèn 1 ký tự `)`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm `'('` và `')'`
+
 ### Cách nghĩ
 
 - **Từ bài ngoặc quen thuộc:** với ngoặc thường, chỉ cần một bộ đếm số `(` đang chờ đóng. Ngăn xếp chỉ chứa một loại phần tử thì thay được bằng một con số.
@@ -9200,6 +10077,15 @@ s = "abBAcC"
 s = "s"
 → "s"
 ```
+
+### Giải thích ví dụ
+
+Hai ký tự `e` và `E` ở vị trí thứ hai và thứ ba là cùng một chữ nhưng khác hoa thường nên bị xoá. Phần còn lại là `"leetcode"`, không còn cặp nào như vậy.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và viết hoa
 
 ### Cách nghĩ
 
@@ -9300,6 +10186,15 @@ s = "?"
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Dấu `'?'` đứng đầu chỉ có một hàng xóm là `'z'`, nên thay bằng chữ nào khác `'z'` cũng được. Chọn `'a'` cho ra `"azs"`, không có hai ký tự kề nhau nào giống nhau.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và ký tự `'?'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách điền 26 chữ cái cho các dấu `'?'` rồi kiểm tra: 26 mũ số dấu hỏi, bùng nổ.
@@ -9393,6 +10288,16 @@ s = "()(())((()()))"
 → 3
 ```
 
+### Giải thích ví dụ
+
+Chữ số 8 nằm trong ba lớp ngoặc: lớp ngoài cùng bao `1+(2*3)+((8)/4)`, lớp bao `(8)/4` và lớp sát ngay số 8. Không chỗ nào sâu hơn, nên kết quả là 3.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` gồm các chữ số `0-9` và các ký tự `'+'`, `'-'`, `'*'`, `'/'`, `'('` và `')'`
+- Đảm bảo `s` là một biểu thức có dấu ngoặc hợp lệ
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên** với dấu ngoặc là dùng **ngăn xếp**: gặp `(` thì đẩy vào, gặp `)` thì lấy ra. Độ sâu tại một thời điểm chính là chiều cao ngăn xếp, và đáp án là chiều cao lớn nhất từng đạt.
@@ -9482,6 +10387,15 @@ s = "abca"
 s = "cbzxy"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chữ `'a'` xuất hiện ở đầu và cuối chuỗi `"abca"`, ở giữa là `"bc"` dài 2. Còn ở ví dụ đầu, hai chữ `'a'` đứng sát nhau nên đoạn ở giữa rỗng, độ dài 0.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 300`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -9577,6 +10491,18 @@ s = "74", a = 5, b = 1
 s = "0011", a = 4, b = 2
 → "0011"
 ```
+
+### Giải thích ví dụ
+
+Xoay phải 2 vị trí, `"5525"` thành `"2555"`. Cộng 9 vào các chữ số ở vị trí 1 và 3 năm lần: 5 tăng tổng cộng 45 thành 50, chỉ giữ chữ số cuối là 0, nên được `"2050"`. Vì xoay chẵn vị trí nên 5 và 2 luôn ở vị trí chẵn, không đổi được giá trị, và đặt 2 lên đầu là nhỏ nhất.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 100`
+- `s.length` là số chẵn
+- `s` chỉ gồm các chữ số từ `0` đến `9`
+- `1 ≤ a ≤ 9`
+- `1 ≤ b ≤ s.length - 1`
 
 ### Cách nghĩ
 
@@ -9677,9 +10603,22 @@ releaseTimes = [9, 29, 49, 50], keysPressed = "cbcd"
 releaseTimes = [12, 23, 36, 46, 62], keysPressed = "spuda"
 → "a"
 
-releaseTimes = [5], keysPressed = "z"
-→ "z"
+releaseTimes = [3, 6, 9], keysPressed = "bca"
+→ "c"
 ```
+
+### Giải thích ví dụ
+
+Phím `c` đầu tiên giữ 9 đơn vị, `b` giữ `29 - 9 = 20`, `c` lần hai giữ `49 - 29 = 20`, `d` giữ `50 - 49 = 1`. Phím `b` và `c` cùng đạt 20, chọn chữ đứng sau trong bảng chữ cái là `c`.
+
+### Giới hạn
+
+- `releaseTimes.length = n`
+- `keysPressed.length = n`
+- `2 ≤ n ≤ 1000`
+- `1 ≤ releaseTimes[i] ≤ 10⁹`
+- `releaseTimes[i] < releaseTimes[i+1]`
+- `keysPressed` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -9774,6 +10713,15 @@ s = "a", t = "a"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Với xâu con dài 1: hai chữ `a` của `s` ghép với hai chữ `b` của `t` được 4 cặp, chữ `b` của `s` ghép với hai chữ `a` của `t` được 2 cặp. Các xâu con dài hơn hoặc giống hệt nhau hoặc khác nhau ở mọi vị trí, không cặp nào lệch đúng một chỗ. Tổng cộng 6 cặp.
+
+### Giới hạn
+
+- `1 ≤ s.length, t.length ≤ 100`
+- `s` và `t` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chọn điểm bắt đầu `i` trong `s`, `j` trong `t`, rồi kéo dài dần và đếm số chỗ khác nhau. Có O(n·m) cặp điểm bắt đầu, mỗi cặp kéo dài tới O(min(n, m)), tổng O(n·m·min). Với giới hạn nhỏ vẫn qua được, nhưng có cách đẹp hơn.
@@ -9867,6 +10815,16 @@ sequence = "ababc", word = "ac"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Viết `"ab"` liền hai lần được `"abab"`, chuỗi này nằm ngay đầu `"ababc"`. Viết ba lần thì dài 6 ký tự, vượt quá độ dài 5 của `sequence`, nên `k` lớn nhất là 2.
+
+### Giới hạn
+
+- `1 ≤ sequence.length ≤ 100`
+- `1 ≤ word.length ≤ 100`
+- `sequence` và `word` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ, và có bẫy:** đi qua `sequence`, gặp `word` thì đếm liên tiếp, lệch thì đặt lại về 0 và đi tiếp từ chỗ lệch. Cách này **sai** với các từ tự chồng lấn như `aaaba`: một chuỗi lặp đúng có thể bắt đầu ở **giữa** một lần khớp hỏng, mà ta đã nhảy qua mất.
@@ -9958,6 +10916,15 @@ command = "G()()()()(al)"
 command = "(al)G(al)()()G"
 → "alGalooG"
 ```
+
+### Giải thích ví dụ
+
+Tách `"G()(al)"` thành ba mảnh `"G"`, `"()"`, `"(al)"`. Chúng lần lượt được dịch thành `"G"`, `"o"`, `"al"`, ghép lại là `"Goal"`.
+
+### Giới hạn
+
+- `1 ≤ command.length ≤ 100`
+- `command` gồm các mảnh `"G"`, `"()"` và/hoặc `"(al)"` ghép theo một thứ tự nào đó
 
 ### Cách nghĩ
 
@@ -10051,6 +11018,16 @@ number = "123 4-5678"
 → "123-456-78"
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, bỏ khoảng trắng và gạch ngang còn 7 chữ số `1234567`. Lấy nhóm `123` thì còn đúng 4 chữ số, nên chia thành `45` và `67`, tránh để số 7 đứng lẻ. Kết quả là `"123-45-67"`.
+
+### Giới hạn
+
+- `2 ≤ number.length ≤ 100`
+- `number` gồm các chữ số và các ký tự `'-'` và `' '`
+- `number` có ít nhất hai chữ số
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: không có thuật toán sâu, cái khó nằm ở việc xử lý đúng phần đuôi.
@@ -10137,6 +11114,16 @@ s = "textbook"
 s = "ab"
 → false
 ```
+
+### Giải thích ví dụ
+
+Cắt `"book"` thành `"bo"` và `"ok"`. Mỗi nửa có đúng một nguyên âm là `o`, nên kết quả là `true`. Ở ví dụ thứ hai, `"text"` có một nguyên âm còn `"book"` có hai, nên là `false`.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 1000`
+- `s.length` là số chẵn
+- `s` gồm chữ cái viết hoa và viết thường
 
 ### Cách nghĩ
 
@@ -10227,6 +11214,16 @@ s = "aabbaaxybbaabb", x = 5, y = 4
 s = "ab", x = 3, y = 3
 → 3
 ```
+
+### Giải thích ví dụ
+
+Xét phần `"bbaaabab"` ở cuối chuỗi. Xóa `"ba"` ba lần: `bbaaabab → baabab → abab → ab`, được `3 * 5 = 15` điểm. Còn lại `"ab"`, xóa nốt được 4 điểm. Tổng là `15 + 4 = 19`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `1 ≤ x, y ≤ 10⁴`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -10329,6 +11326,15 @@ time = "1?:22"
 → "19:22"
 ```
 
+### Giải thích ví dụ
+
+Giờ bắt đầu bằng 2 nên muộn nhất là 23. Phút kết thúc bằng 0 nên muộn nhất là 50, vì chữ số hàng chục của phút không vượt quá 5. Kết quả là `"23:50"`.
+
+### Giới hạn
+
+- `time` có định dạng `hh:mm`
+- Đảm bảo luôn tạo được một thời điểm hợp lệ từ chuỗi đã cho
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi thời điểm từ `23:59` lùi về `00:00`, thời điểm đầu tiên khớp với mẫu là đáp án. Chỉ 1440 khả năng, chạy được, nhưng không dạy ta điều gì.
@@ -10427,6 +11433,15 @@ word1 = "a", word2 = "b"
 → "ba"
 ```
 
+### Giải thích ví dụ
+
+Lấy `c` từ `word1`, rồi `b` và `c` từ `word2`, được `"cbc"`. Lúc này còn `"abaa"` và `"aaa"`: lấy `a` rồi `b` từ `word1` để chữ `b` ra sớm nhất. Năm chữ còn lại đều là `a`, cho kết quả `"cbcabaaaaa"`.
+
+### Giới hạn
+
+- `1 ≤ word1.length, word2.length ≤ 3000`
+- `word1` và `word2` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách trộn bằng đệ quy. Số cách trộn là tổ hợp C(m + n, m), bùng nổ ngay với chuỗi dài vài chục.
@@ -10517,6 +11532,15 @@ s = "1111"
 → 2
 ```
 
+### Giải thích ví dụ
+
+Đổi ký tự cuối của `"0100"` từ `0` thành `1` thì được `"0101"`, không còn hai ký tự kề nhau giống nhau. Chuỗi ban đầu có hai số 0 đứng cạnh nhau ở cuối nên phải đổi ít nhất 1 lần.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁴`
+- `s[i]` là `'0'` hoặc `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đi từ trái sang, gặp hai ký tự kề giống nhau thì đảo ký tự sau. Cách này không tối ưu: nó luôn giữ nguyên ký tự đầu. Với `"011010"` nó phải đảo 4 ký tự cuối, trong khi chỉ cần đảo 2 ký tự đầu để được `"101010"`. Tham lam cục bộ không thấy được lựa chọn "bắt đầu bằng gì".
@@ -10606,6 +11630,15 @@ s = "xy"
 s = "zzzzz"
 → 15
 ```
+
+### Giải thích ví dụ
+
+Khối `a` đầu cho 1 chuỗi con. Khối `bb` cho 3 (hai chuỗi `b`, một chuỗi `bb`). Khối `ccc` cho 6 (ba `c`, hai `cc`, một `ccc`). Khối `aa` cuối cho 3. Tổng là `1 + 3 + 6 + 3 = 13`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái viết thường
 
 ### Cách nghĩ
 
@@ -10698,6 +11731,15 @@ s = "Bb"
 s = "c"
 → ""
 ```
+
+### Giải thích ví dụ
+
+Trong `"aAa"`, chữ `a` có đủ dạng thường và dạng hoa nên chuỗi con này đẹp. Không thể kéo dài thêm: bên trái là `z` mà cả chuỗi không có `Z`, bên phải là `y` mà chữ `Y` lại nằm bên kia chữ `z`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` gồm chữ cái tiếng Anh viết hoa và viết thường
 
 ### Cách nghĩ
 
@@ -10803,6 +11845,15 @@ word1 = "abcd", word2 = "pq"
 → "apbqcd"
 ```
 
+### Giải thích ví dụ
+
+Lấy xen kẽ `a`, `p`, `b`, `q`, `c`, `r` thành `"apbqcr"`. Ở ví dụ thứ hai, sau `"apbq"` thì `word1` đã hết, nên phần `"rs"` còn lại của `word2` được nối vào cuối.
+
+### Giới hạn
+
+- `1 ≤ word1.length, word2.length ≤ 100`
+- `word1` và `word2` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Bài dễ, nhưng là chỗ tốt để luyện cách xử lý **hai dãy có độ dài khác nhau** mà không viết nhiều nhánh `if`.
@@ -10896,6 +11947,15 @@ s = "aabcbaa"
 s = "a"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Có năm chuỗi con có độ đẹp khác 0: `"aab"`, `"aabc"`, `"aabcb"`, `"abcb"` và `"bcb"`. Ở mỗi chuỗi, chữ nhiều nhất xuất hiện 2 lần và chữ ít nhất xuất hiện 1 lần nên độ đẹp là 1. Tổng là 5.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 500`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -10993,6 +12053,16 @@ s = "1"
 → true
 ```
 
+### Giải thích ví dụ
+
+Hai số 1 của `"1001"` nằm ở hai đầu, bị hai số 0 ngăn cách nên tạo thành hai khối, kết quả là `false`. Ở ví dụ thứ hai, `"110"` chỉ có một khối `11` nên là `true`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s[i]` là `'0'` hoặc `'1'`
+- `s[0]` là `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đếm số khối `1` bằng cách duyệt và tăng biến đếm mỗi khi gặp `1` mà ký tự trước là `0` hoặc là đầu chuỗi. Đúng, O(n), nhưng có cách nhìn gọn hơn.
@@ -11076,6 +12146,23 @@ s = "hi(name)", knowledge = [["a", "b"]]
 s = "(a)(a)(a)aaa", knowledge = [["a", "yes"]]
 → "yesyesyesaaa"
 ```
+
+### Giải thích ví dụ
+
+Khóa `name` có giá trị `bob`, khóa `age` có giá trị `two`. Thay vào hai cặp ngoặc được `"bobistwoyearsold"`. Ở ví dụ thứ hai, khóa `name` không có trong `knowledge` nên bị thay bằng `?`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `0 ≤ knowledge.length ≤ 10⁵`
+- `knowledge[i].length = 2`
+- `1 ≤ key_i.length, value_i.length ≤ 10`
+- `s` gồm chữ cái tiếng Anh viết thường và các dấu ngoặc tròn `'('` và `')'`
+- Mỗi dấu ngoặc mở `'('` trong `s` đều có dấu ngoặc đóng `')'` tương ứng
+- Khóa trong mỗi cặp ngoặc của `s` không rỗng
+- Trong `s` không có cặp ngoặc nào lồng nhau
+- `key_i` và `value_i` chỉ gồm chữ cái tiếng Anh viết thường
+- Các `key_i` trong `knowledge` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -11177,6 +12264,18 @@ s = "chopper is not a tanuki", k = 5
 → "chopper is not a tanuki"
 ```
 
+### Giải thích ví dụ
+
+Câu có 5 từ, giữ lại 4 từ đầu là `Hello`, `how`, `are`, `you` và bỏ từ `Contestant`. Kết quả là `"Hello how are you"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 500`
+- `k` nằm trong khoảng từ `1` đến số từ của `s`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường, viết hoa và dấu cách
+- Các từ trong `s` cách nhau đúng một dấu cách
+- Không có dấu cách ở đầu hoặc cuối
+
 ### Cách nghĩ
 
 - **Cách thẳng tay:** tách câu thành mảng từ (`split`), lấy `k` phần tử đầu rồi nối lại. Đúng và gọn, nhưng tạo ra cả mảng từ dù ta chỉ cần một tiền tố.
@@ -11267,6 +12366,15 @@ s = "010"
 s = "1110"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Đổi chỗ ký tự ở chỉ số 1 (là `1`) với ký tự ở chỉ số 4 (là `0`), `"111000"` thành `"101010"`, đã xen kẽ. Chuỗi ban đầu chưa xen kẽ nên không thể ít hơn 1 lần đổi.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s[i]` là `'0'` hoặc `'1'`
 
 ### Cách nghĩ
 
@@ -11367,6 +12475,15 @@ s = "110100010"
 → false
 ```
 
+### Giải thích ví dụ
+
+Đoạn toàn `1` dài nhất là `"11"` ở đầu chuỗi, dài 2; đoạn toàn `0` dài nhất chỉ dài 1. Vì `2 > 1` nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s[i]` là `'0'` hoặc `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí, đi tiếp sang phải cho đến khi gặp ký tự khác để đo độ dài đoạn. Trong trường hợp xấu (chuỗi toàn một ký tự) mất O(n²).
@@ -11456,6 +12573,15 @@ firstWord = "aaa", secondWord = "a", targetWord = "aab"
 firstWord = "aaa", secondWord = "a", targetWord = "aaaa"
 → true
 ```
+
+### Giải thích ví dụ
+
+Đổi chữ thành số với `a = 0`, `b = 1`, `c = 2`, `d = 3`: `"acb"` là 021 tức 21, `"cba"` là 210, `"cdb"` là 231. Vì `21 + 210 = 231` nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ firstWord.length, secondWord.length, targetWord.length ≤ 8`
+- `firstWord`, `secondWord` và `targetWord` chỉ gồm chữ cái tiếng Anh viết thường từ `'a'` đến `'j'`
 
 ### Cách nghĩ
 
@@ -11549,6 +12675,18 @@ n = "-13", x = 2
 n = "1", x = 9
 → "91"
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chèn 2 vào `"-13"` có thể được `-213`, `-123` hoặc `-132`. Với số âm, số có giá trị tuyệt đối nhỏ nhất mới là số lớn nhất, nên chọn `"-123"`.
+
+### Giới hạn
+
+- `1 ≤ n.length ≤ 10⁵`
+- `1 ≤ x ≤ 9`
+- Các chữ số trong `n` nằm trong khoảng `[1, 9]`
+- `n` là biểu diễn hợp lệ của một số nguyên
+- Nếu `n` là số âm, chuỗi bắt đầu bằng `'-'`
 
 ### Cách nghĩ
 
@@ -11646,6 +12784,15 @@ num = "35427"
 → "35427"
 ```
 
+### Giải thích ví dụ
+
+Các chuỗi con của `"52"` là 5, 2 và 52. Số 2 và 52 đều chẵn, chỉ còn 5 là số lẻ, nên trả về `"5"`.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 10⁵`
+- `num` chỉ gồm các chữ số và không có chữ số 0 ở đầu
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi chuỗi con, giữ lại chuỗi biểu diễn số lẻ, so sánh để lấy số lớn nhất. Có O(n²) chuỗi con, mỗi lần so sánh lại tốn O(n): quá chậm khi chuỗi dài 10^5 ký tự. Chuyển sang kiểu số nguyên cũng không được vì số quá lớn.
@@ -11736,6 +12883,17 @@ loginTime = "21:30", logoutTime = "03:00"
 loginTime = "00:47", logoutTime = "00:57"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đăng nhập lúc 09:31 thì đã lỡ ván 09:30, phải chờ ván 09:45 và chơi trọn đến 10:00. Ván mở lúc 10:00 kết thúc lúc 10:15, sau giờ đăng xuất 10:14 một phút, nên chỉ có 1 ván trọn vẹn.
+
+### Giới hạn
+
+- `loginTime` và `logoutTime` có dạng `hh:mm`
+- `00 ≤ hh ≤ 23`
+- `00 ≤ mm ≤ 59`
+- `loginTime` và `logoutTime` khác nhau
 
 ### Cách nghĩ
 
@@ -11835,6 +12993,16 @@ s = "zbax", k = 2
 → 8
 ```
 
+### Giải thích ví dụ
+
+Chữ `i` đứng thứ 9 trong bảng chữ cái nên `"iiii"` thành `9999`. Với `k = 1` chỉ cộng chữ số một lần: `9 + 9 + 9 + 9 = 36`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `1 ≤ k ≤ 10`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng chuỗi chữ số thật, rồi mỗi lần biến đổi cộng các chữ số lại. Đúng, và với chuỗi tối đa 100 ký tự thì vẫn chạy được.
@@ -11928,6 +13096,17 @@ num = "021", change = [9, 4, 3, 5, 7, 2, 1, 9, 0, 6]
 num = "5", change = [1, 4, 7, 5, 3, 2, 5, 6, 9, 4]
 → "5"
 ```
+
+### Giải thích ví dụ
+
+Bảng đổi `1` thành 8, `3` thành 0 và `2` thành 5. Chỉ chọn đoạn gồm chữ số đầu để được `"832"`. Kéo đoạn dài thêm thì chữ số 3 biến thành 0, số thu được chỉ còn `802` hoặc `805`.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 10⁵`
+- `num` chỉ gồm các chữ số `0-9`
+- `change.length = 10`
+- `0 ≤ change[d] ≤ 9`
 
 ### Cách nghĩ
 
@@ -12029,6 +13208,15 @@ s = "aab"
 → "aab"
 ```
 
+### Giải thích ví dụ
+
+Chuỗi `"leeetcode"` có ba chữ `e` đứng liền nhau. Xóa một chữ `e` là còn hai, được `"leetcode"`, không còn chỗ nào có ba ký tự giống nhau liên tiếp.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lặp lại việc tìm một bộ ba giống nhau và xóa một ký tự, cho tới khi hết. Mỗi lần xóa trên chuỗi tốn O(n), tổng có thể O(n²).
@@ -12123,6 +13311,15 @@ s = "zaaaxbbby"
 s = "ab"
 → 1
 ```
+
+### Giải thích ví dụ
+
+Chọn `"aba"` ở đầu chuỗi và `"bbb"` ở cuối chuỗi. Cả hai đều đối xứng, dài 3 và không dùng chung vị trí nào, tích độ dài là `3 * 3 = 9`. Hai đoạn này đã phủ kín cả 6 ký tự.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -12229,6 +13426,17 @@ s = "a", words = ["aa", "aaaa", "banana"]
 → false
 ```
 
+### Giải thích ví dụ
+
+Nối ba từ đầu `"i"`, `"love"`, `"leetcode"` được đúng `"iloveleetcode"`. Từ `"apples"` thừa ra phía sau không ảnh hưởng gì. Ở ví dụ thứ hai, `"apples"` lại đứng đầu nên mọi phép nối đều bắt đầu sai.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 20`
+- `1 ≤ s.length ≤ 1000`
+- `words[i]` và `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `k`, nối `k` từ đầu rồi so với `s`. Mỗi lần nối lại từ đầu, tổng chi phí có thể O(n · tổng độ dài).
@@ -12329,6 +13537,15 @@ word = "zjpc"
 → 34
 ```
 
+### Giải thích ví dụ
+
+Con trỏ đang ở `a` nên gõ ngay mất 1 giây. Xoay sang `b` và gõ mất 2 giây, xoay sang `c` và gõ mất thêm 2 giây, tổng cộng `1 + 2 + 2 = 5` giây.
+
+### Giới hạn
+
+- `1 ≤ word.length ≤ 100`
+- `word` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Các chữ phải gõ **theo đúng thứ tự**, và sau khi gõ một chữ, con trỏ luôn nằm đúng tại chữ đó. Vậy chặng di chuyển giữa hai chữ liên tiếp **không ảnh hưởng** tới các chặng khác.
@@ -12421,6 +13638,15 @@ num = "094"
 num = "0"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Chuỗi `"327"` có thể đến từ dãy `[327]` hoặc `[3, 27]`. Hai cách cắt còn lại `[32, 7]` và `[3, 2, 7]` đều có chỗ giảm nên không hợp lệ, vậy kết quả là 2.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 3500`
+- `num` chỉ gồm các chữ số từ `'0'` đến `'9'`
 
 ### Cách nghĩ
 
@@ -12525,6 +13751,18 @@ nums = ["111", "011", "001"]
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Có bốn chuỗi nhị phân dài 2 là `"00"`, `"01"`, `"10"`, `"11"`. Danh sách đã chứa `"01"` và `"10"`, nên `"11"` là một đáp án đúng; `"00"` cũng được chấp nhận.
+
+### Giới hạn
+
+- `n = nums.length`
+- `1 ≤ n ≤ 16`
+- `nums[i].length = n`
+- `nums[i]` chỉ gồm các ký tự `'0'` hoặc `'1'`
+- Các chuỗi trong `nums` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh lần lượt mọi chuỗi dài `n` (có `2^n` chuỗi) và dừng ở chuỗi đầu tiên không có trong tập. Thật ra chỉ có `n` chuỗi bị chiếm nên thử tối đa `n + 1` chuỗi là gặp chỗ trống: O(n²) với tập băm. Đã đủ tốt.
@@ -12619,6 +13857,17 @@ nums = ["0", "0"], k = 2
 → "0"
 ```
 
+### Giải thích ví dụ
+
+Xếp theo giá trị từ lớn đến nhỏ được 10, 7, 6, 3, số thứ 4 là 3. Lưu ý phải so sánh như số: `"10"` là lớn nhất dù ký tự đầu của nó là `1`.
+
+### Giới hạn
+
+- `1 ≤ k ≤ nums.length ≤ 10⁴`
+- `1 ≤ nums[i].length ≤ 100`
+- `nums[i]` chỉ gồm các chữ số
+- `nums[i]` không có chữ số 0 ở đầu
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đổi từng chuỗi sang số rồi sắp xếp. Số dài 100 chữ số vượt xa `long` 64-bit; dùng số lớn (BigInt) được nhưng tốn chi phí chuyển đổi.
@@ -12710,6 +13959,15 @@ binary = "11"
 binary = "101"
 → 5
 ```
+
+### Giải thích ví dụ
+
+Các dãy con khác nhau của `"001"` là `"0"`, `"1"`, `"00"`, `"01"` và `"001"`. Ba chuỗi sau có số 0 ở đầu nên không tốt, chỉ còn `"0"` và `"1"`, tức 2.
+
+### Giới hạn
+
+- `1 ≤ binary.length ≤ 10⁵`
+- `binary` chỉ gồm các ký tự `'0'` và `'1'`
 
 ### Cách nghĩ
 
@@ -12808,6 +14066,15 @@ s = "accbcaxxcxx"
 → 25
 ```
 
+### Giải thích ví dụ
+
+Lấy dãy con `"ete"` (các chỉ số 1, 3, 7) và `"cdc"` (các chỉ số 4, 6, 8). Cả hai đều đối xứng, dài 3 và không dùng chung vị trí nào, nên tích là `3 * 3 = 9`.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 12`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Đọc giới hạn trước khi nghĩ thuật toán:** độ dài ≤ 12 là tín hiệu rõ ràng rằng ta được phép liệt kê mọi tập con vị trí: chỉ có 2^12 = 4096 tập. Mỗi dãy con ứng với một **bitmask**.
@@ -12901,6 +14168,17 @@ s = "bb", k = 2
 s = "ab", k = 2
 → ""
 ```
+
+### Giải thích ví dụ
+
+Viết `"let"` hai lần được `"letlet"`. Trong `"letsleetcode"` lấy `let` ở đầu, bỏ `s`, rồi lấy `l`, `e`, `t` trong `"leet"` là được dãy con này. Không có chuỗi nào dài 4 mà lặp hai lần vẫn là dãy con của `s`.
+
+### Giới hạn
+
+- `n = s.length`
+- `2 ≤ k ≤ 2000`
+- `2 ≤ n < min(2001, k * 8)`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -13006,6 +14284,15 @@ s = "OOOO"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"XXOX"` có `X` ở chỉ số 0 và chỉ số 3, cách nhau quá xa để một nhóm ba ký tự phủ được cả hai. Bước đầu đổi các chỉ số 0 đến 2, bước sau đổi các chỉ số 1 đến 3, tổng cộng 2 bước. Còn `"XXX"` chỉ cần đúng một bước.
+
+### Giới hạn
+
+- `3 ≤ s.length ≤ 1000`
+- `s[i]` là `'X'` hoặc `'O'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập vị trí đặt bước, hoặc DP theo vị trí. Làm được nhưng thừa, vì bài có cấu trúc tham lam rất rõ.
@@ -13102,6 +14389,16 @@ s = "leetcode", k = 4, letter = "e", repetition = 2
 s = "bb", k = 2, letter = "b", repetition = 2
 → "bb"
 ```
+
+### Giải thích ví dụ
+
+Các dãy con dài 3 của `"leet"` là `"lee"`, `"let"` và `"eet"`. Cả ba đều có ít nhất một chữ `e`, và `"eet"` nhỏ nhất vì bắt đầu bằng `e`, đứng trước `l`.
+
+### Giới hạn
+
+- `1 ≤ repetition ≤ k ≤ s.length ≤ 5·10⁴`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `letter` là một chữ cái tiếng Anh viết thường và xuất hiện trong `s` ít nhất `repetition` lần
 
 ### Cách nghĩ
 
@@ -13208,6 +14505,15 @@ colors = "ABBBBBBBAAA"
 → false
 ```
 
+### Giải thích ví dụ
+
+Alice xóa quân `A` ở giữa bộ ba `AAA` đầu hàng, còn lại `"AABABB"`. Trong hàng này không có quân `B` nào mà hai bên đều là `B`, nên Bob hết nước đi và Alice thắng.
+
+### Giới hạn
+
+- `1 ≤ colors.length ≤ 10⁵`
+- `colors` chỉ gồm các chữ cái `'A'` và `'B'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng cây trò chơi với mọi lựa chọn xóa: số trạng thái bùng nổ.
@@ -13304,6 +14610,20 @@ s = "sunset is at 7 51 pm overnight lows will be in the low 50 and 60 s"
 → false
 ```
 
+### Giải thích ví dụ
+
+Các số trong câu theo thứ tự là 1, 3, 4, 6, 12, số sau luôn lớn hơn số trước nên trả về `true`. Ở ví dụ thứ hai, hai số đều là 5, không tăng ngặt nên kết quả là `false`.
+
+### Giới hạn
+
+- `3 ≤ s.length ≤ 200`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường, dấu cách và các chữ số từ `0` đến `9`
+- Số từ trong `s` nằm trong khoảng từ `2` đến `100`, tính cả hai đầu
+- Các từ trong `s` cách nhau bằng đúng một dấu cách
+- `s` có ít nhất hai số
+- Mỗi số trong `s` là số dương nhỏ hơn `100`, không có chữ số 0 ở đầu
+- `s` không có dấu cách ở đầu hoặc cuối
+
 ### Cách nghĩ
 
 - Các từ chữ chỉ là "nhiễu"; chỉ các số mới quan trọng.
@@ -13396,6 +14716,16 @@ sentence = "!this  1-s b8d!"
 sentence = "alice and  bob are playing stone-game10"
 → 5
 ```
+
+### Giải thích ví dụ
+
+Ba token `cat`, `and`, `dog` chỉ gồm chữ thường nên đều hợp lệ, hai dấu cách liền nhau không tạo ra token nào. Ở ví dụ thứ hai thì không token nào đạt: `!this` có dấu câu ở đầu, còn `1-s` và `b8d!` có chữ số.
+
+### Giới hạn
+
+- `1 ≤ sentence.length ≤ 1000`
+- `sentence` chỉ gồm chữ cái tiếng Anh viết thường, chữ số, `' '`, `'-'`, `'!'`, `'.'` và `','`
+- Có ít nhất `1` token
 
 ### Cách nghĩ
 
@@ -13497,6 +14827,16 @@ s1 = "l123e", s2 = "44"
 s1 = "a5b", s2 = "c5b"
 → false
 ```
+
+### Giải thích ví dụ
+
+Chuỗi gốc có thể chính là `"internationalization"`, dài 20 ký tự. Giữ chữ `i` đầu, thay 18 ký tự ở giữa bằng `18` rồi giữ chữ `n` cuối thì được `"i18n"`, nên cả hai cùng mã hóa một chuỗi.
+
+### Giới hạn
+
+- `1 ≤ s1.length, s2.length ≤ 40`
+- `s1` và `s2` chỉ gồm các chữ số `1-9` và chữ cái tiếng Anh viết thường
+- Số chữ số đứng liền nhau trong `s1` và `s2` không vượt quá `3`
 
 ### Cách nghĩ
 
@@ -13612,6 +14952,15 @@ word = "ltcd"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Các chuỗi con của `"aba"` là `"a"`, `"b"`, `"a"`, `"ab"`, `"ba"`, `"aba"`, với số nguyên âm lần lượt là 1, 0, 1, 1, 1, 2. Cộng lại được 6.
+
+### Giới hạn
+
+- `1 ≤ word.length ≤ 10⁵`
+- `word` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi cặp (đầu, cuối), đếm nguyên âm bên trong: O(n³), hoặc O(n²) nếu dùng tổng tiền tố. Với n tới 10^5 thì vẫn quá chậm, vì riêng số chuỗi con đã khoảng 5·10^9.
@@ -13709,6 +15058,18 @@ encodedText = "iveo    eed   l te   olc", rows = 4
 encodedText = "coding", rows = 1
 → "coding"
 ```
+
+### Giải thích ví dụ
+
+Chuỗi dài 12 với 3 hàng nên mỗi hàng có 4 ô: hàng đầu là `c`, `h` rồi hai ô trống; hàng giữa có `i`, `e` ở cột 1 và 2; hàng cuối có `p`, `r` ở cột 2 và 3. Đọc đường chéo từ `c` được `c, i, p`, đọc tiếp từ `h` được `h, e, r`, ghép lại là `"cipher"`.
+
+### Giới hạn
+
+- `0 ≤ encodedText.length ≤ 10⁶`
+- `encodedText` chỉ gồm chữ cái tiếng Anh viết thường và `' '`
+- `encodedText` là một mã hóa hợp lệ của một `originalText` nào đó không có dấu cách ở cuối
+- `1 ≤ rows ≤ 1000`
+- Dữ liệu đảm bảo chỉ có duy nhất một `originalText` phù hợp
 
 ### Cách nghĩ
 
@@ -13812,6 +15173,17 @@ rings = "G4"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Cột 0 nhận các vòng `B0`, `G0`, `R0` nên đủ ba màu. Cột 6 chỉ có `B6` và hai vòng `R6`, thiếu xanh lá; cột 9 chỉ có `G9`. Vậy đúng 1 cột đạt yêu cầu.
+
+### Giới hạn
+
+- `rings.length = 2 * n`
+- `1 ≤ n ≤ 100`
+- `rings[i]` với `i` chẵn là `'R'`, `'G'` hoặc `'B'` (chỉ số tính từ 0)
+- `rings[i]` với `i` lẻ là một chữ số từ `'0'` đến `'9'` (chỉ số tính từ 0)
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cột, lưu một tập hợp (set) các màu rồi kiểm tra kích thước bằng 3. Hoàn toàn đúng, nhưng có cách gọn hơn.
@@ -13906,6 +15278,16 @@ words = ["notapalindrome", "racecar"]
 words = ["def", "ghi"]
 → ""
 ```
+
+### Giải thích ví dụ
+
+`"abc"` đọc ngược thành `"cba"`, `"car"` đọc ngược thành `"rac"`, đều khác ban đầu. `"ada"` đọc xuôi hay ngược vẫn thế, nên được trả về; `"racecar"` cũng đối xứng nhưng đứng sau.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 100`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -14002,6 +15384,18 @@ s = "icodeinpython", spaces = [1, 5, 7, 9]
 s = "spacing", spaces = [0, 1, 2, 3, 4, 5, 6]
 → " s p a c i n g"
 ```
+
+### Giải thích ví dụ
+
+Ký tự ở các chỉ số 8, 13, 15 lần lượt là `H`, `M`, `L`. Thêm dấu cách ngay trước ba chữ đó thì chuỗi tách thành `Leetcode`, `Helps`, `Me`, `Learn`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 3·10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và viết hoa
+- `1 ≤ spaces.length ≤ 3·10⁵`
+- `0 ≤ spaces[i] ≤ s.length - 1`
+- Các giá trị trong `spaces` tăng nghiêm ngặt
 
 ### Cách nghĩ
 
@@ -14100,6 +15494,18 @@ sentences = ["a"]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Ba câu có lần lượt 5, 4 và 6 từ. Câu dài nhất là `"this is great thanks very much"` với 6 từ.
+
+### Giới hạn
+
+- `1 ≤ sentences.length ≤ 100`
+- `1 ≤ sentences[i].length ≤ 100`
+- `sentences[i]` chỉ gồm chữ cái tiếng Anh viết thường và ký tự `' '`
+- `sentences[i]` không có dấu cách ở đầu hoặc cuối
+- Các từ trong `sentences[i]` cách nhau đúng một dấu cách
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tách mỗi câu bằng `split(" ")` rồi lấy độ dài. Cách này đúng và cũng là O(tổng độ dài), nhưng tạo ra rất nhiều chuỗi con chỉ để đếm.
@@ -14195,6 +15601,15 @@ s = "bbb"
 → true
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chuỗi `"abab"` có chữ `a` ở chỉ số 2 đứng sau chữ `b` ở chỉ số 1 nên trả về `false`. Còn `"aaabbb"` có ba chữ `a` ở chỉ số 0 đến 2, ba chữ `b` ở chỉ số 3 đến 5, đúng yêu cầu.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s[i]` là `'a'` hoặc `'b'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `a`, kiểm tra không có `b` nào đứng trước nó: O(n²).
@@ -14286,6 +15701,16 @@ title = "First leTTeR of EACH Word"
 title = "i lOve leetcode"
 → "i Love Leetcode"
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"of"` chỉ có hai chữ cái nên viết thường toàn bộ. Các từ `"First"`, `"leTTeR"`, `"EACH"`, `"Word"` đều từ ba chữ trở lên nên thành `"First"`, `"Letter"`, `"Each"`, `"Word"`.
+
+### Giới hạn
+
+- `1 ≤ title.length ≤ 100`
+- `title` gồm các từ cách nhau đúng một dấu cách, không có dấu cách ở đầu hoặc cuối
+- Mỗi từ gồm chữ cái tiếng Anh viết hoa và viết thường, và khác rỗng
 
 ### Cách nghĩ
 
@@ -14383,6 +15808,17 @@ s = "abcdefghij", k = 3, fill = "x"
 s = "a", k = 1, fill = "z"
 → ["a"]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, 10 ký tự chia thành `abc`, `def`, `ghi` và còn lẻ `j`. Nhóm cuối thiếu 2 ký tự nên thêm hai chữ `x`, thành `jxx`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ k ≤ 100`
+- `fill` là một chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -14482,6 +15918,15 @@ s = "aababab", repeatLimit = 2
 s = "a", repeatLimit = 1
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Có hai chữ `z`, bốn chữ `c` và một chữ `a`. Đặt `zz` lên trước, rồi `ccc` là hết mức lặp liên tiếp cho phép; phải chen `a` vào rồi mới dùng được chữ `c` cuối cùng, thành `"zzcccac"`.
+
+### Giới hạn
+
+- `1 ≤ repeatLimit ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -14586,6 +16031,16 @@ words = ["a"], pref = "a"
 → 1
 ```
 
+### Giải thích ví dụ
+
+`"attention"` và `"attend"` bắt đầu bằng `at`. Còn `"pay"` bắt đầu bằng `pa` và `"practice"` bắt đầu bằng `pr`, nên chỉ có 2 từ.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length, pref.length ≤ 100`
+- `words[i]` và `pref` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Mỗi từ chỉ cần trả lời một câu hỏi có/không: các ký tự đầu của nó có trùng với tiền tố không? Không có liên hệ nào giữa các từ, nên duyệt lần lượt là đủ.
@@ -14673,6 +16128,15 @@ s = "night", t = "thing"
 s = "a", t = "b"
 → 2
 ```
+
+### Giải thích ví dụ
+
+So với `"leetcode"`, chuỗi `"coats"` thiếu một `l`, ba `e` và một `d`, phải thêm 5 chữ. Ngược lại `"leetcode"` thiếu `a` và `s`, phải thêm 2 chữ. Tổng cộng 7 bước.
+
+### Giới hạn
+
+- `1 ≤ s.length, t.length ≤ 2·10⁵`
+- `s` và `t` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -14769,6 +16233,17 @@ s = "C3:C3"
 → ["C3"]
 ```
 
+### Giải thích ví dụ
+
+Vùng này gồm các cột `K`, `L` và các hàng 1, 2. Đi hết cột `K` được `K1`, `K2`, sau đó sang cột `L` được `L1`, `L2`.
+
+### Giới hạn
+
+- `s.length = 5`
+- `'A' ≤ s[0] ≤ s[3] ≤ 'Z'`
+- `'1' ≤ s[1] ≤ s[4] ≤ '9'`
+- `s` gồm chữ cái tiếng Anh viết hoa, chữ số và ký tự `':'`
+
 ### Cách nghĩ
 
 - Chuỗi đầu vào có **khuôn cố định** `<cột><hàng>:<cột><hàng>`, nên không cần tách chuỗi phức tạp: bốn thông tin nằm ở các vị trí 0, 1, 3, 4.
@@ -14860,6 +16335,16 @@ text = "aabb", pattern = "ab"
 text = "aaa", pattern = "aa"
 → 6
 ```
+
+### Giải thích ví dụ
+
+`text` có một chữ `a` và hai chữ `c` đứng sau nó. Chèn thêm `a` vào đầu chuỗi thì mỗi chữ `a` trong hai chữ ghép được với cả hai chữ `c`, cho `2 × 2 = 4` dãy con `ac`. Chèn `c` vào cuối thì chỉ được `1 × 3 = 3`.
+
+### Giới hạn
+
+- `1 ≤ text.length ≤ 10⁵`
+- `pattern.length = 2`
+- `text` và `pattern` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -14956,6 +16441,15 @@ s = "azbazbzaz"
 s = "a"
 → 1
 ```
+
+### Giải thích ví dụ
+
+So với `babab`, hậu tố `b` khớp 1 ký tự, `bab` khớp 3 và chính `babab` khớp 5. Hai hậu tố `ab` và `abab` bắt đầu bằng `a` nên khớp 0. Tổng điểm là `1 + 3 + 5 = 9`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -15064,6 +16558,18 @@ expression = "999+999"
 → "(999+999)"
 ```
 
+### Giải thích ví dụ
+
+`2(47+38)` nghĩa là `2 × 85 = 170`. Để ngoặc bao cả biểu thức thì được `247 + 38 = 285`, còn `24(7+38)` là `24 × 45 = 1080`, đều lớn hơn.
+
+### Giới hạn
+
+- `3 ≤ expression.length ≤ 10`
+- `expression` gồm các chữ số từ `'1'` đến `'9'` và ký tự `'+'`
+- `expression` bắt đầu và kết thúc bằng chữ số
+- `expression` chứa đúng một ký tự `'+'`
+- Giá trị ban đầu của `expression`, cũng như giá trị của `expression` sau khi thêm một cặp ngoặc hợp lệ bất kỳ, đều nằm trong phạm vi số nguyên có dấu 32 bit
+
 ### Cách nghĩ
 
 - Thoạt nhìn giống bài phân tích biểu thức, dễ nghĩ tới ngăn xếp hay đệ quy. Nhưng hãy đếm **có bao nhiêu cách đặt ngoặc**: ngoặc trái có tối đa `len(A)` vị trí, ngoặc phải có tối đa `len(B)` vị trí. Biểu thức dài tối đa 10 ký tự, nên chỉ có vài chục cách. **Liệt kê tất cả** là lời giải đúng đắn.
@@ -15159,6 +16665,16 @@ s = "00000000", k = 3
 s = "12", k = 2
 → "12"
 ```
+
+### Giải thích ví dụ
+
+Vòng một chia thành `111`, `112`, `222`, `23`, có tổng 3, 4, 6, 5, ghép lại được `3465`. Vòng hai chia thành `346` và `5`, có tổng 13 và 5, ghép lại được `135`. Độ dài lúc này là 3, không vượt quá `k`, nên dừng.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `2 ≤ k ≤ 100`
+- `s` chỉ gồm các chữ số
 
 ### Cách nghĩ
 
@@ -15256,6 +16772,16 @@ words = ["abcd"], s = "abc"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Các từ `"a"`, `"ab"`, `"abc"` là phần mở đầu của `"abc"`. Các từ `"b"`, `"c"`, `"bc"` có nằm trong chuỗi nhưng không bắt đầu từ ký tự đầu tiên nên không tính.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 1000`
+- `1 ≤ words[i].length, s.length ≤ 10`
+- `words[i]` và `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Một từ `w` là tiền tố của `s` khi `len(w) ≤ len(s)` và `w` trùng với `len(w)` ký tự đầu của `s`. Hàm có sẵn `startsWith` kiểm tra đúng điều này.
@@ -15346,6 +16872,17 @@ number = "1231", digit = "1"
 number = "551", digit = "5"
 → "51"
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, có hai chữ số `1` để xoá: xoá số đầu được `231`, xoá số cuối được `123`. Số lớn hơn là `231`.
+
+### Giới hạn
+
+- `2 ≤ number.length ≤ 100`
+- `number` gồm các chữ số từ `'1'` đến `'9'`
+- `digit` là một chữ số từ `'1'` đến `'9'`
+- `digit` xuất hiện ít nhất một lần trong `number`
 
 ### Cách nghĩ
 
@@ -15441,6 +16978,15 @@ num = "42352338"
 → ""
 ```
 
+### Giải thích ví dụ
+
+Trong `6777133339` có hai loại khối ba chữ số giống nhau là `777` và `333`. Giá trị lớn hơn là `777`.
+
+### Giới hạn
+
+- `3 ≤ num.length ≤ 1000`
+- `num` chỉ gồm các chữ số
+
 ### Cách nghĩ
 
 - Mọi ứng viên đều dài đúng 3, nên chỉ cần xét **mọi cửa sổ 3 ký tự liên tiếp**: n - 2 cửa sổ, mỗi cửa sổ kiểm tra O(1).
@@ -15535,6 +17081,16 @@ s = "a", letter = "a"
 → 100
 ```
 
+### Giải thích ví dụ
+
+Chữ `o` xuất hiện 2 lần trong 6 ký tự của `"foobar"`. Tỉ lệ là `2 / 6 ≈ 33,3%`, làm tròn xuống còn 33.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `letter` là một chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Chỉ cần hai con số: số lần chữ cái xuất hiện (`cnt`) và độ dài chuỗi (`n`). Một lượt duyệt là đủ.
@@ -15622,6 +17178,20 @@ sentence = "1 2 $3 4 $5 $6 7 8$ $9 $10$", discount = 100
 sentence = "$ $$ $a1 $1a a$1", discount = 10
 → "$ $$ $a1 $1a a$1"
 ```
+
+### Giải thích ví dụ
+
+`$1` và `$2` là giá tiền, giảm 50% còn `$0.50` và `$1.00`. Từ `5$` có dấu `$` đứng sau chữ số nên không phải giá tiền và được giữ nguyên.
+
+### Giới hạn
+
+- `1 ≤ sentence.length ≤ 10⁵`
+- `sentence` gồm chữ cái tiếng Anh viết thường, chữ số, ký tự `' '` và `'$'`
+- `sentence` không có dấu cách ở đầu hoặc cuối
+- Các từ trong `sentence` cách nhau đúng một dấu cách
+- Mọi giá tiền đều là số dương, không có số 0 ở đầu
+- Mọi giá tiền có tối đa `10` chữ số
+- `0 ≤ discount ≤ 100`
 
 ### Cách nghĩ
 
@@ -15718,6 +17288,15 @@ password = "Me+You--IsMyDream"
 password = "1aB!"
 → false
 ```
+
+### Giải thích ví dụ
+
+Mật khẩu dài 14 ký tự, có chữ hoa `I` và `L`, nhiều chữ thường, chữ số `3`, ký tự đặc biệt `!` và không có hai ký tự giống nhau nằm cạnh nhau, nên là mạnh. Ở ví dụ thứ hai, `--` là hai ký tự giống nhau liền kề và mật khẩu cũng không có chữ số.
+
+### Giới hạn
+
+- `1 ≤ password.length ≤ 100`
+- `password` gồm chữ cái, chữ số và các ký tự đặc biệt: `"!@#$%^&*()-+"`
 
 ### Cách nghĩ
 
@@ -15822,6 +17401,19 @@ mappings = [["e", "3"], ["t", "7"], ["t", "8"], ["d", "b"], ["p", "b"]]
 → true
 ```
 
+### Giải thích ví dụ
+
+Trong `"leet"`, thay chữ `e` đầu bằng `3` và chữ `t` bằng `7` thì được `"l3e7"`, đúng là một đoạn của `"fool3e7bar"`. Ở ví dụ thứ hai, phép thay chỉ đi từ `o` sang `0`, không đổi ngược `0` thành `o` được nên là `false`.
+
+### Giới hạn
+
+- `1 ≤ sub.length ≤ s.length ≤ 5000`
+- `0 ≤ mappings.length ≤ 1000`
+- `mappings[i].length = 2`
+- `old_i ≠ new_i`
+- `s` và `sub` gồm chữ cái tiếng Anh viết hoa, viết thường và chữ số
+- `old_i` và `new_i` là chữ cái tiếng Anh viết hoa, viết thường hoặc chữ số
+
 ### Cách nghĩ
 
 - **Đọc kỹ ràng buộc trước khi nghĩ thuật toán.** Mỗi vị trí của `sub` được thay độc lập và chỉ một lần, nên không có chuỗi thay thế dây chuyền kiểu `a → b → c`. Vậy vị trí `j` của `sub` "khớp" với ký tự `c` của `s` khi và chỉ khi `sub[j] == c` **hoặc** cặp `(sub[j], c)` nằm trong danh sách phép thay.
@@ -15922,6 +17514,15 @@ s = "AbCdEfGhIjK"
 → ""
 ```
 
+### Giải thích ví dụ
+
+Chuỗi có `e` viết thường và `E` viết hoa. Các chữ còn lại chỉ xuất hiện ở một dạng: `l`, `c`, `d` viết thường, `T`, `O` viết hoa. Vậy đáp án là `"E"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` gồm chữ cái tiếng Anh viết thường và viết hoa
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ký tự, quét lại cả chuỗi để tìm dạng kia của nó: O(n²). Không cần thiết.
@@ -16013,6 +17614,16 @@ s = "iamprogrammer"
 s = "yo|uar|e**|b|e***au|tifu|l"
 → 5
 ```
+
+### Giải thích ví dụ
+
+Cặp vạch thứ nhất bao `*e*et`, cặp thứ hai bao `*de`, nên các dấu `*` trong đó không tính. Phần nằm ngoài là `l` và `c**o`, chứa 2 dấu `*`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` gồm chữ cái tiếng Anh viết thường, dấu gạch đứng `'|'` và dấu sao `'*'`
+- `s` chứa một số chẵn dấu gạch đứng `'|'`
 
 ### Cách nghĩ
 
@@ -16109,6 +17720,18 @@ key = "abcdefghijklmnopqrstuvwxyz", message = "hello world"
 → "hello world"
 ```
 
+### Giải thích ví dụ
+
+Trong khoá, các chữ cái mới xuất hiện theo thứ tự `t, h, e, q, u, i, c, k, b, …`, ứng với `a, b, c, d, e, f, g, h, i, …`. Vì vậy `k` giải thành `h`, `b` thành `i`; tiếp tục như thế, `v` thành `t` và `s` thành `s`, nên `vkbs` là `this`.
+
+### Giới hạn
+
+- `26 ≤ key.length ≤ 2000`
+- `key` gồm chữ cái tiếng Anh viết thường và ký tự `' '`
+- `key` chứa mỗi chữ cái trong bảng chữ cái tiếng Anh (từ `'a'` đến `'z'`) ít nhất một lần
+- `1 ≤ message.length ≤ 2000`
+- `message` gồm chữ cái tiếng Anh viết thường và ký tự `' '`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ký tự của thông điệp, quét lại khóa để tìm xem nó là chữ cái khác nhau thứ mấy. Mỗi lần quét tốn O(|key|), tổng O(|key| · |message|). Chạy được vì đầu vào nhỏ, nhưng lặp lại cùng một việc rất nhiều lần.
@@ -16203,6 +17826,21 @@ nums = ["24", "37", "96", "04"], queries = [[2, 1], [2, 2]]
 nums = ["7"], queries = [[1, 1]]
 → [0]
 ```
+
+### Giải thích ví dụ
+
+Truy vấn `[1, 1]`: giữ 1 chữ số cuối được `2, 3, 1, 4`, nhỏ nhất là `1` ở chỉ số 2. Truy vấn `[2, 3]`: giữ nguyên các số, số nhỏ thứ hai là `251` ở chỉ số 2. Hai truy vấn còn lại giữ 2 chữ số, được `02, 73, 51, 14`: nhỏ thứ tư là `73` ở chỉ số 1, nhỏ nhất là `02` ở chỉ số 0.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 100`
+- `1 ≤ nums[i].length ≤ 100`
+- `nums[i]` chỉ gồm các chữ số
+- Các `nums[i].length` đều bằng nhau
+- `1 ≤ queries.length ≤ 100`
+- `queries[i].length = 2`
+- `1 ≤ k_i ≤ nums.length`
+- `1 ≤ trim_i ≤ nums[i].length`
 
 ### Cách nghĩ
 
@@ -16301,6 +17939,16 @@ s = "aa"
 → "a"
 ```
 
+### Giải thích ví dụ
+
+Chữ `c` lặp lại ở chỉ số 3, chữ `b` lặp lại ở chỉ số 4, còn chữ `a` lặp lại ở chỉ số 5. Lần xuất hiện thứ hai đến sớm nhất là của `c`, dù `a` và `b` đứng trước nó ở đầu chuỗi.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `s` có ít nhất một chữ cái lặp lại
+
 ### Cách nghĩ
 
 - **Đọc kỹ tiêu chí:** "lần xuất hiện thứ hai sớm nhất" không phải "chữ cái xuất hiện đầu tiên mà có lặp". Với `"abba"`, chữ `a` xuất hiện trước, nhưng lần thứ hai của `b` (vị trí 2) đến trước lần thứ hai của `a` (vị trí 3), nên đáp án là `b`.
@@ -16396,6 +18044,15 @@ num = "00009"
 num = "0"
 → "0"
 ```
+
+### Giải thích ví dụ
+
+Chuỗi có bốn số 4, hai số 7 và mỗi số 9, 1, 3 một lần. Chỉ 4 và 7 có đủ cặp để đặt đối xứng: đặt 7 ở hai đầu, tiếp theo là hai cặp số 4, và số lẻ lớn nhất là 9 ở chính giữa, được `"7449447"`.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 10⁵`
+- `num` chỉ gồm chữ số
 
 ### Cách nghĩ
 
@@ -16496,6 +18153,16 @@ s = "erase*****"
 s = "a"
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Hai dấu sao đầu lần lượt xóa `t` rồi `e` của `"leet"`, còn `"le"`. Dấu sao thứ ba xóa chữ `d` của `"cod"`, còn `"co"`. Ghép với chữ `e` cuối cùng được `"lecoe"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` gồm chữ cái tiếng Anh viết thường và dấu sao `*`
+- Luôn thực hiện được thao tác nêu trên với `s`
 
 ### Cách nghĩ
 
@@ -16599,6 +18266,18 @@ distance = [50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 → true
 ```
 
+### Giải thích ví dụ
+
+Chữ `a` ở chỉ số 0 và 2, giữa chúng có 1 ký tự; chữ `b` ở 1 và 5, giữa có 3 ký tự; chữ `c` ở 3 và 4, giữa có 0 ký tự. Ba số này khớp với `distance[0] = 1`, `distance[1] = 3`, `distance[2] = 0`. Số 5 ở ô của chữ `d` được bỏ qua vì `d` không có trong chuỗi.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 52`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- Mỗi chữ cái có mặt trong `s` xuất hiện đúng hai lần
+- `distance.length = 26`
+- `0 ≤ distance[i] ≤ 50`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi chữ cái, tìm vị trí đầu và cuối bằng `indexOf` / `lastIndexOf`: 26 lần quét, O(26·n). Vẫn nhanh, nhưng có thể gọn hơn.
@@ -16696,6 +18375,15 @@ s = "z"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Đoạn `"ab"` ở đầu chuỗi có `b` đứng ngay sau `a` trong bảng chữ cái, dài 2. Không có đoạn `"abc"` nào, vì sau mỗi chữ `b` đều là chữ `a`, nên 2 là dài nhất.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi đoạn con `(i, j)` và kiểm tra từng cặp ký tự kề nhau: O(n²) đoạn, mỗi đoạn tốn thêm O(n). Quá chậm khi chuỗi dài tới 10^5.
@@ -16792,6 +18480,17 @@ time = "0?:0?"
 time = "??:??"
 → 1440
 ```
+
+### Giải thích ví dụ
+
+Dấu `?` là chữ số hàng chục của giờ. Điền 0 được `05:00`, điền 1 được `15:00`; điền 2 thành `25:00` là đã vượt quá 23 giờ. Vậy có 2 cách.
+
+### Giới hạn
+
+- `time` là một chuỗi hợp lệ có độ dài `5` theo dạng `"hh:mm"`
+- `"00" ≤ hh ≤ "23"`
+- `"00" ≤ mm ≤ "59"`
+- Một số chữ số có thể bị thay bằng `'?'` và cần được điền lại bằng chữ số từ `0` đến `9`
 
 ### Cách nghĩ
 
@@ -16891,6 +18590,18 @@ event1 = ["10:00", "11:00"], event2 = ["14:00", "15:00"]
 → false
 ```
 
+### Giải thích ví dụ
+
+Sự kiện đầu kết thúc lúc `02:00`, đúng lúc sự kiện sau bắt đầu. Vì tính cả hai đầu nên thời điểm `02:00` là chung, và kết quả là `true`.
+
+### Giới hạn
+
+- `event1.length = event2.length = 2`
+- `event1[i].length = event2[i].length = 5`
+- `startTime_1 ≤ endTime_1`
+- `startTime_2 ≤ endTime_2`
+- Mọi mốc giờ của hai sự kiện đều theo dạng `HH:MM`
+
 ### Cách nghĩ
 
 - **Cách thẳng:** đổi mỗi mốc giờ ra số phút rồi so sánh. Đúng, nhưng có một quan sát làm mọi thứ gọn hơn.
@@ -16985,6 +18696,17 @@ queries = ["yes"], dictionary = ["not"]
 queries = ["a"], dictionary = ["z"]
 → ["a"]
 ```
+
+### Giải thích ví dụ
+
+`"word"` đổi `r` thành `o` là được `"wood"`; `"note"` đổi hai chữ `n`, `t` là được `"joke"`; `"wood"` có sẵn trong từ điển nên không cần sửa. Từ `"ants"` khác cả ba từ trong từ điển ở đủ 4 vị trí nên bị loại.
+
+### Giới hạn
+
+- `1 ≤ queries.length, dictionary.length ≤ 100`
+- `n = queries[i].length = dictionary[j].length`
+- `1 ≤ n ≤ 100`
+- Mọi `queries[i]` và `dictionary[j]` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -17083,6 +18805,16 @@ message = "abc", limit = 5
 → []
 ```
 
+### Giải thích ví dụ
+
+Tin nhắn dài 37 ký tự. Với 14 phần, chín phần đầu có hậu tố như `<1/14>` dài 6 nên mỗi phần chứa 3 ký tự, năm phần sau có hậu tố như `<10/14>` dài 7 nên mỗi phần chứa 2 ký tự: `9 * 3 + 5 * 2 = 37`, vừa đủ. Với 13 phần chỉ chứa được `9 * 3 + 4 * 2 = 35` ký tự, còn thiếu.
+
+### Giới hạn
+
+- `1 ≤ message.length ≤ 10⁴`
+- `message` chỉ gồm chữ cái tiếng Anh viết thường và dấu cách `' '`
+- `1 ≤ limit ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Khó ở đâu?** Độ dài hậu tố phụ thuộc vào `k`, mà `k` lại phụ thuộc vào cách cắt: một vòng luẩn quẩn. Phải phá vòng này.
@@ -17179,6 +18911,17 @@ sentence = "Leetcode is cool"
 → false
 ```
 
+### Giải thích ví dụ
+
+`"leetcode"` kết thúc bằng `e` và `"exercises"` bắt đầu bằng `e`; tiếp theo là `s` với `"sound"`, rồi `d` với `"delightful"`. Từ cuối kết thúc bằng `l`, trùng chữ đầu của `"leetcode"`, nên câu khép thành vòng tròn.
+
+### Giới hạn
+
+- `1 ≤ sentence.length ≤ 500`
+- `sentence` chỉ gồm chữ cái tiếng Anh viết thường, viết hoa và dấu cách
+- Các từ trong `sentence` cách nhau đúng một dấu cách
+- Không có dấu cách ở đầu hoặc cuối câu
+
 ### Cách nghĩ
 
 - **Cách tự nhiên:** tách câu thành danh sách từ, rồi so `words[i][-1]` với `words[(i + 1) % m][0]`. Đúng, O(n), nhưng tốn thêm bộ nhớ cho danh sách từ.
@@ -17265,6 +19008,16 @@ strs = ["1", "01", "001", "0001"]
 strs = ["000000009"]
 → 9
 ```
+
+### Giải thích ví dụ
+
+`"alic3"` có chữ cái nên giá trị là độ dài 5, `"bob"` có giá trị 3. Hai chuỗi `"3"` và `"4"` toàn chữ số nên giá trị là 3 và 4, còn `"00000"` là số 0. Lớn nhất là 5.
+
+### Giới hạn
+
+- `1 ≤ strs.length ≤ 100`
+- `1 ≤ strs[i].length ≤ 9`
+- `strs[i]` chỉ gồm chữ cái tiếng Anh viết thường và chữ số
 
 ### Cách nghĩ
 
@@ -17354,6 +19107,17 @@ words = ["i", "eat", "leetcode"], target = "ate", startIndex = 0
 → -1
 ```
 
+### Giải thích ví dụ
+
+Từ `"hello"` nằm ở chỉ số 0 và 4. Đứng ở chỉ số 1, sang trái một bước là tới chỉ số 0; còn tới chỉ số 4 mất 2 bước nếu đi vòng sang trái. Vậy đáp án là 1.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 100`
+- `words[i]` và `target` chỉ gồm chữ cái tiếng Anh viết thường
+- `0 ≤ startIndex < words.length`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đi từng bước sang hai phía cho tới khi gặp `target`, hoặc chạy BFS trên vòng. Đúng, nhưng phải cẩn thận với chỉ số vòng.
@@ -17442,6 +19206,16 @@ s = "238182", k = 5
 s = "1", k = 1
 → 1
 ```
+
+### Giải thích ví dụ
+
+Có thể cắt thành `16 | 54 | 6 | 2`, mỗi đoạn không quá 60. Đoạn 3 chữ số luôn vượt 60, nên nếu chỉ có 3 đoạn thì buộc phải là `16 | 54 | 62`, mà 62 lại lớn hơn 60. Vậy ít nhất là 4 đoạn.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s[i]` là một chữ số từ `'1'` đến `'9'`
+- `1 ≤ k ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -17540,6 +19314,17 @@ s = "1", queries = [[4, 5]]
 → [[0, 0]]
 ```
 
+### Giải thích ví dụ
+
+Truy vấn `[0, 5]` cần `v = 5` vì `5 XOR 0 = 5`; chuỗi con `"101"` ở `[0, 2]` có giá trị 5. Truy vấn `[1, 2]` cần `v = 3` vì `3 XOR 1 = 2`; chuỗi con `"11"` ở `[2, 3]` có giá trị 3.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁴`
+- `s[i]` là `'0'` hoặc `'1'`
+- `1 ≤ queries.length ≤ 10⁵`
+- `0 ≤ first_i, second_i ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn duyệt mọi chuỗi con: O(n²) mỗi truy vấn, không khả thi.
@@ -17635,6 +19420,15 @@ lcp = [[4, 3, 2, 1], [3, 3, 2, 1], [2, 2, 2, 1], [1, 1, 1, 1]]
 lcp = [[4, 3, 2, 1], [3, 3, 2, 1], [2, 2, 2, 1], [1, 1, 1, 3]]
 → ""
 ```
+
+### Giải thích ví dụ
+
+Với chuỗi `"abab"`, hậu tố từ 0 là `"abab"` và hậu tố từ 2 là `"ab"` có chung 2 ký tự đầu, khớp `lcp[0][2] = 2`. Hậu tố từ 1 là `"bab"` và từ 3 là `"b"` có chung 1 ký tự, khớp `lcp[1][3] = 1`. Vị trí 0 và 1 có LCP bằng 0 nên phải khác chữ; dùng hai chữ nhỏ nhất `a`, `b` cho chuỗi nhỏ nhất.
+
+### Giới hạn
+
+- `1 ≤ n = lcp.length = lcp[i].length ≤ 1000`
+- `0 ≤ lcp[i][j] ≤ n`
 
 ### Cách nghĩ
 
@@ -17740,6 +19534,17 @@ words = ["a"], left = 0, right = 0
 → 1
 ```
 
+### Giải thích ví dụ
+
+Đoạn cần xét là cả ba từ. `"are"` bắt đầu bằng `a` và kết thúc bằng `e`, còn `"u"` có chữ đầu cũng là chữ cuối và là nguyên âm. `"amy"` kết thúc bằng `y` nên bị loại, vậy còn 2 từ.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 1000`
+- `1 ≤ words[i].length ≤ 10`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `0 ≤ left ≤ right < words.length`
+
 ### Cách nghĩ
 
 - Mỗi từ được đánh giá chỉ dựa vào **ký tự đầu và ký tự cuối**, nên không cần đọc cả từ.
@@ -17828,6 +19633,15 @@ s = "00111"
 s = "111"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Bỏ hai ký tự đầu `01`, phần còn lại `"000111"` gồm ba số 0 rồi ba số 1, cân bằng và dài 6. Cả xâu `"01000111"` dài 8 thì không cân bằng vì có số 1 đứng trước số 0.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 50`
+- `'0' ≤ s[i] ≤ '1'`
 
 ### Cách nghĩ
 
@@ -17922,6 +19736,16 @@ num = "1"
 → "1"
 ```
 
+### Giải thích ví dụ
+
+Chuỗi `"51230100"` kết thúc bằng hai chữ số 0, xóa chúng còn `"512301"`. Chữ số 0 nằm giữa `3` và `1` không ở cuối nên được giữ lại.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 1000`
+- `num` chỉ gồm các chữ số
+- `num` không có chữ số 0 ở đầu
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chuyển chuỗi sang số rồi chia cho 10 tới khi hết chia hết. Không được, vì chuỗi có thể dài tới 1000 chữ số, vượt xa kiểu số nguyên thông thường.
@@ -18007,6 +19831,15 @@ s = "lYmpH"
 s = "a"
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Các nguyên âm theo thứ tự xuất hiện là `E, e, O, e`. Xếp theo mã ký tự, chữ hoa đứng trước chữ thường nên thành `E, O, e, e`. Đặt lại vào đúng các chỗ cũ, giữ nguyên `l, t, c, d`, được `"lEOtcede"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết hoa và viết thường
 
 ### Cách nghĩ
 
@@ -18103,6 +19936,15 @@ a = "ab", b = "ba", c = "aba"
 a = "a", b = "a", c = "a"
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Chuỗi `"aaabca"` chứa `"aaa"` ở đầu, `"abc"` ở giữa và `"bca"` ở cuối, dài 6. Không có chuỗi nào dài 5 chứa cả ba, và trong các chuỗi dài 6 thì đây là chuỗi nhỏ nhất theo thứ tự từ điển.
+
+### Giới hạn
+
+- `1 ≤ a.length, b.length, c.length ≤ 100`
+- `a`, `b`, `c` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -18203,6 +20045,16 @@ s = "a"
 → "a"
 ```
 
+### Giải thích ví dụ
+
+Gõ `s, t, r` được `"str"`, gõ `i` thì đảo lại thành `"rts"`, rồi gõ tiếp `n, g` được `"rtsng"`. Ở ví dụ thứ hai có hai chữ `i` liền nhau nên văn bản bị đảo hai lần, trở về như cũ.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `s[0] ≠ 'i'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ một mảng ký tự và đảo ngược thật mỗi khi gặp `i`. Mỗi lần đảo tốn O(độ dài hiện tại), tổng O(n²). Với n nhỏ vẫn chạy được, nhưng có cách gọn hơn.
@@ -18292,6 +20144,17 @@ s = "ababab", t = "ababab", k = 1
 s = "ab", t = "ba", k = 1
 → 1
 ```
+
+### Giải thích ví dụ
+
+Có hai dãy thao tác. Cách một: đưa `"d"` lên đầu được `"dabc"`, rồi đưa `"c"` lên đầu được `"cdab"`. Cách hai: đưa `"bcd"` lên đầu được `"bcda"`, rồi đưa `"cda"` lên đầu được `"cdab"`. Đưa thẳng `"cd"` lên đầu chỉ mất 1 thao tác, thao tác còn lại sẽ làm hỏng kết quả.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 5·10⁵`
+- `1 ≤ k ≤ 10¹⁵`
+- `s.length = t.length`
+- `s` và `t` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -18396,6 +20259,16 @@ s = "0000"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Lật hai bit cuối được `"1010"` thì chưa đẹp, nhưng lật bit thứ hai và bit cuối thì `"1001"` thành `"1100"`, cắt được thành `"11"` và `"00"`. Chỉ lật 1 bit thì số chữ số 1 thành lẻ, không thể cắt thành các đoạn chẵn cùng loại ký tự, nên cần 2.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 10⁵`
+- `s` có độ dài chẵn
+- `s[i]` là `'0'` hoặc `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách cắt và tính chi phí từng đoạn bằng DP. Được, nhưng thừa.
@@ -18483,6 +20356,16 @@ s = "abba", k = 1
 s = "bcdf", k = 1
 → 0
 ```
+
+### Giải thích ví dụ
+
+Trong `"baeyh"`, `a` và `e` là nguyên âm, còn `b`, `y`, `h` là phụ âm. Hai chuỗi con `"baey"` và `"aeyh"` đều có 2 nguyên âm và 2 phụ âm, tích `2 · 2 = 4` chia hết cho 2. Các chuỗi cân bằng dài 2 như `"ba"` có tích 1 nên không được tính.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `1 ≤ k ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -18579,6 +20462,16 @@ s = "abba", k = 1
 s = "bcdf", k = 1
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `k = 1` nên mọi tích đều chia hết, chỉ cần số nguyên âm bằng số phụ âm. Các chuỗi con thỏa mãn là `"ab"`, `"ba"` (mỗi loại 1 chữ) và cả chuỗi `"abba"` (mỗi loại 2 chữ), tổng cộng 3.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 5·10⁴`
+- `1 ≤ k ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -18686,6 +20579,22 @@ s = "acbcab", queries = [[1, 2, 4, 5]]
 → [true]
 ```
 
+### Giải thích ví dụ
+
+Truy vấn đầu cho sắp xếp lại các vị trí 3 đến 5: đổi `"abc"` ở nửa sau thành `"cba"`, được `"abccba"` đối xứng. Truy vấn sau cho sắp xếp cả nửa đầu: đổi nó thành `"cba"`, được `"cbaabc"` cũng đối xứng. Cả hai đều là `true`.
+
+### Giới hạn
+
+- `2 ≤ n = s.length ≤ 10⁵`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i].length = 4`
+- `a_i = queries[i][0], b_i = queries[i][1]`
+- `c_i = queries[i][2], d_i = queries[i][3]`
+- `0 ≤ a_i ≤ b_i < n / 2`
+- `n / 2 ≤ c_i ≤ d_i < n`
+- `n` là số chẵn
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, thử sắp xếp lại rồi kiểm tra: số hoán vị bùng nổ. Ngay cả cách đếm ký tự O(n) mỗi truy vấn cũng quá chậm khi có nhiều truy vấn.
@@ -18791,6 +20700,16 @@ s = "aaaa", a = "aa", b = "a", k = 1
 → [0, 1, 2]
 ```
 
+### Giải thích ví dụ
+
+Mẫu `"my"` bắt đầu ở vị trí 16 và 33, mẫu `"squirrel"` bắt đầu ở vị trí 4 và 18. Vị trí 16 cách 18 chỉ 2, vị trí 33 cách 18 đúng `15 ≤ k`, nên cả hai đều thỏa mãn.
+
+### Giới hạn
+
+- `1 ≤ k ≤ s.length ≤ 10⁵`
+- `1 ≤ a.length, b.length ≤ 10`
+- `s`, `a` và `b` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `i` khớp `a`, quét mọi `j` trong `[i - k, i + k]` và so sánh `b` tại đó. Chi phí O(n · k · |b|), dễ vượt giới hạn khi `k` lớn.
@@ -18893,6 +20812,16 @@ s = "abcabcabc", a = "abc", b = "cab", k = 1
 → [3, 6]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, `"abc"` bắt đầu ở các vị trí 0, 3, 6, còn `"cab"` bắt đầu ở 2 và 5. Vị trí 3 cách 2 đúng 1, vị trí 6 cách 5 đúng 1, đều đạt `k = 1`. Vị trí 0 cách mẫu `"cab"` gần nhất tới 2 nên bị loại.
+
+### Giới hạn
+
+- `1 ≤ k ≤ s.length ≤ 5·10⁵`
+- `1 ≤ a.length, b.length ≤ 5·10⁵`
+- `s`, `a` và `b` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** so sánh mẫu tại mọi vị trí tốn O(|s| · |mẫu|). Khi mẫu dài tới hàng trăm nghìn ký tự, con số này lên tới cỡ 10^11, không thể chạy. Hàm `find`/`indexOf` lặp lại cũng có trường hợp xấu tương tự.
@@ -18990,6 +20919,16 @@ word = "abcbabcd", k = 2
 → 4
 ```
 
+### Giải thích ví dụ
+
+Sau 1 giây, phần còn giữ lại là `"caba"`, nhưng từ ban đầu mở đầu bằng `"abac"` nên không thể khôi phục. Sau 2 giây chỉ còn chữ `"a"` cuối, trùng với chữ đầu của từ, và sáu chữ được thêm vào có thể là `"bacaba"`. Vậy cần 2 giây.
+
+### Giới hạn
+
+- `1 ≤ word.length ≤ 50`
+- `1 ≤ k ≤ word.length`
+- `word` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chọn ký tự để thêm vào: không gian khổng lồ. Nhưng thực ra ta không cần "chọn" gì cả.
@@ -19085,6 +21024,16 @@ word = "abacaba", k = 4
 word = "abcbabcd", k = 2
 → 4
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, sau 1, 2, 3 giây phần còn lại lần lượt là `"cbabcd"`, `"abcd"`, `"cd"`, không phần nào trùng với đoạn đầu cùng độ dài của `"abcbabcd"`. Phải tới giây thứ 4, khi cả 8 ký tự cũ đã bị xóa, ta mới tự do gắn lại đúng từ ban đầu.
+
+### Giới hạn
+
+- `1 ≤ word.length ≤ 10⁶`
+- `1 ≤ k ≤ word.length`
+- `word` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -19186,6 +21135,17 @@ nums = [5, 5], pattern = [0]
 → 1
 ```
 
+### Giải thích ví dụ
+
+`pattern = [1, 1]` nghĩa là đi lên hai bước liền. Mảng tăng liên tục nên mọi đoạn 3 phần tử đều khớp: `[1, 2, 3]`, `[2, 3, 4]`, `[3, 4, 5]`, `[4, 5, 6]`, tổng cộng 4 đoạn.
+
+### Giới hạn
+
+- `2 ≤ n = nums.length ≤ 100`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ m = pattern.length < n`
+- `-1 ≤ pattern[i] ≤ 1`
+
 ### Cách nghĩ
 
 - Một đoạn con dài `m + 1` có `m` bước. Bước thứ `k` được mã hóa bằng dấu của `nums[s+k+1] - nums[s+k]`: `1` nếu tăng, `0` nếu bằng, `-1` nếu giảm.
@@ -19275,6 +21235,17 @@ nums = [1, 4, 4, 1, 3, 5, 5, 3], pattern = [1, 0, -1]
 nums = [5, 5], pattern = [0]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, mẫu `[1, 0, -1]` là lên, bằng, rồi xuống. Đoạn `[1, 4, 4, 1]` ở đầu và đoạn `[3, 5, 5, 3]` ở cuối đều có `tăng, bằng, giảm` như vậy; các đoạn 4 phần tử khác không khớp, nên đếm được 2.
+
+### Giới hạn
+
+- `2 ≤ n = nums.length ≤ 10⁶`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ m = pattern.length < n`
+- `-1 ≤ pattern[i] ≤ 1`
 
 ### Cách nghĩ
 
@@ -19376,6 +21347,19 @@ target = "aaaa", words = ["z", "zz", "zzz"], costs = [1, 10, 100]
 target = "a", words = ["a"], costs = [7]
 → 7
 ```
+
+### Giải thích ví dụ
+
+Ghép `"abc"` (giá 1), `"d"` (giá 1) và `"ef"` (giá 5) được `"abcdef"` với tổng giá 7. Cách ghép khác là `"abc"` với `"def"` tốn `1 + 10 = 11`, đắt hơn.
+
+### Giới hạn
+
+- `1 ≤ target.length ≤ 5·10⁴`
+- `1 ≤ words.length = costs.length ≤ 5·10⁴`
+- `1 ≤ words[i].length ≤ target.length`
+- Tổng các `words[i].length` không vượt quá `5·10⁴`
+- `target` và `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ costs[i] ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -19484,6 +21468,15 @@ s = "0"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Năm chuỗi con trội là hai chuỗi `"1"` ở hai vị trí khác nhau, `"11"`, `"01"` (một số 1, một số 0) và `"011"`. Chuỗi `"0011"` không trội vì có hai số 0, cần ít nhất 4 số 1.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 4·10⁴`
+- `s` chỉ gồm các ký tự `'0'` và `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp đầu, cuối với số đếm tích luỹ: O(n^2) = 1.6 * 10^9 với `n = 4 * 10^4`, quá chậm.
@@ -19579,6 +21572,19 @@ words = ["abababab", "ab"], target = "ababaababa"
 words = ["abcdef"], target = "xyz"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Cắt `"aabcdabc"` thành `"aa"` (tiền tố của `"aaaaa"`), `"bcd"` (tiền tố của `"bcdef"`) và `"abc"` (chính là từ đầu tiên). Cần ít nhất 3 mảnh.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 5·10³`
+- Dữ liệu vào được sinh sao cho `sum(words[i].length) ≤ 10⁵`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ target.length ≤ 5·10³`
+- `target` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -19682,6 +21688,19 @@ words = ["abcdef"], target = "xyz"
 → -1
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cắt `"ababaababa"` thành hai mảnh `"ababa"` và `"ababa"`, mỗi mảnh là tiền tố của `"abababab"`. Cả `target` không phải là tiền tố của từ nào vì có hai chữ `a` đứng liền nhau, nên không thể dùng một mảnh.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 5·10⁴`
+- Dữ liệu vào được sinh sao cho `sum(words[i].length) ≤ 10⁵`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ target.length ≤ 5·10⁴`
+- `target` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Vì sao cách của bản I dễ hỏng:** quy hoạch động thử mọi độ dài mảnh là O(n²) = 2,5·10^9; đi trie từ mỗi vị trí cũng O(n · độ dài từ), quá chậm khi từ dài. Cần tránh "thử từng độ dài".
@@ -19776,6 +21795,15 @@ s = "ababbababa", pattern = "bacaba"
 s = "abcd", pattern = "dba"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Đoạn bắt đầu ở chỉ số 0 là `"abcdef"`, khác `"bcdffg"` ở mọi vị trí. Đoạn bắt đầu ở chỉ số 1 là `"bcdefg"`, chỉ khác ở ký tự thứ tư (`e` so với `f`), nên kết quả là 1.
+
+### Giới hạn
+
+- `1 ≤ pattern.length < s.length ≤ 10⁵`
+- `s` và `pattern` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -19884,6 +21912,19 @@ parent = [-1], s = "z"
 → [true]
 ```
 
+### Giải thích ví dụ
+
+Nút 1 có con 3 và 4, cho chuỗi `"aba"` là palindrome. Nút 2 có con 5, cho chuỗi `"ab"` nên là `false`. Nút 0 nối chuỗi của nút 1, của nút 2 rồi chữ của nó: `"aba" + "ab" + "a" = "abaaba"`, đọc xuôi ngược như nhau. Các lá có chuỗi một ký tự nên luôn đúng.
+
+### Giới hạn
+
+- `n = parent.length = s.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ parent[i] ≤ n - 1` với mọi `i ≥ 1`
+- `parent[0] = -1`
+- `parent` tạo thành một cây hợp lệ
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, chạy DFS tạo chuỗi rồi kiểm tra palindrome. Mỗi lần tốn O(kích thước cây con), tổng O(n²) với cây dạng đường thẳng.
@@ -19981,6 +22022,15 @@ nums = [1, 2, 3, 4]
 nums = [0]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Cách cắt `[1] | [1] | [2, 1]` và `[1] | [1, 2] | [1]` đều đạt vì đoạn thứ nhất `[1]` là tiền tố của đoạn thứ hai. Cách còn lại `[1, 1] | [2] | [1]` không thỏa điều kiện nào. Vậy có 2 cách.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5000`
+- `0 ≤ nums[i] ≤ 50`
 
 ### Cách nghĩ
 
@@ -20084,6 +22134,17 @@ s = "luck", p = "u*"
 → true
 ```
 
+### Giải thích ví dụ
+
+Thay `*` bằng `"tcod"` thì `p` thành `"eetcode"`, đúng là chuỗi con của `"leetcode"` bắt đầu từ chỉ số 1. Ở ví dụ thứ hai, mẫu cần có chữ `v` nhưng `"car"` không có nên kết quả là `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 50`
+- `1 ≤ p.length ≤ 50`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `p` chỉ gồm chữ cái tiếng Anh viết thường và đúng một ký tự `'*'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí bắt đầu và mọi độ dài cho phần thay thế: O(n²) vị trí, mỗi lần so khớp thêm O(n). Không cần thiết.
@@ -20175,6 +22236,16 @@ s = "abcabcab"
 s = "aab"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Chữ `a` xuất hiện 5 lần, `b` xuất hiện 2 lần, `c` xuất hiện 1 lần. Lấy tần suất lẻ lớn nhất là 5 trừ tần suất chẵn duy nhất là 2, được 3.
+
+### Giới hạn
+
+- `3 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `s` có ít nhất một ký tự xuất hiện số lần lẻ và một ký tự xuất hiện số lần chẵn
 
 ### Cách nghĩ
 
@@ -20270,6 +22341,15 @@ s = "a", k = 1
 → true
 ```
 
+### Giải thích ví dụ
+
+Ba ký tự đầu `"aaa"` là một khối đúng 3 chữ `a`, phía trước không có gì và phía sau là `b`, nên thỏa điều kiện. Khối `"aaa"` ở cuối chuỗi cũng thỏa.
+
+### Giới hạn
+
+- `1 ≤ k ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí bắt đầu, kiểm tra `k` ký tự và hai hàng xóm: O(n·k). Đủ nhanh với đề, nhưng có cách nhìn gọn hơn.
@@ -20363,6 +22443,17 @@ str1 = "TFTF", str2 = "abc"
 str1 = "F", str2 = "d"
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Chuỗi cần dựng dài `4 + 2 - 1 = 5`. Hai chữ `T` ở vị trí 0 và 2 buộc 4 ký tự đầu là `"abab"`, ký tự cuối còn tự do nên chọn `a`, được `"ababa"`. Hai cửa sổ ứng với `F` ở vị trí 1 và 3 đều là `"ba"`, khác `"ab"` đúng yêu cầu.
+
+### Giới hạn
+
+- `1 ≤ n = str1.length ≤ 10⁴`
+- `1 ≤ m = str2.length ≤ 500`
+- `str1` chỉ gồm các ký tự `'T'` hoặc `'F'`
+- `str2` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -20465,6 +22556,15 @@ s = "a"
 → 26
 ```
 
+### Giải thích ví dụ
+
+`a`, `b`, `c` có giá trị `26`, `25`, `24` và đứng ở vị trí 1, 2, 3. Tổng là `26·1 + 25·2 + 24·3 = 26 + 50 + 72 = 148`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Đây là bài mô phỏng thuần túy: chỉ cần dịch đúng định nghĩa thành công thức.
@@ -20547,6 +22647,15 @@ s = "0100"
 s = "1000100"
 → 7
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"0100"` có ký tự `1` bị `0` kẹp hai bên. Biến nó thành `0` được `"0000"`, khối này được hai số `1` tưởng tượng ở hai đầu bao quanh nên lấp được thành `"1111"`, tức là `4` ký tự `1`.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 10⁵`
+- `s[i]` là `'0'` hoặc `'1'`
 
 ### Cách nghĩ
 
@@ -20644,6 +22753,15 @@ s = "abc", t = "def"
 s = "b", t = "aaaa"
 → 4
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, lấy chuỗi rỗng từ `s` và cả `"aaaa"` từ `t`, ta được chuỗi đối xứng dài 4. Nếu lấy thêm `"b"` từ `s` thì chữ `b` đứng đầu không có chữ nào khớp ở cuối.
+
+### Giới hạn
+
+- `1 ≤ s.length, t.length ≤ 30`
+- `s` và `t` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -20751,6 +22869,16 @@ s = "daccad"
 → "acddca"
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"babab"` có hai chữ `a` và ba chữ `b`. Chữ `a` nhỏ nhất nên đặt ở hai đầu, ba chữ `b` nằm ở giữa, được `"abbba"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- Dữ liệu đảm bảo `s` là chuỗi đối xứng (palindrome)
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi hoán vị, lọc palindrome, lấy nhỏ nhất: giai thừa, không thể.
@@ -20851,6 +22979,19 @@ grid = [["a"]], pattern = "a"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Đọc theo hàng, `"abaca"` xuất hiện một lần: ba ô cuối của hàng 2 rồi hai ô đầu của hàng 3. Đọc theo cột, nó xuất hiện đúng ở cột 0 (`a, b, a, c, a`). Hai lần xuất hiện này chỉ chung ô `(3, 0)`, nên kết quả là `1`.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 1000`
+- `1 ≤ m * n ≤ 10⁵`
+- `1 ≤ pattern.length ≤ m * n`
+- `grid` và `pattern` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Gỡ lớp vỏ "lưới":** đọc theo hàng có nối tiếp sang hàng sau chính là **trải phẳng theo hàng** (row-major) thành một chuỗi dài `m·n`; đọc theo cột là trải phẳng theo cột (column-major). Bài toán hai chiều tách thành hai bài một chiều độc lập, cộng một phép đổi chỉ số: ô `(r, c)` ở vị trí `r·n + c` trong chuỗi hàng và `c·m + r` trong chuỗi cột.
@@ -20945,6 +23086,15 @@ s = "bcdfg"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Trong `"successes"`, phụ âm nhiều nhất là `s` với 4 lần, nguyên âm nhiều nhất là `e` với 2 lần. Tổng là `4 + 2 = 6`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi chữ cái, đếm lại trong cả chuỗi: O(26 · n). Vẫn chạy được nhưng lặp việc.
@@ -21025,6 +23175,16 @@ s = "yyyzz", k = 1
 → 2
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba chỉ được giữ một loại chữ. `y` có 3 lần, `z` có 2 lần, nên giữ `y` và xóa hai chữ `z`, tốn `2` ký tự.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 16`
+- `1 ≤ k ≤ 16`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập chữ cái để giữ lại (tới 2^26 tập): quá nhiều.
@@ -21104,6 +23264,15 @@ s = "111"
 s = "0"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Các chuỗi con của `"12234"` là số nguyên tố gồm `2, 3, 23, 223, 1223`. Ba số lớn nhất là `1223`, `223` và `23`, tổng `1469`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10`
+- `s` chỉ gồm các chữ số
 
 ### Cách nghĩ
 
@@ -21198,6 +23367,15 @@ caption = " can I Go There"
 caption = " "
 → "#"
 ```
+
+### Giải thích ví dụ
+
+Từ đầu `"Leetcode"` viết thường toàn bộ thành `"leetcode"`, ba từ sau viết hoa chữ cái đầu thành `"Daily"`, `"Streak"`, `"Achieved"`. Nối liền sau dấu `#` được `"#leetcodeDailyStreakAchieved"`, chưa tới 100 ký tự nên không bị cắt.
+
+### Giới hạn
+
+- `1 ≤ caption.length ≤ 150`
+- `caption` chỉ gồm chữ cái tiếng Anh và ký tự `' '`
 
 ### Cách nghĩ
 
@@ -21296,6 +23474,17 @@ words = ["solo"]
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Xóa `words[0]`, `words[3]` hoặc `words[4]` thì hai từ `"run"` ở chỉ số 1 và 2 vẫn kề nhau, tiền tố chung dài 3. Xóa một trong hai từ `"run"` đó thì mảng còn `"jump", "run", "jump", "run"`, các cặp kề nhau khác chữ đầu nên kết quả là 0.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 10⁵`
+- `1 ≤ words[i].length ≤ 10⁴`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Tổng các `words[i].length` không vượt quá `10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `i`, dựng lại mảng và tính tiền tố chung cho mọi cặp kề: O(n) lần, mỗi lần O(tổng độ dài), quá chậm.
@@ -21388,6 +23577,14 @@ n = 36
 n = 1
 → "11"
 ```
+
+### Giải thích ví dụ
+
+`13² = 169 = 10 · 16 + 9`, viết ở cơ số 16 là `"A9"`. `13³ = 2197 = 1 · 36² + 25 · 36 + 1`, chữ số 25 là `P`, nên viết ở cơ số 36 là `"1P1"`. Nối lại được `"A91P1"`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 1000`
 
 ### Cách nghĩ
 
@@ -21483,6 +23680,15 @@ s = "z*#"
 s = "*%#"
 → ""
 ```
+
+### Giải thích ví dụ
+
+Kết quả thay đổi lần lượt: `a` cho `"a"`, `#` nhân đôi thành `"aa"`, `b` cho `"aab"`, `%` đảo ngược thành `"baa"`, và `*` xóa ký tự cuối còn `"ba"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 20`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và các ký tự đặc biệt `*`, `#` và `%`
 
 ### Cách nghĩ
 
@@ -21580,6 +23786,17 @@ s = "cd%#*#", k = 3
 s = "z*#", k = 0
 → "."
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, kết quả lần lượt là `"cd"`, đảo ngược thành `"dc"`, nhân đôi thành `"dcdc"`, xóa cuối còn `"dcd"`, nhân đôi thành `"dcddcd"`. Ký tự ở vị trí 3 (đếm từ 0) là `"d"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và các ký tự đặc biệt `'*'`, `'#'` và `'%'`
+- `0 ≤ k ≤ 10¹⁵`
+- Độ dài của `result` sau khi xử lý `s` không vượt quá `10¹⁵`
 
 ### Cách nghĩ
 
@@ -21679,6 +23896,15 @@ s = "aaaa"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đẩy mọi chữ `y` thành `z`, chuỗi `"yz"` trở thành `"zz"`. Sau đó đẩy mọi chữ `z` thành `a`, cả hai chữ đổi cùng lúc và ta được `"aa"`. Tổng cộng `2` thao tác.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 5·10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Chữ cái chỉ đi **một chiều** (tiến lên), nên chữ `c` muốn về `'a'` phải đi hết vòng: `26 - (c - 'a')` bước.
@@ -21771,6 +23997,15 @@ s = "pfpfgi"
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+`a` và `b` đều xuất hiện 3 lần nên cùng một nhóm. Các chữ còn lại `d` (4 lần), `c` (2 lần), `e` (1 lần) mỗi chữ đứng một nhóm riêng. Nhóm đông nhất là `{a, b}`, trả về `"ab"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -21868,6 +24103,15 @@ s = "aa"
 → true
 ```
 
+### Giải thích ví dụ
+
+Điểm các chữ là `a = 1`, `d = 4`, `c = 3`, `b = 2`. Cắt thành `"ad"` và `"cb"` thì mỗi phần được 5 điểm (`1 + 4` và `3 + 2`), nên trả về `true`.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí cắt, cộng lại điểm của phần trái và phần phải: O(n²). Với chuỗi ngắn thì vẫn chạy được, nhưng ta làm tốt hơn dễ dàng.
@@ -21960,6 +24204,15 @@ s = "zzabccy"
 s = "aba"
 → 2
 ```
+
+### Giải thích ví dụ
+
+Chuỗi con `"abba"` có 2 chữ `a` và 2 chữ `b` nên cân bằng, dài 4. Lấy cả chuỗi `"abbac"` thì `c` chỉ xuất hiện 1 lần trong khi `a` và `b` xuất hiện 2 lần, nên không được 5.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -22056,6 +24309,15 @@ s = "aabcc"
 s = "aba"
 → 2
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"abc"` có mỗi chữ đúng 1 lần nên cân bằng với độ dài 3. Các chuỗi con dài hơn đều lệch: `"aabc"` thừa một `a`, `"abcc"` thừa một `c`, còn cả chuỗi `"aabcc"` có 2 chữ `a`, 2 chữ `c` nhưng chỉ 1 chữ `b`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ chứa các ký tự `'a'`, `'b'` và `'c'`
 
 ### Cách nghĩ
 
@@ -22160,6 +24422,15 @@ s = "baba", target = "bbaa"
 → ""
 ```
 
+### Giải thích ví dụ
+
+Trong 6 cách sắp xếp của `"abc"`, chỉ `"bca"`, `"cab"` và `"cba"` lớn hơn `"bba"`. Nhỏ nhất trong ba chuỗi này là `"bca"`: cùng chữ đầu `b` với `target`, nhưng chữ thứ hai `c` lớn hơn `b`.
+
+### Giới hạn
+
+- `1 ≤ s.length = target.length ≤ 300`
+- `s` và `target` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi hoán vị rồi chọn: n! cách, không thể với n tới 300.
@@ -22255,6 +24526,15 @@ s = "baba", target = "bbaa"
 s = "abaac", target = "abaca"
 → ""
 ```
+
+### Giải thích ví dụ
+
+Từ hai chữ `a` và hai chữ `b` chỉ xếp được hai chuỗi đối xứng là `"abba"` và `"baab"`. Chuỗi đầu bằng đúng `target` nên không tính là lớn hơn, còn `"baab"` lớn hơn, nên nó là đáp án.
+
+### Giới hạn
+
+- `1 ≤ n = s.length = target.length ≤ 300`
+- `s` và `target` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -22358,6 +24638,14 @@ n = 1
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, 10 viết nhị phân là `1010`, đảo ngược thành `0101`. Hai chuỗi khác nhau ở cả 4 vị trí nên phải lật 4 bit. Còn 7 là `111`, đảo ngược vẫn vậy nên không cần lật.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Đích đã cố định:** chuỗi đích là đảo ngược của chuỗi **gốc**, không thay đổi trong lúc ta lật. Vị trí `i` phải trở thành bit gốc ở vị trí đối xứng `L − 1 − i`.
@@ -22448,6 +24736,15 @@ s = "aaaa"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Cắt thành `"a"` và `"bab"`, hai đoạn bắt đầu bằng `a` và `b`. Chuỗi chỉ có hai loại chữ cái nên nếu cắt thành 3 đoạn, chắc chắn có hai đoạn trùng ký tự đầu.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách đặt điểm cắt, 2^(n−1) khả năng. Rõ ràng không cần thiết.
@@ -22534,6 +24831,17 @@ s = "abc", cost = [10, 5, 8]
 s = "zzzz", cost = [4, 1, 2, 3]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Giữ lại chữ `c` cuối cùng thì phải xóa năm ký tự đầu với chi phí `1 + 2 + 3 + 4 + 1 = 11`. Giữ các chữ `a` thì phải xóa `b` và `c`, tốn `3 + 10 = 13`; giữ `b` còn tốn hơn, 18. Nhỏ nhất là 11.
+
+### Giới hạn
+
+- `n = s.length = cost.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ cost[i] ≤ 10⁹`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -22627,6 +24935,15 @@ s = "1"
 → ""
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"221"` tận cùng là 1 nên là số lẻ. Bỏ chữ số 1 cuối còn `"22"`, là số chẵn và dài nhất có thể. Còn `"1112"` ở ví dụ đầu đã chẵn nên không cần xóa gì.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm các ký tự `'1'` và `'2'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi dãy con: 2^n khả năng.
@@ -22713,6 +25030,17 @@ s = "001", t = "110", flipCost = 2, swapCost = 100, crossCost = 100
 s = "1010", t = "1010", flipCost = 5, swapCost = 5, crossCost = 5
 → 0
 ```
+
+### Giải thích ví dụ
+
+Cả 5 vị trí đều lệch: vị trí 1 có `s` là 1, `t` là 0, bốn vị trí kia ngược lại. Đổi chỗ vị trí 0 với 1 trong `s` sửa được hai vị trí, tốn 2. Tráo hai chuỗi tại vị trí 2 rồi đổi chỗ với vị trí 3 sửa thêm hai vị trí, tốn `2 + 2`. Vị trí cuối phải lật, tốn 10. Tổng là `2 + 4 + 10 = 16`.
+
+### Giới hạn
+
+- `n = s.length = t.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ flipCost, swapCost, crossCost ≤ 10⁹`
+- `s` và `t` chỉ gồm các ký tự `'0'` và `'1'`
 
 ### Cách nghĩ
 
@@ -22812,6 +25140,15 @@ s = "au 123"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Chuỗi `"cooear"` có 4 nguyên âm `o`, `o`, `e`, `a` và 2 phụ âm `c`, `r`. Điểm là `4 / 2 = 2`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường, dấu cách và chữ số
+
 ### Cách nghĩ
 
 - Bài thuần mô phỏng: chỉ cần đếm hai loại rồi chia. Không có thuật toán "khó", nhưng có hai cái bẫy nhỏ.
@@ -22902,6 +25239,15 @@ s = "z"
 s = "baa"
 → "ba"
 ```
+
+### Giải thích ví dụ
+
+Xóa một chữ `c` được `"aacb"`, nhỏ hơn `"aaccb"` vì ở vị trí thứ tư `b` đứng trước `c`. Nếu xóa bớt một chữ `a` thì chuỗi bắt đầu bằng `"ac"`, lớn hơn `"aa"`, nên hai chữ `a` được giữ lại.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -23005,6 +25351,18 @@ weights = [7, 5, 3, 4, 3, 5, 4, 9, 4, 2, 2, 7, 10, 2, 5, 10, 6, 1, 2, 2, 4, 1, 3
 → "g"
 ```
 
+### Giải thích ví dụ
+
+Từ `"abcd"` nặng `5 + 3 + 12 + 14 = 34`, dư 8 khi chia 26, đếm ngược từ `z` thành `r`. Từ `"def"` nặng `14 + 1 + 2 = 17`, thành `i`. Từ `"xyz"` nặng `7 + 7 + 2 = 16`, thành `j`. Ghép lại được `"rij"`.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 10`
+- `weights.length = 26`
+- `1 ≤ weights[i] ≤ 100`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng** thuần: làm đúng từng bước đề mô tả là xong, không có cách nào nhanh hơn việc đọc mỗi ký tự một lần.
@@ -23093,6 +25451,15 @@ s = "abba"
 s = "zzabba"
 → 5
 ```
+
+### Giải thích ví dụ
+
+Xóa chữ `b` khỏi `"abca"` được `"aca"`, là chuỗi đối xứng. Vậy cả chuỗi dài 4 đã là gần đối xứng.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 2500`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -23195,6 +25562,15 @@ s = "0101", t = "1001"
 → "1111"
 ```
 
+### Giải thích ví dụ
+
+`t` có hai chữ số 1 và một chữ số 0. Xếp thành `"011"` thì `101 XOR 011 = 110`: hai vị trí đầu khác nhau nên cho 1, vị trí cuối đều là 1 nên cho 0. Không thể được `"111"`, vì khi đó `t` phải là `"010"`, chỉ có một chữ số 1.
+
+### Giới hạn
+
+- `1 ≤ n = s.length = t.length ≤ 2·10⁵`
+- `s[i]` và `t[i]` là `'0'` hoặc `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách sắp xếp `t`: bùng nổ tổ hợp.
@@ -23288,6 +25664,16 @@ s = "aabca", k = 2
 s = "yybyzybz", k = 2
 → "ybzybz"
 ```
+
+### Giải thích ví dụ
+
+Hai chữ `a` nằm ở chỉ số 0 và 3, cách nhau 3, không vượt `k = 3`, nên chữ `a` bên phải bị xóa. Chuỗi còn `"abc"`, không còn chữ nào lặp lại.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `1 ≤ k ≤ s.length`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -23386,6 +25772,15 @@ s = "aeiou"
 → ""
 ```
 
+### Giải thích ví dụ
+
+Từ cuối chuỗi `"idea"`, `a` rồi `e` là nguyên âm nên bị bỏ, đến `d` là phụ âm thì dừng. Chữ `i` ở đầu được giữ lại vì nằm trước `d`, kết quả là `"id"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Chỉ phần đuôi quan trọng:** nguyên âm ở giữa chuỗi không bị ảnh hưởng, nên không cần duyệt từ đầu.
@@ -23471,6 +25866,15 @@ s = "card"
 s = "gf"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, sắp xếp `"car"` thành `"acr"`, chuỗi thành `"acrd"`, rồi sắp xếp `"rd"` thành `"dr"`, được `"acdr"`. Một thao tác không đủ vì cả ký tự đầu lẫn ký tự cuối đều phải đổi, mà không được chọn cả chuỗi.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -23570,6 +25974,16 @@ s = "1010", encCost = 3, flatCost = 10
 s = "00", encCost = 1, flatCost = 2
 → 2
 ```
+
+### Giải thích ví dụ
+
+Để nguyên thì tốn `4 * 2 * 2 = 16`. Cắt thành hai nửa `"10"` thì mỗi nửa tốn `2 * 1 * 2 = 4`. Cắt tiếp mỗi nửa thành `"1"` (tốn `1 * 1 * 2 = 2`) và `"0"` (tốn `flatCost = 1`) thì mỗi nửa chỉ tốn 3, tổng là 6.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm các ký tự `'0'` và `'1'`
+- `1 ≤ encCost, flatCost ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -23671,6 +26085,14 @@ timer = 0
 → "Green"
 ```
 
+### Giải thích ví dụ
+
+Giá trị 60 lớn hơn 30 và không vượt quá 90 nên đèn là `"Red"`. Giá trị 5 không rơi vào quy tắc nào nên trả về `"Invalid"`, còn đúng 0 giây là `"Green"`.
+
+### Giới hạn
+
+- `0 ≤ timer ≤ 1000`
+
 ### Cách nghĩ
 
 - Các quy tắc không chồng lên nhau, nên chỉ cần kiểm tra lần lượt.
@@ -23758,6 +26180,15 @@ s = "111"
 s = "0"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đổi chỗ ký tự ở vị trí 1 với vị trí 5, chuỗi thành `"110000"`, và chuỗi con `"1100"` có hai số 1 và hai số 0. Cả chuỗi chỉ có hai số 1 nên không thể có chuỗi con cân bằng dài hơn 4.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm các ký tự `'0'` và `'1'`
 
 ### Cách nghĩ
 
@@ -23862,6 +26293,15 @@ s = "baeiou"
 → "baeiou"
 ```
 
+### Giải thích ví dụ
+
+Chuỗi `"leetcode"` có nguyên âm `e` xuất hiện 3 lần và `o` 1 lần, nên thứ tự nguyên âm mới là `e, e, e, o`. Điền vào các vị trí nguyên âm cũ, còn phụ âm `l, t, c, d` giữ nguyên, được `"leetcedo"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** gom mọi nguyên âm thành danh sách rồi sắp xếp với khóa (tần suất, vị trí đầu): O(V log V) với V nguyên âm. Đúng và đủ nhanh, nhưng còn gọn hơn được.
@@ -23956,6 +26396,15 @@ events = ["W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"]
 → [0, 10]
 ```
 
+### Giải thích ví dụ
+
+Các số điểm là `1 + 4 + 6 = 11`, sự kiện `"WD"` thêm 1 điểm thành 12. Có một sự kiện `"W"` nên bộ đếm là 1, còn xa mốc 10 nên không dừng sớm.
+
+### Giới hạn
+
+- `1 ≤ events.length ≤ 1000`
+- `events[i]` là một trong `"0"`, `"1"`, `"2"`, `"3"`, `"4"`, `"6"`, `"W"`, `"WD"` hoặc `"NB"`
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng trực tiếp**: không có mẹo thuật toán, chỉ cần làm đúng từng quy tắc.
@@ -24038,6 +26487,15 @@ s = "0110"
 s = "1000"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Trong `"1010"`, lấy hai số 1 rồi số 0 cuối là có dãy con `110`. Lật số 1 thứ hai thành 0 được `"1000"`, chỉ còn một số 1 nên không thể có `011` hay `110`. Vì vậy cần đúng 1 lần lật.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s[i]` là `'0'` hoặc `'1'`
 
 ### Cách nghĩ
 
@@ -24135,6 +26593,15 @@ s = "00"
 → true
 ```
 
+### Giải thích ví dụ
+
+Chữ số 1 và 3 chênh nhau 2, chữ số 3 và 2 chênh nhau 1, đều không quá 2, nên trả về `true`. Ở ví dụ thứ hai, 2 và 9 chênh nhau 7 nên trả về `false`.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 100`
+- `s` chỉ gồm các chữ số
+
 ### Cách nghĩ
 
 - Điều kiện "mọi cặp kề nhau" chỉ cần duyệt một lượt, so sánh mỗi chữ số với chữ số kế tiếp.
@@ -24219,6 +26686,15 @@ nums = [2, 1, 2, 3, 3]
 nums = [1, 1, 2, 2, 1]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Đoạn dài 1 là `[3]` xuất hiện ba lần, đoạn dài 2 là `[3, 3]` xuất hiện hai lần (bắt đầu ở chỉ số 0 và 1). Chỉ có cả mảng `[3, 3, 3]` là xuất hiện đúng một lần, nên `L = 3`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -24313,6 +26789,15 @@ n = 2, k = 0
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Chi phí là tổng chỉ số của các ký tự `1`: `000` và `100` có chi phí 0, `010` có chi phí 1, đều không vượt quá `k = 1`. Xâu `001` và `101` tốn 2 nên bị loại, còn `110`, `011`, `111` có hai số 1 đứng cạnh nhau.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 12`
+- `0 ≤ k ≤ n * (n - 1) / 2`
 
 ### Cách nghĩ
 
@@ -24414,6 +26899,15 @@ moves = "_"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Hai bước cố định `L` và `D` đưa ta tới điểm lệch 1 về trái và 1 về dưới. Chọn hai bước `_` là `L` và `D` thì mỗi bước đều đi xa thêm 1, kết thúc ở `(-2, -2)` với khoảng cách `2 + 2 = 4`, bằng đúng số bước.
+
+### Giới hạn
+
+- `1 ≤ moves.length ≤ 10⁵`
+- `moves` chỉ gồm `'U'`, `'D'`, `'L'`, `'R'` và `'_'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách gán hướng cho các ký tự `_`: 4^c khả năng với c ký tự đại diện, không khả thi khi chuỗi dài tới 10^5.
@@ -24511,6 +27005,20 @@ startTime = "00:00:00", endTime = "23:59:59"
 → 86399
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, từ `12:34:56` đến `12:35:00` là 4 giây, rồi đến `13:00:00` là thêm 25 phút, tức 1500 giây. Tổng cộng là 1504 giây.
+
+### Giới hạn
+
+- `startTime.length = 8`
+- `endTime.length = 8`
+- `startTime` và `endTime` là các mốc giờ hợp lệ theo định dạng `"HH:MM:SS"`
+- `00 ≤ HH ≤ 23`
+- `00 ≤ MM ≤ 59`
+- `00 ≤ SS ≤ 59`
+- `endTime` không sớm hơn `startTime`
+
 ### Cách nghĩ
 
 - Trừ trực tiếp từng phần (giờ, phút, giây) sẽ phải xử lý "mượn" khi phút hoặc giây của mốc sau nhỏ hơn, dễ sai.
@@ -24594,6 +27102,21 @@ rules = [["*e*t", "next"]]
 costs = [4]
 → 6
 ```
+
+### Giải thích ví dụ
+
+Luật thứ nhất đổi `he` thành `wo` với chi phí 3, luật thứ hai đổi `llo` thành `rld` với chi phí 4. Hai cửa sổ không chồng nhau, ghép lại được `world`, tổng `3 + 4 = 7`. Ở ví dụ thứ hai, mẫu `c*t` có một dấu `*` nên chi phí là `2 + 1 = 3`.
+
+### Giới hạn
+
+- `1 ≤ source.length = target.length ≤ 5000`
+- `source` và `target` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ rules.length = costs.length ≤ 200`
+- `rules[i] = [pattern_i, replacement_i]`
+- `1 ≤ pattern_i.length = replacement_i.length ≤ 20`
+- `pattern_i` chứa ít nhất một chữ cái tiếng Anh viết thường và tối đa 5 ký tự `'*'`
+- `replacement_i` chỉ chứa chữ cái tiếng Anh viết thường
+- `1 ≤ costs[i] ≤ 1000`
 
 ### Cách nghĩ
 
@@ -24693,6 +27216,15 @@ s = "1"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Tiền tố `0` hợp lệ sẵn, `001` xếp lại thành `010`, `00101` xếp lại thành `01010`. Tiền tố `00` không có số 1 nào để xen vào, còn `0010` có ba số 0 mà chỉ một số 1, nên cả hai không xếp được. Vậy có 3 tiền tố.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm `'0'` và `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi tiền tố, thử mọi hoán vị hoặc dựng thử chuỗi xen kẽ rồi kiểm tra. Lãng phí, vì khi được sắp xếp lại thì **thứ tự ban đầu không còn ý nghĩa**.
@@ -24783,6 +27315,15 @@ s = "yb"
 s = "aa"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Tăng ký tự đầu hai lần, `a → b → c`, chuỗi thành `cbc` là palindrome, hết 2 thao tác. Một thao tác không đủ: tăng một ký tự hay xoay một bước đều không làm hai đầu chuỗi bằng nhau.
+
+### Giới hạn
+
+- `2 ≤ s.length ≤ 2000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -24878,6 +27419,16 @@ nums = [9, 20]
 → 920
 ```
 
+### Giải thích ví dụ
+
+Hai cặp là `(23, 55)` và `(42, 21)`, ghép lại được `2355` và `4221`. Số nhỏ hơn là 2355.
+
+### Giới hạn
+
+- `2 ≤ n = nums.length ≤ 100`
+- `n` là số chẵn
+- `1 ≤ nums[i] ≤ 1000`
+
 ### Cách nghĩ
 
 - Không có lựa chọn nào để tối ưu: cách chia cặp đã cố định. Đây là bài **mô phỏng** thuần.
@@ -24958,6 +27509,15 @@ s = "abc"
 s = "ac"
 → 3
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `abc` có 6 chuỗi con: `a`, `b`, `c`, `ab`, `bc`, `abc`. Chỉ chuỗi cuối chứa khối `"abc"` nên còn 5. Ở ví dụ đầu, `abac` không chỗ nào có ba chữ `a, b, c` liền nhau nên cả 10 chuỗi con đều được tính.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm các ký tự `'a'`, `'b'` và `'c'`
 
 ### Cách nghĩ
 
@@ -25053,6 +27613,15 @@ s = "abc"
 s = "ac"
 → 3
 ```
+
+### Giải thích ví dụ
+
+Chuỗi `abac` có 10 chuỗi con. Chỉ cả chuỗi `abac` chứa đủ `a`, `b`, `c` theo đúng thứ tự (bỏ qua chữ `a` thứ hai). Các chuỗi con khác như `aba` thiếu `c`, còn `bac` không có `b` sau `a`, nên còn lại 9.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm các ký tự `'a'`, `'b'` và `'c'`
 
 ### Cách nghĩ
 
@@ -25151,6 +27720,18 @@ a = "abcd", b = "cdab", x = 2, y = 1
 → true
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, `abcd` lặp 2 lần thành `abcdabcd`, trong đó `cdab` xuất hiện từ chỉ số 2 nên trả về `true`. Ở ví dụ thứ hai, `bcbcbc` không nằm trong `abcabc`, vì sau mỗi chữ `c` ở đó là `a` chứ không phải `b`.
+
+### Giới hạn
+
+- `1 ≤ a.length ≤ 100`
+- `1 ≤ b.length ≤ 100`
+- `1 ≤ x ≤ 10⁹`
+- `1 ≤ y ≤ 10⁹`
+- `a` và `b` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng hai chuỗi rồi tìm kiếm: độ dài tới 10¹¹ ký tự, không thể dựng.
@@ -25242,6 +27823,15 @@ s1 = "action", s2 = "nation"
 s1 = "hot", s2 = "hot"
 → []
 ```
+
+### Giải thích ví dụ
+
+So từng vị trí của `earth` và `empty`: `e` khớp `e`, hai vị trí tiếp theo khác nhau (`ar` với `mp`), `t` khớp `t`, vị trí cuối khác nhau (`h` với `y`). Vậy có hai đoạn lệch: `["ar", "mp"]` và `["h", "y"]`.
+
+### Giới hạn
+
+- `1 ≤ s1.length = s2.length ≤ 100`
+- `s1` và `s2` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -25338,6 +27928,17 @@ nums = [5, 6, 5], target = [5, 6, 5, 5, 6, 5]
 nums = [1], target = [1]
 → [1]
 ```
+
+### Giải thích ví dụ
+
+Từ `[2, 2, 3]`, chọn `i = 0` cho `[3, 2, 2]`, `i = 1` cho `[2, 3, 2]`, `i = 2` giữ nguyên `[2, 2, 3]`. Sáu cửa sổ của `target` là `223, 232, 321, 213, 132, 322`: cửa sổ thứ nhất, thứ hai và cuối cùng mỗi cái khớp một mảng, ba cửa sổ ở giữa không khớp mảng nào.
+
+### Giới hạn
+
+- `n = nums.length`
+- `m = target.length`
+- `1 ≤ n ≤ m ≤ 10⁵`
+- `1 ≤ nums[i], target[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -25440,6 +28041,17 @@ s = "a#26"
 → "a"
 ```
 
+### Giải thích ví dụ
+
+Khóa là 1 nên mỗi chữ lùi một vị trí: `a` vòng về `z`, `b` thành `a`, `c` thành `b`, được `zab`. Ở ví dụ thứ hai, khóa 27 cũng như lùi 1 vị trí vì bảng chữ cái có 26 chữ, nên `bcd` thành `abc`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` gồm chữ cái tiếng Anh viết thường, `'#'`, chữ số và dấu cách
+- Các token cách nhau đúng một dấu cách, không có dấu cách ở đầu hay cuối
+- Mỗi token gồm một hoặc nhiều chữ cái tiếng Anh viết thường, theo sau là `'#'` và một số nguyên trong khoảng `[1, 10⁹]` không có chữ số 0 ở đầu
+
 ### Cách nghĩ
 
 - Đây là **mật mã Caesar** theo chiều ngược. Cách làm thẳng là đủ nhanh; điều cần nghĩ là hai chi tiết dễ sai.
@@ -25534,6 +28146,19 @@ s = "aabbc", queries = ["ac", "ab", "cc", "dz"]
 s = "ab", queries = ["ab", "aa", "yz"]
 → [0, -1, 0]
 ```
+
+### Giải thích ví dụ
+
+Với `ac`, bốn vị trí cắt cho số chữ khác nhau hai bên là `1-3`, `2-3`, `3-2`, `3-1`, không lần nào bằng nhau nên là `-1`. Với `aa`, cắt sau chỉ số 0 thì mỗi bên có một chữ `a`. Với `bb`, phải cắt sau chỉ số 1 thì mỗi bên mới có một chữ `b`. Với `yz`, hai bên đều không có chữ nào nên cắt ngay tại 0.
+
+### Giới hạn
+
+- `2 ≤ n = s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[j].length = 2`
+- `queries[j]` chỉ gồm chữ cái tiếng Anh viết thường
+- `queries[j][0] ≤ queries[j][1]`
 
 ### Cách nghĩ
 

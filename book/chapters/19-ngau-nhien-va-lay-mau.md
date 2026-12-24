@@ -80,6 +80,16 @@ getRandom() → một trong 1, 2, 3
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Danh sách có 3 nút nên mỗi lần gọi `getRandom()`, các giá trị `1`, `2`, `3` đều có xác suất `1/3`. Các lần gọi độc lập với nhau, nên cùng một giá trị có thể ra nhiều lần liên tiếp.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 10⁴]`
+- `-10⁴ ≤ Node.val ≤ 10⁴`
+- Có tối đa `10⁴` lệnh gọi `getRandom`
+
 ### Cách nghĩ
 
 - **Cách dễ nhất:** chép các giá trị vào một mảng trong hàm khởi tạo; `getRandom` lấy một chỉ số ngẫu nhiên, O(1). Tốn O(n) bộ nhớ.
@@ -183,6 +193,17 @@ reset() → [1, 2, 3]
 shuffle() → [1, 2, 3] (thứ tự bất kỳ)
 ```
 
+### Giải thích ví dụ
+
+Mảng `[1, 2, 3]` có 6 hoán vị, và mỗi lần gọi `shuffle()` phải trả về một trong số đó với xác suất `1/6`. Dù trước đó đã xáo trộn thế nào, `reset()` vẫn trả lại đúng thứ tự gốc `[1, 2, 3]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 50`
+- `-10⁶ ≤ nums[i] ≤ 10⁶`
+- Các phần tử của `nums` đôi một khác nhau
+- Có tổng cộng tối đa `10⁴` lệnh gọi `reset` và `shuffle`
+
 ### Cách nghĩ
 
 - **Ý tưởng tự nhiên:** rút ngẫu nhiên từng phần tử ra khỏi một "túi" và xếp lần lượt. Đúng và đều, nhưng xóa khỏi giữa mảng tốn O(n) mỗi lần, tổng O(n²).
@@ -282,6 +303,17 @@ pick(1) → 0
 pick(3) → một trong 2, 3, 4
 ```
 
+### Giải thích ví dụ
+
+Số `3` nằm ở các chỉ số 2, 3, 4, nên `pick(3)` trả về một trong ba chỉ số này, mỗi chỉ số có xác suất `1/3`. Số `1` chỉ có ở chỉ số 0, nên `pick(1)` luôn trả về `0`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 2·10⁴`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ - 1`
+- `target` là một số có trong `nums`
+- Có tối đa `10⁴` lệnh gọi `pick`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần `pick`, quét mảng gom các chỉ số khớp vào một danh sách tạm rồi chọn ngẫu nhiên. Đúng, nhưng tốn O(n) thời gian **và** O(n) bộ nhớ tạm cho mỗi lần gọi.
@@ -369,6 +401,14 @@ rand10()
 ```
 
 - Hàm không nhận tham số nào và chỉ được lấy số ngẫu nhiên từ `rand7()`.
+
+### Giải thích ví dụ
+
+Mỗi lần gọi `rand10()` phải ra một số từ 1 đến 10, mỗi số có xác suất đúng `1/10`. Kết quả từng lần gọi không đoán trước được, nhưng gọi rất nhiều lần thì mười số phải xuất hiện xấp xỉ bằng nhau, dù nguồn ngẫu nhiên `rand7()` chỉ cho số từ 1 đến 7.
+
+### Giới hạn
+
+- Hàm `rand10()` được gọi `n` lần khi kiểm tra, với `1 ≤ n ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -470,6 +510,16 @@ randPoint() → một điểm ngẫu nhiên trong hình tròn
 randPoint() → một điểm ngẫu nhiên trong hình tròn
 ```
 
+### Giải thích ví dụ
+
+Hình tròn có bán kính 1 và tâm ở gốc tọa độ, nên mỗi lần `randPoint()` trả về một điểm `[x, y]` với `x² + y² ≤ 1`. Chẳng hạn `[0.5, -0.3]` hợp lệ, còn `[0.9, 0.9]` thì không vì `0.81 + 0.81 = 1.62`.
+
+### Giới hạn
+
+- `0 < radius ≤ 10⁸`
+- `-10⁷ ≤ x_center, y_center ≤ 10⁷`
+- Có tối đa `3·10⁴` lệnh gọi `randPoint`
+
 ### Cách nghĩ
 
 - **Cách 1, lấy mẫu loại bỏ:** chọn điểm đều trong hình vuông bao quanh, nếu rơi ra ngoài hình tròn thì chọn lại. Đúng, vì điểm đều trong hình vuông, với điều kiện nằm trong hình tròn, là điểm đều trong hình tròn. Xác suất chấp nhận π/4 ≈ 0,785, trung bình khoảng 1,27 lần thử.
@@ -566,6 +616,21 @@ pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
 pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
 pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
 ```
+
+### Giải thích ví dụ
+
+Hình đầu có `x` và `y` đều từ -2 đến 1, gồm `4 * 4 = 16` điểm nguyên. Hình thứ hai có `x` từ 2 đến 4, `y` từ 2 đến 6, gồm `3 * 5 = 15` điểm. Mỗi lần `pick()` trả về một trong 31 điểm này, mỗi điểm có xác suất `1/31`.
+
+### Giới hạn
+
+- `1 ≤ rects.length ≤ 100`
+- `rects[i].length = 4`
+- `-10⁹ ≤ a_i < x_i ≤ 10⁹`
+- `-10⁹ ≤ b_i < y_i ≤ 10⁹`
+- `x_i - a_i ≤ 2000`
+- `y_i - b_i ≤ 2000`
+- Các hình chữ nhật không chồng lên nhau
+- Có tối đa `10⁴` lệnh gọi `pick`
 
 ### Cách nghĩ
 
@@ -668,6 +733,16 @@ flip() → [0, 0]
 reset()
 flip() → [0, 0]
 ```
+
+### Giải thích ví dụ
+
+Lưới `1 x 1` chỉ có một ô, nên lần `flip()` nào cũng buộc phải trả về `[0, 0]`. Sau mỗi lần lật, ô đó đã thành 1 và lưới hết ô trống; nhờ `reset()` đưa nó về 0 mà lần `flip()` kế tiếp mới thực hiện được.
+
+### Giới hạn
+
+- `1 ≤ m, n ≤ 10⁴`
+- Luôn còn ít nhất một ô bằng 0 mỗi khi gọi `flip`
+- Có tối đa `1000` lệnh gọi `flip` và `reset`
 
 ### Cách nghĩ
 
@@ -774,6 +849,16 @@ pickIndex() → một trong 0, 1
 pickIndex() → một trong 0, 1
 ```
 
+### Giải thích ví dụ
+
+Tổng trọng số là `1 + 3 = 4`, nên mỗi lần gọi `pickIndex()` trả về `0` với xác suất 1/4 và `1` với xác suất 3/4. Kết quả từng lần là ngẫu nhiên, nhưng gọi nhiều lần thì chỉ số `1` xuất hiện nhiều gấp khoảng ba lần chỉ số `0`.
+
+### Giới hạn
+
+- `1 ≤ w.length ≤ 10⁴`
+- `1 ≤ w[i] ≤ 10⁵`
+- Có tối đa `10⁴` lệnh gọi `pickIndex`
+
 ### Cách nghĩ
 
 - **Cách ngây thơ 1:** tạo một mảng trong đó chỉ số `i` lặp lại `w[i]` lần, rồi chọn đều một phần tử. Đúng, nhưng tổng trọng số có thể tới hàng tỉ: không đủ bộ nhớ.
@@ -874,6 +959,18 @@ pick() → một trong 0, 1, 4, 6
 pick() → một trong 0, 1, 4, 6
 pick() → một trong 0, 1, 4, 6
 ```
+
+### Giải thích ví dụ
+
+Trong các số từ 0 đến 6, danh sách đen cấm 2, 3 và 5, nên chỉ còn 0, 1, 4, 6. Mỗi lần `pick()` trả về một trong bốn số này với xác suất 1/4, không phụ thuộc vào các lần trước.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁹`
+- `0 ≤ blacklist.length ≤ min(10⁵, n - 1)`
+- `0 ≤ blacklist[i] < n`
+- Các giá trị trong `blacklist` đôi một khác nhau
+- Có tối đa `2·10⁴` lệnh gọi `pick`
 
 ### Cách nghĩ
 

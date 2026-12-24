@@ -302,6 +302,21 @@ beginWord = "a", endWord = "c", wordList = ["a", "b", "c"]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Từ `"hit"` chỉ có thể sang `"hot"`. Sau đó đi theo nhánh `"dot"`, `"dog"` hoặc nhánh `"lot"`, `"log"`, rồi cả hai cùng tới `"cog"`. Hai chuỗi đều gồm 5 từ và không có chuỗi nào ngắn hơn, nên cả hai được liệt kê.
+
+### Giới hạn
+
+- `1 ≤ beginWord.length ≤ 5`
+- `endWord.length = beginWord.length`
+- `1 ≤ wordList.length ≤ 500`
+- `wordList[i].length = beginWord.length`
+- `beginWord`, `endWord` và `wordList[i]` gồm chữ cái tiếng Anh viết thường
+- `beginWord ≠ endWord`
+- Các từ trong `wordList` đôi một khác nhau
+- Tổng kích thước của mọi chuỗi biến đổi ngắn nhất không vượt quá `10⁵`
+
 ### Cách nghĩ
 
 - **Mô hình hóa:** mỗi từ là một đỉnh, hai từ kề nhau có một cạnh. Đường ngắn nhất trên đồ thị **không trọng số** là việc của **BFS**.
@@ -411,6 +426,20 @@ wordList = ["hot", "dot", "dog", "lot", "log"]
 beginWord = "a", endWord = "c", wordList = ["a", "b", "c"]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Một chuỗi ngắn nhất là `hit → hot → dot → dog → cog`, mỗi bước đổi đúng một chữ, tính cả hai đầu là 5 từ. Ở ví dụ thứ hai, `"cog"` không có trong từ điển nên không thể tới đích và kết quả là 0.
+
+### Giới hạn
+
+- `1 ≤ beginWord.length ≤ 10`
+- `endWord.length = beginWord.length`
+- `1 ≤ wordList.length ≤ 5000`
+- `wordList[i].length = beginWord.length`
+- `beginWord`, `endWord` và `wordList[i]` gồm chữ cái tiếng Anh viết thường
+- `beginWord ≠ endWord`
+- Các từ trong `wordList` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -529,6 +558,17 @@ board = [["O"]]
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Ba ô `'O'` ở giữa (hai ô của hàng hai và một ô của hàng ba) nối liền nhau và không chạm mép, nên bị đổi thành `'X'`. Ô `'O'` ở hàng cuối nằm ngay trên mép lưới nên được giữ lại.
+
+### Giới hạn
+
+- `m = board.length`
+- `n = board[i].length`
+- `1 ≤ m, n ≤ 200`
+- `board[i][j]` là `'X'` hoặc `'O'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vùng `'O'`, loang (flood fill) để thu thập cả vùng và kiểm tra có ô nào nằm ở mép không; nếu không thì đổi cả vùng. Làm được, nhưng phải giữ danh sách ô của từng vùng và quản lý hai trạng thái "đang xét" / "đã quyết định", khá rối.
@@ -643,6 +683,18 @@ node = []
 
 - Đồ thị được viết thành danh sách kề: phần tử thứ `i` (đếm từ 1) là các hàng xóm của nút `i`.
 
+### Giải thích ví dụ
+
+Đồ thị là một vòng 4 nút: nút 1 kề 2 và 4, nút 2 kề 1 và 3, nút 3 kề 2 và 4, nút 4 kề 1 và 3. Bản sao có danh sách kề giống hệt nên kết quả viết ra trùng với đầu vào, nhưng cả bốn nút đều là nút mới.
+
+### Giới hạn
+
+- Số nút của đồ thị nằm trong khoảng `[0, 100]`
+- `1 ≤ Node.val ≤ 100`
+- `Node.val` của mỗi nút là duy nhất
+- Đồ thị không có cạnh lặp lại và không có khuyên (cạnh nối một nút với chính nó)
+- Đồ thị liên thông, từ nút đã cho có thể đi tới mọi nút
+
 ### Cách nghĩ
 
 - **Thử sao chép đệ quy ngây thơ:** sao nút hiện tại, rồi gọi đệ quy sao từng hàng xóm. Với cây thì ổn, nhưng đồ thị có **chu trình**: nút 1 gọi nút 2, nút 2 lại gọi nút 1... lặp vô hạn. Ngay cả khi không có chu trình, một nút tới được bằng hai đường sẽ bị sao **hai lần**, phá vỡ cấu trúc.
@@ -747,6 +799,17 @@ grid = [["1", "1", "0", "0", "0"],
 grid = [["0"]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai có 3 đảo: khối 2 × 2 ở góc trên trái, ô đơn lẻ ở hàng ba, và hai ô cạnh nhau ở góc dưới phải. Các đảo này chỉ chạm nhau theo đường chéo nên không được tính là nối liền. Ở ví dụ đầu, mọi ô đất đều nối với nhau nên chỉ có một đảo.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 300`
+- `grid[i][j]` là `'0'` hoặc `'1'`
 
 ### Cách nghĩ
 
@@ -859,6 +922,18 @@ numCourses = 1, prerequisites = []
 → true
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ đầu, học môn 0 trước rồi học môn 1 là xong. Ở ví dụ thứ hai, môn 1 đòi học trước môn 0 mà môn 0 lại đòi học trước môn 1, nên không thể bắt đầu với môn nào.
+
+### Giới hạn
+
+- `1 ≤ numCourses ≤ 2000`
+- `0 ≤ prerequisites.length ≤ 5000`
+- `prerequisites[i].length = 2`
+- `0 ≤ a_i, b_i < numCourses`
+- Các cặp `prerequisites[i]` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Mô hình hóa trước đã:** mỗi môn là một đỉnh, mỗi điều kiện `[a, b]` là một cạnh có hướng `b → a` ("b mở khóa a"). Câu hỏi "học hết được không" trở thành câu hỏi thuần đồ thị: *đồ thị có hướng này có chu trình không?* Nếu có vòng `A → B → C → A`, mỗi môn trong vòng đều chờ môn trước nó, không môn nào bắt đầu được.
@@ -967,6 +1042,19 @@ numCourses = 1, prerequisites = []
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, môn 0 không cần điều kiện nên học trước, sau đó tới môn 1 và môn 2 vì cả hai chỉ cần môn 0, cuối cùng là môn 3 cần cả 1 và 2. Thứ tự `[0, 2, 1, 3]` cũng đúng.
+
+### Giới hạn
+
+- `1 ≤ numCourses ≤ 2000`
+- `0 ≤ prerequisites.length ≤ numCourses * (numCourses - 1)`
+- `prerequisites[i].length = 2`
+- `0 ≤ a_i, b_i < numCourses`
+- `a_i ≠ b_i`
+- Các cặp `[a_i, b_i]` đôi một khác nhau
+
 ### Cách nghĩ
 
 - Một thứ tự thỏa mọi ràng buộc "b trước a" chính là **thứ tự tô-pô** của đồ thị có hướng với cạnh `b → a`. Nó tồn tại khi và chỉ khi đồ thị không có chu trình.
@@ -1067,6 +1155,19 @@ n = 1, edges = []
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, các đỉnh `0`, `1`, `2`, `4` nối với `3`, còn `5` nối với `4`. Lấy `3` làm gốc thì đỉnh xa nhất là `5`, cách 2 cạnh; lấy `4` thì xa nhất là `0`, `1`, `2`, cũng 2 cạnh. Chọn `0`, `1`, `2` hay `5` làm gốc đều cho chiều cao 3, nên đáp án là `[3, 4]`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2·10⁴`
+- `edges.length = n - 1`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- Các cặp `(a_i, b_i)` đôi một khác nhau
+- Dữ liệu vào chắc chắn là một cây và không có cạnh lặp lại
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS từ mỗi đỉnh để đo chiều cao, O(n²). Với n đến 2·10⁴, quá chậm.
@@ -1163,6 +1264,17 @@ matrix = [[3, 4, 5], [3, 2, 6], [2, 2, 1]]
 matrix = [[1]]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Bắt đầu từ ô `1` ở giữa hàng cuối, đi sang trái tới `2`, lên `6`, rồi lên `9`. Đường `1 → 2 → 6 → 9` tăng ngặt ở mỗi bước và qua 4 ô, không có đường nào dài hơn.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 200`
+- `0 ≤ matrix[i][j] ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -1262,6 +1374,19 @@ tickets = [["JFK", "SFO"], ["JFK", "ATL"], ["SFO", "ATL"], ["ATL", "JFK"], ["ATL
 tickets = [["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]
 → ["JFK", "NRT", "JFK", "KUL"]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, từ `JFK` bay được tới `ATL` hoặc `SFO`, chọn `ATL` vì đứng trước trong từ điển. Từ `ATL` lại chọn về `JFK` thay vì `SFO`, rồi đi `SFO`, `ATL`, `SFO`. Hành trình này dùng đúng 5 chặng cho 5 vé.
+
+### Giới hạn
+
+- `1 ≤ tickets.length ≤ 300`
+- `tickets[i].length = 2`
+- `from_i.length = 3`
+- `to_i.length = 3`
+- `from_i` và `to_i` chỉ gồm chữ cái tiếng Anh viết hoa
+- `from_i ≠ to_i`
 
 ### Cách nghĩ
 
@@ -1370,6 +1495,22 @@ queries = [["a", "b"], ["b", "a"], ["a", "c"], ["x", "y"]]
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Biết `a / b = 2` và `b / c = 3`, nên `a / c = 2 * 3 = 6` và `b / a = 1 / 2 = 0.5`. `a / a` bằng `1`. Biến `e` và `x` chưa từng xuất hiện nên hai truy vấn chứa chúng cho `-1.0`, kể cả `x / x`.
+
+### Giới hạn
+
+- `1 ≤ equations.length ≤ 20`
+- `equations[i].length = 2`
+- `1 ≤ A_i.length, B_i.length ≤ 5`
+- `values.length = equations.length`
+- `0.0 < values[i] ≤ 20.0`
+- `1 ≤ queries.length ≤ 20`
+- `queries[i].length = 2`
+- `1 ≤ C_j.length, D_j.length ≤ 5`
+- `A_i, B_i, C_j, D_j` gồm chữ cái tiếng Anh viết thường và chữ số
+
 ### Cách nghĩ
 
 - **Mô hình hóa thành đồ thị:** mỗi biến là một đỉnh; `a / b = v` cho cạnh `a → b` trọng số `v` và cạnh `b → a` trọng số `1/v`. Truy vấn `c / d` là **tích các trọng số trên một đường đi** từ `c` tới `d`. Không có đường đi thì trả về -1.
@@ -1472,6 +1613,17 @@ heightMap = [[3, 3, 3, 3, 3],
 heightMap = [[5]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Nước đọng ở hàng giữa, dâng tới mức 3 vì cao hơn là tràn ra ngoài. Hai ô kề nhau cao `2` và `1` giữ được `1 + 2 = 3` đơn vị, ô cao `2` ở cột thứ năm giữ thêm 1. Tổng cộng là `4`.
+
+### Giới hạn
+
+- `m = heightMap.length`
+- `n = heightMap[i].length`
+- `1 ≤ m, n ≤ 200`
+- `0 ≤ heightMap[i][j] ≤ 2·10⁴`
 
 ### Cách nghĩ
 
@@ -1580,6 +1732,17 @@ heights = [[1, 2, 3]]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Lấy ô `(2, 2)` cao `5`: nước chảy lên `3` rồi `2` ở hàng đầu và ra Thái Bình Dương, đồng thời chảy sang phải qua `3` rồi `1` ở cột cuối và ra Đại Tây Dương. Ô góc `(0, 4)` và `(4, 0)` chạm sẵn cả hai đại dương. Kết quả có tất cả 7 ô như vậy.
+
+### Giới hạn
+
+- `m = heights.length`
+- `n = heights[r].length`
+- `1 ≤ m, n ≤ 200`
+- `0 ≤ heights[r][c] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi ô chạy một DFS xuống dốc, xem có chạm được cạnh của từng đại dương không. Mỗi lần tìm kiếm O(mn), tổng O((mn)²), và lặp lại rất nhiều công việc.
@@ -1679,6 +1842,16 @@ startGene = "AACCGGTT", endGene = "AACCGGTA", bank = []
 → -1
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đổi chữ `T` cuối thành `A` được `AACCGGTA`, rồi đổi `C` ở vị trí thứ ba thành `A` được `AAACGGTA`. Cả hai gen đều có trong ngân hàng. Gen đầu và gen đích khác nhau ở 2 vị trí nên không thể ít hơn 2 lần.
+
+### Giới hạn
+
+- `0 ≤ bank.length ≤ 10`
+- `startGene.length = endGene.length = bank[i].length = 8`
+- `startGene`, `endGene` và `bank[i]` chỉ gồm các ký tự `['A', 'C', 'G', 'T']`
+
 ### Cách nghĩ
 
 - **Nhận diện mô hình:** coi mỗi gen là một đỉnh, nối hai gen khác nhau đúng một ký tự. "Số bước ít nhất" trên một đồ thị **không trọng số** là tín hiệu kinh điển của **BFS**.
@@ -1777,6 +1950,18 @@ grid = [[1]]
 grid = [[1, 0]]
 → 4
 ```
+
+### Giải thích ví dụ
+
+Đảo có 7 ô đất, nếu tách rời thì có `7 * 4 = 28` cạnh. Có 6 cặp ô đất kề nhau, mỗi cặp che mất 2 cạnh khỏi đường viền, nên chu vi là `28 - 2 * 6 = 16`.
+
+### Giới hạn
+
+- `row = grid.length`
+- `col = grid[i].length`
+- `1 ≤ row, col ≤ 100`
+- `grid[i][j]` là `0` hoặc `1`
+- Trong `grid` có đúng một hòn đảo
 
 ### Cách nghĩ
 
@@ -1878,6 +2063,17 @@ board = "WWRRBBWW", hand = "WRBRW"
 board = "G", hand = "GGGGG"
 → 2
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chèn `R` vào nhóm `RR` làm ba viên `R` biến mất, còn `WWBBWW`. Chèn `B` vào nhóm `BB` thì ba viên `B` biến mất, bốn viên `W` chạm nhau và cũng nổ theo, sạch hàng sau 2 lượt. Ở ví dụ đầu, làm tương tự vẫn còn lại `WW` mà trên tay đã hết bi.
+
+### Giới hạn
+
+- `1 ≤ board.length ≤ 16`
+- `1 ≤ hand.length ≤ 5`
+- `board` và `hand` chỉ gồm các ký tự `'R'`, `'Y'`, `'B'`, `'G'` và `'W'`
+- Hàng bi ban đầu không có nhóm nào từ ba viên cùng màu liền nhau trở lên
 
 ### Cách nghĩ
 
@@ -1983,6 +2179,19 @@ mat = [[0]]
 → [[0]]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, các ô 0 giữ giá trị 0. Ô giữa lưới và hai ô góc dưới đều kề một ô 0 nên ghi 1. Ô giữa hàng cuối chỉ kề các ô 1, phải đi 2 bước mới đến ô 0 gần nhất, nên ghi 2.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 10⁴`
+- `1 ≤ m * n ≤ 10⁴`
+- `mat[i][j]` là `0` hoặc `1`
+- Có ít nhất một ô `0` trong `mat`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi ô 1 chạy một BFS riêng để tìm ô 0 gần nhất. Mỗi BFS có thể duyệt cả lưới, tổng cộng O((m·n)²), quá chậm với lưới 10^4 ô.
@@ -2081,6 +2290,19 @@ isConnected = [[1]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Hàng đầu cho thấy thành phố 0 nối trực tiếp với thành phố 1, tạo thành một tỉnh. Thành phố 2 chỉ có số 1 ở ô của chính nó, không nối với ai, nên tự là một tỉnh. Tổng cộng có `2` tỉnh.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 200`
+- `n = isConnected.length`
+- `n = isConnected[i].length`
+- `isConnected[i][j]` là `1` hoặc `0`
+- `isConnected[i][i] = 1`
+- `isConnected[i][j] = isConnected[j][i]`
+
 ### Cách nghĩ
 
 - Bài này không cần "mẹo": chỉ cần **nhận ra** nó là bài đếm thành phần liên thông, được ngụy trang bằng ngôn ngữ thành phố và tỉnh. Nhận dạng đúng mô hình là kỹ năng chính.
@@ -2176,6 +2398,18 @@ forest = [[1, 2, 3], [0, 0, 0], [7, 6, 5]]
 forest = [[2, 3, 4], [0, 0, 5], [8, 7, 6]]
 → 6
 ```
+
+### Giải thích ví dụ
+
+Đi dọc hàng đầu qua `2`, `3`, xuống `4`, xuống `5`, rồi sang trái qua `6`, `7`. Đường đi này gặp các cây đúng theo thứ tự chiều cao tăng dần, mỗi bước một cây, tổng 6 bước. Ở ví dụ thứ hai, cả hàng giữa là `0` nên không xuống được hàng dưới, trả về `-1`.
+
+### Giới hạn
+
+- `m = forest.length`
+- `n = forest[i].length`
+- `1 ≤ m, n ≤ 50`
+- `0 ≤ forest[i][j] ≤ 10⁹`
+- Chiều cao của các cây đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -2282,6 +2516,20 @@ edges = [[1, 2], [2, 3], [3, 1]]
 → [3, 1]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, bốn đỉnh 1, 2, 3, 4 tạo thành chu trình gồm các cạnh `[1, 2]`, `[2, 3]`, `[3, 4]`, `[1, 4]`. Bỏ cạnh nào trong đó cũng được một cây, nên chọn cạnh đứng sau cùng là `[1, 4]`. Cạnh `[1, 5]` tuy đứng sau hơn nhưng bỏ đi thì đỉnh 5 bị tách rời.
+
+### Giới hạn
+
+- `n = edges.length`
+- `3 ≤ n ≤ 1000`
+- `edges[i].length = 2`
+- `1 ≤ a_i, b_i ≤ edges.length`
+- `a_i ≠ b_i`
+- Không có cạnh lặp lại
+- Đồ thị đã cho liên thông
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử bỏ từng cạnh từ cuối danh sách lên, mỗi lần kiểm tra phần còn lại có liên thông và không chu trình (DFS O(n)). Tổng O(n²).
@@ -2377,6 +2625,18 @@ edges = [[1, 2], [2, 3], [3, 4], [4, 1], [1, 5]]
 edges = [[2, 1], [3, 1], [4, 2], [1, 4]]
 → [2, 1]
 ```
+
+### Giải thích ví dụ
+
+Nút `3` có tới hai cha là `1` và `2`. Bỏ `[1, 3]` thì còn `1 → 2 → 3`, bỏ `[2, 3]` thì còn `1` với hai con `2` và `3`; cả hai đều là cây có gốc `1`. Chọn cạnh xuất hiện sau cùng nên đáp án là `[2, 3]`.
+
+### Giới hạn
+
+- `n = edges.length`
+- `3 ≤ n ≤ 1000`
+- `edges[i].length = 2`
+- `1 ≤ u_i, v_i ≤ n`
+- `u_i ≠ v_i`
 
 ### Cách nghĩ
 
@@ -2488,6 +2748,19 @@ employees = [[7, 42, []]], id = 7
 
 - Mỗi nhân viên được viết là `[id, importance, subordinates]`.
 
+### Giải thích ví dụ
+
+Nhân viên 1 có điểm 5 và quản lý trực tiếp hai người 2 và 3, mỗi người có điểm 3 và không có cấp dưới. Tổng là `5 + 3 + 3 = 11`.
+
+### Giới hạn
+
+- `1 ≤ employees.length ≤ 2000`
+- `1 ≤ employees[i].id ≤ 2000`
+- Các giá trị `employees[i].id` đôi một khác nhau
+- `-100 ≤ employees[i].importance ≤ 100`
+- Mỗi nhân viên có tối đa một cấp trên trực tiếp và có thể có nhiều cấp dưới
+- Các mã số trong `employees[i].subordinates` đều là mã số hợp lệ
+
 ### Cách nghĩ
 
 - **Nhận diện cấu trúc:** mỗi người có tối đa một quản lý trực tiếp, nên quan hệ báo cáo tạo thành một **cây** (hay một rừng). Câu hỏi "tổng của người này và mọi cấp dưới" chính là **tổng trên cây con** gốc tại mã số đã cho.
@@ -2585,6 +2858,17 @@ grid = [[1]]
 grid = [[1, 1], [1, 1]]
 → 4
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, cả bốn ô đều là đất và nối với nhau theo cạnh, tạo thành một hòn đảo diện tích `4`. Còn ở ví dụ đầu, lưới chỉ toàn nước nên không có đảo nào và kết quả là `0`.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 50`
+- `grid[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -2691,6 +2975,18 @@ accounts = [["Sam", "s1@q.io", "s2@q.io"], ["Sam", "s4@q.io"], ["Sam", "s3@q.io"
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, tài khoản 1 và 3 có chung `s2@q.io`, tài khoản 3 và 4 có chung `s3@q.io`, nên cả ba thuộc về một người và được gộp thành bốn email. Tài khoản thứ hai chỉ có `s4@q.io`, không chung với ai, nên dù cùng tên `Sam` vẫn là người khác.
+
+### Giới hạn
+
+- `1 ≤ accounts.length ≤ 1000`
+- `2 ≤ accounts[i].length ≤ 10`
+- `1 ≤ accounts[i][j].length ≤ 30`
+- `accounts[i][0]` gồm các chữ cái tiếng Anh
+- `accounts[i][j]` với `j > 0` là một email hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** so từng cặp tài khoản, gộp khi có email chung, rồi lặp lại cho tới khi không gộp thêm được. Mỗi vòng tốn O(n²) phép so sánh tập hợp và có thể phải lặp nhiều vòng vì quan hệ **bắc cầu** (A chung với B, B chung với C thì A, B, C là một người).
@@ -2791,6 +3087,20 @@ times = [[1, 2, 1]], n = 2, k = 1
 times = [[1, 2, 1]], n = 2, k = 2
 → -1
 ```
+
+### Giải thích ví dụ
+
+Tín hiệu từ nút 2 đến nút 1 và nút 3 cùng sau 1 đơn vị thời gian, rồi từ nút 3 sang nút 4 mất thêm 1. Nút 4 nhận cuối cùng ở thời điểm `1 + 1 = 2`, nên đáp án là `2`.
+
+### Giới hạn
+
+- `1 ≤ k ≤ n ≤ 100`
+- `1 ≤ times.length ≤ 6000`
+- `times[i].length = 3`
+- `1 ≤ u_i, v_i ≤ n`
+- `u_i ≠ v_i`
+- `0 ≤ w_i ≤ 100`
+- Các cặp `(u_i, v_i)` đôi một khác nhau (tức là không có hai cạnh trùng nhau)
 
 ### Cách nghĩ
 
@@ -2901,6 +3211,18 @@ isInfected = [[1, 1, 1, 0, 0, 0, 0, 0, 0],
 → 13
 ```
 
+### Giải thích ví dụ
+
+Ngày đầu, vùng bên trái (2 ô) đe dọa 5 ô lành, vùng bên phải (3 ô) chỉ đe dọa 4 ô, nên xây 5 đoạn tường quanh vùng bên trái. Đêm đó vùng bên phải lan thêm 4 ô thành 7 ô. Ngày thứ hai cần 5 đoạn tường để bao kín nó: 3 đoạn dọc bên trái và 2 đoạn ở chỗ khuyết góc dưới. Tổng là `5 + 5 = 10`.
+
+### Giới hạn
+
+- `m = isInfected.length`
+- `n = isInfected[i].length`
+- `1 ≤ m, n ≤ 50`
+- `isInfected[i][j]` là `0` hoặc `1`
+- Trong suốt quá trình, luôn có một vùng virus liên thông sẽ lây sang nhiều ô chưa nhiễm hơn hẳn các vùng khác ở lượt kế tiếp
+
 ### Cách nghĩ
 
 - Đề bài đã **chỉ định chiến lược** (luôn chặn vùng nguy hiểm nhất), nên không có gì để tối ưu: việc của ta là **mô phỏng chính xác**. Độ khó nằm ở việc tách đúng các khái niệm và cập nhật trạng thái cẩn thận.
@@ -3002,6 +3324,18 @@ deadends = ["8887", "8889", "8878", "8898", "8788", "8988", "7888", "9888"]
 target = "8888"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Một cách mở là `0000 → 1000 → 1100 → 1200 → 1201 → 1202 → 0202`, gồm 6 lần xoay. Nếu chỉ xoay 4 lần thì ngay trước đích phải ở `0201` hoặc `0102`, mà cả hai đều bị cấm, nên phải đi vòng qua bánh xe đầu tiên.
+
+### Giới hạn
+
+- `1 ≤ deadends.length ≤ 500`
+- `deadends[i].length = 4`
+- `target.length = 4`
+- target không nằm trong danh sách `deadends`
+- `target` và `deadends[i]` chỉ gồm chữ số
 
 ### Cách nghĩ
 
@@ -3111,6 +3445,16 @@ n = 1, k = 1
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, bốn mã có thể là `00`, `01`, `10`, `11`. Chuỗi `"00110"` lần lượt chứa `00`, `01`, `11`, `10`, đủ cả bốn. Bốn mã cần ít nhất bốn vị trí bắt đầu khác nhau nên chuỗi không thể ngắn hơn 5 ký tự.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 4`
+- `1 ≤ k ≤ 10`
+- `1 ≤ k^n ≤ 4096`
+
 ### Cách nghĩ
 
 - **Cận dưới:** có `k^n` mã khác nhau, còn một chuỗi dài `L` chỉ có `L - n + 1` "cửa sổ" độ dài `n`. Vậy `L ≥ k^n + n - 1`, và đạt được cận này khi và chỉ khi **mọi cửa sổ là một mã khác nhau**. Chuỗi như vậy gọi là **dãy de Bruijn**.
@@ -3213,6 +3557,17 @@ board = [[1, 2, 3], [5, 4, 0]]
 board = [[4, 1, 2], [5, 0, 3]]
 → 5
 ```
+
+### Giải thích ví dụ
+
+Chỉ cần trượt ô `5` sang trái vào chỗ trống là hàng dưới thành `[4, 5, 0]`, đúng thứ tự sau 1 bước. Ở ví dụ thứ hai, chỉ có 4 và 5 bị đổi chỗ cho nhau, và không dãy trượt nào sửa được điều đó nên trả về `-1`.
+
+### Giới hạn
+
+- `board.length = 2`
+- `board[i].length = 3`
+- `0 ≤ board[i][j] ≤ 5`
+- Các giá trị `board[i][j]` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -3324,6 +3679,18 @@ grid = [[0]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ô đích ở góc dưới phải có độ cao 3 nên dù đi đường nào cũng phải đợi đến thời điểm 3 mới vào được. Lúc đó mọi ô đều đã ngập, chẳng hạn đi `0 → 1 → 3`, nên đáp án là `3`.
+
+### Giới hạn
+
+- `n = grid.length`
+- `n = grid[i].length`
+- `1 ≤ n ≤ 50`
+- `0 ≤ grid[i][j] < n²`
+- Các giá trị `grid[i][j]` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Diễn đạt lại:** đi được tại thời điểm t nghĩa là có một đường đi mà **ô cao nhất trên đường ≤ t**. Vậy đáp án là: trong mọi đường đi, chọn đường có **giá trị lớn nhất nhỏ nhất**. Đây là bài **minimax path**, không phải tổng trọng số như đường đi ngắn nhất thông thường.
@@ -3422,6 +3789,20 @@ graph = [[1, 3], [0, 2], [1, 3], [0, 2]]
 graph = [[]]
 → true
 ```
+
+### Giải thích ví dụ
+
+Ba đỉnh 0, 1, 2 đôi một nối với nhau. Chỉ có hai nhóm nên chắc chắn hai trong ba đỉnh này rơi vào cùng nhóm, vi phạm yêu cầu, vì vậy cho `false`. Ở ví dụ thứ hai, chia thành `{0, 2}` và `{1, 3}` thì mọi cạnh đều nối hai nhóm.
+
+### Giới hạn
+
+- `graph.length = n`
+- `1 ≤ n ≤ 100`
+- `0 ≤ graph[u].length < n`
+- `0 ≤ graph[u][i] ≤ n - 1`
+- `graph[u]` không chứa `u`
+- Các giá trị trong `graph[u]` đôi một khác nhau
+- Nếu `graph[u]` chứa `v` thì `graph[v]` chứa `u`
 
 ### Cách nghĩ
 
@@ -3541,6 +3922,22 @@ k = 0
 → 500
 ```
 
+### Giải thích ví dụ
+
+Bay `0 → 1 → 3` tốn `100 + 600 = 700` và dừng chân 1 lần. Đường `0 → 1 → 2 → 3` chỉ tốn `100 + 100 + 200 = 400` nhưng phải dừng 2 lần, vượt quá `k = 1`, nên không được chọn.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 100`
+- `0 ≤ flights.length ≤ (n * (n - 1) / 2)`
+- `flights[i].length = 3`
+- `0 ≤ from_i, to_i < n`
+- `from_i ≠ to_i`
+- `1 ≤ price_i ≤ 10⁴`
+- Giữa hai thành phố không có nhiều hơn một chuyến bay
+- `0 ≤ src, dst, k < n`
+- `src ≠ dst`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt mọi lộ trình bằng DFS với độ sâu tối đa `k + 1` chuyến. Số lộ trình bùng nổ theo hàm mũ.
@@ -3635,6 +4032,19 @@ graph = [[1], []]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Từ đỉnh 0 có hai cạnh, tới 1 và tới 2. Đỉnh 1 chỉ đi tiếp được tới 3, đỉnh 2 cũng vậy, mà 3 chính là đỉnh cuối. Vì thế có đúng hai đường: `0 → 1 → 3` và `0 → 2 → 3`.
+
+### Giới hạn
+
+- `n = graph.length`
+- `2 ≤ n ≤ 15`
+- `0 ≤ graph[i][j] < n`
+- `graph[i][j] ≠ i` (tức là không có đỉnh nào tự nối vào chính nó)
+- Các phần tử trong `graph[i]` đôi một khác nhau
+- Đồ thị đầu vào được đảm bảo là đồ thị có hướng không chu trình (DAG)
 
 ### Cách nghĩ
 
@@ -3733,6 +4143,20 @@ graph = [[1, 2, 3, 4], [1, 2], [3, 4], [0, 4], []]
 graph = [[]]
 → [0]
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 5 và 6 không có cạnh ra nên an toàn; đỉnh 2 và 4 chỉ đi được tới 5 nên cũng an toàn. Các đỉnh 0, 1, 3 nằm trên vòng `0 → 1 → 3 → 0`, có thể đi mãi không dừng, nên bị loại.
+
+### Giới hạn
+
+- `n = graph.length`
+- `1 ≤ n ≤ 10⁴`
+- `0 ≤ graph[i].length ≤ n`
+- `0 ≤ graph[i][j] ≤ n - 1`
+- `graph[i]` được sắp xếp tăng nghiêm ngặt
+- Đồ thị có thể có cạnh nối một đỉnh với chính nó
+- Số cạnh của đồ thị nằm trong khoảng `[1, 4·10⁴]`
 
 ### Cách nghĩ
 
@@ -3833,6 +4257,22 @@ grid = [[1]], hits = [[0, 0]]
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Hàng dưới có ba viên gạch, chúng bám vào hàng trên cùng nhờ viên `(1, 0)` nằm ngay dưới viên `(0, 0)`. Đập vỡ `(1, 0)` thì `(1, 1)` và `(1, 2)` mất chỗ bám và rơi xuống, nên kết quả là 2 (viên bị đập không tính là rơi).
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 200`
+- `grid[i][j]` là `0` hoặc `1`
+- `1 ≤ hits.length ≤ 4·10⁴`
+- `hits[i].length = 2`
+- `0 ≤ x_i ≤ m - 1`
+- `0 ≤ y_i ≤ n - 1`
+- Các cặp `(x_i, y_i)` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sau mỗi lần đập, chạy BFS/DFS từ hàng trên cùng để tìm các viên còn đứng, rồi xóa phần còn lại. Mỗi lần O(R·C), với tới 4·10⁴ lần đập thì quá chậm.
@@ -3932,6 +4372,19 @@ routes = [[1, 2, 3]], source = 2, target = 2
 → 0
 ```
 
+### Giải thích ví dụ
+
+Từ bến 1 lên tuyến thứ nhất, đi tới bến 7 rồi đổi sang tuyến thứ hai để tới bến 6, tổng cộng 2 chuyến. Không tuyến nào chứa cả bến 1 lẫn bến 6 nên không thể chỉ đi một chuyến.
+
+### Giới hạn
+
+- `1 ≤ routes.length ≤ 500`
+- `1 ≤ routes[i].length ≤ 10⁵`
+- Các giá trị trong `routes[i]` đôi một khác nhau
+- `sum(routes[i].length) ≤ 10⁵`
+- `0 ≤ routes[i][j] < 10⁶`
+- `0 ≤ source, target < 10⁶`
+
 ### Cách nghĩ
 
 - **Đọc kỹ chi phí:** ta đếm số lần **lên xe**, không đếm số bến. Đi dọc một tuyến bao xa cũng miễn phí; chỉ việc đổi sang tuyến khác mới tốn 1. Mọi bước đều có cùng giá 1, nên đây là bài **đường đi ngắn nhất không trọng số**, công cụ chuẩn là **BFS theo tầng**.
@@ -4027,6 +4480,17 @@ grid = [[1, 1], [1, 0]]
 grid = [[1, 1], [1, 1]]
 → 4
 ```
+
+### Giải thích ví dụ
+
+Đổi ô nước `(0, 1)` thành đất thì hai ô đất `(0, 0)` và `(1, 1)` vốn chỉ chạm góc nhau được nối liền qua ô mới, tạo thành đảo có diện tích 3. Đổi ô `(1, 0)` cũng cho kết quả tương tự.
+
+### Giới hạn
+
+- `n = grid.length`
+- `n = grid[i].length`
+- `1 ≤ n ≤ 500`
+- `grid[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -4124,6 +4588,19 @@ n = 1, edges = []
 n = 2, edges = [[1, 0]]
 → [1, 1]
 ```
+
+### Giải thích ví dụ
+
+Từ đỉnh 0, hai đỉnh 1 và 2 cách 1 cạnh, ba đỉnh 3, 4, 5 cách 2 cạnh, tổng là `1 + 1 + 2 + 2 + 2 = 8`. Đỉnh 2 ở gần các đỉnh khác hơn: cách 0, 3, 4, 5 một cạnh và cách 1 hai cạnh, tổng chỉ là 6.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 3·10⁴`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- Dữ liệu đầu vào tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -4231,6 +4708,17 @@ strs = ["abc"]
 → 1
 ```
 
+### Giải thích ví dụ
+
+`"tars"` đổi chỗ `t` và `r` thành `"rats"`, còn `"rats"` đổi chỗ `r` và `a` thành `"arts"`, nên ba từ này chung một nhóm. `"star"` khác mỗi từ kia ở cả 4 vị trí nên đứng riêng, tổng cộng 2 nhóm.
+
+### Giới hạn
+
+- `1 ≤ strs.length ≤ 300`
+- `1 ≤ strs[i].length ≤ 300`
+- `strs[i]` chỉ gồm chữ cái viết thường
+- Mọi từ trong `strs` có cùng độ dài và là hoán vị chữ cái của nhau
+
 ### Cách nghĩ
 
 - **Nhận dạng mô hình:** "nối qua một chuỗi quan hệ" là dấu hiệu của **thành phần liên thông**. Mỗi từ là một đỉnh, mỗi cặp tương tự là một cạnh, và đáp án là số thành phần liên thông.
@@ -4323,9 +4811,22 @@ rooms = [[1], [2], [3], []]
 rooms = [[1, 3], [3, 0, 1], [2], [0]]
 → false
 
-rooms = [[]]
-→ true
+rooms = [[], [0]]
+→ false
 ```
+
+### Giải thích ví dụ
+
+Phòng 0 có chìa của phòng 1, phòng 1 có chìa của phòng 2, phòng 2 có chìa của phòng 3. Đi lần lượt như vậy là vào được cả 4 phòng, nên trả về `true`.
+
+### Giới hạn
+
+- `n = rooms.length`
+- `2 ≤ n ≤ 1000`
+- `0 ≤ rooms[i].length ≤ 1000`
+- `1 ≤ sum(rooms[i].length) ≤ 3000`
+- `0 ≤ rooms[i][j] < n`
+- Các giá trị trong `rooms[i]` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -4430,6 +4931,19 @@ words = ["abcdef"], secret = "abcdef", allowedGuesses = 10
 
 - `secret` là từ ẩn: hàm nhận `words` và đối tượng `master`; `master.guess(word)` trả về số vị trí khớp với từ ẩn, hoặc `-1` nếu từ không có trong `words`. Được đoán tối đa `allowedGuesses` lần.
 
+### Giải thích ví dụ
+
+Mỗi lần hỏi cho biết số vị trí trùng với `"acckzz"`: hỏi `"ccbazz"` được 3, hỏi `"eiowzz"` được 2, hỏi `"abcczz"` được 4, còn hỏi đúng `"acckzz"` được 6. Danh sách chỉ có 4 từ mà được hỏi tới 10 lần, nên chắc chắn đoán trúng kịp.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 100`
+- `words[i].length = 6`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Các chuỗi trong `words` đôi một khác nhau
+- `secret` có trong `words`
+- `10 ≤ allowedGuesses ≤ 30`
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** đoán lần lượt từng từ. Với 100 từ và 10 lượt thì gần như chắc chắn thua.
@@ -4532,6 +5046,19 @@ graph = [[1], [0, 2, 4], [1, 3, 4], [2], [1, 2]]
 graph = [[]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 0 nối với cả ba đỉnh 1, 2, 3, còn ba đỉnh này không nối với nhau. Đi `1 → 0 → 2 → 0 → 3` là ghé đủ mọi đỉnh với 4 cạnh; muốn chuyển giữa hai đỉnh ngoài thì buộc phải qua lại đỉnh 0 nên không thể ngắn hơn.
+
+### Giới hạn
+
+- `n = graph.length`
+- `1 ≤ n ≤ 12`
+- `0 ≤ graph[i].length < n`
+- `graph[i]` không chứa `i`
+- Nếu `graph[a]` chứa `b` thì `graph[b]` chứa `a`
+- Đồ thị đầu vào luôn liên thông
 
 ### Cách nghĩ
 
@@ -4637,6 +5164,22 @@ richer = [], quiet = [2, 0, 1]
 → [0, 1, 2]
 ```
 
+### Giải thích ví dụ
+
+Người 1 giàu hơn người 0; người 2 và 3 giàu hơn người 1; người 4, 5, 6 giàu hơn người 3. Trong tất cả những người giàu ít nhất bằng người 0, người 5 ít ồn ào nhất (`quiet[5] = 1`), nên `answer[0] = 5`. Người 7 thì tự mình có độ ồn 0, thấp nhất trong mọi người, nên `answer[7] = 7`.
+
+### Giới hạn
+
+- `n = quiet.length`
+- `1 ≤ n ≤ 500`
+- `0 ≤ quiet[i] < n`
+- Các giá trị trong `quiet` đôi một khác nhau
+- `0 ≤ richer.length ≤ n * (n - 1) / 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- Các cặp trong `richer` đôi một khác nhau
+- Các sự thật trong `richer` không mâu thuẫn với nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `x`, chạy DFS ngược lên mọi người giàu hơn `x` rồi lấy người ít ồn nhất: O(n · (n + m)), lặp lại rất nhiều công việc.
@@ -4741,6 +5284,17 @@ s1 = "a", s2 = "a"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đổi chỗ `a` và `b` thì `"abc"` thành `"bac"`, rồi đổi chỗ `a` và `c` thì được `"bca"`. Một lần đổi chỉ sửa được hai vị trí, trong khi hai chuỗi khác nhau ở cả ba vị trí, nên cần ít nhất 2 lần.
+
+### Giới hạn
+
+- `1 ≤ s1.length ≤ 20`
+- `s2.length = s1.length`
+- `s1` và `s2` chỉ gồm các chữ cái viết thường thuộc tập `{'a', 'b', 'c', 'd', 'e', 'f'}`
+- `s2` là một hoán vị chữ cái của `s1`
+
 ### Cách nghĩ
 
 - **Nếu mọi ký tự khác nhau:** đây là bài hoán vị, đáp án là `n - số chu trình`. Nhưng ở đây ký tự **lặp lại**, nên không xác định được duy nhất "ký tự này phải đi đâu"; cách ghép khác nhau tạo ra số chu trình khác nhau. Không có công thức đơn giản.
@@ -4839,6 +5393,21 @@ grid = ["@..aA", "..B#.", "....b"]
 grid = ["@Aa"]
 → -1
 ```
+
+### Giải thích ví dụ
+
+Từ `@` đi sang phải 2 bước để nhặt chìa `a`, đi tiếp 1 bước sang phải rồi 2 bước xuống để tới hàng dưới cùng. Từ đó sang trái 1 bước qua ổ khóa `A` (đã có chìa), thêm 2 bước nữa thì tới chìa `b`. Tổng cộng `2 + 1 + 2 + 1 + 2 = 8` bước.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 30`
+- `grid[i][j]` là một chữ cái tiếng Anh, `'.'`, `'#'` hoặc `'@'`
+- Có đúng một ký tự `'@'` trong lưới
+- Số chìa khóa trong lưới nằm trong khoảng `[1, 6]`
+- Các chìa khóa trong lưới đôi một khác nhau
+- Mỗi chìa khóa trong lưới đều có ổ khóa tương ứng
 
 ### Cách nghĩ
 
@@ -4946,6 +5515,20 @@ n = 5
 → 1
 ```
 
+### Giải thích ví dụ
+
+Có 6 bước, từ nút 0 đi về phía nút 1 thì tới được 6 nút mới trên cạnh đó. Đi về phía nút 2 thì qua 1 nút mới, tới nút 2 sau 2 bước, qua tiếp 2 nút mới để tới nút 1 sau 5 bước, và còn 1 bước để chạm thêm 1 nút mới trên cạnh giữa 0 và 1. Tổng là 3 nút gốc cộng `6 + 1 + 2 + 1 = 10` nút mới, bằng 13.
+
+### Giới hạn
+
+- `0 ≤ edges.length ≤ min(n * (n - 1) / 2, 10⁴)`
+- `edges[i].length = 3`
+- `0 ≤ u_i < v_i < n`
+- Đồ thị không có hai cạnh nào nối cùng một cặp nút
+- `0 ≤ cnt_i ≤ 10⁴`
+- `0 ≤ maxMoves ≤ 10⁹`
+- `1 ≤ n ≤ 3000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng thật đồ thị đã chia nhỏ rồi BFS từ nút 0. Mỗi cạnh có thể chèn tới 10^4 nút, với 10^4 cạnh là tới 10^8 nút: quá tốn bộ nhớ và thời gian.
@@ -5045,6 +5628,18 @@ n = 3, dislikes = [[1, 2], [1, 3], [2, 3]]
 n = 1, dislikes = []
 → true
 ```
+
+### Giải thích ví dụ
+
+Chia thành nhóm `{1, 4}` và nhóm `{2, 3}`. Các cặp không ưa nhau `(1, 2)`, `(1, 3)`, `(2, 4)` đều có hai người nằm ở hai nhóm khác nhau, nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2000`
+- `0 ≤ dislikes.length ≤ 10⁴`
+- `dislikes[i].length = 2`
+- `1 ≤ a_i < b_i ≤ n`
+- Các cặp trong `dislikes` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -5146,6 +5741,17 @@ board = [[-1, -1], [-1, 3]]
 board = [[-1, -1], [-1, -1]]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Từ ô 1 đi 1 bước tới ô 2, theo thang lên ô 15. Đi 2 bước tới ô 17, bị rắn đưa về ô 13. Đi 1 bước tới ô 14, theo thang lên ô 35. Đi thêm 1 bước là tới ô 36, tổng cộng 4 lượt.
+
+### Giới hạn
+
+- `n = board.length = board[i].length`
+- `2 ≤ n ≤ 20`
+- `board[i][j]` là `-1` hoặc nằm trong khoảng `[1, n²]`
+- Ô số `1` và ô số `n²` không phải là điểm bắt đầu của con rắn hay cái thang nào
 
 ### Cách nghĩ
 
@@ -5249,6 +5855,22 @@ graph = [[1, 1, 1], [1, 1, 1], [1, 1, 1]], initial = [1, 2]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Máy 0 và máy 1 nối nhau và cùng bị nhiễm. Gỡ máy nào khỏi danh sách thì nó cũng bị máy kia lây lại, cuối cùng vẫn có 2 máy nhiễm. Hai lựa chọn hòa nhau nên chọn chỉ số nhỏ hơn là 0.
+
+### Giới hạn
+
+- `n = graph.length`
+- `n = graph[i].length`
+- `2 ≤ n ≤ 300`
+- `graph[i][j]` là `0` hoặc `1`
+- `graph[i][j] = graph[j][i]`
+- `graph[i][i] = 1`
+- `1 ≤ initial.length ≤ n`
+- `0 ≤ initial[i] ≤ n - 1`
+- Các số nguyên trong `initial` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi máy trong danh sách, gỡ nó rồi mô phỏng lây lan bằng BFS/DFS, đếm số máy nhiễm. Chi phí O(|initial| · n²), với n = 300 vẫn chạy được nhưng không cho thấy bản chất.
@@ -5351,6 +5973,22 @@ graph = [[1, 1, 0, 0], [1, 1, 1, 0], [0, 1, 1, 1], [0, 0, 1, 1]]
 initial = [0, 1]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, ba máy nối thành hàng `0 - 1 - 2`. Xóa máy 0 thì máy 1 vẫn lây sang máy 2, còn 2 máy nhiễm. Xóa máy 1 thì máy 0 bị cô lập, chỉ có 1 máy nhiễm, nên chọn máy 1.
+
+### Giới hạn
+
+- `n = graph.length`
+- `n = graph[i].length`
+- `2 ≤ n ≤ 300`
+- `graph[i][j]` là `0` hoặc `1`
+- `graph[i][j] = graph[j][i]`
+- `graph[i][i] = 1`
+- `1 ≤ initial.length < n`
+- `0 ≤ initial[i] ≤ n - 1`
+- Các số nguyên trong `initial` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -5457,6 +6095,17 @@ grid = [[1, 1, 1, 1, 1],
 → 1
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, hai đảo là ô `(0, 1)` và ô `(2, 2)`. Lấp hai ô nước `(1, 1)` và `(1, 2)` thì có đường đất liền giữa chúng. Lấp một ô không đủ vì hai ô đất cách nhau 3 bước.
+
+### Giới hạn
+
+- `n = grid.length = grid[i].length`
+- `2 ≤ n ≤ 100`
+- `grid[i][j]` là `0` hoặc `1`
+- Có đúng hai hòn đảo trong `grid`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ô của đảo A, chạy BFS tới đảo B rồi lấy nhỏ nhất. Mỗi BFS tốn O(n²), lặp lại cho O(n²) ô đất là O(n⁴).
@@ -5552,6 +6201,16 @@ stones = [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]]
 stones = [[0, 0]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Có thể bỏ lần lượt `[2, 2]` (cùng hàng với `[2, 1]`), `[2, 1]` (cùng cột với `[0, 1]`), `[0, 1]` (cùng hàng với `[0, 0]`), `[0, 0]` (cùng cột với `[1, 0]`) và `[1, 0]` (cùng hàng với `[1, 2]`). Viên cuối cùng `[1, 2]` không còn viên nào đi kèm nên phải ở lại, vậy bỏ được 5 viên.
+
+### Giới hạn
+
+- `1 ≤ stones.length ≤ 1000`
+- `0 ≤ x_i, y_i ≤ 10⁴`
+- Không có hai viên đá nào ở cùng một điểm tọa độ
 
 ### Cách nghĩ
 
@@ -5654,6 +6313,16 @@ nums = [20, 50, 9, 63]
 nums = [2, 3, 6, 7, 4, 12, 21, 39]
 → 8
 ```
+
+### Giải thích ví dụ
+
+4 và 6 cùng chia hết cho 2, 6 và 15 cùng chia hết cho 3, 15 và 35 cùng chia hết cho 5. Bốn số nối thành một chuỗi `4 - 6 - 15 - 35`, nên thành phần liên thông lớn nhất có 4 đỉnh.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 2·10⁴`
+- `1 ≤ nums[i] ≤ 10⁵`
+- Các giá trị trong `nums` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -5761,6 +6430,16 @@ grid = ["/\\", "\\/"]
 → 5
 ```
 
+### Giải thích ví dụ
+
+Hai dấu `/` ở ô trên phải và ô dưới trái nối liền thành một bức tường chạy từ góc trên phải tới góc dưới trái của hình vuông lớn, chia nó thành 2 vùng. Ở ví dụ thứ hai chỉ có một nửa bức tường, vẫn đi vòng qua được nên chỉ có 1 vùng.
+
+### Giới hạn
+
+- `n = grid.length = grid[i].length`
+- `1 ≤ n ≤ 30`
+- `grid[i][j]` là `'/'`, `'\'` hoặc `' '`
+
 ### Cách nghĩ
 
 - **Khó khăn:** các vùng ở đây không phải ô nguyên vẹn. Một dấu gạch cắt ô làm hai tam giác, nên không thể đếm "đảo" trên lưới ô như bài [200. Number of Islands](#p0200).
@@ -5867,6 +6546,19 @@ equations = ["a!=a"]
 → false
 ```
 
+### Giải thích ví dụ
+
+Phương trình đầu buộc `a` và `b` nhận cùng một số, còn phương trình sau lại đòi `b` khác `a`. Không có cách gán nào thoả cả hai, nên trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ equations.length ≤ 500`
+- `equations[i].length = 4`
+- `equations[i][0]` là một chữ cái viết thường
+- `equations[i][1]` là `'='` hoặc `'!'`
+- `equations[i][2]` là `'='`
+- `equations[i][3]` là một chữ cái viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử gán giá trị cho 26 biến, quá nhiều khả năng.
@@ -5970,6 +6662,17 @@ grid = [[0, 2]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Cam thối ở góc trên trái lan dần ra. Phút 1 thối ô `(0, 1)` và `(1, 0)`; phút 2 thối `(0, 2)` và `(1, 1)`; phút 3 thối `(2, 1)`; phút 4 thối nốt `(2, 2)`. Vậy cần 4 phút.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 10`
+- `grid[i][j]` là `0`, `1` hoặc `2`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng phút bằng cách quét cả lưới, tìm cam tươi cạnh cam thối, lặp tới khi không đổi. Mỗi phút O(R·C), số phút có thể tới O(R·C), tổng O((R·C)²).
@@ -6066,6 +6769,17 @@ grid = [[0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 0, 0]]
 grid = [[1]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ba ô đất `(1, 2)`, `(2, 1)`, `(2, 2)` kề nhau và không ô nào nằm ở mép, nên không thể đi ra ngoài. Ô đất `(1, 0)` nằm ngay ở mép trái nên không được đếm. Kết quả là 3.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 500`
+- `grid[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -6168,6 +6882,19 @@ grid = [[1, 2, 2], [2, 3, 2]], row = 0, col = 1, color = 3
 grid = [[1, 1, 1], [1, 1, 1], [1, 1, 1]], row = 1, col = 1, color = 2
 → [[2, 2, 2], [2, 1, 2], [2, 2, 2]]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, cả lưới là một vùng màu 1. Tám ô vòng ngoài nằm ở mép lưới nên được tô thành 2. Ô giữa `(1, 1)` không ở mép và bốn ô kề đều cùng màu 1 với nó, nên không thuộc viền và giữ nguyên.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 50`
+- `1 ≤ grid[i][j], color ≤ 1000`
+- `0 ≤ row < m`
+- `0 ≤ col < n`
 
 ### Cách nghĩ
 
@@ -6272,6 +6999,20 @@ blocked = [], source = [0, 0], target = [999999, 999999]
 blocked = [[0, 2], [1, 1], [2, 0]], source = [0, 0], target = [5, 5]
 → false
 ```
+
+### Giải thích ví dụ
+
+Từ góc `(0, 0)` chỉ có thể bước sang `(0, 1)` hoặc `(1, 0)`, mà cả hai ô đều bị chặn. Ta kẹt ngay tại chỗ, không thể tới `(0, 2)`.
+
+### Giới hạn
+
+- `0 ≤ blocked.length ≤ 200`
+- `blocked[i].length = 2`
+- `0 ≤ x_i, y_i < 10⁶`
+- `source.length = target.length = 2`
+- `0 ≤ s_x, s_y, t_x, t_y < 10⁶`
+- `source ≠ target`
+- Đảm bảo `source` và `target` không bị chặn
 
 ### Cách nghĩ
 
@@ -6382,6 +7123,19 @@ n = 4, paths = [[1, 2], [2, 3], [3, 4], [4, 1], [1, 3], [2, 4]]
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Ba vườn nối với nhau từng đôi một nên phải trồng ba loại hoa khác nhau. Cách chọn loại 1, 2, 3 lần lượt cho vườn 1, 2, 3 thoả mãn; mọi bộ ba loại khác nhau khác cũng được chấp nhận.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁴`
+- `0 ≤ paths.length ≤ 2·10⁴`
+- `paths[i].length = 2`
+- `1 ≤ x_i, y_i ≤ n`
+- `x_i ≠ y_i`
+- Mỗi khu vườn có tối đa 3 lối đi vào hoặc ra
+
 ### Cách nghĩ
 
 - **Nhận ra dạng bài:** vườn là đỉnh, lối đi là cạnh, loại hoa là màu: đây là bài **tô màu đồ thị** với 4 màu.
@@ -6477,6 +7231,16 @@ s1 = "hello", s2 = "world", baseStr = "hold"
 s1 = "leetcode", s2 = "programs", baseStr = "sourcecode"
 → "aauaaaaada"
 ```
+
+### Giải thích ví dụ
+
+Ghép `"parker"` với `"morris"` được các nhóm tương đương `{m, p}`, `{a, o}`, `{k, r, s}`, `{e, i}`. Thay mỗi chữ của `"parser"` bằng chữ nhỏ nhất trong nhóm: `p` thành `m`, `a` giữ nguyên, `r` và `s` thành `k`, `e` giữ nguyên, được `"makkek"`.
+
+### Giới hạn
+
+- `1 ≤ s1.length, s2.length, baseStr.length ≤ 1000`
+- `s1.length = s2.length`
+- `s1`, `s2` và `baseStr` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -6580,6 +7344,17 @@ grid = [[0, 0, 0], [1, 1, 0], [1, 1, 0]]
 grid = [[1, 0, 0], [1, 1, 0], [1, 1, 0]]
 → -1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đường đi `(0, 0)`, `(0, 1)`, `(1, 2)`, `(2, 2)` qua 4 ô, trong đó bước từ `(0, 1)` sang `(1, 2)` là đi chéo. Ở ví dụ đầu, đi chéo thẳng từ góc này sang góc kia nên chỉ có 2 ô.
+
+### Giới hạn
+
+- `n = grid.length`
+- `n = grid[i].length`
+- `1 ≤ n ≤ 100`
+- `grid[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -6692,6 +7467,17 @@ n = 1, redEdges = [], blueEdges = []
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Từ đỉnh 0 tới đỉnh 1 đi qua một cạnh đỏ, độ dài 1. Muốn tới đỉnh 2 phải đi tiếp cạnh `1 → 2` cũng màu đỏ, tức hai cạnh đỏ liền nhau, không xen kẽ, nên đỉnh 2 có kết quả `-1`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 100`
+- `0 ≤ redEdges.length, blueEdges.length ≤ 400`
+- `redEdges[i].length = blueEdges[j].length = 2`
+- `0 ≤ a_i, b_i, u_j, v_j < n`
+
 ### Cách nghĩ
 
 - **Thử BFS thường:** BFS trên đỉnh, đánh dấu mỗi đỉnh đã thăm một lần. Sai! Đến một đỉnh bằng cạnh đỏ và đến nó bằng cạnh xanh cho ra **các bước tiếp theo khác nhau**: lần trước chỉ đi tiếp được cạnh xanh, lần sau chỉ đi tiếp được cạnh đỏ. Nếu đánh dấu đỉnh ngay lần đầu, ta có thể chặn mất con đường duy nhất tới đỉnh khác.
@@ -6790,6 +7576,17 @@ grid = [[0, 0], [0, 0]]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Ô giữa `(1, 1)` cách mỗi góc đất một khoảng `1 + 1 = 2`. Bốn ô nước còn lại đều nằm sát một ô đất nên chỉ cách 1. Giá trị lớn nhất là 2.
+
+### Giới hạn
+
+- `n = grid.length`
+- `n = grid[i].length`
+- `1 ≤ n ≤ 100`
+- `grid[i][j]` là `0` hoặc `1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ô nước, chạy BFS (hoặc duyệt mọi ô đất) để tìm đất gần nhất. Có n² ô nước, mỗi lần tốn n², tổng O(n⁴): quá chậm khi n = 100.
@@ -6886,6 +7683,18 @@ n = 3, connections = [[0, 1], [1, 2], [2, 0]]
 ```
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
+
+### Giải thích ví dụ
+
+Ba máy 0, 1, 2 nối thành vòng, nên cắt một cạnh của vòng thì vẫn còn đường khác để đi. Máy 3 chỉ nối với máy 1, cắt cạnh `[1, 3]` là nó bị cô lập, nên đây là kết nối then chốt duy nhất.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `n - 1 ≤ connections.length ≤ 10⁵`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `a_i ≠ b_i`
+- Không có kết nối lặp lại
 
 ### Cách nghĩ
 
@@ -6997,6 +7806,17 @@ s = "cba", pairs = [[0, 1], [1, 2]]
 → "abc"
 ```
 
+### Giải thích ví dụ
+
+Cặp `[0, 3]` cho đổi `d` với `b`, cặp `[1, 2]` cho đổi `c` với `a`. Đổi cả hai cặp, `"dcab"` thành `"bacd"`. Chữ `a` chỉ tới được vị trí 1 hoặc 2, nên chữ đầu nhỏ nhất có thể là `b`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `0 ≤ pairs.length ≤ 10⁵`
+- `0 ≤ pairs[i][0], pairs[i][1] < s.length`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng mọi phép đổi, duyệt toàn bộ các chuỗi đạt được: số trạng thái có thể lên tới n!, không khả thi.
@@ -7103,6 +7923,20 @@ n = 1, m = 1, group = [-1], beforeItems = [[]]
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Nhóm 0 gồm các món `3, 4, 6`, trong đó 6 phải trước 3, và cả hai phải trước 4, nên khối là `6, 3, 4`. Nhóm 1 gồm `2, 5` với 5 trước 2, nên khối là `5, 2`. Các món không thuộc nhóm nào là `0, 7, 1` xếp ở cuối, thoả luôn điều kiện 6 đứng trước 1.
+
+### Giới hạn
+
+- `1 ≤ m ≤ n ≤ 3·10⁴`
+- `group.length = beforeItems.length = n`
+- `-1 ≤ group[i] ≤ m - 1`
+- `0 ≤ beforeItems[i].length ≤ n - 1`
+- `0 ≤ beforeItems[i][j] ≤ n - 1`
+- `i ≠ beforeItems[i][j]`
+- `beforeItems[i]` không chứa phần tử lặp lại
 
 ### Cách nghĩ
 
@@ -7226,6 +8060,16 @@ grid = [[0, 0], [0, 0]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Một cách đi 11 bước: trượt phải 2 lần, trượt xuống 1 lần, xoay thành dọc, trượt phải 1 lần, trượt xuống 3 lần, trượt phải 1 lần, xoay lại thành ngang, rồi trượt xuống 1 lần. Tổng là `2 + 1 + 1 + 1 + 3 + 1 + 1 + 1 = 11`, và rắn nằm ngang ở hai ô cuối của hàng dưới cùng.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 100`
+- `0 ≤ grid[i][j] ≤ 1`
+- Đảm bảo con rắn xuất phát ở các ô trống
+
 ### Cách nghĩ
 
 - **Đọc ra cấu trúc:** "số bước ít nhất" và mỗi bước có chi phí 1 là dấu hiệu của **BFS**. Câu hỏi duy nhất là: **trạng thái là gì?**
@@ -7332,6 +8176,15 @@ grid = [[1, 1, 1, 1, 1, 1, 1],
         [1, 1, 1, 1, 1, 1, 1]]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Vùng đất lớn bên trái, trải từ hàng 1 đến hàng 3 và từ cột 1 đến cột 4, không chạm mép. Ô `(3, 6)` cũng bị nước bao cả bốn phía. Các ô đất ở cột cuối đều nằm trên mép lưới nên không tính, vì vậy có 2 vùng khép kín.
+
+### Giới hạn
+
+- `1 ≤ grid.length, grid[0].length ≤ 100`
+- `0 ≤ grid[i][j] ≤1`
 
 ### Cách nghĩ
 
@@ -7449,6 +8302,18 @@ grid = [["#", "#", "#", "#", "#", "#"],
 → 5
 ```
 
+### Giải thích ví dụ
+
+Người chơi đi từ `S` lên đứng bên phải hộp rồi đẩy sang trái 2 lần, hộp tới ô ngay dưới đích. Sau đó người chơi đi vòng phía dưới để đứng dưới hộp và đẩy lên 1 lần. Tổng cộng 3 lần đẩy; các bước đi tự do không tính.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 20`
+- `grid` chỉ chứa các ký tự `'.'`, `'#'`, `'S'`, `'T'` hoặc `'B'`
+- Mỗi ký tự `'S'`, `'B'` và `'T'` xuất hiện đúng một lần trong `grid`
+
 ### Cách nghĩ
 
 - **Ý đầu tiên:** BFS trên vị trí hộp, mỗi bước là một lần đẩy. Nhưng một lần đẩy chỉ thực hiện được khi người chơi **đứng được ở phía đối diện** của hộp, và việc đó phụ thuộc vào chỗ người chơi đang đứng: hộp có thể chắn đường. Chỉ vị trí hộp thì **chưa đủ để mô tả trạng thái**.
@@ -7553,6 +8418,18 @@ grid = [[1, 0], [1, 1]]
 grid = [[1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
 → 4
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, máy `(0, 0)` cùng cột với `(1, 0)`, còn `(1, 0)` cùng hàng với `(1, 1)`, nên cả 3 máy đều liên lạc được. Ở ví dụ đầu, hai máy nằm chéo nhau, không chung hàng hay cột, nên kết quả là 0.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m ≤ 250`
+- `1 ≤ n ≤ 250`
+- `grid[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -7660,6 +8537,17 @@ mat = [[0]]
 mat = [[1, 0, 0], [1, 0, 0]]
 → -1
 ```
+
+### Giải thích ví dụ
+
+Chọn lần lượt các ô `(0, 1)`, `(1, 0)`, `(1, 1)`. Lưới đổi từ `[[0, 0], [0, 1]]` thành `[[1, 1], [0, 0]]`, rồi `[[0, 1], [1, 1]]`, rồi toàn 0. Vậy 3 bước là đủ, và không có cách nào ngắn hơn.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 3`
+- `mat[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -7770,9 +8658,22 @@ grid = [[0, 0, 0], [1, 1, 0], [0, 0, 0], [0, 1, 1], [0, 0, 0]], k = 1
 grid = [[0, 1, 1], [1, 1, 1], [1, 0, 0]], k = 1
 → -1
 
-grid = [[0]], k = 0
-→ 0
+grid = [[0, 1, 0, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 1, 0]], k = 1
+→ 6
 ```
+
+### Giải thích ví dụ
+
+Đi sang phải 2 bước tới `(0, 2)`, rồi đi xuống 4 bước tới `(4, 2)`, xuyên qua đúng một bức tường ở `(3, 2)`. Tổng là 6 bước, cũng là ít nhất vì đích cách điểm xuất phát 4 hàng và 2 cột.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 40`
+- `1 ≤ k ≤ m * n`
+- `grid[i][j]` là `0` hoặc `1`
+- `grid[0][0] = grid[m - 1][n - 1] = 0`
 
 ### Cách nghĩ
 
@@ -7887,6 +8788,26 @@ initialBoxes = [0]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Hộp 0 đang mở, cho 7 viên kẹo cùng hộp 1 và hộp 2. Hộp 2 cũng đang mở, cho 4 viên và chìa khoá của hộp 1. Mở hộp 1 được 5 viên cùng hộp 3, nhưng hộp 3 bị khoá và không có chìa. Tổng là `7 + 4 + 5 = 16`.
+
+### Giới hạn
+
+- `n = status.length = candies.length = keys.length = containedBoxes.length`
+- `1 ≤ n ≤ 1000`
+- `status[i]` là `0` hoặc `1`
+- `1 ≤ candies[i] ≤ 1000`
+- `0 ≤ keys[i].length ≤ n`
+- `0 ≤ keys[i][j] < n`
+- Các giá trị trong `keys[i]` đôi một khác nhau
+- `0 ≤ containedBoxes[i].length ≤ n`
+- `0 ≤ containedBoxes[i][j] < n`
+- Các giá trị trong `containedBoxes[i]` đôi một khác nhau
+- Mỗi hộp nằm trong nhiều nhất một hộp khác
+- `0 ≤ initialBoxes.length ≤ n`
+- `0 ≤ initialBoxes[i] < n`
+
 ### Cách nghĩ
 
 - Thoạt nhìn có vẻ phải chọn **thứ tự mở** khôn ngoan. Nhưng mở một hộp chỉ **thêm** thứ vào tay (kẹo, chìa, hộp), không bao giờ lấy mất gì. Vậy không có lựa chọn nào "tệ": cứ mở mọi hộp mở được, thứ tự không ảnh hưởng tổng kẹo. Bài thực chất là tìm **tập mọi hộp có thể mở**, tức là bài lan truyền / duyệt đồ thị.
@@ -7984,6 +8905,16 @@ arr = [4, 2, 3, 0, 3, 1, 2], start = 0
 arr = [3, 0, 2, 1, 2], start = 2
 → false
 ```
+
+### Giải thích ví dụ
+
+Từ chỉ số 5 (giá trị 1) nhảy lùi về 4, từ 4 (giá trị 3) nhảy lùi về 1, từ 1 (giá trị 2) nhảy tới 3. Tại chỉ số 3 giá trị là 0, nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 5·10⁴`
+- `0 ≤ arr[i] < arr.length`
+- `0 ≤ start < arr.length`
 
 ### Cách nghĩ
 
@@ -8102,6 +9033,22 @@ level = 1
 → ["x"]
 ```
 
+### Giải thích ví dụ
+
+Bạn cách người 0 đúng 1 bước là người 1 (đã xem `["C"]`) và người 2 (đã xem `["B", "C"]`). Gộp lại, `B` xuất hiện 1 lần còn `C` xuất hiện 2 lần, nên xếp theo số lần tăng dần được `["B", "C"]`.
+
+### Giới hạn
+
+- `n = watchedVideos.length = friends.length`
+- `2 ≤ n ≤ 100`
+- `1 ≤ watchedVideos[i].length ≤ 100`
+- `1 ≤ watchedVideos[i][j].length ≤ 8`
+- `0 ≤ friends[i].length < n`
+- `0 ≤ friends[i][j] < n`
+- `0 ≤ id < n`
+- `1 ≤ level < n`
+- Nếu `friends[i]` chứa `j` thì `friends[j]` chứa `i`
+
 ### Cách nghĩ
 
 - Bài này có hai phần độc lập: **tìm đúng nhóm người**, rồi **đếm và sắp xếp**. Phần thứ hai là kỹ thuật quen thuộc (bảng băm đếm tần suất + sắp xếp theo khóa ghép). Cái bẫy nằm ở phần thứ nhất.
@@ -8198,6 +9145,20 @@ n = 6, connections = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]]
 n = 6, connections = [[0, 1], [0, 2], [0, 3], [1, 2]]
 → -1
 ```
+
+### Giải thích ví dụ
+
+Máy 0, 1, 2 nối vòng với nhau bằng ba dây, còn máy 3 đứng riêng. Rút dây `[1, 2]` thì ba máy kia vẫn thông nhau qua máy 0; cắm dây đó vào giữa 1 và 3 là cả bốn máy liên lạc được, tốn 1 thao tác.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ connections.length ≤ min(n * (n - 1) / 2, 10⁵)`
+- `connections[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- Không có kết nối lặp lại
+- Không có hai máy tính nào được nối bằng nhiều hơn một dây cáp
 
 ### Cách nghĩ
 
@@ -8306,6 +9267,19 @@ n = 3, edges = [[0, 1, 1]], distanceThreshold = 5
 → 2
 ```
 
+### Giải thích ví dụ
+
+Trong ngưỡng 4, thành phố 0 tới được 1 (dài 3) và 2 (dài 4), còn tới 3 mất 5 nên không tính. Thành phố 1 và 2 đều tới được cả ba nơi khác. Thành phố 3 tới được 2 (dài 1) và 1 (dài 2). Thành phố 0 và 3 cùng có 2 láng giềng, chọn số hiệu lớn hơn là 3.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 100`
+- `1 ≤ edges.length ≤ n * (n - 1) / 2`
+- `edges[i].length = 3`
+- `0 ≤ from_i < to_i < n`
+- `1 ≤ weight_i, distanceThreshold ≤ 10⁴`
+- Các cặp `(from_i, to_i)` đôi một khác nhau
+
 ### Cách nghĩ
 
 - Ta cần khoảng cách ngắn nhất giữa **mọi cặp** thành phố, không phải từ một nguồn. Đây là bài **đường đi ngắn nhất mọi cặp**.
@@ -8411,6 +9385,15 @@ arr = [7, 6, 9, 6, 9, 6, 9, 7]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Từ chỉ số 0 (giá trị 100) nhảy tới chỉ số 4 cùng giá trị, lùi sang trái một ô về chỉ số 3 (giá trị 404), rồi nhảy tới chỉ số 9 cũng có giá trị 404. Đó là ô cuối, tổng cộng 3 bước.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 5·10⁴`
+- `-10⁸ ≤ arr[i] ≤ 10⁸`
+
 ### Cách nghĩ
 
 - Mọi bước đều tốn như nhau, nên đây là **đường đi ngắn nhất trên đồ thị không trọng số**: dùng BFS.
@@ -8509,6 +9492,16 @@ n = 4, leftChild = [1, -1, 3, -1], rightChild = [2, 3, -1, -1]
 n = 2, leftChild = [1, 0], rightChild = [-1, -1]
 → false
 ```
+
+### Giải thích ví dụ
+
+Nút 0 có hai con là 1 và 2, nút 2 có con trái là 3. Mỗi nút ngoài gốc 0 có đúng một cha và từ 0 đi tới được mọi nút, nên đây là một cây. Ở ví dụ thứ hai, nút 3 là con của cả 1 lẫn 2 nên không hợp lệ.
+
+### Giới hạn
+
+- `n = leftChild.length = rightChild.length`
+- `1 ≤ n ≤ 10⁴`
+- `-1 ≤ leftChild[i], rightChild[i] ≤ n - 1`
 
 ### Cách nghĩ
 
@@ -8613,6 +9606,17 @@ grid = [[1, 2], [4, 3]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Đi hết hàng đầu sang phải, đổi mũi tên ở ô cuối hàng thành đi xuống; hàng thứ hai đi sang trái rồi đổi ô đầu hàng thành đi xuống; hàng thứ ba đi sang phải rồi lại đổi ô cuối hàng thành đi xuống là tới đích. Đã đổi 3 ô, chi phí là 3.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 100`
+- `1 ≤ grid[i][j] ≤ 4`
+
 ### Cách nghĩ
 
 - **Cách nghĩ sai thường gặp:** đi theo mũi tên tới khi bị kẹt rồi "sửa" chỗ kẹt. Tham lam kiểu này không biết nên sửa ở đâu và theo hướng nào, rất dễ sai.
@@ -8716,6 +9720,22 @@ informTime = [0, 0, 1, 0, 0, 0]
 n = 4, headID = 0, manager = [-1, 0, 1, 2], informTime = [1, 2, 3, 0]
 → 6
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, tin đi theo một hàng dọc `0 → 1 → 2 → 3`. Người 0 mất 1 phút để báo, người 1 mất 2 phút, người 2 mất 3 phút, nên người 3 nhận tin sau `1 + 2 + 3 = 6` phút.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ headID < n`
+- `manager.length = n`
+- `0 ≤ manager[i] < n`
+- `manager[headID] = -1`
+- `informTime.length = n`
+- `0 ≤ informTime[i] ≤ 1000`
+- `informTime[i] = 0` nếu nhân viên `i` không có cấp dưới
+- Đảm bảo mọi nhân viên đều có thể nhận được tin
 
 ### Cách nghĩ
 
@@ -8825,6 +9845,19 @@ n = 1, edges = [], t = 1, target = 1
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Giây đầu, ếch ở đỉnh 1 chọn đều một trong ba đỉnh 2, 3, 7, nên sang đỉnh 2 với xác suất `1/3`. Giây thứ hai, từ đỉnh 2 nó chọn đều giữa 4 và 6. Xác suất đứng ở đỉnh 4 là `1/3 * 1/2 = 1/6`, khoảng 0.1667.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 100`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `1 ≤ a_i, b_i ≤ n`
+- `1 ≤ t ≤ 50`
+- `1 ≤ target ≤ n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng phân phối xác suất theo từng giây, mỗi trạng thái gồm vị trí và tập đỉnh đã thăm. Tập đã thăm làm số trạng thái bùng nổ, rất nặng nề.
@@ -8930,6 +9963,17 @@ grid = [[1, 2, 1], [1, 2, 1]]
 grid = [[1, 1, 2]]
 → false
 ```
+
+### Giải thích ví dụ
+
+Từ ô `(0, 0)` đi xuống `(1, 0)`, rẽ phải sang `(1, 1)`, rẽ lên `(0, 1)`, rẽ phải sang `(0, 2)`, rồi xuống `(1, 2)` là ô đích. Ở mỗi bước, hai đoạn đường đều mở về phía nhau nên đi thông được.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 300`
+- `1 ≤ grid[i][j] ≤ 6`
 
 ### Cách nghĩ
 
@@ -9048,6 +10092,18 @@ hasApple = [false, false, false, false, false, false, false]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Táo ở các đỉnh 2, 4, 5. Lộ trình `0 → 1 → 4 → 1 → 5 → 1 → 0 → 2 → 0` thu đủ táo, đi qua bốn cạnh, mỗi cạnh hai lượt, nên mất 8 giây. Không cần ghé đỉnh 3 và 6.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i < b_i ≤ n - 1`
+- `hasApple.length = n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đường đi, thử thứ tự thăm các quả táo: số thứ tự bùng nổ, và cũng không cần thiết.
@@ -9151,6 +10207,23 @@ queries = [[1, 0], [1, 2]]
 → [true, true]
 ```
 
+### Giải thích ví dụ
+
+Cặp `[1, 0]` nghĩa là phải học khóa 1 trước khóa 0. Truy vấn `[0, 1]` hỏi chiều ngược lại nên là `false`, còn `[1, 0]` đúng chiều nên là `true`.
+
+### Giới hạn
+
+- `2 ≤ numCourses ≤ 100`
+- `0 ≤ prerequisites.length ≤ (numCourses * (numCourses - 1) / 2)`
+- `prerequisites[i].length = 2`
+- `0 ≤ a_i, b_i ≤ numCourses - 1`
+- `a_i ≠ b_i`
+- Các cặp `[a_i, b_i]` đôi một khác nhau
+- Đồ thị điều kiện tiên quyết không có chu trình
+- `1 ≤ queries.length ≤ 10⁴`
+- `0 ≤ u_i, v_i ≤ numCourses - 1`
+- `u_i ≠ v_i`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, chạy BFS/DFS từ `u` xem có tới được `v` không. Mỗi truy vấn O(n + E); với tới 10⁴ truy vấn và đồ thị dày (E tới khoảng 5 000) thì vẫn chạy được nhưng lặp lại rất nhiều công việc giống nhau.
@@ -9249,6 +10322,18 @@ n = 3, connections = [[1, 0], [2, 0]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ba con đường `0 → 1`, `1 → 3`, `4 → 5` đang dẫn ra xa thành phố 0 nên phải đảo chiều. Hai con đường `2 → 3` và `4 → 0` đã đúng hướng, sau khi đảo thì thành phố nào cũng về được 0.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 5·10⁴`
+- `connections.length = n - 1`
+- `connections[i].length = 2`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `a_i ≠ b_i`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử đảo từng tập con đường rồi kiểm tra; số tập là 2^(n-1), bất khả thi. Hoặc với mỗi thành phố tìm đường về 0 rồi đếm cạnh sai, O(n²) và dễ đếm trùng.
@@ -9344,6 +10429,19 @@ n = 4, edges = [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 3, 1]]
 n = 2, edges = [[0, 1, 5]]
 → [[0], []]
 ```
+
+### Giải thích ví dụ
+
+Mọi MST đều cần hai cạnh nặng 1 là cạnh 0 và cạnh 1. Để nối thêm đỉnh 3, chọn cạnh 2 hoặc cạnh 3 (cùng nặng 2); để nối đỉnh 4, chọn cạnh 4 hoặc cạnh 5 (cùng nặng 3). Bốn cạnh này là bán thiết yếu, còn cạnh 6 nặng 6 không bao giờ được dùng.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 100`
+- `1 ≤ edges.length ≤ min(200, n * (n - 1) / 2)`
+- `edges[i].length = 3`
+- `0 ≤ a_i < b_i < n`
+- `1 ≤ weight_i ≤ 1000`
+- Các cặp `(a_i, b_i)` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -9457,6 +10555,21 @@ end_node = 2
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Đi thẳng từ 0 tới 2 có xác suất 0.2. Đi vòng qua đỉnh 1 có xác suất `0.5 * 0.5 = 0.25`, cao hơn, nên đáp án là 0.25.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁴`
+- `0 ≤ start_node, end_node < n`
+- `start_node ≠ end_node`
+- `0 ≤ a, b < n`
+- `a ≠ b`
+- `0 ≤ succProb.length = edges.length ≤ 2·10⁴`
+- `0 ≤ succProb[i] ≤ 1`
+- Giữa hai đỉnh bất kỳ có nhiều nhất một cạnh
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường đi đơn giữa hai đỉnh: số đường tăng theo hàm mũ.
@@ -9557,6 +10670,20 @@ n = 4, edges = [[0, 1], [1, 2], [0, 3]], labels = "bbbb"
 n = 5, edges = [[0, 1], [0, 2], [1, 3], [0, 4]], labels = "aabab"
 → [3, 2, 1, 1, 1]
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 0 mang chữ `a`, trong cả cây còn có đỉnh 2 cũng mang `a`, nên được 2. Đỉnh 1 mang `b` nhưng hai con của nó mang `d` và `c`, nên chỉ được 1. Các đỉnh khác cũng không có đỉnh nào bên dưới trùng chữ với mình.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `labels.length = n`
+- `labels` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -9676,6 +10803,17 @@ grid = [["a", "b", "b"], ["b", "z", "b"], ["b", "b", "a"]]
 → false
 ```
 
+### Giải thích ví dụ
+
+Các chữ `a` nằm trọn trên viền của lưới `4 x 4`. Đi một vòng quanh viền là qua 12 ô cùng chữ rồi về đúng ô xuất phát mà không lần nào quay ngược lại, nên có chu trình.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 500`
+- `grid` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Đổi góc nhìn sang đồ thị:** mỗi ô là một đỉnh, nối hai ô kề cạnh nếu chúng cùng chữ. Câu hỏi trở thành: **đồ thị vô hướng này có chu trình không?**
@@ -9775,6 +10913,17 @@ grid = [[1, 1]]
 grid = [[0, 0], [0, 0]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đảo là một khối vuông 2 x 2. Bỏ một ô bất kỳ thì ba ô còn lại vẫn dính liền thành một đảo, nên một ngày không đủ. Bỏ hai ô chéo nhau, chẳng hạn `(0, 1)` và `(1, 2)`, thì còn lại hai ô chỉ chạm nhau ở góc, tức hai đảo riêng, nên cần 2 ngày.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 30`
+- `grid[i][j]` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -9884,6 +11033,19 @@ n = 4, edges = [[3, 2, 3], [1, 1, 2], [2, 3, 4]]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Hai cạnh loại 3 là `1-2` và `2-3` giúp cả hai người đi lại giữa các đỉnh 1, 2, 3. Muốn tới đỉnh 4, Alice cần cạnh `2-4` và Bob cần cạnh `3-4`. Hai cạnh còn lại của Alice là `1-3` và `1-2` đều thừa, nên xóa được 2 cạnh.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ edges.length ≤ min(10⁵, 3 * n * (n - 1) / 2)`
+- `edges[i].length = 3`
+- `1 ≤ type_i ≤ 3`
+- `1 ≤ u_i < v_i ≤ n`
+- Các bộ ba `(type_i, u_i, v_i)` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Đảo câu hỏi:** "xóa nhiều nhất" tương đương "giữ lại ít nhất". Mỗi người cần một **cây khung** trên các cạnh mình được dùng, tức đúng `n - 1` cạnh có ích. Cạnh nào không giúp nối thêm hai thành phần thì xóa được.
@@ -9991,6 +11153,16 @@ points = [[0, 0]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Một cách nối đạt 20: `(0,0)-(2,2)` tốn 4, `(2,2)-(5,2)` tốn 3, `(5,2)-(7,0)` tốn 4 và `(2,2)-(3,10)` tốn 9. Khi đó cả năm điểm thông nhau với tổng `4 + 3 + 4 + 9 = 20`.
+
+### Giới hạn
+
+- `1 ≤ points.length ≤ 1000`
+- `-10⁶ ≤ x_i, y_i ≤ 10⁶`
+- Các cặp `(x_i, y_i)` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Nhận dạng:** "nối tất cả, tổng chi phí nhỏ nhất" là bài **cây khung nhỏ nhất (MST)**. Kết quả tối ưu không bao giờ có chu trình (bỏ cạnh đắt nhất trên chu trình vẫn liên thông và rẻ hơn), nên đó là một cây `n - 1` cạnh.
@@ -10092,6 +11264,17 @@ targetGrid = [[1, 1, 1, 1], [1, 1, 3, 3], [1, 1, 3, 4], [5, 5, 1, 4]]
 targetGrid = [[1, 2, 1], [2, 1, 2], [1, 2, 1]]
 → false
 ```
+
+### Giải thích ví dụ
+
+In trước một hình chữ nhật màu 1 phủ kín lưới 4 x 4, rồi in đè một hình vuông 2 x 2 màu 2 vào chính giữa. Mỗi màu dùng đúng một lần và ra đúng bức tranh, nên đáp án là `true`.
+
+### Giới hạn
+
+- `m = targetGrid.length`
+- `n = targetGrid[i].length`
+- `1 ≤ m, n ≤ 60`
+- `1 ≤ targetGrid[row][col] ≤ 60`
 
 ### Cách nghĩ
 
@@ -10204,6 +11387,19 @@ n = 8, roads = [[0, 1], [1, 2], [2, 3], [2, 4], [5, 6], [5, 7]]
 → 5
 ```
 
+### Giải thích ví dụ
+
+Xét cặp thành phố 0 và 1. Thành phố 0 có hai đường `0-1`, `0-3`; thành phố 1 có ba đường `0-1`, `1-2`, `1-3`. Đường `0-1` chung chỉ tính một lần nên hạng là `2 + 3 - 1 = 4`, tức chạm vào mọi con đường đang có.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 100`
+- `0 ≤ roads.length ≤ n * (n - 1) / 2`
+- `roads[i].length = 2`
+- `0 ≤ a_i, b_i ≤ n-1`
+- `a_i ≠ b_i`
+- Giữa hai thành phố bất kỳ có nhiều nhất một con đường nối trực tiếp
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cặp `(i, j)`, duyệt toàn bộ danh sách đường để đếm: O(n² · m), với m có thể tới khoảng n²/2 thì quá chậm.
@@ -10297,6 +11493,18 @@ n = 2, edges = [[1, 2]]
 n = 3, edges = [[1, 2], [2, 3]]
 → [2, 1]
 ```
+
+### Giải thích ví dụ
+
+Thành phố 2 nối với cả 1, 3 và 4. Đường kính 1 có ba tập `{1,2}`, `{2,3}`, `{2,4}`. Đường kính 2 có bốn tập `{1,2,3}`, `{1,2,4}`, `{2,3,4}`, `{1,2,3,4}`. Không có hai thành phố nào cách nhau 3, nên kết quả là `[3, 4, 0]`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 15`
+- `edges.length = n-1`
+- `edges[i].length = 2`
+- `1 ≤ u_i, v_i ≤ n`
+- Các cặp `(u_i, v_i)` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -10406,6 +11614,19 @@ queries = [[4, 5], [4, 5], [3, 2], [2, 3], [3, 4]]
 → [false, false, false, false, false]
 ```
 
+### Giải thích ví dụ
+
+Với ngưỡng 2, chỉ tính ước chung từ 3 trở lên. Cặp 3 và 6 có ước chung 3 nên nối thẳng với nhau. Các số 1, 2, 4, 5 không chia sẻ ước nào lớn hơn 2 với thành phố khác nên đứng riêng, vì vậy hai truy vấn đầu là `false`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁴`
+- `0 ≤ threshold ≤ n`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i].length = 2`
+- `1 ≤ a_i, b_i ≤ n`
+- `a_i ≠ b_i`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp `(x, y)`, tính `gcd`, nếu lớn hơn ngưỡng thì nối. Có khoảng n²/2 = 5 × 10⁷ cặp với n = 10⁴, mỗi cặp một lần tính gcd: quá chậm, và số cạnh cũng quá nhiều để lưu.
@@ -10508,6 +11729,17 @@ heights = [[1, 2, 1, 1, 1],
            [1, 1, 1, 2, 1]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đi `1 → 3 → 5 → 3 → 5` (xuống hai ô rồi sang phải hai ô), mỗi bước đều chênh 2 nên công sức là 2. Không thể thấp hơn, vì hai ô kề ô đích có độ cao 3 và 2, tức bước cuối luôn chênh ít nhất 2.
+
+### Giới hạn
+
+- `rows = heights.length`
+- `columns = heights[i].length`
+- `1 ≤ rows, columns ≤ 100`
+- `1 ≤ heights[i][j] ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -10612,6 +11844,17 @@ matrix = [[20, -21, 14], [-19, 4, 19], [22, -47, 24], [-19, 4, 19]]
 → [[4, 2, 3], [1, 3, 4], [5, 1, 6], [1, 3, 4]]
 ```
 
+### Giải thích ví dụ
+
+Số 1 nhỏ nhất cả hàng lẫn cột của nó nên có hạng 1. Số 2 lớn hơn 1 cùng hàng, số 3 lớn hơn 1 cùng cột, và cả hai đều nhận hạng 2 vì chúng không chung hàng hay cột nên không cần phân biệt. Số 4 lớn hơn cả 2 và 3 nên có hạng 3.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 500`
+- `-10⁹ ≤ matrix[row][col] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Trường hợp một chiều** ([1331. Rank Transform of an Array](01-mang-va-bang-bam.md#p1331)) rất dễ: sắp xếp, giá trị khác nhau tăng dần thì hạng tăng 1. Nhưng ở ma trận, ràng buộc chỉ áp dụng **trong từng hàng và từng cột**, nên hai giá trị khác hàng khác cột có thể cùng hạng.
@@ -10714,6 +11957,18 @@ forbidden = [8, 3, 16, 6, 12, 20], a = 15, b = 13, x = 11
 forbidden = [1, 6, 2, 14, 5, 17, 4], a = 16, b = 9, x = 7
 → 2
 ```
+
+### Giải thích ví dụ
+
+Con bọ nhảy tới ba lần, mỗi lần 3 đơn vị: `0 → 3 → 6 → 9`. Các vị trí 3, 6, 9 đều không bị cấm nên về tới nhà sau 3 bước.
+
+### Giới hạn
+
+- `1 ≤ forbidden.length ≤ 1000`
+- `1 ≤ a, b, forbidden[i] ≤ 2000`
+- `0 ≤ x ≤ 2000`
+- Các phần tử trong `forbidden` đôi một khác nhau
+- Vị trí `x` không bị cấm
 
 ### Cách nghĩ
 
@@ -10818,6 +12073,22 @@ n = 2, edgeList = [[0, 1, 5]], queries = [[0, 1, 5], [1, 0, 6]]
 → [false, true]
 ```
 
+### Giải thích ví dụ
+
+Giữa 0 và 1 có hai cạnh dài 2 và 16, không cạnh nào nhỏ hơn hẳn 2, nên truy vấn đầu là `false`. Ở truy vấn thứ hai với giới hạn 5, đi `0 → 1 → 2` qua hai cạnh dài 2 và 4, đều nhỏ hơn 5, nên là `true`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ edgeList.length, queries.length ≤ 10⁵`
+- `edgeList[i].length = 3`
+- `queries[j].length = 3`
+- `0 ≤ u_i, v_i, p_j, q_j ≤ n - 1`
+- `u_i ≠ v_i`
+- `p_j ≠ q_j`
+- `1 ≤ dis_i, limit_j ≤ 10⁹`
+- Giữa hai đỉnh có thể có nhiều cạnh
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, chỉ giữ các cạnh ngắn hơn `limit` rồi BFS/DFS từ `p`. Mỗi truy vấn O(n + E), với 10^5 truy vấn và 10^5 cạnh là 10^10: quá chậm.
@@ -10918,6 +12189,16 @@ pairs = [[1, 2], [2, 3], [1, 3]]
 pairs = [[1, 2], [2, 3], [2, 4], [1, 5]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Gốc phải là tổ tiên của mọi nút khác, mà chỉ nút 2 ghép cặp với cả 1 và 3, nên 2 là gốc. Cặp `[1, 3]` không có trong danh sách nên 1 và 3 không phải tổ tiên của nhau, tức cả hai đều là con của 2. Chỉ có đúng một cây.
+
+### Giới hạn
+
+- `1 ≤ pairs.length ≤ 10⁵`
+- `1 ≤ x_i < y_i ≤ 500`
+- Các phần tử trong `pairs` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -11029,6 +12310,20 @@ allowedSwaps = [[0, 4], [4, 2], [1, 3], [1, 4]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đổi chỗ chỉ số 0 với 1 và chỉ số 2 với 3, `source` thành `[2, 1, 4, 3]`. So với `target = [2, 1, 4, 5]` chỉ còn lệch ở vị trí cuối. Vị trí này không sửa được vì `source` không có số 5, nên đáp án là 1.
+
+### Giới hạn
+
+- `n = source.length = target.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ source[i], target[i] ≤ 10⁵`
+- `0 ≤ allowedSwaps.length ≤ 10⁵`
+- `allowedSwaps[i].length = 2`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `a_i ≠ b_i`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng các phép đổi chỗ để tìm cách sắp xếp tốt nhất. Không gian trạng thái là mọi hoán vị, quá lớn.
@@ -11128,6 +12423,19 @@ grid = ["M.C...F"], catJump = 1, mouseJump = 4
 grid = ["M.C...F"], catJump = 1, mouseJump = 3
 → false
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chuột ở cột 0 nhảy 4 ô qua đầu mèo tới cột 4. Mèo ở cột 2 chỉ đi được một ô tới cột 3, chưa bắt được chuột, rồi chuột nhảy 2 ô tới thức ăn ở cột 6 và thắng. Ở ví dụ thứ ba chuột chỉ nhảy được 3 ô, nếu tới cột 3 thì nằm ngay cạnh mèo và bị bắt.
+
+### Giới hạn
+
+- `rows = grid.length`
+- `cols = grid[i].length`
+- `1 ≤ rows, cols ≤ 8`
+- `grid[i][j]` chỉ gồm các ký tự `'C'`, `'M'`, `'F'`, `'.'` và `'#'`
+- Mỗi ký tự `'C'`, `'M'` và `'F'` chỉ xuất hiện một lần trong `grid`
+- `1 ≤ catJump, mouseJump ≤ 8`
 
 ### Cách nghĩ
 
@@ -11241,6 +12549,22 @@ n = 2, languages = [[1], [1]], friendships = [[1, 2]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Người 3 biết cả hai ngôn ngữ nên nói chuyện được với cả người 1 và người 2. Chỉ cặp 1 và 2 chưa có ngôn ngữ chung; dạy ngôn ngữ 2 cho người 1 là đủ, nên chỉ cần dạy 1 người.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 500`
+- `languages.length = m`
+- `1 ≤ m ≤ 500`
+- `1 ≤ languages[i].length ≤ n`
+- `1 ≤ languages[i][j] ≤ n`
+- `1 ≤ u_i < v_i ≤ languages.length`
+- `1 ≤ friendships.length ≤ 500`
+- Các cặp `(u_i, v_i)` đôi một khác nhau
+- `languages[i]` chỉ gồm các giá trị khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử từng ngôn ngữ `L`, rồi với mỗi cặp bạn chưa nói chuyện được thì dạy `L` cho ai chưa biết. Thực ra đây đã gần đúng lời giải, chỉ cần làm rõ "ai phải học".
@@ -11338,6 +12662,19 @@ edges = [[1, 3], [4, 1], [4, 3], [2, 5], [5, 6], [6, 7], [7, 5], [2, 6]]
 n = 3, edges = [[1, 2], [2, 3], [3, 1]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Bộ ba duy nhất là các đỉnh 1, 2, 3. Có ba cạnh đi từ bộ ba này ra ngoài: `4-1`, `5-2` và `3-6`, nên bậc của nó là 3.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 400`
+- `edges[i].length = 2`
+- `1 ≤ edges.length ≤ n * (n-1) / 2`
+- `1 ≤ u_i, v_i ≤ n`
+- `u_i ≠ v_i`
+- Không có cạnh lặp lại
 
 ### Cách nghĩ
 
@@ -11438,6 +12775,18 @@ isWater = [[1]]
 → [[0]]
 ```
 
+### Giải thích ví dụ
+
+Ô nước `(0, 1)` cao 0. Hai ô kề nó là `(0, 0)` và `(1, 1)` chỉ được cao tối đa 1. Ô `(1, 0)` kề hai ô cao 1 đó nên cao tối đa 2, và lưới kết quả đạt đúng các mức này.
+
+### Giới hạn
+
+- `m = isWater.length`
+- `n = isWater[i].length`
+- `1 ≤ m, n ≤ 1000`
+- `isWater[i][j]` là `0` hoặc `1`
+- Có ít nhất một ô nước
+
 ### Cách nghĩ
 
 - **Hiểu ràng buộc trước khi tìm thuật toán:** đi từ một ô nước, mỗi bước sang ô kề chỉ tăng được tối đa 1. Vậy một ô đất **không thể** cao hơn khoảng cách (số bước) từ nó tới ô nước gần nhất.
@@ -11536,9 +12885,24 @@ edges = [[1, 5], [1, 5], [3, 4], [2, 5], [1, 3], [5, 1], [2, 3], [2, 5]]
 queries = [1, 2, 3, 4, 5]
 → [10, 10, 9, 8, 6]
 
-n = 2, edges = [[1, 2]], queries = [0, 1]
-→ [1, 0]
+n = 6
+edges = [[1, 2], [3, 4], [1, 3], [5, 6], [2, 3], [6, 1], [4, 5], [1, 2]]
+queries = [0, 1, 2, 3, 4, 5, 6]
+→ [15, 15, 15, 13, 11, 3, 0]
 ```
+
+### Giải thích ví dụ
+
+Số cạnh chạm vào từng cặp là: `(1,2)` có 5, `(1,3)` có 4, `(1,4)` có 4, `(2,3)` có 5, `(2,4)` có 4, `(3,4)` có 3. Cả 6 cặp đều lớn hơn 2, còn lớn hơn 3 thì trừ cặp `(3,4)`, còn 5 cặp.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 2·10⁴`
+- `1 ≤ edges.length ≤ 10⁵`
+- `1 ≤ u_i, v_i ≤ n`
+- `u_i ≠ v_i`
+- `1 ≤ queries.length ≤ 20`
+- `0 ≤ queries[j] < edges.length`
 
 ### Cách nghĩ
 
@@ -11645,6 +13009,21 @@ n = 2, edges = [[1, 2, 5]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Khoảng cách tới đỉnh 5 của các đỉnh 1, 2, 3, 4 lần lượt là 4, 2, 1, 6. Các đường có khoảng cách giảm dần là `1 → 2 → 5`, `1 → 3 → 5` và `1 → 2 → 3 → 5`. Không thể đi qua đỉnh 4 vì khoảng cách tăng từ 4 lên 6.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2·10⁴`
+- `n - 1 ≤ edges.length ≤ 4·10⁴`
+- `edges[i].length = 3`
+- `1 ≤ u_i, v_i ≤ n`
+- `u_i ≠ v_i`
+- `1 ≤ weight_i ≤ 10⁵`
+- Giữa hai đỉnh bất kỳ có nhiều nhất một cạnh
+- Giữa hai đỉnh bất kỳ có ít nhất một đường đi
+
 ### Cách nghĩ
 
 - **Bài này là hai bài ghép lại.** Nhận ra điều đó là đã giải được một nửa.
@@ -11747,6 +13126,19 @@ colors = "a", edges = [[0, 0]]
 colors = "abc", edges = []
 → 1
 ```
+
+### Giải thích ví dụ
+
+Đường đi `0 → 2 → 3 → 4` qua các màu `a, a, c, a`, trong đó màu `a` xuất hiện 3 lần nên giá trị là 3. Cả đồ thị chỉ có ba đỉnh màu `a`, vì vậy không đường nào cho giá trị cao hơn.
+
+### Giới hạn
+
+- `n = colors.length`
+- `m = edges.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ m ≤ 10⁵`
+- `colors` chỉ gồm chữ cái tiếng Anh viết thường
+- `0 ≤ a_j, b_j < n`
 
 ### Cách nghĩ
 
@@ -11870,6 +13262,17 @@ grid1 = [[1]], grid2 = [[1]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+`grid2` có 5 đảo. Đảo lớn ở hai hàng đầu, đảo một ô `(3, 0)` và đảo một ô `(4, 1)` đều nằm trọn trên đất của `grid1`, nên được tính. Đảo `(2, 1)` rơi vào nước ở `grid1`, còn đảo gồm `(3, 2)`, `(3, 3)`, `(4, 3)` có ô `(3, 2)` là nước ở `grid1`, nên bị loại. Kết quả là 3.
+
+### Giới hạn
+
+- `m = grid1.length = grid2.length`
+- `n = grid1[i].length = grid2[i].length`
+- `1 ≤ m, n ≤ 500`
+- `grid1[i][j]` và `grid2[i][j]` là `0` hoặc `1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tìm từng đảo trong lưới 1 và từng đảo trong lưới 2, rồi so sánh tập ô xem đảo nào chứa đảo nào. Tốn bộ nhớ và rắc rối.
@@ -11976,6 +13379,21 @@ maze = [[".", "+"]], entrance = [0, 0]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Từ lối vào `[1, 2]`, bước lên một ô là tới `[0, 2]`, một ô trống nằm ở hàng trên cùng của lưới, tức là lối ra. Vì lối vào không tính là lối ra nên ít nhất phải đi 1 bước.
+
+### Giới hạn
+
+- `maze.length = m`
+- `maze[i].length = n`
+- `1 ≤ m, n ≤ 100`
+- `maze[i][j]` là `'.'` hoặc `'+'`
+- `entrance.length = 2`
+- `0 ≤ entrance_row < m`
+- `0 ≤ entrance_col < n`
+- `entrance` luôn là một ô trống
+
 ### Cách nghĩ
 
 - **Ngây thơ:** DFS thử mọi đường đi rồi lấy đường ngắn nhất: số đường đi có thể bùng nổ theo cấp số mũ, và DFS không cho ra khoảng cách ngắn nhất một cách tự nhiên.
@@ -12075,6 +13493,19 @@ col = 3
 cells = [[1, 2], [2, 1], [3, 3], [2, 2], [1, 1], [1, 3], [2, 3], [3, 2], [3, 1]]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Hai ngày đầu làm ngập cả cột 1, nhưng cột 2 còn nguyên nên vẫn đi thẳng từ `(1, 2)` xuống `(2, 2)`. Ngày thứ 3 ô `(1, 2)` ngập, hàng trên cùng không còn đất, không đi được nữa. Ngày cuối cùng còn đi được là ngày 2.
+
+### Giới hạn
+
+- `2 ≤ row, col ≤ 2·10⁴`
+- `4 ≤ row * col ≤ 2·10⁴`
+- `cells.length = row * col`
+- `1 ≤ r_i ≤ row`
+- `1 ≤ c_i ≤ col`
+- Các giá trị trong `cells` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -12177,6 +13608,21 @@ destination = 5
 n = 1, edges = [], source = 0, destination = 0
 → true
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 0 và đỉnh 2 được nối trực tiếp bởi cạnh `[2, 0]`, ngoài ra còn đường vòng `0 → 1 → 2`, nên trả về `true`. Ở ví dụ thứ hai, đỉnh 0 chỉ liên thông với 1 và 2, còn đỉnh 5 nằm trong nhóm 3, 4, 5, nên kết quả là `false`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2·10⁵`
+- `0 ≤ edges.length ≤ 2·10⁵`
+- `edges[i].length = 2`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `u_i ≠ v_i`
+- `0 ≤ source, destination ≤ n - 1`
+- Không có cạnh lặp lại
+- Không có cạnh nối một đỉnh với chính nó
 
 ### Cách nghĩ
 
@@ -12283,6 +13729,21 @@ n = 1, roads = []
 → 1
 ```
 
+### Giải thích ví dụ
+
+Thời gian nhỏ nhất từ 0 tới 6 là 7, và có 4 lộ trình đạt được: `0 → 6` (7), `0 → 4 → 6` (`5 + 2`), `0 → 1 → 2 → 5 → 6` (`2 + 3 + 1 + 1`) và `0 → 1 → 3 → 5 → 6` (`2 + 3 + 1 + 1`). Lộ trình `0 → 1 → 3 → 6` mất 8 nên không được tính.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 200`
+- `n - 1 ≤ roads.length ≤ n * (n - 1) / 2`
+- `roads[i].length = 3`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `1 ≤ time_i ≤ 10⁹`
+- `u_i ≠ v_i`
+- Giữa hai giao lộ bất kỳ có nhiều nhất một con đường
+- Từ giao lộ bất kỳ đều đi được tới mọi giao lộ khác
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường đi đơn từ `0` tới `n − 1`, tính độ dài, đếm những đường ngắn nhất. Số đường đi đơn tăng theo cấp số mũ nên không khả thi.
@@ -12385,6 +13846,18 @@ land = [[0]]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Ô `(0, 0)` đứng riêng thành một hình chữ nhật 1 × 1, nên góc đầu và góc cuối trùng nhau: `[0, 0, 0, 0]`. Bốn ô còn lại tạo thành hình vuông từ `(1, 1)` tới `(2, 2)`. Hai hình chỉ chạm nhau ở góc nên là hai nhóm riêng.
+
+### Giới hạn
+
+- `m = land.length`
+- `n = land[i].length`
+- `1 ≤ m, n ≤ 300`
+- `land` chỉ gồm các số `0` và `1`
+- Các nhóm đất trồng đều có dạng hình chữ nhật
 
 ### Cách nghĩ
 
@@ -12489,6 +13962,23 @@ edges = [[0, 1], [0, 2], [1, 2]], patience = [0, 10, 10]
 edges = [[0, 1]], patience = [0, 1]
 → 4
 ```
+
+### Giải thích ví dụ
+
+Máy 1 cách máy chính 1 cạnh, nhận phản hồi ở giây 2 và không phải gửi lại. Máy 2 cách 2 cạnh, mỗi tin đi và về mất 4 giây, trong lúc chờ nó gửi lại ở giây 1, 2 và 3. Phản hồi cho tin gửi ở giây 3 về tới nơi lúc giây 7, nên mạng yên lặng từ giây 8.
+
+### Giới hạn
+
+- `n = patience.length`
+- `2 ≤ n ≤ 10⁵`
+- `patience[0] = 0`
+- `1 ≤ patience[i] ≤ 10⁵` với `1 ≤ i < n`
+- `1 ≤ edges.length ≤ min(10⁵, n * (n - 1) / 2)`
+- `edges[i].length = 2`
+- `0 ≤ u_i, v_i < n`
+- `u_i ≠ v_i`
+- Không có cạnh lặp lại
+- Mỗi máy chủ đều đến được mọi máy chủ khác, trực tiếp hoặc gián tiếp
 
 ### Cách nghĩ
 
@@ -12595,6 +14085,21 @@ n = 2, edges = [[1, 2]], time = 3, change = 2
 n = 3, edges = [[1, 2], [2, 3], [1, 3]], time = 1, change = 1
 → 3
 ```
+
+### Giải thích ví dụ
+
+Đường nhanh nhất `1 → 4 → 5` mất 6 phút. Đường kế tiếp là `1 → 3 → 4 → 5`: đến đỉnh 3 lúc 3, đến đỉnh 4 lúc 6 thì gặp đèn đỏ (từ phút 5 đến phút 10), chờ tới 10 rồi đi tiếp 3 phút, đến nơi lúc 13.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁴`
+- `n - 1 ≤ edges.length ≤ min(2·10⁴, n * (n - 1) / 2)`
+- `edges[i].length = 2`
+- `1 ≤ u_i, v_i ≤ n`
+- `u_i ≠ v_i`
+- Không có cạnh lặp lại
+- Từ mỗi đỉnh đều đến được mọi đỉnh khác, trực tiếp hoặc gián tiếp
+- `1 ≤ time, change ≤ 10³`
 
 ### Cách nghĩ
 
@@ -12705,6 +14210,18 @@ parents = [-1, 0]
 → 2
 ```
 
+### Giải thích ví dụ
+
+Gốc 0 có con là 2 và 4, nút 2 có con là 1 và 3. Xóa một trong ba lá 1, 3, 4 thì còn một mảnh 4 nút, điểm 4. Xóa nút 0 được `3 * 1 = 3`, xóa nút 2 được `1 * 1 * 2 = 2`. Điểm cao nhất là 4, có 3 nút đạt.
+
+### Giới hạn
+
+- `n = parents.length`
+- `2 ≤ n ≤ 10⁵`
+- `parents[0] = -1`
+- `0 ≤ parents[i] ≤ n - 1` với `i ≠ 0`
+- `parents` tạo thành một cây nhị phân hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, xóa nó rồi duyệt đồ thị để đếm kích thước từng mảnh. Mỗi nút tốn O(n), tổng O(n²): quá chậm với n = 10^5.
@@ -12808,6 +14325,22 @@ n = 1, relations = [], time = [7]
 → 7
 ```
 
+### Giải thích ví dụ
+
+Học song song khóa 1 (3 tháng) và khóa 2 (2 tháng), đến hết tháng thứ 3 thì cả hai cùng xong. Lúc đó mới bắt đầu được khóa 3 kéo dài 5 tháng, tổng cộng `3 + 5 = 8` tháng.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 5·10⁴`
+- `0 ≤ relations.length ≤ min(n * (n - 1) / 2, 5·10⁴)`
+- `relations[j].length = 2`
+- `1 ≤ prevCourse_j, nextCourse_j ≤ n`
+- `prevCourse_j ≠ nextCourse_j`
+- Các cặp `[prevCourse_j, nextCourse_j]` đôi một khác nhau
+- `time.length = n`
+- `1 ≤ time[i] ≤ 10⁴`
+- Đồ thị đã cho là đồ thị có hướng không có chu trình
+
 ### Cách nghĩ
 
 - **Song song không giới hạn đổi hẳn bản chất bài toán:** không cần lên lịch hay chọn khóa nào học trước; mỗi khóa cứ bắt đầu **ngay khi** khóa tiên quyết cuối cùng của nó xong. Trì hoãn chẳng bao giờ có lợi.
@@ -12907,6 +14440,18 @@ nums = [3, 5, 7], start = 0, goal = -4
 nums = [2, 8, 16], start = 0, goal = 1
 → -1
 ```
+
+### Giải thích ví dụ
+
+Từ 2 cộng 12 được 14, rồi trừ 2 được 12, tốn 2 thao tác. Chỉ một thao tác thì từ 2 không ra được 12: các kết quả là 4, 0, 6, -2, 14, -10 khi cộng trừ và 0, 6, 14 khi XOR.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1000`
+- `-10⁹ ≤ nums[i], goal ≤ 10⁹`
+- `0 ≤ start ≤ 1000`
+- `start ≠ goal`
+- Các số nguyên trong `nums` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -13008,6 +14553,22 @@ restrictions = [[0, 1], [1, 2], [2, 3]]
 requests = [[0, 4], [1, 2], [3, 1], [3, 4]]
 → [true, false, true, false]
 ```
+
+### Giải thích ví dụ
+
+Lời mời `[0, 2]` được chấp nhận vì không vi phạm gì, 0 và 2 vào chung nhóm. Lời mời `[2, 1]` nếu chấp nhận sẽ đưa 1 vào cùng nhóm với 0, mà cặp `[0, 1]` bị cấm, nên bị từ chối.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 1000`
+- `0 ≤ restrictions.length ≤ 1000`
+- `restrictions[i].length = 2`
+- `0 ≤ x_i, y_i ≤ n - 1`
+- `x_i ≠ y_i`
+- `1 ≤ requests.length ≤ 1000`
+- `requests[j].length = 2`
+- `0 ≤ u_j, v_j ≤ n - 1`
+- `u_j ≠ v_j`
 
 ### Cách nghĩ
 
@@ -13113,6 +14674,20 @@ n = 5, meetings = [[3, 4, 2], [1, 2, 1], [2, 3, 1]], firstPerson = 1
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Ở thời điểm 0, người 0 và người 1 biết bí mật. Người 1 kể cho người 2 ở thời điểm 5, người 2 kể cho người 3 ở thời điểm 8, rồi người 1 kể cho người 5 ở thời điểm 10. Người 4 không gặp ai nên không biết.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ meetings.length ≤ 10⁵`
+- `meetings[i].length = 3`
+- `0 ≤ x_i, y_i ≤ n - 1`
+- `x_i ≠ y_i`
+- `1 ≤ time_i ≤ 10⁵`
+- `1 ≤ firstPerson ≤ n - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** coi mọi cuộc gặp là cạnh của một đồ thị rồi tìm thành phần liên thông chứa người 0. Sai, vì **thời gian có chiều**: nếu A gặp B lúc 5 rồi B mới biết bí mật lúc 8, thì A không biết được.
@@ -13213,6 +14788,19 @@ pairs = [[1, 2], [1, 3], [2, 1]]
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Trong hàng `[11, 9], [9, 4], [4, 5], [5, 1]`, cuối của mỗi cặp khớp với đầu của cặp sau: `9` nối `9`, `4` nối `4`, `5` nối `5`. Cả bốn cặp đều được dùng.
+
+### Giới hạn
+
+- `1 ≤ pairs.length ≤ 10⁵`
+- `pairs[i].length = 2`
+- `0 ≤ start_i, end_i ≤ 10⁹`
+- `start_i ≠ end_i`
+- Không có hai cặp nào giống hệt nhau
+- Luôn tồn tại một cách sắp xếp hợp lệ cho `pairs`
 
 ### Cách nghĩ
 
@@ -13316,6 +14904,16 @@ bombs = [[1, 1, 5], [10, 10, 5]]
 bombs = [[1, 2, 3], [2, 3, 1], [3, 4, 2], [4, 5, 3], [5, 6, 4]]
 → 5
 ```
+
+### Giải thích ví dụ
+
+Hai tâm bom cách nhau 4. Kích nổ quả thứ nhất (bán kính 3) thì không chạm tới quả kia, nhưng kích nổ quả thứ hai (bán kính 4) thì tâm quả thứ nhất nằm đúng trên vòng nổ, nên cả 2 quả cùng nổ.
+
+### Giới hạn
+
+- `1 ≤ bombs.length ≤ 100`
+- `bombs[i].length = 3`
+- `1 ≤ x_i, y_i, r_i ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -13423,6 +15021,20 @@ supplies = ["yeast", "flour", "meat"]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, `"bread"` nấu được ngay vì có sẵn `yeast` và `flour`. Có bánh mì cùng `meat` thì làm được `"sandwich"`, rồi có `sandwich`, `meat`, `bread` thì làm được `"burger"`. Vậy cả ba công thức đều nấu được.
+
+### Giới hạn
+
+- `n = recipes.length = ingredients.length`
+- `1 ≤ n ≤ 100`
+- `1 ≤ ingredients[i].length, supplies.length ≤ 100`
+- `1 ≤ recipes[i].length, ingredients[i][j].length, supplies[k].length ≤ 10`
+- `recipes[i], ingredients[i][j]` và `supplies[k]` chỉ gồm chữ cái tiếng Anh viết thường
+- Tất cả giá trị của `recipes` và `supplies` gộp lại đôi một khác nhau
+- Mỗi `ingredients[i]` không chứa giá trị lặp lại
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với từng công thức, đệ quy kiểm tra xem mọi nguyên liệu của nó có làm được không. Phải nhớ kết quả để khỏi tính lại, và phải cẩn thận với vòng lặp (A cần B, B cần A) kẻo đệ quy chạy mãi. Làm được, nhưng dễ sai.
@@ -13524,6 +15136,17 @@ favorite = [1, 2, 0]
 favorite = [3, 0, 1, 4, 1]
 → 4
 ```
+
+### Giải thích ví dụ
+
+Người 0, 1 và 3 đều thích người 2, còn người 2 thích người 1. Mời 0, 1, 2 ngồi bàn tròn thì người 2 ở cạnh cả 0 lẫn 1, ai cũng vừa ý. Không mời được cả bốn vì bên cạnh người 2 chỉ có hai chỗ, trong khi ba người muốn ngồi đó.
+
+### Giới hạn
+
+- `n = favorite.length`
+- `2 ≤ n ≤ 10⁵`
+- `0 ≤ favorite[i] ≤ n - 1`
+- `favorite[i] ≠ i`
 
 ### Cách nghĩ
 
@@ -13653,6 +15276,25 @@ k = 3
 → [[2, 1], [2, 0]]
 ```
 
+### Giải thích ví dụ
+
+Từ `(0, 0)`, các món đi tới được là `(0, 1)` giá 2 cách 1 bước, `(1, 1)` giá 3 cách 2 bước, `(2, 1)` giá 2 cách 3 bước và `(2, 2)` giá 5 cách 4 bước. Giá nào cũng nằm trong `[2, 5]`, nên lấy `k = 3` món gần nhất theo thứ tự đó.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 10⁵`
+- `1 ≤ m * n ≤ 10⁵`
+- `0 ≤ grid[i][j] ≤ 10⁵`
+- `pricing.length = 2`
+- `2 ≤ low ≤ high ≤ 10⁵`
+- `start.length = 2`
+- `0 ≤ row ≤ m - 1`
+- `0 ≤ col ≤ n - 1`
+- `grid[row][col] > 0`
+- `1 ≤ k ≤ m * n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS toàn bộ lưới để có khoảng cách mọi ô, gom mọi món hợp lệ thành bộ `(khoảng cách, giá, hàng, cột)`, sắp xếp rồi lấy `k` món đầu. Đúng, O(RC log RC), chấp nhận được, nhưng luôn duyệt hết lưới.
@@ -13753,6 +15395,20 @@ edges = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4],
 n = 1, edges = []
 → [[]]
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 3 nhận cạnh từ 0 và 1 nên có tổ tiên `[0, 1]`. Đỉnh 5 chỉ nhận cạnh từ 3 nên tổ tiên là 3 cùng các tổ tiên của 3: `[0, 1, 3]`. Đỉnh 6 nhận cạnh từ 3 và 4, mà 4 lại có tổ tiên 0 và 2, nên được `[0, 1, 2, 3, 4]`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 1000`
+- `0 ≤ edges.length ≤ min(2000, n * (n - 1) / 2)`
+- `edges[i].length = 2`
+- `0 ≤ from_i, to_i ≤ n - 1`
+- `from_i ≠ to_i`
+- Không có cạnh lặp lại
+- Đồ thị có hướng và không có chu trình
 
 ### Cách nghĩ
 
@@ -13860,6 +15516,20 @@ n = 3, edges = [[0, 2, 5], [1, 2, 7]], src1 = 0, src2 = 1, dest = 2
 → 12
 ```
 
+### Giải thích ví dụ
+
+Chọn hai cạnh `1 → 0` (trọng số 3) và `0 → 5` (trọng số 6). Đỉnh 0 đi thẳng tới 5, đỉnh 1 đi qua 0 rồi dùng chung cạnh `0 → 5`. Tổng trọng số là `3 + 6 = 9`.
+
+### Giới hạn
+
+- `3 ≤ n ≤ 10⁵`
+- `0 ≤ edges.length ≤ 10⁵`
+- `edges[i].length = 3`
+- `0 ≤ from_i, to_i, src1, src2, dest ≤ n - 1`
+- `from_i ≠ to_i`
+- `src1`, `src2` và `dest` đôi một khác nhau
+- `1 ≤ weight[i] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** cộng đường ngắn nhất `src1 → dest` với `src2 → dest`. Sai, vì hai đường có thể **dùng chung** cạnh, và cạnh chung chỉ được tính một lần. Đi chung một đoạn dài có thể rẻ hơn hai đường riêng.
@@ -13962,6 +15632,21 @@ scores = [1, 1, 1, 1], edges = [[0, 1], [1, 2], [2, 3]]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Đường đi `0 → 1 → 2 → 3` dùng các cạnh `[0, 1]`, `[1, 2]`, `[2, 3]` và có tổng điểm `5 + 2 + 9 + 8 = 24`. Bộ đỉnh `0, 2, 3, 4` có tổng 26, nhưng ba đỉnh 0, 3, 4 chỉ nối với đỉnh 2 mà không nối với nhau, nên không tạo thành đường đi.
+
+### Giới hạn
+
+- `n = scores.length`
+- `4 ≤ n ≤ 5·10⁴`
+- `1 ≤ scores[i] ≤ 10⁸`
+- `0 ≤ edges.length ≤ 5·10⁴`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `a_i ≠ b_i`
+- Không có cạnh lặp lại
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi bộ 4 đỉnh, hoặc từ mỗi đỉnh đi DFS độ sâu 3. Với 5 × 10^4 đỉnh và cạnh, số đường đi có thể bùng nổ (một đỉnh bậc cao tạo ra rất nhiều cặp).
@@ -14060,6 +15745,19 @@ grid = [[0, 0, 0, 0], [0, 1, 2, 0], [0, 2, 0, 0]]
 grid = [[0, 0, 0], [2, 2, 0], [1, 2, 0]]
 → 1000000000
 ```
+
+### Giải thích ví dụ
+
+Đi xuống hết cột 0 rồi sang phải theo hàng cuối là 10 bước. Lửa lan tới ô `(1, 0)` ở phút 5. Nếu chờ 3 phút, bạn tới ô đó ở phút 4, luôn đi trước lửa 1 phút và về nhà ở phút 13, trong khi lửa tới nhà ở phút 14. Nếu chờ 4 phút, bạn tới `(1, 0)` cùng lúc với lửa nên không thoát được.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `2 ≤ m, n ≤ 300`
+- `4 ≤ m * n ≤ 2·10⁴`
+- `grid[i][j]` là `0`, `1` hoặc `2`
+- `grid[0][0] = grid[m - 1][n - 1] = 0`
 
 ### Cách nghĩ
 
@@ -14174,6 +15872,19 @@ grid = [[0, 0]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đi sang phải hết hàng đầu rồi xuống theo cột cuối, đường này gặp chướng ngại ở `(0, 1)` và `(0, 2)`, phải dỡ 2. Không thể ít hơn: bước đầu tiên từ góc xuất phát luôn gặp một chướng ngại, và bước kế tiếp sang ô mới cũng vậy.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 10⁵`
+- `2 ≤ m * n ≤ 10⁵`
+- `grid[i][j]` là `0` hoặc `1`
+- `grid[0][0] = grid[m - 1][n - 1] = 0`
+
 ### Cách nghĩ
 
 - **Mô hình hoá:** "dỡ một chướng ngại rồi bước lên nó" chẳng khác gì **trả 1 đồng để vào ô đó**; vào ô trống thì miễn phí. Bài toán thành tìm **đường đi ngắn nhất** trên đồ thị lưới, trọng số cạnh là giá trị của ô đích: 0 hoặc 1.
@@ -14280,6 +15991,19 @@ n = 1, edges = []
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đồ thị tách thành ba nhóm `{0, 2, 4, 5}`, `{1, 6}` và `{3}`. Hai đỉnh khác nhóm thì không tới được nhau, nên số cặp là `4 × 2 + 4 × 1 + 2 × 1 = 14`. Ở ví dụ đầu, cả ba đỉnh chung một nhóm nên kết quả là 0.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ edges.length ≤ 2·10⁵`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- Không có cạnh lặp lại
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cặp đỉnh, chạy BFS kiểm tra đường đi: O(n² · (n + e)), không khả thi khi `n` tới 10⁵.
@@ -14382,6 +16106,21 @@ edges = [[0, 1], [1, 2], [5, 2], [4, 3], [1, 3]]
 nums = [1, 2, 3], edges = [[0, 1], [1, 2]]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Xoá cạnh `[0, 1]` và `[1, 2]`, cây tách thành `{0}`, `{2}` và `{1, 3, 4}`. XOR của ba phần lần lượt là `1`, `5` và `5 XOR 4 XOR 11 = 10`. Điểm là `10 - 1 = 9`.
+
+### Giới hạn
+
+- `n = nums.length`
+- `3 ≤ n ≤ 1000`
+- `1 ≤ nums[i] ≤ 10⁸`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -14499,6 +16238,18 @@ edges = [-1], node1 = 0, node2 = 0
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đỉnh 0 và đỉnh 1 đều có cạnh đi thẳng tới đỉnh 2, nên quãng đường dài hơn tới đỉnh 2 là 1. Đỉnh 3 cũng tới được từ cả hai nhưng mỗi bên mất 2 bước, vì vậy chọn đỉnh 2.
+
+### Giới hạn
+
+- `n = edges.length`
+- `1 ≤ n ≤ 10⁵`
+- `-1 ≤ edges[i] < n`
+- `edges[i] ≠ i`
+- `0 ≤ node1, node2 < n`
+
 ### Cách nghĩ
 
 - **Cách tổng quát:** chạy BFS từ mỗi đỉnh xuất phát để có khoảng cách tới mọi đỉnh, rồi chọn đỉnh tối ưu. Cách này đúng cho mọi đồ thị.
@@ -14594,6 +16345,17 @@ edges = [2, -1, 3, 1]
 edges = [1, 0]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Từ đỉnh 3 đi theo cạnh ta được `3 → 2 → 4 → 3`, một chu trình gồm 3 đỉnh. Đỉnh 0 và đỉnh 1 chỉ trỏ vào đỉnh 3 chứ không nằm trên chu trình nào, nên đáp án là 3.
+
+### Giới hạn
+
+- `n = edges.length`
+- `2 ≤ n ≤ 10⁵`
+- `-1 ≤ edges[i] < n`
+- `edges[i] ≠ i`
 
 ### Cách nghĩ
 
@@ -14701,6 +16463,22 @@ n = 2, edges = [[0, 1]], restricted = [1]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Từ đỉnh 0 đi được tới đỉnh 1, rồi từ đó sang 2 và 3. Hai đỉnh 4 và 5 bị cấm, còn đỉnh 6 chỉ nối với đỉnh 5 nên cũng không tới được. Vậy có 4 đỉnh: 0, 1, 2, 3.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `edges` tạo thành một cây hợp lệ
+- `1 ≤ restricted.length < n`
+- `1 ≤ restricted[i] < n`
+- Các giá trị trong `restricted` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Nhận dạng:** đây là bài **tìm các đỉnh liên thông** từ một đỉnh nguồn, chỉ khác là một số đỉnh bị "xóa" khỏi đồ thị. Không cần gì cao siêu: BFS hoặc DFS từ đỉnh 0.
@@ -14799,6 +16577,17 @@ edges = [2, 0, 0, 2]
 edges = [1, 0]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Các đỉnh 1, 2, 3, 4 cùng trỏ tới đỉnh 0 nên nó được `1 + 2 + 3 + 4 = 10` điểm. Đỉnh 7 chỉ được hai đỉnh trỏ tới nhưng nhãn lớn hơn: `5 + 6 = 11`, cao nhất. Đỉnh 5 được 7 điểm và đỉnh 1 được 0 điểm.
+
+### Giới hạn
+
+- `n = edges.length`
+- `2 ≤ n ≤ 10⁵`
+- `0 ≤ edges[i] < n`
+- `edges[i] ≠ i`
 
 ### Cách nghĩ
 
@@ -14903,6 +16692,19 @@ k = 2, rowConditions = [[1, 2]], colConditions = [[1, 2]]
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Trong lưới kết quả, số 1 ở hàng 0 và số 3 ở hàng 1, đều cao hơn số 2 ở hàng 2, đúng với `rowConditions`. Xét theo cột, 3 ở cột 0, 2 ở cột 1, 1 ở cột 2, nên 2 nằm bên trái 1 và 3 nằm bên trái 2, đúng với `colConditions`.
+
+### Giới hạn
+
+- `2 ≤ k ≤ 400`
+- `1 ≤ rowConditions.length, colConditions.length ≤ 10⁴`
+- `rowConditions[i].length = colConditions[i].length = 2`
+- `1 ≤ above_i, below_i, left_i, right_i ≤ k`
+- `above_i ≠ below_i`
+- `left_i ≠ right_i`
 
 ### Cách nghĩ
 
@@ -15014,6 +16816,21 @@ vals = [1], edges = []
 → 1
 ```
 
+### Giải thích ví dụ
+
+Năm nút đơn lẻ cho 5 đường tốt. Thêm đường `1 → 0 → 2 → 4` nối hai nút cùng giá trị 3, dọc đường là các giá trị 1 và 2 nên hợp lệ, tổng là 6. Đường `0 → 2 → 3` nối hai nút giá trị 1 không tốt vì đi qua nút giá trị 2.
+
+### Giới hạn
+
+- `n = vals.length`
+- `1 ≤ n ≤ 3·10⁴`
+- `0 ≤ vals[i] ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cặp nút cùng giá trị, đi đường giữa chúng và kiểm tra giá trị lớn nhất: O(n²) cặp, mỗi cặp O(n). Không khả thi với n tới 3 · 10^4.
@@ -15113,6 +16930,20 @@ nums = [2], edges = []
 nums = [1, 1, 1, 1], edges = [[0, 1], [1, 2], [2, 3]]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Xóa cạnh `[0, 1]` và `[3, 4]` thì cây tách thành `{0}`, `{1, 2, 3}`, `{4}` với tổng lần lượt là 6, `2 + 2 + 2 = 6` và 6. Tổng toàn cây là 18, không chia đều được cho 4 hay 5 thành phần, nên không thể xóa nhiều hơn 2 cạnh.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2·10⁴`
+- `nums.length = n`
+- `1 ≤ nums[i] ≤ 50`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ edges[i][0], edges[i][1] ≤ n - 1`
+- `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -15225,6 +17056,22 @@ edges = [[0, 1], [0, 2]], bob = 2, amount = [10, -4, 8]
 → 10
 ```
 
+### Giải thích ví dụ
+
+Alice đi `0 → 1 → 3 → 4`, Bob đi `3 → 1 → 0`. Alice nhận -2 ở nút 0, tới nút 1 cùng lúc với Bob nên được `4 / 2 = 2`, nút 3 đã bị Bob mở nên được 0, và nhận 6 ở lá 4. Tổng là `-2 + 2 + 0 + 6 = 6`; nếu rẽ xuống lá 2 thì chỉ được `-2 + 2 + 2 = 2`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `edges` tạo thành một cây hợp lệ
+- `1 ≤ bob < n`
+- `amount.length = n`
+- `amount[i]` là số nguyên chẵn trong khoảng `[-10⁴, 10⁴]`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng giây cho mỗi lá mà Alice có thể chọn, mỗi lần đi lại cả đường của Bob: O(n²) với cây dạng chuỗi 10⁵ nút, quá chậm.
@@ -15326,6 +17173,20 @@ roads = [[3, 1], [3, 2], [1, 0], [0, 4], [0, 5], [4, 6]], seats = 2
 roads = [], seats = 1
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ba thành phố 1, 2, 3 đều nối thẳng với thủ đô, mỗi đại diện đi một con đường riêng và tốn 1 lít. Tổng là 3 lít; số ghế nhiều cũng không giúp gì vì không ai đi chung đường.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `roads.length = n - 1`
+- `roads[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `roads` tạo thành một cây hợp lệ
+- `1 ≤ seats ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -15430,6 +17291,21 @@ n = 2, roads = [[1, 2, 10000]]
 → 10000
 ```
 
+### Giải thích ví dụ
+
+Đi `1 → 2 → 4` qua hai con đường dài 9 và 5, điểm là 5. Đường đi thẳng `1 → 4` chỉ có con đường dài 7 nên điểm là 7, kém hơn. Không con đường nào ngắn hơn 5 nên đáp án là 5.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ roads.length ≤ 10⁵`
+- `roads[i].length = 3`
+- `1 ≤ a_i, b_i ≤ n`
+- `a_i ≠ b_i`
+- `1 ≤ distance_i ≤ 10⁴`
+- Không có con đường nào lặp lại
+- Có ít nhất một đường đi giữa `1` và `n`
+
 ### Cách nghĩ
 
 - **Phản xạ sai:** thấy chữ "đường đi" và "nhỏ nhất" là nghĩ ngay tới Dijkstra. Nhưng điểm ở đây không phải tổng độ dài, mà là **min** các cạnh, và ta muốn min đó càng nhỏ càng tốt.
@@ -15525,9 +17401,22 @@ n = 6, edges = [[1, 2], [1, 4], [1, 5], [2, 6], [2, 3], [4, 6]]
 n = 3, edges = [[1, 2], [2, 3], [3, 1]]
 → -1
 
-n = 1, edges = []
-→ 1
+n = 5, edges = [[1, 2], [2, 3], [3, 4], [4, 5]]
+→ 5
 ```
+
+### Giải thích ví dụ
+
+Có thể chia thành `[5]`, `[1]`, `[2, 4]`, `[3, 6]`. Mọi cạnh đều nối hai nhóm liền kề: `5-1` là nhóm 1 với 2, `1-2` và `1-4` là nhóm 2 với 3, `2-3`, `2-6` và `4-6` là nhóm 3 với 4. Vậy có 4 nhóm.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 500`
+- `0 ≤ edges.length ≤ 10⁴`
+- `edges[i].length = 2`
+- `1 ≤ a_i, b_i ≤ n`
+- `a_i ≠ b_i`
+- Giữa hai đỉnh bất kỳ có nhiều nhất một cạnh
 
 ### Cách nghĩ
 
@@ -15627,6 +17516,20 @@ grid = [[7]], queries = [7, 8, 1]
 → [0, 1, 0]
 ```
 
+### Giải thích ví dụ
+
+Với `q = 5` đi được tới 5 ô: `1, 2, 3` ở hàng đầu và `2, 3` ở cột đầu. Với `q = 6` thì hai ô số 5 cũng mở, dẫn tới cả ô số 1 ở góc dưới bên phải, chỉ trừ ô số 7, được 8 ô. Với `q = 2` chỉ đứng được ở ô đầu có giá trị 1.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 1000`
+- `1 ≤ m * n ≤ 10⁵`
+- `k = queries.length`
+- `1 ≤ k ≤ 10⁴`
+- `1 ≤ grid[i][j], queries[i] ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn chạy một BFS mới: O(k · m · n). Với `k` tới 10^4 và lưới tới 10^5 ô, quá chậm.
@@ -15725,6 +17628,19 @@ n = 4, edges = [[1, 2], [3, 4]]
 n = 4, edges = [[1, 2], [1, 3], [1, 4]]
 → false
 ```
+
+### Giải thích ví dụ
+
+Bậc của các đỉnh 1 đến 5 lần lượt là 2, 4, 2, 3, 1, nên chỉ đỉnh 4 và đỉnh 5 có bậc lẻ. Giữa chúng chưa có cạnh, thêm cạnh `4-5` thì bậc thành 4 và 2, mọi đỉnh đều chẵn.
+
+### Giới hạn
+
+- `3 ≤ n ≤ 10⁵`
+- `2 ≤ edges.length ≤ 10⁵`
+- `edges[i].length = 2`
+- `1 ≤ a_i, b_i ≤ n`
+- `a_i ≠ b_i`
+- Không có cạnh lặp lại
 
 ### Cách nghĩ
 
@@ -15833,6 +17749,19 @@ grid = [[0, 2, 4], [3, 2, 1], [1, 0, 4]]
 grid = [[0, 1], [1, 1]]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Đi `(0,0) → (0,1) → (1,1) → (1,2)` tới thời điểm 3. Ô `(1,3)` cần đồng hồ đạt 5 nên phải bước lùi về `(1,1)` rồi quay lại `(1,2)` ở thời điểm 5. Sau đó vào `(1,3)` ở thời điểm 6 và tới góc cuối (cần ít nhất 6) ở thời điểm 7.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `2 ≤ m, n ≤ 1000`
+- `4 ≤ m * n ≤ 10⁵`
+- `0 ≤ grid[i][j] ≤ 10⁵`
+- `grid[0][0] = 0`
 
 ### Cách nghĩ
 
@@ -15944,6 +17873,17 @@ grid = [[24, 11, 16, 5, 20],
 → false
 ```
 
+### Giải thích ví dụ
+
+Quân mã bắt đầu ở ô `(0, 0)` chứa số 0, sang ô `(2, 1)` chứa số 1, rồi `(4, 2)` chứa số 2, `(3, 0)` chứa số 3. Cứ thế, mọi cặp số liên tiếp tới 24 đều cách nhau đúng một nước chữ L, nên hành trình hợp lệ. Ở ví dụ thứ hai, bước 7 ở `(2, 1)` và bước 8 ở `(1, 1)` nằm sát nhau, không phải nước mã.
+
+### Giới hạn
+
+- `n = grid.length = grid[i].length`
+- `3 ≤ n ≤ 7`
+- `0 ≤ grid[row][col] < n * n`
+- Các số nguyên trong `grid` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Cái bẫy:** thấy chữ "quân mã" và tag DFS/BFS, dễ nghĩ phải tìm đường đi. Nhưng đề **không** yêu cầu tìm hành trình: hành trình đã được ghi sẵn trên bàn cờ. Việc của ta chỉ là **kiểm tra**.
@@ -16039,6 +17979,21 @@ edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [5, 6], [5, 7]]
 coins = [1], edges = []
 → 0
 ```
+
+### Giải thích ví dụ
+
+Cây là đường thẳng `0 - 1 - 2 - 3 - 4 - 5`, đồng xu nằm ở hai đầu. Xuất phát từ đỉnh 2 nhặt được xu ở đỉnh 0 (cách 2 cạnh), đi sang đỉnh 3 nhặt được xu ở đỉnh 5, rồi quay về đỉnh 2, tổng cộng 2 cạnh. Không đỉnh nào cách cả hai đầu không quá 2 cạnh, nên không thể đứng yên.
+
+### Giới hạn
+
+- `n = coins.length`
+- `1 ≤ n ≤ 3·10⁴`
+- `0 ≤ coins[i] ≤ 1`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -16141,6 +18096,19 @@ n = 2, edges = [[0, 1]]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Đồ thị có hai chu trình tách rời: `0 → 1 → 2 → 0` dài 3 cạnh và `3 → 4 → 5 → 6 → 3` dài 4 cạnh. Chu trình ngắn hơn có độ dài 3.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 1000`
+- `1 ≤ edges.length ≤ 1000`
+- `edges[i].length = 2`
+- `0 ≤ u_i, v_i < n`
+- `u_i ≠ v_i`
+- Không có cạnh lặp lại
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi chu trình bằng DFS: số chu trình có thể bùng nổ theo cấp số mũ.
@@ -16237,6 +18205,20 @@ n = 5, p = 0, banned = [2, 4], k = 3
 n = 4, p = 2, banned = [0, 1, 3], k = 1
 → [-1, -1, 0, -1]
 ```
+
+### Giải thích ví dụ
+
+Với `k = 4`, thao tác duy nhất là đảo cả mảng, đưa số 1 từ vị trí 0 sang vị trí 3 sau 1 bước. Vị trí 0 là chỗ xuất phát nên tốn 0 bước, còn 1 và 2 bị cấm nên nhận `-1`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ p ≤ n - 1`
+- `0 ≤ banned.length ≤ n - 1`
+- `0 ≤ banned[i] ≤ n - 1`
+- `1 ≤ k ≤ n`
+- `banned[i] ≠ p`
+- Các giá trị trong `banned` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -16349,6 +18331,19 @@ grid = [[2, 1, 0], [1, 0, 0]]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Từ `(0, 0)` nhảy phải 1 ô tới `(0, 1)`, ô này ghi `4` nên nhảy xuống được tới `(3, 1)`, ô đó cũng ghi `4` nên nhảy phải tới đích `(3, 3)`. Đường này qua 4 ô. Không thể chỉ qua 3 ô: từ `(0, 0)` tới được `(0, 3)` và `(3, 0)`, nhưng hai ô này chỉ nhảy được 1 và 2 ô, chưa tới đích.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 10⁵`
+- `1 ≤ m * n ≤ 10⁵`
+- `0 ≤ grid[i][j] < m * n`
+- `grid[m - 1][n - 1] = 0`
+
 ### Cách nghĩ
 
 - **Mô hình hoá:** mỗi bước nhảy tốn như nhau, nên đây là bài **đường đi ngắn nhất trên đồ thị không trọng số**: BFS là đủ.
@@ -16456,6 +18451,21 @@ addEdge([1, 3, 4])
 shortestPath(0, 3) → 6
 ```
 
+### Giải thích ví dụ
+
+`shortestPath(3, 2)` đi `3 → 0 → 1 → 2` với chi phí `3 + 2 + 1 = 6`, rẻ hơn `3 → 0 → 2` tốn 8. Ban đầu không có cạnh nào đi vào đỉnh 3 nên `shortestPath(0, 3)` trả về -1. Sau khi thêm cạnh `1 → 3` giá 4, đường `0 → 1 → 3` tốn `2 + 4 = 6`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 100`
+- `0 ≤ edges.length ≤ n * (n - 1)`
+- `edges[i].length = edge.length = 3`
+- `0 ≤ from_i, to_i, from, to, node1, node2 ≤ n - 1`
+- `1 ≤ edgeCost_i, edgeCost ≤ 10⁶`
+- Tại mọi thời điểm, đồ thị không có cạnh lặp lại và không có khuyên
+- Có tối đa `100` lệnh gọi `addEdge`
+- Có tối đa `100` lệnh gọi `shortestPath`
+
 ### Cách nghĩ
 
 - **Trọng số đều dương** ⇒ mỗi truy vấn là bài đường đi ngắn nhất một nguồn: **Dijkstra**.
@@ -16558,6 +18568,22 @@ n = 1, edges = [], price = [10], trips = [[0, 0], [0, 0]]
 → 10
 ```
 
+### Giải thích ví dụ
+
+Ba chuyến đi qua `0 → 1 → 3`, `2 → 1` và `2 → 1 → 3`, nên các nút 0, 1, 2, 3 được đi qua lần lượt 1, 3, 2, 2 lần. Giảm nửa giá các nút 0, 2, 3 (không nút nào kề nhau), giá mới là `1, 2, 5, 3`. Tổng chi phí là `1·1 + 3·2 + 2·5 + 2·3 = 23`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 50`
+- `edges.length = n - 1`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `edges` tạo thành một cây hợp lệ
+- `price.length = n`
+- `price[i]` là số nguyên chẵn
+- `1 ≤ price[i] ≤ 1000`
+- `1 ≤ trips.length ≤ 100`
+- `0 ≤ start_i, end_i ≤ n - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập nút độc lập (2^n tập) và tính lại chi phí: không khả thi dù n chỉ 50.
@@ -16658,6 +18684,17 @@ grid = [[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]]
 grid = [[0]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Bắt đầu ở ô `(1, 3)` có 3 con cá, đi xuống ô `(2, 3)` có 4 con, tổng 7. Các vùng nước khác ít hơn: `2 + 1 = 3` ở hàng trên, `4 + 1 = 5` ở cột trái và `3 + 2 = 5` ở hàng dưới.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 10`
+- `0 ≤ grid[i][j] ≤ 10`
 
 ### Cách nghĩ
 
@@ -16778,6 +18815,21 @@ specialRoads = [[4, 2, 1, 1, 3],
 → 8
 ```
 
+### Giải thích ví dụ
+
+Đi bộ từ `(1, 1)` tới `(1, 2)` tốn 1, đi đường đặc biệt tới `(3, 3)` tốn 2, đi bộ tới `(3, 4)` tốn 1, rồi đường đặc biệt tới `(4, 5)` tốn 1. Tổng là `1 + 2 + 1 + 1 = 5`, rẻ hơn đi bộ thẳng tốn `3 + 4 = 7`.
+
+### Giới hạn
+
+- `start.length = target.length = 2`
+- `1 ≤ startX ≤ targetX ≤ 10⁵`
+- `1 ≤ startY ≤ targetY ≤ 10⁵`
+- `1 ≤ specialRoads.length ≤ 200`
+- `specialRoads[i].length = 5`
+- `startX ≤ x1_i, x2_i ≤ targetX`
+- `startY ≤ y1_i, y2_i ≤ targetY`
+- `1 ≤ cost_i ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Không thể dựng đồ thị trên mọi ô:** tọa độ tới 10⁵, lưới có tới 10¹⁰ ô.
@@ -16876,6 +18928,19 @@ n = 6, edges = [[0, 1], [0, 2], [1, 2], [3, 4], [3, 5]]
 n = 1, edges = []
 → 1
 ```
+
+### Giải thích ví dụ
+
+Đồ thị có ba thành phần: `{0, 1, 2}` có đủ 3 cạnh, `{3, 4}` có đủ 1 cạnh, và đỉnh 5 đứng một mình cũng được tính là đầy đủ. Ở ví dụ thứ hai, thành phần `{3, 4, 5}` thiếu cạnh giữa 4 và 5 nên chỉ còn 1 thành phần đầy đủ.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 50`
+- `0 ≤ edges.length ≤ n * (n - 1) / 2`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `a_i ≠ b_i`
+- Không có cạnh lặp lại
 
 ### Cách nghĩ
 
@@ -16988,6 +19053,23 @@ target = 6
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Từ 0 tới 1 chỉ có một đường là `0 → 3 → 4 → 1`. Với trọng số đã chọn, đường này dài `3 + 1 + 1 = 5`, đúng bằng `target`; cạnh `2 - 0` không nằm trên đường nên gán số nào cũng được. Ở ví dụ thứ hai, đường duy nhất từ 0 tới 2 là cạnh cố định dài 5, không thể thành 6.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 100`
+- `1 ≤ edges.length ≤ n * (n - 1) / 2`
+- `edges[i].length = 3`
+- `0 ≤ a_i, b_i < n`
+- `w_i = -1` hoặc `1 ≤ w_i ≤ 10⁷`
+- `a_i ≠ b_i`
+- `0 ≤ source, destination < n`
+- `source ≠ destination`
+- `1 ≤ target ≤ 10⁹`
+- Đồ thị liên thông, không có khuyên và không có cạnh lặp lại
+
 ### Cách nghĩ
 
 - **Hai thái cực:**
@@ -17092,6 +19174,18 @@ mat = [[3, 1, 6], [-9, 5, 7]]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Từ số `1` ở `(0, 1)` nhảy xuống số `4` ở `(1, 1)` trong cùng cột, ghé qua 2 ô. Đường `1 → 3` hoặc `3 → 4` cũng dài 2, nhưng không nối được thành `1 → 3 → 4`: số `3` cùng hàng với `1` chỉ gặp số `1` trong hàng và số `3` trong cột.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 10⁵`
+- `1 ≤ m * n ≤ 10⁵`
+- `-10⁵ ≤ mat[i][j] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** coi mỗi ô là một đỉnh, nối tới mọi ô lớn hơn cùng hàng/cột, rồi tìm đường dài nhất trên đồ thị có hướng không chu trình bằng DFS + ghi nhớ. Mỗi ô có tới `m + n` cạnh, tổng số cạnh O(m · n · (m + n)), với ma trận lớn (m · n tới 10^5) là quá chậm.
@@ -17189,6 +19283,19 @@ parent = [-1, 0, 0, 0, 0], s = "aaaaa"
 parent = [-1], s = "a"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Năm cặp cha con `(0, 1)`, `(0, 2)`, `(1, 3)`, `(1, 4)`, `(2, 5)` có đường đi chỉ một chữ nên luôn được. Thêm `(0, 5)` với hai chữ `a, c` thì không được, nhưng `(1, 5)` có `c, a, c` xếp thành `"cac"`, `(2, 3)` có `a, c, a` xếp thành `"aca"`, và `(3, 5)` có `a, c, a, c` xếp thành `"acca"`. Tổng cộng 8 cặp.
+
+### Giới hạn
+
+- `n = parent.length = s.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ parent[i] ≤ n - 1` với mọi `i ≥ 1`
+- `parent[0] = -1`
+- `parent` tạo thành một cây hợp lệ
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -17296,6 +19403,22 @@ n = 1, edges = [], queries = [[0, 0]]
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Cây là một đường thẳng với trọng số các cạnh `1, 1, 1, 2, 2, 2`. Đường `0 → 3` toàn cạnh 1 và đường `3 → 6` toàn cạnh 2 nên không cần đổi. Đường `2 → 6` có trọng số `1, 2, 2, 2`, đổi 1 cạnh; đường `0 → 6` có ba cạnh 1 và ba cạnh 2, phải đổi 3 cạnh.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁴`
+- `edges.length = n - 1`
+- `edges[i].length = 3`
+- `0 ≤ u_i, v_i < n`
+- `1 ≤ w_i ≤ 26`
+- Dữ liệu bảo đảm `edges` tạo thành một cây hợp lệ
+- `1 ≤ queries.length = m ≤ 2·10⁴`
+- `queries[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+
 ### Cách nghĩ
 
 - **Bước 1, quy về đếm:** trên một đường đi gồm `L` cạnh, cách tốt nhất là giữ nguyên trọng số xuất hiện nhiều nhất và đổi mọi cạnh còn lại. Đáp án là `L - (số lần xuất hiện nhiều nhất của một trọng số)`. Vậy với mỗi truy vấn ta cần **bảng tần suất 26 trọng số** trên đường đi.
@@ -17394,6 +19517,20 @@ n = 3, edges = [[1, 2], [2, 0]]
 n = 2, edges = [[0, 1]]
 → [0, 1]
 ```
+
+### Giải thích ví dụ
+
+Các cạnh là `2 → 0`, `2 → 1`, `1 → 3`. Từ đỉnh 2 tới được mọi đỉnh nên cần 0 lần đảo. Từ 0 phải đảo cạnh `2 → 0`, từ 1 phải đảo cạnh `2 → 1`, mỗi đỉnh 1 lần. Từ 3 phải đảo cả `1 → 3` lẫn `2 → 1`, tức 2 lần.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ u_i = edges[i][0] < n`
+- `0 ≤ v_i = edges[i][1] < n`
+- `u_i ≠ v_i`
+- Dữ liệu bảo đảm nếu coi các cạnh là hai chiều thì đồ thị là một cây
 
 ### Cách nghĩ
 
@@ -17497,6 +19634,18 @@ n = 6, edges = [[1, 2], [1, 3], [2, 4], [3, 5], [3, 6]]
 n = 1, edges = []
 → 0
 ```
+
+### Giải thích ví dụ
+
+Các nhãn nguyên tố là 2, 3, 5. Bốn cặp có đường đi chứa đúng một nhãn như vậy là `(1, 2)`, `(1, 3)`, `(2, 4)` và `(1, 4)` (đi qua 2). Các cặp còn lại đều chứa từ hai số nguyên tố trở lên, chẳng hạn `(4, 5)` đi qua cả 2 và 5.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `1 ≤ u_i, v_i ≤ n`
+- Dữ liệu bảo đảm `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -17614,6 +19763,22 @@ n = 1, edges = [], values = [0], k = 1
 → 1
 ```
 
+### Giải thích ví dụ
+
+Xóa cạnh `1 - 2`, cây tách thành `{1, 3}` với tổng `8 + 4 = 12` và `{0, 2, 4}` với tổng `1 + 1 + 4 = 6`, cả hai đều chia hết cho 6. Không thể có 3 thành phần: tổng tất cả là 18 nên mỗi phần phải đúng bằng 6, mà riêng đỉnh 1 đã có giá trị 8.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 3·10⁴`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `values.length = n`
+- `0 ≤ values[i] ≤ 10⁹`
+- `1 ≤ k ≤ 10⁹`
+- Tổng các giá trị trong `values` chia hết cho `k`
+- Dữ liệu bảo đảm `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập cạnh để xóa, 2^(n-1) khả năng. Không khả thi.
@@ -17713,6 +19878,17 @@ edges = [1, 0]
 → [2, 2]
 ```
 
+### Giải thích ví dụ
+
+Ba đỉnh đầu nằm trên vòng `0 → 1 → 2 → 0`, nên xuất phát từ đỉnh nào trong đó cũng thăm 3 đỉnh. Từ đỉnh 3 đi `3 → 0 → 1 → 2` rồi gặp lại 0, thăm được 4 đỉnh.
+
+### Giới hạn
+
+- `n = edges.length`
+- `2 ≤ n ≤ 10⁵`
+- `0 ≤ edges[i] ≤ n - 1`
+- `edges[i] ≠ i`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từ từng đỉnh, mỗi lần tối đa `n` bước, tổng O(n²). Với `n = 10^5` là quá chậm.
@@ -17810,6 +19986,19 @@ edges = [[0, 1], [0, 2]], coins = [8, 4, 4], k = 0
 edges = [[0, 1]], coins = [7, 3], k = 3
 → 5
 ```
+
+### Giải thích ví dụ
+
+Cây là một đường thẳng 0, 1, 2, 3. Ở đỉnh 0 và 1 lấy toàn bộ: mỗi đỉnh được `10 - 5 = 5` điểm. Ở đỉnh 2 lấy một nửa của 3 được 1 điểm, đồng thời đỉnh 3 chỉ còn 1 xu; lấy một nửa của 1 được 0. Tổng `5 + 5 + 1 + 0 = 11`.
+
+### Giới hạn
+
+- `n = coins.length`
+- `2 ≤ n ≤ 10⁵`
+- `0 ≤ coins[i] ≤ 10⁴`
+- `edges.length = n - 1`
+- `0 ≤ edges[i][0], edges[i][1] < n`
+- `0 ≤ k ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -17916,6 +20105,21 @@ n = 1, edges = []
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, các cạnh cho biết đội 2 thua đội 0 và đội 1, đội 3 thua đội 1. Đội 0 và đội 1 đều không bị ai mạnh hơn, tức là có hai ứng viên, nên không có nhà vô địch duy nhất và kết quả là `-1`. Ở ví dụ đầu thì chỉ mình đội 0 không thua ai.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 100`
+- `m = edges.length`
+- `0 ≤ m ≤ n * (n - 1) / 2`
+- `edges[i].length = 2`
+- `0 ≤ edges[i][j] ≤ n - 1`
+- `edges[i][0] ≠ edges[i][1]`
+- Dữ liệu bảo đảm: nếu đội `a` mạnh hơn đội `b` thì đội `b` không mạnh hơn đội `a`
+- Dữ liệu bảo đảm: nếu đội `a` mạnh hơn đội `b` và đội `b` mạnh hơn đội `c` thì đội `a` mạnh hơn đội `c`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi đội chạy DFS xem nó có đi tới mọi đội khác không, mất O(n · (n + m)).
@@ -18011,6 +20215,20 @@ values = [20, 10, 9, 7, 4, 3, 5]
 edges = [[0, 1]], values = [3, 7]
 → 7
 ```
+
+### Giải thích ví dụ
+
+Giữ lại đỉnh gốc (giá trị 5) và lấy năm đỉnh còn lại: `2 + 5 + 2 + 1 + 1 = 11`. Mọi đường từ gốc xuống lá đều đi qua gốc, mà gốc vẫn khác 0, nên cây còn khỏe.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 2·10⁴`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `values.length = n`
+- `1 ≤ values[i] ≤ 10⁹`
+- Dữ liệu bảo đảm `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -18116,6 +20334,16 @@ nums = [1, 7, 28, 19, 10], limit = 3
 → [1, 7, 28, 19, 10]
 ```
 
+### Giải thích ví dụ
+
+Đổi chỗ `5` và `3` (chênh 2), rồi đổi chỗ `9` và `8` (chênh 1), mỗi lần đều không vượt `limit = 2`. Kết quả `[1, 3, 5, 8, 9]` đã tăng dần nên là mảng nhỏ nhất theo thứ tự từ điển.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ limit ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đổi chỗ, ví dụ sắp xếp nổi bọt chỉ với các cặp được phép. Vừa chậm (O(n²)) vừa khó chứng minh đúng, vì đôi khi cần đi "đường vòng" qua phần tử trung gian.
@@ -18211,6 +20439,21 @@ roads = [[0, 1, 20], [0, 1, 10], [1, 2, 2], [0, 2, 2]]
 n = 1, maxDistance = 10, roads = []
 → 2
 ```
+
+### Giải thích ví dụ
+
+Chi nhánh 0 và 1 cách nhau 2, còn chi nhánh 2 cách cả hai chi nhánh kia 10, vượt `maxDistance = 5`. Vậy có thể đóng riêng chi nhánh 2, đóng hai trong ba chi nhánh (3 cách, chỉ còn một nơi mở), hoặc đóng tất cả. Tổng cộng `1 + 3 + 1 = 5` cách.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10`
+- `1 ≤ maxDistance ≤ 10⁵`
+- `0 ≤ roads.length ≤ 1000`
+- `roads[i].length = 3`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `u_i ≠ v_i`
+- `1 ≤ w_i ≤ 1000`
+- Mọi chi nhánh đều đi được tới nhau qua một số con đường
 
 ### Cách nghĩ
 
@@ -18316,6 +20559,20 @@ cost = [1, 4, 2, 3, 5, 7, 8, -4, 2]
 edges = [[0, 1], [0, 2]], cost = [1, 2, -2]
 → [0, 1, 1]
 ```
+
+### Giải thích ví dụ
+
+Cây con của nút 0 gồm cả sáu nút, tích ba chi phí lớn nhất là `6 · 5 · 4 = 120`. Năm nút còn lại đều là lá, cây con chỉ có 1 nút (ít hơn 3) nên ghi 1.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 2·10⁴`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- `cost.length = n`
+- `1 ≤ |cost[i]| ≤ 10⁴`
+- Dữ liệu bảo đảm `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -18428,6 +20685,19 @@ cost = [10000]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Vị trí 0 đã khớp. Đổi `b` thành `c` tốn 5. Đổi `c` thành `b` trực tiếp cũng tốn 5, nhưng đi vòng `c → e → b` chỉ tốn `1 + 2 = 3`. Đổi `d` thành `e` tốn 20. Tổng `5 + 3 + 20 = 28`.
+
+### Giới hạn
+
+- `1 ≤ source.length = target.length ≤ 10⁵`
+- `source`, `target` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ cost.length = original.length = changed.length ≤ 2000`
+- `original[i]`, `changed[i]` là các chữ cái tiếng Anh viết thường
+- `1 ≤ cost[i] ≤ 10⁶`
+- `original[i] ≠ changed[i]`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí, tìm kiếm xem có chuỗi đổi nào từ `source[i]` sang `target[i]`. Có tới 10^5 vị trí, chạy Dijkstra riêng cho từng vị trí là lãng phí vì các câu hỏi lặp lại.
@@ -18537,6 +20807,20 @@ cost = [100, 1578]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đổi đoạn `"bcd"` thành `"cde"` tốn 1. Ba chữ cuối `"fgh"` đổi thành `"thh"` (tốn 3), rồi đổi tiếp đúng đoạn đó thành `"ghh"` (tốn 5). Các chữ `a` và `e` còn lại đã khớp, nên tổng là `1 + 3 + 5 = 9`.
+
+### Giới hạn
+
+- `1 ≤ source.length = target.length ≤ 1000`
+- `source`, `target` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ cost.length = original.length = changed.length ≤ 100`
+- `1 ≤ original[i].length = changed[i].length ≤ source.length`
+- `original[i]`, `changed[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `original[i] ≠ changed[i]`
+- `1 ≤ cost[i] ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Đọc kỹ ràng buộc về đoạn:** hai thao tác không được chồng lên nhau một phần. Hệ quả: các đoạn được biến đổi chia `source` thành những **khối liên tiếp rời nhau**. Mỗi khối hoặc là một ký tự đã khớp sẵn (chi phí 0), hoặc là một chuỗi được đổi **nguyên khối** qua một dãy quy tắc.
@@ -18638,6 +20922,15 @@ n = 4, x = 1, y = 1
 → [6, 4, 2, 0]
 ```
 
+### Giải thích ví dụ
+
+Nhà 1 nối nhà 2, nhà 2 nối nhà 3, và con đường phụ nối nhà 1 với nhà 3, nên hai nhà nào cũng cách nhau đúng 1. Có 3 cặp nhà, mỗi cặp tính theo hai chiều, cho 6 cặp ở khoảng cách 1 và không cặp nào xa hơn.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 100`
+- `1 ≤ x, y ≤ n`
+
 ### Cách nghĩ
 
 - **Cách tổng quát:** chạy BFS từ mỗi nhà, O(n · (n + m)) = O(n²). Với `n ≤ 100` hoàn toàn ổn, nhưng có cách gọn hơn nhờ cấu trúc đặc biệt của đồ thị.
@@ -18736,6 +21029,15 @@ n = 5, x = 2, y = 4
 n = 4, x = 1, y = 1
 → [6, 4, 2, 0]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đường phụ nối nhà 2 với nhà 4. Có 5 con đường nên 5 cặp ở khoảng cách 1. Bốn cặp `(1, 3)`, `(1, 4)`, `(2, 5)`, `(3, 5)` cách nhau 2, và cặp `(1, 5)` cách nhau 3 theo đường `1, 2, 4, 5`. Tính cả hai chiều được `[10, 8, 2, 0, 0]`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ x, y ≤ n`
 
 ### Cách nghĩ
 
@@ -18843,6 +21145,21 @@ edges = [[0, 1, 5]], signalSpeed = 2
 → [0, 0]
 ```
 
+### Giải thích ví dụ
+
+Cây là đường thẳng 0 đến 5 và `signalSpeed = 1` nên khoảng cách nào cũng chia hết. Với mỗi đỉnh, hai đỉnh `a`, `b` phải nằm ở hai phía khác nhau: đỉnh 1 có `1 · 4 = 4` cặp, đỉnh 2 có `2 · 3 = 6`, đỉnh 3 có `3 · 2 = 6`, đỉnh 4 có `4 · 1 = 4`. Đỉnh 0 và 5 ở đầu mút chỉ có một phía nên bằng 0.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 1000`
+- `edges.length = n - 1`
+- `edges[i].length = 3`
+- `0 ≤ a_i, b_i < n`
+- `edges[i] = [a_i, b_i, weight_i]`
+- `1 ≤ weight_i ≤ 10⁶`
+- `1 ≤ signalSpeed ≤ 10⁶`
+- Dữ liệu bảo đảm `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **"Không dùng chung cạnh" nghĩa là gì?** Trong cây, đường từ `c` tới `a` và tới `b` tách nhau ngay tại `c` khi và chỉ khi `a` và `b` nằm ở **hai nhánh khác nhau** của `c` (hai cây con treo dưới hai đỉnh kề khác nhau của `c`).
@@ -18945,6 +21262,20 @@ n = 2, edges = [[0, 1, 1]], disappear = [1, 1]
 → [0, -1]
 ```
 
+### Giải thích ví dụ
+
+Tới đỉnh 1 sớm nhất là thời điểm 2, nhưng nó đã biến mất từ thời điểm 1, nên kết quả là `-1`. Vì vậy không thể đi qua đỉnh 1 để tới đỉnh 2; phải đi thẳng cạnh `0 → 2` mất 4, vẫn kịp trước thời điểm 5.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 5·10⁴`
+- `0 ≤ edges.length ≤ 10⁵`
+- `edges[i] = [u_i, v_i, length_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `1 ≤ length_i ≤ 10⁵`
+- `disappear.length = n`
+- `1 ≤ disappear[i] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường đi và kiểm tra hạn của từng đỉnh trên đường. Số đường đi bùng nổ.
@@ -19044,6 +21375,20 @@ n = 2, edges = [[0, 1, 5]]
 → [true]
 ```
 
+### Giải thích ví dụ
+
+Đường ngắn nhất từ đỉnh 0 tới đỉnh 5 dài 5, và có ba đường như vậy: `0, 1, 5` (`4 + 1`), `0, 2, 3, 5` (`1 + 1 + 3`) và `0, 2, 3, 1, 5` (`1 + 1 + 2 + 1`). Chỉ hai cạnh `[1, 4]` và `[4, 5]` không nằm trên đường nào, vì đi qua đỉnh 4 mất ít nhất 9.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 5·10⁴`
+- `m = edges.length`
+- `1 ≤ m ≤ min(5·10⁴, n * (n - 1) / 2)`
+- `0 ≤ a_i, b_i < n`
+- `a_i ≠ b_i`
+- `1 ≤ w_i ≤ 10⁵`
+- Không có cạnh lặp lại
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường đi ngắn nhất rồi đánh dấu cạnh. Số đường ngắn nhất có thể tăng theo hàm mũ, không khả thi.
@@ -19138,6 +21483,22 @@ edges2 = [[0, 1], [0, 2], [0, 3], [2, 4], [2, 5], [3, 6], [2, 7]]
 edges1 = [], edges2 = []
 → 1
 ```
+
+### Giải thích ví dụ
+
+Nối đỉnh 0 của cây thứ nhất (tâm của hình sao ba nhánh) với đỉnh 0 của cây thứ hai. Đường dài nhất khi đó đi từ một lá của hình sao qua tâm, qua cạnh mới rồi tới đỉnh 1 của cây thứ hai, gồm 3 cạnh. Nếu nối từ một lá của hình sao thì đường dài nhất sẽ là 4 cạnh.
+
+### Giới hạn
+
+- `1 ≤ n, m ≤ 10⁵`
+- `edges1.length = n - 1`
+- `edges2.length = m - 1`
+- `edges1[i].length = edges2[i].length = 2`
+- `edges1[i] = [a_i, b_i]`
+- `0 ≤ a_i, b_i < n`
+- `edges2[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < m`
+- Dữ liệu vào được sinh sao cho `edges1` và `edges2` tạo thành các cây hợp lệ
 
 ### Cách nghĩ
 
@@ -19245,6 +21606,18 @@ edges = [[2, 4], [0, 1], [2, 3], [0, 2]]
 → [4, 6, 3, 5, 5]
 ```
 
+### Giải thích ví dụ
+
+Bắt đầu từ nút 0: nút 1 được đánh dấu lúc 1, nút 2 lúc 2, xong ở thời điểm 2. Từ nút 1: nút 0 lúc 2, rồi nút 2 lúc `2 + 2 = 4`. Từ nút 2: nút 0 lúc 2, rồi nút 1 lúc `2 + 1 = 3`. Kết quả là `[2, 4, 3]`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ edges[i][0], edges[i][1] ≤ n - 1`
+- Dữ liệu vào được sinh sao cho `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Mô hình hóa:** dấu lan như đường đi ngắn nhất, trong đó **đi vào** nút `v` tốn `1` nếu `v` lẻ, `2` nếu `v` chẵn. Trên cây đường đi giữa hai nút là duy nhất, nên thời điểm nút `u` được đánh dấu chính là tổng chi phí trên đường từ gốc tới `u`. Đáp án cho điểm bắt đầu `s` là **khoảng cách có trọng số xa nhất** từ `s`.
@@ -19341,6 +21714,19 @@ n = 3, queries = [[0, 2]]
 → [1]
 ```
 
+### Giải thích ví dụ
+
+Sau khi thêm đường 2 → 4, đường ngắn nhất là 0 → 1 → 2 → 4, dài 3. Thêm 0 → 2 thì đi 0 → 2 → 4, dài 2. Thêm 0 → 4 thì đi thẳng, dài 1.
+
+### Giới hạn
+
+- `3 ≤ n ≤ 500`
+- `1 ≤ queries.length ≤ 500`
+- `queries[i].length = 2`
+- `0 ≤ queries[i][0] < queries[i][1] < n`
+- `1 < queries[i][1] - queries[i][0]`
+- Không có con đường nào lặp lại trong các truy vấn
+
 ### Cách nghĩ
 
 - Mọi con đường dài như nhau, nên "ngắn nhất" là **ít cạnh nhất**: đúng sở trường của **BFS**.
@@ -19434,6 +21820,20 @@ n = 4, queries = [[0, 3], [0, 2]]
 n = 3, queries = [[0, 2]]
 → [1]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai với 4 thành phố, truy vấn đầu thêm đường 0 → 3 đi thẳng tới đích nên khoảng cách là 1. Đường 0 → 2 thêm sau không giúp gì hơn, khoảng cách vẫn là 1. Kết quả là `[1, 1]`.
+
+### Giới hạn
+
+- `3 ≤ n ≤ 10⁵`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i].length = 2`
+- `0 ≤ queries[i][0] < queries[i][1] < n`
+- `1 < queries[i][1] - queries[i][0]`
+- Không có con đường nào lặp lại trong các truy vấn
+- Không có hai truy vấn nào thỏa `i ≠ j` và `queries[i][0] < queries[j][0] < queries[i][1] < queries[j][1]`
 
 ### Cách nghĩ
 
@@ -19534,6 +21934,18 @@ edges = [[0, 1], [1, 2], [1, 3], [1, 4], [0, 5], [5, 6], [6, 7], [7, 8], [0, 9],
 → 12
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, năm lá 4, 5, 6, 7, 8 đều tốt, và nút 3 cũng tốt vì hai con 4, 8 đều là cây một nút. Nút 2 có hai cây con cỡ 3 và 1, nút 1 có cỡ 5 và 1, nút 0 có cỡ 7 và 1, đều lệch nhau. Vậy có 6 nút tốt.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 2`
+- `0 ≤ a_i, b_i < n`
+- Dữ liệu vào được sinh sao cho `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - Điều kiện chỉ cần biết **kích thước cây con** của từng con. Kích thước cây con của một nút phụ thuộc vào kích thước cây con của các con: đây là bài toán **hậu tự** (xử lý con trước cha) điển hình.
@@ -19630,6 +22042,19 @@ kx = 0, ky = 2, positions = [[1, 1], [2, 2], [3, 3]]
 kx = 0, ky = 0, positions = [[1, 2], [2, 4]]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, từ `(0, 2)` tới mỗi quân tốt đều mất 2 nước. Alice ăn `(2, 2)` trước (2 nước), Bob phải ăn một trong hai quân còn lại, đều mất 2 nước. Quân cuối ở góc đối diện, từ `(1, 1)` đến `(3, 3)` hoặc ngược lại đều mất 4 nước. Tổng là `2 + 2 + 4 = 8`.
+
+### Giới hạn
+
+- `0 ≤ kx, ky ≤ 49`
+- `1 ≤ positions.length ≤ 15`
+- `positions[i].length = 2`
+- `0 ≤ positions[i][0], positions[i][1] ≤ 49`
+- Các `positions[i]` đôi một khác nhau
+- Dữ liệu vào được sinh sao cho `positions[i] ≠ [kx, ky]` với mọi `0 ≤ i < positions.length`
 
 ### Cách nghĩ
 
@@ -19737,6 +22162,19 @@ grid = [[1, 1, 1], [1, 0, 1], [1, 1, 1]], health = 5
 → true
 ```
 
+### Giải thích ví dụ
+
+Đi xuống dọc cột 0 tới hàng 2, sang phải tới cột 2, đi lên hàng 0, sang phải tới cột 4 rồi đi xuống ô đích. Mọi ô trên đường này đều bằng 0 nên không mất máu nào, vẫn còn 1 máu khi tới nơi.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 50`
+- `2 ≤ m * n`
+- `1 ≤ health ≤ m + n`
+- `grid[i][j]` là 0 hoặc 1
+
 ### Cách nghĩ
 
 - **Ngây thơ:** DFS thử mọi đường đi rồi kiểm tra máu. Số đường đi tăng theo hàm mũ, và còn phải xử lý đi vòng.
@@ -19839,6 +22277,20 @@ n = 3, k = 2, invocations = [[1, 2], [0, 1], [2, 0]]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Phương thức 1 có lỗi và gọi 2, nên nhóm đáng ngờ là `{1, 2}`. Nhưng 0 gọi 1 và 3 gọi 2, đều từ ngoài nhóm gọi vào, nên không được xóa gì và giữ lại cả 4 phương thức. Ở ví dụ thứ hai, nhóm `{0, 1, 2}` không bị ai ngoài nhóm gọi nên xóa được, còn `[3, 4]`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ k ≤ n - 1`
+- `0 ≤ invocations.length ≤ 2·10⁵`
+- `invocations[i] = [a_i, b_i]`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `a_i ≠ b_i`
+- `invocations[i] ≠ invocations[j]`
+
 ### Cách nghĩ
 
 - **Bước 1, nhóm đáng ngờ là gì?** Chính là tập đỉnh **đến được từ `k`** trong đồ thị có hướng. Một lần DFS/BFS là xong.
@@ -19937,6 +22389,19 @@ edges = [[0, 1], [0, 4], [0, 5], [1, 7], [2, 3], [2, 4], [2, 5], [3, 6], [4, 6],
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Trong lưới `[[0, 1], [2, 3]]`, các cặp ô kề nhau là (0, 1), (2, 3) theo hàng và (0, 2), (1, 3) theo cột, khớp đúng bốn cạnh đã cho. Hai cặp chéo (0, 3) và (1, 2) không kề nhau và cũng không có cạnh.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 5·10⁴`
+- `1 ≤ edges.length ≤ 10⁵`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i < v_i < n`
+- Các cạnh đôi một khác nhau
+- Dữ liệu vào được sinh sao cho `edges` xếp được thành một lưới 2 chiều thỏa điều kiện
 
 ### Cách nghĩ
 
@@ -20045,6 +22510,16 @@ root = [1, 2, 3, null, 4], k = 3
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Hai nút mang giá trị 5 ở tầng ba đều có đủ hai con lá (1, 8 và 6, 8), cho hai cây con hoàn hảo cỡ 3. Các cây con hoàn hảo còn lại chỉ là lá, cỡ 1. Danh sách giảm dần bắt đầu bằng 3, 3, 1, ... nên kích thước thứ 2 là 3.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 2000]`
+- `1 ≤ Node.val ≤ 2000`
+- `1 ≤ k ≤ 1024`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt lại cả cây con của nó để kiểm tra có hoàn hảo không. Mỗi lần kiểm tra tốn O(kích thước), tổng có thể lên O(n²) với cây lệch.
@@ -20142,6 +22617,19 @@ parent = [-1], s = "a"
 → [1]
 ```
 
+### Giải thích ví dụ
+
+Nút 3 mang chữ `a`, cha của nó là nút 1 mang chữ `b`, tổ tiên gần nhất có chữ `a` là gốc 0, nên nó được gắn vào nút 0. Các nút khác giữ nguyên cha. Cây mới có nút 1 với hai con 4 và 5 nên cỡ 3, gốc cỡ 6, còn lại là lá cỡ 1.
+
+### Giới hạn
+
+- `n = parent.length = s.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ parent[i] ≤ n - 1` với mọi `i ≥ 1`
+- `parent[0] = -1`
+- `parent` tạo thành một cây hợp lệ
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, leo dần lên cha để tìm tổ tiên cùng chữ. Cây dạng đường thẳng làm việc leo này tốn O(n) mỗi nút, tổng O(n²).
@@ -20238,6 +22726,16 @@ moveTime = [[0, 0, 0], [0, 0, 0]]
 moveTime = [[0, 1], [1, 2]]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Mọi phòng khác đều chỉ mở từ thời điểm 4. Đợi tới lúc 4 rồi sang phòng `(0, 1)`, đến nơi lúc 5; đi tiếp xuống phòng `(1, 1)`, đến nơi lúc 6.
+
+### Giới hạn
+
+- `2 ≤ n = moveTime.length ≤ 50`
+- `2 ≤ m = moveTime[i].length ≤ 50`
+- `0 ≤ moveTime[i][j] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -20337,6 +22835,16 @@ moveTime = [[0, 1], [1, 2]]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Đợi tới lúc 4 rồi bước sang phòng `(0, 1)` mất 1 giây, tới nơi lúc 5. Bước thứ hai xuống phòng `(1, 1)` mất 2 giây, tới nơi lúc 7. Ở ví dụ thứ hai phải đi 4 bước, mất `1 + 2 + 1 + 2 = 6` giây.
+
+### Giới hạn
+
+- `2 ≤ n = moveTime.length ≤ 750`
+- `2 ≤ m = moveTime[i].length ≤ 750`
+- `0 ≤ moveTime[i][j] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Vướng mắc đầu tiên:** chi phí bước tiếp theo phụ thuộc vào **số bước đã đi**, tức phụ thuộc cả đường đi. Cách máy móc là nhân đôi trạng thái thành `(ô, số bước chẵn hay lẻ)` rồi chạy Dijkstra trên 2·n·m đỉnh. Cách đó đúng, nhưng có cách gọn hơn.
@@ -20429,6 +22937,21 @@ k = 3
 edges = [[0, 1, 7]], k = 1
 → 7
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 2 có 3 cạnh với trọng số 2, 12, 6, vượt quá `k = 2`. Xóa cạnh nhẹ nhất là cạnh 0-2 (trọng số 2), các đỉnh khác đều ổn. Còn lại `4 + 12 + 6 = 22`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ k ≤ n - 1`
+- `edges.length = n - 1`
+- `edges[i].length = 3`
+- `0 ≤ edges[i][0] ≤ n - 1`
+- `0 ≤ edges[i][1] ≤ n - 1`
+- `1 ≤ edges[i][2] ≤ 10⁶`
+- Dữ liệu vào được sinh sao cho `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -20534,6 +23057,23 @@ edges1 = [[0, 1]], edges2 = [[0, 1]], k = 0
 → [1, 1]
 ```
 
+### Giải thích ví dụ
+
+Trong cây 1, cả 5 đỉnh đều cách đỉnh 0 không quá 2 cạnh. Nối đỉnh 0 với đỉnh 0 của cây 2 đã tốn 1 cạnh, nên ở cây 2 chỉ tính các đỉnh cách điểm nối không quá 1 cạnh: 0, 1, 2, 3, tức 4 đỉnh. Tổng là `5 + 4 = 9`. Với đỉnh 1, cây 1 chỉ có 3 đỉnh đủ gần (1, 0, 2) nên được `3 + 4 = 7`.
+
+### Giới hạn
+
+- `2 ≤ n, m ≤ 1000`
+- `edges1.length = n - 1`
+- `edges2.length = m - 1`
+- `edges1[i].length = edges2[i].length = 2`
+- `edges1[i] = [a_i, b_i]`
+- `0 ≤ a_i, b_i < n`
+- `edges2[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < m`
+- Dữ liệu vào được sinh sao cho `edges1` và `edges2` tạo thành các cây hợp lệ
+- `0 ≤ k ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `i`, thử mọi cặp đỉnh để nối rồi BFS trên đồ thị ghép: O(n · n · m · (n + m)), quá chậm.
@@ -20632,6 +23172,22 @@ edges1 = [[0, 1]], edges2 = [[0, 1]]
 → [2, 2]
 ```
 
+### Giải thích ví dụ
+
+Trong cây 1, đỉnh 0 có mục tiêu là 0, 3, 4 (3 đỉnh), còn đỉnh 1 có mục tiêu là 1, 2 (2 đỉnh). Cây 2 chia thành nhóm `{0, 4, 7}` và nhóm `{1, 2, 3, 5, 6}`, hai đỉnh cùng nhóm cách nhau số cạnh chẵn. Chọn cạnh nối thích hợp thì lấy được nhóm 5 đỉnh, nên đỉnh 0 được `3 + 5 = 8` và đỉnh 1 được `2 + 5 = 7`.
+
+### Giới hạn
+
+- `2 ≤ n, m ≤ 10⁵`
+- `edges1.length = n - 1`
+- `edges2.length = m - 1`
+- `edges1[i].length = edges2[i].length = 2`
+- `edges1[i] = [a_i, b_i]`
+- `0 ≤ a_i, b_i < n`
+- `edges2[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < m`
+- Dữ liệu vào được sinh sao cho `edges1` và `edges2` tạo thành các cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS từ mọi đỉnh như phần I, O(n²). Nhưng giờ n, m tới 10^5 nên không được.
@@ -20724,6 +23280,15 @@ n = 4, m = 8
 n = 6, m = 2
 → -1
 ```
+
+### Giải thích ví dụ
+
+Không thể đi 10 → 11 → 12 vì 11 là số nguyên tố. Đường rẻ nhất là 10 → 20 → 21 → 22 → 12, tốn `10 + 20 + 21 + 22 + 12 = 85`. Ở ví dụ thứ ba, đích là 2, một số nguyên tố, nên không thể tới.
+
+### Giới hạn
+
+- `1 ≤ n, m < 10⁴`
+- `n` và `m` có cùng số chữ số
 
 ### Cách nghĩ
 
@@ -20842,6 +23407,26 @@ rates2 = [10.0]
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Ngày 1 đổi 1 EUR thành 2 USD, rồi thành `2 * 3 = 6` JPY. Ngày 2 đổi 6 JPY thành `6 * 4 = 24` USD, thành `24 * 5 = 120` CHF, rồi thành `120 * 6 = 720` EUR.
+
+### Giới hạn
+
+- `1 ≤ initialCurrency.length ≤ 3`
+- `initialCurrency` chỉ gồm chữ cái tiếng Anh viết hoa
+- `1 ≤ n = pairs1.length ≤ 10`
+- `1 ≤ m = pairs2.length ≤ 10`
+- `pairs1[i] = [startCurrency_i, targetCurrency_i]`
+- `pairs2[i] = [startCurrency_i, targetCurrency_i]`
+- `1 ≤ startCurrency_i.length, targetCurrency_i.length ≤ 3`
+- `startCurrency_i` và `targetCurrency_i` chỉ gồm chữ cái tiếng Anh viết hoa
+- `rates1.length = n`
+- `rates2.length = m`
+- `1.0 ≤ rates1[i], rates2[i] ≤ 10.0`
+- Dữ liệu vào được sinh sao cho đồ thị đổi tiền của mỗi ngày không có mâu thuẫn và không có chu trình
+- Dữ liệu vào được sinh sao cho kết quả không vượt quá `5·10¹⁰`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi chuỗi đổi tiền trong ngày 1 rồi mọi chuỗi trong ngày 2. Số đường đi có thể bùng nổ, và còn có chu trình.
@@ -20946,6 +23531,21 @@ threshold = 1
 → 2
 ```
 
+### Giải thích ví dụ
+
+Xóa cạnh 2 → 0 có trọng số 2. Các cạnh còn lại đều có trọng số 1 và mọi đỉnh vẫn tới được 0: 1 → 0, 3 → 0, 4 → 3 → 0, 2 → 1 → 0. Mỗi đỉnh chỉ có một cạnh đi ra, không vượt quá 2. Kết quả là 1.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ threshold ≤ n - 1`
+- `1 ≤ edges.length ≤ min(10⁵, n * (n - 1) / 2)`
+- `edges[i].length = 3`
+- `0 ≤ A_i, B_i < n`
+- `A_i ≠ B_i`
+- `1 ≤ W_i ≤ 10⁶`
+- Giữa hai đỉnh có thể có nhiều cạnh, nhưng trọng số của chúng phải khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập cạnh giữ lại, kiểm tra hai điều kiện: số tập con là `2^E`, không khả thi.
@@ -21047,6 +23647,17 @@ words = ["aa", "bb", "cc"]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Cần vừa có `a` trước `b`, vừa có `b` trước `a`, nên chuỗi dài 2 không đủ. Hai chuỗi dài 3 đạt được là `"bab"` (một `a`, hai `b`) và `"aba"` (hai `a`, một `b`), ứng với hai bảng tần suất bắt đầu bằng 1, 2 và 2, 1.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 256`
+- `words[i].length = 2`
+- Tất cả các chuỗi trong `words` dùng tổng cộng không quá 16 chữ cái thường khác nhau
+- Các chuỗi trong `words` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -21151,6 +23762,17 @@ properties = [[1, 1], [1, 1]], k = 2
 → 2
 ```
 
+### Giải thích ví dụ
+
+Với `k = 1`, hai hàng chỉ cần chung một giá trị. Hàng 0 và 1 chung số `1`; hàng 2 và 3 chung số `4`, hàng 3 và 4 chung số `5`; hàng `[7, 7]` không chung với ai. Ta được ba thành phần `{0, 1}`, `{2, 3, 4}`, `{5}`.
+
+### Giới hạn
+
+- `1 ≤ n = properties.length ≤ 100`
+- `1 ≤ m = properties[i].length ≤ 100`
+- `1 ≤ properties[i][j] ≤ 100`
+- `1 ≤ k ≤ m`
+
 ### Cách nghĩ
 
 - Đồ thị không được cho sẵn, ta phải **tự dựng cạnh** từ định nghĩa. Với tối đa 100 hàng, mỗi hàng 100 giá trị, kiểm tra mọi cặp hàng là chấp nhận được: khoảng 5·10^3 cặp, mỗi cặp tốn cỡ 100 phép so sánh.
@@ -21251,6 +23873,18 @@ conversions = [[0, 1, 1]]
 → [1, 1]
 ```
 
+### Giải thích ví dụ
+
+Một đơn vị loại 0 bằng chính nó là `1`, và bằng `2` đơn vị loại 1. Mỗi đơn vị loại 1 lại bằng 3 đơn vị loại 2, nên một đơn vị loại 0 bằng `2 · 3 = 6` đơn vị loại 2.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `conversions.length = n - 1`
+- `0 ≤ sourceUnit_i, targetUnit_i < n`
+- `1 ≤ conversionFactor_i ≤ 10⁹`
+- Dữ liệu đảm bảo đơn vị 0 đổi được sang mọi đơn vị khác bằng một tổ hợp quy tắc đổi duy nhất, không dùng quy tắc nào theo chiều ngược lại
+
 ### Cách nghĩ
 
 - **Mô hình hóa:** mỗi loại đơn vị là một đỉnh, mỗi quy tắc là một cạnh có trọng số (hệ số). `n` đỉnh, `n - 1` cạnh và mọi đỉnh đi tới được từ 0: đó là **cây gốc 0**.
@@ -21343,6 +23977,17 @@ matrix = [".#...", ".#.#.", ".#.#.", "...#."]
 matrix = ["."]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ô xuất phát có chữ `A`, dịch chuyển miễn phí tới ô `A` ở chính giữa `(1, 1)`. Từ đó đi xuống một bước và sang phải một bước là tới góc dưới phải, tổng cộng `2` bước.
+
+### Giới hạn
+
+- `1 ≤ m = matrix.length ≤ 10³`
+- `1 ≤ n = matrix[i].length ≤ 10³`
+- `matrix[i][j]` là `'#'`, `'.'` hoặc một chữ cái tiếng Anh in hoa
+- `matrix[0][0]` không phải là vật cản
 
 ### Cách nghĩ
 
@@ -21441,6 +24086,19 @@ classroom = ["LS", "RL"], energy = 4
 classroom = ["L.S", "RXL"], energy = 3
 → -1
 ```
+
+### Giải thích ví dụ
+
+Từ `S` ở góc trên trái, đi xuống thì gặp vật cản `X`, nên sang phải rồi đi xuống là tới mẩu rác `L`. Mất 2 bước và dùng vừa hết 2 đơn vị năng lượng.
+
+### Giới hạn
+
+- `1 ≤ m = classroom.length ≤ 20`
+- `1 ≤ n = classroom[i].length ≤ 20`
+- `classroom[i][j]` là một trong các ký tự `'S'`, `'L'`, `'R'`, `'X'` hoặc `'.'`
+- `1 ≤ energy ≤ 50`
+- Lưới có đúng một ô `'S'`
+- Lưới có tối đa 10 ô `'L'`
 
 ### Cách nghĩ
 
@@ -21554,6 +24212,19 @@ n = 3, k = 2, m = 2, time = [2, 5, 8], mul = [1.0, 1.5]
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, người có thời gian `2` và `8` qua trước mất `8 · 1.0 = 8`, giai đoạn tiến 8 bước theo modulo 2 nên vẫn là 0. Người `2` chèo về mất `2 · 1.0 = 2`, giai đoạn vẫn là 0. Sau đó `2` và `5` cùng qua mất `5 · 1.0 = 5`. Tổng là `8 + 2 + 5 = 15`.
+
+### Giới hạn
+
+- `1 ≤ n = time.length ≤ 12`
+- `1 ≤ k ≤ 5`
+- `1 ≤ m ≤ 5`
+- `1 ≤ time[i] ≤ 100`
+- `m = mul.length`
+- `0.5 ≤ mul[i] ≤ 2.0`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi kịch bản chuyến đi bằng quay lui: cây tìm kiếm khổng lồ, lại có thể lặp vô hạn (người qua rồi về).
@@ -21653,6 +24324,22 @@ n = 3, edges = [[0, 1, 4, 0], [1, 2, 3, 0], [0, 2, 1, 0]], k = 2
 n = 3, edges = [[0, 1, 1, 1], [1, 2, 1, 1], [2, 0, 1, 1]], k = 0
 → -1
 ```
+
+### Giải thích ví dụ
+
+Cây khung phải dùng cả hai cạnh. Cạnh `0 - 1` là bắt buộc với độ bền `2` và không được nâng cấp; cạnh `1 - 2` nâng cấp được từ `3` lên `6`. Độ bền nhỏ nhất vẫn là `2`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ edges.length ≤ 10⁵`
+- `edges[i] = [u_i, v_i, s_i, must_i]`
+- `0 ≤ u_i, v_i < n`
+- `u_i ≠ v_i`
+- `1 ≤ s_i ≤ 10⁵`
+- `must_i` là `0` hoặc `1`
+- `0 ≤ k ≤ n`
+- Không có cạnh lặp lại
 
 ### Cách nghĩ
 
@@ -21754,6 +24441,19 @@ edges = [[0, 1, 0, 3], [1, 3, 7, 8], [0, 2, 1, 5], [2, 3, 4, 7]]
 n = 3, edges = [[1, 0, 1, 3], [1, 2, 3, 5]]
 → -1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đợi ở đỉnh 0 tới lúc 1 rồi sang đỉnh 2, đến lúc 2. Đợi tiếp tới lúc 4 khi cạnh `2 → 3` mở, đi và tới đích lúc `5`. Đường qua đỉnh 1 phải đợi tới lúc 7 mới đi được cạnh cuối nên tới lúc 8.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ edges.length ≤ 10⁵`
+- `edges[i] = [u_i, v_i, start_i, end_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `u_i ≠ v_i`
+- `0 ≤ start_i ≤ end_i ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -21858,6 +24558,22 @@ c = 1, connections = [], queries = [[1, 1], [2, 1], [2, 1], [1, 1]]
 → [1, -1]
 ```
 
+### Giải thích ví dụ
+
+Cả 5 trạm cùng một lưới. Trạm 3 đang hoạt động nên tự kiểm tra, cho `3`. Sau khi tắt trạm 1, hỏi trạm 1 thì trạm nhỏ nhất còn hoạt động là `2`. Tắt tiếp trạm 2 rồi hỏi trạm 2 thì trạm nhỏ nhất còn lại là `3`.
+
+### Giới hạn
+
+- `1 ≤ c ≤ 10⁵`
+- `0 ≤ n = connections.length ≤ min(10⁵, c * (c - 1) / 2)`
+- `connections[i].length = 2`
+- `1 ≤ u_i, v_i ≤ c`
+- `u_i ≠ v_i`
+- `1 ≤ queries.length ≤ 2·10⁵`
+- `queries[i].length = 2`
+- `queries[i][0]` là 1 hoặc 2
+- `1 ≤ queries[i][1] ≤ c`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn hỏi thì duyệt cả lưới tìm trạm nhỏ nhất còn sống, O(c) mỗi lần, quá chậm với `10^5` truy vấn.
@@ -21956,6 +24672,21 @@ n = 3, edges = [[0, 2, 5]], k = 2
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, tại `t = 2` cạnh `0 - 1` biến mất, còn hai thành phần `{0}` và `{1, 2}`. Phải tới `t = 4` cạnh `1 - 2` mới biến mất và có đủ 3 thành phần, nên đáp án là `4`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ edges.length ≤ 10⁵`
+- `edges[i] = [u_i, v_i, time_i]`
+- `0 ≤ u_i, v_i < n`
+- `u_i ≠ v_i`
+- `1 ≤ time_i ≤ 10⁹`
+- `1 ≤ k ≤ n`
+- Không có cạnh lặp lại
+
 ### Cách nghĩ
 
 - **Cách thẳng:** tìm kiếm nhị phân trên `t`, mỗi lần dựng union-find với các cạnh có thời điểm `> t` rồi đếm thành phần. Đúng, vì số thành phần chỉ tăng khi `t` tăng, nhưng tốn thêm một thừa số log.
@@ -22047,6 +24778,20 @@ n = 4, edges = [[0, 1, 5], [1, 2, 5], [2, 3, 5]], k = 1
 n = 1, edges = [], k = 1
 → 0
 ```
+
+### Giải thích ví dụ
+
+Xóa cạnh `3 - 4` nặng 6, còn hai thành phần `{0, 1, 2, 3}` và `{4}`. Thành phần đầu có cạnh lớn nhất nặng `4`, thành phần sau có chi phí 0, nên kết quả là `4`. Nếu giữ cạnh nặng 6 thì chi phí lớn nhất sẽ là 6.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 5·10⁴`
+- `0 ≤ edges.length ≤ 10⁵`
+- `edges[i].length = 3`
+- `0 ≤ u_i, v_i < n`
+- `1 ≤ w_i ≤ 10⁶`
+- `1 ≤ k ≤ n`
+- Đồ thị đầu vào liên thông
 
 ### Cách nghĩ
 
@@ -22146,6 +24891,19 @@ grid = [[3, 0, 3, 0], [0, 3, 0, 3], [3, 0, 3, 0]], k = 3
 grid = [[0]], k = 1
 → 0
 ```
+
+### Giải thích ví dụ
+
+Có bốn đảo. Đảo góc trên trái `2, 1, 5` có tổng 8; ô `5` ở cột cuối có tổng 5; đảo `1, 1, 4, 7, 2` có tổng 15; ô `8` ở góc dưới có tổng 8. Chỉ `5` và `15` chia hết cho 5, nên có `2` đảo.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 1000`
+- `1 ≤ m * n ≤ 10⁵`
+- `0 ≤ grid[i][j] ≤ 10⁶`
+- `1 ≤ k ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -22252,6 +25010,15 @@ nums = [4, 6, 5, 8]
 → 3
 ```
 
+### Giải thích ví dụ
+
+Từ chỉ số 0 sang chỉ số 1 mất một bước. Ở đó `nums[1] = 2` là số nguyên tố, mà `6` chia hết cho 2, nên dịch chuyển thẳng tới chỉ số 3. Tổng cộng `2` bước.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Mọi bước đều tốn 1** → đường ngắn nhất trên đồ thị không trọng số → **BFS**.
@@ -22345,9 +25112,21 @@ n = 4, edges = [[0, 1, 3], [3, 1, 1], [2, 3, 4], [0, 2, 2]]
 n = 4, edges = [[0, 2, 1], [2, 1, 1], [1, 3, 1], [2, 3, 3]]
 → 3
 
-n = 2, edges = []
-→ -1
+n = 2, edges = [[1, 0, 5]]
+→ 10
 ```
+
+### Giải thích ví dụ
+
+Đi `0 → 1` tốn `3`. Tại đỉnh 1, đảo cạnh `3 → 1` để đi sang đỉnh 3 với chi phí `2 · 1 = 2`, tổng là `5`. Đường không đảo cạnh `0 → 2 → 3` tốn `2 + 4 = 6`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 5·10⁴`
+- `1 ≤ edges.length ≤ 10⁵`
+- `edges[i] = [u_i, v_i, w_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `1 ≤ w_i ≤ 1000`
 
 ### Cách nghĩ
 
@@ -22445,6 +25224,16 @@ s = "0101", k = 3
 s = "101", k = 2
 → -1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"0101"` có số 0 ở vị trí 0 và 2. Lật các vị trí `0, 1, 3` được `"1000"`, rồi lật `1, 2, 3` được `"1111"`. Một thao tác lật đúng 3 vị trí nên không thể chỉ sửa hai số 0, do đó cần `2` thao tác.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s[i]` là `'0'` hoặc `'1'`
+- `1 ≤ k ≤ s.length`
 
 ### Cách nghĩ
 
@@ -22545,6 +25334,16 @@ nums1 = [4, 5], nums2 = [4, 5]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Cắt đoạn `[3]` ở đầu `nums1`, còn lại `[1, 2]`, rồi chèn vào cuối được `[1, 2, 3]`, đúng bằng `nums2`. Hai mảng ban đầu khác nhau nên cần đúng `1` thao tác.
+
+### Giới hạn
+
+- `2 ≤ n = nums1.length = nums2.length ≤ 6`
+- `-10⁵ ≤ nums1[i], nums2[i] ≤ 10⁵`
+- `nums2` là một hoán vị của `nums1`
+
 ### Cách nghĩ
 
 - **Thử tìm công thức:** bài toán "sắp xếp bằng cắt dán khối" (block move) nói chung rất khó, không có công thức đơn giản. Cố gắng tham lam dễ sai.
@@ -22643,6 +25442,17 @@ points = [[2, 3], [2, 2], [1, 1], [4, 5]]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, thêm điểm `[1, 2]`. Nó cùng hoành độ với `[1, 1]` và cùng tung độ với `[2, 2]`, rồi `[2, 2]` kích hoạt tiếp `[2, 3]` vì cùng hoành độ. Tính cả điểm mới là 4 điểm; riêng `[4, 5]` không được kích hoạt.
+
+### Giới hạn
+
+- `1 ≤ points.length ≤ 10⁵`
+- `points[i] = [x_i, y_i]`
+- `-10⁹ ≤ x_i, y_i ≤ 10⁹`
+- `points` gồm các tọa độ đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí đặt điểm mới rồi loang (BFS). Tọa độ tới 10^9 và có 10^5 điểm, không khả thi.
@@ -22734,6 +25544,19 @@ n = 3, edges = [[0, 1, 1], [1, 2, 1], [0, 2, 0]]
 n = 3, edges = [[0, 1, 0]]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Hai cạnh đầu chưa tạo chu trình nên được giữ. Cạnh thứ ba khép kín tam giác 0, 1, 2 với tổng trọng số `1 + 1 + 1 = 3`, là số lẻ, nên bị bỏ. Đáp án là 2; nếu cạnh thứ ba có trọng số 0 như ở ví dụ thứ hai thì tổng là 2 và nó được giữ.
+
+### Giới hạn
+
+- `3 ≤ n ≤ 5·10⁴`
+- `1 ≤ edges.length ≤ 5·10⁴`
+- `edges[i] = [u_i, v_i, w_i]`
+- `0 ≤ u_i < v_i < n`
+- Các cạnh đôi một khác nhau
+- `w_i = 0` hoặc `w_i = 1`
 
 ### Cách nghĩ
 
@@ -22828,6 +25651,17 @@ matrix = [[0]]
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Mỗi hàng của ma trận có đúng hai số 1: đỉnh 0 nối với 1 và 2, đỉnh 1 nối với 0 và 2, đỉnh 2 nối với 0 và 1. Đồ thị là một tam giác nên mọi đỉnh có bậc 2.
+
+### Giới hạn
+
+- `1 ≤ n = matrix.length = matrix[i].length ≤ 100`
+- `matrix[i][i] = 0`
+- `matrix[i][j]` là 0 hoặc 1
+- `matrix[i][j] = matrix[j][i]`
+
 ### Cách nghĩ
 
 - Trong ma trận kề, ô `[i][j] = 1` nghĩa là có cạnh giữa `i` và `j`. Hàng `i` vì thế liệt kê đúng các hàng xóm của `i`.
@@ -22912,6 +25746,21 @@ n = 3, m = 3, sources = [[0, 1, 3], [1, 1, 5]]
 n = 2, m = 2, sources = [[1, 1, 5]]
 → [[5, 5], [5, 5]]
 ```
+
+### Giải thích ví dụ
+
+Bước đầu, màu 1 tô ô `(0,1)` và `(1,0)`, màu 2 tô ô `(1,2)` và `(2,1)`. Bước hai, ba ô `(0,2)`, `(1,1)`, `(2,0)` đều bị cả hai màu chạm tới cùng lúc, nên lấy màu lớn hơn là 2.
+
+### Giới hạn
+
+- `1 ≤ n, m ≤ 10⁵`
+- `1 ≤ n * m ≤ 10⁵`
+- `1 ≤ sources.length ≤ n * m`
+- `sources[i] = [r_i, c_i, color_i]`
+- `0 ≤ r_i ≤ n - 1`
+- `0 ≤ c_i ≤ m - 1`
+- `1 ≤ color_i ≤ 10⁶`
+- Mọi cặp `(r_i, c_i)` trong `sources` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -23009,6 +25858,19 @@ nums = [1], edges = []
 nums = [0, 0, 0], edges = [[0, 1], [1, 2], [0, 2]]
 → 7
 ```
+
+### Giải thích ví dụ
+
+Tập chỉ gồm đỉnh 1 có tổng 0, tập gồm cả ba đỉnh có tổng 2 và liên thông, hai tập này đạt. Các tập `{0}`, `{2}`, `{0, 1}`, `{1, 2}` có tổng 1, còn `{0, 2}` có tổng 2 nhưng hai đỉnh không nối trực tiếp với nhau. Đáp án là 2.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 13`
+- `nums[i]` là 0 hoặc 1
+- `0 ≤ edges.length ≤ n * (n - 1) / 2`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i < v_i < n`
+- Các cạnh đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -23111,6 +25973,23 @@ prices = [10, 11, 1]
 roads = [[0, 2, 1, 3], [1, 2, 3, 4], [0, 1, 5, 2]]
 → [5, 11, 1]
 ```
+
+### Giải thích ví dụ
+
+Từ cửa hàng 0, mua tại chỗ tốn 8. Đi sang cửa hàng 1 tốn 1, mua táo giá 3, mang về tốn `1 * 2 = 2`, tổng là 6, rẻ hơn. Cửa hàng 1 mua tại chỗ với giá 3 là rẻ nhất.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 1000`
+- `prices.length = n`
+- `1 ≤ prices[i] ≤ 10⁹`
+- `0 ≤ roads.length ≤ min(n * (n - 1) / 2, 2000)`
+- `roads[i] = [u_i, v_i, cost_i, tax_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `u_i ≠ v_i`
+- `1 ≤ cost_i ≤ 10⁹`
+- `1 ≤ tax_i ≤ 100`
+- Không có cạnh lặp lại
 
 ### Cách nghĩ
 
@@ -23220,6 +26099,21 @@ k = 2
 n = 3, edges = [[0, 1, 1], [1, 2, 1]], labels = "aaa", k = 2
 → -1
 ```
+
+### Giải thích ví dụ
+
+Đường `0 → 1 → 2` chỉ tốn 2 nhưng đọc ra `aab`, có hai chữ `a` liên tiếp, vượt quá `k = 1`. Đường đi thẳng `0 → 2` đọc ra `ab`, hợp lệ, với chi phí 3. Ở ví dụ thứ hai, `k = 2` nên đường `aab` được phép và đáp án giảm còn 2.
+
+### Giới hạn
+
+- `1 ≤ n = labels.length ≤ 5·10⁴`
+- `0 ≤ edges.length ≤ 5·10⁴`
+- `edges[i] = [u_i, v_i, w_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `u_i ≠ v_i`
+- `1 ≤ w_i ≤ 10⁴`
+- `labels` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ k ≤ 50`
 
 ### Cách nghĩ
 
@@ -23337,6 +26231,22 @@ target = 3
 → [-1, -1]
 ```
 
+### Giải thích ví dụ
+
+Đường `0 → 1 → 4` chỉ mất 2 đơn vị thời gian nhưng cần `2 + 3 = 5` năng lượng, vượt quá 4. Đường `0 → 2 → 3 → 4` cần `2 + 1 + 1 = 4` năng lượng, vừa đủ, và mất 3 đơn vị thời gian. Vì thế kết quả là `[3, 0]`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 1000`
+- `0 ≤ edges.length ≤ 1000`
+- `edges[i] = [u_i, v_i, t_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `1 ≤ t_i ≤ 10⁹`
+- `1 ≤ power ≤ 1000`
+- `cost.length = n`
+- `1 ≤ cost[i] ≤ 2000`
+- `0 ≤ source, target ≤ n - 1`
+
 ### Cách nghĩ
 
 - **Dijkstra theo thời gian trên đỉnh:** sai, vì đến một đỉnh nhanh hơn nhưng còn ít năng lượng có thể không đi tiếp được, trong khi đường chậm hơn còn nhiều năng lượng lại tới đích.
@@ -23436,6 +26346,18 @@ m = 2, n = 3, penalty = [[8, 0, 9], [7, 4, 1]]
 → 12
 ```
 
+### Giải thích ví dụ
+
+Vào ô xuất phát tốn 1. Hành động 1 đi xuống ô `(1, 0)` đúng quy tắc, tốn 2. Hành động 2 đi sang phải là ngược quy tắc nên trả phạt 1 của ô `(1, 0)`, cộng 4 để vào ô đích. Tổng là `1 + 2 + 1 + 4 = 8`. Nếu đi qua ô `(0, 1)` thì phạt là 3, tốn 10.
+
+### Giới hạn
+
+- `1 ≤ m, n ≤ 10⁵`
+- `2 ≤ m * n ≤ 10⁵`
+- `penalty.length = m`
+- `penalty[i].length = n`
+- `0 ≤ penalty[i][j] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Thử quy hoạch động theo hàng/cột như [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064)?** Không được: ở đây được đi cả bốn hướng và được đứng chờ, nên đường tối ưu có thể vòng vèo (ví dụ chờ một nhịp với phạt 0 để lần đi tiếp theo hợp quy tắc). Không có thứ tự tô bảng nào bảo đảm ô trước đã tối ưu.
@@ -23531,6 +26453,17 @@ grid = [[4, 1, 9], [3, 2, 5], [4, 8, 6]], k = 2
 grid = [[1, 9], [3, 4]], k = 0
 → -1
 ```
+
+### Giải thích ví dụ
+
+Đi xuống rồi sang phải hai lần qua các ô `2, 1, 4, 5`, chỉ rẽ một lần, tốn `2 + 1 + 4 + 5 = 12`. Đường một lần rẽ còn lại là sang phải hai lần rồi xuống, qua `2, 7, 3, 5`, tốn 17.
+
+### Giới hạn
+
+- `1 ≤ m = grid.length ≤ 75`
+- `1 ≤ n = grid[i].length ≤ 75`
+- `0 ≤ grid[i][j] ≤ 1000`
+- `0 ≤ k < min(m, n)`
 
 ### Cách nghĩ
 
@@ -23632,6 +26565,21 @@ edges = [[0, 1, 2], [1, 2, 3], [0, 2, 5], [2, 3, 1]]
 requiredSignals = [3, 1, 2, 1]
 → [0, 2, 5, 6]
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 1 cần một tín hiệu và nhận được từ đỉnh 0 lúc 1, nên bật lúc 1. Đỉnh 2 cần tín hiệu từ hai đỉnh khác nhau nhưng chỉ có một cạnh đi vào, nên không bao giờ bật và nhận `-1`.
+
+### Giới hạn
+
+- `2 ≤ n = requiredSignals.length ≤ 10⁵`
+- `0 ≤ edges.length ≤ 10⁵`
+- `edges[i] = [u_i, v_i, delay_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `u_i ≠ v_i`
+- `1 ≤ delay_i ≤ 10⁹`
+- Có tối đa một cạnh có hướng từ một đỉnh `u_i` bất kỳ đến một đỉnh `v_i` bất kỳ
+- `1 ≤ requiredSignals[i] ≤ n - 1`
 
 ### Cách nghĩ
 
@@ -23740,6 +26688,20 @@ grid = [[1]], target = [0, 0]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Vào lưới từ phía trên qua ô `(0, 0)` tốn 1 bước, sang phải tới `(0, 1)`, xuống `(1, 1)`, rồi sang phải tới đích `(1, 2)`, tổng 4 bước. Ô `(0, 0)` là lối vào duy nhất vì chỉ nó có cạnh mở trên biên.
+
+### Giới hạn
+
+- `1 ≤ m = grid.length, n = grid[i].length ≤ 1000`
+- `1 ≤ m * n ≤ 10⁵`
+- `0 ≤ grid[r][c] ≤ 15`
+- `target = [tr, tc]`
+- `0 ≤ tr < m`
+- `0 ≤ tc < n`
+- Với hai ô kề nhau bất kỳ, cạnh chung hoặc mở ở cả hai ô, hoặc đóng ở cả hai ô
+
 ### Cách nghĩ
 
 - Mọi bước đều tốn 1, nên đây là **đường đi ngắn nhất trên đồ thị không trọng số**: BFS.
@@ -23835,6 +26797,15 @@ nums = [3, 4, 3]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Các cặp đối xứng là `(1, 4)`, `(2, 1)` và `(3, 3)`. Vì vậy `1`, `2` và `4` phải trở thành cùng một giá trị. Đổi `4` thành `1` rồi đổi `2` thành `1`, được `[1, 1, 3, 3, 1, 1]` sau 2 thao tác.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng: gặp cặp đối xứng khác nhau thì đổi một bên thành bên kia. Cách này dễ đếm sai, vì một lần đổi `x` ảnh hưởng tới mọi vị trí chứa `x`, có thể sửa luôn (hoặc làm hỏng) những cặp khác.
@@ -23929,6 +26900,20 @@ nums = [2, 1, 0], pre = [2, 1], cost = [5, 8]
 nums = [0, 1, 3, 2], pre = [2, 3, 4], cost = [1, 1, 9]
 → 12
 ```
+
+### Giải thích ví dụ
+
+Đảo ngược cả 4 phần tử với giá 7, mảng thành `[1, 0, 2, 3]`. Sau đó đảo 2 phần tử đầu với giá 2, được `[0, 1, 2, 3]`. Tổng chi phí là `7 + 2 = 9`.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 8`
+- `0 ≤ nums[i] ≤ n - 1`
+- `1 ≤ pre.length = cost.length ≤ n`
+- `1 ≤ pre[i] ≤ n`
+- `1 ≤ cost[i] ≤ 10⁵`
+- `nums` là một hoán vị của các số nguyên từ 0 đến `n - 1`
+- Các số nguyên trong `pre` đôi một khác nhau
 
 ### Cách nghĩ
 

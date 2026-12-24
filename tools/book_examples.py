@@ -55,6 +55,15 @@ NOTES = {
     "CustomFunction": "`function_id` chỉ chọn công thức ẩn; hàm nhận `customfunction` (gọi `f(x, y)`) và `z`.",
 }
 
+# Test cases (counted from 1) that go beyond the limits on the page, so they are not shown as examples.
+BEYOND_LIMITS = {
+    493: [3], 638: [3], 764: [3, 4, 7], 801: [3], 841: [3], 974: [3, 6], 1007: [3], 1293: [3, 4, 9], 1330: [3],
+    1629: [3], 1685: [3], 1725: [3], 1782: [3, 4], 1938: [3], 2055: [3, 4], 2338: [3, 4], 2389: [3, 5],
+    2391: [3, 4], 2444: [3, 4], 2493: [3, 4], 2606: [3], 2654: [3, 4], 2673: [3], 2824: [3, 6], 3425: [3],
+    3452: [3], 3472: [3, 4, 6, 7], 3486: [3], 3505: [3, 7], 3547: [3], 3578: [3], 3638: [3], 3650: [3],
+    3651: [3, 4], 3669: [3], 3796: [3, 4, 5, 6, 7],
+}
+
 
 def dump(value):
     """JSON text, with the test files' checks written as words."""
@@ -189,7 +198,10 @@ def function_section(folder, tests, tree):
     if types.get("input") == "Rand7":
         return lines + ["```text", f"rand10()\n→ {dump(tests['cases'][0]['output'])}", "```", ""], [NOTES["Rand7"]]
     short, fallback = [], None
-    for case in tests["cases"]:
+    beyond = BEYOND_LIMITS.get(int(os.path.basename(folder).split("-")[0]), [])
+    for number, case in enumerate(tests["cases"], 1):
+        if number in beyond:
+            continue
         if len(json.dumps(case)) > 4 * MAX_CHARS and (short or fallback):
             continue
         before = any_answer

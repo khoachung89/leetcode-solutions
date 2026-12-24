@@ -111,6 +111,16 @@ l1 = [9, 9, 9, 9, 9, 9, 9], l2 = [9, 9, 9, 9]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Đọc từ hàng đơn vị, hai danh sách là các số 342 và 465. Tổng `342 + 465 = 807`, viết lại từ hàng đơn vị thành `[7, 0, 8]`.
+
+### Giới hạn
+
+- Số nút của mỗi danh sách nằm trong khoảng `[1, 100]`
+- `0 ≤ Node.val ≤ 9`
+- Dữ liệu đảm bảo số mà danh sách biểu diễn không có chữ số 0 thừa ở đầu
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đọc mỗi danh sách thành một số nguyên, cộng lại, rồi tách tổng thành chữ số. Cách này vỡ ngay khi danh sách dài cả trăm nút: số vượt quá `int`/`long` (Python thì chịu được nhờ số lớn, nhưng JS, C# thì không), và nó bỏ qua cấu trúc sẵn có của dữ liệu.
@@ -213,6 +223,17 @@ head = [1, 2], n = 1
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Đếm từ cuối danh sách, nút 5 đứng thứ nhất và nút 4 đứng thứ hai. Với `n = 2`, nút 4 bị bỏ, nút 3 nối thẳng sang nút 5 và còn lại `[1, 2, 3, 5]`.
+
+### Giới hạn
+
+- Số nút của danh sách là `sz`
+- `1 ≤ sz ≤ 30`
+- `0 ≤ Node.val ≤ 100`
+- `1 ≤ n ≤ sz`
+
 ### Cách nghĩ
 
 - **Ngây thơ (hai lượt):** đi một lượt để đếm độ dài `L`, rồi đi lượt thứ hai tới nút thứ `L - n` (nút đứng trước nút cần xóa). Cách này hoàn toàn đúng và vẫn O(L), nhưng đề gợi ý thử làm trong **một lượt**.
@@ -312,6 +333,16 @@ list1 = [], list2 = [0]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Hai danh sách góp tổng cộng sáu nút: 1, 2, 4 và 1, 3, 4. Xếp chung theo thứ tự tăng dần được `[1, 1, 2, 3, 4, 4]`; các giá trị 1 và 4 có ở cả hai bên nên đều xuất hiện hai lần.
+
+### Giới hạn
+
+- Số nút của mỗi danh sách nằm trong khoảng `[0, 50]`
+- `-100 ≤ Node.val ≤ 100`
+- Cả `list1` và `list2` đều được sắp xếp không giảm
 
 ### Cách nghĩ
 
@@ -416,6 +447,19 @@ lists = [[]]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Ba danh sách có `3 + 3 + 2 = 8` nút. Gộp lại và xếp tăng dần, số 1 và số 4 mỗi số xuất hiện hai lần (từ danh sách thứ nhất và thứ hai), nên được `[1, 1, 2, 3, 4, 4, 5, 6]`.
+
+### Giới hạn
+
+- `k = lists.length`
+- `0 ≤ k ≤ 10⁴`
+- `0 ≤ lists[i].length ≤ 500`
+- `-10⁴ ≤ lists[i][j] ≤ 10⁴`
+- `lists[i]` được sắp xếp tăng dần
+- Tổng các `lists[i].length` không vượt quá `10⁴`
 
 ### Cách nghĩ
 
@@ -528,6 +572,15 @@ head = [1]
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Bốn nút chia thành hai cặp `(1, 2)` và `(3, 4)`. Đổi chỗ trong từng cặp được `(2, 1)` và `(4, 3)`, nối lại thành `[2, 1, 4, 3]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 100]`
+- `0 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Đường tắt bị cấm:** đổi `val` của hai nút là xong, nhưng đề không cho. Đề muốn ta luyện thao tác thật sự với con trỏ.
@@ -633,6 +686,16 @@ head = [1], k = 1
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Với `k = 2`, danh sách chia thành các khối `(1, 2)`, `(3, 4)` và `(5)`. Hai khối đầu đủ 2 nút nên bị đảo thành `(2, 1)` và `(4, 3)`; khối cuối chỉ có một nút nên giữ nguyên.
+
+### Giới hạn
+
+- Số nút của danh sách là `n`
+- `1 ≤ k ≤ n ≤ 5000`
+- `0 ≤ Node.val ≤ 1000`
 
 ### Cách nghĩ
 
@@ -742,6 +805,16 @@ head = [], k = 0
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Lần xoay thứ nhất đưa nút 5 lên đầu, được `[5, 1, 2, 3, 4]`. Lần thứ hai đưa nút 4 lên đầu, được `[4, 5, 1, 2, 3]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 500]`
+- `-100 ≤ Node.val ≤ 100`
+- `0 ≤ k ≤ 2·10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đúng như đề: lặp `k` lần, mỗi lần đi tới nút áp chót để cắt nút cuối đưa lên đầu. Mỗi lần mất O(L), tổng O(k · L); với `k` tới hai tỷ thì không thể.
@@ -849,6 +922,16 @@ head = []
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Số 3 và số 4 đều xuất hiện hai lần nên mọi nút mang hai giá trị này bị xóa sạch, không giữ lại nút nào. Còn lại 1, 2, 5 là các giá trị chỉ xuất hiện một lần.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 300]`
+- `-100 ≤ Node.val ≤ 100`
+- Danh sách đảm bảo được sắp xếp tăng dần
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đếm tần suất bằng bảng băm trong lượt đầu, lượt hai xóa các nút có tần suất lớn hơn 1. Đúng, O(n) thời gian nhưng O(n) bộ nhớ, và bỏ phí thông tin "đã sắp xếp".
@@ -954,6 +1037,16 @@ head = []
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, số 1 và số 3 đều có hai nút, mỗi số bỏ bớt một nút và giữ lại một. Số 2 vốn chỉ có một nút nên danh sách còn `[1, 2, 3]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 300]`
+- `-100 ≤ Node.val ≤ 100`
+- Danh sách đảm bảo được sắp xếp tăng dần
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dùng một tập hợp ghi nhận các giá trị đã gặp, nút nào có giá trị đã có trong tập thì xóa. Đúng với cả danh sách chưa sắp xếp, nhưng tốn O(n) bộ nhớ.
@@ -1054,6 +1147,16 @@ head = [], x = 0
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Các nút nhỏ hơn 3 theo thứ tự ban đầu là 1, 2, 2; các nút lớn hơn hoặc bằng 3 là 4, 3, 5. Đặt nhóm nhỏ trước, nhóm lớn sau, được `[1, 2, 2, 4, 3, 5]`; số 4 vẫn đứng trước số 3 vì phải giữ thứ tự cũ.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 200]`
+- `-100 ≤ Node.val ≤ 100`
+- `-200 ≤ x ≤ 200`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép giá trị ra hai mảng (nhỏ hơn `x` và còn lại), rồi ghi đè lần lượt vào các nút. Đúng nhưng tốn O(n) bộ nhớ.
@@ -1150,6 +1253,17 @@ head = [3, 5], left = 1, right = 2
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Các nút ở vị trí 2 đến 4 là 2, 3, 4, đảo lại thành 4, 3, 2. Nút 1 ở đầu và nút 5 ở cuối đứng yên, nên được `[1, 4, 3, 2, 5]`.
+
+### Giới hạn
+
+- Số nút của danh sách là `n`
+- `1 ≤ n ≤ 500`
+- `-500 ≤ Node.val ≤ 500`
+- `1 ≤ left ≤ right ≤ n`
 
 ### Cách nghĩ
 
@@ -1252,6 +1366,16 @@ head = [[3, null], [3, 0], [3, null]]
 
 - Mỗi nút được viết là `[val, chỉ số nút mà random trỏ tới]`.
 
+### Giải thích ví dụ
+
+Cặp `[13, 0]` nghĩa là nút 13 có `random` trỏ tới nút ở chỉ số 0, tức nút 7; cặp `[11, 4]` trỏ tới nút 1 ở cuối. Trong bản sao, nút 13 mới phải trỏ tới nút 7 mới chứ không phải nút 7 cũ, nên viết ra thì giống hệt đầu vào.
+
+### Giới hạn
+
+- `0 ≤ n ≤ 1000`
+- `-10⁴ ≤ Node.val ≤ 10⁴`
+- `Node.random` là `null` hoặc trỏ tới một nút nào đó trong danh sách liên kết
+
 ### Cách nghĩ
 
 - **Khó khăn thật sự** nằm ở `random`: khi sao nút `X`, nút mà `X.random` trỏ tới có thể ở phía sau và **chưa được sao**. Ta không biết trỏ bản sao vào đâu.
@@ -1351,6 +1475,16 @@ head = [1], pos = -1
 
 - `pos` là chỉ số của nút mà nút cuối nối tới (`-1` là không có vòng). Nó chỉ dùng để mô tả danh sách, hàm không nhận được giá trị này.
 
+### Giải thích ví dụ
+
+`pos = 1` nghĩa là nút cuối `-4` nối ngược về nút 2 ở chỉ số 1. Đi theo `next` sẽ gặp `3, 2, 0, -4, 2, 0, -4, …` lặp mãi, nên có chu trình. Ở ví dụ thứ ba, nút duy nhất trỏ tới `null` nên đi một bước là hết.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+- `pos` là `-1` hoặc một chỉ số hợp lệ trong danh sách liên kết
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** đi mãi và đếm bước, quá một ngưỡng thì kết luận có vòng. Dựa vào giới hạn đề, mong manh và không phải thuật toán thật sự.
@@ -1448,6 +1582,16 @@ head = [1], pos = -1
 
 - `pos` là chỉ số của nút mà nút cuối nối tới (`-1` là không có vòng). Nó chỉ dùng để mô tả danh sách, hàm không nhận được giá trị này.
 - Kết quả được ghi bằng chỉ số của nút trả về (`-1` nếu hàm trả về `null`).
+
+### Giải thích ví dụ
+
+Nút cuối `-4` nối về nút ở chỉ số 1 (giá trị 2), nên chu trình là `2 → 0 → -4 → 2`. Đi từ đầu danh sách, nút 3 nằm ngoài vòng còn nút 2 là nút đầu tiên bị gặp lại, vì vậy kết quả là nút ở chỉ số 1.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+- `pos` là `-1` hoặc một chỉ số hợp lệ trong danh sách liên kết
 
 ### Cách nghĩ
 
@@ -1547,6 +1691,15 @@ head = [1]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, lấy xen kẽ từ hai đầu: 1 ở đầu, 5 ở cuối, rồi 2, rồi 4, còn lại 3 ở giữa đứng sau cùng. Kết quả là `[1, 5, 2, 4, 3]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 5·10⁴]`
+- `1 ≤ Node.val ≤ 1000`
 
 ### Cách nghĩ
 
@@ -1656,6 +1809,15 @@ head = [1]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Lần lượt chèn từng nút vào phần đã sắp: bắt đầu có `[4]`, chèn 2 được `[2, 4]`, chèn 1 được `[1, 2, 4]`, chèn 3 vào giữa 2 và 4 được `[1, 2, 3, 4]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 5000]`
+- `-5000 ≤ Node.val ≤ 5000`
+
 ### Cách nghĩ
 
 - **Nhắc lại sắp xếp chèn trên mảng:** giữ một tiền tố đã sắp xếp; lấy phần tử kế tiếp, dịch các phần tử lớn hơn sang phải để chừa chỗ, rồi đặt nó vào. Chi phí lớn nằm ở việc **dịch chuyển**.
@@ -1759,6 +1921,15 @@ head = []
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, giá trị nhỏ nhất là `-1` nên vẫn đứng đầu, số 0 từ cuối danh sách chuyển lên thứ hai, còn 5 chuyển xuống cuối. Kết quả là `[-1, 0, 3, 4, 5]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 5·10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -1873,6 +2044,21 @@ skipB = 2
 
 - `skipA`, `skipB` là số nút trước chỗ giao nhau (`intersectVal = 0`: không giao). Chúng chỉ mô tả dữ liệu; hàm chỉ nhận hai nút đầu `headA`, `headB`.
 
+### Giải thích ví dụ
+
+Hai danh sách dùng chung phần đuôi `8 → 4 → 5`; trước đó danh sách A có 2 nút riêng, danh sách B có 3 nút riêng. Nút giá trị 1 đứng ngay trước số 8 ở cả hai bên chỉ trùng giá trị chứ là hai nút khác nhau, nên nút chung đầu tiên là nút 8.
+
+### Giới hạn
+
+- Số nút của `listA` là `m`
+- Số nút của `listB` là `n`
+- `1 ≤ m, n ≤ 3·10⁴`
+- `1 ≤ Node.val ≤ 10⁵`
+- `0 ≤ skipA ≤ m`
+- `0 ≤ skipB ≤ n`
+- `intersectVal` là `0` nếu `listA` và `listB` không giao nhau
+- `intersectVal = listA[skipA] = listB[skipB]` nếu `listA` và `listB` giao nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút của A, duyệt cả B để xem có nút nào trùng: O(m·n).
@@ -1973,6 +2159,16 @@ head = [7, 7, 7, 7], val = 7
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Hai nút mang giá trị 6, một ở giữa và một ở cuối, đều bị xóa, còn lại `[1, 2, 3, 4, 5]`. Ở ví dụ thứ ba, nút nào cũng bằng 7 nên danh sách trở thành rỗng.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 10⁴]`
+- `1 ≤ Node.val ≤ 50`
+- `0 ≤ val ≤ 50`
+
 ### Cách nghĩ
 
 - Trong danh sách liên kết đơn, muốn bỏ một nút thì phải sửa `next` của **nút đứng trước** nó. Vì vậy con trỏ duyệt nên đứng ở nút trước, và nhìn sang nút kế tiếp để quyết định.
@@ -2072,6 +2268,15 @@ head = []
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Nút 5 vốn ở cuối trở thành đầu danh sách, mỗi nút quay sang trỏ về nút từng đứng trước nó, và nút 1 thành nút cuối. Đọc từ đầu mới được `[5, 4, 3, 2, 1]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 5000]`
+- `-5000 ≤ Node.val ≤ 5000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép các giá trị ra mảng, rồi tạo danh sách mới (hoặc ghi đè giá trị) theo thứ tự ngược. Đúng, nhưng tốn O(n) bộ nhớ và không thật sự "đảo các liên kết".
@@ -2169,6 +2374,15 @@ head = [7]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Đọc từ đầu tới cuối được `1, 2, 2, 1`, đọc từ cuối về đầu cũng được `1, 2, 2, 1`, nên danh sách đối xứng. Ở ví dụ thứ hai, đọc xuôi là `1, 2` còn đọc ngược là `2, 1`, khác nhau nên trả về `false`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 10⁵]`
+- `0 ≤ Node.val ≤ 9`
 
 ### Cách nghĩ
 
@@ -2280,6 +2494,17 @@ head = [1, 2], node = 1
 - Hàm chỉ nhận nút cần xóa `node`, không nhận `head`; kết quả là danh sách sau khi gọi hàm.
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Hàm chỉ nhận được nút mang giá trị `5`, không thấy nút `4` đứng trước. Sau khi gọi hàm, `5` phải biến mất khỏi danh sách, còn `4`, `1`, `9` giữ nguyên thứ tự, tức là `[4, 1, 9]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[2, 1000]`
+- `-1000 ≤ Node.val ≤ 1000`
+- Giá trị của các nút trong danh sách đôi một khác nhau
+- Nút `node` cần xóa có trong danh sách và không phải nút cuối
+
 ### Cách nghĩ
 
 - **Cách xóa quen thuộc:** tìm nút đứng trước rồi cho nó trỏ vượt qua nút cần xóa. Nhưng ở đây ta **không có** nút đầu, và liên kết chỉ đi một chiều, nên không thể quay lại nút đứng trước.
@@ -2367,6 +2592,15 @@ head = []
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Các nút ở vị trí thứ 1, 3, 5 mang giá trị `1, 3, 5`, được đưa lên trước. Các nút thứ 2 và thứ 4 mang giá trị `2, 4`, nối vào sau. Lưu ý chỉ xét vị trí: ở ví dụ thứ hai, nhóm đứng trước là `2, 3, 6, 7`, có cả số chẵn.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 10⁴]`
+- `-10⁶ ≤ Node.val ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -2471,6 +2705,15 @@ head = []
 
 - Danh sách được viết theo từng tầng; các `null` cho biết danh sách con bắt đầu dưới nút nào.
 
+### Giải thích ví dụ
+
+Nút `3` có danh sách con `7, 8, 9, 10`, và nút `8` lại có danh sách con `11, 12`. Vì thế `11, 12` chen vào giữa `8` và `9`, còn cả nhóm `7, 8, 11, 12, 9, 10` chen vào giữa `3` và `4`, cho `[1, 2, 3, 7, 8, 11, 12, 9, 10, 4, 5, 6]`.
+
+### Giới hạn
+
+- Số nút không vượt quá `1000`
+- `1 ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Nhận dạng thứ tự:** kết quả là "nút, rồi toàn bộ những gì nằm dưới `child` của nó, rồi mới tới `next`". Xoay cấu trúc 90 độ, `child` giống con trái và `next` giống con phải: đó là **duyệt tiền thứ tự** (pre-order) của một cây nhị phân, giống hệt [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114).
@@ -2572,6 +2815,16 @@ l1 = [0], l2 = [0]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Hai danh sách biểu diễn các số `7243` và `564`. Tổng là `7243 + 564 = 7807`, viết từ hàng cao nhất thành `[7, 8, 0, 7]`.
+
+### Giới hạn
+
+- Số nút của mỗi danh sách nằm trong khoảng `[1, 100]`
+- `0 ≤ Node.val ≤ 9`
+- Danh sách chắc chắn biểu diễn một số không có số 0 ở đầu
 
 ### Cách nghĩ
 
@@ -2679,6 +2932,16 @@ deleteAtIndex(1)
 get(1) → 3
 ```
 
+### Giải thích ví dụ
+
+Sau hai lệnh đầu, danh sách là `1 → 3`. `addAtIndex(1, 2)` chèn 2 vào trước số 3, thành `1 → 2 → 3`, nên `get(1)` cho `2`. Xóa vị trí 1 thì danh sách trở lại `1 → 3`, lúc này `get(1)` cho `3`.
+
+### Giới hạn
+
+- `0 ≤ index, val ≤ 1000`
+- Không được dùng thư viện LinkedList có sẵn
+- Có tối đa `2000` lệnh gọi `get`, `addAtHead`, `addAtTail`, `addAtIndex` và `deleteAtIndex`
+
 ### Cách nghĩ
 
 - Bài không có "thuật toán" khó; cái khó là **viết đúng** với ít trường hợp đặc biệt nhất. Cách viết ngây thơ thường có một rừng `if`: danh sách rỗng, chèn vào đầu (phải đổi `head`), xóa phần tử đầu, xóa phần tử cuối...
@@ -2776,6 +3039,16 @@ head = [], k = 3
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, 10 nút chia thành 3 đoạn: mỗi đoạn 3 nút thì còn dư 1, phần dư dồn cho đoạn đầu nên kích thước là 4, 3, 3. Ở ví dụ đầu, chỉ có 3 nút cho 5 đoạn nên hai đoạn cuối rỗng.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[0, 1000]`
+- `0 ≤ Node.val ≤ 1000`
+- `1 ≤ k ≤ 50`
 
 ### Cách nghĩ
 
@@ -2884,6 +3157,20 @@ head = [0], nums = [0]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Trong danh sách `0 → 1 → 2 → 3`, hai giá trị 0 và 1 đứng liền nhau nên tạo thành một nhóm. Số 2 không thuộc `nums` nên ngắt mạch, và 3 đứng riêng thành nhóm thứ hai.
+
+### Giới hạn
+
+- Số nút của danh sách liên kết là `n`
+- `1 ≤ n ≤ 10⁴`
+- `0 ≤ Node.val < n`
+- Các giá trị `Node.val` đôi một khác nhau
+- `1 ≤ nums.length ≤ n`
+- `0 ≤ nums[i] < n`
+- Các giá trị trong `nums` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng đồ thị nối hai giá trị kề nhau trong danh sách nếu cả hai thuộc tập con, rồi đếm thành phần liên thông bằng DFS hoặc Union-Find. Đúng, nhưng quá nặng cho một cấu trúc chỉ có một chiều.
@@ -2980,6 +3267,15 @@ head = [1, 2, 3, -3, -2]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Ba nút đầu có tổng `1 + 2 - 3 = 0` nên cắt bỏ, còn lại `[3, 1]`. Nếu cắt đoạn `-3, 3` trước thì còn `[1, 2, 1]`, đây cũng là một đáp án hợp lệ.
+
+### Giới hạn
+
+- Danh sách liên kết đã cho có từ `1` đến `1000` nút
+- Mỗi nút của danh sách có `-1000 ≤ node.val ≤ 1000`
 
 ### Cách nghĩ
 
@@ -3079,6 +3375,16 @@ head = [1]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Danh sách đọc thành số nhị phân `101`, có giá trị `4 + 0 + 1 = 5`.
+
+### Giới hạn
+
+- Danh sách liên kết không rỗng
+- Số nút không vượt quá `30`
+- Giá trị của mỗi nút là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -3181,6 +3487,16 @@ list1 = [1, 2, 3], a = 1, b = 1, list2 = [7]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Các nút ở vị trí 3 và 4 của `list1` mang giá trị 6 và 9 bị cắt bỏ. Ba nút của `list2` lấp vào chỗ đó, nằm giữa nút 13 và nút 5.
+
+### Giới hạn
+
+- `3 ≤ list1.length ≤ 10⁴`
+- `1 ≤ a ≤ b < list1.length - 1`
+- `1 ≤ list2.length ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép hết giá trị ra mảng, cắt ghép mảng, rồi dựng lại danh sách mới. Đúng, nhưng tốn O(n + m) bộ nhớ và bỏ phí ưu điểm lớn nhất của danh sách liên kết: nối lại chỉ cần đổi con trỏ.
@@ -3279,6 +3595,16 @@ head = [1], k = 1
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Nút thứ 2 từ đầu có giá trị 2, nút thứ 2 từ cuối có giá trị 4. Đổi hai giá trị này cho nhau được `[1, 4, 3, 2, 5]`, các nút khác giữ nguyên.
+
+### Giới hạn
+
+- Số nút của danh sách là `n`
+- `1 ≤ k ≤ n ≤ 10⁵`
+- `0 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đi một lượt để đếm độ dài `L`, rồi đi lượt nữa tới nút thứ `k` và nút thứ `L - k + 1`. Vẫn O(n), nhưng cần hai lượt và phải biết độ dài.
@@ -3373,6 +3699,15 @@ head = [1, 3, 2, 2, 3, 2, 2, 2, 7]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `[5, 3, 1, 2, 5, 1, 2]` có đáy ở nút thứ 3 (giá trị 1), đỉnh ở nút thứ 5 (giá trị 5) và đáy ở nút thứ 6 (giá trị 1). Khoảng cách nhỏ nhất là `6 - 5 = 1`, lớn nhất là `6 - 3 = 3`. Ví dụ đầu chỉ có hai nút, không nút nào có đủ hai bên, nên trả về `[-1, -1]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[2, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -3476,6 +3811,15 @@ head = [1, 1, 0, 6, 5]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Danh sách được cắt thành `[5]`, `[2, 6]`, `[3, 9, 1]` và `[7, 3, 8, 4]`. Nhóm 2 nút và nhóm 4 nút có số nút chẵn nên bị đảo thành `[6, 2]` và `[4, 8, 3, 7]`, hai nhóm lẻ giữ nguyên.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 10⁵]`
+- `0 ≤ Node.val ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -3581,6 +3925,15 @@ head = [2, 1]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Danh sách có `n = 7` nút nên nút giữa ở vị trí `⌊7 / 2⌋ = 3`. Đếm từ 0, đó là nút mang giá trị `7`; bỏ nút này thì còn `[1, 3, 4, 1, 2, 6]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đi một lượt để đếm `n`, đi lượt thứ hai tới nút đứng trước vị trí `⌊n / 2⌋` rồi bỏ qua nút giữa. Đúng, O(n), nhưng cần hai lượt.
@@ -3677,6 +4030,15 @@ head = [1, 100000]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, nút đầu ghép với nút cuối cho `4 + 3 = 7`, hai nút giữa ghép với nhau cho `2 + 2 = 4`. Tổng lớn nhất là 7.
+
+### Giới hạn
+
+- Số nút của danh sách là một số nguyên chẵn nằm trong khoảng `[2, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép các giá trị vào mảng, rồi dùng hai chỉ số `i` và `n - 1 - i`. Đơn giản, O(n) thời gian nhưng tốn O(n) bộ nhớ. Một biến thể là đẩy nửa đầu vào ngăn xếp rồi rút ra khi đi nửa sau, cũng O(n) bộ nhớ.
@@ -3772,6 +4134,17 @@ head = [0, 7, 0]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Các số 0 chia danh sách thành hai đoạn: `3, 1` có tổng 4 và `4, 5, 2` có tổng 11. Mỗi đoạn thành một nút, được `[4, 11]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[3, 2·10⁵]`
+- `0 ≤ Node.val ≤ 1000`
+- Không có hai nút liền nhau nào cùng có `Node.val = 0`
+- Nút đầu và nút cuối của danh sách có `Node.val = 0`
 
 ### Cách nghĩ
 
@@ -3870,6 +4243,15 @@ head = [7]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Nút 5 và nút 2 bị xóa vì phía sau có 13. Nút 3 bị xóa vì phía sau có 8. Còn 13 và 8 không có nút nào lớn hơn ở bên phải nên được giữ lại.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -3977,6 +4359,15 @@ head = [4, 4]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+ƯCLN của `18` và `6` là 6, của `6` và `10` là 2, của `10` và `3` là 1. Chèn từng số vào giữa cặp tương ứng được `[18, 6, 6, 2, 10, 1, 3]`.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 5000]`
+- `1 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép giá trị ra mảng, xây mảng mới có xen ƯCLN, rồi dựng lại danh sách. Đúng nhưng tốn O(n) bộ nhớ phụ và bỏ qua thế mạnh của danh sách liên kết: chèn giữa chỉ tốn O(1).
@@ -4068,6 +4459,16 @@ head = [0]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Danh sách biểu diễn số 189, gấp đôi là 378, viết lại thành `[3, 7, 8]`. Ở ví dụ thứ hai, `999 · 2 = 1998` có thêm một chữ số nên danh sách dài ra một nút.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 10⁴]`
+- `0 ≤ Node.val ≤ 9`
+- Danh sách luôn biểu diễn một số không có chữ số 0 ở đầu, trừ chính số `0`
 
 ### Cách nghĩ
 
@@ -4166,6 +4567,19 @@ nums = [5], head = [1, 2, 3, 4]
 ```
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
+### Giải thích ví dụ
+
+Các nút mang giá trị 1, 2, 3 đều có trong `nums` nên bị xóa. Còn lại nút 4 và nút 5, danh sách mới là `[4, 5]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁵`
+- Các phần tử trong `nums` đôi một khác nhau
+- Số nút của danh sách đã cho nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁵`
+- Dữ liệu vào được sinh sao cho danh sách có ít nhất một nút mang giá trị không xuất hiện trong `nums`
 
 ### Cách nghĩ
 
@@ -4268,6 +4682,15 @@ nums = [7]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Trong `[5, 2, 3, 1]`, các tổng kề nhau là `7, 5, 4`, nên gộp `3` và `1` thành `4`, được `[5, 2, 4]`. Lúc này các tổng là `7, 6`, gộp `2` và `4` thành `6`, được `[5, 6]` đã không giảm. Hết `2` thao tác.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 50`
+- `-1000 ≤ nums[i] ≤ 1000`
+
 ### Cách nghĩ
 
 - Đọc kỹ đề: **không có lựa chọn nào cả**. Mỗi bước, cặp bị gộp được xác định duy nhất bởi luật "tổng nhỏ nhất, bên trái nhất". Vì thế không cần tham lam hay quy hoạch động: chỉ cần **mô phỏng** đúng luật và đếm.
@@ -4362,6 +4785,15 @@ nums = [1, 2, 2]
 nums = [7]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Mảng `[5, 2, 3, 1]` chưa không giảm. Cặp có tổng nhỏ nhất là `3 + 1 = 4`, gộp lại được `[5, 2, 4]`; tiếp theo là `2 + 4 = 6`, được `[5, 6]`. Mảng này đã không giảm nên dừng sau `2` lần gộp.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
 
 ### Cách nghĩ
 

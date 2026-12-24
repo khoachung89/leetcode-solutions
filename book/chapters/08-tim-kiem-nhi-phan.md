@@ -179,6 +179,19 @@ nums1 = [], nums2 = [1]
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, gộp hai mảng được `[1, 2, 3, 4]`. Có bốn số nên trung vị là trung bình cộng của hai số đứng giữa: `(2 + 3) / 2 = 2.5`. Còn ở ví dụ đầu, dãy gộp `[1, 2, 3]` có đúng một số đứng giữa là 2.
+
+### Giới hạn
+
+- `nums1.length = m`
+- `nums2.length = n`
+- `0 ≤ m ≤ 1000`
+- `0 ≤ n ≤ 1000`
+- `1 ≤ m + n ≤ 2000`
+- `-10⁶ ≤ nums1[i], nums2[i] ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** trộn hai mảng như trong merge sort rồi lấy phần tử giữa, O(m + n). Cải tiến nhỏ: chỉ trộn tới giữa, vẫn O(m + n).
@@ -288,6 +301,18 @@ nums = [1], target = 0
 → -1
 ```
 
+### Giải thích ví dụ
+
+Mảng gốc `[0, 1, 2, 4, 5, 6, 7]` đã bị xoay, đưa phần `4, 5, 6, 7` lên trước. Trong mảng hiện tại, số 0 nằm ngay sau số 7, ở chỉ số 4. Ở ví dụ thứ hai, số 3 không có trong mảng nên trả về `-1`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5000`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- Các giá trị trong `nums` đôi một khác nhau
+- `nums` là một mảng tăng dần, có thể đã bị xoay
+- `-10⁴ ≤ target ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** quét tuyến tính, O(n). Hoặc tìm điểm xoay trước (một lần binary search), rồi binary search trong đoạn phù hợp: đúng, O(log n), nhưng phải viết hai lần tìm kiếm.
@@ -391,6 +416,17 @@ nums = [], target = 0
 → [-1, -1]
 ```
 
+### Giải thích ví dụ
+
+Số 8 nằm ở hai ô liền nhau là chỉ số 3 và 4, nên vị trí đầu là 3 và vị trí cuối là 4. Ở ví dụ thứ hai, mảng nhảy từ 5 lên 7, không có số 6, nên trả về `[-1, -1]`.
+
+### Giới hạn
+
+- `0 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+- `nums` là một mảng không giảm
+- `-10⁹ ≤ target ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** quét cả mảng, O(n).
@@ -492,6 +528,17 @@ nums = [1, 3, 5, 6], target = 7
 → 4
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, số 2 không có trong mảng; muốn giữ thứ tự thì phải chèn nó vào giữa 1 và 3, tức tại chỉ số 1. Ở ví dụ thứ ba, 7 lớn hơn mọi phần tử nên được chèn vào cuối, tại chỉ số 4.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- `nums` chứa các giá trị đôi một khác nhau, được sắp xếp tăng dần
+- `-10⁴ ≤ target ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt từ trái sang phải, dừng ở phần tử đầu tiên không nhỏ hơn đích. O(n), đúng nhưng không đạt yêu cầu log n.
@@ -584,6 +631,14 @@ x = 8
 x = 0
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `2 × 2 = 4` không vượt quá 8 nhưng `3 × 3 = 9` đã vượt, nên căn bậc hai của 8 (khoảng 2.83) làm tròn xuống là 2. Ở ví dụ đầu, `2 × 2 = 4` nên đáp án đúng bằng 2.
+
+### Giới hạn
+
+- `0 ≤ x ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -683,6 +738,17 @@ matrix = [[1]], target = 1
 → true
 ```
 
+### Giải thích ví dụ
+
+Số 3 nằm ở hàng đầu, vị trí thứ hai, nên kết quả là `true`. Ở ví dụ thứ hai, 13 chỉ có thể nằm ở hàng `[10, 11, 16, 20]`, nhưng hàng đó nhảy từ 11 sang 16 nên kết quả là `false`.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 100`
+- `-10⁴ ≤ matrix[i][j], target ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt mọi ô, O(m·n). Khá hơn một chút: binary search trong từng hàng, O(m·log n). Cả hai đều bỏ phí tính chất thứ hai của đề.
@@ -781,6 +847,17 @@ nums = [1], target = 1
 → true
 ```
 
+### Giải thích ví dụ
+
+Số 0 có mặt ở chỉ số 3 và 4 nên kết quả là `true`. Ở ví dụ thứ hai, mảng chỉ có các giá trị 0, 1, 2, 5, 6, không có số 3, nên kết quả là `false`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5000`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- Dữ liệu đảm bảo `nums` đã bị xoay tại một điểm nào đó
+- `-10⁴ ≤ target ≤ 10⁴`
+
 ### Cách nghĩ
 
 - Đây là [33. Search in Rotated Sorted Array](#p0033) cộng thêm **giá trị trùng**. Câu hỏi đầu tiên nên đặt ra: lập luận của bài 33 còn đúng ở chỗ nào, và hỏng ở chỗ nào?
@@ -878,6 +955,18 @@ nums = [4, 5, 6, 7, 0, 1, 2]
 nums = [11, 13, 15, 17]
 → 11
 ```
+
+### Giải thích ví dụ
+
+Mảng gốc là `[1, 2, 3, 4, 5]`, phần `1, 2` bị đẩy xuống sau `3, 4, 5`, và số nhỏ nhất là 1. Ở ví dụ thứ ba, xoay trọn vòng nên mảng vẫn tăng dần như cũ, số nhỏ nhất nằm ngay đầu là 11.
+
+### Giới hạn
+
+- `n = nums.length`
+- `1 ≤ n ≤ 5000`
+- `-5000 ≤ nums[i] ≤ 5000`
+- Các số nguyên trong `nums` đôi một khác nhau
+- `nums` đã được sắp xếp rồi xoay từ `1` đến `n` lần
 
 ### Cách nghĩ
 
@@ -978,6 +1067,17 @@ nums = [2, 2, 2, 0, 1]
 nums = [7]
 → 7
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, mảng gốc là `[0, 1, 2, 2, 2]`, ba số 2 bằng nhau bị chuyển lên đầu nên thành `[2, 2, 2, 0, 1]`. Giá trị nhỏ nhất là 0, nay nằm ở chỉ số 3.
+
+### Giới hạn
+
+- `n = nums.length`
+- `1 ≤ n ≤ 5000`
+- `-5000 ≤ nums[i] ≤ 5000`
+- `nums` đã được sắp xếp rồi xoay từ `1` đến `n` lần
 
 ### Cách nghĩ
 
@@ -1083,6 +1183,16 @@ nums = [5]
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Số 3 ở chỉ số 2 lớn hơn cả hai hàng xóm là 2 và 1 nên là đỉnh. Ở ví dụ thứ hai có hai đỉnh: số 2 ở chỉ số 1 và số 6 ở chỉ số 5, trả về 1 hay 5 đều đúng.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1000`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ - 1`
+- `nums[i] ≠ nums[i + 1]` với mọi `i` hợp lệ
 
 ### Cách nghĩ
 
@@ -1193,6 +1303,20 @@ matrix = [[5]], target = 5
 → true
 ```
 
+### Giải thích ví dụ
+
+Số `5` nằm ở hàng thứ hai, cột thứ hai của ma trận nên kết quả là `true`. Ở ví dụ thứ hai, không ô nào chứa `20`: quanh giá trị đó chỉ có `19`, `21`, `22`, nên trả về `false`.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ n, m ≤ 300`
+- `-10⁹ ≤ matrix[i][j] ≤ 10⁹`
+- Các số nguyên trong mỗi hàng được sắp xếp tăng dần
+- Các số nguyên trong mỗi cột được sắp xếp tăng dần
+- `-10⁹ ≤ target ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** quét toàn bộ ma trận, O(m·n). Không dùng tí thông tin sắp xếp nào.
@@ -1298,6 +1422,17 @@ citations = [0]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ba bài cuối có `3`, `5`, `6` trích dẫn, đều từ 3 trở lên, nên `h = 3` đạt. Với `h = 4` chỉ còn hai bài `5` và `6` đủ số trích dẫn, không đủ 4 bài. Đáp án là `3`.
+
+### Giới hạn
+
+- `n = citations.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ citations[i] ≤ 1000`
+- `citations` được sắp xếp tăng dần
+
 ### Cách nghĩ
 
 - **Ngây thơ:** quét tuyến tính từ đầu mảng đã sắp xếp, dừng ở chỉ số đầu tiên đạt điều kiện: O(n). Không đáp ứng yêu cầu O(log n).
@@ -1391,6 +1526,14 @@ n = 2, bad = 1
 ```
 
 - `bad` là đáp án ẩn: hàm chỉ nhận `n` và được gọi `isBadVersion(v)`.
+
+### Giải thích ví dụ
+
+Với `bad = 4`, các phiên bản `1`, `2`, `3` còn tốt, còn `4` và `5` đều lỗi. Lời gọi `isBadVersion(3)` trả về `false` và `isBadVersion(4)` trả về `true`, nên phiên bản lỗi đầu tiên là `4`.
+
+### Giới hạn
+
+- `1 ≤ bad ≤ n ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -1496,6 +1639,15 @@ n = 2, pick = 1
 
 - `pick` là số ẩn: hàm chỉ nhận `n` và được gọi `guess(num)`, trả về `-1` nếu `num` lớn hơn số ẩn, `1` nếu nhỏ hơn, `0` nếu đúng.
 
+### Giải thích ví dụ
+
+Số bí mật là `6`. Gọi `guess(5)` nhận `1` vì `5` còn nhỏ, gọi `guess(7)` nhận `-1` vì `7` quá lớn, và chỉ `guess(6)` trả về `0`. Vì vậy hàm trả về `6`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2³¹ - 1`
+- `1 ≤ pick ≤ n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đoán lần lượt `1, 2, 3, ...`. Tệ nhất `n` lần gọi, mà `n` có thể gần 2^31: không chấp nhận được.
@@ -1591,6 +1743,18 @@ matrix = [[-5]], k = 1
 matrix = [[1, 2], [1, 3]], k = 2
 → 1
 ```
+
+### Giải thích ví dụ
+
+Xếp cả 9 phần tử theo thứ tự tăng được `1, 5, 9, 10, 11, 12, 13, 13, 15`. Hai số `13` được tính riêng, chiếm vị trí thứ 7 và thứ 8, nên với `k = 8` đáp án là `13`.
+
+### Giới hạn
+
+- `n = matrix.length = matrix[i].length`
+- `1 ≤ n ≤ 300`
+- `-10⁹ ≤ matrix[i][j] ≤ 10⁹`
+- Mọi hàng và mọi cột của `matrix` chắc chắn được sắp xếp không giảm
+- `1 ≤ k ≤ n²`
 
 ### Cách nghĩ
 
@@ -1690,6 +1854,16 @@ nums = [5], k = 1
 → 5
 ```
 
+### Giải thích ví dụ
+
+Chia thành `[7, 2, 5]` và `[10, 8]` có tổng 14 và 18, tổng lớn hơn là `18`. Dời điểm cắt sang trái thì đoạn sau thành `5 + 10 + 8 = 23`, dời sang phải thì đoạn trước thành `7 + 2 + 5 + 10 = 24`, đều tệ hơn.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1000`
+- `0 ≤ nums[i] ≤ 10⁶`
+- `1 ≤ k ≤ min(50, nums.length)`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách đặt `k - 1` vách ngăn: C(n-1, k-1) cách, bùng nổ.
@@ -1788,6 +1962,17 @@ intervals = [[1, 4], [2, 3], [3, 4]]
 → [-1, 2, -1]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, khoảng `[3, 4]` cần điểm đầu từ 4 trở lên, không có nên là `-1`. Khoảng `[2, 3]` cần điểm đầu từ 3, gặp `[3, 4]` ở chỉ số 0. Khoảng `[1, 2]` cần điểm đầu từ 2, gần nhất là `[2, 3]` ở chỉ số 1.
+
+### Giới hạn
+
+- `1 ≤ intervals.length ≤ 2·10⁴`
+- `intervals[i].length = 2`
+- `-10⁶ ≤ start_i ≤ end_i ≤ 10⁶`
+- Điểm đầu của các khoảng đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi khoảng, quét tất cả các khoảng khác để tìm điểm đầu phù hợp nhỏ nhất: O(n²).
@@ -1881,6 +2066,14 @@ n = 8
 n = 1
 → 1
 ```
+
+### Giải thích ví dụ
+
+Hàng 1 dùng 1 đồng, hàng 2 dùng 2 đồng, còn lại `5 - 3 = 2` đồng, không đủ 3 đồng cho hàng thứ ba. Vậy có 2 hàng đầy đủ.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -1976,6 +2169,15 @@ n = "4681"
 n = "1000000000000000000"
 → "999999999999999999"
 ```
+
+### Giải thích ví dụ
+
+Trong cơ số 3, `13` viết là `111` vì `9 + 3 + 1 = 13`. Cơ số 2 nhỏ hơn nhưng `13` khi đó viết là `1101`, có chữ số 0, nên đáp án là `"3"`.
+
+### Giới hạn
+
+- `n` là một số nguyên trong khoảng `[3, 10¹⁸]`
+- `n` không có số 0 ở đầu
 
 ### Cách nghĩ
 
@@ -2080,6 +2282,15 @@ nums = [5]
 → 5
 ```
 
+### Giải thích ví dụ
+
+Các số `1`, `3`, `4` và `8` đều xuất hiện thành cặp hai phần tử liền nhau. Chỉ có số `2` ở chỉ số 2 đứng một mình, nên nó là đáp án.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** XOR toàn bộ mảng (như [136. Single Number](05-toan-va-bit.md#p0136)), hoặc duyệt từng cặp. Đúng nhưng O(n), trong khi đề đòi O(log n). Yêu cầu O(log n) trên mảng sắp xếp là gợi ý mạnh về **tìm kiếm nhị phân**.
@@ -2177,6 +2388,15 @@ m = 2, n = 3, k = 6
 m = 1, n = 1, k = 1
 → 1
 ```
+
+### Giải thích ví dụ
+
+Bảng `3 × 3` gồm các hàng `1 2 3`, `2 4 6`, `3 6 9`. Xếp tăng dần thành 1, 2, 2, 3, 3, 4, 6, 6, 9, và số ở vị trí thứ 5 là `3`.
+
+### Giới hạn
+
+- `1 ≤ m, n ≤ 3·10⁴`
+- `1 ≤ k ≤ m * n`
 
 ### Cách nghĩ
 
@@ -2279,6 +2499,17 @@ nums = [5], target = 5
 → 0
 ```
 
+### Giải thích ví dụ
+
+Số 9 nằm ở chỉ số 4 khi đếm từ 0, nên trả về `4`. Ở ví dụ thứ hai, số 2 phải nằm giữa 0 và 3 nhưng ở đó không có phần tử nào, nên trả về `-1`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-10⁴ < nums[i], target < 10⁴`
+- Các số nguyên trong `nums` đôi một khác nhau
+- `nums` được sắp xếp tăng dần
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt từ đầu đến cuối, O(n). Cách này không dùng tới việc mảng đã sắp xếp.
@@ -2375,6 +2606,18 @@ letters = ["x", "x", "y", "y"], target = "z"
 → "x"
 ```
 
+### Giải thích ví dụ
+
+Cả ba chữ đều lớn hơn `a`, nhỏ nhất trong đó là `c`. Ở ví dụ thứ hai, mục tiêu là `c` nên chính `c` không được tính, phải lấy `f`. Ở ví dụ thứ ba không có chữ nào lớn hơn `z` nên vòng về chữ đầu tiên là `x`.
+
+### Giới hạn
+
+- `2 ≤ letters.length ≤ 10⁴`
+- `letters[i]` là một chữ cái tiếng Anh viết thường
+- `letters` được sắp xếp không giảm
+- `letters` chứa ít nhất hai ký tự khác nhau
+- `target` là một chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt từ đầu, gặp chữ đầu tiên lớn hơn mục tiêu thì trả về. O(n), đúng nhưng bỏ phí việc danh sách đã sắp xếp.
@@ -2469,6 +2712,16 @@ arr = [0, 2, 1, 0]
 arr = [0, 10, 5, 2]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, mảng `[0, 10, 5, 2]` tăng từ 0 lên 10 rồi giảm dần qua 5 và 2. Đỉnh là số 10, nằm ở chỉ số 1.
+
+### Giới hạn
+
+- `3 ≤ arr.length ≤ 10⁵`
+- `0 ≤ arr[i] ≤ 10⁶`
+- `arr` được đảm bảo là một mảng hình núi (tăng ngặt tới đỉnh rồi giảm ngặt)
 
 ### Cách nghĩ
 
@@ -2568,6 +2821,16 @@ piles = [30, 11, 23, 4, 20], h = 6
 → 23
 ```
 
+### Giải thích ví dụ
+
+Với tốc độ 4, bốn đống 3, 6, 7, 11 lần lượt tốn 1, 2, 2, 3 giờ, tổng đúng 8 giờ. Giảm xuống tốc độ 3 thì tốn `1 + 2 + 3 + 4 = 10` giờ, quá hạn, nên 4 là nhỏ nhất.
+
+### Giới hạn
+
+- `1 ≤ piles.length ≤ 10⁴`
+- `piles.length ≤ h ≤ 10⁹`
+- `1 ≤ piles[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử `k = 1, 2, 3, ...` cho tới khi đủ nhanh. Với đống lớn tới 10^9 thì có thể phải thử cả tỷ giá trị, mỗi lần O(n): quá chậm.
@@ -2661,6 +2924,15 @@ n = 4, a = 2, b = 3
 n = 3, a = 6, b = 4
 → 8
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, các số chia hết cho 2 hoặc 3 theo thứ tự tăng dần là 2, 3, 4, 6, … nên số thứ tư là 6. Số 5 bị bỏ qua, còn số 6 chia hết cho cả hai nhưng chỉ tính một lần.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁹`
+- `2 ≤ a, b ≤ 4·10⁴`
 
 ### Cách nghĩ
 
@@ -2763,6 +3035,20 @@ q(24) → 0
 q(8) → 1
 ```
 
+### Giải thích ví dụ
+
+Tại thời điểm 12, người 1 có 2 phiếu, người 0 có 1 phiếu nên `q(12)` trả về 1. Tại thời điểm 15, hai người hòa 2 phiếu nhưng người 0 vừa nhận phiếu nên dẫn đầu. Tại thời điểm 25, hai người hòa 3 phiếu và phiếu mới nhất thuộc về người 1.
+
+### Giới hạn
+
+- `1 ≤ persons.length ≤ 5000`
+- `times.length = persons.length`
+- `0 ≤ persons[i] < persons.length`
+- `0 ≤ times[i] ≤ 10⁹`
+- `times` được sắp xếp tăng nghiêm ngặt
+- `times[0] ≤ t ≤ 10⁹`
+- Có tối đa `10⁴` lệnh gọi `q`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn đếm lại các phiếu tới thời điểm `t`: O(n) mỗi truy vấn, với nhiều truy vấn sẽ chậm.
@@ -2864,6 +3150,18 @@ get("foo", 4) → "bar2"
 get("foo", 5) → "bar2"
 ```
 
+### Giải thích ví dụ
+
+`get("foo", 3)` không có phiên bản nào ghi đúng thời điểm 3 nên lấy phiên bản gần nhất trước đó, ghi ở thời điểm 1, là `"bar"`. Sau khi ghi `"bar2"` ở thời điểm 4, `get("foo", 4)` và `get("foo", 5)` đều trả về `"bar2"`.
+
+### Giới hạn
+
+- `1 ≤ key.length, value.length ≤ 100`
+- `key` và `value` chỉ gồm chữ cái tiếng Anh viết thường và chữ số
+- `1 ≤ timestamp ≤ 10⁷`
+- Các thời điểm `timestamp` của `set` tăng nghiêm ngặt
+- Có tối đa `2·10⁵` lệnh gọi `set` và `get`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi khóa giữ danh sách phiên bản, `get` duyệt tuyến tính tìm phiên bản phù hợp: O(m) mỗi lần, với m tới 2·10⁵ lần gọi là quá chậm.
@@ -2959,6 +3257,15 @@ weights = [3, 2, 2, 4, 1, 4], days = 3
 weights = [1, 2, 3, 1, 1], days = 4
 → 3
 ```
+
+### Giải thích ví dụ
+
+Với sức chở 15, chia năm ngày thành `[1, 2, 3, 4, 5]`, `[6, 7]`, `[8]`, `[9]`, `[10]`, tổng lần lượt là 15, 13, 8, 9, 10. Nếu sức chở chỉ là 14, ngày đầu dừng ở kiện 4, ngày hai chở `[5, 6]`, rồi 7, 8, 9, 10 mỗi kiện một ngày, thành 6 ngày và vượt giới hạn.
+
+### Giới hạn
+
+- `1 ≤ days ≤ weights.length ≤ 5·10⁴`
+- `1 ≤ weights[i] ≤ 500`
 
 ### Cách nghĩ
 
@@ -3060,6 +3367,16 @@ target = 5, mountainArr = [1, 5, 2]
 ```
 
 - Mảng không được đọc trực tiếp, chỉ qua `mountainArr.get(i)` và `mountainArr.length()`.
+
+### Giải thích ví dụ
+
+Trong mảng `[1, 2, 3, 4, 5, 3, 1]`, giá trị 3 nằm ở chỉ số 2 (sườn lên) và chỉ số 5 (sườn xuống). Đề yêu cầu chỉ số nhỏ nhất nên trả về 2.
+
+### Giới hạn
+
+- `3 ≤ mountainArr.length() ≤ 10⁴`
+- `0 ≤ target ≤ 10⁹`
+- `0 ≤ mountainArr.get(index) ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -3165,6 +3482,17 @@ queries = ["a"], words = ["b"]
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Trong `"cbd"`, chữ nhỏ nhất là `b`, xuất hiện 1 lần nên `f = 1`. Trong `"zaaaz"`, chữ nhỏ nhất là `a`, xuất hiện 3 lần nên `f = 3`. Vì `3 > 1`, có đúng một từ thoả mãn.
+
+### Giới hạn
+
+- `1 ≤ queries.length ≤ 2000`
+- `1 ≤ words.length ≤ 2000`
+- `1 ≤ queries[i].length, words[i].length ≤ 10`
+- `queries[i][j]`, `words[i][j]` là chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, duyệt toàn bộ `words`, tính `f` rồi so sánh. Nếu có `q` truy vấn và `w` từ thì mất O(q · w) phép so sánh, chưa kể tính lại `f` nhiều lần.
@@ -3266,6 +3594,16 @@ nums = [7], threshold = 7
 → 1
 ```
 
+### Giải thích ví dụ
+
+Chia cho 5 và làm tròn lên, bốn phần tử thành 1, 1, 1, 2, có tổng 5, không vượt quá 6. Nếu chia cho 4 thì được 1, 1, 2, 3, có tổng 7, đã vượt ngưỡng, nên số chia nhỏ nhất là 5.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5·10⁴`
+- `1 ≤ nums[i] ≤ 10⁶`
+- `nums.length ≤ threshold ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử số chia `d = 1, 2, 3, ...` cho tới khi tổng đủ nhỏ. Mỗi lần thử tốn O(n), và `d` có thể phải đi tới giá trị lớn nhất của mảng (cỡ 10⁶), nên tổng cộng có thể tới 10¹¹ phép tính. Quá chậm.
@@ -3360,6 +3698,15 @@ arr = [2, 3, 5], target = 10
 arr = [60864, 25176, 27249, 21296, 20204], target = 56803
 → 11361
 ```
+
+### Giải thích ví dụ
+
+Với `v = 3`, mảng thành `[3, 3, 3]`, tổng 9, lệch 1 so với 10. Với `v = 4`, mảng thành `[4, 4, 3]`, tổng 11, cũng lệch 1. Hai bên hoà nhau nên lấy số nhỏ hơn là 3.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁴`
+- `1 ≤ arr[i], target ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -3470,6 +3817,17 @@ grid = [[-1]]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Hai hàng đầu mỗi hàng có một số âm (`-1`), hàng thứ ba có hai số (`-1, -2`), hàng cuối cả bốn số đều âm. Tổng là `1 + 1 + 2 + 4 = 8`.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 100`
+- `-100 ≤ grid[i][j] ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt hết `m · n` ô và đếm. Đúng, nhưng bỏ phí hoàn toàn thông tin "đã sắp xếp".
@@ -3577,6 +3935,16 @@ arr1 = [2, 1, 100, 3], arr2 = [-5, -2, 10, -3, 7], d = 6
 → 1
 ```
 
+### Giải thích ví dụ
+
+Số 4 cách `10, 9, 1, 8` lần lượt 6, 5, 3, 4, đều lớn hơn 2. Số 5 cách chúng 5, 4, 4, 3, cũng đều lớn hơn 2. Số 8 thì trùng với số 8 trong `arr2` (khoảng cách 0) nên bị loại, còn lại 2 số.
+
+### Giới hạn
+
+- `1 ≤ arr1.length, arr2.length ≤ 500`
+- `-1000 ≤ arr1[i], arr2[j] ≤ 1000`
+- `0 ≤ d ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `x` trong `arr1`, so với từng phần tử của `arr2`. Tốn O(n·m). Với giới hạn nhỏ của bài thì vẫn qua, nhưng đây là dịp tốt để luyện một mẫu quan trọng.
@@ -3674,6 +4042,19 @@ mat = [[1, 10, 10], [1, 4, 5], [2, 3, 6]], k = 7
 → 9
 ```
 
+### Giải thích ví dụ
+
+Các tổng nhỏ nhất theo thứ tự là `1 + 2 = 3`, `1 + 4 = 5`, `3 + 2 = 5`, `1 + 6 = 7`, `3 + 4 = 7`. Tổng đứng thứ 5 là 7; hai cách chọn khác nhau có cùng tổng vẫn được đếm riêng.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 40`
+- `1 ≤ mat[i][j] ≤ 5000`
+- `1 ≤ k ≤ min(200, n^m)`
+- `mat[i]` là mảng không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi cách chọn: n^m tổng (tới 40^40), không thể.
@@ -3766,6 +4147,18 @@ bloomDay = [1, 10, 3, 10, 2], m = 3, k = 2
 bloomDay = [7, 7, 7, 7, 12, 7, 7], m = 2, k = 3
 → 12
 ```
+
+### Giải thích ví dụ
+
+Mỗi bó chỉ cần 1 bông nên cần có 3 bông đã nở. Đến ngày 3, các bông nở ở ngày 1, 3 và 2 đã sẵn sàng, đủ 3 bó; ngày 2 mới có hai bông.
+
+### Giới hạn
+
+- `bloomDay.length = n`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ bloomDay[i] ≤ 10⁹`
+- `1 ≤ m ≤ 10⁶`
+- `1 ≤ k ≤ n`
 
 ### Cách nghĩ
 
@@ -3861,6 +4254,17 @@ nums = [1, 2, 3, 4], n = 4, left = 3, right = 4
 nums = [1, 2, 3, 4], n = 4, left = 1, right = 10
 → 50
 ```
+
+### Giải thích ví dụ
+
+Mười tổng mảng con xếp tăng dần là `1, 2, 3, 3, 4, 5, 6, 7, 9, 10`. Vị trí thứ 4 là 3 và vị trí thứ 5 là 4, cộng lại bằng 7.
+
+### Giới hạn
+
+- `n = nums.length`
+- `1 ≤ nums.length ≤ 1000`
+- `1 ≤ nums[i] ≤ 100`
+- `1 ≤ left ≤ right ≤ n * (n + 1) / 2`
 
 ### Cách nghĩ
 
@@ -3961,6 +4365,17 @@ arr = [5], k = 1
 → 1
 ```
 
+### Giải thích ví dụ
+
+Các số nguyên dương không có trong mảng lần lượt là `1, 5, 6, 8, 9, 10, 12, ...`. Số thứ 5 là 9.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 1000`
+- `1 ≤ arr[i] ≤ 1000`
+- `1 ≤ k ≤ 1000`
+- `arr[i] < arr[j]` với `1 ≤ i < j ≤ arr.length`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đếm từ 1 lên, bỏ qua các số có trong mảng, dừng khi đếm đủ `k` số thiếu. Mất O(n + k), chấp nhận được nhưng chưa tận dụng việc mảng đã sắp xếp.
@@ -4058,6 +4473,18 @@ position = [5, 4, 3, 2, 1, 1000000000], m = 2
 position = [1, 2], m = 2
 → 1
 ```
+
+### Giải thích ví dụ
+
+Đặt ba quả bóng ở vị trí 1, 4 và 7, hai quả kề nhau đều cách nhau 3. Không thể đạt 4, vì ba quả cách nhau ít nhất 4 sẽ trải dài ít nhất 8, trong khi từ 1 đến 7 chỉ dài 6.
+
+### Giới hạn
+
+- `n = position.length`
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ position[i] ≤ 10⁹`
+- Các số nguyên trong `position` đôi một khác nhau
+- `2 ≤ m ≤ position.length`
 
 ### Cách nghĩ
 
@@ -4162,6 +4589,16 @@ inventory = [1], orders = 1
 → 1
 ```
 
+### Giải thích ví dụ
+
+Màu thứ hai có 5 quả, bán ba quả đầu được `5 + 4 + 3`. Lúc này mỗi màu còn 2 quả, bán thêm một quả bất kỳ được 2. Tổng tiền là `5 + 4 + 3 + 2 = 14`.
+
+### Giới hạn
+
+- `1 ≤ inventory.length ≤ 10⁵`
+- `1 ≤ inventory[i] ≤ 10⁹`
+- `1 ≤ orders ≤ min(sum(inventory[i]), 10⁹)`
+
 ### Cách nghĩ
 
 - **Tham lam rõ ràng:** mỗi lần bán, chọn màu đang còn nhiều bóng nhất (giá cao nhất). Dùng heap, mỗi lần lấy ra một quả: đúng, nhưng `orders` có thể tới 1e9, quá chậm.
@@ -4260,6 +4697,16 @@ target = [6, 4, 8, 1, 3, 2], arr = [4, 7, 6, 2, 3, 8, 6, 1]
 target = [1, 2, 3], arr = [1, 2, 3]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Trong ba số của `target`, `arr` chỉ có sẵn số 3. Chèn thêm 5 và 1 vào trước số 3, chẳng hạn thành `[5, 1, 9, 4, 2, 3, 4]`, thì `5, 1, 3` là dãy con. Vậy cần 2 lần chèn.
+
+### Giới hạn
+
+- `1 ≤ target.length, arr.length ≤ 10⁵`
+- `1 ≤ target[i], arr[i] ≤ 10⁹`
+- `target` không có phần tử trùng nhau
 
 ### Cách nghĩ
 
@@ -4365,6 +4812,15 @@ nums = [7, 17], maxOperations = 2
 → 7
 ```
 
+### Giải thích ví dụ
+
+Chia túi 9 thành 6 và 3, rồi chia túi 6 thành 3 và 3. Sau 2 thao tác có ba túi, mỗi túi 3 quả. Vì 9 quả nằm trong nhiều nhất ba túi nên túi lớn nhất không thể dưới 3.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ maxOperations, nums[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Tham lam trực tiếp:** mỗi lần chia đôi túi lớn nhất? Sai: túi 9 với 2 thao tác, chia đôi được `4, 5` rồi `5` thành `2, 3`, túi lớn nhất là 4; nhưng chia thành `3, 3, 3` thì được 3. Cách chia tối ưu phụ thuộc vào đích, mà đích lại là thứ ta đang tìm.
@@ -4456,6 +4912,15 @@ n = 6, index = 1, maxSum = 10
 n = 1, index = 0, maxSum = 24
 → 24
 ```
+
+### Giải thích ví dụ
+
+Mảng `[1, 2, 2, 1]` có tổng đúng 6 và giá trị tại chỉ số 2 là 2. Muốn chỗ đó bằng 3 thì hai ô kề phải từ 2 trở lên và ô đầu ít nhất là 1, tổng tối thiểu là `1 + 2 + 3 + 2 = 8`, vượt quá 6.
+
+### Giới hạn
+
+- `1 ≤ n ≤ maxSum ≤ 10⁹`
+- `0 ≤ index < n`
 
 ### Cách nghĩ
 
@@ -4557,6 +5022,17 @@ nums1 = [1, 10, 4, 4, 2, 7], nums2 = [9, 3, 5, 1, 7, 4]
 → 20
 ```
 
+### Giải thích ví dụ
+
+Ban đầu tổng chênh lệch là `|1 - 2| + |7 - 3| + |5 - 5| = 5`. Thay số 7 bằng 5 (hoặc bằng 1) thì chênh lệch ở vị trí giữa còn 2, tổng thành `1 + 2 + 0 = 3`.
+
+### Giới hạn
+
+- `n = nums1.length`
+- `n = nums2.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ nums1[i], nums2[i] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí `i` và mọi giá trị thay thế `v` trong `nums1`, mỗi lần tính lại tổng: O(n³), hoặc O(n²) nếu tính lại khéo. Với n = 10^5 vẫn quá chậm.
@@ -4652,6 +5128,18 @@ dist = [1, 3, 2], hour = 1.9
 → -1
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, với vận tốc 3, chặng đầu mất 1/3 giờ rồi chờ đến giờ thứ 1, chặng hai mất đúng 1 giờ, chặng cuối mất 2/3 giờ, tổng khoảng 2,67 giờ, kịp hạn 2,7. Với vận tốc 2, hai chặng đầu đã chiếm `1 + 2 = 3` giờ tính cả thời gian chờ, nên không kịp.
+
+### Giới hạn
+
+- `n = dist.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ dist[i] ≤ 10⁵`
+- `1 ≤ hour ≤ 10⁹`
+- Phần thập phân của `hour` có tối đa hai chữ số
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử `v = 1, 2, 3, ...` cho đến khi kịp giờ. Mỗi lần thử O(n), có thể phải thử tới 10^7 vận tốc: quá chậm.
@@ -4746,6 +5234,22 @@ packages = [2, 3, 5], boxes = [[1, 4], [2, 3], [3, 4]]
 packages = [3, 5, 8, 10, 11, 12], boxes = [[12], [11, 9], [10, 5, 14]]
 → 9
 ```
+
+### Giải thích ví dụ
+
+Nhà cung cấp thứ nhất dùng hộp 4, 4, 8 cho các kiện 2, 3, 5, khoảng trống là `2 + 1 + 3 = 6`. Nhà thứ hai dùng hộp 2, 8, 8, khoảng trống là `0 + 5 + 3 = 8`. Chọn nhà thứ nhất, được 6.
+
+### Giới hạn
+
+- `n = packages.length`
+- `m = boxes.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ m ≤ 10⁵`
+- `1 ≤ packages[i] ≤ 10⁵`
+- `1 ≤ boxes[j].length ≤ 10⁵`
+- `1 ≤ boxes[j][k] ≤ 10⁵`
+- `sum(boxes[j].length) ≤ 10⁵`
+- Các phần tử trong `boxes[j]` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -4849,6 +5353,19 @@ s = "abcab", p = "abc", removable = [0, 1, 2, 3, 4]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Xóa hai vị trí 3 và 1 của `"abcacb"` còn lại `"accb"`, vẫn lấy được `a` rồi `b`. Xóa thêm vị trí 0 thì còn `"ccb"`, không còn chữ `a` nào, nên `k` lớn nhất là 2.
+
+### Giới hạn
+
+- `1 ≤ p.length ≤ s.length ≤ 10⁵`
+- `0 ≤ removable.length < s.length`
+- `0 ≤ removable[i] < s.length`
+- `p` là dãy con của `s`
+- `s` và `p` đều chỉ gồm chữ cái tiếng Anh viết thường
+- Các phần tử trong `removable` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử `k = 1, 2, 3, ...`, mỗi lần kiểm tra dãy con mất O(n). Tổng O(n · r), với n và r tới 10^5 là 10^10: quá chậm.
@@ -4945,6 +5462,18 @@ mat = [[5]]
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Ô `[0, 1]` chứa 4, lớn hơn hai ô kề nó là 1 (bên trái) và 2 (bên dưới), các phía còn lại nằm ngoài lưới. Ô `[1, 0]` chứa 3 cũng lớn hơn 1 và 2 nên là một đáp án hợp lệ khác.
+
+### Giới hạn
+
+- `m = mat.length`
+- `n = mat[i].length`
+- `1 ≤ m, n ≤ 500`
+- `1 ≤ mat[i][j] ≤ 10⁵`
+- Không có hai ô kề nhau nào bằng nhau
 
 ### Cách nghĩ
 
@@ -5044,6 +5573,16 @@ obstacles = [2, 2, 1]
 obstacles = [3, 1, 5, 6, 4, 2]
 → [1, 1, 2, 3, 2, 2]
 ```
+
+### Giải thích ví dụ
+
+Ba vị trí đầu tăng dần nên dãy kết thúc tại đó dài 1, 2, 3. Ở vị trí cuối có độ cao 2, dãy phải bỏ qua số 3 đứng trước: chọn `1, 2, 2` (hai số 2 bằng nhau vẫn hợp lệ), dài 3.
+
+### Giới hạn
+
+- `n = obstacles.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ obstacles[i] ≤ 10⁷`
 
 ### Cách nghĩ
 
@@ -5145,6 +5684,17 @@ nums1 = [-4, -2, 0, 3], nums2 = [2, 4], k = 6
 nums1 = [-2, -1, 0, 1, 2], nums2 = [-3, -1, 2, 4, 5], k = 3
 → -6
 ```
+
+### Giải thích ví dụ
+
+Bốn tích là `2 * 3 = 6`, `2 * 4 = 8`, `5 * 3 = 15` và `5 * 4 = 20`. Xếp tăng dần, tích thứ 2 là 8.
+
+### Giới hạn
+
+- `1 ≤ nums1.length, nums2.length ≤ 5·10⁴`
+- `-10⁵ ≤ nums1[i], nums2[j] ≤ 10⁵`
+- `1 ≤ k ≤ nums1.length * nums2.length`
+- `nums1` và `nums2` đã được sắp xếp
 
 ### Cách nghĩ
 
@@ -5258,6 +5808,16 @@ n = 1, quantities = [100000]
 → 100000
 ```
 
+### Giải thích ví dụ
+
+Chia 11 sản phẩm loại đầu cho bốn cửa hàng theo `3, 3, 3, 2` và 6 sản phẩm loại sau cho hai cửa hàng theo `3, 3`, vừa đủ 6 cửa hàng, nhiều nhất là 3. Nếu mỗi nơi chỉ nhận tối đa 2 thì cần `6 + 3 = 9` cửa hàng, không đủ.
+
+### Giới hạn
+
+- `m = quantities.length`
+- `1 ≤ m ≤ n ≤ 10⁵`
+- `1 ≤ quantities[i] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Hỏi ngược lại:** "chia thế nào cho tối ưu" rất khó trả lời trực tiếp. Nhưng nếu ta *đoán trước* một mức trần `x` (mỗi cửa hàng nhận tối đa `x`) thì câu hỏi "có làm được không?" lại rất dễ.
@@ -5349,6 +5909,16 @@ items = [[1, 2], [1, 2], [1, 3], [1, 4]], queries = [1]
 items = [[10, 1000]], queries = [5]
 → [0]
 ```
+
+### Giải thích ví dụ
+
+Ngân sách 1 chỉ mua được món `[1, 2]`, độ đẹp 2. Ngân sách 2 mua thêm được món `[2, 4]` nên lên 4; ngân sách 3 và 4 có món `[3, 5]` nên là 5; ngân sách 5 và 6 mua được món `[5, 6]` nên là 6.
+
+### Giới hạn
+
+- `1 ≤ items.length, queries.length ≤ 10⁵`
+- `items[i].length = 2`
+- `1 ≤ price_i, beauty_i, queries[j] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -5447,6 +6017,18 @@ pills = 3
 strength = 10
 → 2
 ```
+
+### Giải thích ví dụ
+
+Cho người có sức 0 uống viên thuốc duy nhất, sức thành `0 + 1 = 1`, đủ làm việc đòi 1. Hai người có sức 3 làm việc đòi 3 và việc đòi 2. Cả 3 việc đều xong.
+
+### Giới hạn
+
+- `n = tasks.length`
+- `m = workers.length`
+- `1 ≤ n, m ≤ 5·10⁴`
+- `0 ≤ pills ≤ m`
+- `0 ≤ tasks[i], workers[j], strength ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -5556,6 +6138,15 @@ arr = [4, 1, 5, 2, 6, 2], k = 3
 → 2
 ```
 
+### Giải thích ví dụ
+
+Với `k = 1`, mảng phải không giảm. Dãy `5, 4, 3, 2, 1` giảm liên tục nên không thể giữ nguyên hai phần tử nào cùng lúc: giữ tối đa một số và thay 4 số còn lại, chẳng hạn thành `[5, 5, 5, 5, 5]`.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁵`
+- `1 ≤ arr[i], k ≤ arr.length`
+
 ### Cách nghĩ
 
 - **Bước 1, tách bài:** điều kiện chỉ nối các chỉ số cách nhau đúng `k`. Vậy mảng tách thành `k` **dãy độc lập**: chỉ số `r, r + k, r + 2k, ...` với mỗi `r < k`. Mỗi dãy phải thành **không giảm**, và việc sửa dãy này không ảnh hưởng dãy kia. Đáp án là tổng chi phí của từng dãy.
@@ -5653,6 +6244,15 @@ n = 1, batteries = [5]
 → 5
 ```
 
+### Giải thích ví dụ
+
+Máy thứ nhất dùng pin A trong phút 1 đến 3 rồi pin C ở phút 4; máy thứ hai dùng pin C ở phút 1 rồi pin B trong phút 2 đến 4. Pin C chỉ chạy 2 phút, không lúc nào nuôi hai máy cùng lúc. Chạy 5 phút cần `2 × 5 = 10` đơn vị, vượt quá tổng dung lượng 9.
+
+### Giới hạn
+
+- `1 ≤ n ≤ batteries.length ≤ 10⁵`
+- `1 ≤ batteries[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng phút, mỗi phút chọn `n` pin còn nhiều nhất. Đúng nhưng số phút có thể tới 10^14, quá chậm.
@@ -5745,6 +6345,15 @@ time = [2], totalTrips = 1
 time = [5, 10, 10], totalTrips = 9
 → 25
 ```
+
+### Giải thích ví dụ
+
+Đến thời điểm 3, xe thứ nhất chạy được 3 chuyến, xe thứ hai 1 chuyến, xe thứ ba 1 chuyến, vừa đủ 5. Ở thời điểm 2 mới có `2 + 1 + 0 = 3` chuyến, chưa đủ.
+
+### Giới hạn
+
+- `1 ≤ time.length ≤ 10⁵`
+- `1 ≤ time[i], totalTrips ≤ 10⁷`
 
 ### Cách nghĩ
 
@@ -5842,6 +6451,16 @@ candies = [1], k = 1
 → 1
 ```
 
+### Giải thích ví dụ
+
+Giữ nguyên đống `5`, tách `8` thành `5 + 3` và `6` thành `5 + 1`: có đủ ba đống 5 viên cho ba em. Nếu mỗi em 6 viên thì chỉ đống `8` và đống `6` tạo được một phần, mới đủ cho 2 em.
+
+### Giới hạn
+
+- `1 ≤ candies.length ≤ 10⁵`
+- `1 ≤ candies[i] ≤ 10⁷`
+- `1 ≤ k ≤ 10¹²`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi kích thước `x` từ lớn nhất xuống 1, mỗi lần kiểm tra đủ `k` phần không. Kích thước có thể tới 10⁷, nhân với n = 10⁵ đống: quá chậm.
@@ -5933,6 +6552,18 @@ spells = [3, 1, 2], potions = [8, 5, 8], success = 16
 spells = [1], potions = [1], success = 1
 → [1]
 ```
+
+### Giải thích ví dụ
+
+Thần chú `5` nhân với các lọ được `5, 10, 15, 20, 25`, có 4 tích đạt ít nhất 7. Thần chú `1` cho tích lớn nhất là 5 nên không có lọ nào. Thần chú `3` cho `3, 6, 9, 12, 15`, có 3 tích đạt.
+
+### Giới hạn
+
+- `n = spells.length`
+- `m = potions.length`
+- `1 ≤ n, m ≤ 10⁵`
+- `1 ≤ spells[i], potions[i] ≤ 10⁵`
+- `1 ≤ success ≤ 10¹⁰`
 
 ### Cách nghĩ
 
@@ -6034,6 +6665,19 @@ buses = [3], passengers = [2, 4], capacity = 2
 → 3
 ```
 
+### Giải thích ví dụ
+
+Xe lúc 10 chở hành khách `2`. Xe lúc 20 có 2 chỗ: nếu bạn đến lúc 16 thì bạn và hành khách `17` lên xe. Các thời điểm 17, 18, 19 đều trùng với hành khách khác; đến lúc 20 thì hai người đến lúc 17 và 18 đã chiếm hết chỗ.
+
+### Giới hạn
+
+- `n = buses.length`
+- `m = passengers.length`
+- `1 ≤ n, m, capacity ≤ 10⁵`
+- `2 ≤ buses[i], passengers[i] ≤ 10⁹`
+- Các phần tử trong `buses` đôi một khác nhau
+- Các phần tử trong `passengers` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử từng thời điểm `t` từ lớn xuống nhỏ, mỗi lần mô phỏng lại toàn bộ việc lên xe. Thời gian tới 10⁹ nên không thể thử hết.
@@ -6131,9 +6775,20 @@ nums = [4, 5, 2, 1], queries = [3, 10, 21]
 nums = [2, 3, 4, 5], queries = [1]
 → [0]
 
-nums = [1], queries = [1, 0, 1000000]
-→ [1, 0, 1]
+nums = [3, 3, 3], queries = [2, 3, 5, 6, 9, 10]
+→ [0, 1, 1, 2, 3, 3]
 ```
+
+### Giải thích ví dụ
+
+Với `q = 3` lấy được 2 phần tử `2 + 1 = 3`. Với `q = 10` lấy được 3 phần tử, ví dụ `4 + 2 + 1 = 7`; lấy cả bốn thì tổng là 12, vượt quá. Với `q = 21` thì lấy được cả 4 phần tử.
+
+### Giới hạn
+
+- `n = nums.length`
+- `m = queries.length`
+- `1 ≤ n, m ≤ 1000`
+- `1 ≤ nums[i] ≤ 10⁶`, `0 ≤ queries[i] ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -6236,6 +6891,16 @@ nums = [0]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Chuyển 2 đơn vị từ ô chứa 7 sang ô đầu được `[5, 5, 1, 6]`, rồi chuyển 1 đơn vị từ ô cuối sang trái được `[5, 5, 2, 5]`, lớn nhất là 5. Không thể thấp hơn, vì hai ô đầu có tổng 10 và đơn vị chỉ chuyển sang trái nên tổng này không giảm được.
+
+### Giới hạn
+
+- `n = nums.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng lần chuyển một đơn vị. Giá trị lên tới 10⁹ nên số thao tác khổng lồ, không khả thi.
@@ -6331,6 +6996,17 @@ nums = [7], cost = [100]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đưa mọi phần tử về 2: số 1 tăng 1 lần tốn 2, số 3 giảm 1 lần tốn 3, số 5 giảm 3 lần tốn `3 * 1 = 3`, còn số 2 giữ nguyên. Tổng là `2 + 3 + 3 = 8`. Số 2 có chi phí đổi tới 14 mỗi lần nên dịch nó đi sẽ đắt hơn.
+
+### Giới hạn
+
+- `n = nums.length = cost.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ nums[i], cost[i] ≤ 10⁶`
+- Dữ liệu được tạo sao cho kết quả không vượt quá `2⁵³ - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi giá trị đích `t` trong khoảng `[min, max]` (tới 10⁶ giá trị), mỗi lần tính chi phí O(n): 10¹¹ phép tính. Quá chậm.
@@ -6424,6 +7100,15 @@ price = [1, 3, 1], k = 2
 price = [7, 7, 7, 7], k = 2
 → 0
 ```
+
+### Giải thích ví dụ
+
+Chọn ba viên giá 5, 13, 21: hiệu giữa các viên là 8, 8 và 16, nhỏ nhất là 8. Không thể đạt 9, vì khi đó giá đắt nhất và rẻ nhất phải cách nhau ít nhất 18, buộc hai đầu là 1 hoặc 2 với 21, mà không có viên nào ở giữa cách cả hai đầu từ 9 trở lên.
+
+### Giới hạn
+
+- `2 ≤ k ≤ price.length ≤ 10⁵`
+- `1 ≤ price[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -6524,6 +7209,18 @@ stations = [4, 4, 4, 4], r = 0, k = 3
 stations = [0], r = 0, k = 0
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ban đầu điện năng các thành phố là 3, 7, 11, 9, 5. Xây cả 2 trạm ở thành phố 1 thì dãy thành 5, 9, 13, 9, 5, yếu nhất là 5. Muốn đạt 6 thì thành phố đầu cần thêm 3 trạm quanh nó, vượt quá `k = 2`.
+
+### Giới hạn
+
+- `n = stations.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ stations[i] ≤ 10⁵`
+- `0 ≤ r ≤ n - 1`
+- `0 ≤ k ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -6629,6 +7326,16 @@ nums = [5, 20, 66, 1314]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Có 3 số âm (`-2, -1, -1`) và 3 số dương (`1, 2, 3`). Hai số lượng bằng nhau nên giá trị lớn hơn cũng là 3.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 2000`
+- `-2000 ≤ nums[i] ≤ 2000`
+- `nums` được sắp xếp không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả mảng và đếm, O(n). Hoàn toàn chấp nhận được, nhưng bỏ phí thông tin "đã sắp xếp".
@@ -6724,6 +7431,16 @@ nums = [2, 7, 9, 3, 1], k = 2
 nums = [7], k = 1
 → 7
 ```
+
+### Giải thích ví dụ
+
+Có ba cách chọn 2 căn không kề nhau: `(2, 5)` với năng lực 5, `(2, 9)` và `(3, 9)` đều với năng lực 9. Nhỏ nhất là 5.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ k ≤ (nums.length + 1)/2`
 
 ### Cách nghĩ
 
@@ -6825,6 +7542,17 @@ nums = [1, 1], lower = 2, upper = 2
 → 1
 ```
 
+### Giải thích ví dụ
+
+Sáu cặp có tổng từ 3 đến 6 là: số 0 với hai số 4 (tổng 4) và với 5 (tổng 5); số 1 với hai số 4 (tổng 5) và với 5 (tổng 6). Cặp `0 + 1 = 1` quá nhỏ, còn các cặp khác đều có tổng từ 7 trở lên.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `nums.length = n`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+- `-10⁹ ≤ lower ≤ upper ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp: O(n²), quá chậm với `n` cỡ 10^5.
@@ -6925,6 +7653,16 @@ ranks = [1], cars = 1
 → 1
 ```
 
+### Giải thích ví dụ
+
+Giao cho các thợ hạng 4, 2, 3, 1 lần lượt 2, 2, 2, 4 xe, đủ 10 xe. Thời gian của họ là `4 · 2² = 16`, `2 · 2² = 8`, `3 · 2² = 12` và `1 · 4² = 16` phút, nên cả nhóm xong sau 16 phút. Nếu chỉ có 15 phút, họ sửa được nhiều nhất `1 + 2 + 2 + 3 = 8` xe.
+
+### Giới hạn
+
+- `1 ≤ ranks.length ≤ 10⁵`
+- `1 ≤ ranks[i] ≤ 100`
+- `1 ≤ cars ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Hướng trực tiếp:** chia xe cho từng thợ sao cho người lâu nhất xong sớm nhất. Có thể dùng heap phân từng xe cho thợ "rảnh sớm nhất", nhưng số xe tới 10^6 và việc chia phức tạp.
@@ -7017,6 +7755,16 @@ nums = [6, 8, 11, 12]
 nums = [5, 8, 3]
 → false
 ```
+
+### Giải thích ví dụ
+
+Trừ 3 khỏi `4` được `1`, trừ 7 khỏi `9` được `2`, giữ nguyên `6` và `10`. Mảng thành `[1, 2, 6, 10]`, tăng nghiêm ngặt. Ở ví dụ thứ ba, `3` chỉ hạ được xuống `1`, còn `8` trừ số nguyên tố lớn nhất là 7 cũng còn `1`, nên số đứng trước không thể nhỏ hơn số cuối đủ mức cần thiết.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1000`
+- `1 ≤ nums[i] ≤ 1000`
+- `nums.length = n`
 
 ### Cách nghĩ
 
@@ -7119,6 +7867,17 @@ nums = [5], queries = [5, 1, 1000000000]
 → [0, 4, 999999995]
 ```
 
+### Giải thích ví dụ
+
+Để mọi phần tử thành 1 cần `|3 - 1| + |1 - 1| + |6 - 1| + |8 - 1| = 2 + 0 + 5 + 7 = 14` bước. Để thành 5 cần `2 + 4 + 1 + 3 = 10` bước.
+
+### Giới hạn
+
+- `n = nums.length`
+- `m = queries.length`
+- `1 ≤ n, m ≤ 10⁵`
+- `1 ≤ nums[i], queries[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn duyệt cả mảng, tốn O(n·m). Với n và m đến 10^5 thì quá chậm.
@@ -7219,6 +7978,16 @@ nums = [5], p = 0
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ghép hai số `1` (chỉ số 1 và 4) có độ chênh 0, rồi ghép `2` với `3` (chỉ số 2 và 5) có độ chênh 1, nên độ chênh lớn nhất là 1. Không thể đạt 0 cho cả hai cặp vì ngoài cặp số `1`, mảng không còn hai số nào bằng nhau.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁹`
+- `0 ≤ p ≤ (nums.length)/2`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách ghép cặp, số cách bùng nổ theo cấp giai thừa. Ngay cả quy hoạch động trên bitmask cũng không chịu nổi n tới 10^5.
@@ -7318,6 +8087,15 @@ usageLimits = [2, 1, 2]
 usageLimits = [1, 1]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Có thể tạo ba nhóm `{2}`, `{1, 2}`, `{0, 1, 2}` với kích thước 1, 2, 3. Số 0 dùng 1 lần, số 1 dùng 2 lần, số 2 dùng 3 lần, đều trong giới hạn `[1, 2, 5]`. Chỉ có 3 số khác nhau nên không có nhóm nào lớn hơn 3 phần tử, và 3 nhóm là tối đa.
+
+### Giới hạn
+
+- `1 ≤ usageLimits.length ≤ 10⁵`
+- `1 ≤ usageLimits[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -7421,6 +8199,17 @@ grid = [[0, 0, 1], [0, 0, 0], [0, 0, 0]]
 grid = [[0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 0]]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Ô xuất phát `(0, 0)` chính là ô có kẻ trộm nên khoảng cách bằng 0, mọi đường đi đều có độ an toàn 0. Ở ví dụ thứ hai, kẻ trộm ở `(0, 2)`; đi dọc cột trái rồi theo hàng cuối thì các ô cách kẻ trộm `2, 3, 4, 3, 2`, nên độ an toàn là 2.
+
+### Giới hạn
+
+- `1 ≤ grid.length = n ≤ 400`
+- `grid[i].length = n`
+- `grid[i][j]` là `0` hoặc `1`
+- Có ít nhất một kẻ trộm trong `grid`
 
 ### Cách nghĩ
 
@@ -7534,6 +8323,21 @@ cost = [5, 5]
 → 2
 ```
 
+### Giải thích ví dụ
+
+Dùng máy thứ nhất, mỗi hợp kim tốn `1 + 2 + 3 = 6` vì kho trống. Làm 2 hợp kim hết 12, còn 3 hợp kim hết 18, vượt ngân sách 15. Máy thứ hai cần `1 + 2 + 30 = 33` cho một hợp kim nên không làm được cái nào.
+
+### Giới hạn
+
+- `1 ≤ n, k ≤ 100`
+- `0 ≤ budget ≤ 10⁸`
+- `composition.length = k`
+- `composition[i].length = n`
+- `1 ≤ composition[i][j] ≤ 100`
+- `stock.length = cost.length = n`
+- `0 ≤ stock[i] ≤ 10⁸`
+- `1 ≤ cost[i] ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi máy, thử `x = 1, 2, 3, ...` cho tới khi hết tiền. Nhưng `x` có thể lên tới khoảng 2·10⁸: quá chậm.
@@ -7634,6 +8438,15 @@ nums = [22, 33, 22, 33, 22]
 → 22
 ```
 
+### Giải thích ví dụ
+
+Đưa tất cả về `y = 3`, vốn là số đối xứng vì chỉ có một chữ số. Chi phí là `2 + 1 + 0 + 1 + 2 = 6`. Chọn `y = 2` hay `y = 4` đều tốn 7, còn các giá trị xa hơn thì tốn hơn nữa.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Bỏ ràng buộc palindrome trước:** bài toán "chọn `y` để tổng `|x - y|` nhỏ nhất" có đáp án kinh điển là **trung vị**. Lý do: dịch `y` sang phải một đơn vị thì mỗi phần tử bên trái tốn thêm 1, mỗi phần tử bên phải bớt 1; tổng giảm khi còn nhiều phần tử bên phải hơn, và dừng giảm đúng ở trung vị.
@@ -7728,6 +8541,17 @@ nums = [1, 3], changeIndices = [1, 1, 1, 2, 1, 1, 1]
 nums = [0, 1], changeIndices = [2, 2, 2]
 → -1
 ```
+
+### Giải thích ví dụ
+
+Các chỉ số đánh từ 1. Giây 1 và 2 giảm chỉ số 1 về 0, giây 3 và 4 giảm chỉ số 2 về 0. Giây 5 đánh dấu chỉ số 3, giây 6 đánh dấu chỉ số 2, giây 7 không làm gì, giây 8 đánh dấu chỉ số 1. Lịch chỉ cho đánh dấu chỉ số 1 ở giây 8, nên không thể xong sớm hơn.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 2000`
+- `0 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ m = changeIndices.length ≤ 2000`
+- `1 ≤ changeIndices[i] ≤ n`
 
 ### Cách nghĩ
 
@@ -7825,6 +8649,17 @@ nums = [0, 0, 1, 2], changeIndices = [1, 2, 1, 2, 1, 2, 1, 2]
 nums = [1, 2, 3], changeIndices = [1, 2, 3]
 → -1
 ```
+
+### Giải thích ví dụ
+
+Ba giây đầu, lịch lần lượt chỉ vào các chỉ số 1, 3, 2, nên đặt được cả ba giá trị về 0. Ba giây tiếp theo đánh dấu từng chỉ số, xong ở giây 6. Cả ba giá trị đều dương nên mỗi chỉ số cần ít nhất một giây để về 0 và một giây để đánh dấu, tức là không thể ít hơn 6.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 5000`
+- `0 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ m = changeIndices.length ≤ 5000`
+- `1 ≤ changeIndices[i] ≤ n`
 
 ### Cách nghĩ
 
@@ -7932,6 +8767,16 @@ start = [5, 5], d = 0
 → 0
 ```
 
+### Giải thích ví dụ
+
+Ba đoạn là `[6, 8]`, `[0, 2]` và `[3, 5]`. Chọn 8, 0 và 4 thì các hiệu là 4, 4 và 8, nhỏ nhất là 4. Số nhỏ nhất và lớn nhất cách nhau nhiều nhất 8, chia cho hai khoảng nên không thể vượt 4.
+
+### Giới hạn
+
+- `2 ≤ start.length ≤ 10⁵`
+- `0 ≤ start[i] ≤ 10⁹`
+- `0 ≤ d ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chọn số trong các đoạn: số khả năng là (d + 1)^n, bất khả thi.
@@ -8031,6 +8876,18 @@ coordinates = [[5, 5]], k = 0
 → 1
 ```
 
+### Giải thích ví dụ
+
+Điểm chỉ số 1 là `(2, 2)`. Đường đi `(0, 0)` → `(2, 2)` → `(5, 3)` tăng ngặt ở cả hai tọa độ và có 3 điểm. Hai điểm `(3, 1)` và `(4, 1)` có hoành độ lớn hơn nhưng tung độ nhỏ hơn 2, không thể đứng chung đường với `(2, 2)`.
+
+### Giới hạn
+
+- `1 ≤ n = coordinates.length ≤ 10⁵`
+- `coordinates[i].length = 2`
+- `0 ≤ coordinates[i][0], coordinates[i][1] ≤ 10⁹`
+- Các phần tử trong `coordinates` đôi một khác nhau
+- `0 ≤ k ≤ n - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng đồ thị "điểm A đi được tới điểm B", rồi quy hoạch động trên đồ thị có hướng không chu trình. Số cạnh có thể là O(n²) với `n` tới 10^5, quá chậm.
@@ -8126,6 +8983,16 @@ mountainHeight = 10, workerTimes = [3, 2, 2, 4]
 mountainHeight = 5, workerTimes = [1]
 → 15
 ```
+
+### Giải thích ví dụ
+
+Công nhân đầu hạ 1 đơn vị mất 2 giây, người thứ hai hạ 2 đơn vị mất `1 + 2 = 3` giây, người thứ ba hạ 1 đơn vị mất 1 giây. Họ làm song song, hạ đủ 4 đơn vị sau 3 giây. Trong 2 giây mỗi người chỉ kịp hạ 1 đơn vị, tổng cộng 3, chưa đủ.
+
+### Giới hạn
+
+- `1 ≤ mountainHeight ≤ 10⁵`
+- `1 ≤ workerTimes.length ≤ 10⁴`
+- `1 ≤ workerTimes[i] ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -8227,6 +9094,19 @@ nums = [0, 0], queries = [[0, 1, 5]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Truy vấn đầu giảm chỉ số 0 và 2 đi 1, mảng thành `[1, 0, 1]`. Truy vấn thứ hai làm như vậy lần nữa, mảng thành `[0, 0, 0]`. Chỉ một truy vấn thì chưa đủ vì các số 2 mới giảm còn 1, nên `k = 2`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 5·10⁵`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i].length = 3`
+- `0 ≤ l_i ≤ r_i < nums.length`
+- `1 ≤ val_i ≤ 5`
+
 ### Cách nghĩ
 
 - Như bài [3355. Zero Array Transformation I](18-mang-cong-don-va-cay-fenwick.md#p3355), các chỉ số độc lập: với `k` truy vấn đầu, chỉ số `i` giảm được tối đa `power_k[i]` = tổng `val` của các truy vấn chứa `i`. Điều kiện: `power_k[i] >= nums[i]` với mọi `i`.
@@ -8322,6 +9202,15 @@ nums = [-1, -1, -1]
 nums = [-1, 10, -1, 8]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Ô thiếu nằm giữa 2 và 10. Điền 6 thì hai chênh lệch quanh nó là 4 và 4, các cặp khác chênh 1 và 2, nên giá trị lớn nhất là 4. Số khác 6 sẽ cách xa 2 hoặc 10 hơn 4.
+
+### Giới hạn
+
+- `2 ≤ nums.length ≤ 10⁵`
+- `nums[i]` là -1 hoặc nằm trong khoảng `[1, 10⁹]`
 
 ### Cách nghĩ
 
@@ -8427,6 +9316,16 @@ s = "0101", numOps = 0
 → 1
 ```
 
+### Giải thích ví dụ
+
+Lật ký tự ở chỉ số 2 được `"001001"`, khối dài nhất là `00`, dài 2. Để không còn hai ký tự nào giống nhau đứng cạnh, chuỗi phải là `"010101"` hoặc `"101010"`, cần nhiều hơn một lần lật, nên không thể xuống 1.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 1000`
+- `s` chỉ gồm `'0'` và `'1'`
+- `0 ≤ numOps ≤ n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập vị trí để lật: số tổ hợp khổng lồ.
@@ -8528,6 +9427,16 @@ s = "0101", numOps = 0
 → 1
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, lật hai ký tự ở chỉ số 1 và 3 của `"0000"` được `"0101"`. Không còn hai ký tự liền nhau nào giống nhau, nên khối dài nhất chỉ dài 1, là giá trị nhỏ nhất có thể.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 10⁵`
+- `s` chỉ gồm `'0'` và `'1'`
+- `0 ≤ numOps ≤ n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập vị trí để lật: số tổ hợp khổng lồ.
@@ -8628,6 +9537,16 @@ points = [1, 2, 3], m = 5
 points = [1, 1], m = 1
 → 0
 ```
+
+### Giải thích ví dụ
+
+Với 3 nước đi, quân cờ đi `0 → 1 → 0`. Ô 0 được đến hai lần nên có `2 + 2 = 4` điểm, ô 1 được đến một lần nên có `4` điểm. Điểm nhỏ nhất là `4`; nếu chỉ ghé ô 0 một lần thì điểm nhỏ nhất chỉ là `2`.
+
+### Giới hạn
+
+- `2 ≤ n = points.length ≤ 5·10⁴`
+- `1 ≤ points[i] ≤ 10⁶`
+- `1 ≤ m ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -8731,6 +9650,19 @@ squares = [[0, 0, 4]]
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, tổng diện tích là `4 + 1 = 5`, mỗi phía cần `2.5`. Tại `y = 7/6`, hình lớn có phần dưới `2 · 7/6 = 7/3`, hình nhỏ (bắt đầu từ `y = 1`) có phần dưới `1/6`, cộng lại đúng `2.5`. Vậy đáp án là `7/6 ≈ 1.1667`.
+
+### Giới hạn
+
+- `1 ≤ squares.length ≤ 5·10⁴`
+- `squares[i] = [x_i, y_i, l_i]`
+- `squares[i].length = 3`
+- `0 ≤ x_i, y_i ≤ 10⁹`
+- `1 ≤ l_i ≤ 10⁹`
+- Tổng diện tích của tất cả hình vuông không vượt quá `10¹²`
+
 ### Cách nghĩ
 
 - **Hàm diện tích phía dưới:** gọi `below(Y)` là tổng diện tích nằm dưới đường `y = Y`. Mỗi hình vuông góp `l · clamp(Y - y, 0, l)`. Hàm này **không giảm** theo `Y`, nên có thể tìm kiếm nhị phân trên số thực cho tới khi `below(Y)` chạm một nửa tổng.
@@ -8826,6 +9758,18 @@ points = [[0, 0], [0, 1], [0, 2], [1, 2], [2, 0], [2, 2], [2, 1]]
 k = 5
 → 1
 ```
+
+### Giải thích ví dụ
+
+Có 4 điểm và phải chọn đủ 4, tức là chọn cả bốn góc của hình vuông cạnh 2. Hai góc kề nhau cách nhau `2`, hai góc đối diện cách nhau `2 + 2 = 4`, nên khoảng cách nhỏ nhất là `2`.
+
+### Giới hạn
+
+- `1 ≤ side ≤ 10⁹`
+- `4 ≤ points.length ≤ min(4 * side, 15·10³)`
+- `points[i] = [x_i, y_i]`
+- Dữ liệu vào được tạo sao cho các điều kiện sau thỏa mãn: `points[i]` nằm trên cạnh của hình vuông; Các điểm `points[i]` đôi một khác nhau
+- `4 ≤ k ≤ min(25, points.length)`
 
 ### Cách nghĩ
 
@@ -8926,6 +9870,16 @@ nums = [1, 2, 3, 4], queries = [0, 1, 2, 3]
 nums = [7], queries = [0]
 → [-1]
 ```
+
+### Giải thích ví dụ
+
+Chỉ số 0 có giá trị `1`, giá trị này còn ở chỉ số 2 (cách 2) và 4 (cách vòng 3), nên gần nhất là `2`. Chỉ số 3 có giá trị `4` xuất hiện một lần nên là `-1`. Chỉ số 5 có giá trị `3`, cũng gặp ở chỉ số 1: đi thẳng cách 4, đi vòng qua cuối mảng chỉ `7 - 4 = 3`.
+
+### Giới hạn
+
+- `1 ≤ queries.length ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁶`
+- `0 ≤ queries[i] < nums.length`
 
 ### Cách nghĩ
 
@@ -9035,6 +9989,19 @@ addPacket(5, 2, 110) → true
 getCount(5, 100, 110) → 1
 ```
 
+### Giải thích ví dụ
+
+Lần thêm `(1, 4, 90)` thứ hai trùng gói đang lưu nên trả về `false`. Khi thêm `(4, 5, 105)` bộ nhớ đã đủ 3 gói nên gói cũ nhất `(1, 4, 90)` bị bỏ, vì vậy `forwardPacket()` trả về `[2, 5, 90]`. Cuối cùng, trong hai gói gửi tới đích 5 chỉ gói có thời điểm 105 nằm trong `[100, 110]` (gói kia là 95), nên đếm được 1.
+
+### Giới hạn
+
+- `2 ≤ memoryLimit ≤ 10⁵`
+- `1 ≤ source, destination ≤ 2·10⁵`
+- `1 ≤ timestamp ≤ 10⁹`
+- `1 ≤ startTime ≤ endTime ≤ 10⁹`
+- Tổng cộng có tối đa `10⁵` lệnh gọi các phương thức `addPacket`, `forwardPacket` và `getCount`
+- Các lệnh gọi `addPacket` có `timestamp` không giảm
+
 ### Cách nghĩ
 
 - **Ba yêu cầu, ba cấu trúc:**
@@ -9139,6 +10106,20 @@ n = 1, nums = [7], maxDiff = 0, queries = [[0, 0]]
 → [true]
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `2` và `5` chênh nhau 3, vượt `maxDiff = 2`, nên đỉnh 0 bị tách khỏi phần còn lại: hai truy vấn đầu là `false`. Các đỉnh có giá trị `5, 6, 8` nối liền nhau vì chênh lệch lần lượt là 1 và 2, nên hai truy vấn sau là `true`.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁵`
+- `nums` được sắp xếp không giảm
+- `0 ≤ maxDiff ≤ 10⁵`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng mọi cạnh rồi dùng DSU hoặc BFS. Số cạnh có thể tới O(n²) (ví dụ mọi giá trị bằng nhau), quá nhiều.
@@ -9237,6 +10218,19 @@ maxDiff = 1
 queries = [[0, 0], [0, 1], [1, 2]]
 → [0, -1, -1]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đỉnh 0 và 1 (giá trị `5` và `3`) nối trực tiếp nên cách nhau 1. Đỉnh 0 và 2 (giá trị `5` và `1`) chênh 4, phải đi qua đỉnh 1 nên cách nhau 2. Từ giá trị `1` không có cách nào tới `9` nên là `-1`, còn `10` và `9` nối trực tiếp nên là 1.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁵`
+- `0 ≤ maxDiff ≤ 10⁵`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < n`
 
 ### Cách nghĩ
 
@@ -9343,6 +10337,16 @@ nums = [2, 4, 9, 6], maxC = 1
 → 2
 ```
 
+### Giải thích ví dụ
+
+Ban đầu đoạn `[5, 10]` có GCD bằng 5 nên ổn định và dài 2. Sửa `5` thành `1` thì mảng là `[3, 1, 10]`, không còn đoạn ổn định nào dài hơn một phần tử. Riêng `[3]` hay `[10]` vẫn ổn định nên hệ số là `1`.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `0 ≤ maxC ≤ n`
+
 ### Cách nghĩ
 
 - **"Tối thiểu hóa giá trị lớn nhất"** gợi ý tìm kiếm nhị phân trên đáp án. Nếu làm được hệ số `≤ L` thì cũng làm được `≤ L + 1`, nên câu hỏi có/không "đạt được `L` với tối đa `maxC` lần sửa không?" là đơn điệu.
@@ -9442,6 +10446,19 @@ s = "xy", order = [0, 1], k = 4
 → -1
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"cat"` có tổng cộng 6 chuỗi con nên `k = 6` đòi hỏi mọi chuỗi con đều chứa `*`. Sau giây 1, chuỗi là `"*a*"` và riêng chuỗi con `"a"` vẫn chưa có dấu `*`. Tới giây 2, chuỗi thành `"***"` nên đáp án là `2`.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 10⁵`
+- `order.length = n`
+- `0 ≤ order[i] ≤ n - 1`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `order` là một hoán vị của các số nguyên từ 0 đến `n - 1`
+- `1 ≤ k ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng giây và đếm lại mọi chuỗi con: O(n²) mỗi giây, O(n³) tổng cộng. Không khả thi.
@@ -9539,6 +10556,19 @@ robots = [10, 2], distance = [5, 1], walls = [5, 2, 7]
 robots = [1, 2], distance = [100, 1], walls = [10]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, robot ở `10` bắn sang trái với tầm 5, phá các tường ở `5` và `7`. Robot ở `2` bắn hướng nào cũng phá được tường ở đúng vị trí `2` của nó. Cả `3` bức tường đều bị phá.
+
+### Giới hạn
+
+- `1 ≤ robots.length = distance.length ≤ 10⁵`
+- `1 ≤ walls.length ≤ 10⁵`
+- `1 ≤ robots[i], walls[j] ≤ 10⁹`
+- `1 ≤ distance[i] ≤ 10⁵`
+- Các giá trị trong `robots` đôi một khác nhau
+- Các giá trị trong `walls` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -9646,6 +10676,16 @@ points = [[1, 1], [5, 5]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Bốn điểm là bốn đỉnh của hình vuông cạnh 2. Ghép các đỉnh đối diện: nhóm `(0,0)`, `(2,2)` và nhóm `(0,2)`, `(2,0)`, cả hai cặp đều cách nhau `2 + 2 = 4`. Mọi cách chia khác đều có hai đỉnh kề nhau chung nhóm, chỉ cách nhau 2, nên đáp án là `4`.
+
+### Giới hạn
+
+- `2 ≤ points.length ≤ 500`
+- `points[i] = [x_i, y_i]`
+- `-10⁸ ≤ x_i, y_i ≤ 10⁸`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chia là 2^n, vô vọng với n tới 500.
@@ -9749,6 +10789,18 @@ nums = [5], queries = [[0, 0]]
 → [1]
 ```
 
+### Giải thích ví dụ
+
+Truy vấn `[0, 1]` chỉ có `[3]` và `[1]` ổn định vì `[3, 1]` giảm, được 2. Truy vấn `[1, 2]` có `[1]`, `[2]`, `[1, 2]`, được 3. Truy vấn `[0, 2]` có ba đoạn một phần tử và thêm `[1, 2]`, được 4.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁵`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i] = [l_i, r_i]`
+- `0 ≤ l_i ≤ r_i ≤ nums.length - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn duyệt đoạn và đếm theo các khúc không giảm, O(n) mỗi truy vấn, tổng O(n·q) = 10^10. Quá chậm, cần trả lời mỗi truy vấn trong O(1) hoặc O(log n).
@@ -9841,6 +10893,16 @@ nums = [1], k = 0
 → 1
 ```
 
+### Giải thích ví dụ
+
+Số 1 có 2 và 3 lớn hơn nó, số 2 có 3 lớn hơn nó, đều đủ ít nhất 1 phần tử. Số 3 là lớn nhất nên không có phần tử nào lớn hơn. Đáp án là 2.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `0 ≤ k < n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi phần tử, đếm số phần tử lớn hơn: O(n²).
@@ -9932,6 +10994,15 @@ nums = [6, 7, 12]
 nums = [3, 5, 9, 15, 17]
 → [0, 0, 0, 0, 0]
 ```
+
+### Giải thích ví dụ
+
+Số 1 viết nhị phân là `1`, đã đối xứng. Số 2 là `10`, giảm 1 thành `1` hoặc tăng 1 thành `11` đều được, tốn 1 bước. Số 4 là `100`, giảm 1 thành `11` hoặc tăng 1 thành `101`, cũng tốn 1 bước.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5000`
+- `1 ≤ nums[i] ≤ 5000`
 
 ### Cách nghĩ
 
@@ -10026,6 +11097,16 @@ hp = 1, damage = [1], requirement = [1]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Bắt đầu ở phòng 0, máu lần lượt là 8, 2, -5, so với yêu cầu 4, 2, 5 thì được 2 điểm. Bắt đầu ở phòng 1, máu là 5 rồi -2, được 1 điểm. Bắt đầu ở phòng 2, máu là 4, thấp hơn 5, được 0 điểm. Tổng là 3.
+
+### Giới hạn
+
+- `1 ≤ hp ≤ 10⁹`
+- `1 ≤ n = damage.length = requirement.length ≤ 10⁵`
+- `1 ≤ damage[i], requirement[i] ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng điểm xuất phát, mỗi lần đi tới cuối: O(n²), quá chậm với `n` cỡ 10^5.
@@ -10118,6 +11199,15 @@ nums = [1]
 nums = [100000]
 → 47
 ```
+
+### Giải thích ví dụ
+
+Với `k = 3`, các số 3, 7, 5 cần lần lượt 1, 3, 2 lần trừ, tổng 6, không vượt `3² = 9`. Với `k = 2` cần `2 + 4 + 3 = 9` lần, vượt `2² = 4`; với `k = 1` cần 15 lần, vượt 1. Vậy nhỏ nhất là 3.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -10217,6 +11307,15 @@ nums = [2, 3, 6]
 nums = [0, 1]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Dãy con `[5, 7]` tăng ngặt và `5 AND 7 = 5`, khác 0, nên đạt độ dài 2. Không thể lấy cả ba số vì 5 đứng trước 4, không tăng.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -10321,6 +11420,20 @@ nums = [3, 6], queries = [[0, 1, 1], [1, 1, 3]]
 → [2, 8]
 ```
 
+### Giải thích ví dụ
+
+Truy vấn đầu xóa số 4, còn `2, 6, 8, ...`, số nhỏ nhất là 2. Truy vấn thứ hai cũng xóa 4, số nhỏ thứ hai là 6. Truy vấn thứ ba chọn đoạn `[1]` không có số chẵn nào để xóa, nên số thứ ba trong `2, 4, 6` là 6.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `nums` tăng nghiêm ngặt
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[i] = [l_i, r_i, k_i]`
+- `0 ≤ l_i ≤ r_i < nums.length`
+- `1 ≤ k_i ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, đi dọc dãy số chẵn và đếm. `k` tới 10^9 và có 10^5 truy vấn: không thể.
@@ -10416,6 +11529,15 @@ nums = [3, 1, 2]
 nums = [1, 0, 1, 2]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Xóa số 2 thì mảng còn `[0, 1]`: số 0 ở vị trí 0 và số 1 ở vị trí 1, hai điểm cố định. Nếu giữ cả ba số thì chỉ có số 0 ở đúng vị trí của nó.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -10527,6 +11649,20 @@ k = 0
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đường đi `0, 1, 4, 3` có các trọng số 5, 2, 4. Với ngưỡng 4, chỉ cạnh nặng 5 vượt ngưỡng, vừa đủ `k = 1`. Hạ ngưỡng xuống dưới 4 thì cạnh trọng số 4 cũng thành nặng, tức 2 cạnh nặng, và đó là đường duy nhất tới đỉnh 3.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10³`
+- `0 ≤ edges.length ≤ 10³`
+- `edges[i] = [u_i, v_i, w_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `1 ≤ w_i ≤ 10⁹`
+- `0 ≤ source, target ≤ n - 1`
+- `0 ≤ k ≤ edges.length`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi ngưỡng có thể (tới 10^9) và kiểm tra từng ngưỡng: quá nhiều.
@@ -10622,6 +11758,15 @@ nums = [1, 2, 3, 2, 1, 5, 6]
 nums = [7, 1, 2, 1, 7, 3, 4, 3, 4]
 → 18
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đoạn `[1, 2, 3, 2, 1]` đọc xuôi hay ngược đều như nhau và có tổng `1 + 2 + 3 + 2 + 1 = 9`. Các đoạn đối xứng còn lại như `[2, 3, 2]` (tổng 7) hay riêng số `6` đều nhỏ hơn.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -10727,6 +11872,19 @@ monsters = [7], boosts = []
 → 7
 ```
 
+### Giải thích ví dụ
+
+Bắt đầu với 30: thắng quái 5 còn 25, thắng quái 10 còn 15, và 15 vừa đủ thắng quái cuối. Phần thưởng 10 chỉ giúp xét thắng ở quái thứ hai, không làm sức mạnh tăng thật. Nếu bắt đầu với 29 thì tới quái cuối chỉ còn 14, không đủ.
+
+### Giới hạn
+
+- `1 ≤ monsters.length ≤ 5·10⁴`
+- `1 ≤ monsters[i] ≤ 10⁹`
+- `0 ≤ boosts.length ≤ 5·10⁴`
+- `boosts[i] = [l_i, r_i, v_i]`
+- `0 ≤ l_i ≤ r_i < monsters.length`
+- `1 ≤ v_i ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Bước 1, phần thưởng:** mỗi tăng lực cộng `v` cho cả đoạn `[l, r]`. Cộng từng phần tử là O(n · số tăng lực); dùng **mảng hiệu** (difference array) thì chỉ O(1) mỗi đoạn và một lần cộng dồn.
@@ -10824,6 +11982,17 @@ tasks = [4, 2], shifts = [3, 6, 1]
 → [2, 0, 2]
 ```
 
+### Giải thích ví dụ
+
+Ca đầu dài 9, vừa đủ `1 + 4 + 4`, nên còn 0 việc. Ca thứ hai bắt đầu lại từ đầu, dài 1 nên chỉ xong việc thứ nhất, còn 2. Ca thứ ba dài 4, làm xong việc thứ hai, còn 1.
+
+### Giới hạn
+
+- `1 ≤ tasks.length ≤ 10⁵`
+- `1 ≤ shifts.length ≤ 10⁵`
+- `1 ≤ tasks[i] ≤ 10⁹`
+- `1 ≤ shifts[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng công việc trong mỗi ca. Một ca có thể dài tới `10^9` và bao trùm rất nhiều công việc, nên tổng số bước có thể là `n · m = 10^10`.
@@ -10916,6 +12085,16 @@ nums = [1, 1], lower = 5, upper = 7
 nums = [2, 3, 5], lower = 2, upper = 3
 → []
 ```
+
+### Giải thích ví dụ
+
+Trong các số từ 1 đến 12, mảng chỉ có `3, 7, 9`. Ba số này tách phần còn thiếu thành bốn đoạn: `[1, 2]`, `[4, 6]`, `[8, 8]` và `[10, 12]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁵`
+- `1 ≤ lower ≤ upper ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -11011,6 +12190,15 @@ nums = [9, 10, 11, 10]
 nums = [125]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Cộng trừ 2 không đổi tính chẵn lẻ, nên các số này chỉ có thể thành số đối xứng chẵn, gần nhất là `8` và `22`. Đưa `10, 12, 14` về 8 tốn `1, 2, 3` thao tác, đưa `16` lên 22 tốn 3. Tổng là `1 + 2 + 3 + 3 = 9`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -11108,6 +12296,16 @@ intervals = [[1, 2], [3, 4], [5, 6]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đoạn `[1, 2]` và `[2, 3]` chung điểm 2, đoạn `[2, 3]` và `[3, 4]` chung điểm 3, nên cả hai cặp đều được tính. Còn `[1, 2]` và `[3, 4]` không có điểm chung. Kết quả là 2.
+
+### Giới hạn
+
+- `2 ≤ n = intervals.length ≤ 100`
+- `intervals[i] = [start_i, end_i]`
+- `0 ≤ start_i ≤ end_i ≤ 100`
+
 ### Cách nghĩ
 
 - Với n ≤ 100, chỉ có tối đa 4950 cặp: **thử mọi cặp** là đủ nhanh. Phần đáng học là cách kiểm tra hai đoạn giao nhau cho gọn và đúng.
@@ -11190,6 +12388,16 @@ intervals = [[1, 5], [2, 4], [3, 6]]
 intervals = [[1, 2], [3, 4], [5, 6]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cả ba đoạn `[1, 5]`, `[2, 4]`, `[3, 6]` đều chứa điểm 3, nên hai đoạn bất kỳ đều có điểm chung. Ba đoạn tạo thành 3 cặp, tất cả đều được tính.
+
+### Giới hạn
+
+- `2 ≤ n = intervals.length ≤ 10⁵`
+- `intervals[i] = [start_i, end_i]`
+- `0 ≤ start_i ≤ end_i ≤ 10⁹`
 
 ### Cách nghĩ
 

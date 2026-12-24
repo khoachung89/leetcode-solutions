@@ -143,6 +143,17 @@ get(3) → 3
 get(4) → 4
 ```
 
+### Giải thích ví dụ
+
+Sức chứa là 2. Sau `put(1, 1)` và `put(2, 2)`, lệnh `get(1)` làm khóa 1 vừa được dùng, nên `put(3, 3)` loại khóa 2 và `get(2)` trả về `-1`. Tiếp theo `put(4, 4)` loại khóa 1 vì nó lâu chưa dùng hơn khóa 3, nên `get(1)` trả về `-1` còn khóa 3 và 4 vẫn còn.
+
+### Giới hạn
+
+- `1 ≤ capacity ≤ 3000`
+- `0 ≤ key ≤ 10⁴`
+- `0 ≤ value ≤ 10⁵`
+- Có tối đa `2·10⁵` lệnh gọi `get` và `put`
+
 ### Cách nghĩ
 
 - **Chỉ dùng bảng băm:** tra cứu O(1), nhưng muốn biết khóa nào lâu nhất chưa dùng thì phải lưu thời điểm dùng và quét toàn bộ: O(n) mỗi lần loại bỏ.
@@ -261,6 +272,16 @@ top() → 0
 getMin() → -2
 ```
 
+### Giải thích ví dụ
+
+Sau ba lệnh `push`, ngăn xếp chứa `-2, 0, -3` nên `getMin()` trả về `-3`. Lệnh `pop()` lấy đi `-3` ở đỉnh, vì vậy `top()` là 0 và phần tử nhỏ nhất còn lại là `-2`.
+
+### Giới hạn
+
+- `-2³¹ ≤ val ≤ 2³¹ - 1`
+- Các thao tác `pop`, `top` và `getMin` luôn được gọi khi ngăn xếp khác rỗng
+- Có tối đa `3·10⁴` lệnh gọi `push`, `pop`, `top` và `getMin`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần gọi `getMin()` thì quét cả ngăn xếp, mất O(n). Hoặc giữ một biến `min` toàn cục: `push` cập nhật dễ, nhưng khi `pop` đúng phần tử nhỏ nhất thì ta không biết phần tử nhỏ nhất **tiếp theo** là gì, lại phải quét.
@@ -367,6 +388,16 @@ hasNext() → false
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Các giá trị trong cây xếp tăng dần là `3, 7, 9, 15, 20`, và năm lần gọi `next()` trả về đúng thứ tự đó. Sau khi trả 7 vẫn còn 9, 15, 20 nên `hasNext()` là `true`; sau khi trả 20 thì hết, nên lần gọi cuối là `false`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `0 ≤ Node.val ≤ 10⁶`
+- Có tối đa `10⁵` lệnh gọi `hasNext` và `next`
 
 ### Cách nghĩ
 
@@ -477,6 +508,16 @@ pop() → 2
 empty() → false
 ```
 
+### Giải thích ví dụ
+
+`1` vào trước, `2` vào sau, nên `2` đang nằm trên đỉnh ngăn xếp. `top()` chỉ xem và trả về `2`, `pop()` lấy chính số `2` đó ra. Trong ngăn xếp vẫn còn `1`, vì vậy `empty()` là `false`.
+
+### Giới hạn
+
+- `1 ≤ x ≤ 9`
+- Có tối đa `100` lệnh gọi `push`, `pop`, `top` và `empty`
+- Mọi lệnh gọi `pop` và `top` đều hợp lệ
+
 ### Cách nghĩ
 
 - Hàng đợi trả phần tử theo **thứ tự đến**, ngăn xếp trả theo **thứ tự ngược lại**. Mâu thuẫn nằm ở chỗ: phần tử mới nhất lại nằm ở cuối hàng, chỗ ta không lấy ra được.
@@ -582,6 +623,16 @@ pop() → 1
 empty() → false
 ```
 
+### Giải thích ví dụ
+
+`1` vào hàng trước `2` nên đứng ở đầu hàng. `peek()` nhìn thấy `1`, và `pop()` cũng lấy đúng số `1` ra. Hàng còn lại số `2`, nên `empty()` trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ x ≤ 9`
+- Có tối đa `100` lệnh gọi `push`, `pop`, `peek` và `empty`
+- Mọi lệnh gọi `pop` và `peek` đều hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần `pop`, đổ hết ngăn xếp sang một ngăn xếp phụ để lấy phần tử dưới đáy, rồi đổ ngược về. Mỗi `pop` tốn O(n), cả chuỗi n thao tác tốn O(n²).
@@ -686,6 +737,17 @@ hasNext() → false
 ```
 
 - Bộ lặp gốc được viết thành mảng các giá trị mà nó sẽ lần lượt trả về.
+
+### Giải thích ví dụ
+
+Sau khi `next()` trả về `1`, phần tử kế tiếp là `2`. `peek()` cho xem số `2` mà không lấy nó đi, nên lệnh `next()` ngay sau vẫn trả về `2`. Thêm một lần `next()` lấy nốt `3`, vì vậy `hasNext()` là `false`.
+
+### Giới hạn
+
+- Bộ duyệt gốc có từ `1` đến `1000` phần tử
+- Mỗi phần tử có giá trị từ `1` đến `1000`
+- Mọi lệnh gọi `next` và `peek` đều hợp lệ
+- Có tối đa `1000` lệnh gọi `next`, `hasNext` và `peek`
 
 ### Cách nghĩ
 
@@ -793,6 +855,16 @@ findMedian() → 1.5
 addNum(3)
 findMedian() → 2.0
 ```
+
+### Giải thích ví dụ
+
+Khi mới có `1` và `2`, số lượng là chẵn nên trung vị là `(1 + 2) / 2 = 1.5`. Thêm `3` thì có ba số `1, 2, 3`, số lượng lẻ, phần tử đứng giữa là `2` nên trả về `2.0`.
+
+### Giới hạn
+
+- `-10⁵ ≤ num ≤ 10⁵`
+- Cấu trúc luôn có ít nhất một phần tử trước khi gọi `findMedian`
+- Có tối đa `5·10⁴` lệnh gọi `addNum` và `findMedian`
 
 ### Cách nghĩ
 
@@ -910,6 +982,15 @@ deserialize(kết quả của serialize) → [1, 2, 3, null, null, 4, 5]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Cây có gốc `1`, hai con là `2` và `3`, trong đó `2` là lá còn `3` có hai con `4` và `5`. `serialize` có thể tạo ra chuỗi bất kỳ, miễn là một đối tượng `Codec` khác đọc chuỗi ấy bằng `deserialize` dựng lại đúng cây này, kể cả việc `2` không có con.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-1000 ≤ Node.val ≤ 1000`
 
 ### Cách nghĩ
 
@@ -1038,6 +1119,15 @@ hasNext() → false
 
 - `NestedInteger` là một số nguyên hoặc một danh sách các `NestedInteger`.
 
+### Giải thích ví dụ
+
+Bỏ hết các lớp lồng nhau thì chỉ còn hai số `3` và `4`; các danh sách rỗng `[]` và `[[]]` không đóng góp số nào. Vì vậy `next()` trả về `3` rồi `4`, sau đó `hasNext()` là `false` dù cuối danh sách vẫn còn một phần tử `[]`.
+
+### Giới hạn
+
+- `1 ≤ nestedList.length ≤ 500`
+- Các số nguyên trong danh sách lồng nhau nằm trong khoảng `[-10⁶, 10⁶]`
+
 ### Cách nghĩ
 
 - **Nhìn ra cấu trúc:** danh sách lồng nhau chính là một **cây**: số nguyên là lá, danh sách là nút trong. Thứ tự cần trả về là thứ tự mà phép duyệt theo chiều sâu (DFS) gặp các lá.
@@ -1152,6 +1242,18 @@ unfollow(1, 2)
 getNewsFeed(1) → [5]
 ```
 
+### Giải thích ví dụ
+
+Lúc đầu người 1 chỉ thấy tweet `5` của mình. Sau khi theo dõi người 2 và người 2 đăng tweet `6`, bảng tin là `[6, 5]` vì `6` mới hơn. Bỏ theo dõi người 2 thì tweet `6` biến mất, chỉ còn `[5]`.
+
+### Giới hạn
+
+- `1 ≤ userId, followerId, followeeId ≤ 500`
+- `0 ≤ tweetId ≤ 10⁴`
+- Mọi tweet có ID khác nhau
+- Có tối đa `3·10⁴` lệnh gọi `postTweet`, `getNewsFeed`, `follow` và `unfollow`
+- Người dùng không thể tự theo dõi chính mình
+
 ### Cách nghĩ
 
 - **Thời gian là gì?** Id tweet không phản ánh thứ tự đăng, nên cần một **đồng hồ toàn cục**: mỗi tweet nhận một số thứ tự tăng dần.
@@ -1263,6 +1365,16 @@ insert(2) → false
 getRandom() → 2
 ```
 
+### Giải thích ví dụ
+
+`remove(2)` trả về `false` vì lúc đó tập chỉ có `1`. Sau `insert(2)`, tập là `{1, 2}` nên `getRandom()` có thể ra `1` hoặc `2`. Xóa `1` xong chỉ còn `2`: `insert(2)` là `false` do đã có sẵn, và `getRandom()` chắc chắn trả về `2`.
+
+### Giới hạn
+
+- `-2³¹ ≤ val ≤ 2³¹ - 1`
+- Có tối đa `2·10⁵` lệnh gọi `insert`, `remove` và `getRandom`
+- Cấu trúc luôn có ít nhất một phần tử khi gọi `getRandom`
+
 ### Cách nghĩ
 
 - **Thử từng cấu trúc quen thuộc:**
@@ -1370,6 +1482,16 @@ getRandom() → một trong 1, 2
 remove(1) → true
 getRandom() → một trong 1, 2
 ```
+
+### Giải thích ví dụ
+
+`insert(1)` lần hai trả về `false` vì `1` đã có sẵn, nhưng vẫn thêm một bản sao nữa. Với `[1, 1, 2]`, `getRandom()` ra `1` với xác suất `2/3` và ra `2` với xác suất `1/3`. `remove(1)` chỉ bỏ một bản sao, còn `[1, 2]`, nên hai giá trị có xác suất như nhau.
+
+### Giới hạn
+
+- `-2³¹ ≤ val ≤ 2³¹ - 1`
+- Có tổng cộng tối đa `2·10⁵` lệnh gọi `insert`, `remove` và `getRandom`
+- Cấu trúc luôn có ít nhất một phần tử khi gọi `getRandom`
 
 ### Cách nghĩ
 
@@ -1480,6 +1602,17 @@ getMaxKey() → "hello"
 getMinKey() → "leet"
 ```
 
+### Giải thích ví dụ
+
+Sau hai lần `inc("hello")`, chỉ có khóa `"hello"` với số đếm 2 nên nó vừa lớn nhất vừa nhỏ nhất. Thêm `"leet"` với số đếm 1 thì lớn nhất vẫn là `"hello"`, còn nhỏ nhất chuyển sang `"leet"`.
+
+### Giới hạn
+
+- `1 ≤ key.length ≤ 10`
+- `key` chỉ gồm chữ cái tiếng Anh viết thường
+- Với mỗi lệnh gọi `dec`, `key` chắc chắn đang có trong cấu trúc dữ liệu
+- Có tối đa `5·10⁴` lệnh gọi `inc`, `dec`, `getMaxKey` và `getMinKey`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** bảng băm khóa → số đếm, mỗi lần truy vấn max/min thì quét toàn bộ: O(n). Thêm một heap thì max/min nhanh nhưng tăng/giảm tốn O(log n) và phải xử lý phần tử lỗi thời.
@@ -1587,6 +1720,17 @@ get(1) → -1
 get(3) → 3
 get(4) → 4
 ```
+
+### Giải thích ví dụ
+
+Khi `put(3, 3)`, bộ nhớ đã đầy: khóa `1` đã dùng 2 lần (`put` và `get`), khóa `2` mới dùng 1 lần nên bị loại, vì vậy `get(2)` là `-1`. Sau `get(3)`, khóa `1` và `3` cùng dùng 2 lần, nhưng `1` lâu chưa được dùng hơn, nên `put(4, 4)` loại khóa `1`.
+
+### Giới hạn
+
+- `1 ≤ capacity ≤ 10⁴`
+- `0 ≤ key ≤ 10⁵`
+- `0 ≤ value ≤ 10⁹`
+- Có tối đa `2·10⁵` lệnh gọi `get` và `put`
 
 ### Cách nghĩ
 
@@ -1701,6 +1845,15 @@ decode(kết quả của encode) → "http://example.com/a?b=c&d=e#frag"
 decode(kết quả của encode) → "https://Example.com/Path"
 ```
 
+### Giải thích ví dụ
+
+Ba URL dài được mã hóa, rồi `decode` lần lượt trả lại đúng nguyên văn từng URL dù thứ tự giải mã khác thứ tự mã hóa. `"https://Example.com/Path"` và `"https://example.com/path"` chỉ khác nhau chữ hoa, chữ thường nhưng là hai URL riêng, nên phải có hai URL ngắn khác nhau.
+
+### Giới hạn
+
+- `1 ≤ longUrl.length ≤ 10⁴`
+- `longUrl` được bảo đảm là một URL hợp lệ
+
 ### Cách nghĩ
 
 - **Hiểu đúng yêu cầu:** đề không đòi "nén" URL. Không có cách nào nén mọi chuỗi dài thành chuỗi ngắn mà vẫn giải nén được (số chuỗi ngắn ít hơn số chuỗi dài). Vậy thông tin phải nằm ở **phía máy chủ**: URL ngắn chỉ là một **khóa** để tra bảng.
@@ -1814,6 +1967,16 @@ deQueue() → true
 enQueue(4) → true
 Rear() → 4
 ```
+
+### Giải thích ví dụ
+
+Sức chứa là 3 nên sau khi thêm 1, 2, 3 thì hàng đợi đầy, `enQueue(4)` trả về `false` và phần tử cuối vẫn là 3. `deQueue()` lấy số 1 ở đầu ra, tạo một chỗ trống, nên lần `enQueue(4)` sau thành công và `Rear()` trả về `4`.
+
+### Giới hạn
+
+- `1 ≤ k ≤ 1000`
+- `0 ≤ value ≤ 1000`
+- Có tối đa `3000` lệnh gọi `enQueue`, `deQueue`, `Front`, `Rear`, `isEmpty` và `isFull`
 
 ### Cách nghĩ
 
@@ -1932,6 +2095,16 @@ insertFront(4) → true
 getFront() → 4
 ```
 
+### Giải thích ví dụ
+
+Sau ba lần thêm đầu tiên, deque là `[3, 1, 2]` và đã đầy, nên `insertFront(4)` trả về `false`, còn `getRear()` cho `2`. `deleteLast()` bỏ số 2 đi, nhờ vậy lần `insertFront(4)` sau thành công, deque thành `[4, 3, 1]` và `getFront()` cho `4`.
+
+### Giới hạn
+
+- `1 ≤ k ≤ 1000`
+- `0 ≤ value ≤ 1000`
+- Có tối đa `2000` lệnh gọi `insertFront`, `insertLast`, `deleteFront`, `deleteLast`, `getFront`, `getRear`, `isEmpty`, `isFull`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dùng mảng thường, thêm vào đầu bằng cách dịch mọi phần tử sang phải. Mỗi lần `insertFront` mất O(k).
@@ -2037,6 +2210,18 @@ add(10) → 5
 add(9) → 8
 add(4) → 8
 ```
+
+### Giải thích ví dụ
+
+Với `k = 3`, sau `add(3)` các số là 8, 5, 4, 3, 2 nên số lớn thứ ba là `4`. Sau `add(5)` ba số lớn nhất là 8, 5, 5, cho `5`; hai số 5 bằng nhau vẫn được đếm riêng. Sau `add(10)` là 10, 8, 5, vẫn cho `5`, và sau `add(9)` là 10, 9, 8 nên cho `8`.
+
+### Giới hạn
+
+- `0 ≤ nums.length ≤ 10⁴`
+- `1 ≤ k ≤ nums.length + 1`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- `-10⁴ ≤ val ≤ 10⁴`
+- Có tối đa `10⁴` lệnh gọi `add`
 
 ### Cách nghĩ
 
@@ -2146,6 +2331,15 @@ remove(2)
 contains(2) → false
 ```
 
+### Giải thích ví dụ
+
+Sau khi thêm 1 và 2, `contains(1)` cho `true` còn `contains(3)` cho `false`. Thêm số 2 lần nữa không tạo ra bản sao nào, nên chỉ cần `remove(2)` một lần là `contains(2)` chuyển thành `false`.
+
+### Giới hạn
+
+- `0 ≤ key ≤ 10⁶`
+- Có tối đa `10⁴` lệnh gọi `add`, `remove` và `contains`
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** giữ mọi khóa trong một danh sách và tìm tuần tự: mỗi thao tác O(n).
@@ -2252,6 +2446,15 @@ remove(2)
 get(2) → -1
 ```
 
+### Giải thích ví dụ
+
+`get(3)` trả về `-1` vì khóa 3 chưa từng được đặt. `put(2, 1)` ghi đè giá trị cũ của khóa 2 nên `get(2)` cho `1` chứ không phải 2. Sau `remove(2)`, khóa này không còn nữa và `get(2)` cho `-1`.
+
+### Giới hạn
+
+- `0 ≤ key, value ≤ 10⁶`
+- Có tối đa `10⁴` lệnh gọi `put`, `get` và `remove`
+
 ### Cách nghĩ
 
 - Đây là "anh em" của [705. Design HashSet](#p0705). Một set chỉ cần nhớ khóa; một map phải nhớ **cặp (khóa, giá trị)**. Mọi thứ khác giữ nguyên: mảng thùng, hàm băm `key % 1009`, chuỗi riêng khi va chạm.
@@ -2351,6 +2554,16 @@ seat() → 2
 leave(4)
 seat() → 5
 ```
+
+### Giải thích ví dụ
+
+Người đầu ngồi ghế 0, người thứ hai ngồi ghế 9 cho xa nhất. Tiếp theo ghế 4 và ghế 5 đều cách người gần nhất 4 ghế, chọn số nhỏ hơn là 4; người sau đó ngồi ghế 2. Sau `leave(4)`, các ghế có người là 0, 2, 9; ghế 5 và 6 đều cách người gần nhất 3 ghế nên `seat()` trả về 5.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁹`
+- Đảm bảo có thí sinh đang ngồi ở ghế `p`
+- Có tối đa `10⁴` lệnh gọi `seat` và `leave`
 
 ### Cách nghĩ
 
@@ -2470,6 +2683,16 @@ pop() → 5
 pop() → 4
 ```
 
+### Giải thích ví dụ
+
+Sau 6 lần `push`, số 5 có mặt 3 lần, số 7 có 2 lần, số 4 có 1 lần, nên `pop()` đầu tiên lấy 5. Lúc này 5 và 7 cùng có 2 lần, số 7 được thêm gần đây hơn nên lấy 7, rồi mới lấy 5. Còn lại mỗi số một lần, số 4 mới nhất nên được lấy tiếp.
+
+### Giới hạn
+
+- `0 ≤ val ≤ 10⁹`
+- Có tối đa `2·10⁴` lệnh gọi `push` và `pop`
+- Đảm bảo ngăn xếp có ít nhất một phần tử trước khi gọi `pop`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu cả dãy, mỗi lần `pop` đếm tần suất và quét tìm. O(n) mỗi thao tác.
@@ -2575,6 +2798,18 @@ next(1) → 5
 next(2) → -1
 ```
 
+### Giải thích ví dụ
+
+Dãy nén gồm ba số 8, không số 9 nào và hai số 5, tức là `8, 8, 8, 5, 5`. `next(2)` dùng hết hai số 8 đầu, `next(1)` lấy số 8 cuối, `next(1)` lấy một số 5. Lệnh `next(2)` cuối cần hai phần tử nhưng chỉ còn một nên trả về `-1`.
+
+### Giới hạn
+
+- `2 ≤ encoding.length ≤ 1000`
+- `encoding.length` là số chẵn
+- `0 ≤ encoding[i] ≤ 10⁹`
+- `1 ≤ n ≤ 10⁹`
+- Có tối đa `1000` lệnh gọi `next`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giải nén ra mảng đầy đủ rồi dùng một chỉ số. Số lần có thể tới 10^9, nên giải nén là bất khả.
@@ -2676,6 +2911,16 @@ ping(3001) → 3
 ping(3002) → 3
 ```
 
+### Giải thích ví dụ
+
+Lệnh `ping(3001)` xét khoảng `[1, 3001]`, chứa cả ba yêu cầu 1, 100 và 3001. Lệnh `ping(3002)` xét khoảng `[2, 3002]`, yêu cầu ở thời điểm 1 đã rơi ra ngoài nên chỉ còn 100, 3001 và 3002, vẫn là 3.
+
+### Giới hạn
+
+- `1 ≤ t ≤ 10⁹`
+- Mỗi bộ kiểm thử gọi `ping` với các giá trị `t` tăng nghiêm ngặt
+- Có tối đa `10⁴` lệnh gọi `ping`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu mọi thời điểm, mỗi lần gọi đếm lại từ đầu. Chi phí tăng dần theo số lần gọi, tổng O(q²).
@@ -2771,6 +3016,18 @@ snap() → 0
 set(0, 6)
 get(0, 0) → 5
 ```
+
+### Giải thích ví dụ
+
+Lúc gọi `snap()` lần đầu, vị trí 0 đang chứa 5, và ảnh này có mã 0. Sau đó `set(0, 6)` đổi giá trị hiện tại thành 6, nhưng `get(0, 0)` hỏi giá trị tại thời điểm của ảnh 0 nên vẫn trả về 5.
+
+### Giới hạn
+
+- `1 ≤ length ≤ 5·10⁴`
+- `0 ≤ index < length`
+- `0 ≤ val ≤ 10⁹`
+- `0 ≤ snap_id`, và `snap_id` nhỏ hơn tổng số lần đã gọi `snap()`
+- Có tối đa `5·10⁴` lệnh gọi `set`, `snap` và `get`
 
 ### Cách nghĩ
 
@@ -2893,6 +3150,17 @@ pop() → 3
 ...
 ```
 
+### Giải thích ví dụ
+
+Sau 5 lần đẩy, các chồng từ trái sang phải là `[1, 2]`, `[3, 4]`, `[5]`. `popAtStack(0)` lấy đĩa 2, để lại chỗ trống nên `push(20)` rơi vào chồng 0; `push(21)` thì vào chồng 2. Hai lệnh tiếp theo lấy lại đúng 20 và 21. Từ đó `pop()` lấy từ chồng phải nhất còn đĩa: 5, rồi 4, rồi 3.
+
+### Giới hạn
+
+- `1 ≤ capacity ≤ 2·10⁴`
+- `1 ≤ val ≤ 2·10⁴`
+- `0 ≤ index ≤ 10⁵`
+- Có tối đa `2·10⁵` lệnh gọi `push`, `pop` và `popAtStack`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ danh sách các chồng; mỗi lần đẩy thì quét từ trái tìm chồng chưa đầy, mỗi lần lấy thì quét từ phải tìm chồng còn đĩa. Có tới 2·10^5 thao tác và số chồng cũng có thể lên tới cỡ đó, nên O(n) mỗi thao tác là quá chậm.
@@ -3008,6 +3276,15 @@ erase(1) → true
 search(1) → false
 ```
 
+### Giải thích ví dụ
+
+Khi `search(0)` được gọi, danh sách chỉ có 1, 2, 3 nên trả về `false`, còn `search(1)` trả về `true`. `erase(0)` không tìm thấy số 0 để xoá nên trả về `false`. `erase(1)` xoá bản duy nhất của số 1, vì vậy lần `search(1)` cuối cùng trả về `false`.
+
+### Giới hạn
+
+- `0 ≤ num, target ≤ 2·10⁴`
+- Có tối đa `5·10⁴` lệnh gọi `search`, `add` và `erase`
+
 ### Cách nghĩ
 
 - **Danh sách liên kết có thứ tự:** thêm và xóa O(1) khi đã đứng đúng chỗ, nhưng **tìm chỗ** mất O(n) vì phải đi từng nút.
@@ -3118,6 +3395,17 @@ hasNext() → true
 next() → "bc"
 hasNext() → false
 ```
+
+### Giải thích ví dụ
+
+Từ `"abc"` chọn 2 chữ có ba tổ hợp theo thứ tự từ điển là `"ab"`, `"ac"`, `"bc"`, được trả về lần lượt qua ba lần gọi `next()`. Sau `"bc"` không còn tổ hợp nào nên `hasNext()` trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ combinationLength ≤ characters.length ≤ 15`
+- Các ký tự của `characters` đôi một khác nhau
+- Có tối đa `10⁴` lệnh gọi `next` và `hasNext`
+- Đảm bảo mọi lệnh gọi hàm `next` đều hợp lệ
 
 ### Cách nghĩ
 
@@ -3233,6 +3521,16 @@ recordTweet("tweet3", 120)
 getTweetCountsPerFrequency("hour", "tweet3", 0, 210) → [4]
 ```
 
+### Giải thích ví dụ
+
+Trong đoạn `[0, 59]` có hai tweet ở giây 0 và 10, nên kết quả là `[2]`. Kéo dài tới giây 60 thì xuất hiện khúc thứ hai chỉ gồm giây 60, chứa một tweet, nên được `[2, 1]`. Sau khi thêm tweet ở giây 120, cả bốn tweet đều nằm trong khúc giờ đầu tiên, cho `[4]`.
+
+### Giới hạn
+
+- `0 ≤ time, startTime, endTime ≤ 10⁹`
+- `0 ≤ endTime - startTime ≤ 10⁴`
+- Có tối đa `10⁴` lệnh gọi tới `recordTweet` và `getTweetCountsPerFrequency` tính gộp
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu mọi thời điểm của mỗi tên trong một danh sách chưa sắp, mỗi truy vấn duyệt hết danh sách. Đúng, nhưng mỗi truy vấn tốn O(số tweet của tên đó) dù khoảng hỏi rất hẹp.
@@ -3341,6 +3639,17 @@ add(8)
 getProduct(2) → 32
 ```
 
+### Giải thích ví dụ
+
+Sau năm lần thêm, dãy là `3, 0, 2, 5, 4`: tích hai số cuối là `5 * 4 = 20`, ba số cuối là `2 * 5 * 4 = 40`, còn bốn số cuối dính số 0 nên bằng 0. Thêm 8 vào thì hai số cuối là 4 và 8, tích là 32.
+
+### Giới hạn
+
+- `0 ≤ num ≤ 100`
+- `1 ≤ k ≤ 4·10⁴`
+- Có tối đa `4·10⁴` lệnh gọi `add` và `getProduct`
+- Tại mọi thời điểm, tích của các số trong dãy nằm gọn trong số nguyên 32 bit
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu danh sách, mỗi truy vấn nhân `k` số cuối: O(k) mỗi lần, tệ khi có hàng chục nghìn truy vấn với `k` lớn.
@@ -3444,6 +3753,27 @@ getBill([7, 3], [10, 10]) → 4000.0
 getBill([7, 5, 3, 1, 6, 4, 2], [10, 10, 10, 9, 9, 9, 7]) → 7350.0
 getBill([2, 3, 5], [5, 3, 2]) → 2500.0
 ```
+
+### Giải thích ví dụ
+
+Khách đầu mua một sản phẩm 1 và hai sản phẩm 2, trả `100 + 2 * 200 = 500`. Khách thứ ba mua mỗi loại một món, tổng 1600, nhưng `n = 3` nên được giảm 50% còn 800. Khách thứ sáu cũng được giảm: 14700 còn 7350.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁴`
+- `0 ≤ discount ≤ 100`
+- `1 ≤ products.length ≤ 200`
+- `prices.length = products.length`
+- `1 ≤ products[i] ≤ 200`
+- `1 ≤ prices[i] ≤ 1000`
+- Các phần tử trong `products` đôi một khác nhau
+- `1 ≤ product.length ≤ products.length`
+- `amount.length = product.length`
+- `product[j]` có mặt trong `products`
+- `1 ≤ amount[j] ≤ 1000`
+- Các phần tử của `product` đôi một khác nhau
+- Có tối đa `1000` lệnh gọi `getBill`
+- Chấp nhận đáp án sai lệch không quá `10⁻⁵` so với giá trị thực
 
 ### Cách nghĩ
 
@@ -3558,6 +3888,18 @@ getAverageTime("Leyton", "Waterloo") → 11.0
 checkOut(10, "Waterloo", 38)
 getAverageTime("Leyton", "Waterloo") → 12.0
 ```
+
+### Giải thích ví dụ
+
+Khách 32 đi từ Paradise đến Cambridge mất `22 - 8 = 14`. Hai chuyến Leyton đến Waterloo mất 12 và 10, trung bình 11. Khách 10 mới vào ga chưa ra nên chưa được tính; khi ra ở thời điểm 38, chuyến đó dài 14 và trung bình thành `(12 + 10 + 14) / 3 = 12`.
+
+### Giới hạn
+
+- `1 ≤ id, t ≤ 10⁶`
+- `1 ≤ stationName.length, startStation.length, endStation.length ≤ 10`
+- Mọi chuỗi chỉ gồm chữ cái tiếng Anh viết hoa, viết thường và chữ số
+- Có tối đa `2·10⁴` lệnh gọi tới `checkIn`, `checkOut` và `getAverageTime` tính gộp
+- Chấp nhận đáp án sai lệch không quá `10⁻⁵` so với giá trị thực
 
 ### Cách nghĩ
 
@@ -3676,6 +4018,18 @@ back(2) → "google.com"
 back(7) → "leetcode.com"
 ```
 
+### Giải thích ví dụ
+
+Đang ở `facebook.com` mà truy cập `linkedin.com` thì `youtube.com` ở phía trước bị xóa, nên `forward(2)` không đi đâu được và vẫn đứng ở `linkedin.com`. Từ đó `back(2)` về `google.com`, còn `back(7)` chỉ lùi được 1 bước là chạm trang chủ `leetcode.com`.
+
+### Giới hạn
+
+- `1 ≤ homepage.length ≤ 20`
+- `1 ≤ url.length ≤ 20`
+- `1 ≤ steps ≤ 100`
+- `homepage` và `url` chỉ gồm dấu '.' hoặc chữ cái tiếng Anh viết thường
+- Có tối đa `5000` lệnh gọi `visit`, `back` và `forward`
+
 ### Cách nghĩ
 
 - **Cách tự nhiên 1, hai ngăn xếp:** một ngăn xếp "lùi", một ngăn xếp "tiến". Lùi `s` bước là chuyển `s` trang từ ngăn này sang ngăn kia. Đúng nhưng mỗi lần lùi/tiến tốn O(steps).
@@ -3780,6 +4134,22 @@ getValue(3, 1) → 10
 getValue(0, 2) → 5
 ```
 
+### Giải thích ví dụ
+
+Lệnh cập nhật đầu gán 5 cho toàn bộ ma trận, nên ô `(0, 2)` và ô `(3, 1)` đều đổi thành 5. Lệnh cập nhật sau chỉ gán 10 cho hàng cuối: ô `(3, 1)` thành 10, còn ô `(0, 2)` vẫn là 5.
+
+### Giới hạn
+
+- Có tối đa `500` thao tác tính chung cả hai phương thức `updateSubrectangle` và `getValue`
+- `1 ≤ rows, cols ≤ 100`
+- `rows = rectangle.length`
+- `cols = rectangle[i].length`
+- `0 ≤ row1 ≤ row2 < rows`
+- `0 ≤ col1 ≤ col2 < cols`
+- `1 ≤ newValue, rectangle[i][j] ≤ 10⁹`
+- `0 ≤ row < rows`
+- `0 ≤ col < cols`
+
 ### Cách nghĩ
 
 - **Cách hiển nhiên:** khi cập nhật, tô lại từng ô của hình chữ nhật. Đọc một ô là O(1), nhưng cập nhật tốn O(số hàng × số cột). Cách này hoàn toàn được chấp nhận với giới hạn của bài (ma trận tối đa 100 × 100, tối đa 500 thao tác).
@@ -3876,6 +4246,19 @@ getKthAncestor(3, 1) → 1
 getKthAncestor(5, 2) → 0
 getKthAncestor(6, 3) → -1
 ```
+
+### Giải thích ví dụ
+
+Từ nút 3 đi lên 1 bước tới cha là nút 1. Từ nút 5 đi lên 2 bước qua nút 2 rồi tới gốc 0. Từ nút 6 đi lên 2 bước đã tới gốc, bước thứ ba không còn nút nào nên trả về -1.
+
+### Giới hạn
+
+- `1 ≤ k ≤ n ≤ 5·10⁴`
+- `parent.length = n`
+- `parent[0] = -1`
+- `0 ≤ parent[i] < n` với mọi `0 < i < n`
+- `0 ≤ node < n`
+- Có tối đa `5·10⁴` truy vấn
 
 ### Cách nghĩ
 
@@ -3999,6 +4382,20 @@ death("bob")
 getInheritanceOrder() → ["king", "andy", "matthew", "alex", "asha", "catherine"]
 ```
 
+### Giải thích ví dụ
+
+Các con của `king` theo thứ tự là `andy`, `bob`, `catherine`. Hậu duệ đi ngay sau cha mẹ, nên `matthew` đứng sau `andy`, còn `alex` và `asha` đứng sau `bob` và trước `catherine`. Khi `bob` qua đời, chỉ tên `bob` biến mất khỏi danh sách; hai người con vẫn giữ nguyên vị trí kế vị.
+
+### Giới hạn
+
+- `1 ≤ kingName.length, parentName.length, childName.length, name.length ≤ 15`
+- `kingName`, `parentName`, `childName` và `name` chỉ gồm chữ cái tiếng Anh viết thường
+- Tất cả các đối số `childName` và `kingName` đôi một khác nhau
+- Mọi đối số `name` của `death` đều đã được truyền trước đó vào hàm khởi tạo hoặc làm `childName` cho `birth`
+- Với mỗi lệnh gọi `birth(parentName, childName)`, đảm bảo `parentName` còn sống
+- Có tối đa `10⁵` lệnh gọi `birth` và `death`
+- Có tối đa `10` lệnh gọi `getInheritanceOrder`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duy trì sẵn danh sách thứ tự kế vị và chèn người mới vào đúng chỗ mỗi lần có ai sinh ra. Tìm chỗ chèn và chèn vào giữa danh sách đều tốn O(N) mỗi lần, và phải tự xử lý quy tắc thứ tự rất rối.
@@ -4105,6 +4502,16 @@ addCar(3) → false
 addCar(1) → false
 ```
 
+### Giải thích ví dụ
+
+Bãi có 1 chỗ lớn, 1 chỗ vừa và 0 chỗ nhỏ. Xe lớn và xe vừa đầu tiên đều vào được. Xe nhỏ bị từ chối vì không có chỗ nhỏ, và xe lớn thứ hai cũng bị từ chối vì chỗ lớn duy nhất đã có xe.
+
+### Giới hạn
+
+- `0 ≤ big, medium, small ≤ 1000`
+- `carType` là `1`, `2` hoặc `3`
+- Có tối đa `1000` lệnh gọi `addCar`
+
 ### Cách nghĩ
 
 - **Xác định trạng thái tối thiểu:** xe không bao giờ rời bãi và mỗi xe chỉ đỗ vào chỗ đúng cỡ. Vậy ta không cần biết xe nào đỗ ở đâu, chỉ cần biết **mỗi cỡ còn bao nhiêu chỗ trống**: ba con đếm độc lập.
@@ -4208,6 +4615,16 @@ getIndex(0) → 26
 getIndex(1) → 34
 getIndex(2) → 20
 ```
+
+### Giải thích ví dụ
+
+Số 2 được cộng 3 rồi nhân 2 nên `getIndex(0)` trả về 10; số 7 thêm sau lệnh cộng nên chỉ được nhân, thành 14. Sau `addAll(3)` dãy là `[13, 17]`, thêm 10 rồi nhân 2 thành `[26, 34, 20]`, khớp với ba lần đọc cuối.
+
+### Giới hạn
+
+- `1 ≤ val, inc, m ≤ 100`
+- `0 ≤ idx ≤ 10⁵`
+- Có tổng cộng tối đa `10⁵` lệnh gọi `append`, `addAll`, `multAll` và `getIndex`
 
 ### Cách nghĩ
 
@@ -4319,6 +4736,19 @@ insert(2, "bbbbb") → ["bbbbb", "ccccc"]
 insert(5, "eeeee") → []
 insert(4, "ddddd") → ["ddddd", "eeeee"]
 ```
+
+### Giải thích ví dụ
+
+Chèn id 3 khi id 1 chưa tới nên chưa nhả được gì. Id 1 tới thì nhả ngay `"aaaaa"`, còn id 2 tới thì nhả luôn cả `"bbbbb"` lẫn `"ccccc"` đang chờ. Tương tự, id 5 phải đợi id 4 rồi hai giá trị ra cùng lúc.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 1000`
+- `1 ≤ idKey ≤ n`
+- `value.length = 5`
+- `value` chỉ gồm chữ cái viết thường
+- Mỗi lệnh gọi `insert` có một `idKey` khác nhau
+- Có đúng `n` lệnh gọi `insert`
 
 ### Cách nghĩ
 
@@ -4433,6 +4863,15 @@ popBack() → 2
 popFront() → -1
 ```
 
+### Giải thích ví dụ
+
+Sau bốn lệnh thêm, hàng đợi là `[1, 4, 3, 2]`: số 4 chèn vào giữa `[1, 3, 2]` nên đứng trước 3. Lấy đầu được 1, còn `[4, 3, 2]` nên phần tử giữa là 3. Còn `[4, 2]` có hai vị trí giữa, chọn vị trí gần đầu là 4. Lấy cuối được 2, lần lấy tiếp theo hàng đợi đã rỗng nên trả về -1.
+
+### Giới hạn
+
+- `1 ≤ val ≤ 10⁹`
+- Có tổng cộng tối đa `1000` lệnh gọi `pushFront`, `pushMiddle`, `pushBack`, `popFront`, `popMiddle` và `popBack`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dùng một mảng, chèn hoặc xóa ở chỉ số giữa. Mỗi thao tác ở giữa (và ở đầu) phải dịch cả nửa mảng, tốn O(n).
@@ -4545,6 +4984,20 @@ renew("bbb", 10)
 countUnexpiredTokens(15) → 0
 ```
 
+### Giải thích ví dụ
+
+Lệnh gia hạn đầu bị bỏ qua vì `"aaa"` chưa tồn tại. Mã `"aaa"` tạo lúc 2 hết hạn lúc 7, nên tại thời điểm 6 còn 1 mã, còn lệnh gia hạn lúc 8 đã muộn. Mã `"bbb"` được gia hạn lúc 10 nên hết hạn đúng lúc 15, vì vậy lần đếm cuối là 0.
+
+### Giới hạn
+
+- `1 ≤ timeToLive ≤ 10⁸`
+- `1 ≤ currentTime ≤ 10⁸`
+- `1 ≤ tokenId.length ≤ 5`
+- `tokenId` chỉ gồm chữ cái viết thường
+- Các lệnh gọi `generate` dùng những giá trị `tokenId` khác nhau
+- Giá trị `currentTime` qua tất cả các lệnh gọi hàm tăng nghiêm ngặt
+- Có tổng cộng tối đa `2000` lệnh gọi tất cả các hàm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu bảng băm `mã → hạn`. Tạo và gia hạn là O(1), nhưng đếm phải quét toàn bộ bảng: O(n) mỗi lần, và bảng phình ra vì mã hết hạn không bao giờ bị xóa.
@@ -4656,6 +5109,17 @@ addElement(5)
 addElement(5)
 calculateMKAverage() → 5
 ```
+
+### Giải thích ví dụ
+
+Lần hỏi đầu mới có 2 số, chưa đủ 3 nên trả về -1. Với ba số `3, 1, 10`, bỏ số nhỏ nhất 1 và số lớn nhất 10, còn 3. Lần hỏi cuối, ba số mới nhất là `5, 5, 5`, bỏ một số ở mỗi đầu còn 5.
+
+### Giới hạn
+
+- `3 ≤ m ≤ 10⁵`
+- `1 < k*2 < m`
+- `1 ≤ num ≤ 10⁵`
+- Có tối đa `10⁵` lệnh gọi `addElement` và `calculateMKAverage`
 
 ### Cách nghĩ
 
@@ -4781,6 +5245,18 @@ reserve() → 5
 unreserve(5)
 ```
 
+### Giải thích ví dụ
+
+Hai lần đặt đầu nhận ghế 1 và 2. Sau `unreserve(2)`, ghế 2 trống trở lại và là số nhỏ nhất trong `{2, 3, 4, 5}`, nên `reserve()` kế tiếp trả về 2 chứ không phải 3. Ba lần đặt sau lần lượt nhận 3, 4, 5, rồi `unreserve(5)` trả lại ghế 5.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ seatNumber ≤ n`
+- Mỗi lần gọi `reserve`, đảm bảo còn ít nhất một ghế chưa được đặt
+- Mỗi lần gọi `unreserve`, đảm bảo ghế `seatNumber` đang được đặt
+- Có tối đa `10⁵` lệnh gọi `reserve` và `unreserve` tổng cộng
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mảng đánh dấu ghế trống, mỗi lần đặt chỗ duyệt từ ghế 1: O(n) mỗi lần, với 1e5 thao tác là quá chậm.
@@ -4883,6 +5359,21 @@ add(0, 1)
 add(1, 1)
 count(7) → 11
 ```
+
+### Giải thích ví dụ
+
+Với tổng 7, ba số 2 của `nums1` ghép với hai số 5 của `nums2` được 6 cặp, số 3 ghép với hai số 4 được 2 cặp, cộng lại là 8. `add(3, 2)` đổi `nums2[3]` từ 2 thành 4, nên `count(8)` có 2 cặp `3 + 5` và `count(4)` chỉ có cặp `3 + 1`. Hai lần `add` sau biến `nums2` thành `[2, 5, 5, 4, 5, 4]`, lúc này `count(7)` là `3 * 3 + 1 * 2 = 11`.
+
+### Giới hạn
+
+- `1 ≤ nums1.length ≤ 1000`
+- `1 ≤ nums2.length ≤ 10⁵`
+- `1 ≤ nums1[i] ≤ 10⁹`
+- `1 ≤ nums2[i] ≤ 10⁵`
+- `0 ≤ index < nums2.length`
+- `1 ≤ val ≤ 10⁵`
+- `1 ≤ tot ≤ 10⁹`
+- Có tối đa `1000` lệnh gọi `add` và tối đa `1000` lệnh gọi `count`
 
 ### Cách nghĩ
 
@@ -4990,6 +5481,19 @@ report() → [[0, 1], [1, 2]]
 drop(1, 2)
 search(2) → [0, 1]
 ```
+
+### Giải thích ví dụ
+
+Phim 1 có giá 4 ở cửa hàng 1, giá 5 ở cửa hàng 0 và 2, nên `search(1)` trả về `[1, 0, 2]` (hòa giá thì số nhỏ đứng trước). Sau hai lần thuê, `report()` xếp bản `[0, 1]` giá 5 trước bản `[1, 2]` giá 7. Khi `drop(1, 2)` trả phim về, `search(2)` lại thấy cả cửa hàng 0 (giá 6) và cửa hàng 1 (giá 7).
+
+### Giới hạn
+
+- `1 ≤ n ≤ 3·10⁵`
+- `1 ≤ entries.length ≤ 10⁵`
+- `0 ≤ shop_i < n`
+- `1 ≤ movie_i, price_i ≤ 10⁴`
+- Mỗi cửa hàng có tối đa một bản của phim `movie_i`
+- Có tối đa `10⁵` lệnh gọi `search`, `rent`, `drop` và `report` tổng cộng
 
 ### Cách nghĩ
 
@@ -5127,6 +5631,21 @@ upgrade(0, 1) → true
 lock(0, 1) → false
 ```
 
+### Giải thích ví dụ
+
+Người 2 khóa nút 2, nên người 3 không mở được (`false`) còn chính người 2 thì mở được. Sau khi người 5 khóa nút 4, `upgrade(0, 1)` thành công vì nút 0 đang trống, không có tổ tiên và có con cháu 4 đang bị khóa: nút 4 được mở, nút 0 bị người 1 khóa. Do đó `lock(0, 1)` ngay sau đó trả về `false`.
+
+### Giới hạn
+
+- `n = parent.length`
+- `2 ≤ n ≤ 2000`
+- `0 ≤ parent[i] ≤ n - 1` với `i ≠ 0`
+- `parent[0] = -1`
+- `0 ≤ num ≤ n - 1`
+- `1 ≤ user ≤ 10⁴`
+- `parent` tạo thành một cây hợp lệ
+- Có tối đa `2000` lệnh gọi `lock`, `unlock` và `upgrade` tổng cộng
+
 ### Cách nghĩ
 
 - **Trạng thái cần lưu:** mỗi nút đang bị ai khóa. Một mảng `locked[v]` (0 nghĩa là trống, ngược lại là mã người dùng) là đủ cho `lock` và `unlock`: cả hai chỉ là một phép so sánh O(1).
@@ -5238,6 +5757,16 @@ add([11, 2])
 count([11, 10]) → 2
 ```
 
+### Giải thích ví dụ
+
+Điểm `[11, 10]` cùng ba điểm `[3, 10]`, `[3, 2]`, `[11, 2]` tạo thành hình vuông cạnh 8, nên lần `count` đầu trả về 1. Điểm `[14, 8]` không thẳng hàng ngang hay dọc với điểm nào đã lưu nên cho 0. Khi thêm `[11, 2]` lần nữa, đỉnh này có hai bản để chọn, kết quả thành 2.
+
+### Giới hạn
+
+- `point.length = 2`
+- `0 ≤ x, y ≤ 1000`
+- Có tối đa `3000` lệnh gọi `add` và `count` tổng cộng
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi bộ ba điểm đã lưu, O(m³) mỗi truy vấn, quá chậm.
@@ -5348,6 +5877,16 @@ update(4, 2)
 minimum() → 2
 ```
 
+### Giải thích ví dụ
+
+Sau hai lần cập nhật đầu, thời điểm mới nhất là 2 nên `current()` trả về 5, còn giá cao nhất là 10. Lệnh `update(1, 3)` sửa giá ở thời điểm 1 từ 10 thành 3, nên `maximum()` giảm còn 5. Thêm giá 2 ở thời điểm 4 thì `minimum()` là 2.
+
+### Giới hạn
+
+- `1 ≤ timestamp, price ≤ 10⁹`
+- Có tối đa `10⁵` lệnh gọi `update`, `current`, `maximum` và `minimum` tổng cộng
+- `current`, `maximum` và `minimum` chỉ được gọi sau khi `update` đã được gọi ít nhất một lần
+
 ### Cách nghĩ
 
 - **`current()` là phần dễ:** bảng băm `thời điểm → giá` luôn giữ giá đúng, cộng thêm một biến `latest` lưu thời điểm lớn nhất từng thấy.
@@ -5457,6 +5996,17 @@ transfer(3, 4, 15) → false
 withdraw(10, 50) → false
 ```
 
+### Giải thích ví dụ
+
+Rút 10 từ tài khoản 3 thì nó còn 10. Chuyển 20 từ tài khoản 5 sang tài khoản 1 rồi gửi lại 20 vào tài khoản 5 đều hợp lệ. Lệnh `transfer(3, 4, 15)` thất bại vì tài khoản 3 chỉ còn 10, và `withdraw(10, 50)` thất bại vì chỉ có 5 tài khoản.
+
+### Giới hạn
+
+- `n = balance.length`
+- `1 ≤ n, account, account1, account2 ≤ 10⁵`
+- `0 ≤ balance[i], money ≤ 10¹²`
+- Có tối đa `10⁴` lệnh gọi cho mỗi hàm `transfer`, `deposit`, `withdraw`
+
 ### Cách nghĩ
 
 - **Trạng thái tối thiểu:** tài khoản được đánh số liên tiếp `1..n`, nên chỉ cần một mảng số dư, tài khoản `a` nằm ở chỉ số `a - 1`. Không cần bảng băm.
@@ -5563,6 +6113,16 @@ step(4)
 getPos() → [1, 2]
 getDir() → "West"
 ```
+
+### Giải thích ví dụ
+
+Lưới rộng 6, cao 3. Sau 4 bước về hướng Đông robot ở `(4, 0)`. Hai bước tiếp theo đưa nó tới `(5, 0)`, rồi quay sang hướng Bắc lên `(5, 1)`; thêm một bước tới `(5, 2)`. Lệnh `step(4)` gặp mép trên nên robot quay sang hướng Tây và đi 4 ô, dừng ở `(1, 2)`, mặt hướng `"West"`.
+
+### Giới hạn
+
+- `2 ≤ width, height ≤ 100`
+- `1 ≤ num ≤ 10⁵`
+- Có tối đa `10⁴` lệnh gọi `step`, `getPos` và `getDir` tổng cộng
 
 ### Cách nghĩ
 
@@ -5672,6 +6232,17 @@ query(0, 0, 6) → 0
 query(0, 0, 1) → 0
 ```
 
+### Giải thích ví dụ
+
+Mảng chỉ có một phần tử là 5 nên đoạn duy nhất hỏi được là từ 0 đến 0. Hỏi giá trị 5 thì đếm được 1 lần, còn 6 và 1 không có trong mảng nên cả hai truy vấn sau trả về 0.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁵`
+- `1 ≤ arr[i], value ≤ 10⁴`
+- `0 ≤ left ≤ right < arr.length`
+- Có tối đa `10⁵` lệnh gọi `query`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn duyệt đoạn `[left, right]` và đếm, O(n) mỗi truy vấn. Với tới 10^5 truy vấn trên mảng 10^5 phần tử, tổng là 10^10: quá chậm.
@@ -5770,6 +6341,19 @@ deposit([0, 1, 0, 1, 1])
 withdraw(600) → [-1]
 withdraw(550) → [0, 1, 0, 0, 1]
 ```
+
+### Giải thích ví dụ
+
+Lần rút 600 đầu tiên dùng một tờ 500 và một tờ 100. Sau lần nạp tiếp theo, máy có một tờ 50, ba tờ 200 và một tờ 500. Rút 600 lần nữa: máy buộc phải lấy tờ 500 trước, còn thiếu 100 mà chỉ có một tờ 50, nên từ chối dù ba tờ 200 đủ tiền. Rút 550 thì được, với một tờ 500 và một tờ 50.
+
+### Giới hạn
+
+- `banknotesCount.length = 5`
+- `0 ≤ banknotesCount[i] ≤ 10⁹`
+- `1 ≤ amount ≤ 10⁹`
+- Có tối đa `5000` lệnh gọi tính chung cho `withdraw` và `deposit`
+- Mỗi hàm `withdraw` và `deposit` được gọi ít nhất một lần
+- Tổng của `banknotesCount[i]` trong mọi lần nạp không vượt quá `10⁹`
 
 ### Cách nghĩ
 
@@ -5879,6 +6463,16 @@ deleteText(10) → 4
 cursorLeft(2) → ""
 cursorRight(6) → "practi"
 ```
+
+### Giải thích ví dụ
+
+Xoá 4 ký tự khỏi `leetcode` còn `leet`, thêm `practice` thành `leetpractice`. Con trỏ đã ở cuối nên `cursorRight(3)` không dời được, trả về 10 ký tự cuối `"etpractice"`. `cursorLeft(8)` đưa con trỏ về ngay sau `leet`; `deleteText(10)` chỉ xoá được 4 ký tự có sẵn. Còn lại `practice` với con trỏ ở đầu, nên `cursorLeft(2)` cho `""` và `cursorRight(6)` cho `"practi"`.
+
+### Giới hạn
+
+- `1 ≤ text.length, k ≤ 40`
+- `text` chỉ gồm chữ cái tiếng Anh viết thường
+- Có tối đa `2·10⁴` lệnh gọi tính chung cho `addText`, `deleteText`, `cursorLeft` và `cursorRight`
 
 ### Cách nghĩ
 
@@ -5994,6 +6588,15 @@ popSmallest() → 4
 popSmallest() → 5
 ```
 
+### Giải thích ví dụ
+
+`addBack(2)` không đổi gì vì `2` vẫn còn trong tập. Ba lần `popSmallest` lấy ra `1, 2, 3`. Sau `addBack(1)`, số `1` lại là nhỏ nhất nên được lấy ra trước, rồi mới tới `4` và `5`.
+
+### Giới hạn
+
+- `1 ≤ num ≤ 1000`
+- Có tối đa `1000` lệnh gọi tính chung cho `popSmallest` và `addBack`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tập vô hạn không lưu được. Có thể lưu một mảng đánh dấu "đã bị lấy" cho các số đến giới hạn nào đó rồi quét từ 1 mỗi lần `popSmallest`, nhưng việc quét là O(n) và phụ thuộc vào giới hạn của đề.
@@ -6102,6 +6705,15 @@ change(1, 20)
 find(10) → 2
 ```
 
+### Giải thích ví dụ
+
+Lúc đầu chưa ô nào có số 10 nên `find(10)` trả về `-1`. Sau bốn lệnh ghi, số 10 nằm ở các ô 1, 2, 3, 5 và ô nhỏ nhất là 1. Lệnh `change(1, 20)` đè ô 1 thành 20, vì vậy lần hỏi cuối chỉ còn các ô 2, 3, 5 và kết quả là 2.
+
+### Giới hạn
+
+- `1 ≤ index, number ≤ 10⁹`
+- Tổng số lệnh gọi `change` và `find` không vượt quá `10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu `index → number` rồi mỗi lần `find` thì quét mọi ô. Mỗi truy vấn O(n), quá chậm khi có tới 10⁵ thao tác.
@@ -6205,6 +6817,22 @@ highestRated("japanese") → "sushi"
 changeRating("ramen", 16)
 highestRated("japanese") → "ramen"
 ```
+
+### Giải thích ví dụ
+
+Ban đầu món Hàn tốt nhất là `"kimchi"` (9 so với 7 của `"bulgogi"`), món Nhật tốt nhất là `"ramen"` với 14 điểm. Khi `"sushi"` lên 16, nó vượt `"ramen"`. Sau đó `"ramen"` cũng lên 16, hai món hòa điểm và `"ramen"` thắng vì đứng trước `"sushi"` theo thứ tự từ điển.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 2·10⁴`
+- `n = foods.length = cuisines.length = ratings.length`
+- `1 ≤ foods[i].length, cuisines[i].length ≤ 10`
+- `foods[i]`, `cuisines[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ ratings[i] ≤ 10⁸`
+- Các chuỗi trong `foods` đôi một khác nhau
+- Trong mọi lệnh gọi `changeRating`, `food` luôn là tên một món có trong hệ thống
+- Trong mọi lệnh gọi `highestRated`, `cuisine` luôn là ẩm thực của ít nhất một món có trong hệ thống
+- Tổng số lệnh gọi `changeRating` và `highestRated` không vượt quá `2·10⁴`
 
 ### Cách nghĩ
 
@@ -6313,6 +6941,23 @@ rmv("two", 1)
 sel("two", 2, 2) → "fifth"
 exp("two") → ["2,fourth,fifth,sixth"]
 ```
+
+### Giải thích ví dụ
+
+Hai lần chèn vào bảng `"two"` tạo ra hàng mã 1 và mã 2, nên `sel("two", 1, 3)` đọc cột 3 của hàng 1 là `"third"`. Sau khi xóa hàng 1, hàng còn lại vẫn giữ mã 2: `sel("two", 2, 2)` trả về `"fifth"` và `exp("two")` chỉ còn dòng `"2,fourth,fifth,sixth"`.
+
+### Giới hạn
+
+- `n = names.length = columns.length`
+- `1 ≤ n ≤ 10⁴`
+- `1 ≤ names[i].length, row[i].length, name.length ≤ 10`
+- `names[i]`, `row[i]` và `name` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ columns[i] ≤ 10`
+- `1 ≤ row.length ≤ 10`
+- Các `names[i]` đôi một khác nhau
+- Có tối đa `2000` lệnh gọi `ins` và `rmv`
+- Có tối đa `10⁴` lệnh gọi `sel`
+- Có tối đa `500` lệnh gọi `exp`
 
 ### Cách nghĩ
 
@@ -6425,6 +7070,18 @@ upload(2)
 longest() → 3
 ```
 
+### Giải thích ví dụ
+
+Khi mới có video 3, video 1 còn thiếu nên `longest()` trả về 0. Có thêm video 1 thì được 1, vì video 2 vẫn chưa lên. Sau khi tải video 2, cả ba video 1, 2, 3 đều đã có nên kết quả nhảy thẳng lên 3.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ video ≤ n`
+- Các giá trị `video` đôi một khác nhau
+- Tổng số lệnh gọi `upload` và `longest` không vượt quá `2·10⁵`
+- Có ít nhất một lệnh gọi `longest`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần hỏi `longest`, đếm từ 1 lên cho tới video đầu tiên còn thiếu. Mỗi truy vấn O(n), tổng có thể O(n²).
@@ -6530,6 +7187,15 @@ freeMemory(1) → 3
 allocate(10, 2) → -1
 freeMemory(7) → 0
 ```
+
+### Giải thích ví dụ
+
+Ba lệnh đầu chiếm ô 0, 1, 2; giải phóng mã 2 làm ô 1 trống. Mã 4 cần 3 ô liền nhau nên phải bắt đầu ở ô 3, còn mã 1 lần lượt nhận ô 1 và ô 6. Lúc này mã 1 giữ các ô 0, 1, 6 nên `freeMemory(1)` trả về 3. Lệnh `allocate(10, 2)` thất bại vì mã 3 và 4 vẫn đang chiếm chỗ, còn mã 7 không giữ ô nào nên giải phóng được 0 ô.
+
+### Giới hạn
+
+- `1 ≤ n, size, mID ≤ 1000`
+- Có tối đa `1000` lệnh gọi `allocate` và `freeMemory`
 
 ### Cách nghĩ
 
@@ -6638,6 +7304,16 @@ consec(4) → true
 consec(3) → false
 ```
 
+### Giải thích ví dụ
+
+Ở hai lệnh đầu mới có 1 rồi 2 số, chưa đủ `k = 3` nên trả về `false`. Lệnh thứ ba có ba số gần nhất là `4, 4, 4`, đúng bằng `value`, nên là `true`. Lệnh cuối có ba số gần nhất là `4, 4, 3` nên là `false`.
+
+### Giới hạn
+
+- `1 ≤ value, num ≤ 10⁹`
+- `1 ≤ k ≤ 10⁵`
+- Có tối đa `10⁵` lệnh gọi `consec`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ một hàng đợi chứa `k` số gần nhất, mỗi lần nhận số mới thì đẩy vào, bỏ số cũ ra, rồi kiểm tra cả hàng đợi. Mỗi lần kiểm tra tốn O(k), với `k` tới 10⁵ và 10⁵ lời gọi thì quá chậm.
@@ -6735,6 +7411,16 @@ add(3)
 add(3)
 hasFrequency(2) → true
 ```
+
+### Giải thích ví dụ
+
+Sau hai lệnh `add(3)`, cấu trúc chứa hai bản sao của số 3. Vì có số 3 xuất hiện đúng 2 lần nên `hasFrequency(2)` trả về `true`. Nếu hỏi `hasFrequency(1)` lúc này thì câu trả lời là `false`, do không số nào xuất hiện đúng 1 lần.
+
+### Giới hạn
+
+- `1 ≤ number ≤ 10⁵`
+- `1 ≤ frequency ≤ 10⁵`
+- Có tối đa `2·10⁵` lệnh gọi tính chung cho `add`, `deleteOne` và `hasFrequency`
 
 ### Cách nghĩ
 
@@ -6835,6 +7521,18 @@ diagonalSum(4) → 16
 diagonalSum(8) → 4
 ```
 
+### Giải thích ví dụ
+
+Số 1 nằm giữa hàng đầu, kề với 0, 2 và 4 nên `adjacentSum(1) = 6`. Số 4 ở chính giữa: các ô kề cạnh cho `1 + 3 + 5 + 7 = 16`, các ô chéo cho `0 + 2 + 6 + 8 = 16`. Số 8 ở góc chỉ có một ô chéo là 4.
+
+### Giới hạn
+
+- `3 ≤ n = grid.length = grid[0].length ≤ 10`
+- `0 ≤ grid[i][j] ≤ n² - 1`
+- Mọi `grid[i][j]` đôi một khác nhau
+- `value` trong `adjacentSum` và `diagonalSum` nằm trong khoảng `[0, n² - 1]`
+- Có tối đa `2 * n²` lệnh gọi `adjacentSum` và `diagonalSum`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần hỏi, quét cả lưới để tìm ô chứa giá trị: O(n²) mỗi truy vấn.
@@ -6925,6 +7623,17 @@ queries = [[5, 5], [4, 4], [3, 3]], k = 1
 queries = [[1, 1]], k = 2
 → [-1]
 ```
+
+### Giải thích ví dụ
+
+Khoảng cách của các vật cản lần lượt là 3, 7, 5, 3. Sau lần đầu chỉ có một vật cản nên ghi `-1`. Sau đó khoảng cách nhỏ thứ hai trong `{3, 7}` là 7, trong `{3, 5, 7}` là 5, trong `{3, 3, 5, 7}` là 3.
+
+### Giới hạn
+
+- `1 ≤ queries.length ≤ 2·10⁵`
+- Các `queries[i]` đôi một khác nhau
+- `-10⁹ ≤ queries[i][0], queries[i][1] ≤ 10⁹`
+- `1 ≤ k ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -7035,6 +7744,20 @@ add(5, 105, 15)
 execTopTask() → 5
 ```
 
+### Giải thích ví dụ
+
+Sau `edit(102, 8)`, các việc 101, 102, 103, 104 có độ ưu tiên 10, 8, 15, 5. Lệnh `execTopTask()` đầu tiên lấy việc 103 và trả về chủ của nó là 3. Tiếp theo việc 101 bị xóa, việc 105 của người 5 được thêm với độ ưu tiên 15, cao hơn 8 và 5, nên lần gọi sau trả về 5.
+
+### Giới hạn
+
+- `1 ≤ tasks.length ≤ 10⁵`
+- `0 ≤ userId ≤ 10⁵`
+- `0 ≤ taskId ≤ 10⁵`
+- `0 ≤ priority ≤ 10⁹`
+- `0 ≤ newPriority ≤ 10⁹`
+- Có tổng cộng tối đa `2·10⁵` lệnh gọi các phương thức `add`, `edit`, `rmv` và `execTopTask`
+- Dữ liệu vào được sinh sao cho `taskId` luôn hợp lệ
+
 ### Cách nghĩ
 
 - **Thao tác chính** là "lấy phần tử lớn nhất rồi xóa": dấu hiệu rõ ràng của **heap (hàng đợi ưu tiên)**.
@@ -7144,6 +7867,18 @@ resetCell("A1")
 getValue("=A1+B2") → 15
 ```
 
+### Giải thích ví dụ
+
+`"=5+7"` chỉ gồm hai số nên cho `12`. Sau khi `A1 = 10`, công thức `"=A1+6"` cho `16`; thêm `B2 = 15` thì `"=A1+B2"` cho `25`. Khi `A1` bị đặt lại về 0, cùng công thức đó chỉ còn `0 + 15 = 15`.
+
+### Giới hạn
+
+- `1 ≤ rows ≤ 10³`
+- `0 ≤ value ≤ 10⁵`
+- Công thức luôn có dạng `"=X+Y"`, trong đó `X` và `Y` là tên ô hợp lệ hoặc số nguyên không âm có giá trị không quá `10⁵`
+- Mỗi tên ô gồm một chữ cái in hoa từ `'A'` đến `'Z'`, theo sau là số hàng từ `1` đến `rows`
+- Tổng cộng có tối đa `10⁴` lệnh gọi `setCell`, `resetCell` và `getValue`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tạo ma trận `rows × 26` và chuyển tên ô thành chỉ số hàng/cột. Cách này đúng, nhưng tốn bộ nhớ cho cả những ô chưa bao giờ được gán (số hàng có thể lên tới 1000, nhưng số lệnh thì ít).
@@ -7250,6 +7985,19 @@ queries = [[0, 6, 4], [1, 5, 2], [2, 4, 1], [3, 3, 1]]
 nums = [7], queries = [[0, 0, 1]]
 → [7]
 ```
+
+### Giải thích ví dụ
+
+Đoạn `[0, 5]` có số `1` xuất hiện 4 lần, đạt ngưỡng 4 nên trả về `1`. Đoạn `[0, 3]` có `1` và `2` đều xuất hiện 2 lần, chưa tới ngưỡng 3 nên trả về `-1`. Đoạn `[2, 3]` gồm hai số `2`, đạt ngưỡng 2 nên trả về `2`.
+
+### Giới hạn
+
+- `1 ≤ nums.length = n ≤ 10⁴`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ queries.length ≤ 5·10⁴`
+- `queries[i] = [l_i, r_i, threshold_i]`
+- `0 ≤ l_i ≤ r_i < n`
+- `1 ≤ threshold_i ≤ r_i - l_i + 1`
 
 ### Cách nghĩ
 
@@ -7361,6 +8109,19 @@ totalScore(3, 4) → 0
 totalScore(2, 5) → 99
 ```
 
+### Giải thích ví dụ
+
+Có hai bài thi: 98 điểm ở thời điểm 1 và 99 điểm ở thời điểm 5. Khoảng `[1, 5]` chứa cả hai nên tổng là `98 + 99 = 197`, khoảng `[2, 5]` chỉ chứa bài thứ hai nên được 99, còn khoảng `[3, 4]` không có bài nào nên bằng 0.
+
+### Giới hạn
+
+- `1 ≤ time ≤ 10⁹`
+- `1 ≤ score ≤ 10⁹`
+- `1 ≤ startTime ≤ endTime ≤ t`, trong đó `t` là giá trị `time` của lệnh gọi `record()` gần nhất
+- Các lệnh gọi `record()` có `time` tăng nghiêm ngặt
+- Sau `ExamTracker()`, lệnh gọi đầu tiên luôn là `record()`
+- Có tối đa `10⁵` lệnh gọi `record()` và `totalScore()` tính chung
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu danh sách, mỗi truy vấn duyệt toàn bộ: O(m) mỗi truy vấn, với 10^5 thao tác thì có thể tới 10^10 bước.
@@ -7468,6 +8229,17 @@ removeBid(2, 7)
 getHighestBidder(7) → 1
 getHighestBidder(3) → -1
 ```
+
+### Giải thích ví dụ
+
+Với món 7, người 1 đặt 5 và người 2 đặt 6 nên người 2 dẫn đầu. Sau khi người 1 nâng lên 8, người 1 dẫn đầu, và việc người 2 rút giá không làm thay đổi điều đó. Món 3 chưa có ai đặt nên trả về -1.
+
+### Giới hạn
+
+- `1 ≤ userId, itemId ≤ 5·10⁴`
+- `1 ≤ bidAmount, newAmount ≤ 10⁹`
+- Có tối đa `5·10⁴` lệnh gọi `addBid`, `updateBid`, `removeBid` và `getHighestBidder` tính chung
+- Dữ liệu vào được tạo sao cho với `updateBid` và `removeBid`, giá đặt của `userId` cho `itemId` tương ứng luôn tồn tại
 
 ### Cách nghĩ
 
@@ -7579,6 +8351,17 @@ matchDriverWithRider() → [5, 1]
 matchDriverWithRider() → [-1, -1]
 ```
 
+### Giải thích ví dụ
+
+Lần ghép đầu lấy tài xế 2 và hành khách 3, người đến trước. Lệnh `cancelRider(3)` sau đó không có tác dụng vì hành khách 3 đã được ghép. Lần ghép tiếp theo là tài xế 5 với hành khách 1, rồi không còn ai chờ nên trả về `[-1, -1]`.
+
+### Giới hạn
+
+- `1 ≤ riderId, driverId ≤ 1000`
+- Mỗi `riderId` là duy nhất trong các hành khách và được thêm nhiều nhất một lần
+- Mỗi `driverId` là duy nhất trong các tài xế và được thêm nhiều nhất một lần
+- Có tối đa 1000 lệnh gọi `addRider`, `addDriver`, `matchDriverWithRider` và `cancelRider` tính chung
+
 ### Cách nghĩ
 
 - "Ai đến trước được phục vụ trước" ở cả hai phía → **hai hàng đợi FIFO**.
@@ -7684,6 +8467,21 @@ updatePriority(9, 7)
 pollHighest() → 5
 pollHighest() → 9
 ```
+
+### Giải thích ví dụ
+
+Lúc đầu sự kiện 5 và 2 cùng ưu tiên 7, lấy ra mã nhỏ hơn là 2. Sau khi nâng sự kiện 9 lên ưu tiên 7, nó ngang với sự kiện 5, nên lần tiếp theo vẫn lấy ra 5 trước rồi mới đến 9.
+
+### Giới hạn
+
+- `1 ≤ events.length ≤ 10⁵`
+- `events[i] = [eventId, priority]`
+- `1 ≤ eventId ≤ 10⁹`
+- `1 ≤ priority ≤ 10⁹`
+- Các giá trị `eventId` trong `events` đôi một khác nhau
+- `1 ≤ newPriority ≤ 10⁹`
+- Trong mỗi lệnh gọi `updatePriority`, `eventId` là một sự kiện còn trong hàng đợi
+- Có tối đa `10⁵` lệnh gọi `updatePriority` và `pollHighest` tính chung
 
 ### Cách nghĩ
 
@@ -7791,6 +8589,17 @@ toggle("D3")
 getTotalTime() → 8
 getMinTime() → 4
 ```
+
+### Giải thích ví dụ
+
+Đặt `B3` mất 1 giây. Đặt `A3` sau đó mất 3 giây vì ghế giữa `B3` bên cạnh đã có người, nên tổng thực tế là 4. Nếu đặt `A3` trước thì mỗi ghế chỉ mất 1 giây, nên tổng nhỏ nhất là 2. Cặp `C3`, `D3` lặp lại đúng tình huống đó, nên hai con số tăng thành 8 và 4.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `seat[0]` là một trong `'A'`, `'B'`, `'C'`, `'D'`
+- Các ký tự còn lại của `seat` tạo thành số nguyên `row` với `1 ≤ row ≤ n`
+- Tổng số lệnh gọi `toggle`, `getTotalTime` và `getMinTime` không vượt quá `10⁵`
 
 ### Cách nghĩ
 

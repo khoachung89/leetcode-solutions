@@ -195,6 +195,16 @@ height = [0, 0]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Chọn cột cao 8 ở chỉ số 1 và cột cao 7 ở chỉ số 8. Chiều rộng là `8 - 1 = 7`, mực nước bị giới hạn bởi cột thấp hơn là 7, nên lượng nước là `7 × 7 = 49`. Không cặp cột nào khác chứa được nhiều hơn.
+
+### Giới hạn
+
+- `n = height.length`
+- `2 ≤ n ≤ 10⁵`
+- `0 ≤ height[i] ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp cột, O(n²). Với 10⁵ cột là quá chậm.
@@ -300,6 +310,15 @@ nums = [0, 0, 0]
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
+### Giải thích ví dụ
+
+Hai bộ có tổng 0 là `(-1) + (-1) + 2` và `(-1) + 0 + 1`. Bộ thứ hai có thể tạo từ số `-1` ở chỉ số 0 hoặc ở chỉ số 4, nhưng giá trị như nhau nên chỉ ghi một lần. Số `-4` không dùng được vì cần hai số còn lại có tổng 4, mà lớn nhất chỉ là `2 + 1 = 3`.
+
+### Giới hạn
+
+- `3 ≤ nums.length ≤ 3000`
+- `-10⁵ ≤ nums[i] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** ba vòng lặp lồng nhau, O(n³), rồi dùng tập hợp để lọc bộ trùng. Chậm và việc lọc trùng rườm rà.
@@ -402,6 +421,16 @@ nums = [1, 1, 1, 0], target = -100
 → 2
 ```
 
+### Giải thích ví dụ
+
+Bốn cách chọn ba phần tử cho các tổng `-1 + 2 + 1 = 2`, `-1 + 2 - 4 = -3`, `-1 + 1 - 4 = -4` và `2 + 1 - 4 = -1`. Tổng 2 chỉ cách `target = 1` một đơn vị, gần hơn mọi tổng khác.
+
+### Giới hạn
+
+- `3 ≤ nums.length ≤ 500`
+- `-1000 ≤ nums[i] ≤ 1000`
+- `-10⁴ ≤ target ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi bộ ba, O(n³).
@@ -497,6 +526,16 @@ nums = [0, 0, 0, 0], target = 0
 ```
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
+
+### Giải thích ví dụ
+
+Ba bộ bốn có tổng 0 là `-2 - 1 + 1 + 2`, `-2 + 0 + 0 + 2` và `-1 + 0 + 0 + 1`. Hai bộ sau dùng được số 0 hai lần vì mảng có 0 ở hai vị trí khác nhau là chỉ số 1 và 3.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 200`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+- `-10⁹ ≤ target ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -600,6 +639,16 @@ nums = [1]
 
 - Hàm sửa mảng tại chỗ và trả về `k`; chỉ `k` phần tử đầu được xét.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, mảng 10 phần tử chỉ có 5 giá trị khác nhau là 0, 1, 2, 3, 4. Hàm trả về 5 và năm ô đầu của `nums` phải là `[0, 1, 2, 3, 4]`; các ô phía sau chứa gì cũng được.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 3·10⁴`
+- `-100 ≤ nums[i] ≤ 100`
+- `nums` được sắp xếp không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** mỗi khi gặp phần tử trùng, dịch toàn bộ phần sau sang trái một ô. Mỗi lần dịch O(n), tổng O(n²).
@@ -698,6 +747,16 @@ nums = [], val = 0
 
 - Hàm sửa mảng tại chỗ và trả về `k`; chỉ `k` phần tử đầu được xét, theo thứ tự bất kỳ.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, mảng có 8 phần tử, trong đó ba phần tử bằng 2 bị loại. Còn lại `8 - 3 = 5` phần tử là 0, 1, 3, 0, 4, nằm ở năm ô đầu theo thứ tự bất kỳ.
+
+### Giới hạn
+
+- `0 ≤ nums.length ≤ 100`
+- `0 ≤ nums[i] ≤ 50`
+- `0 ≤ val ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** gặp phần tử bằng `val` thì dịch cả đoạn sau sang trái. Trường hợp xấu (gần như mọi phần tử bằng `val`) mất O(n²).
@@ -791,6 +850,15 @@ nums = [1, 1, 5]
 ```
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
+### Giải thích ví dụ
+
+Các hoán vị của 1, 2, 3 theo thứ tự từ điển bắt đầu bằng `[1, 2, 3]`, rồi tới `[1, 3, 2]`, nên đó là hoán vị kế tiếp. Ở ví dụ thứ hai, `[3, 2, 1]` đã là hoán vị cuối cùng nên quay về `[1, 2, 3]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 100`
+- `0 ≤ nums[i] ≤ 100`
 
 ### Cách nghĩ
 
@@ -888,6 +956,16 @@ height = [4, 2, 0, 3, 2, 5]
 height = [5]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Nước đọng tại các chỉ số 2, 4, 5, 6 và 9 với lượng lần lượt là 1, 1, 2, 1, 1. Chẳng hạn cột 5 cao 0, bên trái có cột cao 2 và bên phải có cột cao 3, nên nước dâng tới mức 2. Tổng là `1 + 1 + 2 + 1 + 1 = 6`.
+
+### Giới hạn
+
+- `n = height.length`
+- `1 ≤ n ≤ 2·10⁴`
+- `0 ≤ height[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -994,6 +1072,16 @@ nums = [0]
 ```
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
+### Giải thích ví dụ
+
+Mảng có hai số 0, hai số 1 và hai số 2. Xếp số 0 lên trước, rồi số 1, rồi số 2 thì được `[0, 0, 1, 1, 2, 2]`.
+
+### Giới hạn
+
+- `n = nums.length`
+- `1 ≤ n ≤ 300`
+- `nums[i]` là 0, 1 hoặc 2
 
 ### Cách nghĩ
 
@@ -1105,6 +1193,16 @@ nums = [1]
 
 - Hàm sửa mảng tại chỗ và trả về `k`; chỉ `k` phần tử đầu được xét.
 
+### Giải thích ví dụ
+
+Số 1 xuất hiện ba lần nên bỏ bớt một, số 2 xuất hiện hai lần và số 3 một lần nên giữ nguyên. Còn lại 5 phần tử `[1, 1, 2, 2, 3]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 3·10⁴`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- `nums` được sắp xếp không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đếm số lần đã gặp của giá trị hiện tại bằng một biến đếm, và dịch mảng khi phải xóa: phần dịch làm tốn O(n²).
@@ -1203,6 +1301,18 @@ nums1 = [0], m = 0, nums2 = [1], n = 1
 ```
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
+### Giải thích ví dụ
+
+Ba phần tử thật của `nums1` là 1, 2, 3, còn ba số 0 ở cuối chỉ là chỗ trống. Trộn với 2, 5, 6 của `nums2` được `[1, 2, 2, 3, 5, 6]`, vừa kín cả sáu ô.
+
+### Giới hạn
+
+- `nums1.length = m + n`
+- `nums2.length = n`
+- `0 ≤ m, n ≤ 200`
+- `1 ≤ m + n ≤ 200`
+- `-10⁹ ≤ nums1[i], nums2[j] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -1306,6 +1416,15 @@ s = " "
 → true
 ```
 
+### Giải thích ví dụ
+
+Bỏ dấu cách, dấu câu và đưa về chữ thường, câu đầu thành `amanaplanacanalpanama`, đọc ngược vẫn như vậy. Ở ví dụ thứ hai, `raceacar` đọc ngược thành `racaecar`, khác ở giữa nên trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 2·10⁵`
+- `s` chỉ gồm các ký tự ASCII in được
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tạo chuỗi mới chỉ gồm chữ và số đã chuyển về chữ thường, rồi so với chuỗi đảo ngược. Đúng và O(n), nhưng tốn O(n) bộ nhớ cho chuỗi phụ.
@@ -1398,6 +1517,16 @@ s = "  hello world  "
 s = "a good   example"
 → "example good a"
 ```
+
+### Giải thích ví dụ
+
+Bốn từ `the`, `sky`, `is`, `blue` được viết lại từ cuối lên đầu thành `"blue is sky the"`; chữ cái trong mỗi từ không đổi. Ở ví dụ thứ ba, ba dấu cách giữa `good` và `example` rút lại còn một.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁴`
+- `s` chứa chữ cái tiếng Anh (viết hoa và viết thường), chữ số và dấu cách `' '`
+- `s` có ít nhất một từ
 
 ### Cách nghĩ
 
@@ -1498,6 +1627,17 @@ version1 = "1.0", version2 = "1.0.0.0"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Phần đầu đều là 1; phần thứ hai so theo giá trị số thì `2 < 10`, nên phiên bản thứ nhất nhỏ hơn và kết quả là `-1`. Ở ví dụ thứ hai, `01` và `001` đều có giá trị 1 nên hai phiên bản bằng nhau.
+
+### Giới hạn
+
+- `1 ≤ version1.length, version2.length ≤ 500`
+- `version1` và `version2` chỉ chứa chữ số và `'.'`
+- `version1` và `version2` là các số phiên bản hợp lệ
+- Mọi phần số (revision) trong `version1` và `version2` đều lưu được trong số nguyên 32 bit
+
 ### Cách nghĩ
 
 - **Cách dễ viết:** tách mỗi chuỗi theo dấu chấm, đổi từng phần thành số, bù 0 cho danh sách ngắn hơn rồi so từng cặp. Đúng, O(n + m), nhưng tạo ra các mảng phụ.
@@ -1597,6 +1737,18 @@ numbers = [2, 3, 4], target = 6
 numbers = [-1, 0], target = -1
 → [1, 2]
 ```
+
+### Giải thích ví dụ
+
+`2 + 7 = 9` đúng bằng đích. Hai số này nằm ở hai ô đầu tiên, và vì vị trí được đánh số từ 1 nên kết quả là `[1, 2]` chứ không phải `[0, 1]`.
+
+### Giới hạn
+
+- `2 ≤ numbers.length ≤ 3·10⁴`
+- `-1000 ≤ numbers[i] ≤ 1000`
+- `numbers` được sắp xếp không giảm
+- `-1000 ≤ target ≤ 1000`
+- Dữ liệu được tạo sao cho có đúng một lời giải
 
 ### Cách nghĩ
 
@@ -1701,6 +1853,16 @@ nums = [1], k = 0
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Dịch sang phải 3 vị trí thì ba số cuối `5, 6, 7` rơi khỏi mảng và quay vòng lên đầu, còn `1, 2, 3, 4` lùi về sau. Kết quả là `[5, 6, 7, 1, 2, 3, 4]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ - 1`
+- `0 ≤ k ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** lặp `k` lần, mỗi lần dịch cả mảng sang phải một ô. O(n·k), chậm khi `k` lớn.
@@ -1798,6 +1960,15 @@ nums = [7]
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Các số khác 0 theo thứ tự ban đầu là `1, 3, 12`, chúng được dồn lên đầu mà không đổi thứ tự. Mảng có hai số 0, nên hai ô cuối là `0, 0`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** tạo mảng mới, chép các số khác 0 trước rồi điền 0 vào phần còn lại. Đúng nhưng tốn O(n) bộ nhớ, trái với yêu cầu làm tại chỗ.
@@ -1885,6 +2056,17 @@ nums = [3, 1, 3, 4, 2]
 nums = [3, 3, 3, 3, 3]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Mảng có 5 phần tử nên `n = 4`, các giá trị thuộc `1..4`. Số `2` có mặt ở hai vị trí cuối, còn `1`, `3`, `4` chỉ xuất hiện một lần, nên số bị lặp là `2`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `nums.length = n + 1`
+- `1 ≤ nums[i] ≤ n`
+- Mọi số nguyên trong `nums` chỉ xuất hiện một lần, trừ đúng một số xuất hiện từ hai lần trở lên
 
 ### Cách nghĩ
 
@@ -1989,6 +2171,15 @@ s = ["x"]
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Ký tự đầu `"h"` đổi chỗ với ký tự cuối `"o"`, `"e"` đổi với `"l"` ở vị trí áp chót, còn `"l"` ở giữa đứng yên. Mảng `s` trở thành `["o", "l", "l", "e", "h"]`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s[i]` là một ký tự ASCII in được
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tạo mảng mới chép ngược rồi chép lại, tốn O(n) bộ nhớ, vi phạm yêu cầu.
@@ -2077,6 +2268,15 @@ s = "leetcode"
 s = "a"
 → "a"
 ```
+
+### Giải thích ví dụ
+
+Các nguyên âm của `"IceCreAm"` từ trái sang phải là `I`, `e`, `e`, `A`; đảo lại thành `A`, `e`, `e`, `I`. Đặt chúng vào đúng các vị trí nguyên âm cũ, các phụ âm đứng yên, được `"AceCreIm"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 3·10⁵`
+- `s` chỉ gồm các ký tự ASCII in được
 
 ### Cách nghĩ
 
@@ -2169,6 +2369,16 @@ s = "axc", t = "ahbgdc"
 s = "", t = "ahbgdc"
 → true
 ```
+
+### Giải thích ví dụ
+
+Trong `"ahbgdc"`, xóa các chữ `h`, `g`, `d` thì còn đúng `"abc"`. Ở ví dụ thứ hai, `t` không có chữ `x` nào nên không thể tạo ra `"axc"`.
+
+### Giới hạn
+
+- `0 ≤ s.length ≤ 100`
+- `0 ≤ t.length ≤ 10⁴`
+- `s` và `t` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -2267,6 +2477,15 @@ chars = ["a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b"]
 
 - Hàm sửa mảng tại chỗ và trả về `k`; chỉ `k` phần tử đầu được xét.
 
+### Giải thích ví dụ
+
+Hai chữ `a` thành `a2`, hai chữ `b` thành `b2`, ba chữ `c` thành `c3`, tổng cộng 6 ký tự. Ở ví dụ thứ ba, chữ `a` đứng một mình nên không ghi số, còn 12 chữ `b` thành `b`, `1`, `2`, tổng cộng 4 ký tự.
+
+### Giới hạn
+
+- `1 ≤ chars.length ≤ 2000`
+- `chars[i]` là chữ cái tiếng Anh viết thường, chữ cái tiếng Anh viết hoa, chữ số hoặc ký hiệu
+
 ### Cách nghĩ
 
 - **Cách dễ:** dựng một chuỗi kết quả mới rồi chép ngược vào mảng. Đúng, nhưng tốn O(n) bộ nhớ phụ, vi phạm yêu cầu.
@@ -2363,6 +2582,16 @@ g = [1, 2, 3], s = []
 → 0
 ```
 
+### Giải thích ví dụ
+
+Hai chiếc bánh đều có kích thước 1, chỉ đủ cho đứa trẻ có độ thèm `1`. Hai đứa còn lại cần bánh cỡ ít nhất 2 và 3 nên không vui, kết quả là `1`. Ở ví dụ thứ hai, bánh cỡ `1` và `2` vừa đủ cho cả hai đứa.
+
+### Giới hạn
+
+- `1 ≤ g.length ≤ 3·10⁴`
+- `0 ≤ s.length ≤ 3·10⁴`
+- `1 ≤ g[i], s[j] ≤ 2³¹ - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách ghép bánh với trẻ là bùng nổ tổ hợp. Đây là bài ghép cặp có cấu trúc rất đơn giản (chỉ một chiều "đủ lớn"), nên nên nghĩ tới tham lam.
@@ -2456,6 +2685,16 @@ nums = [-1, -2, -3, -4, -5, 6]
 nums = [1, -1, 5, 1, 4]
 → true
 ```
+
+### Giải thích ví dụ
+
+Từ ô 0 nhảy tới 2 ô đến ô 2, từ ô 2 nhảy tới 1 ô đến ô 3, từ ô 3 nhảy tới 2 ô thì vòng về ô 0. Chu trình `0 → 2 → 3 → 0` có 3 ô và mọi bước đều dương, nên kết quả là `true`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5000`
+- `-1000 ≤ nums[i] ≤ 1000`
+- `nums[i] ≠ 0`
 
 ### Cách nghĩ
 
@@ -2559,6 +2798,16 @@ s1 = "aaa", n1 = 3, s2 = "aa", n2 = 1
 → 4
 ```
 
+### Giải thích ví dụ
+
+`str1` là `"acbacbacbacb"`, `str2` là `"abab"`. Bỏ hết chữ `c` trong `str1` được `"abababab"`, đúng bằng `str2` viết 2 lần. `str1` chỉ có 4 chữ `a` mà mỗi `str2` cần 2 chữ, nên không thể đạt 3 lần.
+
+### Giới hạn
+
+- `1 ≤ s1.length, s2.length ≤ 100`
+- `s1` và `s2` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ n1, n2 ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Bước 1: bỏ bớt một lớp.** `str2` lặp `m` lần chính là `s2` lặp `m · n2` lần. Vậy chỉ cần đếm xem trong `str1` chứa được bao nhiêu bản `s2` liên tiếp (dưới dạng dãy con), rồi chia nguyên cho `n2`.
@@ -2660,6 +2909,15 @@ houses = [1, 5], heaters = [2]
 → 3
 ```
 
+### Giải thích ví dụ
+
+Lò sưởi ở vị trí `2`, hai nhà ở `1` và `3` đều cách nó 1 đơn vị, nên bán kính `1` là đủ và không thể nhỏ hơn. Ở ví dụ thứ ba, nhà ở vị trí `5` cách lò duy nhất ở `2` là 3 đơn vị, nên cần bán kính `3`.
+
+### Giới hạn
+
+- `1 ≤ houses.length, heaters.length ≤ 3·10⁴`
+- `1 ≤ houses[i], heaters[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Đổi góc nhìn:** một ngôi nhà ấm khi và chỉ khi **lò sưởi gần nó nhất** nằm trong bán kính. Vậy bán kính nhỏ nhất cần thiết chính là `max` (trên mọi nhà) của `khoảng cách tới lò sưởi gần nhất`. Bài toán "tối ưu" biến thành bài toán "tính một giá trị".
@@ -2756,6 +3014,14 @@ n = 2
 → 1
 ```
 
+### Giải thích ví dụ
+
+Sáu chữ số đầu của chuỗi là `1 2 2 1 1 2`, trong đó chữ số 1 đứng ở các vị trí thứ 1, 4 và 5, nên đếm được `3`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Hiểu tính tự mô tả:** chia chuỗi thành nhóm: `1 | 22 | 11 | 2 | 1 | 22 | 1 | 22 | ...`. Độ dài các nhóm: `1, 2, 2, 1, 1, 2, 1, 2, ...`, chính là chuỗi ban đầu.
@@ -2849,6 +3115,16 @@ strs = ["aaa", "aaa", "aa"]
 strs = ["aabbcc", "aabbcc", "cb"]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, `"aabbcc"` xuất hiện hai lần nên mọi dãy con của nó đều thuộc về ít nhất hai chuỗi. Riêng `"cb"` không là dãy con của `"aabbcc"`, vì ở đó mọi chữ `b` đứng trước chữ `c`. Vậy đáp án là độ dài 2.
+
+### Giới hạn
+
+- `2 ≤ strs.length ≤ 50`
+- `1 ≤ strs[i].length ≤ 10`
+- `strs[i]` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -2953,6 +3229,17 @@ s = "abc", dictionary = ["d", "xyz"]
 → ""
 ```
 
+### Giải thích ví dụ
+
+Từ `"abpcplea"`, bỏ `b`, `c` và chữ `a` cuối thì còn `"apple"`, dài 5. `"ale"` và `"plea"` cũng tạo được nhưng ngắn hơn, còn `"monkey"` thì không vì `s` không có chữ `m`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `1 ≤ dictionary.length ≤ 1000`
+- `1 ≤ dictionary[i].length ≤ 1000`
+- `s` và `dictionary[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - "Tạo ra bằng cách xóa bớt ký tự của `s`" chính là "**là dãy con của `s`**". Kiểm tra điều đó cho một từ mất O(|s|) bằng **hai con trỏ**: đi dọc `s`, mỗi khi gặp ký tự cần tiếp theo của từ thì tiến con trỏ của từ.
@@ -3047,6 +3334,16 @@ s = "a", k = 1
 → "a"
 ```
 
+### Giải thích ví dụ
+
+Với `k = 2`, mỗi khối dài 4. Khối đầu `"abcd"` đảo hai ký tự đầu thành `"bacd"`. Khối cuối `"efg"` có 3 ký tự, cũng chỉ đảo hai ký tự đầu thành `"feg"`. Nối lại được `"bacdfeg"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁴`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ k ≤ 10⁴`
+
 ### Cách nghĩ
 
 - Đề nghe có vẻ nhiều trường hợp (khối đủ, khối cuối ngắn hơn `k`, khối cuối giữa `k` và `2k`). Câu hỏi nên đặt: *có phải đây thực chất là một quy tắc duy nhất?*
@@ -3137,6 +3434,18 @@ s = "a"
 → "a"
 ```
 
+### Giải thích ví dụ
+
+Từng từ được viết ngược ngay tại chỗ: `Let's` thành `s'teL`, `take` thành `ekat`, `LeetCode` thành `edoCteeL`, `contest` thành `tsetnoc`. Bốn từ vẫn đứng theo thứ tự cũ, dấu nháy đơn cũng được đảo như một ký tự của từ.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 5·10⁴`
+- `s` gồm các ký tự ASCII in được
+- `s` không có dấu cách ở đầu hoặc cuối
+- Có ít nhất một từ trong `s`
+- Các từ trong `s` cách nhau đúng một dấu cách
+
 ### Cách nghĩ
 
 - **Cách nhanh trong Python:** tách theo dấu cách, đảo từng từ, nối lại. Một dòng là xong, nhưng nó che mất kỹ thuật bên dưới.
@@ -3220,6 +3529,15 @@ nums = [1, 2, 3, 4]
 nums = [1]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Chỉ cần sắp xếp đoạn `[6, 4, 8, 10, 9]` thành `[4, 6, 8, 9, 10]` là cả mảng thành `[2, 4, 6, 8, 9, 10, 15]`. Đoạn phải bắt đầu từ `6` vì nó đứng trước `4`, và kéo đến `9` vì nó đứng sau `10`, nên độ dài ngắn nhất là `5`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-10⁵ ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -3314,6 +3632,15 @@ nums = [4, 2, 3, 4]
 nums = [1]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Bộ `2, 3, 4` hợp lệ và được đếm hai lần vì có hai số 2 ở hai vị trí khác nhau; bộ `2, 2, 3` cũng hợp lệ. Bộ `2, 2, 4` thì không, vì `2 + 2 = 4` không lớn hơn cạnh còn lại. Tổng cộng là `3`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1000`
+- `0 ≤ nums[i] ≤ 1000`
 
 ### Cách nghĩ
 
@@ -3412,6 +3739,14 @@ c = 3
 c = 0
 → true
 ```
+
+### Giải thích ví dụ
+
+Chọn `a = 1`, `b = 2` thì `1² + 2² = 1 + 4 = 5`, nên kết quả là `true`. Với `c = 3`, các số chính phương không vượt quá 3 chỉ có 0 và 1, tổng hai số như vậy nhiều nhất là 2 nên cho `false`.
+
+### Giới hạn
+
+- `0 ≤ c ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -3513,6 +3848,17 @@ arr = [1], k = 1, x = 100
 → [1]
 ```
 
+### Giải thích ví dụ
+
+Khoảng cách từ 1, 2, 3, 4, 5 đến `x = 3` lần lượt là 2, 1, 0, 1, 2. Ba số 2, 3, 4 chắc chắn được chọn; chỗ thứ tư là hòa giữa 1 và 5, ưu tiên số nhỏ hơn nên lấy `1`.
+
+### Giới hạn
+
+- `1 ≤ k ≤ arr.length`
+- `1 ≤ arr.length ≤ 10⁴`
+- `arr` được sắp xếp tăng dần
+- `-10⁴ ≤ arr[i], x ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sắp xếp lại theo khoảng cách tới `x` rồi lấy `k` phần tử đầu, sau đó sắp xếp lại theo giá trị: O(n log n). Hoặc dùng heap kích thước `k`: O(n log k). Cả hai bỏ phí việc mảng **đã sắp xếp**.
@@ -3610,6 +3956,15 @@ s = "abca"
 s = "abc"
 → false
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, xóa `b` trong `"abca"` còn `"aca"` (hoặc xóa `c` còn `"aba"`), đều là chuỗi đối xứng. Với `"abc"`, xóa một chữ bất kỳ vẫn còn hai chữ khác nhau nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -3709,6 +4064,15 @@ s = "0"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Sáu chuỗi con theo thứ tự từ trái sang là `0011`, `01`, `1100`, `10`, `0011`, `01`. Chuỗi `0011` và `01` mỗi loại xuất hiện ở hai vị trí nên được tính hai lần. Cả chuỗi `00110011` tuy có số 0 bằng số 1 nhưng các số 0 không đứng liền nhau nên không tính.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s[i]` là `'0'` hoặc `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi chuỗi con, kiểm tra điều kiện: O(n²) chuỗi con, mỗi chuỗi O(n) để kiểm tra, tổng O(n³). Quá chậm với n = 10⁵.
@@ -3805,6 +4169,17 @@ nums = [1, 1, 1], k = 2
 nums = [1, 6, 1], k = 3
 → 5
 ```
+
+### Giải thích ví dụ
+
+Ba cặp có khoảng cách `|1 - 3| = 2`, `|1 - 1| = 0` và `|3 - 1| = 2`. Xếp tăng dần là 0, 2, 2, nên khoảng cách nhỏ nhất (`k = 1`) là `0`.
+
+### Giới hạn
+
+- `n = nums.length`
+- `2 ≤ n ≤ 10⁴`
+- `0 ≤ nums[i] ≤ 10⁶`
+- `1 ≤ k ≤ n * (n - 1) / 2`
 
 ### Cách nghĩ
 
@@ -3904,6 +4279,16 @@ start = "X", result = "L"
 start = "X", result = "X"
 → true
 ```
+
+### Giải thích ví dụ
+
+Biến đổi được qua 4 bước: `RXXLRXRXL` → `XRXLRXRXL` → `XRLXRXRXL` → `XRLXXRRXL` → `XRLXXRRLX`. Bước một và ba thay `RX` thành `XR`, bước hai và bốn thay `XL` thành `LX`.
+
+### Giới hạn
+
+- `1 ≤ start.length ≤ 10⁴`
+- `start.length = result.length`
+- Cả `start` và `result` chỉ gồm các ký tự `'L'`, `'R'` và `'X'`
 
 ### Cách nghĩ
 
@@ -4011,6 +4396,19 @@ arr = [1, 2], k = 1
 → [1, 2]
 ```
 
+### Giải thích ví dụ
+
+Các phân số xếp tăng dần là `1/5`, `1/3`, `2/5`, `1/2`, `3/5`, `2/3`. Đứng thứ ba là `2/5`, nên trả về `[2, 5]`.
+
+### Giới hạn
+
+- `2 ≤ arr.length ≤ 1000`
+- `1 ≤ arr[i] ≤ 3·10⁴`
+- `arr[0] = 1`
+- `arr[i]` là số nguyên tố với `i > 0`
+- Các số trong `arr` đôi một khác nhau và được sắp xếp tăng nghiêm ngặt
+- `1 ≤ k ≤ arr.length * (arr.length - 1) / 2`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh hết n² phân số, sắp xếp, lấy phần tử thứ `k`. Mất O(n² log n) thời gian và O(n²) bộ nhớ, quá nặng khi n vài nghìn.
@@ -4105,6 +4503,16 @@ nums = [2, 9, 2, 5, 6], left = 2, right = 8
 nums = [1], left = 2, right = 3
 → 0
 ```
+
+### Giải thích ví dụ
+
+Các mảng con có phần tử lớn nhất thuộc `[2, 3]` là `[2]`, `[2, 1]` và `[3]`, tổng cộng 3. Mảng `[1]` có giá trị lớn nhất là 1, quá nhỏ; mọi mảng con chứa số 4 thì có giá trị lớn nhất là 4, quá lớn.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁹`
+- `0 ≤ left ≤ right ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -4206,6 +4614,16 @@ s = "abc", words = ["abc", "abcc", "ab"]
 → 1
 ```
 
+### Giải thích ví dụ
+
+`"hello"` kéo `e` thành `eee` và `o` thành `ooo`, giữ nguyên `ll`, được đúng `"heeellooo"`. `"helo"` không được vì cụm `l` phải kéo thành `ll`, chỉ dài 2. `"hi"` thì khác hẳn các chữ của `s`. Vậy chỉ có 1 từ.
+
+### Giới hạn
+
+- `1 ≤ s.length, words.length ≤ 100`
+- `1 ≤ words[i].length ≤ 100`
+- `s` và `words[i]` chỉ gồm chữ cái viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi cách kéo giãn của từng từ rồi so với `s`. Số cách bùng nổ, không khả thi.
@@ -4304,6 +4722,16 @@ s = "a", c = "a"
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Chữ `e` nằm ở các chỉ số 3, 5, 6 và 11. Chẳng hạn chữ `l` ở chỉ số 0 cách `e` gần nhất 3 ô, chữ `t` ở chỉ số 7 cách `e` ở chỉ số 6 một ô, còn chữ `c` ở chỉ số 8 cách `e` gần nhất 2 ô.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁴`
+- `s[i]` và `c` là chữ cái tiếng Anh viết thường
+- Đảm bảo `c` xuất hiện ít nhất một lần trong `s`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí, so với mọi vị trí chứa ký tự `c` và lấy khoảng cách nhỏ nhất: O(n · k), tệ nhất O(n²).
@@ -4394,6 +4822,16 @@ ages = [16, 17, 18]
 ages = [20, 30, 100, 110, 120]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Người 16 tuổi chỉ bỏ qua những ai có tuổi không quá `16 / 2 + 7 = 15`. Hai người cùng 16 tuổi, lớn hơn mốc 15 và không ai già hơn ai, nên mỗi người gửi cho người kia một lời mời, tổng cộng 2.
+
+### Giới hạn
+
+- `n = ages.length`
+- `1 ≤ n ≤ 2·10⁴`
+- `1 ≤ ages[i] ≤ 120`
 
 ### Cách nghĩ
 
@@ -4493,6 +4931,18 @@ difficulty = [5], profit = [7], worker = [5]
 → 7
 ```
 
+### Giải thích ví dụ
+
+Thợ có năng lực 4 và 5 làm được việc khó nhất là độ khó 4, lãi 20 mỗi người. Thợ có năng lực 6 và 7 làm được việc độ khó 6, lãi 30 mỗi người. Tổng lãi là `20 + 20 + 30 + 30 = 100`.
+
+### Giới hạn
+
+- `n = difficulty.length`
+- `n = profit.length`
+- `m = worker.length`
+- `1 ≤ n, m ≤ 10⁴`
+- `1 ≤ difficulty[i], profit[i], worker[i] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Điểm mấu chốt của đề:** một việc làm được nhiều lần, nên các công nhân **không tranh giành** nhau. Bài tách thành các bài độc lập: mỗi công nhân chọn việc lời nhất trong các việc mình làm được (tham lam cục bộ là tối ưu toàn cục).
@@ -4589,6 +5039,17 @@ image = [[0]]
 → [[1]]
 ```
 
+### Giải thích ví dụ
+
+Hàng đầu `[1, 1, 0]` đảo trái phải thành `[0, 1, 1]`, đổi 0 và 1 cho nhau thì được `[1, 0, 0]`. Hàng hai `[1, 0, 1]` đảo vẫn như cũ rồi đổi thành `[0, 1, 0]`, hàng ba toàn 0 trở thành `[1, 1, 1]`.
+
+### Giới hạn
+
+- `n = image.length`
+- `n = image[i].length`
+- `1 ≤ n ≤ 20`
+- `image[i][j]` là `0` hoặc `1`
+
 ### Cách nghĩ
 
 - **Cách thẳng:** đảo từng hàng, rồi đi một lượt nữa để đảo bit. Đúng và đã O(n²); câu hỏi chỉ là làm gọn hơn.
@@ -4673,6 +5134,15 @@ s = "ab##", t = "c#d#"
 s = "a#c", t = "b"
 → false
 ```
+
+### Giải thích ví dụ
+
+Trong `"ab#c"`, dấu `#` xóa chữ `b`, còn lại `"ac"`. Trong `"ad#c"`, dấu `#` xóa chữ `d`, cũng còn `"ac"`. Hai văn bản cuối cùng giống nhau nên trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ s.length, t.length ≤ 200`
+- `s` và `t` chỉ gồm chữ cái viết thường và ký tự `'#'`
 
 ### Cách nghĩ
 
@@ -4768,6 +5238,15 @@ arr = [2, 2, 2]
 arr = [1]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đoạn `[1, 4, 7, 3, 2]` tăng ngặt từ 1 lên đỉnh 7 rồi giảm ngặt xuống 2, dài 5 phần tử. Không thể kéo dài thêm vì số 2 ở đầu mảng lớn hơn 1, còn số 5 ở cuối lại lớn hơn 2.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁴`
+- `0 ≤ arr[i] ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -4872,6 +5351,15 @@ head = [1]
 
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
+### Giải thích ví dụ
+
+Danh sách có 5 nút nên nút giữa là nút thứ ba, mang giá trị 3; kết quả in ra từ nút đó tới cuối là `[3, 4, 5]`. Ở ví dụ thứ hai có 6 nút, hai nút giữa là 3 và 4, ta lấy nút thứ hai là 4.
+
+### Giới hạn
+
+- Số nút của danh sách nằm trong khoảng `[1, 100]`
+- `1 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đi một lượt để đếm `n` nút, rồi đi lại `n / 2` bước. Hai lượt, O(n) thời gian, O(1) bộ nhớ: hoàn toàn chấp nhận được.
@@ -4963,6 +5451,15 @@ people = [3, 2, 2, 1], limit = 3
 people = [3, 5, 3, 4], limit = 5
 → 4
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, người nặng 3 phải đi một mình, một người nặng 2 đi cùng người nặng 1 (vừa đúng 3), người nặng 2 còn lại đi riêng. Hai người nặng 2 không thể chung thuyền vì `2 + 2 = 4 > 3`, nên cần 3 thuyền.
+
+### Giới hạn
+
+- `1 ≤ people.length ≤ 5·10⁴`
+- `1 ≤ people[i] ≤ limit ≤ 3·10⁴`
 
 ### Cách nghĩ
 
@@ -5058,6 +5555,15 @@ nums = [6, 5, 4, 4]
 nums = [1, 3, 2]
 → false
 ```
+
+### Giải thích ví dụ
+
+Dãy `1, 2, 2, 3` không có chỗ nào đi xuống, hai số 2 bằng nhau vẫn được chấp nhận, nên trả về `true`. Ở ví dụ thứ ba, `[1, 3, 2]` tăng từ 1 lên 3 rồi lại giảm xuống 2 nên không đơn điệu.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁵ ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -5155,6 +5661,15 @@ nums = [1]
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Hai số chẵn 2 và 4 đứng trước, hai số lẻ 3 và 1 đứng sau. Các dãy như `[4, 2, 1, 3]` cũng đúng, vì đề không quan tâm thứ tự bên trong mỗi nhóm.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5000`
+- `0 ≤ nums[i] ≤ 5000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sắp xếp mảng theo khóa "chẵn trước, lẻ sau" mất O(n log n), hoặc tạo hai mảng phụ rồi nối lại, mất O(n) bộ nhớ.
@@ -5247,6 +5762,16 @@ s = "a-bC-dEf-ghIj"
 s = "Test1ng-Leet=code-Q!"
 → "Qedo1ct-eeLg=ntse-T!"
 ```
+
+### Giải thích ví dụ
+
+Dấu gạch nối đứng yên ở chỉ số 2. Bốn chữ cái `a, b, c, d` đảo thành `d, c, b, a` rồi điền vào các vị trí còn lại, được `"dc-ba"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` gồm các ký tự có mã ASCII nằm trong khoảng `[33, 122]`
+- `s` không chứa `'\"'` hoặc `'\\'`
 
 ### Cách nghĩ
 
@@ -5344,6 +5869,17 @@ nums = [3, 2]
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Trong `[4, 5, 2, 7]`, vị trí 0 và 2 chứa hai số chẵn 4 và 2, vị trí 1 và 3 chứa hai số lẻ 5 và 7. Các dãy như `[2, 7, 4, 5]` cũng đúng.
+
+### Giới hạn
+
+- `2 ≤ nums.length ≤ 2·10⁴`
+- `nums.length` là số chẵn
+- Một nửa các số nguyên trong `nums` là số chẵn
+- `0 ≤ nums[i] ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tách thành hai mảng chẵn và lẻ, rồi rải xen kẽ vào mảng kết quả. Đúng, O(n) thời gian nhưng tốn O(n) bộ nhớ.
@@ -5437,6 +5973,16 @@ arr = [1, 1, 2, 2, 2, 2], target = 5
 arr = [2, 1, 3], target = 6
 → 1
 ```
+
+### Giải thích ví dụ
+
+Các bộ giá trị có tổng 8 là `(1, 2, 5)`, `(1, 3, 4)`, `(2, 2, 4)` và `(2, 3, 3)`. Mỗi giá trị xuất hiện hai lần trong mảng, nên hai bộ đầu có `2 * 2 * 2 = 8` cách chọn chỉ số mỗi bộ, hai bộ sau có 2 cách mỗi bộ. Tổng là `8 + 8 + 2 + 2 = 20`.
+
+### Giới hạn
+
+- `3 ≤ arr.length ≤ 3000`
+- `0 ≤ arr[i] ≤ 100`
+- `0 ≤ target ≤ 300`
 
 ### Cách nghĩ
 
@@ -5539,6 +6085,15 @@ name = "a", typed = "b"
 → false
 ```
 
+### Giải thích ví dụ
+
+`"aaleex"` là `"alex"` với phím `a` và phím `e` bị giữ lâu, mỗi phím ra thêm một ký tự. Ở ví dụ thứ hai, tên `"saeed"` cần ít nhất hai chữ `e` nhưng chuỗi đã gõ chỉ có một, nên trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ name.length, typed.length ≤ 1000`
+- `name` và `typed` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Cách nghĩ theo nhóm:** chia cả hai chuỗi thành các **nhóm ký tự liền nhau giống nhau** (`"aaleex"` → `a×2, l×1, e×2, x×1`). Chuỗi gõ hợp lệ khi hai dãy nhóm có cùng số nhóm, cùng ký tự từng nhóm, và mỗi nhóm của chuỗi gõ **dài không kém** nhóm tương ứng của tên. Cách này đúng và rõ ràng.
@@ -5636,6 +6191,15 @@ arr = [0, 3, 2, 1]
 → true
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, mảng tăng từ 0 lên 3 rồi giảm qua 2 và 1 nên là hình núi. Ở ví dụ đầu, `[2, 1]` chỉ có bước xuống mà không có bước lên nào, nên trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁴`
+- `0 ≤ arr[i] ≤ 10⁴`
+
 ### Cách nghĩ
 
 - Có thể đếm các cặp tăng/giảm, nhưng dễ rối khi gặp đoạn bằng nhau hay nhiều đỉnh. Cách tự nhiên hơn là **mô phỏng việc leo núi**.
@@ -5723,6 +6287,15 @@ s = "DDI"
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Với `"IDID"`, dãy cần lần lượt tăng, giảm, tăng, giảm. Dãy `[0, 4, 1, 3, 2]` có `0 < 4`, `4 > 1`, `1 < 3`, `3 > 2`, và dùng đủ các số từ 0 đến 4.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s[i]` là `'I'` hoặc `'D'`
 
 ### Cách nghĩ
 
@@ -5816,6 +6389,15 @@ tokens = [200, 100], power = 150
 tokens = [100, 200, 300, 400], power = 200
 → 2
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, tiêu 100 năng lượng để có 1 điểm, còn 100. Trả lại 1 điểm để nhận 400 từ thẻ lớn nhất, năng lượng thành 500. Sau đó tiêu 200 và 300 để được 2 điểm.
+
+### Giới hạn
+
+- `0 ≤ tokens.length ≤ 1000`
+- `0 ≤ tokens[i], power < 10⁴`
 
 ### Cách nghĩ
 
@@ -5918,6 +6500,16 @@ arr = [1]
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Từ `[3, 2, 4, 1]`, lật 3 phần tử đầu được `[4, 2, 3, 1]`, lật 4 được `[1, 3, 2, 4]`, lật 2 được `[3, 1, 2, 4]`, lật 3 được `[2, 1, 3, 4]`, lật 2 được `[1, 2, 3, 4]`, đã tăng dần.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 100`
+- `1 ≤ arr[i] ≤ arr.length`
+- Các số nguyên trong `arr` đôi một khác nhau (tức `arr` là một hoán vị của các số nguyên từ `1` đến `arr.length`)
+
 ### Cách nghĩ
 
 - **Hình dung:** một chồng bánh kếp, cái xẻng chỉ có thể xúc phần trên cùng rồi lật ngược. Ta không đổi chỗ hai phần tử tùy ý được, nên các thuật toán sắp xếp quen thuộc không áp dụng trực tiếp.
@@ -6019,6 +6611,16 @@ nums = [5]
 → [25]
 ```
 
+### Giải thích ví dụ
+
+Bình phương từng số được `[16, 1, 0, 9, 100]`. Số `-4` đứng đầu nhưng bình phương của nó lại lớn hơn 1, 0 và 9, nên sau khi sắp lại ta có `[0, 1, 9, 16, 100]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- `nums` được sắp xếp không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** bình phương từng phần tử rồi sắp xếp lại: O(n log n). Đúng, nhưng bỏ phí thông tin "đầu vào đã sắp xếp".
@@ -6110,6 +6712,19 @@ firstList = [[1, 3], [5, 9]], secondList = []
 firstList = [], secondList = [[4, 8]]
 → []
 ```
+
+### Giải thích ví dụ
+
+`[0, 2]` và `[1, 5]` giao nhau ở `[1, 2]`; `[5, 10]` chạm `[1, 5]` tại đúng điểm 5 nên được `[5, 5]`, và giao `[8, 12]` ở `[8, 10]`. Đoạn `[13, 23]` giao `[15, 24]` ở `[15, 23]`. Cuối cùng `[24, 25]` chạm hai đoạn `[15, 24]` và `[25, 26]` tại điểm 24 và điểm 25.
+
+### Giới hạn
+
+- `0 ≤ firstList.length, secondList.length ≤ 1000`
+- `firstList.length + secondList.length ≥ 1`
+- `0 ≤ start_i < end_i ≤ 10⁹`
+- `end_i < start_i+1`
+- `0 ≤ start_j < end_j ≤ 10⁹`
+- `end_j < start_j+1`
 
 ### Cách nghĩ
 
@@ -6213,6 +6828,16 @@ pattern = "FoBaT"
 → [false, true, false, false, false]
 ```
 
+### Giải thích ví dụ
+
+`"FooBar"` là `F` + `oo` + `B` + `ar`, còn `"FootBall"` và `"FrameBuffer"` cũng chỉ thêm chữ thường quanh `F` và `B`, nên cho `true`. `"FooBarTest"` thừa chữ hoa `T` và `"ForceFeedBack"` thừa một chữ hoa `F`, mà chữ hoa thì không được chèn, nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ pattern.length, queries.length ≤ 100`
+- `1 ≤ queries[i].length ≤ 100`
+- `queries[i]` và `pattern` chỉ gồm chữ cái tiếng Anh
+
 ### Cách nghĩ
 
 - **Diễn đạt lại:** "chèn ký tự vào mẫu để được từ" nghĩa là mẫu là một **dãy con** của từ ([392. Is Subsequence](#p0392)). Các ký tự của từ không dùng để khớp mẫu chính là ký tự được chèn, nên chúng **bắt buộc là chữ thường**.
@@ -6314,6 +6939,15 @@ arr = [0]
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Số 0 ở chỉ số 1 được viết hai lần, đẩy `2, 3` sang phải. Số 0 tiếp theo cũng được viết hai lần, sau đó chỉ còn đủ chỗ cho `4`. Các phần tử `5` và `0` cuối cùng bị đẩy ra khỏi mảng 8 ô nên mất đi.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁴`
+- `0 ≤ arr[i] ≤ 9`
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** mỗi khi gặp số 0, dịch cả phần đuôi sang phải một ô rồi chèn 0. Mỗi lần dịch O(n), tổng O(n²).
@@ -6414,6 +7048,17 @@ function_id = 1, z = 1
 
 - `function_id` chỉ chọn công thức ẩn; hàm nhận `customfunction` (gọi `f(x, y)`) và `z`.
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Với `z = 5`, các kết quả của ví dụ đầu khớp với công thức `x + y`: `1 + 4`, `2 + 3`, `3 + 2`, `4 + 1` đều bằng 5. Ở ví dụ thứ hai công thức ẩn là `x * y`, mà 5 chỉ viết được thành `1 * 5` hoặc `5 * 1`, nên chỉ có hai cặp.
+
+### Giới hạn
+
+- `1 ≤ function_id ≤ 9`
+- `1 ≤ z ≤ 100`
+- Đảm bảo các nghiệm của `f(x, y) = z` nằm trong khoảng `1 ≤ x, y ≤ 1000`
+- Đảm bảo `f(x, y)` nằm trong phạm vi số nguyên có dấu 32 bit nếu `1 ≤ x, y ≤ 1000`
 
 ### Cách nghĩ
 
@@ -6521,6 +7166,15 @@ s = "baabb"
 → 2
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"abb"` không đối xứng nên không thể xóa hết trong một bước. Xóa dãy con `"a"` rồi xóa `"bb"`, cả hai đều đối xứng, là xong sau 2 bước.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s[i]` là `'a'` hoặc `'b'`
+
 ### Cách nghĩ
 
 - **Cái bẫy:** đọc nhầm "dãy con" thành "chuỗi con liên tiếp" sẽ dẫn đến quy hoạch động phức tạp. Hãy đọc kỹ đề.
@@ -6613,6 +7267,16 @@ arr = [6, 7, 11, 7, 6, 8], k = 5
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Trung vị là 3. Số 5 và số 1 cùng cách 3 hai đơn vị, xa hơn 2 và 4 (cách một đơn vị), nên hai giá trị mạnh nhất là 5 và 1. Trong hai số này, 5 mạnh hơn vì lớn hơn.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁵`
+- `-10⁵ ≤ arr[i] ≤ 10⁵`
+- `1 ≤ k ≤ arr.length`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tính trung vị, rồi sắp xếp mảng theo khóa (khoảng cách tới `m` giảm dần, giá trị giảm dần) và lấy `k` phần tử đầu. Vẫn là O(n log n), hoàn toàn chấp nhận được, nhưng cần viết bộ so sánh hai tiêu chí.
@@ -6704,6 +7368,16 @@ nums = [3, 3, 6, 8], target = 10
 nums = [2, 3, 3, 4, 6, 7], target = 12
 → 61
 ```
+
+### Giải thích ví dụ
+
+Bốn dãy con thỏa mãn là `[3]`, `[3, 5]`, `[3, 6]` và `[3, 5, 6]`, với tổng nhỏ nhất cộng lớn nhất lần lượt là 6, 8, 9, 9. Thêm 7 vào cùng 3 thì tổng là 10, còn dãy không có 3 thì tổng ít nhất cũng là `5 + 5 = 10`, đều vượt 9.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁶`
+- `1 ≤ target ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -6802,6 +7476,16 @@ nums1 = [1, 2, 3, 4, 5], nums2 = [6, 7, 8, 9, 10]
 → 40
 ```
 
+### Giải thích ví dụ
+
+Bắt đầu ở `nums1` với 2 và 4, chuyển sang `nums2` tại số 4 để lấy 6 và 8, rồi quay lại `nums1` tại số 8 để lấy 10. Tổng là `2 + 4 + 6 + 8 + 10 = 30`.
+
+### Giới hạn
+
+- `1 ≤ nums1.length, nums2.length ≤ 10⁵`
+- `1 ≤ nums1[i], nums2[i] ≤ 10⁷`
+- `nums1` và `nums2` tăng nghiêm ngặt
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chọn chuyển hoặc không tại mỗi giá trị chung, có thể tới 2^m đường đi.
@@ -6899,6 +7583,15 @@ arr = [1, 2, 3]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Bỏ đoạn `[10, 4, 2]` dài 3, phần còn lại là `[1, 2, 3, 3, 5]` không giảm. Bỏ ít hơn không được: 10, 4, 2 giảm liên tiếp nên phải bỏ ít nhất hai số trong đó, mà bỏ `[10, 4]` thì còn 3 đứng trước 2, bỏ `[4, 2]` thì còn 10 đứng trước 3.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 10⁵`
+- `0 ≤ arr[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi đoạn `[i, j]` để xóa rồi kiểm tra phần còn lại: O(n³), hoặc O(n²) nếu khéo. Quá chậm với n = 1e5.
@@ -6992,6 +7685,16 @@ s = "34521", t = "23415"
 s = "12345", t = "12435"
 → false
 ```
+
+### Giải thích ví dụ
+
+Từ `"84532"`, sắp xếp đoạn `"53"` ở giữa thành `"35"` để được `"84352"`. Tiếp đó sắp xếp ba ký tự đầu `"843"` thành `"348"`, ta có `"34852"`, đúng bằng `t`.
+
+### Giới hạn
+
+- `s.length = t.length`
+- `1 ≤ s.length ≤ 10⁵`
+- `s` và `t` chỉ gồm các chữ số
 
 ### Cách nghĩ
 
@@ -7096,6 +7799,16 @@ a = "ulacfd", b = "jizalu"
 → true
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, cắt cả hai chuỗi tại vị trí 3: `a = "ula" + "cfd"`, `b = "jiz" + "alu"`. Ghép phần đầu của `a` với phần cuối của `b` được `"ulaalu"`, đọc xuôi hay ngược đều như nhau, nên đáp án là `true`.
+
+### Giới hạn
+
+- `1 ≤ a.length, b.length ≤ 10⁵`
+- `a.length = b.length`
+- `a` và `b` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí cắt (n + 1 vị trí), mỗi lần ghép chuỗi rồi kiểm tra đối xứng: O(n²). Với n tới 10⁵ thì quá chậm.
@@ -7189,6 +7902,15 @@ s = "cabaabac"
 s = "aabccabba"
 → 3
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, xóa chữ `c` ở hai đầu còn `"abaaba"`, xóa `a` ở hai đầu còn `"baab"`, xóa `b` còn `"aa"`, xóa nốt hai chữ `a` thì chuỗi rỗng, độ dài 0. Ở ví dụ đầu, hai đầu là `c` và `a` khác nhau nên không xóa được gì.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm các ký tự `'a'`, `'b'` và `'c'`
 
 ### Cách nghĩ
 
@@ -7287,6 +8009,18 @@ groups = [[10, -2], [1, 2, 3, 4]], nums = [1, 2, 3, 4, 10, -2]
 groups = [[1, 2, 3], [3, 4]], nums = [7, 7, 1, 2, 3, 4, 7, 7]
 → false
 ```
+
+### Giải thích ví dụ
+
+Nhóm `[1, -1, -1]` khớp với `nums` từ chỉ số 3 đến 5, nhóm `[3, -2, 0]` khớp từ chỉ số 6 đến 8. Hai đoạn đúng thứ tự và không chồng lên nhau nên kết quả là `true`.
+
+### Giới hạn
+
+- `groups.length = n`
+- `1 ≤ n ≤ 10³`
+- `1 ≤ groups[i].length, sum(groups[i].length) ≤ 10³`
+- `1 ≤ nums.length ≤ 10³`
+- `-10⁷ ≤ groups[i][j], nums[k] ≤ 10⁷`
 
 ### Cách nghĩ
 
@@ -7387,6 +8121,16 @@ nums = [5, 5, 4, 5, 4, 1, 1, 1], k = 0
 nums = [7], k = 0
 → 7
 ```
+
+### Giải thích ví dụ
+
+Đoạn `[4, 3, 7, 4, 5]` từ chỉ số 1 đến 5 chứa chỉ số 3, có giá trị nhỏ nhất 3 và dài 5, điểm là `3 * 5 = 15`. Lấy thêm số 1 ở đầu thì điểm tụt còn `1 * 6 = 6`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 2·10⁴`
+- `0 ≤ k < nums.length`
 
 ### Cách nghĩ
 
@@ -7489,6 +8233,16 @@ sentence1 = "of", sentence2 = "A lot of words"
 sentence1 = "Eating right now", sentence2 = "Eating"
 → true
 ```
+
+### Giải thích ví dụ
+
+Chèn khối từ liên tiếp `"name is"` vào giữa `"My"` và `"Haley"` của câu thứ hai thì được `"My name is Haley"`, đúng bằng câu thứ nhất. Vì vậy hai câu tương tự.
+
+### Giới hạn
+
+- `1 ≤ sentence1.length, sentence2.length ≤ 100`
+- `sentence1` và `sentence2` gồm chữ cái tiếng Anh viết thường, viết hoa và dấu cách
+- Các từ trong `sentence1` và `sentence2` cách nhau đúng một dấu cách
 
 ### Cách nghĩ
 
@@ -7593,6 +8347,16 @@ nums1 = [30, 29, 19, 5], nums2 = [25, 25, 25, 25, 25]
 → 2
 ```
 
+### Giải thích ví dụ
+
+Cặp `(2, 4)` hợp lệ vì `nums1[2] = 5` không lớn hơn `nums2[4] = 5`, khoảng cách `4 - 2 = 2`. Muốn xa hơn phải bắt đầu từ `i = 0` hoặc `i = 1`, nhưng 55 chỉ ghép được với 100 ở `j = 0`, còn 30 lớn hơn mọi phần tử từ `j = 1` trở đi.
+
+### Giới hạn
+
+- `1 ≤ nums1.length, nums2.length ≤ 10⁵`
+- `1 ≤ nums1[i], nums2[j] ≤ 10⁵`
+- Cả `nums1` và `nums2` đều được sắp xếp không tăng
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp `(i, j)`: O(n · m), quá chậm với 10^5 phần tử mỗi mảng.
@@ -7689,6 +8453,17 @@ nums = [3, 5, 4, 2, 4, 6]
 nums = [1, 1]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Ghép `(5, 2)` và `(3, 3)` thì hai tổng là 7 và 6, tổng lớn nhất là 7. Số 5 phải đi với một số nào đó, mà số nhỏ nhất còn lại là 2, nên không cách ghép nào cho kết quả dưới 7.
+
+### Giới hạn
+
+- `n = nums.length`
+- `2 ≤ n ≤ 10⁵`
+- `n` là số chẵn
+- `1 ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -7787,6 +8562,15 @@ s = "bbcbaba"
 → 4
 ```
 
+### Giải thích ví dụ
+
+Từ `"aabca"` lấy được ba chuỗi đối xứng dài 3: `"aaa"` (cả ba chữ `a`), `"aba"` và `"aca"`. Chuỗi `"aba"` có thể lấy bằng chữ `a` thứ nhất hoặc thứ hai nhưng chỉ đếm một lần, nên kết quả là 3.
+
+### Giới hạn
+
+- `3 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chọn mọi bộ ba chỉ số `i < j < k`, kiểm tra `s[i] = s[k]`, đưa vào tập. O(n³) với `n` tới 10^5: không thể.
@@ -7880,6 +8664,16 @@ nums = [101]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Số lớn nhất là `10` ở chỉ số 1, số nhỏ nhất là `1` ở chỉ số 5. Xoá `2, 10` ở đầu mất 2 lần, xoá `6, 8, 1` ở cuối mất 3 lần, tổng cộng 5. Nếu chỉ xoá từ một phía thì cần 6 lần (từ đầu) hoặc 7 lần (từ cuối), đều tệ hơn.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁵ ≤ nums[i] ≤ 10⁵`
+- Các số nguyên trong `nums` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng mọi cách xoá (bao nhiêu từ đầu, bao nhiêu từ cuối): O(n²) cách, hoặc tìm kiếm trạng thái. Không cần thiết.
@@ -7971,6 +8765,17 @@ plants = [2, 2, 3, 3], capacityA = 3, capacityB = 4
 plants = [5], capacityA = 10, capacityB = 8
 → 0
 ```
+
+### Giải thích ví dụ
+
+Alice tưới hai cây đầu, dùng `2 + 2 = 4` trong 5 đơn vị nước nên không phải đổ thêm. Bob tưới cây cuối hết 3, chỉ còn 2, không đủ cho cây kế bên cần 3 nên phải đổ đầy một lần. Tổng số lần đổ là 1.
+
+### Giới hạn
+
+- `n = plants.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ plants[i] ≤ 10⁶`
+- `max(plants[i]) ≤ capacityA, capacityB ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -8070,6 +8875,17 @@ nums = [-3, -2, -1, 1, 2, 3]
 → [1, -3, 2, -2, 3, -1]
 ```
 
+### Giải thích ví dụ
+
+Các số dương theo thứ tự gốc là `3, 1, 2`, các số âm là `-2, -5, -4`. Đặt xen kẽ, bắt đầu bằng số dương: `3, -2, 1, -5, 2, -4`.
+
+### Giới hạn
+
+- `2 ≤ nums.length ≤ 2·10⁵`
+- `nums.length` là số chẵn
+- `1 ≤ |nums[i]| ≤ 10⁵`
+- `nums` có số lượng số nguyên dương và số nguyên âm bằng nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tách ra hai mảng dương và âm, rồi trộn xen kẽ. Đúng và đã là O(n), nhưng dùng thêm hai mảng phụ.
@@ -8162,6 +8978,16 @@ s = "letelt"
 s = "a"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đổi hai ký tự ở giữa của `aabb` được `abab`, rồi đổi hai ký tự cuối được `abba`, là palindrome sau 2 bước. Một bước thì chưa đủ, vì từ `aabb` chỉ có thể sang `abab` hoặc giữ nguyên.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 2000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `s` có thể biến thành chuỗi đối xứng (palindrome) sau một số bước hữu hạn
 
 ### Cách nghĩ
 
@@ -8264,6 +9090,16 @@ start = "_R", target = "R_"
 → false
 ```
 
+### Giải thích ví dụ
+
+Quân `L` ở chỉ số 1 trượt sang trái một ô về chỉ số 0. Quân `R` cuối trượt từ 7 sang 8, rồi quân `R` còn lại trượt từ 4 sang 7. Kết quả là `L______RR`, đúng bằng `target`.
+
+### Giới hạn
+
+- `n = start.length = target.length`
+- `1 ≤ n ≤ 10⁵`
+- `start` và `target` chỉ gồm các ký tự `'L'`, `'R'` và `'_'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng nước đi, hoặc tìm kiếm trên không gian trạng thái. Số trạng thái bùng nổ theo độ dài chuỗi, hoàn toàn không khả thi.
@@ -8363,6 +9199,15 @@ forts = [0]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Từ pháo đài ở chỉ số 8 đi sang trái tới ô trống ở chỉ số 3, băng qua bốn pháo đài địch ở chỉ số 4 đến 7, chiếm được 4. Từ pháo đài ở chỉ số 0 đi sang phải tới cùng ô trống đó chỉ chiếm được 2.
+
+### Giới hạn
+
+- `1 ≤ forts.length ≤ 1000`
+- `-1 ≤ forts[i] ≤ 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi ô `1`, đi sang trái và sang phải qua các số `0` xem có gặp `-1` không: O(n²) trong trường hợp xấu.
@@ -8458,6 +9303,16 @@ nums1 = [1, 2], nums2 = [3, 4]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Số 1 chỉ có trong `nums1`. Số 2 có mặt ở cả hai mảng và là giá trị chung duy nhất, nên đáp án là 2.
+
+### Giới hạn
+
+- `1 ≤ nums1.length, nums2.length ≤ 10⁵`
+- `1 ≤ nums1[i], nums2[j] ≤ 10⁹`
+- `nums1` và `nums2` đều được sắp xếp không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi phần tử của mảng 1, quét cả mảng 2: O(n·m).
@@ -8541,6 +9396,15 @@ nums = [5, 14, 13, 8, 12]
 nums = [5]
 → 5
 ```
+
+### Giải thích ví dụ
+
+Ghép 7 với 4 được 74, ghép 52 với 2 được 522. Tổng là `74 + 522 = 596`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1000`
+- `1 ≤ nums[i] ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -8630,6 +9494,15 @@ s = "cde", t = "xyz"
 s = "abc", t = "abc"
 → 0
 ```
+
+### Giải thích ví dụ
+
+`s` không có chữ `z` nên buộc phải xóa `z` khỏi `t`. Phần còn lại `"baa"` là dãy con của `"abacaba"`, nên chỉ xóa đúng một vị trí và điểm là 1.
+
+### Giới hạn
+
+- `1 ≤ s.length, t.length ≤ 10⁵`
+- `s` và `t` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -8728,6 +9601,15 @@ nums = [7]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Với `perm = [2, 5, 1, 3, 3, 1, 1]`, các vị trí 0, 1, 3, 4 thỏa mãn: `2 > 1`, `5 > 3`, `3 > 2`, `3 > 1`. Không thể hơn 4 vì số `1` không lớn hơn được phần tử nào, mà mảng chỉ có bốn số khác `1` là `2, 3, 3, 5`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi hoán vị, O(n!) – vô vọng.
@@ -8819,6 +9701,15 @@ s = "seven"
 → "neven"
 ```
 
+### Giải thích ví dụ
+
+Hai đầu cùng là `e`, chỉ có `g` và `f` ở hai vị trí đối xứng là khác nhau, nên cần 1 phép thay. Đổi `g` thành `f` cho `"efcfe"`, đổi `f` thành `g` cho `"egcge"`; kết quả đầu nhỏ hơn theo thứ tự từ điển.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách thay ký tự rồi lọc ra palindrome: số khả năng bùng nổ.
@@ -8907,9 +9798,18 @@ nums = [-1, 1, 2, 3, 1], target = 2
 nums = [-6, 2, 5, -2, -7, -1, 3], target = -2
 → 10
 
-nums = [5], target = 100
+nums = [1, 1], target = 2
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ba cặp chỉ số `(0, 1)`, `(0, 2)`, `(0, 4)` có tổng `0, 1, 0`, đều nhỏ hơn 2. Cặp `(0, 3)` có tổng `-1 + 3 = 2`, bằng `target` nên không tính; các cặp không chứa `-1` có tổng ít nhất là 2.
+
+### Giới hạn
+
+- `1 ≤ nums.length = n ≤ 50`
+- `-50 ≤ nums[i], target ≤ 50`
 
 ### Cách nghĩ
 
@@ -9010,6 +9910,16 @@ str1 = "ab", str2 = "d"
 → false
 ```
 
+### Giải thích ví dụ
+
+Chỉ tăng chữ `c` thành `d`, `"abc"` trở thành `"abd"`, và `"ad"` là dãy con của nó. Ở ví dụ thứ hai, tăng cả hai chữ: `z` quay vòng thành `a`, `c` thành `d`, được đúng `"ad"`.
+
+### Giới hạn
+
+- `1 ≤ str1.length ≤ 10⁵`
+- `1 ≤ str2.length ≤ 10⁵`
+- `str1` và `str2` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập vị trí để tăng, 2^n khả năng: không thể.
@@ -9107,6 +10017,16 @@ nums = [1000000000, 1000000000]
 → 2
 ```
 
+### Giải thích ví dụ
+
+Xóa cặp `1, 2` rồi xóa cặp `3, 4`, mỗi cặp gồm hai số khác nhau, nên mảng rỗng hoàn toàn. Ở ví dụ thứ ba, hai số bằng nhau nên không xóa được và còn nguyên 2 phần tử.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
+- `nums` được sắp xếp không giảm
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng việc xóa, chọn cặp nào trước? Thử mọi cách là bùng nổ tổ hợp; tham lam mù quáng (xóa hai phần tử đầu khác nhau) dễ sai.
@@ -9202,6 +10122,17 @@ nums = [1, 2, 3], indexDifference = 2, valueDifference = 4
 ```
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Chỉ số 0 và 3 cách nhau 3 vị trí, ít nhất là 2, và `|5 - 1| = 4`, đúng bằng mức yêu cầu. Cặp `(0, 1)` cũng chênh 4 nhưng chỉ cách nhau 1 vị trí nên không được.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 100`
+- `0 ≤ nums[i] ≤ 50`
+- `0 ≤ indexDifference ≤ 100`
+- `0 ≤ valueDifference ≤ 50`
 
 ### Cách nghĩ
 
@@ -9304,6 +10235,17 @@ nums = [1, 2, 3], indexDifference = 2, valueDifference = 4
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, hai chỉ số cách nhau ít nhất 2 chỉ có thể là 0 và 2, với giá trị chênh `|1 - 3| = 2`, nhỏ hơn 4, nên trả về `[-1, -1]`. Ở ví dụ đầu, chỉ số 0 và 3 cách nhau 3 vị trí và chênh `|5 - 1| = 4`, nên hợp lệ.
+
+### Giới hạn
+
+- `1 ≤ n = nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁹`
+- `0 ≤ indexDifference ≤ 10⁵`
+- `0 ≤ valueDifference ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp như phần I, O(n²) ≈ 10¹⁰ phép: quá chậm. Phải làm trong một lượt.
@@ -9400,6 +10342,15 @@ s = "0111"
 → 0
 ```
 
+### Giải thích ví dụ
+
+Đổi chỗ hai bi đầu tiên của `"101"` được `"011"`: bi trắng nằm bên trái, hai bi đen nằm bên phải. Một bước là đủ, và ban đầu hàng chưa đúng nên không thể là 0.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 10⁵`
+- `s[i]` là `'0'` hoặc `'1'`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng như sắp xếp nổi bọt, đổi chỗ mỗi khi thấy `10`. Đúng nhưng O(n²) bước với chuỗi dài tới 10⁵.
@@ -9492,6 +10443,15 @@ nums = [8, 7, 6, 6]
 → 3
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `6` đứng trước `5` nên hai số này không thể cùng ở lại, đoạn bị xóa phải chứa ít nhất một trong hai. Các đoạn xóa hợp lệ là `[6]`, `[5]`, `[6, 5]`, `[5, 7]`, `[6, 5, 7]`, `[5, 7, 8]` và cả mảng, tổng cộng 7. Ở ví dụ đầu mảng đã tăng nghiêm ngặt nên cả 10 mảng con đều xóa được.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 50`
+- `1 ≤ nums[i] ≤ 50`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mảng ở bài này rất nhỏ, nên thử mọi cặp `(l, r)`, xóa rồi kiểm tra phần còn lại: O(n³), vẫn qua. Đây là lời giải hợp lý cho phiên bản dễ, nhưng hãy dùng bài này để luyện cách nghĩ cho phiên bản khó ([2972. Count the Number of Incremovable Subarrays II](#p2972)).
@@ -9583,6 +10543,15 @@ nums = [6, 5, 7, 8]
 nums = [8, 7, 6, 6]
 → 3
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, `[8, 7, 6, 6]` không có hai phần tử nào tăng dần, nên phần còn lại chỉ được có tối đa một phần tử. Do đó chỉ có 3 cách: xóa `[8, 7, 6]` để lại số 6 cuối, xóa `[7, 6, 6]` để lại số 8, hoặc xóa cả mảng.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -9679,6 +10648,17 @@ nums1 = [3, 5, 5, 3], nums2 = [7, 7]
 nums1 = [1, 2, 3], nums2 = [5]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Bỏ 4 và 8, còn `[20, 16, 12]`. Cộng `-2` vào mỗi số được `[18, 14, 10]`, đúng là các số của `nums2`. Không thể có `x` nhỏ hơn: bỏ hai số thì số nhỏ nhất còn lại cao nhất là 12, mà nó phải thành 10.
+
+### Giới hạn
+
+- `3 ≤ nums1.length ≤ 200`
+- `nums2.length = nums1.length - 2`
+- `0 ≤ nums1[i], nums2[i] ≤ 1000`
+- Dữ liệu bảo đảm có ít nhất một `x` để từ `nums1` nhận được `nums2`
 
 ### Cách nghĩ
 
@@ -9777,6 +10757,15 @@ power = [7, 1, 6, 6]
 power = [5]
 → 5
 ```
+
+### Giải thích ví dụ
+
+Dùng hai phép mức 1 và phép mức 4: `1 + 1 + 4 = 6`. Mức 4 cách mức 1 là 3 nên không bị cấm. Phép mức 3 thì xung đột với cả mức 1 lẫn mức 4, nên phải bỏ.
+
+### Giới hạn
+
+- `1 ≤ power.length ≤ 10⁵`
+- `1 ≤ power[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -9877,6 +10866,17 @@ grid = [[1], [0]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Để mọi hàng đối xứng, cần sửa hàng `[1, 0, 0]` và hàng `[0, 0, 1]`, mỗi hàng lật một ô. Làm theo cột cũng phải sửa cột đầu và cột cuối, tốn 2 lần. Kết quả là 2.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m * n ≤ 2·10⁵`
+- `0 ≤ grid[i][j] ≤ 1`
+
 ### Cách nghĩ
 
 - Chữ "hoặc" là gợi ý quan trọng: hai mục tiêu **độc lập**, nên tính chi phí của từng mục tiêu rồi lấy cái nhỏ hơn.
@@ -9969,6 +10969,17 @@ grid = [[0, 1], [0, 1], [0, 0]]
 grid = [[1], [1]]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Lật ba ô 1 trên đường chéo thành 0, cả lưới toàn 0 nên mọi hàng, mọi cột đều đối xứng và số ô 1 là 0, chia hết cho 4. Bốn góc phải giống nhau nên cần ít nhất 2 lần lật, còn ô giữa bằng 1 làm tổng lẻ nên cũng phải lật. Vì vậy ít nhất là 3.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m * n ≤ 2·10⁵`
+- `0 ≤ grid[i][j] ≤ 1`
 
 ### Cách nghĩ
 
@@ -10069,6 +11080,15 @@ word1 = "bacdc", word2 = "abc"
 word1 = "aaaaaa", word2 = "aaabc"
 → []
 ```
+
+### Giải thích ví dụ
+
+Các chỉ số `[0, 1, 2]` cho chuỗi `"vbc"`, chỉ khác `"abc"` ở ký tự đầu nên được chấp nhận, và đây là dãy chỉ số nhỏ nhất có thể có. Ở ví dụ thứ hai, `[1, 2, 4]` cho `"acc"`, khác `"abc"` ở ký tự giữa.
+
+### Giới hạn
+
+- `1 ≤ word2.length < word1.length ≤ 3·10⁵`
+- `word1` và `word2` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -10174,6 +11194,20 @@ source = "dda", pattern = "dda", targetIndices = [0, 1, 2]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Xóa chỉ số 1 thì còn `"abaa"`, vẫn chứa dãy con `"aba"`. Nếu xóa thêm chỉ số 2 thì mất hết chữ `b`, còn nếu xóa chỉ số 0 thì không còn chữ `a` nào đứng trước `b`. Vậy chỉ xóa được 1 ký tự.
+
+### Giới hạn
+
+- `1 ≤ n = source.length ≤ 3·10³`
+- `1 ≤ pattern.length ≤ n`
+- `1 ≤ targetIndices.length ≤ n`
+- `targetIndices` được sắp xếp tăng dần
+- Dữ liệu vào được sinh sao cho `targetIndices` gồm các phần tử đôi một khác nhau trong khoảng `[0, n - 1]`
+- `source` và `pattern` chỉ gồm chữ cái tiếng Anh viết thường
+- Dữ liệu vào được sinh sao cho `pattern` là một dãy con của `source`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập con các vị trí xóa: 2^n, không thể. Hoặc tìm kiếm nhị phân số lần xóa như bài cũ [1898. Maximum Number of Removable Characters](08-tim-kiem-nhi-phan.md#p1898), nhưng ở đây ta được **chọn** vị trí nào để xóa chứ không phải xóa theo thứ tự cho sẵn.
@@ -10268,6 +11302,16 @@ word = "gggg", numFriends = 4
 word = "abc", numFriends = 1
 → "abc"
 ```
+
+### Giải thích ví dụ
+
+Có ba cách cắt `"dbca"` thành 2 mảnh: `"d"` và `"bca"`, `"db"` và `"ca"`, `"dbc"` và `"a"`. Trong hộp, các mảnh bắt đầu bằng `d` là `"d"`, `"db"`, `"dbc"`, và `"dbc"` lớn nhất vì hai mảnh kia là tiền tố của nó.
+
+### Giới hạn
+
+- `1 ≤ word.length ≤ 5·10³`
+- `word` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ numFriends ≤ word.length`
 
 ### Cách nghĩ
 
@@ -10366,6 +11410,17 @@ s = "baccbaadbc", p = "cc*baa*adb"
 s = "a", p = "**"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Chuỗi con `"baecebce"` khớp mẫu theo cách `ba` + `e` + `c` + `eb` + `ce`, trong đó hai dấu `*` nhận `"e"` và `"eb"`, độ dài 8. Nếu bắt đầu từ chữ `ba` xuất hiện sớm hơn thì được `"baacbaece"` dài 9, không tốt bằng.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `2 ≤ p.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `p` chỉ gồm chữ cái tiếng Anh viết thường và đúng hai dấu `'*'`
 
 ### Cách nghĩ
 
@@ -10467,6 +11522,16 @@ nums = [1, 3, -5, 5, 6, -4], m = 3
 nums = [2, -1, 2, -6, 5, 2, -5, 7], m = 2
 → 35
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, dãy con `[-5, 5, -4]` dài 3, có tích phần tử đầu và cuối là `(-5) · (-4) = 20`. Cặp có tích lớn hơn là `5 · 6 = 30`, nhưng hai số này kề nhau nên không có phần tử nào chen giữa để đủ 3 phần tử.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁵ ≤ nums[i] ≤ 10⁵`
+- `1 ≤ m ≤ nums.length`
 
 ### Cách nghĩ
 
@@ -10572,6 +11637,17 @@ waterDuration = [1]
 → 3
 ```
 
+### Giải thích ví dụ
+
+Chơi trò trên cạn thứ nhất từ lúc `2`, xong lúc `2 + 4 = 6`. Trò dưới nước mở cửa đúng lúc `6`, kéo dài 3, nên xong lúc `9`. Trò dưới nước không thể xong trước lúc 9, nên không có cách nào sớm hơn.
+
+### Giới hạn
+
+- `1 ≤ n, m ≤ 100`
+- `landStartTime.length = landDuration.length = n`
+- `waterStartTime.length = waterDuration.length = m`
+- `1 ≤ landStartTime[i], landDuration[i], waterStartTime[j], waterDuration[j] ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** Với dữ liệu nhỏ, thử mọi cặp (trò chơi cạn, trò chơi nước) theo hai thứ tự là đủ, O(n·m). Nhưng có một cách gọn hơn và cũng là cách cần cho phiên bản lớn.
@@ -10675,6 +11751,17 @@ waterDuration = [1]
 → 3
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, chơi dưới nước trước: từ lúc `1` đến lúc `11`, rồi chơi trên cạn từ `11` đến `14`. Nếu chơi trên cạn trước thì xong lúc `8`, sau đó trò dưới nước kéo dài tới lúc `18`. Vì vậy sớm nhất là `14`.
+
+### Giới hạn
+
+- `1 ≤ n, m ≤ 5·10⁴`
+- `landStartTime.length = landDuration.length = n`
+- `waterStartTime.length = waterDuration.length = m`
+- `1 ≤ landStartTime[i], landDuration[i], waterStartTime[j], waterDuration[j] ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** Thử mọi cặp (trò chơi cạn, trò chơi nước) theo hai thứ tự tốn O(n·m), cỡ 2,5·10^9 khi mỗi loại có 5·10^4 trò. Quá chậm.
@@ -10769,6 +11856,16 @@ value = [4, 1, 5, 2], limit = [3, 3, 2, 3]
 → 12
 ```
 
+### Giải thích ví dụ
+
+Bật phần tử giá trị `5` (giới hạn 1): số đang bật đạt 1 nên chính nó bị loại, số đang bật trở về 0. Sau đó bật phần tử giá trị `3` (giới hạn 2), rồi phần tử giá trị `8` (giới hạn 3). Cả ba đều được cộng: `5 + 3 + 8 = 16`.
+
+### Giới hạn
+
+- `1 ≤ n = value.length = limit.length ≤ 10⁵`
+- `1 ≤ value[i] ≤ 10⁵`
+- `1 ≤ limit[i] ≤ n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi thứ tự bật, O(n!). Vô vọng.
@@ -10860,6 +11957,15 @@ nums = [-3, 2, -1, 4]
 nums = [1, 10, 100, 1000]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Cặp `(1, 2)` có `|a - b| = 1` và `|a + b| = 3`: `1 ≤ 1` và `3 ≥ 2` nên thỏa. Cặp `(2, 3)` có hai giá trị `1` và `5`: `1 ≤ 2` và `5 ≥ 3` cũng thỏa. Cặp `(1, 3)` cho `2` và `4` nhưng `2 > 1` nên loại, các cặp chứa `0` cũng bị loại, còn lại `2` cặp.
+
+### Giới hạn
+
+- `2 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -10954,6 +12060,15 @@ s = "abba"
 s = "zxy"
 → "xzy"
 ```
+
+### Giải thích ví dụ
+
+Đảo 3 ký tự đầu: `"dca"` thành `"acd"`, giữ nguyên `b` ở cuối, được `"acdb"`. Đây là cách duy nhất đưa chữ `a` lên đầu chuỗi, nên không có kết quả nào nhỏ hơn.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 1000`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -11054,6 +12169,15 @@ n = 1, target = 1
 → [1]
 ```
 
+### Giải thích ví dụ
+
+Tổng `-3 + 1 + 2 = 0` đạt đúng `target`. Số nhỏ nhất có thể đứng đầu là `-3`, và khi đó hai số còn lại buộc phải là 1 và 2 cùng mang dấu dương; xếp tăng dần được `[-3, 1, 2]`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `-10¹⁰ ≤ target ≤ 10¹⁰`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách đặt dấu là 2^n trường hợp, rồi với mỗi cách còn phải xét thứ tự sắp xếp. Hoàn toàn không khả thi khi `n` lên tới hàng chục nghìn.
@@ -11153,6 +12277,17 @@ s = "banana healthy"
 → "banana healthy"
 ```
 
+### Giải thích ví dụ
+
+Từ đầu `"cat"` có 1 nguyên âm. Từ `"and"` cũng có 1 nguyên âm nên bị đảo thành `"dna"`, còn `"mice"` có 2 nguyên âm (`i`, `e`) nên giữ nguyên.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và dấu cách
+- Các từ trong `s` cách nhau bằng đúng một dấu cách
+- `s` không có dấu cách ở đầu hoặc cuối
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng** thuần túy: làm đúng những gì mô tả, không có mẹo thuật toán.
@@ -11242,6 +12377,16 @@ s = "hey", k = 1
 → "hey"
 ```
 
+### Giải thích ví dụ
+
+Hai ký tự đầu `"ab"` đảo ngược thành `"ba"`, phần sau `"cd"` giữ nguyên, ghép lại được `"bacd"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ k ≤ s.length`
+
 ### Cách nghĩ
 
 - Có thể cắt chuỗi, đảo đoạn đầu rồi nối lại, nhưng đây là cơ hội tốt để luyện mẫu **hai con trỏ đảo đoạn tại chỗ**: một con trỏ ở đầu đoạn, một ở cuối đoạn (`k - 1`), đổi chỗ rồi tiến vào giữa cho tới khi gặp nhau.
@@ -11327,6 +12472,16 @@ costs = [3, 5, 7, 4], capacity = [2, 4, 3, 6], budget = 7
 costs = [2, 2, 2], capacity = [3, 5, 4], budget = 5
 → 9
 ```
+
+### Giải thích ví dụ
+
+Mua máy 0 (giá 4, công suất 1) và máy 3 (giá 3, công suất 7): tổng giá 7 nhỏ hơn 8, tổng công suất 8. Cặp máy 2 và máy 3 có công suất 9 nhưng tổng giá đúng bằng 8, không nhỏ hơn hẳn ngân sách nên không được.
+
+### Giới hạn
+
+- `1 ≤ n = costs.length = capacity.length ≤ 10⁵`
+- `1 ≤ costs[i], capacity[i] ≤ 10⁵`
+- `1 ≤ budget ≤ 2·10⁵`
 
 ### Cách nghĩ
 
@@ -11423,6 +12578,15 @@ s = "!@#$%^&*()"
 → ")(*&^%$#@!"
 ```
 
+### Giải thích ví dụ
+
+Các chữ cái theo thứ tự là `e, b, c, d, a, f`, đảo lại thành `f, a, d, c, b, e`. Các ký tự đặc biệt là `), #, @, (`, đảo lại thành `(, @, #, )`. Điền mỗi loại vào đúng các vị trí cũ của loại đó, được `"(fad@cb#e)"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường và các ký tự đặc biệt trong `"!@#$%^&*()"`
+
 ### Cách nghĩ
 
 - **Đọc kỹ "theo thứ tự":** hai lần đảo nghe như phải làm tuần tự, nhưng chúng tác động lên **hai tập vị trí rời nhau**. Lần đảo thứ nhất không di chuyển ký tự đặc biệt nào, nên lần đảo thứ hai thấy đúng các ký tự đặc biệt ban đầu. Vậy có thể làm cả hai cùng lúc.
@@ -11514,6 +12678,15 @@ s = "abcdab"
 → -1
 ```
 
+### Giải thích ví dụ
+
+Với `i = 0`, hai ký tự là `a` và `d`, khác nhau. Với `i = 1`, ký tự ở vị trí 1 và vị trí 5 đều là `b`, nên đáp án là 1.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt mọi `i` từ 0 đến `n - 1` và so sánh: O(n), đã đủ tốt.
@@ -11599,6 +12772,15 @@ nums = [5, 6, 7, 8]
 nums = [4, 4]
 → 1
 ```
+
+### Giải thích ví dụ
+
+Chỉ số 0: số 1 tăng lên 2 để thành số nguyên tố, tốn 1. Chỉ số 1: số 2 là số nguyên tố, 3 cũng vậy, nên phải tăng lên 4, tốn 2. Chỉ số 2 đã là 3 (nguyên tố) và chỉ số 3 đã là 4 (không nguyên tố). Tổng là 3.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `1 ≤ nums[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -11697,6 +12879,15 @@ nums = [1, 2, 0]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Mảng có hai số 0 nên hai ô cuối phải chứa chúng, nhưng hiện hai ô đó đang là `3` và `12`. Mỗi lần đổi chỗ chỉ đưa được một số 0 về cuối: đổi ô 0 với ô 3, rồi ô 2 với ô 4, được `[3, 1, 12, 0, 0]` sau 2 bước.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 100`
+- `0 ≤ nums[i] ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng như bài "dồn số 0 về cuối" bằng hai con trỏ và đếm mỗi lần hoán đổi. Cách này dễ đếm thừa: thuật toán hai con trỏ kinh điển giữ thứ tự các số khác 0 nên đổi chỗ nhiều hơn mức cần.
@@ -11790,6 +12981,17 @@ nums = [7], k = 1
 → [7]
 ```
 
+### Giải thích ví dụ
+
+Số `1` xuất hiện ba lần nên phải bỏ bớt một, chỉ giữ hai. Số `2` xuất hiện hai lần và số `3` một lần, đều không vượt quá `k = 2` nên giữ nguyên, được `[1, 1, 2, 2, 3]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 100`
+- `1 ≤ nums[i] ≤ 100`
+- `nums` được sắp xếp không giảm
+- `1 ≤ k ≤ nums.length`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dùng bảng băm đếm số lần đã giữ của từng giá trị, rồi lọc. Đúng, nhưng tốn bộ nhớ O(n) và bỏ phí thông tin "mảng đã sắp xếp".
@@ -11882,6 +13084,15 @@ s = "plane", t = "apple"
 s = "a", t = "b"
 → true
 ```
+
+### Giải thích ví dụ
+
+Trong `chat` đã có sẵn `c`, `a`, `t` theo đúng thứ tự (chỉ số 0, 2, 3), nên không cần đổi gì. Ở ví dụ thứ hai, `plane` và `apple` cùng dài 5 nên `s` phải trùng hẳn `t`, nhưng hai chuỗi khác nhau ở nhiều hơn một vị trí nên trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length, t.length ≤ 10⁵`
+- `s` và `t` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -11985,6 +13196,17 @@ s = "axe", x = "o", y = "x"
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Chữ `c` phải đứng trước mọi chữ `a`. Trong `cbaa`, chữ `c` ở ngay đầu còn hai chữ `a` ở cuối nên hợp lệ; chữ `b` không bị ràng buộc, đặt ở đâu cũng được.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- `x` và `y` là các chữ cái tiếng Anh viết thường
+- `x ≠ y`
+
 ### Cách nghĩ
 
 - Không cần thử hoán vị nào cả: điều kiện chỉ ràng buộc vị trí tương đối giữa hai loại chữ cái.
@@ -12065,6 +13287,18 @@ s = "1100", strs = ["0011", "11?1", "1?1?"]
 s = "1010", strs = ["0011"]
 → [true]
 ```
+
+### Giải thích ví dụ
+
+Mẫu `1?1` điền thành `101`, chính là `s`. Mẫu `0?1` điền thành `011`, có được khi sắp xếp hai ký tự đầu `10` thành `01`. Mẫu `0?0` chứa nhiều nhất một số 1, trong khi `s` luôn có hai số 1, nên không thể.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 2000`
+- `s[i]` là `'0'` hoặc `'1'`
+- `1 ≤ strs.length ≤ 2000`
+- `strs[i].length = n`
+- Mỗi ký tự của `strs[i]` là `'0'`, `'1'` hoặc `'?'`
 
 ### Cách nghĩ
 
@@ -12161,6 +13395,17 @@ words = ["abc", "cab", "bac", "acb", "bca", "cba"]
 words = ["leet", "abb", "bab", "deed", "edde", "code", "bba"]
 → 5
 ```
+
+### Giải thích ví dụ
+
+Trong `ntgwz`, các ký tự ở vị trí chẵn là `n, g, z`, ở vị trí lẻ là `t, w`. Xoay nhóm chẵn một bước thành `z, n, g` và nhóm lẻ thành `w, t`, ghép lại được đúng `zwntg`. Hai từ tương đương nên chỉ cần một nhóm.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 10⁵`
+- `1 ≤ words[i].length ≤ 5·10⁵`
+- Tổng các `words[i].length` không vượt quá `5·10⁵`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -12269,6 +13514,18 @@ series1 = [[1, 5]], series2 = [[1000000000, 2]]
 → [[1, 7], [1000000000, 2]]
 ```
 
+### Giải thích ví dụ
+
+Ở mốc 1, chuỗi thứ hai chưa có mốc này nên mượn giá trị 2 của mốc 2: `3 + 2 = 5`. Ở mốc 2, chuỗi thứ nhất mượn giá trị 1 của mốc 4: `1 + 2 = 3`. Ở mốc 4, chuỗi thứ hai mượn mốc 5: `1 + 2 = 3`. Ở mốc 5, chuỗi thứ nhất không còn mốc nào sau nên góp 0, tổng là 2.
+
+### Giới hạn
+
+- `1 ≤ series1.length, series2.length ≤ 10⁵`
+- `series1[i].length = series2[i].length = 2`
+- `1 ≤ series1[i][0], series2[i][0] ≤ 10⁹`
+- `1 ≤ series1[i][1], series2[i][1] ≤ 10⁹`
+- Mỗi chuỗi được sắp xếp tăng nghiêm ngặt theo mốc thời gian `timestamp`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** gom mọi mốc vào một tập, sắp xếp, rồi với mỗi mốc tìm nhị phân trong từng chuỗi để biết giá trị cần mượn. Đúng, O((n1 + n2) log), nhưng bỏ phí điều đề cho sẵn: hai chuỗi **đã sắp xếp**.
@@ -12369,6 +13626,16 @@ prices = [7, 3, 9], discounts = [100, 100]
 
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Dùng phiếu 60% cho món giá 30, còn 12; dùng phiếu 50% cho món giá 21, còn 10.5; món giá 10 trả đủ. Tổng là `12 + 10.5 + 10 = 32.5`.
+
+### Giới hạn
+
+- `1 ≤ prices.length, discounts.length ≤ 10⁵`
+- `1 ≤ prices[i] ≤ 10⁵`
+- `1 ≤ discounts[j] ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách gán phiếu cho món: số cách gán bùng nổ theo giai thừa. Hoặc mô hình ghép cặp có trọng số (thuật toán Hungary), quá nặng cho `10^5`.
@@ -12466,6 +13733,18 @@ skill = "cbc", station = "cbcdbc"
 → 4
 ```
 
+### Giải thích ví dụ
+
+Gán công nhân thứ nhất vào trạm 0 và công nhân thứ hai vào trạm 3, cả hai trạm đều là `a`. Bước nhảy là `3 - 0 = 3`, tức là từ trạm đầu tới trạm cuối nên không thể lớn hơn.
+
+### Giới hạn
+
+- `skill.length = n`
+- `station.length = m`
+- `1 ≤ n ≤ m ≤ 10⁵`
+- `skill` và `station` chỉ gồm chữ cái tiếng Anh viết thường
+- Đảm bảo luôn có một cách gán hợp lệ cho mọi công nhân
+
 ### Cách nghĩ
 
 - **Ngây thơ:** DP trên (công nhân, trạm) là O(n·m), quá lớn với 10^5.
@@ -12555,6 +13834,15 @@ s = "leet"
 s = "a"
 → false
 ```
+
+### Giải thích ví dụ
+
+Chữ `f` có mã 102, viết 8 bit là `01100110`, đọc xuôi hay ngược đều giống nhau. Ghép hai lần chuỗi này lại vẫn là chuỗi đối xứng nên trả về `true`. Còn `a` có mã `01100001`, đọc ngược thành `10000110` nên trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 100`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 

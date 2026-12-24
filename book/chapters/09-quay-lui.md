@@ -129,6 +129,15 @@ digits = "2"
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Phím 2 mang các chữ `a`, `b`, `c`; phím 3 mang `d`, `e`, `f`. Ghép một chữ của phím 2 với một chữ của phím 3 theo đúng thứ tự được `3 × 3 = 9` chuỗi, từ `"ad"` đến `"cf"`.
+
+### Giới hạn
+
+- `0 ≤ digits.length ≤ 4`
+- `digits[i]` là một chữ số trong khoảng `['2', '9']`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** nếu biết trước có đúng 2 chữ số, ta viết hai vòng `for` lồng nhau. Nhưng số chữ số thay đổi theo input, nên **số vòng lặp lồng nhau không cố định**. Đây là tín hiệu kinh điển: hãy thay các vòng lặp lồng nhau bằng **đệ quy**, mỗi tầng đệ quy đóng vai một vòng lặp.
@@ -231,6 +240,14 @@ n = 2
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Với 3 cặp ngoặc có đúng 5 cách viết cân bằng: lồng cả ba `((()))`, một cặp bao hai cặp cạnh nhau `(()())`, hai cặp lồng rồi một cặp rời `(())()`, một cặp rời rồi hai cặp lồng `()(())`, và ba cặp rời `()()()`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 8`
 
 ### Cách nghĩ
 
@@ -348,6 +365,17 @@ board = [["5", "3", ".", ".", "7", ".", ".", ".", "."],
 
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Xét ô chính giữa bàn: hàng của nó đã có 4, 8, 3, 1 và cột của nó đã có 7, 9, 6, 2, 1, 8, nên chỉ còn chữ số 5 điền được, đúng như trong kết quả. Điền hết các ô trống thì mỗi hàng, cột và khối đều có đủ 1 đến 9; chẳng hạn hàng đầu thành `5 3 4 6 7 8 9 1 2`.
+
+### Giới hạn
+
+- `board.length = 9`
+- `board[i].length = 9`
+- `board[i][j]` là một chữ số hoặc `'.'`
+- Dữ liệu đảm bảo bàn đầu vào chỉ có đúng một lời giải
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi chữ số cho mọi ô trống: 9^(số ô trống), với 50 ô trống là con số thiên văn.
@@ -457,6 +485,17 @@ candidates = [2], target = 1
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
+### Giải thích ví dụ
+
+Có hai cách tạo tổng 7: `2 + 2 + 3` (số 2 được dùng hai lần) và dùng riêng số 7. Số 6 không tham gia được vì còn thiếu 1, mà không ứng viên nào nhỏ hơn 2.
+
+### Giới hạn
+
+- `1 ≤ candidates.length ≤ 30`
+- `2 ≤ candidates[i] ≤ 40`
+- Các phần tử của `candidates` đôi một khác nhau
+- `1 ≤ target ≤ 40`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** ở mỗi bước thử thêm *bất kỳ* số nào, dừng khi tổng ≥ đích. Cách này sinh `[2, 3]` và `[3, 2]` như hai đáp án khác nhau; phải lọc trùng ở cuối, và cây tìm kiếm phình to vô ích.
@@ -564,6 +603,16 @@ candidates = [1], target = 2
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
+### Giải thích ví dụ
+
+Bốn tổ hợp có tổng 8 là `1 + 1 + 6`, `1 + 2 + 5`, `1 + 7` và `2 + 6`. Tổ hợp đầu dùng được hai số 1 vì danh sách có số 1 ở hai vị trí. Còn `1 + 7` dù ghép được với số 1 nào cũng chỉ ghi một lần.
+
+### Giới hạn
+
+- `1 ≤ candidates.length ≤ 100`
+- `1 ≤ candidates[i] ≤ 50`
+- `1 ≤ target ≤ 30`
+
 ### Cách nghĩ
 
 - Bắt đầu từ [39. Combination Sum](#p0039) và hỏi: hai thay đổi của đề ảnh hưởng gì?
@@ -664,6 +713,16 @@ nums = [1]
 ```
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
+
+### Giải thích ví dụ
+
+Vị trí đầu có 3 cách chọn, vị trí thứ hai còn 2 cách, vị trí cuối còn 1 cách, nên có `3 × 2 × 1 = 6` hoán vị. Mỗi số 1, 2, 3 đứng đầu ở đúng hai hoán vị.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 6`
+- `-10 ≤ nums[i] ≤ 10`
+- Các số nguyên trong `nums` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -770,6 +829,15 @@ nums = [1]
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
+### Giải thích ví dụ
+
+Hai số 1 giống hệt nhau nên đổi chỗ chúng không tạo ra hoán vị mới. Chỉ còn việc số 2 đứng ở vị trí nào: cuối, giữa hay đầu, cho ba kết quả `[1, 1, 2]`, `[1, 2, 1]` và `[2, 1, 1]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 8`
+- `-10 ≤ nums[i] ≤ 10`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chạy lời giải [46. Permutations](#p0046) rồi cho kết quả vào một tập băm để loại trùng. Với `[1, 1, 1, 1, 1, 1, 2]` có 7! = 5040 dãy được sinh ra nhưng chỉ có 7 hoán vị phân biệt: gần như toàn bộ công sức bị vứt đi.
@@ -870,6 +938,14 @@ n = 2
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Ở cách thứ nhất, các quân hậu của bốn hàng nằm ở cột 2, 4, 1, 3; ở cách thứ hai là cột 3, 1, 4, 2 (ảnh gương của cách đầu). Cả hai cách đều không có hai quân nào cùng cột hay cùng đường chéo. Quân ở hàng đầu mà đứng ở góc thì không thể xếp đủ bốn quân.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 9`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chọn `n` ô trong `n²` ô rồi kiểm tra: C(64, 8) ≈ 4,4 tỷ cách với `n = 8`. Không khả thi.
@@ -968,6 +1044,14 @@ n = 1
 n = 2
 → 0
 ```
+
+### Giải thích ví dụ
+
+Với bàn 4 × 4, chỉ có hai cách: các quân hậu từ hàng 1 đến hàng 4 đứng ở cột 2, 4, 1, 3, hoặc ở cột 3, 1, 4, 2. Ở ví dụ thứ ba, trên bàn 2 × 2 hai quân đặt ở đâu cũng ăn được nhau nên đáp án là 0.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 9`
 
 ### Cách nghĩ
 
@@ -1076,6 +1160,15 @@ n = 3, k = 3
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
+### Giải thích ví dụ
+
+Từ các số 1 đến 4 có 6 cặp: số 1 ghép với 2, 3, 4; số 2 ghép với 3, 4; số 3 ghép với 4. Cặp `[2, 1]` không ghi thêm vì trùng với `[1, 2]`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 20`
+- `1 ≤ k ≤ n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi dãy `k` số (có thứ tự) rồi loại các dãy trùng tập hợp. Một tổ hợp bị sinh ra `k!` lần, quá lãng phí.
@@ -1177,6 +1270,16 @@ nums = [-1, 1]
 ```
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
+
+### Giải thích ví dụ
+
+Xếp theo kích thước, mảng ba phần tử có 1 tập rỗng, 3 tập một phần tử, 3 tập hai phần tử `[1, 2]`, `[1, 3]`, `[2, 3]` và 1 tập đủ ba phần tử, tổng cộng 8 tập con.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10`
+- `-10 ≤ nums[i] ≤ 10`
+- Các số trong `nums` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -1292,6 +1395,18 @@ word = "ABCB"
 → false
 ```
 
+### Giải thích ví dụ
+
+Bắt đầu ở `A` góc trên trái, đi sang phải qua `B`, `C`, xuống `C`, xuống `E`, rồi sang trái tới `D`, đánh vần được `"ABCCED"`. Ở ví dụ thứ ba, `"ABCB"` cần hai chữ `B` nhưng lưới chỉ có một ô `B` và không được dùng lại.
+
+### Giới hạn
+
+- `m = board.length`
+- `n = board[i].length`
+- `1 ≤ m, n ≤ 6`
+- `1 ≤ word.length ≤ 15`
+- `board` và `word` chỉ gồm chữ cái tiếng Anh viết thường và viết hoa
+
 ### Cách nghĩ
 
 - Không có cấu trúc nào để "nhảy thẳng" tới đáp án: đường đi có thể bắt đầu ở bất kỳ ô nào và rẽ bất kỳ hướng nào. Đây là bài **tìm kiếm**, và câu hỏi là làm sao tìm kiếm **có kỷ luật** và **cắt tỉa sớm**.
@@ -1396,6 +1511,15 @@ nums = [4, 4, 4, 1, 4]
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
+### Giải thích ví dụ
+
+Hai số 2 giống nhau nên một tập con chỉ khác nhau ở chỗ có số 1 hay không và có mấy số 2 (không, một hoặc hai). Vậy có `2 × 3 = 6` tập; `[1, 2]` chỉ ghi một lần dù lấy số 2 nào.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10`
+- `-10 ≤ nums[i] ≤ 10`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi tập con như [78. Subsets](#p0078), sắp xếp từng tập, cho vào một `set` để loại trùng. Đúng, nhưng vẫn sinh ra mọi bản trùng rồi mới vứt đi, và phải băm từng danh sách.
@@ -1493,6 +1617,15 @@ s = "101023"
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Chuỗi có 11 chữ số mà mỗi số dài nhất 3 chữ số, nên trong bốn số chỉ một số được dài 2, còn lại đều dài 3. Hai số đầu buộc phải là `255.255`, vì tách khác đi sẽ ra 525 hoặc 511, vượt quá 255. Phần cuối `11135` tách thành `11.135` hoặc `111.35`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 20`
+- `s` chỉ gồm chữ số
 
 ### Cách nghĩ
 
@@ -1596,6 +1729,15 @@ s = "ab"
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Có thể cắt rời từng chữ thành `a | a | b`, hoặc giữ `"aa"` thành một đoạn được `aa | b`. Hai cách còn lại đều hỏng vì chứa `"ab"` hoặc `"aab"`, những đoạn không đọc ngược giống đọc xuôi.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 16`
+- `s` chỉ chứa chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Nhận dạng:** đề yêu cầu "liệt kê tất cả" → gần như chắc chắn là **quay lui**. Số cách cắt có thể lên tới 2^(n-1) (chuỗi gồm một chữ cái lặp lại), nên không có cách nào nhanh hơn kích thước đầu ra.
@@ -1695,6 +1837,15 @@ k = 4, n = 1
 ```
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, ba tập có tổng 9 là `1 + 2 + 6`, `1 + 3 + 5` và `2 + 3 + 4`. Ở ví dụ thứ ba, bốn chữ số khác nhau nhỏ nhất đã có tổng `1 + 2 + 3 + 4 = 10`, vượt quá 1, nên không có tập nào.
+
+### Giới hạn
+
+- `2 ≤ k ≤ 9`
+- `1 ≤ n ≤ 60`
 
 ### Cách nghĩ
 
@@ -1805,6 +1956,16 @@ num = "3456237490", target = 9191
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Chèn hai dấu nhân được `1*2*3 = 6`, chèn hai dấu cộng được `1+2+3 = 6`. Các cách khác đều lệch, ví dụ `1+2*3 = 7`, `1*2+3 = 5` hay `12-3 = 9`, nên chỉ có hai biểu thức trong đáp án.
+
+### Giới hạn
+
+- `1 ≤ num.length ≤ 10`
+- `num` chỉ gồm các chữ số
+- `-2³¹ ≤ target ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -1917,6 +2078,16 @@ s = ")("
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Chuỗi có 4 dấu `)` nhưng chỉ có 3 dấu `(`, nên phải xóa ít nhất một dấu `)`. Xóa dấu `)` đầu tiên được `"(())()"`, xóa một trong hai dấu `)` đứng liền nhau được `"()()()"`. Xóa dấu cuối cùng thì chuỗi vẫn không cân bằng.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 25`
+- `s` gồm chữ cái tiếng Anh viết thường và các dấu ngoặc `'('` và `')'`
+- `s` có tối đa `20` dấu ngoặc
 
 ### Cách nghĩ
 
@@ -2031,6 +2202,15 @@ matchsticks = [5]
 → false
 ```
 
+### Giải thích ví dụ
+
+Tổng độ dài là `8` nên mỗi cạnh phải dài `2`. Ba que `2` làm ba cạnh, hai que `1` ghép thành cạnh thứ tư. Ở ví dụ thứ hai, mỗi cạnh phải dài `4` nhưng các que `3` không ghép được với nhau thành `4`.
+
+### Giới hạn
+
+- `1 ≤ matchsticks.length ≤ 15`
+- `1 ≤ matchsticks[i] ≤ 10⁸`
+
 ### Cách nghĩ
 
 - **Đổi bài toán:** mỗi cạnh phải dài đúng `tổng / 4`. Vậy câu hỏi là: có chia được các que thành **4 nhóm cùng tổng** `side` không?
@@ -2142,6 +2322,15 @@ nums = [5]
 
 - Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
+### Giải thích ví dụ
+
+Mảng đã không giảm nên mọi cách chọn từ hai phần tử trở lên đều hợp lệ, chỉ cần bỏ các dãy trùng do có hai số `7`: 4 dãy dài 2, 3 dãy dài 3 và 1 dãy dài 4, tổng cộng 8 dãy. Ở ví dụ thứ hai, sau hai số `4` mảng giảm dần nên chỉ có `[4, 4]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 15`
+- `-100 ≤ nums[i] ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh cả 2ⁿ dãy con, lọc dãy không giảm, rồi bỏ trùng bằng tập băm chứa tuple. Đúng, nhưng sinh rất nhiều bản trùng rồi mới bỏ.
@@ -2238,6 +2427,14 @@ n = 1
 n = 3
 → 3
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, có ba cách xếp hợp lệ: `[1, 2, 3]`, `[2, 1, 3]` và `[3, 2, 1]`. Ba cách còn lại đều hỏng: `[1, 3, 2]` và `[2, 3, 1]` đặt số 3 ở vị trí 2, còn `[3, 1, 2]` đặt số 2 ở vị trí 3, là các cặp không chia hết cho nhau.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 15`
 
 ### Cách nghĩ
 
@@ -2341,6 +2538,16 @@ nums = [5], k = 1
 → true
 ```
 
+### Giải thích ví dụ
+
+Tổng các số là 20, chia 4 nhóm thì mỗi nhóm phải có tổng 5. Chia được thành `[5]`, `[4, 1]`, `[3, 2]`, `[3, 2]`. Ở ví dụ thứ hai, tổng 10 không chia hết cho 3 nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ k ≤ nums.length ≤ 16`
+- `1 ≤ nums[i] ≤ 10⁴`
+- Số lần xuất hiện của mỗi phần tử nằm trong khoảng `[1, 4]`
+
 ### Cách nghĩ
 
 - **Điều kiện cần:** tổng phải chia hết cho `k`, mỗi nhóm có tổng `target = total / k`, và không số nào được lớn hơn `target`. Hai kiểm tra này loại nhanh nhiều trường hợp.
@@ -2440,6 +2647,18 @@ bottom = "AAAA", allowed = ["AAB", "AAC", "BCD", "BBE", "DEF"]
 bottom = "AB", allowed = ["ABC"]
 → true
 ```
+
+### Giải thích ví dụ
+
+Trên cặp `BC` đặt `C` (theo `"BCC"`), trên cặp `CD` đặt `E` (theo `"CDE"`), được hàng hai là `CE`. Trên `CE` đặt `A` (theo `"CEA"`) là tới đỉnh, nên kết quả là `true`.
+
+### Giới hạn
+
+- `2 ≤ bottom.length ≤ 6`
+- `0 ≤ allowed.length ≤ 216`
+- `allowed[i].length = 3`
+- Các chữ cái trong mọi chuỗi đầu vào thuộc tập `{'A', 'B', 'C', 'D', 'E', 'F'}`
+- Các giá trị trong `allowed` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -2542,6 +2761,15 @@ s = "12345"
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+`"a1b2"` có hai chữ cái là `a` và `b`, mỗi chữ có 2 lựa chọn viết hoa hoặc viết thường, nên có `2 · 2 = 4` chuỗi. Hai chữ số 1 và 2 không đổi. Với `"12345"` không có chữ cái nào nên chỉ có một chuỗi.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 12`
+- `s` gồm chữ cái tiếng Anh viết thường, chữ cái tiếng Anh viết hoa và chữ số
 
 ### Cách nghĩ
 
@@ -2646,6 +2874,15 @@ arr = [0, 0, 0, 0]
 → "00:00"
 ```
 
+### Giải thích ví dụ
+
+Giờ muộn nhất ghép được từ 1, 2, 3, 4 là 23, vì 24 trở lên không hợp lệ. Hai chữ số còn lại là 1 và 4, xếp thành phút lớn nhất là 41, nên kết quả là `"23:41"`.
+
+### Giới hạn
+
+- `arr.length = 4`
+- `0 ≤ arr[i] ≤ 9`
+
 ### Cách nghĩ
 
 - **Cám dỗ tham lam:** chọn chữ số lớn nhất có thể cho vị trí đầu của giờ, rồi lớn nhất cho vị trí thứ hai, cứ thế. Cách này sai: với `[2, 0, 6, 6]`, chọn `2` rồi `0` cho giờ thì phút còn lại là `66`, không hợp lệ; trong khi `06:26` là đáp án đúng. Một lựa chọn tốt ở đầu có thể làm hỏng phần sau.
@@ -2741,6 +2978,15 @@ n = 2, k = 0
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Các cặp chữ số chênh nhau 7 là 0 và 7, 1 và 8, 2 và 9. Số ba chữ số phải đi qua lại trong một cặp, nên có 181, 818, 292, 929 và 707. Số `070` bị loại vì có số 0 đứng đầu.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 9`
+- `0 ≤ k ≤ 9`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt mọi số có `n` chữ số và kiểm tra. Có tới 9·10^(n-1) số, với n = 9 là gần một tỷ, quá chậm.
@@ -2835,6 +3081,19 @@ grid = [[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 2]]
 grid = [[0, 1], [2, 0]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Có 2 đường phủ hết 11 ô không phải tường. Đường thứ nhất đi hết hàng trên sang phải, xuống hàng giữa đi ngược về trái, rồi xuống hàng dưới đi sang phải tới đích. Đường thứ hai đi xuống hết cột đầu, sang phải một ô, đi lên hết cột thứ hai, sang phải tới góc trên, xuống hàng giữa, sang trái một ô rồi xuống đích.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 20`
+- `1 ≤ m * n ≤ 20`
+- `-1 ≤ grid[i][j] ≤ 2`
+- Có đúng một ô xuất phát và một ô đích
 
 ### Cách nghĩ
 
@@ -2938,6 +3197,15 @@ nums = [1]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Ta có `1 + 8 = 9` và `8 + 17 = 25` là số chính phương, còn `1 + 17 = 18` thì không. Vì thế 1 và 17 không được đứng cạnh nhau, số 8 phải ở giữa: chỉ có `[1, 8, 17]` và `[17, 8, 1]`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 12`
+- `0 ≤ nums[i] ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi hoán vị (12! ≈ 4,8·10^8), kiểm tra từng cái, rồi bỏ trùng bằng tập hợp. Quá chậm và tốn bộ nhớ.
@@ -3038,6 +3306,15 @@ tiles = "V"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Có 2 chuỗi dài 1 là `A`, `B`; 3 chuỗi dài 2 là `AA`, `AB`, `BA`; và 3 chuỗi dài 3 là `AAB`, `ABA`, `BAA`. Tổng cộng `2 + 3 + 3 = 8`. Hai viên `A` giống hệt nhau nên đổi chỗ chúng không tạo ra chuỗi mới.
+
+### Giới hạn
+
+- `1 ≤ tiles.length ≤ 7`
+- `tiles` chỉ gồm chữ cái tiếng Anh viết hoa
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi hoán vị của mọi tập con các viên gạch rồi bỏ vào tập hợp để khử trùng. Đúng, nhưng sinh ra rất nhiều bản sao: với `"AAAAAAA"` có hàng nghìn cách sắp nhưng chỉ 7 chuỗi khác nhau.
@@ -3136,6 +3413,16 @@ expression = "{{a,z},a{b,c},{ab,z}}"
 expression = "a"
 → ["a"]
 ```
+
+### Giải thích ví dụ
+
+Phần `{c,{d,e}}` là tập `c, d, e`. Ghép mỗi từ trong `{a,b}` với mỗi từ của tập này được `2 * 3 = 6` từ: `ac`, `ad`, `ae`, `bc`, `bd`, `be`.
+
+### Giới hạn
+
+- `1 ≤ expression.length ≤ 60`
+- `expression[i]` là `'{'`, `'}'`, `','` hoặc chữ cái tiếng Anh viết thường
+- `expression` đã cho biểu diễn một tập từ theo đúng ngữ pháp nêu trong đề
 
 ### Cách nghĩ
 
@@ -3254,6 +3541,18 @@ grid = [[0]]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Bắt đầu từ ô 9, đi lên ô 8 rồi sang phải ô 7, nhặt được `9 + 8 + 7 = 24`. Mọi ô có vàng khác đều chỉ nối với nhau qua ô 8, nên mỗi đường chỉ lấy được ô 8 và hai ô quanh nó, và 9 với 7 là hai ô lớn nhất.
+
+### Giới hạn
+
+- `m = grid.length`
+- `n = grid[i].length`
+- `1 ≤ m, n ≤ 15`
+- `0 ≤ grid[i][j] ≤ 100`
+- Có tối đa 25 ô chứa vàng
+
 ### Cách nghĩ
 
 - **Nhận dạng:** đây là bài tìm **đường đi đơn dài nhất** (theo tổng trọng số) trên đồ thị lưới. Bài toán này nói chung là NP-khó, không có thuật toán đa thức đẹp đẽ nào. Vậy đừng tìm mẹo tham lam hay DP: ràng buộc nhỏ chính là gợi ý.
@@ -3356,6 +3655,16 @@ arr = ["abcdefghijklmnopqrstuvwxyz"]
 → 26
 ```
 
+### Giải thích ví dụ
+
+Nối `"un"` với `"iq"` được `"uniq"`, dài 4 và không lặp chữ nào. Không thể lấy cả ba từ, vì `"un"` và `"ue"` cùng chứa chữ `u`.
+
+### Giới hạn
+
+- `1 ≤ arr.length ≤ 16`
+- `1 ≤ arr[i].length ≤ 26`
+- `arr[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Quan sát 1:** thứ tự nối không ảnh hưởng tới việc chữ nào được dùng, nên đây thực chất là bài **chọn tập con**. Với tối đa 16 từ, có tối đa 2¹⁶ = 65 536 tập con: thử hết là chấp nhận được.
@@ -3456,6 +3765,14 @@ n = 5, m = 8
 n = 11, m = 13
 → 6
 ```
+
+### Giải thích ví dụ
+
+Đặt một hình vuông cạnh 2, còn lại một dải `2 × 1`, lát bằng hai hình vuông cạnh 1. Tổng cộng 3 hình. Hình cạnh 2 chỉ đặt được một cái, nên không thể dùng ít hơn.
+
+### Giới hạn
+
+- `1 ≤ n, m ≤ 13`
 
 ### Cách nghĩ
 
@@ -3566,6 +3883,20 @@ score = [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0,
 → 0
 ```
 
+### Giải thích ví dụ
+
+Chọn `"dad"` và `"good"`. Điểm của `"dad"` là `5 + 1 + 5 = 11`, của `"good"` là `3 + 2 + 2 + 5 = 12`, tổng là 23. Hai từ dùng hết ba chữ `d`, hai chữ `o`, một chữ `g` và một chữ `a`, vừa đủ với túi chữ.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 14`
+- `1 ≤ words[i].length ≤ 15`
+- `1 ≤ letters.length ≤ 100`
+- `letters[i].length = 1`
+- `score.length = 26`
+- `0 ≤ score[i] ≤ 10`
+- `words[i]`, `letters[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Đọc giới hạn trước:** số từ rất nhỏ (tối đa 14). `2^14 = 16384` tập con: vét cạn hoàn toàn khả thi. Đây là tín hiệu rõ ràng để nghĩ đến **quay lui / duyệt tập con**, không cần DP phức tạp.
@@ -3668,6 +3999,17 @@ words = ["SIX", "SEVEN", "SEVEN"], result = "TWENTY"
 words = ["LEET", "CODE"], result = "POINT"
 → false
 ```
+
+### Giải thích ví dụ
+
+Một cách gán là `S = 9`, `E = 5`, `N = 6`, `D = 7`, `M = 1`, `O = 0`, `R = 8`, `Y = 2`. Khi đó `9567 + 1085 = 10652`, đúng là `SEND + MORE = MONEY`, và không số nào bắt đầu bằng 0.
+
+### Giới hạn
+
+- `2 ≤ words.length ≤ 5`
+- `1 ≤ words[i].length, result.length ≤ 7`
+- `words[i], result` chỉ gồm chữ cái tiếng Anh viết hoa
+- Số ký tự khác nhau dùng trong biểu thức không quá `10`
 
 ### Cách nghĩ
 
@@ -3777,6 +4119,15 @@ s = "aa"
 → 1
 ```
 
+### Giải thích ví dụ
+
+Cắt thành `a | b | ab | c | cc` được 5 đoạn khác nhau. Không thể có 6 đoạn: nhiều nhất ba đoạn dài 1 là `a`, `b`, `c`, ba đoạn còn lại dài ít nhất 2, tổng tối thiểu là 9 ký tự trong khi chuỗi chỉ có 7.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 16`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Có công thức tham lam không?** Thử "luôn cắt đoạn ngắn nhất chưa dùng": với `"aba"` tham lam cắt `"a"`, `"b"`, rồi còn `"a"` bị trùng, buộc phải gộp. Không có quy tắc cục bộ nào đảm bảo tối ưu, vì việc dùng một đoạn bây giờ có thể chặn một lựa chọn tốt về sau.
@@ -3883,6 +4234,17 @@ n = 4, requests = [[0, 3], [3, 1], [1, 2], [2, 0]]
 → 4
 ```
 
+### Giải thích ví dụ
+
+Nhận năm yêu cầu đầu: tòa 0 có 2 người đi, 2 người đến; tòa 1 cũng 2 đi, 2 đến; tòa 2 có 1 đi, 1 đến. Yêu cầu `[3, 4]` phải bỏ vì không ai chuyển từ tòa 4 về tòa 3 để bù lại. Vậy nhận được nhiều nhất 5 yêu cầu.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 20`
+- `1 ≤ requests.length ≤ 16`
+- `requests[i].length = 2`
+- `0 ≤ from_i, to_i < n`
+
 ### Cách nghĩ
 
 - **Diễn đạt lại điều kiện:** "số người mỗi tòa không đổi" nghĩa là với mỗi tòa, số yêu cầu được chọn **đi ra** bằng số yêu cầu được chọn **đi vào**. Gọi `balance[b]` là chênh lệch vào trừ ra; tập yêu cầu hợp lệ khi mọi `balance` bằng 0.
@@ -3987,6 +4349,14 @@ n = 1
 → [1]
 ```
 
+### Giải thích ví dụ
+
+Trong `[3, 1, 2, 3, 2]`, hai số 3 ở vị trí 0 và 3 cách nhau 3, hai số 2 ở vị trí 2 và 4 cách nhau 2, số 1 xuất hiện một lần. Không thể bắt đầu bằng `3, 2` vì số 2 thứ hai sẽ rơi đúng vào vị trí 3 đã dành cho số 3, nên đây là mảng lớn nhất.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 20`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi mảng hợp lệ rồi chọn mảng lớn nhất. Số mảng hợp lệ có thể rất nhiều, và việc sinh hết là lãng phí vì ta chỉ cần một.
@@ -4087,6 +4457,15 @@ jobs = [1, 2, 4, 7, 8], k = 2
 jobs = [5], k = 1
 → 5
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, giao việc 1, 2, 8 cho một người (tổng 11) và việc 4, 7 cho người kia (tổng 11). Tổng thời lượng là 22 chia cho hai người, nên người làm nhiều nhất không thể dưới 11.
+
+### Giới hạn
+
+- `1 ≤ k ≤ jobs.length ≤ 12`
+- `1 ≤ jobs[i] ≤ 10⁷`
 
 ### Cách nghĩ
 
@@ -4196,6 +4575,18 @@ baseCosts = [3, 10], toppingCosts = [2, 5], target = 9
 → 8
 ```
 
+### Giải thích ví dụ
+
+Chọn đế giá 7 và một phần topping giá 3, tổng là `7 + 3 = 10`, đúng bằng giá mục tiêu nên không thể gần hơn.
+
+### Giới hạn
+
+- `n = baseCosts.length`
+- `m = toppingCosts.length`
+- `1 ≤ n, m ≤ 10`
+- `1 ≤ baseCosts[i], toppingCosts[i] ≤ 10⁴`
+- `1 ≤ target ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Đọc kỹ ràng buộc trước khi nghĩ thuật toán.** Có tối đa 10 đế và 10 loại topping. Mỗi topping có 3 lựa chọn, nên một đế chỉ có 3¹⁰ = 59 049 tổ hợp, nhân 10 đế là khoảng 600 nghìn. Con số này đủ nhỏ để **duyệt hết**. Đây là bài học quan trọng: không phải bài nào có tag "Knapsack" cũng cần DP.
@@ -4302,6 +4693,15 @@ s = "050043"
 s = "9080701"
 → false
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cắt `"050043"` thành `"05"`, `"004"`, `"3"` thì giá trị các đoạn là 5, 4, 3, mỗi đoạn kém đoạn trước đúng 1, nên kết quả là `true`. Còn với `"1234"` không cách cắt nào cho dãy giảm 1, chẳng hạn `1 | 2 | 3 | 4` lại tăng dần.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 20`
+- `s` chỉ gồm các chữ số
 
 ### Cách nghĩ
 
@@ -4412,6 +4812,17 @@ tasks = [1, 2, 3, 4, 5], sessionTime = 15
 → 1
 ```
 
+### Giải thích ví dụ
+
+Phiên đầu làm hai việc 1 giờ và 2 giờ, vừa đủ 3 giờ; phiên sau làm việc 3 giờ. Tổng thời gian là 6 giờ mà mỗi phiên tối đa 3 giờ, nên không thể ít hơn 2 phiên.
+
+### Giới hạn
+
+- `n = tasks.length`
+- `1 ≤ n ≤ 14`
+- `1 ≤ tasks[i] ≤ 10`
+- `max(tasks[i]) ≤ sessionTime ≤ 15`
+
 ### Cách nghĩ
 
 - **Nhận dạng:** đây là bài **xếp thùng** (bin packing), bài toán NP-khó. Không có thuật toán tham lam đúng (ví dụ "việc lớn trước, nhét vào phiên đầu tiên còn chỗ" có thể sai).
@@ -4507,6 +4918,16 @@ nums = [-36, 36]
 nums = [2, -1, 0, 4, -2, -9]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Chia thành `[3, 9]` và `[7, 3]` thì hai tổng là 12 và 10, lệch nhau 2. Cách chia khác về giá trị là `[3, 3]` và `[9, 7]` cho 6 và 16, lệch tới 10, nên đáp án là 2.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 15`
+- `nums.length = 2 * n`
+- `-10⁷ ≤ nums[i] ≤ 10⁷`
 
 ### Cách nghĩ
 
@@ -4608,6 +5029,20 @@ pieces = ["queen"], positions = [[1, 1]]
 pieces = ["bishop"], positions = [[4, 3]]
 → 12
 ```
+
+### Giải thích ví dụ
+
+Chỉ có một quân xe ở góc bàn cờ nên không lo va chạm. Nó có thể đứng yên (1 cách), đi dọc tới 7 ô khác hoặc đi ngang tới 7 ô khác, tổng cộng `1 + 7 + 7 = 15` cách.
+
+### Giới hạn
+
+- `n = pieces.length`
+- `n = positions.length`
+- `1 ≤ n ≤ 4`
+- `pieces` chỉ chứa các chuỗi `"rook"`, `"queen"` và `"bishop"`
+- Trên bàn cờ có nhiều nhất một quân hậu
+- `1 ≤ r_i, c_i ≤ 8`
+- Các vị trí `positions[i]` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -4722,6 +5157,23 @@ maxTime = 50
 → 7
 ```
 
+### Giải thích ví dụ
+
+Đi `0 → 1 → 0 → 3 → 0` mất `10 * 4 = 40` giây, không quá 49, và ghé các đỉnh 0, 1, 3 với tổng giá trị `0 + 32 + 43 = 75`. Không thể ghé thêm đỉnh 2, vì riêng việc đi tới đó rồi quay về đã mất `2 * (10 + 15) = 50` giây.
+
+### Giới hạn
+
+- `n = values.length`
+- `1 ≤ n ≤ 1000`
+- `0 ≤ values[i] ≤ 10⁸`
+- `0 ≤ edges.length ≤ 2000`
+- `edges[j].length = 3`
+- `0 ≤ u_j < v_j ≤ n - 1`
+- `10 ≤ time_j, maxTime ≤ 100`
+- Các cặp `[u_j, v_j]` đôi một khác nhau
+- Mỗi đỉnh có tối đa bốn cạnh nối với nó
+- Đồ thị có thể không liên thông
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên thường sai hướng:** "đường đi tối ưu trên đồ thị có trọng số" khiến ta nghĩ tới Dijkstra hay quy hoạch động theo trạng thái. Nhưng điểm số phụ thuộc vào **tập** đỉnh đã ghé, nên trạng thái gồm cả một tập con: với n tới 1000 thì không thể quy hoạch động theo bitmask.
@@ -4826,6 +5278,17 @@ numArrows = 1, aliceArrows = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Bob bắn vào vòng 4, 5, 8, 11 mỗi vòng 1 mũi (Alice có 0), vòng 9 hai mũi (Alice có 1) và vòng 10 ba mũi (Alice có 2), vừa hết 9 mũi. Bob thắng cả sáu vòng đó, được `4 + 5 + 8 + 9 + 10 + 11 = 47` điểm.
+
+### Giới hạn
+
+- `1 ≤ numArrows ≤ 10⁵`
+- `aliceArrows.length = bobArrows.length = 12`
+- `0 ≤ aliceArrows[i], bobArrows[i] ≤ numArrows`
+- `sum(aliceArrows[i]) = numArrows`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chia `numArrows` mũi tên vào 12 vòng. Số cách chia là tổ hợp có lặp, với 100.000 mũi tên thì không thể duyệt.
@@ -4929,6 +5392,16 @@ cookies = [5, 5], k = 2
 → 5
 ```
 
+### Giải thích ví dụ
+
+Một em nhận các túi `8, 15, 8`, tổng 31; em kia nhận `10, 20`, tổng 30. Độ bất công là 31. Tổng số bánh là 61, chia cho hai em thì luôn có em nhận ít nhất 31, nên không thể tốt hơn.
+
+### Giới hạn
+
+- `2 ≤ cookies.length ≤ 8`
+- `1 ≤ cookies[i] ≤ 10⁵`
+- `2 ≤ k ≤ cookies.length`
+
 ### Cách nghĩ
 
 - **Nhìn ràng buộc trước:** chỉ có tối đa 8 túi. Mỗi túi có `k` lựa chọn, tổng cộng `kⁿ ≤ 8⁸ ≈ 16,7 triệu` cách chia. Con số nhỏ như vậy là lời mời gọi **quay lui (backtracking)**: thử từng cách giao túi, rồi cắt tỉa thật mạnh.
@@ -5030,6 +5503,18 @@ matrix = [[1], [0]], numSelect = 1
 matrix = [[0, 0], [0, 0]], numSelect = 1
 → 2
 ```
+
+### Giải thích ví dụ
+
+Chọn cột 0 và cột 2 thì phủ được hàng 0 (toàn 0), hàng 1 (`[1, 0, 1]`) và hàng 3 (`[0, 0, 1]`), tổng 3 hàng. Không thể phủ cả 4 hàng, vì hàng 1 và hàng 2 cộng lại cần cả ba cột.
+
+### Giới hạn
+
+- `m = matrix.length`
+- `n = matrix[i].length`
+- `1 ≤ m, n ≤ 12`
+- `matrix[i][j]` là `0` hoặc `1`
+- `1 ≤ numSelect ≤ n`
 
 ### Cách nghĩ
 
@@ -5135,6 +5620,14 @@ n = 1
 → 1
 ```
 
+### Giải thích ví dụ
+
+Từ 1 đến 10 có ba số đặc biệt: `1` (`1² = 1`), `9` (`81` cắt thành `8 + 1`) và `10` (`100` cắt thành `10 + 0`). Tổng các bình phương là `1 + 81 + 100 = 182`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 1000`
+
 ### Cách nghĩ
 
 - **Hai tầng của bài:** tầng ngoài duyệt `i` từ 1 đến `n` (n tới 1000, rất nhỏ); tầng trong kiểm tra một số `i²` có cắt được hay không. Toàn bộ độ khó nằm ở tầng trong.
@@ -5233,6 +5726,15 @@ s = "111"
 s = "0"
 → -1
 ```
+
+### Giải thích ví dụ
+
+Cắt thành `"101"` và `"1"`, đọc ở nhị phân là 5 và 1, tức `5¹` và `5⁰`. Để nguyên cả chuỗi thì được 11, không phải lũy thừa của 5, nên cần ít nhất 2 mảnh.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 15`
+- `s[i]` là `'0'` hoặc `'1'`
 
 ### Cách nghĩ
 
@@ -5333,6 +5835,16 @@ grid = [[1, 3, 0], [1, 0, 0], [1, 0, 3]]
 grid = [[1, 1, 1], [1, 1, 1], [1, 1, 1]]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ô thừa đá là `(2, 1)` với 2 viên, ô trống là `(0, 2)`. Viên đá phải đi lên 2 hàng và sang phải 1 cột, tức `2 + 1 = 3` nước.
+
+### Giới hạn
+
+- `grid.length = grid[i].length = 3`
+- `0 ≤ grid[i][j] ≤ 9`
+- Tổng các giá trị trong `grid` bằng `9`
 
 ### Cách nghĩ
 
@@ -5435,6 +5947,14 @@ n = 2
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Có 8 chuỗi nhị phân độ dài 3. Loại `000`, `001` và `100` vì có hai chữ số 0 đứng cạnh nhau, còn lại đúng 5 chuỗi. Chuỗi `010` vẫn hợp lệ vì hai chữ số 0 bị số 1 ngăn cách.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 18`
 
 ### Cách nghĩ
 
@@ -5542,6 +6062,15 @@ digits = [6, 6, 6]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Chữ số cuối phải là `2` hoặc `4`. Cuối `2`: hai chữ số đầu lấy từ `1, 3, 4` có `3 · 2 = 6` cách; cuối `4`: lấy từ `1, 2, 3` cũng có 6 cách. Các số này đều khác nhau, tổng là `12`.
+
+### Giới hạn
+
+- `3 ≤ digits.length ≤ 10`
+- `0 ≤ digits[i] ≤ 9`
+
 ### Cách nghĩ
 
 - **Hướng 1 (sinh):** sinh mọi hoán vị ba chữ số từ mảng, lọc số hợp lệ, cho vào tập hợp để bỏ trùng. Được, nhưng phải xử lý trùng lặp cẩn thận (chữ số lặp sinh ra cùng một số nhiều lần).
@@ -5635,6 +6164,14 @@ n = 33
 n = 0
 → 1
 ```
+
+### Giải thích ví dụ
+
+Số `22` đối xứng và chữ số 2 xuất hiện đúng 2 lần. Các số từ 3 đến 21 đều không được: số một chữ số `d ≥ 3` chỉ có một lần xuất hiện, còn số đối xứng `11` thì có hai chữ số 1.
+
+### Giới hạn
+
+- `0 ≤ n ≤ 10¹⁵`
 
 ### Cách nghĩ
 
@@ -5731,11 +6268,21 @@ n = 100, k = 2
 n = 44, k = 3
 → [2, 2, 11]
 
-n = 7, k = 2
-→ [1, 7]
+n = 16, k = 3
+→ [2, 2, 4]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `2 · 2 · 11 = 44` có hiệu `11 - 2 = 9`. Các cách viết khác gồm `1 · 4 · 11` (hiệu 10), `1 · 2 · 22` (hiệu 21) và `1 · 1 · 44` (hiệu 43) đều kém hơn.
+
+### Giới hạn
+
+- `4 ≤ n ≤ 10⁵`
+- `2 ≤ k ≤ 5`
+- `k` nhỏ hơn hẳn số ước dương của `n`
 
 ### Cách nghĩ
 
@@ -5839,6 +6386,14 @@ n = 2
 
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Với `n = 3`, mỗi trận dùng 2 trong 3 đội, nên hai trận ở hai ngày liền nhau luôn có chung ít nhất một đội. Vì không đội nào được đá hai ngày liền, không thể xếp lịch và kết quả là danh sách rỗng.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 50`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** quay lui, thử xếp từng trận vào từng ngày. Có `n(n-1)` trận nên không gian tìm kiếm khổng lồ; quay lui có thể "kẹt" ở cuối lịch và phải lùi rất xa.
@@ -5933,6 +6488,17 @@ words = ["code", "cafe", "eden", "edge"]
 words = ["aaaa", "bbbb", "cccc", "dddd"]
 → []
 ```
+
+### Giải thích ví dụ
+
+Với trên `"able"`, trái `"area"`, phải `"echo"`, dưới `"also"`: góc trên trái cùng là `a`, góc trên phải cùng là `e`, góc dưới trái cùng là `a`, góc dưới phải cùng là `o`. Đổi vai hai từ trên và trái, đồng thời đổi vai hai từ phải và dưới, được khung thứ hai.
+
+### Giới hạn
+
+- `4 ≤ words.length ≤ 15`
+- `words[i].length = 4`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Các từ `words[i]` đôi một khác nhau
 
 ### Cách nghĩ
 

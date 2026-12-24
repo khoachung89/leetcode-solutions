@@ -226,6 +226,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Gốc 1 không có cây con trái nên đứng đầu kết quả. Cây con phải có gốc 2 với con trái là 3, nên 3 được liệt kê trước 2, cho ra `[1, 3, 2]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 100]`
+- `-100 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Đệ quy:** ba dòng: duyệt trái, ghi nút, duyệt phải. Đúng ngay, nhưng với cây suy biến thành chuỗi 10⁴ nút có thể tràn ngăn xếp lời gọi ở một số ngôn ngữ, và đề muốn ta hiểu điều gì đang xảy ra bên dưới.
@@ -331,6 +340,14 @@ n = 2
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Gốc 1 thì 2 và 3 nằm hết bên phải, xếp được 2 kiểu. Gốc 2 thì 1 ở bên trái và 3 ở bên phải, chỉ có 1 kiểu. Gốc 3 thì 1 và 2 nằm hết bên trái, lại có 2 kiểu. Tổng cộng 5 cây.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 8`
 
 ### Cách nghĩ
 
@@ -438,6 +455,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ đầu, `1 < 2 < 3` nên cây hợp lệ. Ở ví dụ thứ hai, gốc là 5 nhưng con phải lại là 4, nhỏ hơn gốc; số 3 trong cây con phải cũng nhỏ hơn 5, nên kết quả là `false`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-2³¹ ≤ Node.val ≤ 2³¹ - 1`
+
 ### Cách nghĩ
 
 - **Ý tưởng sai phổ biến:** chỉ so mỗi nút với **con trực tiếp** của nó (`left.val < node.val < right.val`). Phản ví dụ: cây `[5, 4, 6, null, null, 3, 7]`. Mọi cặp cha-con đều ổn, nhưng `3` nằm trong cây con **phải** của `5` mà lại nhỏ hơn `5`.
@@ -544,6 +570,15 @@ root = [2, 3, 1]
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
+### Giải thích ví dụ
+
+Trong cây ban đầu, 3 nằm bên trái gốc 1 nên sai thứ tự. Đổi giá trị 1 và 3 cho nhau thì gốc là 3, con trái là 1, và 2 là con phải của 1. Lúc này cả 1 và 2 đều nhỏ hơn 3 và 2 lớn hơn 1, nên cây hợp lệ.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 1000]`
+- `-2³¹ ≤ Node.val ≤ 2³¹ - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt in-order lấy dãy giá trị, sắp xếp lại, rồi ghi ngược vào cây theo in-order. Đúng, nhưng O(n log n) thời gian và O(n) bộ nhớ.
@@ -646,6 +681,15 @@ p = [1, 2, 1], q = [1, 1, 2]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ở ví dụ đầu, hai cây đều có gốc 1, con trái 2, con phải 3 nên giống hệt nhau. Ở ví dụ thứ hai, số 2 là con trái ở cây `p` nhưng là con phải ở cây `q`, khác hình dạng nên kết quả là `false`.
+
+### Giới hạn
+
+- Số nút của mỗi cây nằm trong khoảng `[0, 100]`
+- `-10⁴ ≤ Node.val ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -750,6 +794,15 @@ root = [1]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ở ví dụ đầu, tầng dưới cùng đọc từ trái sang là `3, 4, 4, 3`, soi gương vẫn như cũ nên cây đối xứng. Ở ví dụ thứ hai, cả hai nút 2 đều chỉ có con phải là 3; đúng ra nút bên trái phải có con phải còn nút bên phải phải có con trái, nên kết quả là `false`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -859,6 +912,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tầng đầu chỉ có gốc 3. Tầng hai là hai con của nó, 9 và 20. Nút 9 không có con, nút 20 có hai con 15 và 7, tạo thành tầng ba.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 2000]`
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Cách vòng vo:** duyệt DFS, mang theo độ sâu `d` của từng nút và thêm giá trị vào danh sách thứ `d`. Cách này đúng (vì DFS thăm con trái trước con phải nên mỗi tầng vẫn ra từ trái sang phải), nhưng thứ tự "theo tầng" không phải là thứ tự tự nhiên của DFS; ta phải tự sắp lại bằng chỉ số.
@@ -956,6 +1018,15 @@ root = []
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Tầng đầu là `[3]`. Tầng hai đọc từ phải sang trái nên 20 đứng trước 9. Tầng ba quay lại chiều trái sang phải, được `[15, 7]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 2000]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -1058,6 +1129,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Đường dài nhất đi từ gốc 3 qua 20 rồi xuống 15 (hoặc 7), gồm 3 nút. Nhánh bên trái `3 → 9` chỉ có 2 nút nên không ảnh hưởng tới kết quả.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-100 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - Đây là bài "đo đạc" cơ bản nhất trên cây, và có hai góc nhìn cho cùng một đáp án.
@@ -1156,6 +1236,20 @@ preorder = [1, 2], inorder = [2, 1]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Tiền thứ tự ghi gốc trước nên gốc là 3. Trong dãy trung thứ tự, bên trái số 3 chỉ có 9, bên phải là `15, 20, 7`, nên 9 là con trái. Nhóm bên phải có 20 đứng trước trong tiền thứ tự nên 20 là con phải của gốc, với hai con 15 và 7.
+
+### Giới hạn
+
+- `1 ≤ preorder.length ≤ 3000`
+- `inorder.length = preorder.length`
+- `-3000 ≤ preorder[i], inorder[i] ≤ 3000`
+- `preorder` và `inorder` gồm các giá trị đôi một khác nhau
+- Mỗi giá trị của `inorder` cũng xuất hiện trong `preorder`
+- `preorder` đảm bảo là kết quả duyệt tiền thứ tự của cây
+- `inorder` đảm bảo là kết quả duyệt trung thứ tự của cây
 
 ### Cách nghĩ
 
@@ -1265,6 +1359,20 @@ inorder = [2, 1], postorder = [2, 1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Hậu thứ tự ghi gốc sau cùng nên gốc là 3. Trong dãy trung thứ tự, bên trái số 3 là 9, bên phải là `15, 20, 7`. Trong nhóm bên phải, 20 đứng cuối ở hậu thứ tự nên là gốc của nhóm, với con trái 15 và con phải 7.
+
+### Giới hạn
+
+- `1 ≤ inorder.length ≤ 3000`
+- `postorder.length = inorder.length`
+- `-3000 ≤ inorder[i], postorder[i] ≤ 3000`
+- `inorder` và `postorder` gồm các giá trị đôi một khác nhau
+- Mỗi giá trị của `postorder` cũng xuất hiện trong `inorder`
+- `inorder` đảm bảo là kết quả duyệt trung thứ tự của cây
+- `postorder` đảm bảo là kết quả duyệt hậu thứ tự của cây
+
 ### Cách nghĩ
 
 - **Bám vào bài đã biết:** đây là "anh em sinh đôi" của [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105). Hãy tự hỏi: *trong [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105), preorder đóng vai trò gì?* Nó chỉ cho ta **gốc** của mỗi đoạn. Vậy ở đây, postorder có chỉ ra gốc không?
@@ -1370,6 +1478,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cây có ba tầng, từ trên xuống là `[3]`, `[9, 20]`, `[15, 7]`. Liệt kê ngược từ tầng sâu nhất được `[[15, 7], [9, 20], [3]]`; bên trong mỗi tầng vẫn đọc từ trái sang phải.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 2000]`
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Cái gì thay đổi so với [102. Binary Tree Level Order Traversal](#p0102)?** Nội dung mỗi tầng giữ nguyên; chỉ **thứ tự giữa các tầng** bị đảo. Đây khác với [103. Binary Tree Zigzag Level Order Traversal](#p0103), nơi thứ tự **bên trong** tầng thay đổi.
@@ -1464,6 +1581,16 @@ nums = [5]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Gốc là `-3`, bên trái là `-10`, bên phải là nút 5 có hai con 0 và 9. Mọi giá trị bên trái nhỏ hơn gốc, bên phải lớn hơn gốc, và hai cây con của gốc cao 1 và 2, chỉ chênh nhau 1. Cây lấy 0 làm gốc cũng có thể hợp lệ.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- `nums` được sắp xếp tăng nghiêm ngặt
 
 ### Cách nghĩ
 
@@ -1568,6 +1695,15 @@ head = [1, 3]
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cây có gốc `-3`, con trái `-10`, con phải 5 với hai con 0 và 9. Đọc cây theo thứ tự tăng dần được đúng danh sách `-10, -3, 0, 5, 9`, và hai cây con của gốc cao 1 và 2 nên cây cân bằng.
+
+### Giới hạn
+
+- Số nút của `head` nằm trong khoảng `[0, 2·10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -1681,6 +1817,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cây con trái của gốc có đường `2 → 3 → 4` nên cao 3, còn cây con phải chỉ có một nút 2 nên cao 1. Hai bên chênh nhau 2, vượt mức cho phép, nên kết quả là `false`. Ở ví dụ đầu, hai bên cao 1 và 2 nên vẫn cân bằng.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 5000]`
+- `-10⁴ ≤ Node.val ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Cách ngây thơ (từ trên xuống):** tại mỗi nút, gọi hàm tính chiều cao ([104. Maximum Depth of Binary Tree](#p0104)) cho hai cây con, so sánh, rồi kiểm tra tiếp hai con. Đúng, nhưng chiều cao của một nút sâu bị tính lại ở **mọi tổ tiên** của nó. Với cây dạng chuỗi, tổng chi phí là O(n²).
@@ -1788,6 +1933,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Nút 9 là lá và nằm ngay dưới gốc, nên đường `3 → 9` có 2 nút, ngắn nhất. Ở ví dụ thứ hai, cây là một chuỗi thẳng `2 → 3 → 4 → 5 → 6`; lá duy nhất là 6 nên độ sâu là 5, dù các nút phía trên đều thiếu con trái.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁵]`
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên:** bài [104. Maximum Depth of Binary Tree](#p0104) tính độ sâu lớn nhất bằng `1 + max(trái, phải)`, vậy đổi `max` thành `min` là xong? **Sai.** Với cây `[1, 2]`, nút gốc có con trái nhưng không có con phải. Công thức `1 + min(1, 0)` cho ra 1, trong khi gốc **không phải lá**, đường đi ngắn nhất phải đi xuống tới nút 2, đáp án là 2.
@@ -1886,6 +2040,16 @@ root = [], targetSum = 0
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Đường `5 → 4 → 11 → 2` đi từ gốc tới một lá và có tổng `5 + 4 + 11 + 2 = 22`, nên kết quả là `true`. Ở ví dụ thứ hai, hai đường từ gốc tới lá có tổng `1 + 2 = 3` và `1 + 3 = 4`, không đường nào bằng 5.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 5000]`
+- `-1000 ≤ Node.val ≤ 1000`
+- `-1000 ≤ targetSum ≤ 1000`
 
 ### Cách nghĩ
 
@@ -1995,6 +2159,16 @@ root = [1, 2], targetSum = 0
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Có hai đường từ gốc tới lá đạt tổng 22 là `5 + 4 + 11 + 2` và `5 + 8 + 4 + 5`. Các đường còn lại không đạt: `5 + 4 + 11 + 7 = 27`, `5 + 8 + 13 = 26` và `5 + 8 + 4 + 1 = 18`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 5000]`
+- `-1000 ≤ Node.val ≤ 1000`
+- `-1000 ≤ targetSum ≤ 1000`
+
 ### Cách nghĩ
 
 - **Xuất phát từ [112. Path Sum](#p0112):** ta đã biết cách mang "phần còn thiếu" xuống từng nút. Khác biệt duy nhất: bây giờ phải nhớ được **cả đường**, để khi tới một lá hợp lệ thì có cái mà ghi lại.
@@ -2102,6 +2276,15 @@ root = [0]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
+### Giải thích ví dụ
+
+Duyệt tiền thứ tự cây này cho dãy `1, 2, 3, 4, 5, 6`: gốc 1, rồi cả nhánh trái 2, 3, 4, rồi nhánh phải 5, 6. Sau khi biến đổi, mỗi nút chỉ còn con phải là nút kế tiếp trong dãy, nên giữa các số trong kết quả đều có `null`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 2000]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -2222,6 +2405,15 @@ root = [1]
 
 - Cây được viết theo từng tầng; ở kết quả, `#` đánh dấu cuối mỗi tầng (nơi `next` là `null`).
 
+### Giải thích ví dụ
+
+Ở tầng hai, `next` của 2 trỏ tới 3. Ở tầng ba, `4 → 5 → 6 → 7`, trong đó 5 và 6 khác cha nhưng vẫn kề nhau nên cũng được nối. Các nút 1, 3 và 7 ở cuối tầng trỏ tới `null`, được ghi là `#`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 2¹² - 1]`
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt theo tầng (BFS) bằng hàng đợi, trong mỗi tầng nối các nút liên tiếp. Đúng, O(n) thời gian, nhưng hàng đợi giữ cả một tầng, tới O(n) bộ nhớ.
@@ -2335,6 +2527,15 @@ root = [5]
 
 - Cây được viết theo từng tầng; ở kết quả, `#` đánh dấu cuối mỗi tầng (nơi `next` là `null`).
 
+### Giải thích ví dụ
+
+Ở tầng ba, nút 3 không có con trái nên ngay bên phải 5 là 7, và `next` của 5 trỏ thẳng tới 7. Các nút cuối tầng 1, 3 và 7 trỏ tới `null`, được ghi là `#`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 6000]`
+- `-100 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS bằng hàng đợi vẫn chạy được y như trước, tốn O(n) bộ nhớ.
@@ -2441,6 +2642,15 @@ root = [-3]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đường `15 → 20 → 7` có tổng `15 + 20 + 7 = 42` và không đi qua gốc. Kéo đường đi lên gốc thì phải cộng thêm `-10` và bỏ bớt một nhánh dưới, tốt nhất chỉ được `15 + 20 - 10 + 9 = 34`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 3·10⁴]`
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp nút làm hai đầu đường đi rồi tính tổng trên đường nối chúng: O(n²) cặp, mỗi cặp tốn thêm thời gian tìm đường. Quá chậm.
@@ -2544,6 +2754,16 @@ root = [0]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, ba đường từ gốc tới lá là `4 → 9 → 5`, `4 → 9 → 1` và `4 → 0`, đọc thành 495, 491 và 40. Tổng là `495 + 491 + 40 = 1026`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `0 ≤ Node.val ≤ 9`
+- Độ sâu của cây không vượt quá `10`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường gốc-lá dưới dạng danh sách chữ số (hoặc chuỗi), rồi chuyển từng đường thành số và cộng lại. Đúng nhưng mỗi đường phải sao chép và chuyển đổi, tốn thêm bộ nhớ và thời gian.
@@ -2642,6 +2862,15 @@ root = []
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ghi gốc 1 trước; gốc không có cây con trái nên sang cây con phải, ghi 2 rồi mới tới con trái của nó là 3, được `[1, 2, 3]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 100]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -2745,6 +2974,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Gốc 1 không có cây con trái, nên phải xong cây con phải rồi mới ghi 1. Trong cây con phải, nút 3 là con của 2 nên được ghi trước 2. Thứ tự cuối cùng là `[3, 2, 1]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 100]`
+- `-100 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Đệ quy:** gọi trái, gọi phải, ghi nút. Dễ, nhưng đề muốn ta tự quản lý ngăn xếp.
@@ -2844,6 +3082,15 @@ root = [1, null, 3]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Tầng hai có 2 và 3, nhìn từ bên phải chỉ thấy 3. Tầng ba có 5 và 4, chỉ thấy 4. Ở ví dụ thứ hai, tầng ba và tầng bốn chỉ có các nút 4 và 5 thuộc nhánh trái, không bị che nên vẫn thấy.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 100]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -2947,6 +3194,16 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tầng đầu có 1 nút, tầng hai có 2 nút, tầng cuối được lấp từ trái sang ba nút 4, 5, 6 và còn thiếu một chỗ. Tổng cộng `1 + 2 + 3 = 6` nút.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 5·10⁴]`
+- `0 ≤ Node.val ≤ 5·10⁴`
+- Cây đảm bảo là cây hoàn chỉnh
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả cây và đếm, O(n). Đúng cho mọi cây, nhưng bỏ phí thông tin "cây hoàn chỉnh".
@@ -3049,6 +3306,15 @@ root = []
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Hai con `2` và `7` của gốc đổi chỗ, nên tầng thứ hai thành `7, 2`. Bên trong mỗi nhánh, `6, 9` dưới nút `7` thành `9, 6`, còn `1, 3` dưới nút `2` thành `3, 1`. Đọc theo tầng được `[4, 7, 2, 9, 6, 3, 1]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 100]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -3158,6 +3424,16 @@ root = [1], k = 1
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cây chứa các giá trị `1, 2, 3, 4, 5, 6` khi xếp từ nhỏ đến lớn. Với `k = 3`, giá trị đứng thứ ba là `3`.
+
+### Giới hạn
+
+- Số nút của cây là `n`
+- `1 ≤ k ≤ n ≤ 10⁴`
+- `0 ≤ Node.val ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -3270,6 +3546,18 @@ root = [2, 1], p = 2, q = 1
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Các nút được ghi bằng giá trị của chúng.
 
+### Giải thích ví dụ
+
+Nút `2` nằm ở nhánh trái của `6`, nút `8` nằm ở nhánh phải, nên chỉ cây con gốc `6` mới chứa cả hai. Ở ví dụ thứ hai, `4` là con phải của `2`, và một nút được tính là hậu duệ của chính nó, nên đáp án là chính nút `2`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 10⁵]`
+- `-10⁹ ≤ Node.val ≤ 10⁹`
+- Mọi `Node.val` đôi một khác nhau
+- `p ≠ q`
+- `p` và `q` đều có mặt trong BST
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tìm đường đi từ gốc tới `p`, đường đi từ gốc tới `q`, rồi lấy nút chung cuối cùng của hai đường. Cách này đúng cho mọi cây nhị phân, nhưng chưa dùng gì tới tính chất BST.
@@ -3378,6 +3666,18 @@ root = [1, 2], p = 1, q = 2
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Các nút được ghi bằng giá trị của chúng.
 
+### Giải thích ví dụ
+
+`5` và `1` là hai con của gốc `3`, nằm ở hai nhánh khác nhau, nên nút sâu nhất chứa cả hai là `3`. Ở ví dụ thứ hai, `4` nằm dưới `5` theo đường `5 → 2 → 4`, nên tổ tiên chung thấp nhất là chính `5`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 10⁵]`
+- `-10⁹ ≤ Node.val ≤ 10⁹`
+- Mọi `Node.val` đôi một khác nhau
+- `p ≠ q`
+- `p` và `q` đều có mặt trong cây
+
 ### Cách nghĩ
 
 - Ở [235. Lowest Common Ancestor of a Binary Search Tree](#p0235), giá trị cho biết nên đi trái hay phải. Ở đây giá trị không nói gì về vị trí, nên không thể "lái" việc tìm kiếm; phải dò cây.
@@ -3480,6 +3780,15 @@ root = [-1, -2, null, -3]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Cây có hai lá là `5` và `3`. Nút `2` chỉ có con phải là `5`, nên đường xuống lá này là `1->2->5`. Lá `3` nối thẳng với gốc, cho đường `1->3`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 100]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -3584,6 +3893,15 @@ root = [7]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Chọn gốc `3` cùng hai nút ở tầng dưới cùng là `3` và `1`, được `3 + 3 + 1 = 7`. Không nút nào trong số này là cha của nút khác. Nếu lấy hai nút ở tầng giữa thì chỉ được `2 + 3 = 5`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `0 ≤ Node.val ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -3699,6 +4017,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cây có hai lá là con trái: `9` là con trái của `3`, còn `15` là con trái của `20`. Lá `7` là con phải nên không tính. Tổng là `9 + 15 = 24`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]` (riêng ví dụ thứ ba thử thêm cây rỗng)
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - Duyệt cây (DFS hay BFS đều được) là điều hiển nhiên. Cái khó duy nhất: khi đứng tại một lá, ta **không biết** nó là con trái hay con phải, vì nút không có con trỏ ngược lên cha.
@@ -3796,6 +4123,15 @@ grid = [[0]]
 ```
 
 - Cây được viết theo từng tầng, mỗi nút là `[isLeaf, val]`; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Lưới có cả 0 lẫn 1 nên gốc là nút trong, viết `[0, 1]`. Bốn phần tư mỗi phần chỉ có một ô nên đều là lá: trên trái `0` thành `[1, 0]`, trên phải và dưới trái `1` thành `[1, 1]`, dưới phải `0` thành `[1, 0]`. Riêng `val` của nút trong ghi gì cũng được.
+
+### Giới hạn
+
+- `n = grid.length = grid[i].length`
+- `n = 2^x` với `0 ≤ x ≤ 6`
 
 ### Cách nghĩ
 
@@ -3902,6 +4238,15 @@ root = []
 
 - Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
 
+### Giải thích ví dụ
+
+Gốc `1` đứng một mình ở tầng đầu. Ba con của nó là `3, 2, 4` tạo thành tầng thứ hai. Chỉ nút `3` có con, là `5` và `6`, nên tầng cuối là `[5, 6]`.
+
+### Giới hạn
+
+- Chiều cao của cây N-phân không vượt quá `1000`
+- Tổng số nút nằm trong khoảng `[0, 10⁴]`
+
 ### Cách nghĩ
 
 - **Nhận dạng:** "gom theo tầng" là dấu hiệu của **duyệt theo chiều rộng (BFS)**. Đây chính là [102. Binary Tree Level Order Traversal](#p0102) nhưng thay "con trái, con phải" bằng "mọi con trong `children`".
@@ -4001,6 +4346,16 @@ root = [], targetSum = 0
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ba đường đi xuống có tổng 8 là `5 → 3`, `5 → 2 → 1` và `-3 → 11`. Không đường nào bắt đầu từ gốc `10`, và đường `5 → 3` cũng không kết thúc ở lá.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 1000]`
+- `-10⁹ ≤ Node.val ≤ 10⁹`
+- `-1000 ≤ targetSum ≤ 1000`
 
 ### Cách nghĩ
 
@@ -4111,6 +4466,16 @@ deserialize(kết quả của serialize) → [2, 1, 3]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cây có gốc `2`, con trái `1`, con phải `3`, đúng là một BST. `serialize` đổi cây thành một chuỗi theo định dạng tự chọn, rồi một đối tượng `Codec` mới chỉ đọc chuỗi đó mà vẫn dựng lại đúng `[2, 1, 3]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `0 ≤ Node.val ≤ 10⁴`
+- Cây đầu vào chắc chắn là một cây nhị phân tìm kiếm
+
 ### Cách nghĩ
 
 - **Dùng lại bài cây tổng quát** ([297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297)): ghi phép duyệt kèm ký hiệu `#` cho mọi con rỗng. Đúng, nhưng với `n` nút có tới `n + 1` ký hiệu rỗng, gần gấp đôi chuỗi. Bài này đòi **gọn**, nên phải hỏi: BST cho thêm thông tin gì mà cây thường không có?
@@ -4214,6 +4579,18 @@ root = [], key = 0
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Nút `3` có hai con là `2` và `4`. Khi xóa `3`, có thể đưa `4` lên thay chỗ và giữ `2` làm con trái của nó, thứ tự BST vẫn đúng vì `2 < 4 < 5`. Đưa `2` lên thay cũng là đáp án hợp lệ. Ở ví dụ thứ hai, cây không có khóa `0` nên giữ nguyên.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+- Các nút có giá trị đôi một khác nhau
+- `root` là một cây nhị phân tìm kiếm hợp lệ
+- `-10⁵ ≤ key ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -4330,6 +4707,15 @@ root = [2, 1, 3]
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Cây có gốc `1`, con phải `2`, và nút `2` này lại có con trái cũng là `2`. Giá trị `2` xuất hiện 2 lần, `1` chỉ 1 lần, nên mode là `[2]`. Ở ví dụ thứ ba, cả ba giá trị đều có một lần nên trả về hết.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cây bất kỳ thứ tự nào, đếm tần suất bằng bảng băm rồi lấy các giá trị có tần suất lớn nhất. O(n) thời gian nhưng tốn O(n) bộ nhớ, và hoàn toàn **bỏ phí** tính chất BST.
@@ -4434,6 +4820,15 @@ root = [7]
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Hai lá `2` và `-3` có tổng cây con là chính giá trị của chúng, còn gốc có tổng `5 + 2 + (-3) = 4`. Ba tổng `2`, `-3`, `4` đều xuất hiện đúng một lần nên hòa nhau, vì vậy phải trả về cả ba.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt lại toàn bộ cây con để tính tổng. Cây suy biến thành chuỗi sẽ tốn O(n²).
@@ -4532,6 +4927,15 @@ root = [9]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cây có bốn tầng: `1`, rồi `2, 3`, rồi `4, 5, 6`, và tầng cuối chỉ có nút `7` (con trái của `5`). Nút `4` nằm lệch trái hơn nhưng ở tầng trên, nên đáp án là `7`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-2³¹ ≤ Node.val ≤ 2³¹ - 1`
 
 ### Cách nghĩ
 
@@ -4634,6 +5038,15 @@ root = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tầng đầu chỉ có gốc `1`. Tầng hai gồm `3` và `2`, lớn nhất là `3`. Tầng ba gồm `5`, `3` và `9`, lớn nhất là `9`. Ghép lại được `[1, 3, 9]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-2³¹ ≤ Node.val ≤ 2³¹ - 1`
+
 ### Cách nghĩ
 
 - Từ khóa "**mỗi tầng**" gần như chỉ thẳng tới **duyệt theo tầng** (BFS).
@@ -4728,6 +5141,15 @@ root = [1, null, 5]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Cây chứa các giá trị 1, 2, 3, 4, 6. Hai nút `1` và `2` chỉ chênh nhau 1, và vì các giá trị đều là số nguyên khác nhau nên không cặp nào có hiệu nhỏ hơn.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 10⁴]`
+- `0 ≤ Node.val ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -4830,6 +5252,17 @@ root = []
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Gốc `4` cộng thêm các giá trị lớn hơn nó: `4 + 5 + 6 + 7 + 8 = 30`. Tương tự `6` thành `6 + 7 + 8 = 21`, còn `8` lớn nhất nên giữ nguyên. Nút `0` cộng tất cả các giá trị khác thành `36`, và nút `1` cũng thành `36` vì chỉ thiếu số 0.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-10⁴ ≤ Node.val ≤ 10⁴`
+- Các giá trị trong cây đôi một khác nhau
+- `root` được bảo đảm là một cây nhị phân tìm kiếm hợp lệ
 
 ### Cách nghĩ
 
@@ -4936,6 +5369,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Đường dài nhất nối một lá ở tầng cuối với nút `3`, chẳng hạn `4 → 2 → 1 → 3`, gồm 3 cạnh. Đường giữa hai lá `4` và `5` qua nút `2` chỉ có 2 cạnh.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-100 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, tính chiều sâu cây con trái và phải bằng một lần duyệt riêng, rồi lấy tổng. Mỗi lần tính chiều sâu tốn O(n), tổng cộng O(n²) với cây lệch.
@@ -5037,6 +5479,15 @@ quadTree1 = [[1, 0]], quadTree2 = [[1, 1]]
 ```
 
 - Cây được viết theo từng tầng, mỗi nút là `[isLeaf, val]`; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Lưới thứ nhất có hai phần tư trên toàn 1, hai phần tư dưới toàn 0. Ở lưới thứ hai, phần tư trên trái toàn 1, trên phải lẫn lộn 0 và 1, dưới trái toàn 1, dưới phải toàn 0. Lấy OR: phần trên phải thành toàn 1 nhờ lưới thứ nhất nên gọn lại thành một lá, phần dưới trái thành 1 nhờ lưới thứ hai, chỉ phần dưới phải vẫn là 0.
+
+### Giới hạn
+
+- `quadTree1` và `quadTree2` đều là cây tứ phân hợp lệ, mỗi cây biểu diễn một lưới `n * n`
+- `n = 2^x` với `0 ≤ x ≤ 9`
 
 ### Cách nghĩ
 
@@ -5147,6 +5598,15 @@ root = []
 
 - Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
 
+### Giải thích ví dụ
+
+Gốc `1` có ba con `3`, `2`, `4`, và nút `3` có hai con `5`, `6`. Đường dài nhất từ gốc xuống lá là `1 → 3 → 5` (hoặc `1 → 3 → 6`), chứa `3` nút.
+
+### Giới hạn
+
+- Tổng số nút nằm trong khoảng `[0, 10⁴]`
+- Độ sâu của cây N-phân không vượt quá `1000`
+
 ### Cách nghĩ
 
 - **Liên hệ bài quen:** đây là [104. Maximum Depth of Binary Tree](#p0104) cho cây nhị phân, chỉ thay "con trái, con phải" bằng "mọi phần tử của `children`".
@@ -5242,6 +5702,15 @@ root = [21, 7, 14, 1, 1, 2, 2, 3, 3]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, nút `4` có tổng bên trái `2 + 3 + 5 = 10` và bên phải `9 + 7 = 16`, nghiêng 6. Nút `2` nghiêng `|3 - 5| = 2`, nút `9` thiếu con trái nên nghiêng `|0 - 7| = 7`, các lá nghiêng 0. Tổng là `6 + 2 + 7 = 15`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-1000 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, gọi một hàm tính tổng cây con trái và cây con phải. Mỗi lần tính tổng tốn O(kích thước cây con), nên trên cây lệch (như một danh sách) tổng chi phí là O(n²).
@@ -5330,6 +5799,17 @@ root = [1], subRoot = [1]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Nút `4` trong `root` có con trái `1` và con phải `2`, bên dưới không còn gì, giống hệt `subRoot`. Ở ví dụ thứ hai, nút `2` lại có thêm con `0`, nên cây con dưới nút `4` không còn khớp và kết quả là `false`.
+
+### Giới hạn
+
+- Số nút của cây `root` nằm trong khoảng `[1, 2000]`
+- Số nút của cây `subRoot` nằm trong khoảng `[1, 1000]`
+- `-10⁴ ≤ root.val ≤ 10⁴`
+- `-10⁴ ≤ subRoot.val ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -5439,6 +5919,16 @@ root = []
 
 - Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
 
+### Giải thích ví dụ
+
+Ghi gốc `1` trước, rồi sang con đầu tiên là `3` và đi hết các con của nó là `5`, `6`. Sau đó mới đến hai con còn lại của gốc là `2` và `4`, thành `[1, 3, 5, 6, 2, 4]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `0 ≤ Node.val ≤ 10⁴`
+- Chiều cao của cây N-phân không vượt quá `1000`
+
 ### Cách nghĩ
 
 - **Đệ quy là định nghĩa:** `visit(node)`: ghi `node.val`, rồi gọi `visit` cho từng con. Ba dòng, đúng ngay. Đề bài gợi ý làm thêm bản **không đệ quy**, và đó mới là chỗ đáng học.
@@ -5537,6 +6027,16 @@ root = []
 
 - Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
 
+### Giải thích ví dụ
+
+Nút `3` chỉ được ghi sau khi đã ghi hai con `5` và `6`. Tiếp theo là hai lá `2`, `4`, và gốc `1` đứng cuối cùng vì phải chờ cả ba con của nó, thành `[5, 6, 3, 2, 4, 1]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `0 ≤ Node.val ≤ 10⁴`
+- Chiều cao của cây N-phân không vượt quá `1000`
+
 ### Cách nghĩ
 
 - **Đệ quy:** `visit(node)`: gọi `visit` cho từng con, rồi mới ghi `node.val`. Dễ. Bản không đệ quy mới là thử thách.
@@ -5630,6 +6130,15 @@ root1 = [], root2 = []
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Hai gốc chồng lên nhau thành `1 + 2 = 3`. Tầng dưới cho `3 + 1 = 4` và `2 + 3 = 5`. Ở tầng cuối, mỗi nút `5`, `4`, `7` chỉ có trong một cây nên được giữ nguyên giá trị.
+
+### Giới hạn
+
+- Số nút của cả hai cây nằm trong khoảng `[0, 2000]`
+- `-10⁴ ≤ Node.val ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -5731,6 +6240,18 @@ root = [1], val = 5, depth = 1
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Hai nút mới mang giá trị `1` được chèn ngay dưới gốc `4`. Cây con cũ gốc `2` thành con trái của nút mới bên trái, cây con cũ gốc `6` thành con phải của nút mới bên phải, nên giữa `2` và `6` có hai chỗ trống `null`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- Độ sâu của cây nằm trong khoảng `[1, 10⁴]`
+- `-100 ≤ Node.val ≤ 100`
+- `-10⁵ ≤ val ≤ 10⁵`
+- `1 ≤ depth ≤ d + 1`, với `d` là độ sâu của cây
 
 ### Cách nghĩ
 
@@ -5839,6 +6360,15 @@ root = [1]
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Kết quả là số thực, được phép sai số rất nhỏ.
 
+### Giải thích ví dụ
+
+Tầng gốc chỉ có `3`. Tầng hai có `9` và `20`, trung bình `29 / 2 = 14.5`. Tầng ba có `15` và `7`, trung bình `22 / 2 = 11`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-2³¹ ≤ Node.val ≤ 2³¹ - 1`
+
 ### Cách nghĩ
 
 - Đề bài hỏi theo **tầng**, nên câu hỏi đầu tiên là: cách duyệt nào cho ta các nút **theo từng tầng**? Đó là **duyệt theo chiều rộng (BFS)**.
@@ -5939,6 +6469,15 @@ root = [2, 2, 2, 3, null, 3, null]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Cây con gồm nút `2` với con trái `4` xuất hiện hai lần: một lần ngay dưới gốc, một lần dưới nút `3`. Lá `4` xuất hiện ba lần: dưới mỗi nút `2` và là con phải của `3`. Mỗi hình dạng chỉ trả về một đại diện nên kết quả có hai cây.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 5000]`
+- `-200 ≤ Node.val ≤ 200`
 
 ### Cách nghĩ
 
@@ -6044,6 +6583,17 @@ root = [1], k = 2
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Hai nút `5` và `4` có tổng đúng bằng 9 (cặp `3` và `6` cũng vậy), nên kết quả là `true`. Ở ví dụ thứ hai, hai giá trị lớn nhất cộng lại chỉ được `6 + 7 = 13`, không thể tới 28.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-10⁴ ≤ Node.val ≤ 10⁴`
+- `root` được bảo đảm là một cây nhị phân tìm kiếm hợp lệ
+- `-10⁵ ≤ k ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Nhận diện:** đây chính là Two Sum ([1. Two Sum](01-mang-va-bang-bam.md#p0001)), chỉ khác là các số nằm trong cây thay vì trong mảng. Câu hỏi then chốt vẫn y nguyên: khi đứng ở giá trị `v`, *giá trị `k - v` đã gặp chưa?*
@@ -6140,6 +6690,16 @@ nums = [7]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Số lớn nhất là `6` nên làm gốc. Đoạn bên trái `[3, 2, 1]` có `3` lớn nhất, bên phải nó là `2`, rồi đến `1`, nên tạo thành một chuỗi các con phải. Đoạn bên phải `[0, 5]` có gốc `5` với con trái `0`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 1000`
+- `0 ≤ nums[i] ≤ 1000`
+- Các số nguyên trong `nums` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -6247,6 +6807,16 @@ root = [5]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cây có 3 tầng nên lưới có 3 hàng và 7 cột. Gốc `1` nằm giữa ở cột 3; `2` nằm giữa nửa trái ở cột 1, `3` nằm giữa nửa phải ở cột 5. Nút `4` là con phải của `2` nên ở cột 2, ngay bên phải cột của cha nó.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 2¹⁰]`
+- `-99 ≤ Node.val ≤ 99`
+- Độ sâu của cây nằm trong khoảng `[1, 10]`
+
 ### Cách nghĩ
 
 - **Đừng nghĩ theo từng nút trước.** Câu hỏi đầu tiên là: lưới to bao nhiêu? Kích thước chỉ phụ thuộc **chiều cao** `h` (tính theo số cạnh): `h + 1` hàng và `2^(h+1) - 1` cột, đúng bằng số nút của một cây **hoàn hảo** cao `h` xếp theo in-order.
@@ -6342,6 +6912,15 @@ root = [1, 3, 2, 5]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Tầng cuối có các nút `5`, `3`, một chỗ trống, rồi `9`. Chỗ trống nằm giữa hai đầu nên vẫn được tính, độ rộng là `4`. Hai tầng trên chỉ rộng 1 và 2.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 3000]`
+- `-100 ≤ Node.val ≤ 100`
 
 ### Cách nghĩ
 
@@ -6441,6 +7020,18 @@ root = [1], low = 1, high = 1
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đoạn cho phép là 1 đến 3 nên phải bỏ nút `0` và nút `4`. Nút `2` vốn nằm dưới `0` được nối thẳng lên làm con trái của `3`, còn `1` vẫn là con trái của `2`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `0 ≤ Node.val ≤ 10⁴`
+- Giá trị của các nút trong cây đôi một khác nhau
+- `root` được bảo đảm là một cây nhị phân tìm kiếm hợp lệ
+- `0 ≤ low ≤ high ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -6544,6 +7135,16 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Các giá trị phân biệt trong cây là 2, 5 và 7. Nhỏ nhất là 2 nên nhỏ thứ hai là `5`. Ở ví dụ thứ hai, mọi nút đều mang giá trị 2 nên không có giá trị thứ hai, trả về `-1`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 25]`
+- `1 ≤ Node.val ≤ 2³¹ - 1`
+- `root.val = min(root.left.val, root.right.val)` với mỗi nút trong của cây
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả cây, gom mọi giá trị vào tập hợp, sắp xếp rồi lấy phần tử thứ hai. Đúng, nhưng bỏ phí tính chất đặc biệt của cây.
@@ -6638,6 +7239,16 @@ root = []
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Từ gốc `5` đi xuống con phải `5` rồi xuống tiếp con phải `5`, cả ba nút cùng giá trị, đường này có 2 cạnh. Hai lá `1` ở bên trái không nối thành đường cùng giá trị được vì nút giữa chúng là `4`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-1000 ≤ Node.val ≤ 1000`
+- Độ sâu của cây không vượt quá `1000`
 
 ### Cách nghĩ
 
@@ -6745,6 +7356,17 @@ root = [1], val = 1
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Nút có giá trị 2 là con trái của gốc, bên dưới có hai con `1` và `3`, nên trả về cả cây con `[2, 1, 3]`. Ở ví dụ thứ hai, trong cây không có số 5 nên kết quả là rỗng.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 5000]`
+- `1 ≤ Node.val ≤ 10⁷`
+- `root` là một cây nhị phân tìm kiếm
+- `1 ≤ val ≤ 10⁷`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt toàn bộ cây (DFS/BFS) để tìm giá trị: O(n). Cách này đúng với mọi cây nhị phân, nhưng bỏ phí tính chất BST.
@@ -6841,6 +7463,18 @@ root = [40, 20, 60, 10, 30, 50, 70], val = 25
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Số 5 lớn hơn gốc `4` nên phải nằm bên phải, lại nhỏ hơn `7` nên nằm bên trái của `7`. Chỗ con trái của `7` đang trống, nên `5` trở thành lá mới ở đó.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[0, 10⁴]`
+- `-10⁸ ≤ Node.val ≤ 10⁸`
+- Các giá trị `Node.val` đôi một khác nhau
+- `-10⁸ ≤ val ≤ 10⁸`
+- `val` được bảo đảm chưa có trong cây BST ban đầu
 
 ### Cách nghĩ
 
@@ -6945,6 +7579,15 @@ root = [1, null, 3]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cây chứa các giá trị 1, 2, 3, 4, 6. Các cặp như `(1, 2)`, `(2, 3)` hay `(3, 4)` đều chênh nhau đúng 1, và không có hai nút nào bằng nhau, nên hiệu nhỏ nhất là `1`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 100]`
+- `0 ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lấy mọi giá trị, so sánh mọi cặp: O(n²). Hoặc gom giá trị rồi sắp xếp: O(n log n). Cả hai đều bỏ phí tính chất BST.
@@ -7043,6 +7686,15 @@ root = [1, 1, 0, 1, 1, 0, 1, 0]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Con phải của gốc mang giá trị 0 và có hai con là 0 và 1. Con trái là lá mang số 0, không chứa số 1 nào nên bị cắt. Nút 0 ở giữa vẫn được giữ vì bên dưới nó còn một nút 1.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 200]`
+- `Node.val` là `0` hoặc `1`
 
 ### Cách nghĩ
 
@@ -7145,6 +7797,18 @@ root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 0
 - Các nút được ghi bằng giá trị của chúng.
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Từ nút 5 đi xuống qua nút 2 thì tới 7 và 4 sau 2 cạnh. Đi ngược lên nút cha 3 rồi sang nhánh kia thì tới nút 1, cũng sau 2 cạnh. Vậy kết quả là `[7, 4, 1]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 500]`
+- `0 ≤ Node.val ≤ 500`
+- Các giá trị `Node.val` đôi một khác nhau
+- `target` là giá trị của một nút trong cây
+- `0 ≤ k ≤ 1000`
+
 ### Cách nghĩ
 
 - **Khó khăn:** đi xuống từ `target` thì dễ, nhưng các nút ở khoảng cách `k` còn có thể nằm "phía trên": đi lên tổ tiên rồi rẽ xuống một nhánh khác. Mà nút cây chỉ biết con, không biết cha.
@@ -7241,6 +7905,16 @@ root = [0, 1, 3, null, 2]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Hai nút sâu nhất là 7 và 4, cùng ở độ sâu 3. Cả hai là con của nút 2, nên cây con gốc 2 là cây con nhỏ nhất chứa đủ chúng; cây con gốc 5 hay gốc 3 cũng chứa nhưng lớn hơn.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 500]`
+- `0 ≤ Node.val ≤ 500`
+- Các giá trị của các nút trong cây đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -7343,6 +8017,15 @@ root1 = [1], root2 = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Đọc các lá từ trái sang phải, cả hai cây đều cho dãy `6, 7, 4, 9, 8`. Hình dạng bên trong của chúng khác nhau, nhưng đề chỉ so dãy lá nên trả về `true`.
+
+### Giới hạn
+
+- Số nút của mỗi cây nằm trong khoảng `[1, 200]`
+- Giá trị các nút của cả hai cây nằm trong khoảng `[0, 200]`
+
 ### Cách nghĩ
 
 - Bài không quan tâm hình dạng cây, chỉ quan tâm **thứ tự các lá**. Vậy câu hỏi là: *duyệt kiểu nào thì gặp lá theo đúng thứ tự trái sang phải?*
@@ -7441,6 +8124,20 @@ preorder = [1, 2], postorder = [2, 1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
+### Giải thích ví dụ
+
+Cây có gốc 1, bên trái là nút 2 với hai con 4 và 5, bên phải là nút 3 với hai con 6 và 7. Duyệt trước (gốc, trái, phải) cho `1, 2, 4, 5, 3, 6, 7`; duyệt sau (trái, phải, gốc) cho `4, 5, 2, 6, 7, 3, 1`, khớp cả hai dãy đã cho.
+
+### Giới hạn
+
+- `1 ≤ preorder.length ≤ 30`
+- `1 ≤ preorder[i] ≤ preorder.length`
+- Các giá trị trong `preorder` đôi một khác nhau
+- `postorder.length = preorder.length`
+- `1 ≤ postorder[i] ≤ postorder.length`
+- Các giá trị trong `postorder` đôi một khác nhau
+- Đảm bảo `preorder` và `postorder` là thứ tự duyệt trước và duyệt sau của cùng một cây nhị phân
 
 ### Cách nghĩ
 
@@ -7546,6 +8243,14 @@ n = 1
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Với 7 nút, bỏ gốc ra còn 6 nút chia cho hai bên, và mỗi bên phải có số nút lẻ: 1 và 5, 3 và 3, hoặc 5 và 1. Cây đầy đủ 5 nút có 2 hình dạng, cây 1 nút và 3 nút chỉ có 1 hình dạng, nên có `2 + 1 + 2 = 5` cây.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 20`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi cây nhị phân có `n` nút rồi lọc ra cây đầy đủ. Số cây nhị phân bùng nổ theo số Catalan, phần lớn bị loại, rất lãng phí.
@@ -7647,6 +8352,15 @@ root = [1]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, cây có các giá trị 1, 5, 7. Xếp tăng dần rồi nối bằng con phải ta được dây `1 → 5 → 7`; các ô `null` trong kết quả là những chỗ con trái bị bỏ trống.
+
+### Giới hạn
+
+- Số nút của cây đã cho nằm trong khoảng `[1, 100]`
+- `0 ≤ Node.val ≤ 1000`
 
 ### Cách nghĩ
 
@@ -7753,6 +8467,18 @@ get_root() → [1, 2, 3, 4]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cây ban đầu có gốc 1 và con trái 2. Chỗ trống kế tiếp là con phải của gốc, nên `insert(3)` trả về nút cha 1. Tầng hai đã đầy, nút mới tiếp theo thành con trái của nút 2, nên `insert(4)` trả về 2.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `0 ≤ Node.val ≤ 5000`
+- `root` là một cây nhị phân hoàn chỉnh
+- `0 ≤ val ≤ 5000`
+- Có tối đa `10⁴` lệnh gọi `insert` và `get_root`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần `insert`, chạy BFS từ gốc để tìm nút đầu tiên còn thiếu con. Đúng nhưng mỗi lần tốn O(n), cả chuỗi thao tác thành O(n²).
@@ -7852,6 +8578,17 @@ root = [5], low = 5, high = 5
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Các giá trị trong cây là 3, 5, 7, 10, 15, 18. Những giá trị thuộc đoạn `[7, 15]` là 7, 10 và 15, có tổng `7 + 10 + 15 = 32`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 2·10⁴]`
+- `1 ≤ Node.val ≤ 10⁵`
+- `1 ≤ low ≤ high ≤ 10⁵`
+- Các giá trị `Node.val` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -7957,6 +8694,15 @@ root1 = [], root2 = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Lật nút 1 để đổi chỗ hai nhánh 2 và 3, lật nút 3 để nút 6 từ con trái sang con phải, rồi lật nút 5 để đổi chỗ 7 và 8. Sau ba lần lật, cây thứ nhất giống hệt cây thứ hai.
+
+### Giới hạn
+
+- Số nút của mỗi cây nằm trong khoảng `[0, 100]`
+- Mỗi cây có các giá trị nút đôi một khác nhau, nằm trong khoảng `[0, 99]`
+
 ### Cách nghĩ
 
 - **Định nghĩa đệ quy tự nhiên:** hai cây tương đương khi gốc bằng nhau, và hai cặp con khớp nhau **thẳng** (trái-trái, phải-phải) hoặc **chéo** (trái-phải, phải-trái).
@@ -8058,6 +8804,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Hai tầng đầu gồm nút 1 và hai nút 2, 3 đều kín. Tầng cuối có 4, 5, 6 dồn hết về bên trái, chỉ thiếu chỗ ngoài cùng bên phải, nên trả về `true`. Ở ví dụ thứ hai, nút 7 đứng sau một chỗ trống nên không đạt.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 100]`
+- `1 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Cách ngây thơ:** đếm số nút từng tầng, kiểm tra tầng nào cũng đủ `2^d` nút, rồi riêng tầng cuối kiểm tra "dồn trái". Làm được nhưng rườm rà và dễ sai ở tầng áp chót (một nút ở tầng áp chót có thể thiếu con phải trong khi nút bên phải nó lại có con).
@@ -8156,6 +8911,15 @@ root = [0]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cả 6 nút của cây đều mang giá trị 1 nên trả về `true`. Ở ví dụ thứ hai, có một nút mang giá trị 5 giữa các nút giá trị 2 nên trả về `false`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 100]`
+- `0 ≤ Node.val < 100`
+
 ### Cách nghĩ
 
 - "Mọi giá trị bằng nhau" là một điều kiện so sánh **từng cặp**, nghe như phải so O(n²) cặp. Nhưng bằng nhau có tính **bắc cầu**: chỉ cần mọi nút bằng **một mốc chung**. Mốc tự nhiên nhất là giá trị của gốc.
@@ -8250,6 +9014,15 @@ root = [0]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Gốc có một con trái, và nút này lại có hai con. Đặt một camera ở nút con đó thì nó giám sát chính nó, gốc ở phía trên và hai lá ở phía dưới, đủ cả 4 nút.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `Node.val = 0`
 
 ### Cách nghĩ
 
@@ -8354,6 +9127,19 @@ root = [1, 2, 3], voyage = [1, 2, 3]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, duyệt trước cây ban đầu cho `1, 2, 3`. Lật nút 1 để đổi chỗ hai con thì thành `1, 3, 2`, đúng `voyage`. Ở ví dụ đầu, duyệt trước luôn bắt đầu bằng gốc 1 mà `voyage` lại bắt đầu bằng 2, nên không thể.
+
+### Giới hạn
+
+- Số nút của cây là `n`
+- `n = voyage.length`
+- `1 ≤ n ≤ 100`
+- `1 ≤ Node.val, voyage[i] ≤ n`
+- Các giá trị trong cây đôi một khác nhau
+- Các giá trị trong `voyage` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập nút để lật, 2ⁿ khả năng, không khả thi.
@@ -8456,6 +9242,17 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, con trái có 3 xu, gốc và con phải không có xu nào. Chuyển một xu lên gốc tốn 1 lần, chuyển một xu nữa qua gốc rồi sang con phải tốn 2 lần, tổng cộng 3.
+
+### Giới hạn
+
+- Số nút của cây là `n`
+- `1 ≤ n ≤ 100`
+- `0 ≤ Node.val ≤ n`
+- Tổng của mọi `Node.val` là `n`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng việc chuyển từng đồng xu, tìm nút thừa gần nút thiếu nhất... rất rối, và khó chứng minh tham lam nào là tối ưu.
@@ -8555,6 +9352,15 @@ root = [1, 2, 3, 4, 6, 5, 7]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Nút 9 ở cột -1. Gốc 3 ở cột 0; nút 15 là con trái của 20 nên lùi từ cột 1 về cột 0, đứng dưới 3 trong cùng nhóm. Nút 20 ở cột 1, nút 7 ở cột 2. Đọc từ trái sang phải được `[[9], [3, 15], [20], [7]]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `0 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên:** duyệt theo tầng (BFS) rồi gom vào bảng băm `cột → danh sách`. BFS đã cho thứ tự theo hàng, nhưng vẫn vướng quy tắc cuối cùng: hai nút **cùng hàng, cùng cột** phải xếp theo giá trị, mà BFS lại đưa chúng ra theo thứ tự trái phải. Ta sẽ phải sắp xếp lại từng nhóm nhỏ, khá rườm rà.
@@ -8650,6 +9456,15 @@ root = [2, 2, 1, null, 1, 0, null, 0]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Đổi số thành chữ thì gốc là `a`, hai con là `b` và `c`, bốn lá là `d`, `e`, `d`, `e`. Đọc từ lá lên gốc được `"dba"`, `"eba"`, `"dca"`, `"eca"`; nhỏ nhất theo thứ tự từ điển là `"dba"`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 8500]`
+- `0 ≤ Node.val ≤ 25`
 
 ### Cách nghĩ
 
@@ -8751,6 +9566,18 @@ root = [1, 2, 3, null, 4], x = 2, y = 3
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `4` là con phải của `2`, còn `5` là con phải của `3`. Cả hai cùng nằm ở độ sâu 2 mà cha khác nhau, nên là anh em họ. Ở ví dụ đầu, `4` nằm ở độ sâu 2 còn `3` ở độ sâu 1, nên kết quả là `false`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 100]`
+- `1 ≤ Node.val ≤ 100`
+- Giá trị của các nút đôi một khác nhau
+- `x ≠ y`
+- `x` và `y` đều có trong cây
+
 ### Cách nghĩ
 
 - Định nghĩa cho biết chính xác ta cần gì về mỗi nút: **độ sâu** và **cha**. Bài toán quy về việc thu thập hai thông tin đó.
@@ -8850,6 +9677,17 @@ root = [5, 2, 3, null, 1], val = 4
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Cây đã cho được dựng từ mảng `[1, 4, 2, 3]`. Thêm `5` vào cuối được `[1, 4, 2, 3, 5]`: số lớn nhất là `5` nên nó thành gốc mới. Mọi phần tử cũ đều đứng bên trái `5`, nên toàn bộ cây cũ trở thành cây con trái, còn bên phải để trống.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 100]`
+- `1 ≤ Node.val ≤ 100`
+- Các giá trị trong cây đôi một khác nhau
+- `1 ≤ val ≤ 100`
 
 ### Cách nghĩ
 
@@ -8958,6 +9796,16 @@ preorder = [5]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Phần tử đầu `8` là gốc. Các số nhỏ hơn 8 là `5, 1, 7` tạo thành cây con trái có gốc `5` với hai con `1` và `7`. Các số lớn hơn là `10, 12` tạo thành cây con phải: gốc `10`, con phải `12`, chỗ con trái ghi `null`.
+
+### Giới hạn
+
+- `1 ≤ preorder.length ≤ 100`
+- `1 ≤ preorder[i] ≤ 1000`
+- Các giá trị trong `preorder` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chèn lần lượt từng giá trị vào cây BST bắt đầu từ gốc. Chèn theo đúng thứ tự tiền thứ tự cho ra đúng cây ban đầu, nhưng mỗi lần chèn đi từ gốc xuống, tệ nhất O(n²) khi cây lệch.
@@ -9060,6 +9908,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Bốn đường từ gốc xuống lá đọc thành `100`, `101`, `110`, `111`, tức là 4, 5, 6, 7. Tổng là `4 + 5 + 6 + 7 = 22`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `Node.val` là `0` hoặc `1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** ghi lại đường đi thành chuỗi bit, tới lá thì đổi chuỗi sang số. Mỗi lá tốn O(h) để dựng và đổi chuỗi.
@@ -9151,6 +10008,15 @@ root = [5, 5]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Gốc `8` là tổ tiên của nút `1` (đường đi 8, 3, 1), hiệu là `8 - 1 = 7`. Các cặp khác đều kém hơn, chẳng hạn `14 - 8 = 6`. Hiệu giữa `14` và `1` tuy lớn hơn nhưng hai nút này không phải tổ tiên của nhau.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 5000]`
+- `0 ≤ Node.val ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -9253,6 +10119,15 @@ traversal = "1-401--349---90--88"
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+`1` không có dấu `-` nên là gốc. `2` và `5` có một dấu `-` nên là hai con của gốc. `3` và `4` đứng sau `2` với hai dấu `-` nên là hai con của `2`; tương tự, `6` và `7` là hai con của `5`.
+
+### Giới hạn
+
+- Số nút của cây ban đầu nằm trong khoảng `[1, 1000]`
+- `1 ≤ Node.val ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -9372,6 +10247,16 @@ root = [5]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Nút lớn nhất `8` giữ nguyên. Nút `7` thành `7 + 8 = 15`, nút `6` thành `6 + 7 + 8 = 21`, nút `5` thành `26`. Gốc `4` thành `4 + 5 + 6 + 7 + 8 = 30`. Tiếp tục với các giá trị nhỏ hơn được `33`, `35`, `36`, và nút `0` cũng là `36`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 100]`
+- `0 ≤ Node.val ≤ 100`
+- Các giá trị trong cây đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt cả cây để cộng các giá trị lớn hơn. O(n²) và còn phải cẩn thận không đọc nhầm giá trị đã bị sửa.
@@ -9470,6 +10355,16 @@ root = [1, 2, -3, -5, null, 4, null], limit = -1
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, đường `1, 2, -5` có tổng `-2`, nhỏ hơn `limit = -1`. Hai nút `2` và `-5` chỉ nằm trên đường này nên bị xoá. Đường `1, -3, 4` có tổng 2, đủ ngưỡng, nên ba nút `1`, `-3`, `4` được giữ lại.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 5000]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+- `-10⁹ ≤ limit ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -9573,6 +10468,17 @@ root = [1], to_delete = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Xoá nút `3` làm hai con của nó là `6` và `7` tách ra thành hai cây riêng. Xoá nút `5` (một lá) làm nút `2` mất con phải. Phần còn lại quanh gốc `1` là cây `[1, 2, null, 4]`, nên rừng có 3 cây.
+
+### Giới hạn
+
+- Số nút của cây đã cho không quá `1000`
+- Mỗi nút có một giá trị riêng, nằm trong khoảng từ `1` đến `1000`
+- `to_delete.length ≤ 1000`
+- `to_delete` chứa các giá trị khác nhau trong khoảng từ `1` đến `1000`
 
 ### Cách nghĩ
 
@@ -9684,6 +10590,16 @@ root = [0, 1, 3, null, 2]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Các lá sâu nhất là `7` và `4`, cùng ở độ sâu 3 và cùng là con của nút `2`. Nút thấp nhất chứa cả hai trong cây con chính là `2`, nên trả về cây `[2, 7, 4]`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `0 ≤ Node.val ≤ 1000`
+- Giá trị của các nút trong cây đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chạy BFS để tìm độ sâu lớn nhất và danh sách lá sâu nhất, rồi tìm tổ tiên chung thấp nhất (LCA) của cả nhóm, ví dụ bằng cách áp dụng LCA hai nút ([236. Lowest Common Ancestor of a Binary Tree](#p0236)) lặp lại. Làm được, nhưng phải đi cây nhiều lượt và cài đặt khá dài.
@@ -9790,6 +10706,18 @@ root = [1, 2, 3], n = 3, x = 2
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Người thứ nhất chọn nút `3`. Người thứ hai chọn nút `2` thì chặn được lối lên gốc và chiếm cả cây con của `2` gồm `2, 4, 5, 8, 9, 10, 11`, tổng cộng 7 nút. Người thứ nhất chỉ còn tô được `3, 6, 7, 1`, tức 4 nút, nên người thứ hai chắc chắn thắng.
+
+### Giới hạn
+
+- Số nút của cây là `n`
+- `1 ≤ x ≤ n ≤ 100`
+- `n` là số lẻ
+- `1 ≤ Node.val ≤ n`
+- Các giá trị trong cây đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi nút xuất phát cho người thứ hai rồi mô phỏng cả ván chơi với mọi nước đi của hai bên. Đó là bài toán trò chơi trên cây, không gian trạng thái bùng nổ theo cấp số mũ.
@@ -9891,6 +10819,15 @@ root = [5]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tầng 1 có tổng 1, tầng 2 có tổng `7 + 0 = 7`, tầng 3 có tổng `7 + (-8) = -1`. Tổng lớn nhất là 7 nên trả về tầng 2.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - Bài hỏi về **tổng theo tầng**, nên câu hỏi đầu tiên là: cách duyệt nào đưa ta qua cây *từng tầng một*? Đó là **duyệt theo chiều rộng (BFS)** với hàng đợi, xử lý trọn một tầng mỗi vòng.
@@ -9991,6 +10928,18 @@ find(5) → false
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Khôi phục cây được gốc `0`, hai con là `1` và `2`, rồi hai con của `1` là `3` và `4`. Vì vậy `find(1)` và `find(3)` trả về `true`. Giá trị 5 phải là con trái của nút `2`, nhưng nút này không có con nên `find(5)` trả về `false`.
+
+### Giới hạn
+
+- `TreeNode.val = -1`
+- Chiều cao của cây nhị phân không quá `20`
+- Tổng số nút nằm trong khoảng `[1, 10⁴]`
+- Tổng số lệnh gọi `find()` nằm trong khoảng `[1, 10⁴]`
+- `0 ≤ target ≤ 10⁶`
 
 ### Cách nghĩ
 
@@ -10094,6 +11043,15 @@ root = [42]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tầng sâu nhất là tầng thứ tư, chỉ có hai nút `7` (con của `4`) và `8` (con của `6`). Tổng là `7 + 8 = 15`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `1 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Cách hai lượt:** lượt đầu tìm độ sâu lớn nhất của cây (như [104. Maximum Depth of Binary Tree](#p0104)), lượt sau duyệt lại và cộng các nút có độ sâu bằng giá trị đó. Đúng, O(n), nhưng phải duyệt cây hai lần.
@@ -10196,6 +11154,15 @@ root1 = [], root2 = []
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cây thứ nhất chứa 1, 2, 4, cây thứ hai chứa 0, 1, 3. Gộp lại và xếp tăng dần được `[0, 1, 1, 2, 3, 4]`; số 1 có ở cả hai cây nên xuất hiện hai lần.
+
+### Giới hạn
+
+- Số nút của mỗi cây nằm trong khoảng `[0, 5000]`
+- `-10⁵ ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả hai cây theo thứ tự bất kỳ, gom hết giá trị rồi sắp xếp: O((m + n) log(m + n)). Đúng, nhưng bỏ phí thông tin quý nhất của đề: đây là hai cây **tìm kiếm**.
@@ -10297,6 +11264,15 @@ root = [2, 4]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Nút gốc 6 là số chẵn và có các cháu 2, 7, 1, 3, tổng là 13. Nút 8 cũng chẵn và có một cháu là 5. Nút 7 lẻ nên các cháu 9, 1, 4 không được tính; tổng cuối là `13 + 5 = 18`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `1 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Cách nhìn từ trên xuống hai tầng:** đứng ở mỗi nút chẵn, đi xuống bốn đứa cháu (con trái của con trái, con phải của con trái, ...) và cộng. Cách này đúng, nhưng phải kiểm tra rất nhiều con trỏ null và mã dễ rối.
@@ -10396,6 +11372,15 @@ root = [1, 2, null, 2, null, 2], target = 2
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Lúc đầu có hai lá mang giá trị 2: một lá dưới nút 2 bên trái, một lá dưới nút 3; cả hai bị xóa. Khi đó nút 2 bên trái mất con duy nhất, trở thành lá có giá trị 2 nên cũng bị xóa. Còn lại `1`, con phải `3` và lá `4`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 3000]`
+- `1 ≤ Node.val, target ≤ 1000`
 
 ### Cách nghĩ
 
@@ -10498,6 +11483,15 @@ root = [1, 1]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Tổng cả cây là 21. Cắt cạnh giữa 1 và 2, một phần gồm các nút 2, 4, 5 có tổng 11, phần kia gồm 1, 3, 6 có tổng 10. Tích `11 * 10 = 110` là lớn nhất.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[2, 5·10⁴]`
+- `1 ≤ Node.val ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -10607,6 +11601,16 @@ root = [1, 4, 4, null, 2, 2, null, 1, null, 6, 8, null, null, null, null, 1, 3]
 - Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Con phải của gốc mang giá trị 4, con trái của nó là 2, và nút 2 này có con phải là 8. Đi xuống theo ba nút đó đọc được đúng `4, 2, 8`, nên trả về `true`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 2500]`
+- Số nút của danh sách nằm trong khoảng `[1, 100]`
+- `1 ≤ Node.val ≤ 100` với mọi nút của danh sách liên kết và của cây nhị phân
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi nút của cây, thử khớp danh sách bằng DFS đi xuống. Nếu khớp hết thì trả về đúng. Chi phí O(n · m) với `n` nút cây và `m` phần tử danh sách. Với giới hạn đề (n ≤ 2500, m ≤ 100) cách này đủ nhanh, và là lời giải phổ biến.
@@ -10715,6 +11719,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Bắt đầu ở con phải của gốc, rẽ phải, rồi rẽ trái, rồi lại rẽ phải thì đi được 3 cạnh. Nút cuối cùng đó chỉ có con phải, mà bước kế tiếp phải rẽ trái, nên đường zigzag dừng lại ở độ dài 3.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 5·10⁴]`
+- `1 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi nút, thử hai hướng xuất phát và đi zigzag hết mức. Mỗi lần đi mất tới O(chiều cao), tổng O(n · h), xấu nhất O(n²) với cây lệch.
@@ -10819,6 +11832,15 @@ root = [-4, -2, -5]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Cây con có gốc 3 gồm con trái 2, con phải 5, và nút 5 có hai con 4, 6. Đây là một BST hợp lệ với tổng `3 + 2 + 5 + 4 + 6 = 20`. Cả cây thì không phải BST, vì con trái của gốc 1 lại là 4.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 4·10⁴]`
+- `-4·10⁴ ≤ Node.val ≤ 4·10⁴`
 
 ### Cách nghĩ
 
@@ -10929,6 +11951,16 @@ target = 4
 
 - Hàm nhận cây gốc, bản sao của nó và nút `target` trong cây gốc; nút được ghi bằng giá trị của nó.
 
+### Giải thích ví dụ
+
+`target` là nút 3, nằm ở vị trí con phải của gốc trong cây gốc. Vì vậy kết quả là nút con phải của gốc trong cây bản sao, cũng mang giá trị 3 nhưng là một nút khác trong bộ nhớ.
+
+### Giới hạn
+
+- Số nút của cây `tree` nằm trong khoảng `[1, 10⁴]`
+- Giá trị các nút của `tree` đôi một khác nhau
+- Nút `target` là một nút của cây `original` và không phải `null`
+
 ### Cách nghĩ
 
 - **Cách ngây thơ:** tìm trong `cloned` một nút có `val == target.val`. Nếu mọi giá trị đều khác nhau thì cách này đúng. Nhưng câu hỏi mở rộng của đề hỏi: *nếu giá trị được phép lặp lại thì sao?* Khi đó tìm theo giá trị có thể dừng ở một nút khác cùng giá trị, sai vị trí.
@@ -11036,6 +12068,15 @@ root = [1]
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 - Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
+### Giải thích ví dụ
+
+Cây ban đầu là một chuỗi `1, 2, 3, 4` chỉ nghiêng sang phải. Đưa 2 lên làm gốc, con trái là 1, con phải là 3, và 4 nằm dưới 3: vẫn đúng thứ tự BST, còn hai bên của gốc cao 1 và 2 nên chỉ chênh nhau 1.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁴]`
+- `1 ≤ Node.val ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Cách nghĩ phức tạp:** dùng các phép xoay như cây AVL hay cây đỏ đen để sửa từng chỗ lệch. Làm được, nhưng nhiều trường hợp, dễ sai, và đây là việc của cấu trúc dữ liệu tự cân bằng chứ không phải của một bài phỏng vấn.
@@ -11139,6 +12180,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Gốc 3 luôn tốt. Nút 4 và nút 5 bên phải lần lượt lớn hơn mọi nút phía trên, còn nút 3 ở dưới cùng bên trái có đường đi `3, 1, 3` không chứa số nào lớn hơn 3. Hai nút mang giá trị 1 không tốt vì phía trên có 3, nên có 4 nút tốt.
+
+### Giới hạn
+
+- Số nút của cây nhị phân nằm trong khoảng `[1, 10⁵]`
+- Giá trị mỗi nút nằm trong khoảng `[-10⁴, 10⁴]`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, đi lại từ gốc xuống để tìm giá trị lớn nhất trên đường: O(n · h), tệ tới O(n²) với cây dạng chuỗi.
@@ -11238,6 +12288,15 @@ root = [9]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Cây có ba đường từ gốc tới lá. Đường `2, 3, 3` xếp lại được thành `3, 2, 3`, đường `2, 1, 1` xếp lại được thành `1, 2, 1`. Đường `2, 3, 1` có ba chữ số khác nhau nên không thể đối xứng, vậy có 2 đường.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 9`
 
 ### Cách nghĩ
 
@@ -11345,6 +12404,16 @@ distance = 3
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Cây chỉ có hai lá là 3 và 4. Đường đi giữa chúng là `4 → 2 → 1 → 3`, dài 3 cạnh, không vượt quá `distance = 3`, nên có 1 cặp.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 2¹⁰]`
+- `1 ≤ Node.val ≤ 100`
+- `1 ≤ distance ≤ 10`
 
 ### Cách nghĩ
 
@@ -11455,6 +12524,15 @@ root = [5, 9, 1, 3, 5, 7]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tầng 0 là `1`, số lẻ. Tầng 1 là `10, 4`, đều chẵn và giảm. Tầng 2 là `3, 7, 9`, đều lẻ và tăng. Tầng 3 là `12, 8, 6, 2`, đều chẵn và giảm. Mọi tầng đều đúng luật nên kết quả là `true`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁶`
+
 ### Cách nghĩ
 
 - Luật được phát biểu **theo từng tầng, đọc từ trái sang phải**. Đó chính xác là thứ tự mà **duyệt theo chiều rộng (BFS)** cho ra, nên không cần nghĩ tới cách nào khác.
@@ -11554,6 +12632,20 @@ edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]
 nums = [7], edges = []
 → [-1]
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 0 không có tổ tiên nên là -1. Đỉnh 1 (giá trị 3) có cha là đỉnh 0 (giá trị 2), nguyên tố cùng nhau, nên là 0. Đỉnh 2 (giá trị 3) có cha cũng mang giá trị 3 nên phải lên tới đỉnh 0. Đỉnh 3 (giá trị 2) nguyên tố cùng nhau ngay với cha là đỉnh 1.
+
+### Giới hạn
+
+- `nums.length = n`
+- `1 ≤ nums[i] ≤ 50`
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[j].length = 2`
+- `0 ≤ u_j, v_j < n`
+- `u_j ≠ v_j`
 
 ### Cách nghĩ
 
@@ -11656,6 +12748,20 @@ trees = [[5, 4], [3]]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Cây gốc 3 có hai lá là 2 và 5. Thay lá 2 bằng cây `[2, 1]` và lá 5 bằng cây `[5, 4]`, ta còn một cây duy nhất. Đọc cây theo thứ tự trái, gốc, phải được `1, 2, 3, 4, 5`, tăng dần, nên đó là BST hợp lệ.
+
+### Giới hạn
+
+- `n = trees.length`
+- `1 ≤ n ≤ 5·10⁴`
+- Số nút của mỗi cây nằm trong khoảng `[1, 3]`
+- Mỗi nút trong đầu vào có thể có con nhưng không có cháu
+- Không có hai gốc nào của `trees` cùng giá trị
+- Mọi cây trong đầu vào đều là BST hợp lệ
+- `1 ≤ TreeNode.val ≤ 5·10⁴`
 
 ### Cách nghĩ
 
@@ -11762,6 +12868,20 @@ parents = [-1, 2, 3, 0, 2, 4, 1], nums = [2, 3, 4, 5, 6, 7, 8]
 → [1, 1, 1, 1, 1, 1, 1]
 ```
 
+### Giải thích ví dụ
+
+Cây con của gốc chứa đủ các giá trị 1, 2, 3, 4 nên số nhỏ nhất còn thiếu là 5. Giá trị 1 chỉ có ở gốc, nên cây con của các nút 1 (gồm 2), 2 (gồm 3 và 4) và 3 (gồm 4) đều thiếu ngay số 1.
+
+### Giới hạn
+
+- `n = parents.length = nums.length`
+- `2 ≤ n ≤ 10⁵`
+- `0 ≤ parents[i] ≤ n - 1` với `i ≠ 0`
+- `parents[0] = -1`
+- `parents` tạo thành một cây hợp lệ
+- `1 ≤ nums[i] ≤ 10⁵`
+- Các giá trị `nums[i]` đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, thu thập mọi giá trị trong cây con rồi tìm số thiếu nhỏ nhất. Cây dạng chuỗi làm tổng kích thước các cây con lên tới O(n²).
@@ -11865,6 +12985,19 @@ root = [2, 1], startValue = 1, destValue = 2
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Nút `3` là con trái của `1`, còn `6` là con trái của `2`; `1` và `2` là hai con của gốc `5`. Đường đi là `3 → 1 → 5 → 2 → 6`: lên cha hai lần (`UU`), xuống phải (`R`), rồi xuống trái (`L`).
+
+### Giới hạn
+
+- Số nút của cây là `n`
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ Node.val ≤ n`
+- Các giá trị trong cây đôi một khác nhau
+- `1 ≤ startValue, destValue ≤ n`
+- `startValue ≠ destValue`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** coi cây là đồ thị vô hướng (thêm cạnh lên cha) rồi BFS từ nút xuất phát, ghi lại bước đi. Đúng, O(n), nhưng phải dựng danh sách kề và truy vết đường đi.
@@ -11964,6 +13097,18 @@ descriptions = [[7, 3, 0]]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Số `50` không là con của ai nên là gốc, với con trái `20` và con phải `80`. Nút `20` có con trái `15` và con phải `17`, nút `80` có con trái `19`. Viết theo tầng được `[50, 20, 80, 15, 17, 19]`.
+
+### Giới hạn
+
+- `1 ≤ descriptions.length ≤ 10⁴`
+- `descriptions[i].length = 3`
+- `1 ≤ parent_i, child_i ≤ 10⁵`
+- `0 ≤ isLeft_i ≤ 1`
+- Cây nhị phân được mô tả bởi `descriptions` là hợp lệ
 
 ### Cách nghĩ
 
@@ -12065,6 +13210,15 @@ root = [0, 0, 0]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Gốc là `10`, hai con là `4` và `6`; `4 + 6 = 10` đúng bằng gốc nên trả về `true`. Ở ví dụ thứ hai, `3 + 1 = 4` khác `5` nên là `false`.
+
+### Giới hạn
+
+- Cây chỉ gồm nút gốc, con trái và con phải của nó
+- `-100 ≤ Node.val ≤ 100`
+
 ### Cách nghĩ
 
 - Bình thường, bài về cây sẽ cần duyệt (DFS, BFS). Nhưng ở đây **hình dạng cây đã cố định**: luôn có gốc, con trái và con phải, không hơn không kém.
@@ -12150,6 +13304,19 @@ parent = [-1, 0, 0, 0], s = "aabc"
 parent = [-1], s = "z"
 → 1
 ```
+
+### Giải thích ví dụ
+
+Đường đi `3 → 1 → 0` mang các chữ `c, b, a`, hai chữ kề nhau luôn khác nhau, dài 3 nút. Không kéo dài được qua gốc sang nút 2 vì nút 0 và nút 2 cùng mang chữ `a`; nút 1 và nút 4 cũng cùng là `b`.
+
+### Giới hạn
+
+- `n = parent.length = s.length`
+- `1 ≤ n ≤ 10⁵`
+- `0 ≤ parent[i] ≤ n - 1` với mọi `i ≥ 1`
+- `parent[0] = -1`
+- `parent` tạo thành một cây hợp lệ
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -12259,6 +13426,15 @@ root = [0, 0, 0]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Gốc `4` có tổng cả cây là 24 trên 6 nút, trung bình 4, khớp. Nút `5` có `(5 + 6) / 2` làm tròn xuống là 5, khớp. Ba lá `0`, `1`, `6` đều tự khớp. Riêng nút `8` có trung bình `(8 + 0 + 1) / 3 = 3` nên không tính, còn 5 nút.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `0 ≤ Node.val ≤ 1000`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt lại toàn bộ cây con để tính tổng và số nút. Trên cây dạng chuỗi (mỗi nút một con), tổng công việc là 1 + 2 + ... + n = O(n²).
@@ -12358,6 +13534,18 @@ root = [1]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Gốc `2` là phép OR, con trái là lá `1` (đúng). Con phải `3` là phép AND trên hai lá `0` và `1`, cho kết quả sai. Đúng OR sai là đúng, nên trả về `true`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 1000]`
+- `0 ≤ Node.val ≤ 3`
+- Mỗi nút có `0` hoặc `2` con
+- Các nút lá có giá trị `0` hoặc `1`
+- Các nút không phải lá có giá trị `2` hoặc `3`
 
 ### Cách nghĩ
 
@@ -12463,6 +13651,17 @@ root = [1, 2, null, 3, null, 4, null, 5], start = 5
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Phút 1 bệnh lây từ nút 3 sang 1, 10 và 6. Phút 2 tới nút 5, phút 3 tới nút 4, phút 4 tới hai nút 9 và 2. Lúc này cả cây đã nhiễm nên đáp án là 4.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁵`
+- Mỗi nút có một giá trị riêng, không trùng nhau
+- Trong cây có một nút mang giá trị `start`
+
 ### Cách nghĩ
 
 - **Nhận diện:** "mỗi phút lây sang hàng xóm" chính là **BFS theo tầng**: phút thứ `t` nhiễm đúng các nút có khoảng cách `t` tới nút bắt đầu. Đáp án là **khoảng cách xa nhất** từ nút `start` tới một nút bất kỳ.
@@ -12564,6 +13763,16 @@ root = [0, 1, 2, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Tầng 1 là tầng lẻ, có hai giá trị `3, 5` nên đảo thành `5, 3`. Tầng 0 (số 2) và tầng 2 (`8, 13, 21, 34`) là tầng chẵn nên giữ nguyên.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 2¹⁴]`
+- `0 ≤ Node.val ≤ 10⁵`
+- `root` là một cây nhị phân hoàn hảo
 
 ### Cách nghĩ
 
@@ -12670,6 +13879,21 @@ root = [1, 2], queries = [2]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Đường dài nhất của cây ban đầu là `1 → 4 → 5 → 7`, gồm 3 cạnh. Cắt cây con gốc 4 thì các nút 4, 6, 5, 7 mất hết, chỉ còn `1 → 3 → 2` với 2 cạnh, nên chiều cao là 2.
+
+### Giới hạn
+
+- Số nút của cây là `n`
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ Node.val ≤ n`
+- Các giá trị trong cây đôi một khác nhau
+- `m = queries.length`
+- `1 ≤ m ≤ min(n, 10⁴)`
+- `1 ≤ queries[i] ≤ n`
+- `queries[i] ≠ root.val`
 
 ### Cách nghĩ
 
@@ -12779,6 +14003,16 @@ root = [1, 2, 3, 4, 5, 6]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tầng thứ hai `[4, 3]` cần 1 lần đổi. Tầng thứ ba `[7, 6, 8, 5]` cần 2 lần: đổi 7 với 5 được `[5, 6, 8, 7]`, rồi đổi 8 với 7 được `[5, 6, 7, 8]`. Tầng cuối `[9, 10]` đã tăng dần, nên tổng cộng là 3 thao tác.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁵`
+- Các giá trị trong cây đôi một khác nhau
+
 ### Cách nghĩ
 
 - **Tách bài toán:** một phép đổi chỗ không bao giờ trộn hai tầng, nên các tầng **độc lập** với nhau. Đáp án là tổng của từng tầng. Lấy từng tầng bằng BFS theo tầng.
@@ -12881,6 +14115,18 @@ root = [5], queries = [5, 1, 9]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Cây có các giá trị 1, 2, 4, 6, 9, 13, 14, 15. Với 2, số này có sẵn trong cây nên được `[2, 2]`. Với 5, số gần nhất phía dưới là 4 và phía trên là 6. Với 16, số lớn nhất không vượt quá là 15, còn phía trên không có số nào nên ghi `-1`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁶`
+- `n = queries.length`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ queries[i] ≤ 10⁶`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, đi từ gốc xuống như tìm kiếm trong BST, vừa đi vừa ghi nhận ứng viên "sàn" và "trần". Mỗi truy vấn tốn O(chiều cao). Nghe có vẻ là O(log n), nhưng đề **không hứa cây cân bằng**: một cây lệch hẳn về một phía có chiều cao n, và với 10⁵ truy vấn ta rơi vào O(n · m), quá chậm.
@@ -12982,6 +14228,19 @@ n = 4, queries = [[8, 9], [8, 15], [1, 15], [4, 8]]
 → [3, 7, 4, 2]
 ```
 
+### Giải thích ví dụ
+
+Từ 5 tới 3 đi `5 → 2 → 1 → 3` qua 3 cạnh, thêm cạnh mới thành chu trình dài 4. Từ 4 tới 7 đi `4 → 2 → 1 → 3 → 7` qua 4 cạnh, được 5. Từ 2 tới 3 đi `2 → 1 → 3` qua 2 cạnh, được 3.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 30`
+- `m = queries.length`
+- `1 ≤ m ≤ 10⁵`
+- `queries[i].length = 2`
+- `1 ≤ a_i, b_i ≤ 2^n - 1`
+- `a_i ≠ b_i`
+
 ### Cách nghĩ
 
 - **Chu trình gồm gì?** Trong cây, giữa hai đỉnh có đúng một đường đi. Thêm cạnh nối hai đầu đường đi đó tạo thành chu trình, nên độ dài = **khoảng cách trên cây + 1**.
@@ -13082,6 +14341,19 @@ n = 3, edges = [[0, 1], [1, 2]], price = [1, 1, 1]
 n = 1, edges = [], price = [5]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Chọn đỉnh 2 làm gốc. Đường đắt nhất là `2 → 1 → 3 → 4` với tổng `7 + 8 + 6 + 10 = 31`, đường rẻ nhất chỉ gồm chính đỉnh 2 với giá 7. Chi phí là `31 - 7 = 24`, lớn nhất trong mọi cách chọn gốc.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `0 ≤ a_i, b_i ≤ n - 1`
+- `edges` tạo thành một cây hợp lệ
+- `price.length = n`
+- `1 ≤ price[i] ≤ 10⁵`
 
 ### Cách nghĩ
 
@@ -13187,6 +14459,23 @@ k = 1
 edges = [[0, 1]], guesses = [[0, 1]], k = 1
 → 1
 ```
+
+### Giải thích ví dụ
+
+Chọn gốc 0 thì các dự đoán `[1, 3]`, `[0, 1]`, `[2, 4]` đúng. Chọn gốc 1 hoặc gốc 2 thì `[1, 3]`, `[1, 0]`, `[2, 4]` đúng. Gốc 3 và gốc 4 chỉ có 2 dự đoán đúng, nên có 3 đỉnh đạt yêu cầu là 0, 1, 2.
+
+### Giới hạn
+
+- `edges.length = n - 1`
+- `2 ≤ n ≤ 10⁵`
+- `1 ≤ guesses.length ≤ 10⁵`
+- `0 ≤ a_i, b_i, u_j, v_j ≤ n - 1`
+- `a_i ≠ b_i`
+- `u_j ≠ v_j`
+- `edges` tạo thành một cây hợp lệ
+- `guesses[j]` là một cạnh của cây
+- Các dự đoán trong `guesses` đôi một khác nhau
+- `0 ≤ k ≤ guesses.length`
 
 ### Cách nghĩ
 
@@ -13296,6 +14585,17 @@ root = [7], k = 1
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Tổng các tầng lần lượt là 5, `8 + 9 = 17`, `2 + 1 + 3 + 7 = 13` và `4 + 6 = 10`. Xếp giảm dần là 17, 13, 10, 5, nên tổng lớn thứ hai là 13.
+
+### Giới hạn
+
+- Số nút của cây là `n`
+- `1 ≤ n ≤ 10⁵`
+- `1 ≤ Node.val ≤ 10⁶`
+- `1 ≤ k ≤ n`
+
 ### Cách nghĩ
 
 - Bài gồm hai việc tách bạch: **(1)** tính tổng của mỗi tầng, **(2)** chọn phần tử lớn thứ `k` trong một danh sách số.
@@ -13403,6 +14703,15 @@ root = [1]
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
+### Giải thích ví dụ
+
+Gốc `5` không có anh em họ, còn `4` và `9` cùng cha nên cả ba thành 0. Ở tầng cuối, `1` và `10` là con của `4`, `7` là con của `9`: hai nút đầu đều nhận `7`, nút cuối nhận `1 + 10 = 11`.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt cả tầng của nó và cộng các nút khác cha: O(w²) mỗi tầng, tệ nhất O(n²).
@@ -13496,9 +14805,20 @@ n = 7, cost = [1, 5, 2, 2, 3, 3, 1]
 n = 3, cost = [5, 3, 3]
 → 0
 
-n = 1, cost = [42]
-→ 0
+n = 3, cost = [1, 10, 1]
+→ 9
 ```
+
+### Giải thích ví dụ
+
+Bốn đường từ gốc tới lá có tổng `8, 9, 6, 4`. Đưa tất cả về 9: tăng nút 4 thêm 1, tăng nút 7 thêm 2 để hai đường bên phải cùng bằng 6, rồi tăng nút 3 (cha chung của chúng) thêm 3. Tổng cộng `1 + 2 + 3 = 6` thao tác.
+
+### Giới hạn
+
+- `3 ≤ n ≤ 10⁵`
+- `n + 1` là lũy thừa của `2`
+- `cost.length = n`
+- `1 ≤ cost[i] ≤ 10⁴`
 
 ### Cách nghĩ
 
@@ -13594,9 +14914,24 @@ nums = [2, 1, 2, 1, 3, 1]
 edges = [[1, 0, 8]], nums = [2, 2]
 → [0, 1]
 
-edges = [], nums = [5]
-→ [0, 1]
+edges = [[0, 1, 3], [1, 2, 3], [2, 3, 3]], nums = [1, 2, 3, 4]
+→ [9, 4]
 ```
+
+### Giải thích ví dụ
+
+Đường 2 → 5 dài 6, hai đỉnh mang giá trị 2 và 1 khác nhau. Đường 0 → 1 → 4 cũng dài `2 + 4 = 6` nhưng có 3 đỉnh. Các đường dài hơn đều lặp giá trị, chẳng hạn 1 → 2 → 5 có hai số 1. Vì vậy kết quả là `[6, 2]`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 5·10⁴`
+- `edges.length = n - 1`
+- `edges[i].length = 3`
+- `0 ≤ u_i, v_i < n`
+- `1 ≤ length_i ≤ 10³`
+- `nums.length = n`
+- `0 ≤ nums[i] ≤ 5·10⁴`
+- Dữ liệu vào được sinh sao cho `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -13700,9 +15035,24 @@ nums = [1, 1, 0, 3, 1, 2, 1, 1, 0]
 edges = [[1, 0, 3], [0, 2, 4], [0, 3, 5]], nums = [1, 1, 0, 2]
 → [5, 2]
 
-edges = [], nums = [7]
-→ [0, 1]
+edges = [[0, 1, 4]], nums = [2, 2]
+→ [4, 2]
 ```
+
+### Giải thích ví dụ
+
+Đường `1 → 2 → 4` có giá trị `1, 0, 1` (chỉ số 1 lặp hai lần) và độ dài `3 + 6 = 9`. Đường `1 → 3 → 6 → 8` cũng dài `1 + 5 + 3 = 9` nhưng có 4 đỉnh, nên số đỉnh ít nhất là 3. Không thể kéo dài đường đầu lên gốc 0 vì khi đó giá trị 1 xuất hiện ba lần.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 5·10⁴`
+- `edges.length = n - 1`
+- `edges[i].length = 3`
+- `0 ≤ u_i, v_i < n`
+- `1 ≤ length_i ≤ 10³`
+- `nums.length = n`
+- `0 ≤ nums[i] ≤ 5·10⁴`
+- Dữ liệu đảm bảo `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -13813,6 +15163,21 @@ edges = [[0, 1], [0, 2]], nums = [0, -1, -2], k = 3
 → 3
 ```
 
+### Giải thích ví dụ
+
+Đảo đỉnh 0 và ba đỉnh lá 3, 4, 6 (mỗi lá cách gốc đúng 2 cạnh nên hợp lệ). Giá trị các đỉnh 0, 1, 2, 5 đổi dấu thành `-4, 8, 6, 2`; ba lá 3, 4, 6 bị đảo hai lần nên giữ nguyên `3, 7, 5`. Tổng là `-4 + 8 + 6 + 2 + 3 + 7 + 5 = 27`.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 5·10⁴`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < n`
+- `nums.length = n`
+- `-5·10⁴ ≤ nums[i] ≤ 5·10⁴`
+- `1 ≤ k ≤ 50`
+- Dữ liệu đảm bảo `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập đỉnh để đảo: 2^n, không khả thi.
@@ -13914,6 +15279,23 @@ queries = [[0, 3, 1], [3, 0, 2], [1, 2, 0]]
 → [30000, 30000, 20000]
 ```
 
+### Giải thích ví dụ
+
+Truy vấn `[2, 3, 4]`: cả ba đỉnh đều nối với đỉnh 1, nên cần các cạnh `1 - 2`, `1 - 3`, `1 - 4` với tổng `3 + 5 + 4 = 12`. Truy vấn `[0, 2, 5]`: đường từ 0 tới 5 đã đi qua đỉnh 2, nên chỉ cần đường này, tốn `2 + 3 + 6 = 11`.
+
+### Giới hạn
+
+- `3 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i].length = 3`
+- `0 ≤ u_i, v_i < n`
+- `1 ≤ w_i ≤ 10⁴`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[j].length = 3`
+- `0 ≤ src1_j, src2_j, dest_j < n`
+- `src1_j`, `src2_j` và `dest_j` đôi một khác nhau
+- Dữ liệu đảm bảo `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn DFS tìm đường đi rồi hợp các cạnh: O(n) mỗi truy vấn, O(n·q) tổng, quá chậm với 10^5 truy vấn.
@@ -14010,6 +15392,18 @@ edges = [[1, 2], [1, 3], [3, 4], [3, 5]]
 edges = [[2, 1], [3, 2], [4, 3], [5, 4], [6, 5]]
 → 16
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, đỉnh sâu nhất là 4 (hoặc 5), đường đi từ gốc gồm hai cạnh `1 - 3` và `3 - 4`. Tổng lẻ khi một cạnh nặng 1 và cạnh kia nặng 2, tức là `(1, 2)` hoặc `(2, 1)`, có `2` cách.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `1 ≤ u_i, v_i ≤ n`
+- `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -14116,6 +15510,24 @@ budget = 10
 → 10
 ```
 
+### Giải thích ví dụ
+
+Nhân viên 1 mua giá `1`, bán giá `4`, lãi `3`. Vì sếp đã mua nên nhân viên 2 được mua nửa giá `2 / 2 = 1`, bán giá `3`, lãi `2`. Tổng chi `1 + 1 = 2` không vượt ngân sách 3, tổng lãi là `5`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 160`
+- `present.length, future.length = n`
+- `1 ≤ present[i], future[i] ≤ 50`
+- `hierarchy.length = n - 1`
+- `hierarchy[i] = [u_i, v_i]`
+- `1 ≤ u_i, v_i ≤ n`
+- `u_i ≠ v_i`
+- `1 ≤ budget ≤ 160`
+- Không có cạnh lặp lại
+- Nhân viên 1 là sếp trực tiếp hoặc gián tiếp của mọi nhân viên
+- Đồ thị đầu vào `hierarchy` được đảm bảo không có chu trình
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập người mua, 2^n với n tới 160: không thể.
@@ -14211,6 +15623,19 @@ vals = [1, 5, 2], par = [-1, 0, 0]
 vals = [34, 1, 2], par = [-1, 0, 1]
 → 42
 ```
+
+### Giải thích ví dụ
+
+Nút 1 là lá nên điểm là `3`. Cây con của nút 0 gồm hai giá trị `2` và `3`, không trùng chữ số nên chọn được cả hai, điểm `5`. Tổng là `5 + 3 = 8`.
+
+### Giới hạn
+
+- `1 ≤ n = vals.length ≤ 500`
+- `1 ≤ vals[i] ≤ 10⁹`
+- `par.length = n`
+- `par[0] = -1`
+- `0 ≤ par[i] < n` với mọi `i` trong `[1, n - 1]`
+- Dữ liệu đảm bảo mảng cha `par` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -14316,6 +15741,22 @@ edges = [[0, 1, 2], [0, 2, 5], [1, 3, 1], [2, 4, 3]]
 queries = [[3, 4], [1, 2]]
 → [2, 2]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, xét truy vấn `[1, 2]`: đường đi `1 → 0 → 2` có tổng `2 + 4 = 6`, một nửa là 3. Tới nút 0 mới đi được 2, chưa đủ; tới nút 2 được 6 nên đáp án là `2`. Hai truy vấn còn lại chỉ có một cạnh nên đáp án là nút cuối.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i, w_i]`
+- `0 ≤ u_i, v_i < n`
+- `1 ≤ w_i ≤ 10⁹`
+- `1 ≤ queries.length ≤ 10⁵`
+- `queries[j] = [u_j, v_j]`
+- `0 ≤ u_j, v_j < n`
+- Dữ liệu đảm bảo `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -14424,6 +15865,23 @@ par = [-1], vals = [9], queries = [[0, 1], [0, 2]]
 → [9, -1]
 ```
 
+### Giải thích ví dụ
+
+XOR đường đi của nút 0 là `1`, của nút 1 và nút 2 đều là `1 ^ 1 = 0`. Trong cây con gốc 0 chỉ có hai giá trị khác nhau là `0` và `1`, nên nhỏ thứ nhất là `0`, nhỏ thứ hai là `1`, còn thứ ba không có nên trả về `-1`.
+
+### Giới hạn
+
+- `1 ≤ n = vals.length ≤ 5·10⁴`
+- `0 ≤ vals[i] ≤ 10⁵`
+- `par.length = n`
+- `par[0] = -1`
+- `0 ≤ par[i] < n` với mọi `i` trong `[1, n - 1]`
+- `1 ≤ queries.length ≤ 5·10⁴`
+- `queries[j] = [u_j, k_j]`
+- `0 ≤ u_j < n`
+- `1 ≤ k_j ≤ n`
+- Dữ liệu đảm bảo mảng cha `par` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **XOR đường đi** tính một lượt từ trên xuống: `xr[con] = xr[cha] ^ vals[con]`. Phần này dễ.
@@ -14523,6 +15981,20 @@ cost = [3, 4, 1, 1, 7]
 → 1
 ```
 
+### Giải thích ví dụ
+
+Đường `0 → 1` có tổng `2 + 1 = 3`, đường `0 → 2` có tổng `2 + 3 = 5`. Tăng chi phí nút 1 thêm 2 thì cả hai đều bằng 5, nên chỉ cần thay đổi `1` nút.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < n`
+- `cost.length = n`
+- `1 ≤ cost[i] ≤ 10⁹`
+- Dữ liệu đảm bảo `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Chỉ được tăng**, nên tổng chung không thể nhỏ hơn đường nặng nhất. Nhắm đúng giá trị nặng nhất là hợp lý nhất: nhắm cao hơn chỉ bắt thêm đường phải tăng.
@@ -14619,6 +16091,20 @@ n = 3, edges = [[0, 1], [0, 2]], nums = [1, 2, 4]
 n = 4, edges = [[0, 1], [0, 2], [1, 3]], nums = [1, 2, 9, 4]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Cây là một đường thẳng 0, 1, 2 với giá trị 2, 8, 2. Nút 1 có tổ tiên 0 với `2 * 8 = 16`, là số chính phương, nên góp 1. Nút 2 có tổ tiên 1 với `8 * 2 = 16` và tổ tiên 0 với `2 * 2 = 4`, góp 2. Tổng là `0 + 1 + 2 = 3`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `nums.length = n`
+- `1 ≤ nums[i] ≤ 10⁵`
+- Dữ liệu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -14718,6 +16204,20 @@ good = [0, 1, 0, 1, 1]
 n = 2, edges = [[0, 1]], good = [0, 0]
 → [-1, -1]
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, tập `{1, 3, 4}` gồm ba đỉnh tốt nối liền nhau, được 3 điểm, và là tập tốt nhất cho cả ba đỉnh đó. Đỉnh 0 và đỉnh 2 đều xấu và kề đỉnh 1, nên khi ghép thêm vào tập này thì chỉ còn `3 - 1 = 2` điểm.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [a_i, b_i]`
+- `0 ≤ a_i, b_i < n`
+- `good.length = n`
+- `0 ≤ good[i] ≤ 1`
+- Dữ liệu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -14824,6 +16324,20 @@ n = 4, edges = [[0, 1], [0, 2], [0, 3]], group = [1, 1, 4, 4]
 → 3
 ```
 
+### Giải thích ví dụ
+
+Cả ba đỉnh cùng nhóm 1 và nằm trên một đường thẳng. Khoảng cách các cặp là: 0 với 1 là 1, 1 với 2 là 1, 0 với 2 là 2, tổng bằng 4.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `group.length = n`
+- `1 ≤ group[i] ≤ 20`
+- Dữ liệu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS từ mỗi đỉnh để có khoảng cách tới mọi đỉnh khác, rồi cộng các cặp cùng nhóm: O(n²), quá chậm với n cỡ 10^5.
@@ -14924,6 +16438,20 @@ n = 2, edges = [[0, 1]], start = "00", target = "01"
 → [-1]
 ```
 
+### Giải thích ví dụ
+
+Màu ban đầu là `010`, màu đích là `100`, khác nhau ở nút 0 và nút 1. Cạnh 0 nối đúng hai nút này, bật nó là lật cả hai, nên đáp án là `[0]`.
+
+### Giới hạn
+
+- `2 ≤ n = start.length = target.length ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [a_i, b_i]`
+- `0 ≤ a_i, b_i < n`
+- `start[i]` là `'0'` hoặc `'1'`
+- `target[i]` là `'0'` hoặc `'1'`
+- Dữ liệu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS trên 2ⁿ trạng thái màu, hoặc thử mọi tập cạnh: chỉ khả thi với cây vài nút.
@@ -15021,6 +16549,19 @@ n = 4, edges = [[0, 1], [1, 2], [2, 3]], x = 0, y = 3, z = 2
 n = 4, edges = [[0, 1], [1, 2], [1, 3]], x = 1, y = 3, z = 0
 → 1
 ```
+
+### Giải thích ví dụ
+
+Ba đỉnh đánh dấu 1, 2, 3 đều nối với đỉnh 0. Từ đỉnh 1, các khoảng cách là 0, 2, 2 và `0 + 4 = 4` nên đỉnh 1 đặc biệt; đỉnh 2 và 3 cũng vậy. Đỉnh 0 có khoảng cách 1, 1, 1 mà `1 + 1` khác 1 nên không tính. Đáp án là 3.
+
+### Giới hạn
+
+- `4 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i, x, y, z ≤ n - 1`
+- `x`, `y` và `z` đôi một khác nhau
+- Dữ liệu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -15133,6 +16674,24 @@ queries = ["query 0 0", "update 0 a", "query 0 0"]
 → [true, true]
 ```
 
+### Giải thích ví dụ
+
+Đường từ 0 đến 2 đi qua các chữ `a, a, c`, xếp lại được thành `"aca"` nên trả về `true`. Sau khi đổi chữ của đỉnh 1 thành `b`, các chữ là `a, b, c` đều khác nhau, không thể tạo chuỗi đối xứng, nên trả về `false`.
+
+### Giới hạn
+
+- `1 ≤ n = s.length ≤ 5·10⁴`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+- Dữ liệu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
+- `1 ≤ queries.length ≤ 5·10⁴`
+- `queries[i] = "update u_i c"` hoặc
+- `queries[i] = "query u_i v_i"`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `c` là một chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi câu hỏi, đi dọc đường đi và đếm chữ: O(n) mỗi câu, tổng 5·10^4 · 5·10^4 = 2,5·10^9, quá chậm.
@@ -15234,6 +16793,19 @@ parent = [-1], nums = [5], k = 5
 → 1
 ```
 
+### Giải thích ví dụ
+
+Cây là chuỗi `0 → 1 → 2` với giá trị `1, 2, 3`. Các tập không chứa cặp cha - con là `{0}`, `{1}`, `{2}`, `{0, 2}` với tổng `1, 2, 3, 4`; chỉ tổng 3 chia hết cho 3. Tập `{0, 1}` cũng có tổng 3 nhưng bị loại vì nút 0 là cha của nút 1.
+
+### Giới hạn
+
+- `n = parent.length = nums.length`
+- `1 ≤ n ≤ 1000`
+- `parent[0] = -1`
+- Với mọi `1 ≤ i < n`: `0 ≤ parent[i] < i`; `1 ≤ nums[i] ≤ 10⁹`
+- `1 ≤ k ≤ 100`
+- `parent` mô tả một cây có gốc hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt mọi tập con, 2^n với `n` tới 1000: bất khả thi.
@@ -15334,6 +16906,22 @@ n = 4, edges = [[0, 1], [0, 2], [2, 3]], baseTime = [5, 8, 2, 1]
 → 18
 ```
 
+### Giải thích ví dụ
+
+Cây là chuỗi `0 → 1 → 2`. Công việc 2 là lá, xong lúc 3. Công việc 1 chỉ có một con nên `latest - earliest = 0`, xong lúc `3 + 0 + 5 = 8`. Tương tự, gốc xong lúc `8 + 0 + 9 = 17`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `u_i ≠ v_i`
+- Đầu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
+- `baseTime.length = n`
+- `1 ≤ baseTime[i] ≤ 10⁵`
+- Thời điểm xong của mọi công việc được đảm bảo nhỏ hơn `2⁵³`
+
 ### Cách nghĩ
 
 - Giá trị của một nút chỉ phụ thuộc vào các con: đây đúng là **DP trên cây theo thứ tự hậu tố** (con trước, cha sau).
@@ -15425,6 +17013,16 @@ root = [1]
 ```
 
 - Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
+### Giải thích ví dụ
+
+Bốn lá `2, 4, 7, 1` luôn được tính. Nút `8` lớn hơn hai con `7` và `1` nên cũng được tính. Nút `3` có con là `4` lớn hơn, còn gốc `5` có con là `8` lớn hơn, nên hai nút này bị loại. Tổng cộng 5 nút.
+
+### Giới hạn
+
+- Số nút của cây nằm trong khoảng `[1, 10⁵]`
+- `1 ≤ Node.val ≤ 10⁹`
+- Cây được đảm bảo là cây nhị phân hoàn chỉnh
 
 ### Cách nghĩ
 
@@ -15522,6 +17120,19 @@ parent = [-1], nums = [7]
 → 7
 ```
 
+### Giải thích ví dụ
+
+Cây cao 3. Gốc có giá trị 5 được nhân 3, ba nút ở độ sâu 2 có giá trị `2, 3, 1` được nhân 2, hai nút ở độ sâu 3 có giá trị `4, 6` được nhân 1. Tổng là `15 + 12 + 10 = 37`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `n = parent.length = nums.length`
+- `parent[0] = -1`
+- `0 ≤ parent[i] ≤ n - 1` với mọi `i` trong `[1, n - 1]`
+- `1 ≤ nums[i] ≤ 10⁶`
+- Đầu vào được tạo sao cho mảng `parent` tạo thành một cây hợp lệ có gốc là nút 0
+
 ### Cách nghĩ
 
 - **Vướng mắc:** trọng số của một nút phụ thuộc chiều cao của **cả cây**, mà ta chỉ biết `h` sau khi đã thấy mọi nút. Không thể tính dồn trong một lượt duyệt đơn giản (trừ khi tách công thức).
@@ -15616,6 +17227,20 @@ edges = [[0, 1], [1, 2], [2, 3]], colors = "RBRB"
 edges = [[0, 1]], colors = "RB"
 → 0
 ```
+
+### Giải thích ví dụ
+
+Lấy đỉnh 3 (màu W) làm gốc. Hai con của nó là đỉnh 1 và 2, cùng màu R; tầng dưới là đỉnh 4 và 0, cùng màu B. Các tầng có màu `W, R, B`, đúng vòng W → R → B, và không đỉnh nào có quá hai con.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i < n`
+- `colors.length = n`
+- `colors[i]` là một trong `'R'`, `'B'`, `'W'`
+- Đồ thị đầu vào là một cây và mỗi đỉnh có bậc tối đa là ba
 
 ### Cách nghĩ
 
@@ -15714,6 +17339,21 @@ edges = [[0, 1, 5], [0, 2, 7], [0, 3, 9]], values = [1, 3, 5, 9]
 → -1
 ```
 
+### Giải thích ví dụ
+
+Đường `1 → 0 → 3` có trọng số `4 + 3 = 7`, XOR các giá trị trên đường là `1 ^ 3 ^ 1 = 3`, tức `11`, có 2 bit 1 nên hợp lệ. Các đường rẻ hơn đều là một cạnh: `0 - 3`, `0 - 1`, `3 - 4`, `0 - 2`, với XOR lần lượt là `2, 2, 2, 4`, đều chỉ có 1 bit 1 nên bị loại.
+
+### Giới hạn
+
+- `2 ≤ n ≤ 10⁵`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i, c_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- `1 ≤ c_i ≤ 10⁹`
+- `values.length = n`
+- `1 ≤ values[i] ≤ 10⁹`
+- `edges` tạo thành một cây hợp lệ
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp đỉnh, đi đường nối và tính XOR là O(n²) trở lên, quá chậm với n = 10⁵.
@@ -15811,6 +17451,20 @@ n = 3, colors = "RBR", edges = [[0, 1], [0, 2]]
 n = 4, colors = "BRRR", edges = [[0, 1], [0, 2], [0, 3]]
 → 2
 ```
+
+### Giải thích ví dụ
+
+Cây là chuỗi `0 - 1 - 2`, hai đỉnh đỏ 0 và 2 bị đỉnh xanh 1 ngăn cách. Đổi đỉnh lá 2 thành xanh chỉ tốn 1 vì cây con của nó có một đỉnh, và còn lại một đỉnh đỏ duy nhất. Nếu tô đỏ đỉnh 1 để nối hai đầu thì tốn 2.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `n = colors.length`
+- `colors[i]` là `'R'` hoặc `'B'`
+- `edges.length = n - 1`
+- `edges[i] = [u_i, v_i]`
+- `0 ≤ u_i, v_i ≤ n - 1`
+- Đầu vào được tạo sao cho `edges` tạo thành một cây hợp lệ
 
 ### Cách nghĩ
 
@@ -15914,6 +17568,20 @@ parent = [-1, 0, 0], op = [0, 0, 0], score = [1, 2, 3]
 parent = [-1], op = [1], score = [-10]
 → -10
 ```
+
+### Giải thích ví dụ
+
+Đỉnh 1 bắt buộc xóa con duy nhất là đỉnh 4, nhánh này còn 6. Nhánh đỉnh 2 không xóa gì, được `1 + 2 = 3`. Đỉnh 3 tự nguyện xóa đỉnh 7 có điểm `-3`, nhánh còn `2 + 3 = 5`. Gốc bắt buộc xóa một nhánh, nên bỏ nhánh đỉnh 2 có điểm thấp nhất. Tổng còn lại là `5 + 6 + 5 = 16`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 10⁵`
+- `n = parent.length = op.length = score.length`
+- `parent[0] = -1`
+- `0 ≤ parent[i] ≤ n - 1` với mọi `i` trong `[1, n - 1]`
+- `0 ≤ op[i] ≤ 1`
+- `-10⁴ ≤ score[i] ≤ 10⁴`
+- Đầu vào được tạo sao cho mảng `parent` tạo thành một cây hợp lệ có gốc là nút 0
 
 ### Cách nghĩ
 

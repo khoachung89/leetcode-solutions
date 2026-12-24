@@ -98,6 +98,16 @@ insert("app")
 search("app") → true
 ```
 
+### Giải thích ví dụ
+
+Sau khi thêm `"apple"`, `search("app")` là `false` vì `"app"` chưa được thêm nguyên văn, nhưng `startsWith("app")` là `true` vì `"apple"` bắt đầu bằng nó. Sau `insert("app")` thì `search("app")` mới trả về `true`.
+
+### Giới hạn
+
+- `1 ≤ word.length, prefix.length ≤ 2000`
+- `word` và `prefix` chỉ gồm chữ cái tiếng Anh viết thường
+- Có tổng cộng tối đa `3·10⁴` lệnh gọi `insert`, `search` và `startsWith`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu các từ trong một tập hợp băm. `search` là O(L), nhưng `startsWith` phải duyệt mọi từ và so tiền tố, mất O(n·L).
@@ -211,6 +221,18 @@ search(".ad") → true
 search("b..") → true
 ```
 
+### Giải thích ví dụ
+
+Đã lưu `"bad"`, `"dad"`, `"mad"`. `search("pad")` là `false` vì chưa có từ này. Mẫu `".ad"` khớp cả ba từ, còn `"b.."` khớp `"bad"` vì chỉ đòi chữ đầu là `b` và đủ ba chữ.
+
+### Giới hạn
+
+- `1 ≤ word.length ≤ 25`
+- `word` trong `addWord` gồm chữ cái tiếng Anh viết thường
+- `word` trong `search` gồm `'.'` hoặc chữ cái tiếng Anh viết thường
+- `word` trong các truy vấn `search` có tối đa `2` dấu chấm
+- Có tối đa `10⁴` lệnh gọi `addWord` và `search`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu các từ trong danh sách (hoặc nhóm theo độ dài), mỗi lần tìm thì so mẫu với từng từ: O(n·L) mỗi truy vấn, chậm khi có nhiều từ.
@@ -315,6 +337,21 @@ board = [["a"]], words = ["a"]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+`"oath"` đi từ `o` góc trên trái sang phải tới `a`, xuống `t`, xuống `h`. `"eat"` đi từ `e` ở cuối hàng hai sang trái qua `a` tới `t`. Lưới không có chữ `p` nên loại `"pea"`, còn ô `r` duy nhất không kề ô `a` nào nên loại `"rain"`.
+
+### Giới hạn
+
+- `m = board.length`
+- `n = board[i].length`
+- `1 ≤ m, n ≤ 12`
+- `board[i][j]` là một chữ cái tiếng Anh viết thường
+- `1 ≤ words.length ≤ 3·10⁴`
+- `1 ≤ words[i].length ≤ 10`
+- `words[i]` gồm chữ cái tiếng Anh viết thường
+- Các chuỗi trong `words` đôi một khác nhau
 
 ### Cách nghĩ
 
@@ -426,6 +463,14 @@ n = 1
 → [1]
 ```
 
+### Giải thích ví dụ
+
+So theo chuỗi chữ số, mọi số bắt đầu bằng `1` đứng trước các số bắt đầu bằng `2`. Vì vậy `1, 10, 11, 12, 13` đi trước, rồi mới đến `2, 3, ..., 9`.
+
+### Giới hạn
+
+- `1 ≤ n ≤ 5·10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đổi mọi số thành chuỗi rồi sắp xếp. O(n log n) và tốn bộ nhớ cho các chuỗi, không đạt yêu cầu.
@@ -530,6 +575,15 @@ nums = [0]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Chọn `5` và `25`: viết nhị phân là `00101` và `11001`, XOR được `11100`, tức là `28`. Các cặp khác đều cho giá trị nhỏ hơn, ví dụ `25 XOR 2 = 27`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 2·10⁵`
+- `0 ≤ nums[i] ≤ 2³¹ - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp, O(n²). Với n lên tới 2·10⁵ thì quá chậm.
@@ -626,6 +680,14 @@ n = 1, k = 1
 n = 13, k = 6
 → 2
 ```
+
+### Giải thích ví dụ
+
+Các số từ 1 đến 13 xếp theo từ điển là `1, 10, 11, 12, 13, 2, 3, ..., 9`. Số thứ 2 là `10`; ở ví dụ thứ ba, số thứ 6 trong cùng dãy là `2`.
+
+### Giới hạn
+
+- `1 ≤ k ≤ n ≤ 10⁹`
 
 ### Cách nghĩ
 
@@ -739,6 +801,18 @@ words = ["a"]
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
 
+### Giải thích ví dụ
+
+Ba từ ghép được là `"catsdogcats"` (`cats` + `dog` + `cats`), `"dogcatsdog"` (`dog` + `cats` + `dog`) và `"ratcatdogcat"` (`rat` + `cat` + `dog` + `cat`). Từ `"cats"` không tính vì phần `s` còn lại sau `cat` không có trong danh sách.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 10⁴`
+- `1 ≤ words[i].length ≤ 30`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Các chuỗi trong `words` đôi một khác nhau
+- `1 ≤ sum(words[i].length) ≤ 10⁵`
+
 ### Cách nghĩ
 
 - **Với một từ**, câu hỏi "có cắt được thành các từ trong từ điển không?" chính là bài [139. Word Break](10-quy-hoach-dong.md#p0139) (Word Break): DP trên tiền tố, `ok[i]` đúng nếu `i` ký tự đầu cắt được.
@@ -843,6 +917,22 @@ dictionary = ["a", "aa", "aaa"], sentence = "aaaa aaa aa a"
 → "a a a a"
 ```
 
+### Giải thích ví dụ
+
+`cattle` bắt đầu bằng `cat`, `rattled` bắt đầu bằng `rat`, `battery` bắt đầu bằng `bat`, nên ba từ này được thay bằng từ gốc tương ứng. Các từ `the`, `was`, `by` không có tiền tố nào trong danh sách nên giữ nguyên.
+
+### Giới hạn
+
+- `1 ≤ dictionary.length ≤ 1000`
+- `1 ≤ dictionary[i].length ≤ 100`
+- `dictionary[i]` chỉ gồm chữ cái viết thường
+- `1 ≤ sentence.length ≤ 10⁶`
+- `sentence` chỉ gồm chữ cái viết thường và dấu cách
+- Số từ trong `sentence` nằm trong khoảng `[1, 1000]`
+- Độ dài mỗi từ trong `sentence` nằm trong khoảng `[1, 1000]`
+- Hai từ liên tiếp bất kỳ trong `sentence` cách nhau đúng một dấu cách
+- `sentence` không có dấu cách ở đầu hoặc cuối
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi từ, so với từng từ gốc xem có phải tiền tố không: O(số từ · số gốc · độ dài), chậm khi cả hai danh sách đều lớn.
@@ -941,6 +1031,21 @@ search("hhllo") → true
 search("hell") → false
 search("leetcoded") → false
 ```
+
+### Giải thích ví dụ
+
+`search("hello")` cho `false` vì phải đổi đúng một chữ, mà đổi rồi thì không còn là `"hello"`, cũng không thành `"leetcode"`. `"hhllo"` đổi chữ `h` thứ hai thành `e` sẽ được `"hello"` nên cho `true`. `"hell"` và `"leetcoded"` khác độ dài với mọi từ nên cho `false`.
+
+### Giới hạn
+
+- `1 ≤ dictionary.length ≤ 100`
+- `1 ≤ dictionary[i].length ≤ 100`
+- `dictionary[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Các chuỗi trong `dictionary` đôi một khác nhau
+- `1 ≤ searchWord.length ≤ 100`
+- `searchWord` chỉ gồm chữ cái tiếng Anh viết thường
+- `buildDict` chỉ được gọi đúng một lần, trước khi gọi `search`
+- Có tối đa `100` lệnh gọi `search`
 
 ### Cách nghĩ
 
@@ -1052,6 +1157,17 @@ insert("app", 2)
 sum("ap") → 5
 ```
 
+### Giải thích ví dụ
+
+Lần hỏi đầu, chỉ có `"apple"` bắt đầu bằng `"ap"` nên tổng là 3. Sau khi chèn `"app"` với giá trị 2, cả hai khóa đều có tiền tố `"ap"`, tổng thành `3 + 2 = 5`.
+
+### Giới hạn
+
+- `1 ≤ key.length, prefix.length ≤ 50`
+- `key` và `prefix` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ val ≤ 1000`
+- Có tối đa `50` lệnh gọi `insert` và `sum`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu một bảng băm, khi hỏi tổng thì duyệt mọi khóa và cộng những khóa có tiền tố phù hợp. Mỗi truy vấn tốn O(n · L).
@@ -1147,6 +1263,16 @@ words = ["a", "banana", "app", "appl", "ap", "apply", "apple"]
 words = ["b", "ba", "a", "ab"]
 → "ab"
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"apple"` xây dần được qua `a`, `ap`, `app`, `appl`, tất cả đều có trong danh sách. `"apply"` cũng vậy và cùng dài 5, nhưng `"apple"` nhỏ hơn theo thứ tự từ điển. `"banana"` dài hơn nhưng thiếu ngay tiền tố `b`.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 1000`
+- `1 ≤ words[i].length ≤ 30`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -1244,6 +1370,18 @@ f("b", "e") → -1
 f("apple", "apple") → 0
 f("a", "p") → -1
 ```
+
+### Giải thích ví dụ
+
+`f("ap", "e")` khớp với `"apple"` (chỉ số 0) và `"ape"` (chỉ số 2), lấy chỉ số lớn hơn là `2`. `f("apple", "apple")` cho `0` vì cả từ được phép vừa là phần đầu vừa là phần cuối. `f("a", "p")` cho `-1` vì không từ nào kết thúc bằng `p`.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 10⁴`
+- `1 ≤ words[i].length ≤ 7`
+- `1 ≤ pref.length, suff.length ≤ 7`
+- `words[i]`, `pref` và `suff` chỉ gồm chữ cái tiếng Anh viết thường
+- Có tối đa `10⁴` lệnh gọi hàm `f`
 
 ### Cách nghĩ
 
@@ -1343,6 +1481,16 @@ words = ["t"]
 words = ["time", "time", "time"]
 → 5
 ```
+
+### Giải thích ví dụ
+
+Chuỗi `"time#bell#"` dài 10 là đủ cho cả ba từ: `time` đọc từ chỉ số 0, `bell` đọc từ chỉ số 5, còn `me` đọc từ chỉ số 2, nằm sẵn trong đuôi của `time` nên không cần viết thêm.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 2000`
+- `1 ≤ words[i].length ≤ 7`
+- `words[i]` chỉ gồm chữ cái viết thường
 
 ### Cách nghĩ
 
@@ -1455,6 +1603,18 @@ query("k") → false
 query("l") → true
 ```
 
+### Giải thích ví dụ
+
+Sau khi nhận `d`, chuỗi là `"abcd"`, kết thúc bằng `"cd"` nên trả về `true`. Chữ `f` tự nó là một từ trong danh sách. Tới chữ `l`, chuỗi kết thúc bằng `"kl"`. Các lần gọi khác không có từ nào trùng với phần đuôi, ví dụ `k` mới chỉ là nửa đầu của `"kl"`.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 2000`
+- `1 ≤ words[i].length ≤ 200`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `letter` là một chữ cái tiếng Anh viết thường
+- Có tối đa `4·10⁴` lệnh gọi `query`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sau mỗi chữ, với mỗi từ, so sánh từ đó với phần cuối của luồng. Chi phí mỗi truy vấn là tổng độ dài các từ, quá chậm khi có hàng nghìn từ và hàng chục nghìn truy vấn.
@@ -1554,6 +1714,20 @@ products = ["havana"], searchWord = "havana"
 products = ["apple"], searchWord = "b"
 → [[]]
 ```
+
+### Giải thích ví dụ
+
+Sau khi gõ `m` rồi `mo`, cả năm sản phẩm đều khớp, và ba tên nhỏ nhất là `mobile`, `moneypot`, `monitor`. Từ lúc gõ `mou` trở đi, chỉ còn `mouse` và `mousepad` bắt đầu bằng phần đã gõ.
+
+### Giới hạn
+
+- `1 ≤ products.length ≤ 1000`
+- `1 ≤ products[i].length ≤ 3000`
+- `1 ≤ sum(products[i].length) ≤ 2·10⁴`
+- Các chuỗi trong `products` đôi một khác nhau
+- `products[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `1 ≤ searchWord.length ≤ 1000`
+- `searchWord` chỉ gồm chữ cái tiếng Anh viết thường
 
 ### Cách nghĩ
 
@@ -1657,6 +1831,16 @@ nums = [7], queries = [[0, 6], [0, 7]]
 → [-1, 7]
 ```
 
+### Giải thích ví dụ
+
+Truy vấn `[3, 1]` chỉ dùng được 0 và 1: `3 XOR 0 = 3` lớn hơn `3 XOR 1 = 2`. Truy vấn `[1, 3]` dùng được 0 tới 3, tốt nhất là `1 XOR 2 = 3`. Truy vấn `[5, 6]` dùng được cả mảng, tốt nhất là `5 XOR 2 = 7`.
+
+### Giới hạn
+
+- `1 ≤ nums.length, queries.length ≤ 10⁵`
+- `queries[i].length = 2`
+- `0 ≤ nums[j], x_i, m_i ≤ 10⁹`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, duyệt cả mảng: O(n·q), tới `10^10` phép tính.
@@ -1759,6 +1943,16 @@ nums = [5], low = 1, high = 20000
 → 0
 ```
 
+### Giải thích ví dụ
+
+XOR của sáu cặp là: `1` và `4` cho 5, `1` và `2` cho 3, `1` và `7` cho 6, `4` và `2` cho 6, `4` và `7` cho 3, `2` và `7` cho 5. Tất cả đều nằm trong `[2, 6]` nên có 6 cặp.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 2·10⁴`
+- `1 ≤ nums[i] ≤ 2·10⁴`
+- `1 ≤ low ≤ high ≤ 2·10⁴`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp, O(n²). Với `n` cỡ 2·10^4 là khoảng 2·10^8 phép XOR, quá sát giới hạn.
@@ -1858,9 +2052,22 @@ parents = [3, 7, -1, 2, 0, 7, 0, 2]
 queries = [[4, 6], [1, 15], [0, 5]]
 → [6, 14, 7]
 
-parents = [-1], queries = [[0, 0], [0, 200000]]
-→ [0, 200000]
+parents = [1, 2, 3, -1], queries = [[0, 7], [0, 0], [3, 3], [1, 1]]
+→ [7, 3, 0, 3]
 ```
+
+### Giải thích ví dụ
+
+Cây là gốc 0, con 1, và hai nút 2, 3 là con của 1. Truy vấn `[0, 2]` chỉ có nút 0, được `2 XOR 0 = 2`. Truy vấn `[3, 2]` xét các nút 3, 1, 0, tốt nhất là `2 XOR 1 = 3`. Truy vấn `[2, 5]` xét các nút 2, 1, 0, tốt nhất là `5 XOR 2 = 7`.
+
+### Giới hạn
+
+- `2 ≤ parents.length ≤ 10⁵`
+- `0 ≤ parents[i] ≤ parents.length - 1` với mọi nút `i` không phải gốc
+- `parents[root] = -1`
+- `1 ≤ queries.length ≤ 3·10⁴`
+- `0 ≤ node_i ≤ parents.length - 1`
+- `0 ≤ val_i ≤ 2·10⁵`
 
 ### Cách nghĩ
 
@@ -1964,6 +2171,20 @@ paths = [["a", "b"], ["c", "d"], ["c"], ["a"]]
 ```
 
 - Thứ tự các phần tử trong kết quả không quan trọng.
+
+### Giải thích ví dụ
+
+Thư mục `/a` và `/c` đều chỉ chứa một thư mục con rỗng tên `b`, tức cùng cấu trúc, nên cả hai bị xóa kèm `/a/b` và `/c/b`. Thư mục `/d` chứa thư mục con tên `a`, khác hai thư mục kia, nên `/d` và `/d/a` được giữ lại.
+
+### Giới hạn
+
+- `1 ≤ paths.length ≤ 2·10⁴`
+- `1 ≤ paths[i].length ≤ 500`
+- `1 ≤ paths[i][j].length ≤ 10`
+- `1 ≤ sum(paths[i][j].length) ≤ 2·10⁵`
+- `paths[i][j]` chỉ gồm chữ cái tiếng Anh viết thường
+- Không có hai đường dẫn nào dẫn tới cùng một thư mục
+- Với mọi thư mục không ở cấp gốc, thư mục cha của nó cũng có trong đầu vào
 
 ### Cách nghĩ
 
@@ -2073,6 +2294,24 @@ decrypt("xyzwxy") → 0
 decrypt("xyx") → 0
 ```
 
+### Giải thích ví dụ
+
+`encrypt("abz")` trả về chuỗi rỗng vì `z` không có mã. `encrypt("ba")` ghép mã của `b` là `zw` với mã của `a` là `xy`, được `"zwxy"`; trong từ điển chỉ `"ba"` sinh ra chuỗi này nên `decrypt("zwxy")` là 1. Chuỗi `"xyzwxy"` ứng với `"aba"`, từ không có trong từ điển, còn `"xyx"` có độ dài lẻ nên không từ nào sinh ra được; cả hai cho 0.
+
+### Giới hạn
+
+- `1 ≤ keys.length = values.length ≤ 26`
+- `values[i].length = 2`
+- `1 ≤ dictionary.length ≤ 100`
+- `1 ≤ dictionary[i].length ≤ 100`
+- Các giá trị `keys[i]` đôi một khác nhau, các từ `dictionary[i]` cũng vậy
+- `1 ≤ word1.length ≤ 2000`
+- `2 ≤ word2.length ≤ 200`
+- Mọi ký tự `word1[i]` đều có trong `keys` (ví dụ trên cố ý thử thêm trường hợp thiếu mã)
+- `word2.length` là số chẵn (ví dụ trên cố ý thử thêm một chuỗi có độ dài lẻ)
+- `keys`, `values[i]`, `dictionary[i]`, `word1` và `word2` chỉ chứa chữ cái tiếng Anh viết thường
+- Có tối đa `200` lệnh gọi tính chung cho `encrypt` và `decrypt`
+
 ### Cách nghĩ
 
 - **Mã hóa** là tra bảng trực tiếp, không có gì khó.
@@ -2170,6 +2409,16 @@ nums = [1, 2, 3, 4], k = 4, p = 1
 nums = [5], k = 1, p = 5
 → 1
 ```
+
+### Giải thích ví dụ
+
+Số chia hết cho 2 ở đây là các số `2`. Các mảng con khác nhau thoả mãn gồm: dài 1 có `[2]`, `[3]`; dài 2 có `[2, 3]`, `[3, 3]`, `[3, 2]`, `[2, 2]`; dài 3 có `[2, 3, 3]`, `[3, 3, 2]`, `[3, 2, 2]`; dài 4 có `[2, 3, 3, 2]`, `[3, 3, 2, 2]`. Cả mảng có ba số `2` nên bị loại. Tổng là `2 + 4 + 3 + 2 = 11`.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 200`
+- `1 ≤ nums[i], p ≤ 200`
+- `1 ≤ k ≤ nums.length`
 
 ### Cách nghĩ
 
@@ -2280,6 +2529,16 @@ words = ["a", "a", "a"]
 → [3, 3, 3]
 ```
 
+### Giải thích ví dụ
+
+Với `"abc"`: tiền tố `"a"` có 2 từ bắt đầu bằng nó, `"ab"` có 2, `"abc"` có 1, tổng là 5. Từ `"ab"` được `2 + 2 = 4`. Từ `"bc"` có `"b"` được 2 và `"bc"` được 1, tổng 3; từ `"b"` được 2.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 1000`
+- `1 ≤ words[i].length ≤ 1000`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi từ và mỗi tiền tố, quét cả danh sách để đếm. Với n từ, độ dài tới L, chi phí cỡ O(n² · L²): không thể chạy.
@@ -2379,6 +2638,15 @@ nums = [500, 520, 2500, 3000]
 → 1020
 ```
 
+### Giải thích ví dụ
+
+Ở ví dụ thứ ba, `500` và `520` là cặp mạnh vì chỉ cách nhau `20 ≤ 500`, cho `500 XOR 520 = 1020`. Cặp `2500, 3000` cũng mạnh nhưng XOR chỉ là 636. Ghép một số nhóm nhỏ với một số nhóm lớn thì khoảng cách ít nhất là 1980, vượt quá số nhỏ hơn, nên không hợp lệ.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 5·10⁴`
+- `1 ≤ nums[i] ≤ 2²⁰ - 1`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** O(n²) cặp, khoảng 10⁹ phép tính. Không được.
@@ -2477,6 +2745,16 @@ words = ["abab", "ab"]
 → 0
 ```
 
+### Giải thích ví dụ
+
+Các cặp chỉ số thỏa mãn là `(0, 1)`, `(0, 2)`, `(0, 3)` vì `"a"` vừa mở đầu vừa kết thúc `"aba"`, `"ababa"` và `"aa"`; thêm cặp `(1, 2)` vì `"ababa"` bắt đầu và kết thúc bằng `"aba"`. Tổng cộng 4 cặp.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 50`
+- `1 ≤ words[i].length ≤ 10`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - Ràng buộc rất nhỏ (tối đa 50 từ, mỗi từ tối đa 10 ký tự), nên cách thẳng thắn nhất là thử mọi cặp và kiểm tra bằng hàm có sẵn `startsWith` / `endsWith`.
@@ -2567,6 +2845,17 @@ words = ["pa", "papa", "ma", "mama"]
 words = ["abab", "ab"]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Ở ví dụ thứ hai, `"papa"` bắt đầu và kết thúc bằng `"pa"`, `"mama"` bắt đầu và kết thúc bằng `"ma"`, nên có 2 cặp. Ở ví dụ thứ ba, `"ab"` cũng mở đầu và kết thúc `"abab"`, nhưng từ ngắn lại đứng sau trong danh sách nên không thỏa `i < j`, kết quả là 0.
+
+### Giới hạn
+
+- `1 ≤ words.length ≤ 10⁵`
+- `1 ≤ words[i].length ≤ 10⁵`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Tổng độ dài của mọi `words[i]` không vượt quá `5·10⁵`
 
 ### Cách nghĩ
 
@@ -2674,6 +2963,20 @@ wordsContainer = ["a"], wordsQuery = ["b"]
 → [0]
 ```
 
+### Giải thích ví dụ
+
+Cả ba từ gốc đều kết thúc bằng `"cd"` và cả bằng `"bcd"`, nên hai truy vấn đầu hòa nhau và chọn từ ngắn nhất là `"bcd"` ở chỉ số 1. Truy vấn `"xyz"` không có hậu tố chung với từ nào (độ dài 0), cũng là hòa, nên lại chọn chỉ số 1.
+
+### Giới hạn
+
+- `1 ≤ wordsContainer.length, wordsQuery.length ≤ 10⁴`
+- `1 ≤ wordsContainer[i].length ≤ 5·10³`
+- `1 ≤ wordsQuery[i].length ≤ 5·10³`
+- `wordsContainer[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- `wordsQuery[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Tổng các `wordsContainer[i].length` không vượt quá `5·10⁵`
+- Tổng các `wordsQuery[i].length` không vượt quá `5·10⁵`
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, so hậu tố với mọi từ gốc. Tổng độ dài lên tới 5·10^5 mỗi bên, nên O(Q·N·L) là quá chậm.
@@ -2766,6 +3069,17 @@ words = ["dog", "racer", "car"], k = 2
 words = ["a"], k = 1
 → [0]
 ```
+
+### Giải thích ví dụ
+
+Khi bỏ một từ `"jump"`, chỉ còn một `"jump"` nhưng vẫn có ba `"run"`, nên 2 từ cùng có tiền tố `"run"` dài 3. Khi bỏ một từ `"run"`, hai từ `"jump"` còn nguyên, cho tiền tố chung dài 4.
+
+### Giới hạn
+
+- `1 ≤ k ≤ words.length ≤ 10⁵`
+- `1 ≤ words[i].length ≤ 10⁴`
+- `words[i]` chỉ gồm chữ cái tiếng Anh viết thường
+- Tổng các `words[i].length` không vượt quá `10⁵`
 
 ### Cách nghĩ
 
@@ -2865,6 +3179,15 @@ s = "z"
 → ["z"]
 ```
 
+### Giải thích ví dụ
+
+Cắt được `"a"`, rồi `"b"`. Chữ `b` tiếp theo trùng đoạn cũ nên kéo dài thành `"bc"`. Sau đó là `"c"`, chữ `c` kế tiếp lại trùng nên kéo thành `"cc"`, cuối cùng là `"d"`.
+
+### Giới hạn
+
+- `1 ≤ s.length ≤ 10⁵`
+- `s` chỉ gồm chữ cái tiếng Anh viết thường
+
 ### Cách nghĩ
 
 - **Mô phỏng thẳng:** giữ một tập băm các chuỗi đã gặp; kéo dài đoạn hiện tại và kiểm tra trong tập. Đúng, nhưng mỗi lần kiểm tra phải băm lại cả đoạn đang lớn dần.
@@ -2955,6 +3278,16 @@ nums = [5, 4, 5, 6], k = 1
 nums = [0], k = 0
 → 0
 ```
+
+### Giải thích ví dụ
+
+Đoạn `[4, 5, 6]` có chênh lệch `6 - 4 = 2`, không vượt `k`, và `4 XOR 5 XOR 6 = 7`. Mọi số trong mảng đều nhỏ hơn 8 nên XOR không thể vượt quá 7.
+
+### Giới hạn
+
+- `1 ≤ nums.length ≤ 4·10⁴`
+- `0 ≤ nums[i] < 2¹⁵`
+- `0 ≤ k < 2¹⁵`
 
 ### Cách nghĩ
 
@@ -3054,6 +3387,19 @@ words = ["ab", "ac", "ba", "bc"], target = [0, 3, 1, 2]
 words = ["a"], target = [0]
 → 0
 ```
+
+### Giải thích ví dụ
+
+Trong trie, `bad` và `bag` (từ 0, 1) nằm chung nhánh `b`, còn `fig` và `fed` (từ 2, 3) nằm chung nhánh `f`, nên các từ cùng nhánh phải được thăm liền nhau. Thứ tự tốt nhất là `[3, 2, 1, 0]` hoặc `[1, 0, 3, 2]`. So với đích `[3, 1, 0, 2]`, dãy đầu sai ở hai cặp: từ 2 đứng trước từ 1 và từ 0.
+
+### Giới hạn
+
+- `1 ≤ n = words.length ≤ 10⁴`
+- `1 ≤ words[i].length ≤ 20`
+- `words[i]` chỉ chứa chữ cái tiếng Anh viết thường từ `'a'` đến `'j'`
+- Các `words[i]` đôi một khác nhau
+- `0 ≤ target[i] ≤ n - 1`
+- `target` là một hoán vị của các số nguyên từ 0 đến `n - 1`
 
 ### Cách nghĩ
 
