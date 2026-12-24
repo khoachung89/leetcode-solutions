@@ -19,6 +19,9 @@ Generated (do not edit by hand):
 
 The HTML book shows one problem at a time (NN-<slug>.html#pNNNN) so that it stays light on a phone.
 
+Every problem page also gets a section "Đầu vào, đầu ra và ví dụ" (signature and examples), made by
+tools/book_examples.py from the problem's solution.py and tests.json; do not write it in the sources.
+
 Inside sources, write [[123]] to link problem 123 (to its page in the book if we have it,
 otherwise to LeetCode), or [[123|Title]] for a problem that is not in data/problems.json yet.
 """
@@ -27,6 +30,8 @@ import json
 import os
 import re
 import sys
+
+from book_examples import add_section
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOK = os.path.join(ROOT, "book")
@@ -132,6 +137,7 @@ def main():
                 continue
             m = metas[pid]
             body = expand(open(os.path.join(BOOK, "problems", f"{pid:04d}.md"), encoding="utf-8").read().strip(), ch)
+            body = add_section(body, os.path.join(ROOT, m["path"]))
             code = f"../../{m['path']}/"
             text = [
                 f"**Độ khó:** {DIFF_VI[m['difficulty']]} · **Tag:** {', '.join(m['tags'])} · "

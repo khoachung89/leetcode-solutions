@@ -102,6 +102,21 @@ flowchart TD
 
 Nếu sắp xếp mảng số nguyên không âm này, khoảng cách lớn nhất giữa hai phần tử đứng cạnh nhau là bao nhiêu? Mảng có ít hơn hai phần tử thì trả về 0. Yêu cầu thời gian và bộ nhớ tuyến tính.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumGap(nums: int[]) → int`
+
+```text
+nums = [3, 6, 9, 1]
+→ 3
+
+nums = [10]
+→ 0
+
+nums = [5, 5, 5, 5]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sắp xếp rồi duyệt các cặp kề nhau: O(n log n). Đúng, ngắn gọn, nhưng đề đòi O(n).
@@ -188,6 +203,21 @@ flowchart TD
 
 Cho một mảng số nguyên và số `k`. Tìm giá trị sẽ đứng ở vị trí thứ `k` nếu sắp xếp mảng giảm dần (các giá trị trùng nhau vẫn tính riêng), lý tưởng là không cần sắp xếp toàn bộ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findKthLargest(nums: int[], k: int) → int`
+
+```text
+nums = [3, 2, 1, 5, 6, 4], k = 2
+→ 5
+
+nums = [3, 2, 3, 1, 2, 4, 5, 5, 6], k = 4
+→ 4
+
+nums = [1], k = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sắp xếp rồi lấy phần tử thứ `n - k`: O(n log n). Đúng, nhưng sắp xếp trả lời quá nhiều câu hỏi (vị trí của **mọi** phần tử) trong khi ta chỉ cần một vị trí.
@@ -271,6 +301,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Mỗi tòa nhà là một hình chữ nhật đứng trên mặt đất, cho bởi `[trái, phải, cao]`. Trả về đường viền (skyline) của hợp các tòa nhà dưới dạng danh sách điểm then chốt `[x, cao]`: những hoành độ, theo thứ tự tăng, mà tại đó độ cao đường viền thay đổi, kèm độ cao mới. Hai điểm liên tiếp không được có cùng độ cao.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getSkyline(buildings: int[][]) → int[][]`
+
+```text
+buildings = [[2, 9, 10], [3, 7, 15], [5, 12, 12], [15, 20, 10], [19, 24, 8]]
+→ [[2, 10], [3, 15], [7, 12], [12, 0], [15, 10], [20, 8], [24, 0]]
+
+buildings = [[0, 2, 3], [2, 5, 3]]
+→ [[0, 3], [5, 0]]
+
+buildings = [[1, 5, 7]]
+→ [[1, 7], [5, 0]]
+```
 
 ### Cách nghĩ
 
@@ -363,6 +408,21 @@ flowchart LR
 
 Một số nguyên dương gọi là "siêu xấu" nếu mọi thừa số nguyên tố của nó đều thuộc một danh sách số nguyên tố cho trước (số 1 được tính là số đầu tiên). Tìm số siêu xấu thứ `n` theo thứ tự tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `nthSuperUglyNumber(n: int, primes: int[]) → int`
+
+```text
+n = 12, primes = [2, 7, 13, 19]
+→ 32
+
+n = 1, primes = [2, 3, 5]
+→ 1
+
+n = 10, primes = [2, 3, 5]
+→ 12
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt 1, 2, 3, ... và phân tích thừa số từng số. Các số siêu xấu thưa dần rất nhanh, nên phải duyệt cực nhiều số.
@@ -449,6 +509,24 @@ flowchart TD
 
 Sắp xếp lại mảng ngay tại chỗ sao cho các phần tử lên xuống xen kẽ một cách ngặt: vị trí chẵn là "đáy", nhỏ hơn hai hàng xóm; vị trí lẻ là "đỉnh", lớn hơn hai hàng xóm. Đề đảm bảo luôn có đáp án, và chấp nhận bất kỳ cách xếp hợp lệ nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `wiggleSort(nums: int[])`
+
+```text
+nums = [1, 5, 1, 1, 6, 4]
+→ nums = [1, 4, 1, 5, 1, 6]
+
+nums = [1, 3, 2, 2, 3, 1]
+→ nums = [1, 2, 1, 3, 2, 3]
+
+nums = [1]
+→ nums = [1]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
 ### Cách nghĩ
 
 - **Ý đầu tiên:** sắp xếp rồi đổi chỗ từng cặp kề nhau (`a[1]↔a[2]`, `a[3]↔a[4]`...). Cách này chạy tốt cho bài không ngặt (Wiggle Sort I), nhưng ở đây có thể tạo ra hai giá trị bằng nhau đứng cạnh nhau.
@@ -525,6 +603,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho hai mảng đã sắp xếp tăng dần. Mỗi cặp gồm một số từ mảng thứ nhất và một số từ mảng thứ hai. Hãy liệt kê `k` cặp có tổng nhỏ nhất (khi có nhiều cặp cùng tổng, chọn cặp nào cũng được).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kSmallestPairs(nums1: int[], nums2: int[], k: int) → int[][]`
+
+```text
+nums1 = [1, 7, 11], nums2 = [2, 4, 6], k = 3
+→ [[1, 2], [1, 4], [1, 6]]
+
+nums1 = [1, 1, 2], nums2 = [1, 2, 3], k = 2
+→ [[1, 1], [1, 1]]
+
+nums1 = [1, 2], nums2 = [3], k = 3
+→ [[1, 3], [2, 3]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -604,6 +699,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một chuỗi chữ thường và số `k`. Tìm độ dài của chuỗi con (liên tiếp) dài nhất sao cho **mọi** chữ cái có mặt trong nó đều xuất hiện ít nhất `k` lần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestSubstring(s: string, k: int) → int`
+
+```text
+s = "aaabb", k = 3
+→ 3
+
+s = "ababbc", k = 2
+→ 5
+
+s = "a", k = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -692,6 +802,23 @@ flowchart LR
 
 Sắp xếp lại các ký tự của một chuỗi sao cho ký tự xuất hiện nhiều hơn đứng trước, và mọi bản sao của cùng một ký tự đứng liền nhau. Các ký tự có cùng số lần xuất hiện được xếp theo thứ tự tùy ý, nên có thể có nhiều đáp án đúng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `frequencySort(s: string) → string`
+
+```text
+s = "tree"
+→ "eert"
+
+s = "cccaaa"
+→ "aaaccc"
+
+s = "Aabb"
+→ "bbAa"
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
 ### Cách nghĩ
 
 - **Bước một luôn là đếm:** bảng băm `ký tự → số lần`. Sau đó bài toán chỉ còn là: *sắp các ký tự khác nhau theo số lần giảm dần*.
@@ -774,6 +901,21 @@ Vì các ký tự cùng tần suất có thể đứng theo bất kỳ thứ t�
 ### Bài toán hỏi gì
 
 Đếm số cặp chỉ số `i < j` mà `nums[i]` lớn hơn **hai lần** `nums[j]`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reversePairs(nums: int[]) → int`
+
+```text
+nums = [1, 3, 2, 3, 1]
+→ 2
+
+nums = [2, 4, 3, 5, 1]
+→ 3
+
+nums = []
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -859,6 +1001,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Sắp xếp một mảng số nguyên theo thứ tự tăng dần **mà không dùng hàm sắp xếp có sẵn**, với thời gian O(n log n) và tốn ít bộ nhớ phụ nhất có thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortArray(nums: int[]) → int[]`
+
+```text
+nums = [5, 2, 3, 1]
+→ [1, 2, 3, 5]
+
+nums = [5, 1, 1, 2, 0, 0]
+→ [0, 0, 1, 1, 2, 5]
+
+nums = [7]
+→ [7]
+```
 
 ### Cách nghĩ
 
@@ -953,6 +1110,23 @@ flowchart LR
 
 Cho danh sách các điểm trên mặt phẳng và số `k`, trả về `k` điểm gần gốc tọa độ `(0, 0)` nhất theo khoảng cách Euclid. Thứ tự trong kết quả không quan trọng, và đề đảm bảo tập `k` điểm đó là duy nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kClosest(points: int[][], k: int) → int[][]`
+
+```text
+points = [[1, 3], [-2, 2]], k = 1
+→ [[-2, 2]]
+
+points = [[3, 3], [5, -1], [-2, 4]], k = 2
+→ [[3, 3], [-2, 4]]
+
+points = [[0, 0]], k = 1
+→ [[0, 0]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tính khoảng cách mọi điểm, sắp xếp, lấy `k` điểm đầu. Mất O(n log n), đúng và đủ nhanh, nhưng làm thừa việc: ta **không cần thứ tự** giữa `k` điểm, cũng không cần thứ tự của `n - k` điểm còn lại.
@@ -1038,6 +1212,21 @@ flowchart LR
 
 Có một nhóm hòn đá với các khối lượng cho trước. Mỗi lượt, lấy hai hòn **nặng nhất** đập vào nhau: nếu bằng nhau thì cả hai biến mất, nếu không thì chỉ còn lại một hòn có khối lượng bằng hiệu. Lặp lại tới khi còn nhiều nhất một hòn; trả về khối lượng của nó, hoặc 0 nếu không còn hòn nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lastStoneWeight(stones: int[]) → int`
+
+```text
+stones = [2, 7, 4, 1, 8, 1]
+→ 1
+
+stones = [1]
+→ 1
+
+stones = [5, 5]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lượt sắp xếp lại mảng rồi lấy hai phần tử cuối. Mỗi lượt O(n log n), cả quá trình O(n² log n). Với n nhỏ vẫn chạy, nhưng lãng phí.
@@ -1118,6 +1307,21 @@ flowchart TD
 
 Một hàng học sinh đứng theo chiều cao bất kỳ. Nếu xếp lại theo chiều cao không giảm, hỏi có bao nhiêu vị trí mà chiều cao hiện tại khác chiều cao đúng ra phải đứng ở đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `heightChecker(heights: int[]) → int`
+
+```text
+heights = [1, 1, 4, 2, 1, 3]
+→ 3
+
+heights = [5, 1, 2, 3, 4]
+→ 5
+
+heights = [1, 2, 3, 4, 5]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Cách thẳng:** sao chép mảng, sắp xếp bản sao, rồi so từng vị trí. O(n log n), hoàn toàn đủ nhanh và là lời giải đầu tiên nên nghĩ tới.
@@ -1195,6 +1399,21 @@ flowchart TD
 
 Sắp xếp lại mảng thứ nhất sao cho các giá trị có mặt trong mảng thứ hai đứng trước, theo đúng thứ tự xuất hiện trong mảng thứ hai (các bản sao của cùng giá trị đứng liền nhau); các giá trị còn lại xếp ở cuối theo thứ tự tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `relativeSortArray(arr1: int[], arr2: int[]) → int[]`
+
+```text
+arr1 = [2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], arr2 = [2, 1, 4, 3, 9, 6]
+→ [2, 2, 2, 1, 4, 3, 3, 9, 6, 7, 19]
+
+arr1 = [28, 6, 22, 8, 44, 17], arr2 = [22, 28, 8, 6]
+→ [22, 28, 8, 6, 17, 44]
+
+arr1 = [5], arr2 = [5]
+→ [5]
+```
+
 ### Cách nghĩ
 
 - **Cách tổng quát:** đây là sắp xếp với một **khóa tùy biến**. Gán cho mỗi giá trị trong `arr2` thứ hạng bằng vị trí của nó; giá trị không có trong `arr2` nhận thứ hạng `len(arr2)` (đứng sau tất cả). Sắp xếp `arr1` theo cặp `(thứ hạng, giá trị)` là xong, O(n log n). Cách này luôn đúng, bất kể miền giá trị.
@@ -1271,6 +1490,21 @@ flowchart TD
 
 Cho một mảng số nguyên đôi một khác nhau. Tìm hiệu nhỏ nhất giữa hai phần tử bất kỳ, rồi liệt kê mọi cặp `[a, b]` (với `a < b`) đạt đúng hiệu đó, theo thứ tự tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumAbsDifference(arr: int[]) → int[][]`
+
+```text
+arr = [4, 2, 1, 3]
+→ [[1, 2], [2, 3], [3, 4]]
+
+arr = [1, 3, 6, 10, 15]
+→ [[1, 3]]
+
+arr = [3, 8, -10, 23, 19, -4, -14, 27]
+→ [[-14, -10], [19, 23], [23, 27]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp, tính hiệu, giữ hiệu nhỏ nhất và các cặp đạt được: O(n²), lại phải sắp xếp kết quả.
@@ -1344,6 +1578,42 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi nhà hàng được mô tả bởi `[id, điểm đánh giá, có món chay, giá, khoảng cách]`. Lọc ra các nhà hàng thỏa ba điều kiện (chay nếu được yêu cầu, giá và khoảng cách không vượt giới hạn), rồi trả về danh sách `id` theo điểm giảm dần, hòa điểm thì `id` lớn đứng trước.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `filterRestaurants(restaurants: int[][], veganFriendly: int, maxPrice: int, maxDistance: int) → int[]`
+
+```text
+restaurants = [[1, 4, 1, 40, 10],
+               [2, 8, 0, 50, 5],
+               [3, 8, 1, 30, 4],
+               [4, 10, 0, 10, 3],
+               [5, 1, 1, 15, 1]]
+veganFriendly = 1
+maxPrice = 50
+maxDistance = 10
+→ [3, 1, 5]
+
+restaurants = [[1, 4, 1, 40, 10],
+               [2, 8, 0, 50, 5],
+               [3, 8, 1, 30, 4],
+               [4, 10, 0, 10, 3],
+               [5, 1, 1, 15, 1]]
+veganFriendly = 0
+maxPrice = 50
+maxDistance = 10
+→ [4, 3, 2, 1, 5]
+
+restaurants = [[1, 4, 1, 40, 10],
+               [2, 8, 0, 50, 5],
+               [3, 8, 1, 30, 4],
+               [4, 10, 0, 10, 3],
+               [5, 1, 1, 15, 1]]
+veganFriendly = 0
+maxPrice = 30
+maxDistance = 3
+→ [4, 5]
+```
 
 ### Cách nghĩ
 
@@ -1422,6 +1692,26 @@ flowchart TD
 
 Mỗi hàng của một ma trận 0/1 có tất cả số 1 (binh lính) đứng trước tất cả số 0. Hàng ít lính hơn thì "yếu" hơn; cùng số lính thì hàng có chỉ số nhỏ hơn yếu hơn. Trả về chỉ số của `k` hàng yếu nhất, từ yếu đến mạnh.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kWeakestRows(mat: int[][], k: int) → int[]`
+
+```text
+mat = [[1, 1, 0, 0, 0],
+       [1, 1, 1, 1, 0],
+       [1, 0, 0, 0, 0],
+       [1, 1, 0, 0, 0],
+       [1, 1, 1, 1, 1]]
+k = 3
+→ [2, 0, 3]
+
+mat = [[1, 0, 0, 0], [1, 1, 1, 1], [1, 0, 0, 0], [1, 0, 0, 0]], k = 2
+→ [0, 2]
+
+mat = [[1, 1], [1, 1]], k = 2
+→ [0, 1]
+```
+
 ### Cách nghĩ
 
 - **Bước 1, đếm lính:** đếm từng số 1 mất O(n) mỗi hàng. Nhưng đề cho một tính chất rất mạnh: các số 1 **dồn hết về đầu hàng**. Vậy số lính chính là **vị trí số 0 đầu tiên**, và hàng là một dãy đơn điệu `1...10...0`. Tìm ranh giới trong dãy đơn điệu là việc của **tìm kiếm nhị phân**, O(log n).
@@ -1498,6 +1788,21 @@ Hàng 0 và hàng 3 cùng 2 lính, hàng 0 có chỉ số nhỏ hơn nên đứn
 ### Bài toán hỏi gì
 
 Chèn lần lượt các phần tử của một hoán vị vào cây nhị phân tìm kiếm (BST) rỗng sẽ được một cây cụ thể. Đếm xem có bao nhiêu **thứ tự khác** của cùng các giá trị cho ra **đúng cây đó**, lấy kết quả modulo 1e9 + 7.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numOfWays(nums: int[]) → int`
+
+```text
+nums = [2, 1, 3]
+→ 1
+
+nums = [3, 4, 5, 1, 2]
+→ 5
+
+nums = [1, 2, 3]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -1584,6 +1889,23 @@ flowchart LR
 
 Có `k` máy chủ xếp thành vòng tròn. Yêu cầu thứ `i` đến vào một thời điểm và chiếm máy trong một khoảng thời gian; nó được giao cho máy `i % k` nếu máy đó rảnh, nếu không thì cho máy rảnh kế tiếp theo vòng tròn, và bị bỏ nếu mọi máy đều bận. Hãy trả về các máy xử lý **nhiều yêu cầu nhất** (thứ tự tùy ý).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `busiestServers(k: int, arrival: int[], load: int[]) → int[]`
+
+```text
+k = 3, arrival = [1, 2, 3, 4, 5], load = [5, 2, 3, 3, 3]
+→ [1]
+
+k = 3, arrival = [1, 2, 3, 4], load = [1, 2, 1, 2]
+→ [0]
+
+k = 3, arrival = [1, 2, 3], load = [10, 12, 11]
+→ [0, 1, 2]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi yêu cầu, đi vòng từ `i % k` để tìm máy rảnh đầu tiên. Mỗi yêu cầu tốn O(k), tổng O(n · k), quá chậm khi cả `n` và `k` đều tới 10^5.
@@ -1669,6 +1991,21 @@ flowchart TD
 
 Mỗi bước được chia đôi một số chẵn hoặc nhân đôi một số lẻ trong mảng, làm bao nhiêu lần cũng được. Độ lệch của mảng là hiệu giữa số lớn nhất và số nhỏ nhất. Tìm độ lệch nhỏ nhất có thể đạt được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumDeviation(nums: int[]) → int`
+
+```text
+nums = [1, 2, 3, 4]
+→ 1
+
+nums = [4, 1, 5, 20, 3]
+→ 3
+
+nums = [2, 10, 8]
+→ 3
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi giá trị mỗi số có thể nhận rồi thử mọi tổ hợp: số tổ hợp tăng theo cấp số nhân.
@@ -1750,6 +2087,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi ngày `i` một cái cây ra `apples[i]` quả táo, số táo này hỏng sau `days[i]` ngày (ăn được từ ngày `i` tới ngày `i + days[i] - 1`). Mỗi ngày ăn tối đa một quả, và có thể tiếp tục ăn sau ngày cuối cùng cây ra quả. Hỏi ăn được nhiều nhất bao nhiêu quả.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `eatenApples(apples: int[], days: int[]) → int`
+
+```text
+apples = [1, 2, 3, 5, 2], days = [3, 2, 1, 4, 2]
+→ 7
+
+apples = [3, 0, 0, 0, 0, 2], days = [3, 0, 0, 0, 0, 2]
+→ 5
+
+apples = [1], days = [1]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -1841,6 +2193,21 @@ flowchart LR
 
 Mỗi ô `(i, j)` của ma trận có một "giá trị tọa độ" bằng XOR của mọi phần tử trong hình chữ nhật từ góc trên trái `(0, 0)` đến ô đó. Tìm giá trị lớn thứ `k` trong tất cả các giá trị này (tính cả giá trị trùng nhau).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kthLargestValue(matrix: int[][], k: int) → int`
+
+```text
+matrix = [[5, 2], [1, 6]], k = 1
+→ 7
+
+matrix = [[5, 2], [1, 6]], k = 2
+→ 5
+
+matrix = [[5, 2], [1, 6]], k = 3
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ô, XOR lại toàn bộ hình chữ nhật của nó: O(m·n) mỗi ô, tổng O(m²n²). Với ma trận 1000 × 1000 là bất khả thi.
@@ -1919,6 +2286,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi lớp có một số học sinh đỗ trên tổng số học sinh. Có thêm một số học sinh giỏi (chắc chắn đỗ) cần xếp vào các lớp. Xếp thế nào để **trung bình cộng tỉ lệ đỗ** của các lớp lớn nhất, và trả về giá trị trung bình đó (số thực).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxAverageRatio(classes: int[][], extraStudents: int) → float`
+
+```text
+classes = [[1, 2], [3, 5], [2, 2]], extraStudents = 2
+→ 0.7833333333333333
+
+classes = [[2, 4], [3, 9], [4, 5], [2, 10]], extraStudents = 4
+→ 0.5348484848484849
+
+classes = [[1, 1]], extraStudents = 5
+→ 1.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
 
 ### Cách nghĩ
 
@@ -2003,6 +2387,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Các lô lệnh mua và lệnh bán lần lượt đổ vào một sàn giao dịch, mỗi lô có giá và số lượng. Lô mới khớp với những lệnh tốt nhất đang chờ ở phía đối diện chừng nào giá còn cho phép; phần còn thừa nằm lại trong sổ chờ (backlog). Sau khi xử lý hết, cho biết tổng số lệnh lẻ còn chờ, lấy dư cho 1e9 + 7.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getNumberOfBacklogOrders(orders: int[][]) → int`
+
+```text
+orders = [[10, 5, 0], [15, 2, 1], [25, 1, 1], [30, 4, 0]]
+→ 6
+
+orders = [[7, 1000000000, 1], [15, 3, 0], [5, 999999995, 0], [5, 1, 1]]
+→ 999999984
+
+orders = [[1, 1, 0]]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -2098,6 +2497,21 @@ flowchart TD
 
 Có n công việc, mỗi việc có thời điểm xuất hiện và thời gian xử lý. Một CPU đơn luồng, mỗi khi rảnh, chọn trong các việc đã xuất hiện việc có thời gian xử lý ngắn nhất (hòa thì chọn chỉ số nhỏ hơn) và chạy trọn vẹn; nếu chưa có việc nào thì ngồi chờ. Trả về thứ tự chỉ số các việc được chạy.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getOrder(tasks: int[][]) → int[]`
+
+```text
+tasks = [[1, 2], [2, 4], [3, 2], [4, 1]]
+→ [0, 2, 3, 1]
+
+tasks = [[7, 10], [7, 12], [7, 5], [7, 4], [7, 2]]
+→ [4, 3, 2, 0, 1]
+
+tasks = [[5, 3]]
+→ [0]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần CPU rảnh, quét toàn bộ danh sách tìm việc đã xuất hiện, chưa chạy, ngắn nhất. O(n) mỗi lần, O(n²) tổng: quá chậm với 10^5 việc.
@@ -2186,6 +2600,22 @@ flowchart LR
 
 Mỗi phòng có một mã số riêng và một diện tích. Mỗi truy vấn cho một mã phòng mong muốn và một diện tích tối thiểu; cần trả về mã của phòng **đủ rộng** có mã **gần nhất** với mã mong muốn (hòa thì lấy mã nhỏ hơn), hoặc -1 nếu không phòng nào đủ rộng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `closestRoom(rooms: int[][], queries: int[][]) → int[]`
+
+```text
+rooms = [[2, 2], [1, 2], [3, 2]], queries = [[3, 1], [3, 3], [5, 2]]
+→ [3, -1, 3]
+
+rooms = [[1, 4], [2, 3], [3, 5], [4, 1], [5, 2]]
+queries = [[2, 3], [2, 4], [2, 5]]
+→ [2, 1, 3]
+
+rooms = [[7, 10]], queries = [[1, 1], [100, 10], [7, 11]]
+→ [7, 7, -1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, quét mọi phòng: O(n·k), tới 10⁵ × 10⁴ = 10⁹ phép tính. Quá chậm.
@@ -2273,6 +2703,22 @@ flowchart LR
 
 Cho một danh sách đoạn đóng `[left, right]` (độ dài tính là `right - left + 1`) và các điểm truy vấn. Với mỗi điểm, tìm độ dài của **đoạn ngắn nhất chứa điểm đó**, hoặc -1 nếu không đoạn nào chứa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minInterval(intervals: int[][], queries: int[]) → int[]`
+
+```text
+intervals = [[1, 4], [2, 4], [3, 6], [4, 4]], queries = [2, 3, 4, 5]
+→ [3, 3, 1, 4]
+
+intervals = [[2, 3], [2, 5], [1, 8], [20, 25]]
+queries = [2, 19, 5, 22]
+→ [2, -1, 4, 6]
+
+intervals = [[5, 5]], queries = [4, 5, 6]
+→ [-1, 1, -1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, quét mọi đoạn: O(n·k), tới 10¹⁰ phép tính. Không chạy được.
@@ -2357,6 +2803,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có một dãy máy chủ, mỗi máy có trọng số, và một dãy công việc: công việc `j` xuất hiện ở giây `j` và chạy trong một số giây cho trước. Công việc đang chờ được xử lý theo thứ tự đến, mỗi công việc giao cho máy rảnh có trọng số nhỏ nhất (hoà thì chỉ số nhỏ nhất). Trả về máy nhận từng công việc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `assignTasks(servers: int[], tasks: int[]) → int[]`
+
+```text
+servers = [3, 3, 2], tasks = [1, 2, 3, 2, 1, 2]
+→ [2, 2, 0, 2, 1, 2]
+
+servers = [5, 1, 4, 3, 2], tasks = [2, 1, 2, 4, 5, 2, 1]
+→ [1, 4, 1, 4, 1, 3, 2]
+
+servers = [7], tasks = [3, 1, 2]
+→ [0, 0, 0]
+```
 
 ### Cách nghĩ
 
@@ -2446,6 +2907,21 @@ flowchart LR
 
 Khách lần lượt đến và rời một bữa tiệc theo các mốc thời gian cho trước (không có hai người đến cùng lúc). Người đến luôn ngồi vào ghế trống có số nhỏ nhất, và ghế được trả lại ngay tại thời điểm khách rời đi. Hỏi một vị khách cụ thể sẽ ngồi ghế số mấy.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `smallestChair(times: int[][], targetFriend: int) → int`
+
+```text
+times = [[1, 4], [2, 3], [4, 6]], targetFriend = 1
+→ 1
+
+times = [[3, 10], [1, 5], [2, 6]], targetFriend = 0
+→ 2
+
+times = [[1, 2]], targetFriend = 0
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ mảng trạng thái các ghế; mỗi khi có người đến, quét từ ghế 0 để tìm ghế trống đầu tiên và kiểm tra ai đã rời. Có thể tới O(n²) với 10^4 khách.
@@ -2534,6 +3010,21 @@ Nếu hỏi khách 2 (đến lúc 4): khách 1 rời lúc 3 và khách 0 rời l
 
 Có nhiều đống đá. Ta phải làm đúng `k` lần thao tác: mỗi lần chọn một đống và bỏ đi một nửa số đá của nó (làm tròn xuống phần bị bỏ). Hỏi tổng số đá còn lại nhỏ nhất có thể là bao nhiêu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minStoneSum(piles: int[], k: int) → int`
+
+```text
+piles = [5, 4, 9], k = 2
+→ 12
+
+piles = [4, 3, 6, 7], k = 3
+→ 12
+
+piles = [1], k = 5
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần thao tác, quét cả mảng để tìm đống lớn nhất rồi chia đôi nó. Mất O(n · k), với n và k cỡ 10^5 là quá chậm.
@@ -2618,6 +3109,21 @@ Vì sao xử lý cả lô `t` đống cùng lúc là đúng? Các đống cùng 
 
 Mỗi sự kiện có thời điểm bắt đầu, kết thúc (tính cả hai đầu) và một giá trị. Chọn **tối đa hai** sự kiện không chồng lên nhau (sự kiện sau phải bắt đầu sau khi sự kiện trước kết thúc hẳn) sao cho tổng giá trị lớn nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxTwoEvents(events: int[][]) → int`
+
+```text
+events = [[1, 3, 2], [4, 5, 2], [2, 4, 3]]
+→ 4
+
+events = [[1, 3, 2], [4, 5, 2], [1, 5, 5]]
+→ 5
+
+events = [[1, 5, 3], [1, 5, 1], [6, 6, 5]]
+→ 8
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp sự kiện, kiểm tra không chồng nhau, lấy tổng lớn nhất: O(n²). Với n đến 10^5 là quá chậm.
@@ -2700,6 +3206,34 @@ Chú ý điều kiện là `start > end`, **không phải** `>=`: đầu mút đ
 ### Bài toán hỏi gì
 
 Thiết kế một bộ theo dõi các địa điểm du lịch, mỗi địa điểm có tên và điểm số. Địa điểm được thêm dần dần; lần gọi truy vấn thứ `i` phải trả về địa điểm tốt thứ `i` trong số đã thêm, với "tốt hơn" nghĩa là điểm cao hơn, và nếu bằng điểm thì tên nhỏ hơn theo thứ tự từ điển.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+SORTracker()
+add(name: string, score: int)
+get() → string
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+SORTracker()
+add("bradford", 2)
+add("branford", 3)
+get() → "branford"
+add("alps", 2)
+get() → "alps"
+add("orland", 2)
+get() → "bradford"
+add("orlando", 3)
+get() → "bradford"
+add("alpine", 2)
+get() → "bradford"
+get() → "orland"
+```
 
 ### Cách nghĩ
 
@@ -2791,6 +3325,21 @@ flowchart TD
 
 Cửa hàng kẹo khuyến mãi: cứ mua hai cái thì được tặng một cái, với điều kiện cái được tặng không đắt hơn cái rẻ hơn trong hai cái đã mua. Bạn muốn lấy hết số kẹo; tính số tiền ít nhất phải trả.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumCost(cost: int[]) → int`
+
+```text
+cost = [1, 2, 3]
+→ 5
+
+cost = [6, 5, 7, 9, 2, 2]
+→ 23
+
+cost = [5, 5]
+→ 10
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chia kẹo thành nhóm "mua hai tặng một": số cách bùng nổ, không khả thi.
@@ -2863,6 +3412,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho mảng gồm `3n` phần tử. Xoá đúng `n` phần tử bất kỳ; `2n` phần tử còn lại giữ nguyên thứ tự và được chia thành nửa đầu `n` phần tử và nửa sau `n` phần tử. Tìm giá trị nhỏ nhất của (tổng nửa đầu) trừ (tổng nửa sau).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumDifference(nums: int[]) → int`
+
+```text
+nums = [3, 1, 2]
+→ -1
+
+nums = [7, 9, 5, 8, 1, 3]
+→ 1
+
+nums = [5, 5, 5]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -2949,6 +3513,21 @@ Phía phải làm đối xứng: duyệt từ `2n - 1` về `n`, min-heap giữ 
 
 Có một bảng ánh xạ mỗi chữ số thập phân sang một chữ số khác. Sắp xếp các số theo giá trị chúng nhận được sau khi thay từng chữ số qua bảng; các số có giá trị ánh xạ bằng nhau giữ nguyên thứ tự ban đầu. Kết quả trả về là các số gốc, không phải số đã ánh xạ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortJumbled(mapping: int[], nums: int[]) → int[]`
+
+```text
+mapping = [8, 9, 4, 0, 2, 1, 3, 5, 7, 6], nums = [991, 338, 38]
+→ [338, 38, 991]
+
+mapping = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], nums = [789, 456, 123]
+→ [123, 456, 789]
+
+mapping = [9, 8, 7, 6, 5, 4, 3, 2, 1, 0], nums = [0, 9, 10, 99]
+→ [9, 99, 0, 10]
+```
+
 ### Cách nghĩ
 
 - Đây là dạng **sắp xếp theo khoá dẫn xuất**: thứ tự không do giá trị gốc quyết định mà do một hàm `f(x)`.
@@ -3033,6 +3612,21 @@ flowchart TD
 
 Mỗi thao tác chọn một số trong mảng (kể cả số đã từng bị chia) và thay nó bằng một nửa của nó, cho phép ra số thập phân. Tìm số thao tác ít nhất để tổng của mảng giảm được ít nhất một nửa so với ban đầu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `halveArray(nums: int[]) → int`
+
+```text
+nums = [5, 19, 8, 1]
+→ 3
+
+nums = [3, 8, 20]
+→ 3
+
+nums = [1]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần quét cả mảng tìm số lớn nhất rồi chia đôi: O(n) mỗi thao tác, có thể tới n thao tác, tổng O(n²).
@@ -3108,6 +3702,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một số nguyên dương. Ta được đổi chỗ hai chữ số bất kỳ miễn là chúng **cùng tính chẵn lẻ**, bao nhiêu lần cũng được. Hỏi số lớn nhất có thể tạo ra là bao nhiêu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestInteger(num: int) → int`
+
+```text
+num = 1234
+→ 3412
+
+num = 65875
+→ 87655
+
+num = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -3188,6 +3797,21 @@ flowchart TD
 
 Cho một mảng số nguyên không âm và `k` lượt, mỗi lượt cộng thêm 1 vào một phần tử tùy chọn (có thể chọn lại cùng phần tử). Tìm tích lớn nhất của mảng sau tối đa `k` lượt, lấy theo modulo `10^9 + 7`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumProduct(nums: int[], k: int) → int`
+
+```text
+nums = [0, 4], k = 5
+→ 20
+
+nums = [6, 3, 3, 2], k = 2
+→ 216
+
+nums = [0], k = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách phân phối `k` lượt: bùng nổ tổ hợp, không khả thi.
@@ -3266,6 +3890,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các tầng từ `bottom` đến `top` được thuê, trong đó một số tầng (đều nằm trong khoảng này) được dành riêng làm tầng đặc biệt. Tìm số tầng liên tiếp nhiều nhất không chứa tầng đặc biệt nào.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxConsecutive(bottom: int, top: int, special: int[]) → int`
+
+```text
+bottom = 2, top = 9, special = [4, 6]
+→ 3
+
+bottom = 6, top = 8, special = [7, 6, 8]
+→ 0
+
+bottom = 1, top = 1, special = [1]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -3347,6 +3986,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Xét tổng của tất cả `2ⁿ` dãy con của một mảng số nguyên (dãy con rỗng có tổng 0). Sắp các tổng này giảm dần (giữ cả các giá trị trùng nhau) và trả về tổng đứng ở vị trí thứ `k`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kSum(nums: int[], k: int) → int`
+
+```text
+nums = [2, 4, -2], k = 5
+→ 2
+
+nums = [1, -2, 3, 4, -10, 12], k = 16
+→ 10
+
+nums = [5], k = 2
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -3436,6 +4090,21 @@ Các mất mát theo thứ tự: 0, 2, 2, 4, 4, ... nên tổng thứ 5 là `6 �
 ### Bài toán hỏi gì
 
 Có `n` phòng họp đánh số `0..n-1` và một danh sách cuộc họp (mỗi cuộc có giờ bắt đầu riêng). Cuộc họp nào bắt đầu trước được xếp trước: vào phòng trống có số nhỏ nhất; nếu không còn phòng trống thì phải chờ phòng xong sớm nhất (hòa thì phòng số nhỏ hơn) và giữ nguyên thời lượng của nó. Hỏi phòng nào tổ chức nhiều cuộc họp nhất, hòa thì lấy phòng số nhỏ nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mostBooked(n: int, meetings: int[][]) → int`
+
+```text
+n = 2, meetings = [[0, 10], [1, 5], [2, 7], [3, 4]]
+→ 0
+
+n = 3, meetings = [[1, 20], [2, 10], [3, 5], [4, 9], [6, 8]]
+→ 1
+
+n = 1, meetings = [[5, 6]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -3529,6 +4198,21 @@ Bước cuối cho thấy vì sao cặp `(giờ kết thúc, số phòng)` quan 
 
 Cho các đoạn số nguyên **đóng** `[left, right]`. Xếp chúng vào ít nhóm nhất sao cho trong cùng một nhóm không có hai đoạn nào giao nhau (chạm nhau ở một đầu mút cũng tính là giao). Trả về số nhóm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minGroups(intervals: int[][]) → int`
+
+```text
+intervals = [[5, 10], [6, 8], [1, 5], [2, 3], [1, 10]]
+→ 3
+
+intervals = [[1, 3], [5, 6], [8, 10], [11, 13]]
+→ 1
+
+intervals = [[1, 1]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xếp từng đoạn vào nhóm đầu tiên còn chỗ, kiểm tra mọi nhóm: O(n · số nhóm), có thể tới O(n²).
@@ -3610,6 +4294,21 @@ flowchart LR
 
 Có hai mảng song song: tên và chiều cao của từng người (các chiều cao khác nhau). Trả về danh sách tên xếp từ người cao nhất đến người thấp nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortPeople(names: string[], heights: int[]) → string[]`
+
+```text
+names = ["Mary", "John", "Emma"], heights = [180, 165, 170]
+→ ["Mary", "Emma", "John"]
+
+names = ["Alice", "Bob", "Bob"], heights = [155, 185, 150]
+→ ["Bob", "Alice", "Bob"]
+
+names = ["Solo"], heights = [100]
+→ ["Solo"]
+```
+
 ### Cách nghĩ
 
 - Thứ tự cần sắp là theo **chiều cao**, nhưng thứ cần trả về là **tên**. Vấn đề chính là giữ liên kết giữa hai mảng khi sắp xếp.
@@ -3683,6 +4382,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi video có người tạo, mã video và số lượt xem. Độ nổi tiếng của một người tạo là tổng lượt xem của mọi video của họ. Trả về mọi người tạo có độ nổi tiếng cao nhất, mỗi người kèm mã video được xem nhiều nhất của họ (nếu hòa lượt xem thì lấy mã nhỏ nhất theo thứ tự từ điển). Thứ tự các cặp trong kết quả tùy ý.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mostPopularCreator(creators: string[], ids: string[], views: int[]) → string[][]`
+
+```text
+creators = ["alice", "bob", "alice", "chris"]
+ids = ["one", "two", "three", "four"]
+views = [5, 10, 5, 4]
+→ [["alice", "one"], ["bob", "two"]]
+
+creators = ["alice", "alice", "alice"]
+ids = ["a", "b", "c"]
+views = [1, 2, 2]
+→ [["alice", "b"]]
+
+creators = ["solo"], ids = ["x"], views = [0]
+→ [["solo", "x"]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -3772,6 +4492,21 @@ flowchart TD
 
 Các ứng viên xếp thành một hàng, mỗi người có một chi phí thuê. Ta thuê `k` người qua `k` vòng; ở mỗi vòng chỉ được chọn trong `candidates` người **đầu hàng** và `candidates` người **cuối hàng** còn lại, lấy người rẻ nhất (hòa thì người có chỉ số nhỏ hơn) rồi đưa họ ra khỏi hàng. Tính tổng chi phí.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `totalCost(costs: int[], k: int, candidates: int) → int`
+
+```text
+costs = [17, 12, 10, 2, 7, 2, 11, 20, 8], k = 3, candidates = 4
+→ 11
+
+costs = [1, 2, 4, 1], k = 3, candidates = 3
+→ 4
+
+costs = [5], k = 1, candidates = 1
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi vòng quét lại `2·candidates` người ở hai đầu để tìm người rẻ nhất, rồi xóa khỏi mảng: O(k·candidates) cộng chi phí xóa, có thể tới 10¹⁰.
@@ -3853,6 +4588,21 @@ flowchart TD
 
 Cho một lưới số nguyên dương. Mỗi lượt, xóa phần tử lớn nhất của **mỗi hàng**, rồi cộng phần tử lớn nhất trong số vừa xóa vào điểm. Lặp tới khi lưới rỗng và trả về tổng điểm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deleteGreatestValue(grid: int[][]) → int`
+
+```text
+grid = [[1, 2, 4], [3, 3, 1]]
+→ 8
+
+grid = [[10]]
+→ 10
+
+grid = [[5, 1, 3]]
+→ 9
+```
+
 ### Cách nghĩ
 
 - **Mô phỏng trực tiếp:** mỗi lượt quét từng hàng tìm max rồi xóa: O(n) lượt, mỗi lượt O(m·n), tổng O(m·n²). Với lưới nhỏ (tối đa 50 x 50) vẫn chạy được, nhưng có cách gọn hơn.
@@ -3917,6 +4667,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có một mảng số nguyên dương và đúng `k` lượt. Mỗi lượt chọn một phần tử, cộng giá trị hiện tại của nó vào điểm, rồi thay nó bằng một phần ba của chính nó (làm tròn lên). Tìm số điểm lớn nhất có thể đạt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxKelements(nums: int[], k: int) → int`
+
+```text
+nums = [10, 10, 10, 10, 10], k = 5
+→ 50
+
+nums = [1, 10, 3, 3, 3], k = 3
+→ 17
+
+nums = [1], k = 5
+→ 5
+```
 
 ### Cách nghĩ
 
@@ -3996,6 +4761,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 `k` công nhân đứng ở bờ trái, cần mang `n` thùng hàng từ bờ phải về qua một cây cầu chỉ cho **một người** đi mỗi lúc. Công nhân `i` có bốn thời gian: sang phải, nhặt thùng, sang trái, đặt thùng. Ai được lên cầu tiếp theo do các luật ưu tiên cố định quyết định. Hỏi thời điểm thùng cuối cùng tới bờ trái.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findCrossingTime(n: int, k: int, time: int[][]) → int`
+
+```text
+n = 1, k = 3, time = [[1, 1, 2, 1], [1, 1, 3, 1], [1, 1, 4, 1]]
+→ 6
+
+n = 3, k = 2, time = [[1, 5, 1, 8], [10, 10, 10, 10]]
+→ 37
+
+n = 3, k = 2, time = [[1, 9, 1, 8], [10, 10, 10, 10]]
+→ 50
+```
 
 ### Cách nghĩ
 
@@ -4089,6 +4869,21 @@ Ví dụ nhỏ: `n = 1`, ba công nhân cùng có `right = 1`, `left` lần lư�
 
 Có hai mảng cùng độ dài. Chọn đúng `k` chỉ số; điểm của lựa chọn là tổng các giá trị `nums1` được chọn nhân với giá trị `nums2` **nhỏ nhất** trong các chỉ số được chọn. Tìm điểm lớn nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxScore(nums1: int[], nums2: int[], k: int) → int`
+
+```text
+nums1 = [1, 3, 3, 2], nums2 = [2, 1, 3, 4], k = 3
+→ 12
+
+nums1 = [4, 2, 3, 1, 1], nums2 = [7, 5, 10, 9, 6], k = 1
+→ 30
+
+nums1 = [5], nums2 = [3], k = 1
+→ 15
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tổ hợp `k` chỉ số: C(n, k), không khả thi.
@@ -4175,6 +4970,21 @@ flowchart LR
 
 Mỗi hàng của ma trận là bảng điểm của một học sinh qua nhiều kỳ thi. Hãy sắp xếp lại các hàng sao cho điểm ở cột `k` giảm dần từ trên xuống.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortTheStudents(score: int[][], k: int) → int[][]`
+
+```text
+score = [[10, 6, 9, 1], [7, 5, 11, 2], [4, 8, 3, 15]], k = 2
+→ [[7, 5, 11, 2], [10, 6, 9, 1], [4, 8, 3, 15]]
+
+score = [[3, 4], [5, 6]], k = 0
+→ [[5, 6], [3, 4]]
+
+score = [[42]], k = 0
+→ [[42]]
+```
+
 ### Cách nghĩ
 
 - **Nhận diện bài toán:** các hàng di chuyển như một khối nguyên vẹn, ta không động vào thứ tự các cột. Thứ duy nhất quyết định vị trí của một hàng là **một con số**: `row[k]`.
@@ -4251,6 +5061,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Chia một dãy viên bi (có trọng lượng) thành đúng `k` túi, mỗi túi là một đoạn liên tiếp khác rỗng. Điểm của một túi là trọng lượng viên đầu cộng viên cuối; điểm của cách chia là tổng điểm các túi. Tìm hiệu giữa điểm lớn nhất và nhỏ nhất có thể đạt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `putMarbles(weights: int[], k: int) → int`
+
+```text
+weights = [1, 3, 5, 1], k = 2
+→ 4
+
+weights = [1, 3], k = 2
+→ 0
+
+weights = [5], k = 1
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -4330,6 +5155,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có nhiều đống quà. Trong `k` lượt, mỗi lượt chọn đống **lớn nhất** và thu nhỏ nó về phần nguyên căn bậc hai của số quà hiện có. Sau `k` lượt, hỏi tổng số quà còn lại là bao nhiêu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pickGifts(gifts: int[], k: int) → int`
+
+```text
+gifts = [25, 64, 9, 4, 100], k = 4
+→ 29
+
+gifts = [1, 1, 1, 1], k = 4
+→ 4
+
+gifts = [1000000000], k = 1
+→ 31622
+```
 
 ### Cách nghĩ
 
@@ -4414,6 +5254,21 @@ Thao tác "thay đỉnh rồi đẩy xuống" (`heapreplace`) nhanh hơn "lấy 
 
 Lặp lại: chọn phần tử nhỏ nhất chưa bị đánh dấu (nếu bằng nhau thì lấy chỉ số nhỏ hơn), cộng nó vào điểm, rồi đánh dấu nó cùng hai phần tử kề bên. Khi mọi phần tử đã bị đánh dấu, trả về tổng điểm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findScore(nums: int[]) → int`
+
+```text
+nums = [2, 1, 3, 4, 5, 2]
+→ 7
+
+nums = [2, 3, 5, 1, 3, 2]
+→ 5
+
+nums = [9]
+→ 9
+```
+
 ### Cách nghĩ
 
 - **Mô phỏng ngây thơ:** mỗi lượt quét cả mảng tìm phần tử nhỏ nhất chưa đánh dấu: O(n) lượt nhân O(n) mỗi lượt, tức O(n²). Với n tới 10^5 là quá chậm.
@@ -4491,6 +5346,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Đếm số cặp `i < j` có `nums[i] < nums[j]` mà giữa chúng không có phần tử nào có giá trị nằm **chặt giữa** `nums[i]` và `nums[j]`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shadowPairs(nums: int[]) → int`
+
+```text
+nums = [3, 1, 4, 2, 5]
+→ 5
+
+nums = [6, 7, 8, 9]
+→ 3
+
+nums = [9, 8, 7]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -4584,6 +5454,21 @@ Cộng thêm hai cặp `(2, 4)` và `(3, 4)` được đếm đệ quy trong n�
 
 Lặp lại cho tới khi mảng rỗng: lấy ra mỗi giá trị khác nhau đang có đúng một bản sao, ghi chúng theo thứ tự tăng dần vào cuối kết quả. Trả về dãy kết quả.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rearrangeArray(nums: int[]) → int[]`
+
+```text
+nums = [3, 1, 3, 2, 1, 3]
+→ [1, 2, 3, 1, 3, 3]
+
+nums = [7, 7, 4, 4, 4]
+→ [4, 7, 4, 7, 4]
+
+nums = [5]
+→ [5]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đúng như mô tả: mỗi vòng tìm tập giá trị khác nhau, sắp xếp, xóa một bản sao. Với `n ≤ 100` vẫn chạy được, nhưng xóa phần tử khỏi mảng là việc rườm rà.
@@ -4657,6 +5542,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một hoán vị của `1..n` và một mảng đánh dấu vị trí nào bị khóa. Chỉ được đổi chỗ hai phần tử kề nhau khi cả hai vị trí đều mở; được mở khóa vĩnh viễn tối đa `k` vị trí. Tìm tổng số thao tác (đổi chỗ + mở khóa) ít nhất để sắp xếp tăng dần, hoặc -1.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minOperations(nums: int[], locked: int[], k: int) → int`
+
+```text
+nums = [2, 1, 3, 4], locked = [0, 1, 0, 1], k = 1
+→ 2
+
+nums = [3, 1, 2], locked = [1, 0, 1], k = 2
+→ 4
+
+nums = [2, 3, 1], locked = [1, 0, 0], k = 0
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -4739,6 +5639,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Giống phiên bản I: cộng `max / min` (số thực) của mọi mảng con, nhưng mảng dài tới `5·10^4`, nên không thể duyệt từng mảng con.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `extremumRatioSum(nums: int[]) → float`
+
+```text
+nums = [1, 3, 2]
+→ 10.5
+
+nums = [3, 7]
+→ 4.3333333
+
+nums = [6, 6, 6, 6, 6]
+→ 15.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
 
 ### Cách nghĩ
 

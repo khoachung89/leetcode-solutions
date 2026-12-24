@@ -209,6 +209,23 @@ flowchart TD
 
 Trả về các giá trị của một cây nhị phân theo **trung thứ tự** (in-order): với mỗi nút, liệt kê toàn bộ cây con trái, rồi chính nút đó, rồi toàn bộ cây con phải. Câu hỏi mở rộng yêu cầu làm **không dùng đệ quy**.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `inorderTraversal(root: TreeNode) → int[]`
+
+```text
+root = [1, null, 2, 3]
+→ [1, 3, 2]
+
+root = [1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]
+→ [4, 2, 6, 5, 7, 1, 3, 9, 8]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Đệ quy:** ba dòng: duyệt trái, ghi nút, duyệt phải. Đúng ngay, nhưng với cây suy biến thành chuỗi 10⁴ nút có thể tràn ngăn xếp lời gọi ở một số ngôn ngữ, và đề muốn ta hiểu điều gì đang xảy ra bên dưới.
@@ -296,6 +313,24 @@ Kết quả tăng dần vì cây mẫu là BST: đây là tính chất in-order 
 ### Bài toán hỏi gì
 
 Dựng **tất cả** các cây nhị phân tìm kiếm có hình dạng khác nhau chứa đúng các giá trị `1..n`, mỗi giá trị một lần, và trả về danh sách gốc của chúng theo thứ tự bất kỳ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `generateTrees(n: int) → TreeNode[]`
+
+```text
+n = 3
+→ [[1, null, 2, null, 3], [1, null, 3, 2], [2, 1, 3], [3, 1, null, null, 2], [3, 2, null, 1]]
+
+n = 1
+→ [[1]]
+
+n = 2
+→ [[1, null, 2], [2, 1]]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -386,6 +421,23 @@ flowchart LR
 
 Kiểm tra một cây nhị phân có phải cây nhị phân tìm kiếm hợp lệ không: tại mọi nút, mọi giá trị trong cây con trái **nhỏ hơn hẳn** giá trị nút, mọi giá trị trong cây con phải **lớn hơn hẳn**. Không cho phép giá trị bằng nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isValidBST(root: TreeNode) → bool`
+
+```text
+root = [2, 1, 3]
+→ true
+
+root = [5, 1, 4, null, null, 3, 6]
+→ false
+
+root = [1]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ý tưởng sai phổ biến:** chỉ so mỗi nút với **con trực tiếp** của nó (`left.val < node.val < right.val`). Phản ví dụ: cây `[5, 4, 6, null, null, 3, 7]`. Mọi cặp cha-con đều ổn, nhưng `3` nằm trong cây con **phải** của `5` mà lại nhỏ hơn `5`.
@@ -474,6 +526,24 @@ flowchart TD
 
 Một cây nhị phân tìm kiếm bị sai vì giá trị của **đúng hai nút** đã bị đổi chỗ cho nhau. Hãy sửa lại cây ngay tại chỗ, không thay đổi hình dạng cây. Câu hỏi mở rộng yêu cầu bộ nhớ phụ O(1) thay vì O(n).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `recoverTree(root: TreeNode)`
+
+```text
+root = [1, 3, null, null, 2]
+→ root = [3, 1, null, null, 2]
+
+root = [3, 1, 4, null, null, 2]
+→ root = [2, 1, 4, null, null, 3]
+
+root = [2, 3, 1]
+→ root = [2, 1, 3]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt in-order lấy dãy giá trị, sắp xếp lại, rồi ghi ngược vào cây theo in-order. Đúng, nhưng O(n log n) thời gian và O(n) bộ nhớ.
@@ -559,6 +629,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho gốc của hai cây nhị phân, kiểm tra hai cây có giống hệt nhau không: cùng hình dạng, và giá trị bằng nhau ở mọi vị trí tương ứng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isSameTree(p: TreeNode, q: TreeNode) → bool`
+
+```text
+p = [1, 2, 3], q = [1, 2, 3]
+→ true
+
+p = [1, 2], q = [1, null, 2]
+→ false
+
+p = [1, 2, 1], q = [1, 1, 2]
+→ false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -646,6 +733,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho gốc của một cây nhị phân, kiểm tra cây có **đối xứng gương** qua trục dọc đi qua gốc hay không: soi nửa trái vào gương thì phải thấy đúng nửa phải.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isSymmetric(root: TreeNode) → bool`
+
+```text
+root = [1, 2, 2, 3, 4, 4, 3]
+→ true
+
+root = [1, 2, 2, null, 3, null, 3]
+→ false
+
+root = [1]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -738,6 +842,23 @@ Với `[1, 2, 2, null, 3, null, 3]`: cặp ngoài là `(null, 3)`, một bên r�
 
 Cho gốc của một cây nhị phân, trả về giá trị các nút **gom theo từng tầng**: tầng của gốc trước, rồi tầng sâu hơn, mỗi tầng đọc từ trái sang phải.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `levelOrder(root: TreeNode) → int[][]`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ [[3], [9, 20], [15, 7]]
+
+root = [1]
+→ [[1]]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Cách vòng vo:** duyệt DFS, mang theo độ sâu `d` của từng nút và thêm giá trị vào danh sách thứ `d`. Cách này đúng (vì DFS thăm con trái trước con phải nên mỗi tầng vẫn ra từ trái sang phải), nhưng thứ tự "theo tầng" không phải là thứ tự tự nhiên của DFS; ta phải tự sắp lại bằng chỉ số.
@@ -818,6 +939,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho gốc của một cây nhị phân, gom giá trị các nút theo từng tầng như [102. Binary Tree Level Order Traversal](#p0102), nhưng **đổi chiều đọc xen kẽ**: tầng đầu đọc trái sang phải, tầng sau phải sang trái, tầng tiếp theo lại trái sang phải, cứ thế.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `zigzagLevelOrder(root: TreeNode) → int[][]`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ [[3], [20, 9], [15, 7]]
+
+root = [1]
+→ [[1]]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -903,6 +1041,23 @@ flowchart TD
 
 Cho gốc của một cây nhị phân, tìm **độ sâu lớn nhất**: số nút trên đường đi dài nhất từ gốc xuống một lá. Cây rỗng có độ sâu 0.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxDepth(root: TreeNode) → int`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ 3
+
+root = [1, null, 2]
+→ 2
+
+root = []
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Đây là bài "đo đạc" cơ bản nhất trên cây, và có hai góc nhìn cho cùng một đáp án.
@@ -984,6 +1139,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho hai dãy là kết quả duyệt **tiền thứ tự (preorder)** và **trung thứ tự (inorder)** của cùng một cây nhị phân, các giá trị đôi một khác nhau. Hãy dựng lại cây đó và trả về gốc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `buildTree(preorder: int[], inorder: int[]) → TreeNode`
+
+```text
+preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]
+→ [3, 9, 20, null, null, 15, 7]
+
+preorder = [-1], inorder = [-1]
+→ [-1]
+
+preorder = [1, 2], inorder = [2, 1]
+→ [1, 2]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -1076,6 +1248,23 @@ Kết quả: cây `3` với con trái `9`, con phải `20`; `20` có con trái `
 
 Cho hai dãy là kết quả duyệt **trung thứ tự (inorder)** và **hậu thứ tự (postorder)** của cùng một cây nhị phân, các giá trị đôi một khác nhau. Hãy dựng lại cây và trả về gốc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `buildTree(inorder: int[], postorder: int[]) → TreeNode`
+
+```text
+inorder = [9, 3, 15, 20, 7], postorder = [9, 15, 7, 20, 3]
+→ [3, 9, 20, null, null, 15, 7]
+
+inorder = [-1], postorder = [-1]
+→ [-1]
+
+inorder = [2, 1], postorder = [2, 1]
+→ [1, 2]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Bám vào bài đã biết:** đây là "anh em sinh đôi" của [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105). Hãy tự hỏi: *trong [105. Construct Binary Tree from Preorder and Inorder Traversal](#p0105), preorder đóng vai trò gì?* Nó chỉ cho ta **gốc** của mỗi đoạn. Vậy ở đây, postorder có chỉ ra gốc không?
@@ -1164,6 +1353,23 @@ flowchart LR
 
 Cho gốc của một cây nhị phân, gom giá trị các nút theo từng tầng (mỗi tầng đọc trái sang phải), nhưng liệt kê các tầng **từ dưới lên**: tầng sâu nhất trước, tầng chứa gốc sau cùng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `levelOrderBottom(root: TreeNode) → int[][]`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ [[15, 7], [9, 20], [3]]
+
+root = [1]
+→ [[1]]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Cái gì thay đổi so với [102. Binary Tree Level Order Traversal](#p0102)?** Nội dung mỗi tầng giữ nguyên; chỉ **thứ tự giữa các tầng** bị đảo. Đây khác với [103. Binary Tree Zigzag Level Order Traversal](#p0103), nơi thứ tự **bên trong** tầng thay đổi.
@@ -1240,6 +1446,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một mảng số nguyên **tăng ngặt**, hãy dựng một cây nhị phân tìm kiếm (BST) **cân bằng về chiều cao** chứa đúng các giá trị đó: tại mọi nút, chiều cao hai cây con chênh nhau không quá 1. Có nhiều cây thỏa mãn và cây nào cũng được chấp nhận.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortedArrayToBST(nums: int[]) → TreeNode`
+
+```text
+nums = [-10, -3, 0, 5, 9]
+→ [-3, -10, 5, null, null, 0, 9]
+
+nums = [1, 3]
+→ [1, null, 3]
+
+nums = [5]
+→ [5]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -1325,6 +1549,25 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Giống [108. Convert Sorted Array to Binary Search Tree](#p0108): dựng một BST cân bằng về chiều cao từ các giá trị đã sắp xếp tăng dần. Khác ở chỗ dữ liệu đến dưới dạng **danh sách liên kết đơn**, không phải mảng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortedListToBST(head: ListNode) → TreeNode`
+
+```text
+head = []
+→ []
+
+head = [-10, -3, 0, 5, 9]
+→ [-3, -10, 5, null, null, 0, 9]
+
+head = [1, 3]
+→ [1, null, 3]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -1421,6 +1664,23 @@ Kết quả `[0, -10, 5, null, -3, null, 9]`, giống hệt cây mà [108. Conve
 
 Cho gốc của một cây nhị phân, kiểm tra cây có **cân bằng về chiều cao** không: tại **mọi** nút, chiều cao cây con trái và cây con phải chênh nhau không quá 1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isBalanced(root: TreeNode) → bool`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ true
+
+root = [1, 2, 2, 3, 3, null, null, 4, 4]
+→ false
+
+root = []
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Cách ngây thơ (từ trên xuống):** tại mỗi nút, gọi hàm tính chiều cao ([104. Maximum Depth of Binary Tree](#p0104)) cho hai cây con, so sánh, rồi kiểm tra tiếp hai con. Đúng, nhưng chiều cao của một nút sâu bị tính lại ở **mọi tổ tiên** của nó. Với cây dạng chuỗi, tổng chi phí là O(n²).
@@ -1511,6 +1771,23 @@ flowchart TD
 
 Cho một cây nhị phân, tìm số nút trên đường đi **ngắn nhất** từ gốc xuống một **lá** (nút không có con nào). Cây rỗng có độ sâu 0.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minDepth(root: TreeNode) → int`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ 2
+
+root = [2, null, 3, null, 4, null, 5, null, 6]
+→ 5
+
+root = []
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên:** bài [104. Maximum Depth of Binary Tree](#p0104) tính độ sâu lớn nhất bằng `1 + max(trái, phải)`, vậy đổi `max` thành `min` là xong? **Sai.** Với cây `[1, 2]`, nút gốc có con trái nhưng không có con phải. Công thức `1 + min(1, 0)` cho ra 1, trong khi gốc **không phải lá**, đường đi ngắn nhất phải đi xuống tới nút 2, đáp án là 2.
@@ -1591,6 +1868,24 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân và một số nguyên đích, hỏi có tồn tại đường đi nào **từ gốc xuống một lá** mà tổng các giá trị trên đường bằng đúng số đích hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `hasPathSum(root: TreeNode, targetSum: int) → bool`
+
+```text
+root = [5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1]
+targetSum = 22
+→ true
+
+root = [1, 2, 3], targetSum = 5
+→ false
+
+root = [], targetSum = 0
+→ false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -1679,7 +1974,26 @@ Dùng ngăn xếp tường minh thay cho đệ quy giúp tránh tràn ngăn xế
 
 ### Bài toán hỏi gì
 
-Vẫn là cây nhị phân và một số đích như bài [112. Path Sum](#p0112), nhưng lần này phải **liệt kê tất cả** các đường từ gốc tới lá có tổng bằng đích. Mỗi đường ghi lại dãy giá trị từ gốc xuống; thứ tự giữa các đường không quan trọng.
+Cho gốc của một cây nhị phân và một số đích. **Liệt kê tất cả** các đường đi từ gốc tới một lá (nút không có con) mà tổng giá trị các nút trên đường bằng đích. Mỗi đường ghi lại dãy giá trị từ gốc xuống; thứ tự giữa các đường không quan trọng. (Bài [112. Path Sum](#p0112) chỉ hỏi có đường như vậy hay không.)
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pathSum(root: TreeNode, targetSum: int) → int[][]`
+
+```text
+root = [5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1]
+targetSum = 22
+→ [[5, 4, 11, 2], [5, 8, 4, 5]]
+
+root = [1, 2, 3], targetSum = 5
+→ []
+
+root = [1, 2], targetSum = 0
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -1770,6 +2084,24 @@ Vì `need` là một số nguyên truyền theo tham số, nó tự "hoàn tác"
 ### Bài toán hỏi gì
 
 Biến một cây nhị phân thành một "danh sách liên kết" ngay tại chỗ: các nút xếp theo thứ tự duyệt **tiền thứ tự** (preorder), mỗi nút chỉ còn con phải trỏ tới nút kế tiếp, con trái luôn là `null`. Hàm không trả về gì.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `flatten(root: TreeNode)`
+
+```text
+root = [1, 2, 5, 3, 4, null, 6]
+→ root = [1, null, 2, null, 3, null, 4, null, 5, null, 6]
+
+root = []
+→ root = []
+
+root = [0]
+→ root = [0]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
 ### Cách nghĩ
 
@@ -1873,6 +2205,23 @@ flowchart TD
 
 Cây nhị phân **hoàn hảo** (mọi tầng đều đầy) có thêm con trỏ `next` ở mỗi nút. Hãy cho `next` của mỗi nút trỏ tới nút ngay bên phải nó trên cùng tầng; nút cuối tầng trỏ tới `null`. Trả về gốc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `connect(root: TreeLinkNode) → TreeLinkNode`
+
+```text
+root = [1, 2, 3, 4, 5, 6, 7]
+→ [1, "#", 2, 3, "#", 4, 5, 6, 7, "#"]
+
+root = []
+→ []
+
+root = [1]
+→ [1, "#"]
+```
+
+- Cây được viết theo từng tầng; ở kết quả, `#` đánh dấu cuối mỗi tầng (nơi `next` là `null`).
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt theo tầng (BFS) bằng hàng đợi, trong mỗi tầng nối các nút liên tiếp. Đúng, O(n) thời gian, nhưng hàng đợi giữ cả một tầng, tới O(n) bộ nhớ.
@@ -1969,6 +2318,23 @@ flowchart TD
 
 Giống [116. Populating Next Right Pointers in Each Node](#p0116): nối mỗi nút tới nút kề phải cùng tầng qua con trỏ `next` (nút cuối tầng trỏ `null`), nhưng lần này cây có hình dạng **bất kỳ**, con có thể thiếu ở bất cứ đâu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `connect(root: TreeLinkNode) → TreeLinkNode`
+
+```text
+root = [1, 2, 3, 4, 5, null, 7]
+→ [1, "#", 2, 3, "#", 4, 5, 7, "#"]
+
+root = []
+→ []
+
+root = [5]
+→ [5, "#"]
+```
+
+- Cây được viết theo từng tầng; ở kết quả, `#` đánh dấu cuối mỗi tầng (nơi `next` là `null`).
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS bằng hàng đợi vẫn chạy được y như trước, tốn O(n) bộ nhớ.
@@ -2058,6 +2424,23 @@ flowchart TD
 
 Trong một cây nhị phân, "đường đi" là một chuỗi các nút nối với nhau, mỗi nút dùng tối đa một lần, có ít nhất một nút và không bắt buộc đi qua gốc. Tìm tổng giá trị lớn nhất của một đường đi như vậy. Giá trị nút có thể âm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxPathSum(root: TreeNode) → int`
+
+```text
+root = [1, 2, 3]
+→ 6
+
+root = [-10, 9, 20, null, null, 15, 7]
+→ 42
+
+root = [-3]
+→ -3
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp nút làm hai đầu đường đi rồi tính tổng trên đường nối chúng: O(n²) cặp, mỗi cặp tốn thêm thời gian tìm đường. Quá chậm.
@@ -2144,6 +2527,23 @@ flowchart TD
 
 Mỗi nút của cây nhị phân chứa một chữ số. Đọc các chữ số trên đường từ gốc xuống một lá ta được một số; hãy tính tổng các số của mọi đường từ gốc đến lá.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumNumbers(root: TreeNode) → int`
+
+```text
+root = [1, 2, 3]
+→ 25
+
+root = [4, 9, 0, 5, 1]
+→ 1026
+
+root = [0]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường gốc-lá dưới dạng danh sách chữ số (hoặc chuỗi), rồi chuyển từng đường thành số và cộng lại. Đúng nhưng mỗi đường phải sao chép và chuyển đổi, tốn thêm bộ nhớ và thời gian.
@@ -2225,6 +2625,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trả về các giá trị của một cây nhị phân theo **tiền thứ tự** (pre-order): ghi nút trước, rồi toàn bộ cây con trái, rồi toàn bộ cây con phải. Câu hỏi mở rộng yêu cầu làm không dùng đệ quy.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `preorderTraversal(root: TreeNode) → int[]`
+
+```text
+root = [1, null, 2, 3]
+→ [1, 2, 3]
+
+root = [1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]
+→ [1, 2, 4, 5, 6, 7, 3, 8, 9]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -2311,6 +2728,23 @@ Vì 2 được đẩy sau 6, nó nằm trên đỉnh và toàn bộ cây con c�
 
 Trả về các giá trị của một cây nhị phân theo **hậu thứ tự** (post-order): toàn bộ cây con trái, rồi toàn bộ cây con phải, cuối cùng mới tới chính nút đó. Câu hỏi mở rộng yêu cầu làm không dùng đệ quy.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `postorderTraversal(root: TreeNode) → int[]`
+
+```text
+root = [1, null, 2, 3]
+→ [3, 2, 1]
+
+root = [1, 2, 3, 4, 5, null, 8, null, null, 6, 7, 9]
+→ [4, 6, 7, 5, 2, 9, 8, 3, 1]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Đệ quy:** gọi trái, gọi phải, ghi nút. Dễ, nhưng đề muốn ta tự quản lý ngăn xếp.
@@ -2393,6 +2827,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Đứng ở bên phải một cây nhị phân và nhìn vào, liệt kê giá trị của nút bạn thấy ở mỗi tầng, từ gốc xuống dưới.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rightSideView(root: TreeNode) → int[]`
+
+```text
+root = [1, 2, 3, null, 5, null, 4]
+→ [1, 3, 4]
+
+root = [1, 2, 3, 4, null, null, null, 5]
+→ [1, 3, 4, 5]
+
+root = [1, null, 3]
+→ [1, 3]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -2479,6 +2930,23 @@ flowchart TD
 
 Đếm số nút của một cây nhị phân **hoàn chỉnh** (mọi tầng đều đầy, trừ tầng cuối được lấp dần từ trái sang), với yêu cầu nhanh hơn việc đi qua từng nút.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countNodes(root: TreeNode) → int`
+
+```text
+root = [1, 2, 3, 4, 5, 6]
+→ 6
+
+root = []
+→ 0
+
+root = [1]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả cây và đếm, O(n). Đúng cho mọi cây, nhưng bỏ phí thông tin "cây hoàn chỉnh".
@@ -2564,6 +3032,23 @@ Mỗi bước đi xuống một tầng, và mỗi bước tốn O(log n) để �
 ### Bài toán hỏi gì
 
 Biến một cây nhị phân thành ảnh phản chiếu của nó qua trục dọc (con trái thành con phải và ngược lại ở mọi nút), rồi trả về gốc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `invertTree(root: TreeNode) → TreeNode`
+
+```text
+root = [4, 2, 7, 1, 3, 6, 9]
+→ [4, 7, 2, 9, 6, 3, 1]
+
+root = [2, 1, 3]
+→ [2, 3, 1]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -2656,6 +3141,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho gốc của một cây nhị phân tìm kiếm (BST) và số `k` (đếm từ 1), trả về giá trị nhỏ thứ `k` trong cây.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kthSmallest(root: TreeNode, k: int) → int`
+
+```text
+root = [3, 1, 4, null, 2], k = 1
+→ 1
+
+root = [5, 3, 6, 2, 4, null, null, 1], k = 3
+→ 3
+
+root = [1], k = 1
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -2750,6 +3252,24 @@ flowchart TD
 
 Cho một cây nhị phân tìm kiếm (BST) với các giá trị khác nhau và hai nút `p`, `q` nằm trong cây. Tìm **tổ tiên chung thấp nhất** (LCA) của chúng: nút sâu nhất mà cây con của nó chứa cả `p` lẫn `q`, với quy ước một nút cũng là "hậu duệ" của chính nó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lowestCommonAncestor(root: TreeNode, p: TreeNode, q: TreeNode) → TreeNode`
+
+```text
+root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 8
+→ 6
+
+root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 4
+→ 2
+
+root = [2, 1], p = 2, q = 1
+→ 2
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Các nút được ghi bằng giá trị của chúng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tìm đường đi từ gốc tới `p`, đường đi từ gốc tới `q`, rồi lấy nút chung cuối cùng của hai đường. Cách này đúng cho mọi cây nhị phân, nhưng chưa dùng gì tới tính chất BST.
@@ -2840,6 +3360,24 @@ Trường hợp `p = 2`, `q = 4`: tại nút `6` cả hai nhỏ hơn nên sang t
 
 Cho một cây nhị phân bình thường (không phải BST), các giá trị khác nhau, và hai nút `p`, `q` có trong cây. Tìm tổ tiên chung thấp nhất của chúng: nút sâu nhất có cả `p` và `q` trong cây con của nó (một nút cũng tính là hậu duệ của chính nó).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lowestCommonAncestor(root: TreeNode, p: TreeNode, q: TreeNode) → TreeNode`
+
+```text
+root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 1
+→ 3
+
+root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 4
+→ 5
+
+root = [1, 2], p = 1, q = 2
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Các nút được ghi bằng giá trị của chúng.
+
 ### Cách nghĩ
 
 - Ở [235. Lowest Common Ancestor of a Binary Search Tree](#p0235), giá trị cho biết nên đi trái hay phải. Ở đây giá trị không nói gì về vị trí, nên không thể "lái" việc tìm kiếm; phải dò cây.
@@ -2924,6 +3462,24 @@ Với cách đệ quy, cây con gốc `2` nhận "có 7" từ trái và "có 4" 
 ### Bài toán hỏi gì
 
 Cho gốc của một cây nhị phân, liệt kê mọi đường đi từ gốc xuống một **lá**, mỗi đường viết thành chuỗi các giá trị nối bằng `->`. Thứ tự các đường không quan trọng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `binaryTreePaths(root: TreeNode) → string[]`
+
+```text
+root = [1, 2, 3, null, 5]
+→ ["1->2->5", "1->3"]
+
+root = [1]
+→ ["1"]
+
+root = [-1, -2, null, -3]
+→ ["-1->-2->-3"]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -3011,6 +3567,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các ngôi nhà được xếp thành một cây nhị phân, mỗi nút giữ một số tiền. Chọn một tập nút có tổng tiền lớn nhất sao cho không có hai nút nào được chọn mà nút này là **cha trực tiếp** của nút kia.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rob(root: TreeNode) → int`
+
+```text
+root = [3, 2, 3, null, 3, null, 1]
+→ 7
+
+root = [3, 4, 5, 1, 3, null, 1]
+→ 9
+
+root = [7]
+→ 7
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -3109,6 +3682,23 @@ Nút rỗng trả `(0, 0)`, nhờ vậy lá không cần xử lý riêng.
 
 Cho một cây nhị phân, tính tổng giá trị của mọi **lá** là **con trái** của nút cha nó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumOfLeftLeaves(root: TreeNode) → int`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ 24
+
+root = [1]
+→ 0
+
+root = []
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Duyệt cây (DFS hay BFS đều được) là điều hiển nhiên. Cái khó duy nhất: khi đứng tại một lá, ta **không biết** nó là con trái hay con phải, vì nút không có con trỏ ngược lên cha.
@@ -3189,6 +3779,23 @@ flowchart TD
 Cho một lưới vuông chỉ gồm 0 và 1, cạnh là lũy thừa của 2. Hãy biểu diễn nó bằng **cây tứ phân** (quad tree): một ô vuông chỉ chứa một loại giá trị thì thành **lá** mang giá trị đó; ô vuông lẫn lộn thì thành **nút trong** có bốn con ứng với bốn phần tư: trên trái, trên phải, dưới trái, dưới phải. Trả về gốc cây.
 
 LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `QuadNode` (các trường `val`, `isLeaf`, `topLeft`, `topRight`, `bottomLeft`, `bottomRight`).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `construct(grid: int[][]) → QuadNode`
+
+```text
+grid = [[0, 1], [1, 0]]
+→ [[0, 1], [1, 0], [1, 1], [1, 1], [1, 0]]
+
+grid = [[1]]
+→ [[1, 1]]
+
+grid = [[0]]
+→ [[1, 0]]
+```
+
+- Cây được viết theo từng tầng, mỗi nút là `[isLeaf, val]`; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -3278,6 +3885,23 @@ Cho gốc của một **cây N-phân** (mỗi nút có thể có bao nhiêu con 
 
 LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `NaryNode` (`val`, `children`).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `levelOrder(root: NaryNode) → int[][]`
+
+```text
+root = [1, null, 3, 2, 4, null, 5, 6]
+→ [[1], [3, 2, 4], [5, 6]]
+
+root = [1, null, 2, 3, 4, 5, null, null, 6, 7, null, 8, null, 9, 10, null, null, 11, null, 12, null, 13, null, null, 14]
+→ [[1], [2, 3, 4, 5], [6, 7, 8, 9, 10], [11, 12, 13], [14]]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
+
 ### Cách nghĩ
 
 - **Nhận dạng:** "gom theo tầng" là dấu hiệu của **duyệt theo chiều rộng (BFS)**. Đây chính là [102. Binary Tree Level Order Traversal](#p0102) nhưng thay "con trái, con phải" bằng "mọi con trong `children`".
@@ -3359,6 +3983,24 @@ Thứ tự trong tầng kế tiếp tự động đúng: ta đi các nút của 
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân và một giá trị đích, đếm số đường đi **hướng xuống** (từ một nút tới một nút con cháu của nó, không bắt buộc bắt đầu ở gốc hay kết thúc ở lá) có tổng các giá trị bằng đích.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pathSum(root: TreeNode, targetSum: int) → int`
+
+```text
+root = [10, 5, -3, 3, 2, null, 11, 3, -2, null, 1], targetSum = 8
+→ 3
+
+root = [5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1]
+targetSum = 22
+→ 3
+
+root = [], targetSum = 0
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -3448,6 +4090,27 @@ flowchart LR
 
 Viết cặp hàm mã hóa một **cây nhị phân tìm kiếm** (BST) thành chuỗi và giải mã chuỗi đó thành đúng cây ban đầu. Định dạng tự chọn, nhưng chuỗi càng gọn càng tốt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Codec()
+serialize(root: TreeNode) → string
+deserialize(data: string) → TreeNode
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Codec()
+serialize([2, 1, 3])
+Codec()
+deserialize(kết quả của serialize) → [2, 1, 3]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Dùng lại bài cây tổng quát** ([297. Serialize and Deserialize Binary Tree](15-thiet-ke-cau-truc-du-lieu.md#p0297)): ghi phép duyệt kèm ký hiệu `#` cho mọi con rỗng. Đúng, nhưng với `n` nút có tới `n + 1` ký hiệu rỗng, gần gấp đôi chuỗi. Bài này đòi **gọn**, nên phải hỏi: BST cho thêm thông tin gì mà cây thường không có?
@@ -3533,6 +4196,24 @@ Bộ kiểm thử là phép **khứ hồi**: một codec mã hóa, một codec *
 ### Bài toán hỏi gì
 
 Xóa nút mang một khóa cho trước khỏi cây nhị phân tìm kiếm (nếu có) và trả về gốc của một cây vẫn còn là BST hợp lệ. Mong muốn: chi phí tỉ lệ với **chiều cao** cây, không phải số nút.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deleteNode(root: TreeNode, key: int) → TreeNode`
+
+```text
+root = [5, 3, 6, 2, 4, null, 7], key = 3
+→ [5, 4, 6, 2, null, null, 7]
+
+root = [5, 3, 6, 2, 4, null, 7], key = 0
+→ [5, 3, 6, 2, 4, null, 7]
+
+root = [], key = 0
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -3631,6 +4312,24 @@ flowchart LR
 
 Cho một cây nhị phân tìm kiếm (BST) **cho phép giá trị trùng** (bên trái nhỏ hơn hoặc bằng, bên phải lớn hơn hoặc bằng). Hãy trả về tất cả các giá trị xuất hiện nhiều lần nhất (các "mode"), thứ tự tùy ý.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMode(root: TreeNode) → int[]`
+
+```text
+root = [1, null, 2, 2]
+→ [2]
+
+root = [0]
+→ [0]
+
+root = [2, 1, 3]
+→ [1, 2, 3]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cây bất kỳ thứ tự nào, đếm tần suất bằng bảng băm rồi lấy các giá trị có tần suất lớn nhất. O(n) thời gian nhưng tốn O(n) bộ nhớ, và hoàn toàn **bỏ phí** tính chất BST.
@@ -3717,6 +4416,24 @@ flowchart TD
 
 "Tổng cây con" của một nút là tổng mọi giá trị trong cây con gốc tại nút đó (tính cả nút). Xét tất cả các nút, hãy trả về giá trị tổng cây con xuất hiện **nhiều lần nhất**; nếu hòa thì trả về tất cả, thứ tự tùy ý.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findFrequentTreeSum(root: TreeNode) → int[]`
+
+```text
+root = [5, 2, -3]
+→ [2, -3, 4]
+
+root = [5, 2, -5]
+→ [2]
+
+root = [7]
+→ [7]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt lại toàn bộ cây con để tính tổng. Cây suy biến thành chuỗi sẽ tốn O(n²).
@@ -3798,6 +4515,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân khác rỗng, trả về giá trị của nút **ngoài cùng bên trái ở tầng sâu nhất**. Lưu ý nút đó không nhất thiết là con trái của ai; nó chỉ là nút đầu tiên tính từ trái sang ở tầng cuối.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findBottomLeftValue(root: TreeNode) → int`
+
+```text
+root = [2, 1, 3]
+→ 1
+
+root = [1, 2, 3, 4, null, 5, 6, null, null, 7]
+→ 7
+
+root = [9]
+→ 9
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -3883,6 +4617,23 @@ Thứ tự lấy ra: 1 | 3, 2 | 6, 5, 4 | 7. Mỗi tầng đi từ phải sang t
 
 Với mỗi tầng của cây nhị phân, từ gốc trở xuống, hãy cho biết giá trị **lớn nhất** trên tầng đó. Cây rỗng cho danh sách rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestValues(root: TreeNode) → int[]`
+
+```text
+root = [1, 3, 2, 5, 3, null, 9]
+→ [1, 3, 9]
+
+root = [1, 2, 3]
+→ [1, 3]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Từ khóa "**mỗi tầng**" gần như chỉ thẳng tới **duyệt theo tầng** (BFS).
@@ -3960,6 +4711,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân tìm kiếm (BST) có ít nhất hai nút. Tìm hiệu nhỏ nhất giữa giá trị của hai nút khác nhau bất kỳ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getMinimumDifference(root: TreeNode) → int`
+
+```text
+root = [4, 2, 6, 1, 3]
+→ 1
+
+root = [1, 0, 48, null, null, 12, 49]
+→ 1
+
+root = [1, null, 5]
+→ 4
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -4045,6 +4813,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân tìm kiếm (BST) với các giá trị đôi một khác nhau. Sửa cây tại chỗ để mỗi nút mang giá trị bằng chính nó cộng tổng mọi giá trị lớn hơn nó trong cây, rồi trả về gốc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `convertBST(root: TreeNode) → TreeNode`
+
+```text
+root = [4, 1, 6, 0, 2, 5, 7, null, null, null, 3, null, null, null, 8]
+→ [30, 36, 21, 36, 35, 26, 15, null, null, null, 33, null, null, null, 8]
+
+root = [0, null, 1]
+→ [1, null, 1]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -4134,6 +4919,23 @@ Vòng lặp với ngăn xếp: đi sang phải hết mức (đẩy các nút và
 
 Cho một cây nhị phân, tìm số cạnh trên đường đi dài nhất giữa hai nút bất kỳ (đường kính của cây). Đường đi không bắt buộc qua gốc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `diameterOfBinaryTree(root: TreeNode) → int`
+
+```text
+root = [1, 2, 3, 4, 5]
+→ 3
+
+root = [1, 2]
+→ 1
+
+root = [1]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, tính chiều sâu cây con trái và phải bằng một lần duyệt riêng, rồi lấy tổng. Mỗi lần tính chiều sâu tốn O(n), tổng cộng O(n²) với cây lệch.
@@ -4217,6 +5019,24 @@ flowchart TD
 Hai lưới vuông 0/1 cùng kích thước được cho dưới dạng **cây tứ phân** (quad tree). Trả về cây tứ phân của phép **OR** từng ô của hai lưới, ở dạng gọn: không nút trong nào có bốn con là bốn lá cùng giá trị.
 
 LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `QuadNode` (`val`, `isLeaf`, `topLeft`, `topRight`, `bottomLeft`, `bottomRight`).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `intersect(quadTree1: QuadNode, quadTree2: QuadNode) → QuadNode`
+
+```text
+quadTree1 = [[0, 1], [1, 1], [1, 1], [1, 0], [1, 0]]
+quadTree2 = [[0, 1], [1, 1], [0, 1], [1, 1], [1, 0], null, null, null, null, [1, 0], [1, 0], [1, 1], [1, 1]]
+→ [[0, 1], [1, 1], [1, 1], [1, 1], [1, 0]]
+
+quadTree1 = [[1, 0]], quadTree2 = [[1, 0]]
+→ [[1, 0]]
+
+quadTree1 = [[1, 0]], quadTree2 = [[1, 1]]
+→ [[1, 1]]
+```
+
+- Cây được viết theo từng tầng, mỗi nút là `[isLeaf, val]`; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -4310,6 +5130,23 @@ Cho gốc của một **cây N-phân** (mỗi nút có bao nhiêu con cũng đư
 
 LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `NaryNode` (`val`, `children`).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxDepth(root: NaryNode) → int`
+
+```text
+root = [1, null, 3, 2, 4, null, 5, 6]
+→ 3
+
+root = [1, null, 2, 3, 4, 5, null, null, 6, 7, null, 8, null, 9, 10, null, null, 11, null, 12, null, 13, null, null, 14]
+→ 5
+
+root = []
+→ 0
+```
+
+- Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
+
 ### Cách nghĩ
 
 - **Liên hệ bài quen:** đây là [104. Maximum Depth of Binary Tree](#p0104) cho cây nhị phân, chỉ thay "con trái, con phải" bằng "mọi phần tử của `children`".
@@ -4388,6 +5225,23 @@ flowchart TD
 
 Độ nghiêng của một nút là giá trị tuyệt đối của hiệu giữa tổng các giá trị trong cây con trái và tổng trong cây con phải (cây con rỗng có tổng 0). Hãy tính tổng độ nghiêng của mọi nút.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findTilt(root: TreeNode) → int`
+
+```text
+root = [1, 2, 3]
+→ 1
+
+root = [4, 2, 9, 3, 5, null, 7]
+→ 15
+
+root = [21, 7, 14, 1, 1, 2, 2, 3, 3]
+→ 9
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, gọi một hàm tính tổng cây con trái và cây con phải. Mỗi lần tính tổng tốn O(kích thước cây con), nên trên cây lệch (như một danh sách) tổng chi phí là O(n²).
@@ -4459,6 +5313,23 @@ Tổng độ nghiêng là `6 + 2 + 7 = 15`. Các giá trị được tính từ 
 ### Bài toán hỏi gì
 
 Cho hai cây nhị phân `root` và `subRoot`. Hỏi trong `root` có nút nào mà **cả cây con** treo dưới nút đó giống hệt `subRoot` (cùng hình dạng, cùng giá trị, xuống tới tận lá) hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isSubtree(root: TreeNode, subRoot: TreeNode) → bool`
+
+```text
+root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]
+→ true
+
+root = [3, 4, 5, 1, 2, null, null, null, null, 0], subRoot = [4, 1, 2]
+→ false
+
+root = [1], subRoot = [1]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -4551,6 +5422,23 @@ Cho gốc của một **cây N-phân**, trả về giá trị các nút theo **t
 
 LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `NaryNode` (`val`, `children`).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `preorder(root: NaryNode) → int[]`
+
+```text
+root = [1, null, 3, 2, 4, null, 5, 6]
+→ [1, 3, 5, 6, 2, 4]
+
+root = [1, null, 2, 3, 4, 5, null, null, 6, 7, null, 8, null, 9, 10, null, null, 11, null, 12, null, 13, null, null, 14]
+→ [1, 2, 3, 6, 7, 11, 14, 4, 8, 12, 5, 9, 13, 10]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
+
 ### Cách nghĩ
 
 - **Đệ quy là định nghĩa:** `visit(node)`: ghi `node.val`, rồi gọi `visit` cho từng con. Ba dòng, đúng ngay. Đề bài gợi ý làm thêm bản **không đệ quy**, và đó mới là chỗ đáng học.
@@ -4632,6 +5520,23 @@ Cho gốc của một **cây N-phân**, trả về giá trị các nút theo **t
 
 LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `NaryNode` (`val`, `children`).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `postorder(root: NaryNode) → int[]`
+
+```text
+root = [1, null, 3, 2, 4, null, 5, 6]
+→ [5, 6, 3, 2, 4, 1]
+
+root = [1, null, 2, 3, 4, 5, null, null, 6, 7, null, 8, null, 9, 10, null, null, 11, null, 12, null, 13, null, null, 14]
+→ [2, 6, 14, 11, 7, 3, 12, 8, 4, 13, 9, 10, 5, 1]
+
+root = []
+→ []
+```
+
+- Cây được viết theo từng tầng; mỗi `null` ngăn cách nhóm con của hai nút cha liên tiếp.
+
 ### Cách nghĩ
 
 - **Đệ quy:** `visit(node)`: gọi `visit` cho từng con, rồi mới ghi `node.val`. Dễ. Bản không đệ quy mới là thử thách.
@@ -4708,6 +5613,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Chồng hai cây nhị phân lên nhau. Ở vị trí mà cả hai cây đều có nút, cây kết quả có nút mang tổng hai giá trị; ở vị trí chỉ một cây có nút, cây kết quả lấy luôn nút đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mergeTrees(root1: TreeNode, root2: TreeNode) → TreeNode`
+
+```text
+root1 = [1, 3, 2, 5], root2 = [2, 1, 3, null, 4, null, 7]
+→ [3, 4, 5, 5, 4, null, 7]
+
+root1 = [1], root2 = [1, 2]
+→ [2, 2]
+
+root1 = [], root2 = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -4792,6 +5714,23 @@ Kết quả `[3,4,5,5,4,null,7]`. Các nút 5, 4, 7 được lấy nguyên từ 
 ### Bài toán hỏi gì
 
 Chèn vào cây nhị phân một hàng nút mới, tất cả cùng một giá trị, tại một độ sâu cho trước (gốc ở độ sâu 1). Các cây con cũ bắt đầu ở độ sâu đó bị đẩy xuống một tầng: cây con trái cũ treo vào bên trái nút mới bên trái, cây con phải cũ treo vào bên phải nút mới bên phải.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `addOneRow(root: TreeNode, val: int, depth: int) → TreeNode`
+
+```text
+root = [4, 2, 6, 3, 1, 5], val = 1, depth = 2
+→ [4, 1, 1, 2, null, null, 6, 3, 1, 5]
+
+root = [4, 2, null, 3, 1], val = 1, depth = 3
+→ [4, 2, null, 1, 1, 3, null, null, 1]
+
+root = [1], val = 5, depth = 1
+→ [5, 1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -4882,6 +5821,24 @@ flowchart TD
 
 Cho một cây nhị phân, trả về danh sách trung bình cộng giá trị các nút ở từng tầng, từ gốc xuống dưới.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `averageOfLevels(root: TreeNode) → float[]`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ [3.0, 14.5, 11.0]
+
+root = [3, 9, 20, 15, 7]
+→ [3.0, 14.5, 11.0]
+
+root = [1]
+→ [1.0]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Kết quả là số thực, được phép sai số rất nhỏ.
+
 ### Cách nghĩ
 
 - Đề bài hỏi theo **tầng**, nên câu hỏi đầu tiên là: cách duyệt nào cho ta các nút **theo từng tầng**? Đó là **duyệt theo chiều rộng (BFS)**.
@@ -4964,6 +5921,24 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trong một cây nhị phân, tìm các "hình dạng" cây con (cấu trúc và giá trị giống hệt nhau) xuất hiện từ hai lần trở lên. Với mỗi hình dạng như vậy, trả về gốc của **một** cây con đại diện; thứ tự kết quả không quan trọng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findDuplicateSubtrees(root: TreeNode) → TreeNode[]`
+
+```text
+root = [1, 2, 3, 4, null, 2, 4, null, null, 4]
+→ [[2, 4], [4]]
+
+root = [2, 1, 1]
+→ [[1]]
+
+root = [2, 2, 2, 3, null, 3, null]
+→ [[2, 3], [3]]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -5052,6 +6027,23 @@ flowchart LR
 
 Cho một cây nhị phân tìm kiếm và số `k`, kiểm tra xem có hai nút **khác nhau** mà tổng giá trị bằng `k` hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findTarget(root: TreeNode, k: int) → bool`
+
+```text
+root = [5, 3, 6, 2, 4, null, 7], k = 9
+→ true
+
+root = [5, 3, 6, 2, 4, null, 7], k = 28
+→ false
+
+root = [1], k = 2
+→ false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Nhận diện:** đây chính là Two Sum ([1. Two Sum](01-mang-va-bang-bam.md#p0001)), chỉ khác là các số nằm trong cây thay vì trong mảng. Câu hỏi then chốt vẫn y nguyên: khi đứng ở giá trị `v`, *giá trị `k - v` đã gặp chưa?*
@@ -5131,6 +6123,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Dựng một cây từ mảng các số đôi một khác nhau: phần tử lớn nhất làm gốc, đoạn bên trái nó dựng thành cây con trái, đoạn bên phải dựng thành cây con phải, theo cùng quy tắc đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `constructMaximumBinaryTree(nums: int[]) → TreeNode`
+
+```text
+nums = [3, 2, 1, 6, 0, 5]
+→ [6, 3, 5, null, 2, 0, null, null, 1]
+
+nums = [3, 2, 1]
+→ [3, null, 2, null, 1]
+
+nums = [7]
+→ [7]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -5219,6 +6228,25 @@ Lưu ý: khi `6` lấy `3` làm con trái, cả chuỗi `3 → 2 → 1` đi theo
 
 "In" một cây nhị phân ra một lưới chuỗi: mỗi tầng là một hàng, số cột cố định, mỗi nút nằm chính giữa dải cột dành cho cây con của nó, ô trống là chuỗi rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `printTree(root: TreeNode) → string[][]`
+
+```text
+root = [1, 2]
+→ [["", "1", ""], ["2", "", ""]]
+
+root = [1, 2, 3, null, 4]
+→ [["", "", "", "1", "", "", ""],
+   ["", "2", "", "", "", "3", ""],
+   ["", "", "4", "", "", "", ""]]
+
+root = [5]
+→ [["5"]]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Đừng nghĩ theo từng nút trước.** Câu hỏi đầu tiên là: lưới to bao nhiêu? Kích thước chỉ phụ thuộc **chiều cao** `h` (tính theo số cạnh): `h + 1` hàng và `2^(h+1) - 1` cột, đúng bằng số nút của một cây **hoàn hảo** cao `h` xếp theo in-order.
@@ -5297,6 +6325,23 @@ Lưới kết quả (ô trống để rỗng): hàng 0 có `1` ở cột 3; hàn
 ### Bài toán hỏi gì
 
 Độ rộng của một tầng là khoảng cách từ nút trái nhất đến nút phải nhất của tầng đó, **tính cả các vị trí trống ở giữa** như thể cây là cây đầy đủ. Tìm độ rộng lớn nhất trên mọi tầng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `widthOfBinaryTree(root: TreeNode) → int`
+
+```text
+root = [1, 3, 2, 5, 3, null, 9]
+→ 4
+
+root = [1, 3, 2, 5, null, null, 9, 6, null, 7]
+→ 7
+
+root = [1, 3, 2, 5]
+→ 2
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -5379,6 +6424,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân tìm kiếm (BST) và đoạn `[low, high]`. Hãy bỏ mọi nút có giá trị nằm ngoài đoạn, giữ nguyên quan hệ cha con tương đối của các nút còn lại, và trả về gốc mới.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `trimBST(root: TreeNode, low: int, high: int) → TreeNode`
+
+```text
+root = [1, 0, 2], low = 1, high = 2
+→ [1, null, 2]
+
+root = [3, 0, 4, null, 2, null, null, 1], low = 1, high = 3
+→ [3, 2, null, 1]
+
+root = [1], low = 1, high = 1
+→ [1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -5465,6 +6527,23 @@ flowchart LR
 
 Một cây nhị phân đặc biệt: mỗi nút có 0 hoặc 2 con, và giá trị của nút cha bằng giá trị nhỏ hơn trong hai con. Tìm giá trị **phân biệt nhỏ thứ hai** trong cây, hoặc trả về `-1` nếu mọi giá trị đều bằng nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findSecondMinimumValue(root: TreeNode) → int`
+
+```text
+root = [2, 2, 5, null, null, 5, 7]
+→ 5
+
+root = [2, 2, 2]
+→ -1
+
+root = [1]
+→ -1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả cây, gom mọi giá trị vào tập hợp, sắp xếp rồi lấy phần tử thứ hai. Đúng, nhưng bỏ phí tính chất đặc biệt của cây.
@@ -5542,6 +6621,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trong một cây nhị phân, tìm đường đi dài nhất (đếm bằng **số cạnh**) mà mọi nút trên đường có **cùng một giá trị**. Đường đi có thể nằm ở bất kỳ đâu trong cây, không nhất thiết qua gốc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestUnivaluePath(root: TreeNode) → int`
+
+```text
+root = [5, 4, 5, 1, 1, null, 5]
+→ 2
+
+root = [1, 4, 5, 4, 4, null, 5]
+→ 2
+
+root = []
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -5632,6 +6728,23 @@ flowchart TD
 
 Cho gốc của một cây nhị phân tìm kiếm (BST) và một giá trị. Tìm nút có giá trị đó và trả về nút ấy (kèm cả cây con của nó); nếu không có thì trả về rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `searchBST(root: TreeNode, val: int) → TreeNode`
+
+```text
+root = [4, 2, 7, 1, 3], val = 2
+→ [2, 1, 3]
+
+root = [4, 2, 7, 1, 3], val = 5
+→ []
+
+root = [1], val = 1
+→ [1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt toàn bộ cây (DFS/BFS) để tìm giá trị: O(n). Cách này đúng với mọi cây nhị phân, nhưng bỏ phí tính chất BST.
@@ -5710,6 +6823,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho gốc của một cây nhị phân tìm kiếm (BST) và một giá trị chưa có trong cây. Hãy thêm giá trị đó vào sao cho cây vẫn là BST, rồi trả về gốc. Có nhiều hình dạng cây hợp lệ; lời giải của ta dùng cách chuẩn: giá trị mới trở thành một **lá mới**.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `insertIntoBST(root: TreeNode, val: int) → TreeNode`
+
+```text
+root = [4, 2, 7, 1, 3], val = 5
+→ [4, 2, 7, 1, 3, 5]
+
+root = [4, 2, 7, 1, 3, null, null, null, null, null, null], val = 5
+→ [4, 2, 7, 1, 3, 5]
+
+root = [40, 20, 60, 10, 30, 50, 70], val = 25
+→ [40, 20, 60, 10, 30, 50, 70, null, null, 25]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -5797,6 +6928,23 @@ Lưu ý: ta trả về **gốc cũ**, không phải nút mới; chỉ khi cây r
 
 Cho một cây nhị phân tìm kiếm có ít nhất hai nút. Tìm hiệu nhỏ nhất giữa giá trị của hai nút khác nhau bất kỳ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minDiffInBST(root: TreeNode) → int`
+
+```text
+root = [4, 2, 6, 1, 3]
+→ 1
+
+root = [1, 0, 48, null, null, 12, 49]
+→ 1
+
+root = [1, null, 3]
+→ 2
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lấy mọi giá trị, so sánh mọi cặp: O(n²). Hoặc gom giá trị rồi sắp xếp: O(n log n). Cả hai đều bỏ phí tính chất BST.
@@ -5878,6 +7026,23 @@ Duyệt bằng ngăn xếp: đi xuống trái hết mức và đẩy các nút v
 ### Bài toán hỏi gì
 
 Mỗi nút của cây nhị phân mang giá trị 0 hoặc 1. Hãy cắt bỏ mọi cây con không chứa số 1 nào và trả về cây còn lại (có thể là cây rỗng).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pruneTree(root: TreeNode) → TreeNode`
+
+```text
+root = [1, null, 0, 0, 1]
+→ [1, null, 0, null, 1]
+
+root = [1, 0, 1, 0, 0, 0, 1]
+→ [1, null, 1, null, 1]
+
+root = [1, 1, 0, 1, 1, 0, 1, 0]
+→ [1, 1, 0, 1, 1, null, 1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -5961,6 +7126,25 @@ flowchart TD
 
 Cho một cây nhị phân (giá trị các nút khác nhau), một nút `target` trong cây và số `k`. Liệt kê giá trị của mọi nút cách `target` đúng `k` cạnh, theo thứ tự bất kỳ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `distanceK(root: TreeNode, target: TreeNode, k: int) → int[]`
+
+```text
+root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2
+→ [7, 4, 1]
+
+root = [1], target = 1, k = 3
+→ []
+
+root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 0
+→ [5]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Các nút được ghi bằng giá trị của chúng.
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Khó khăn:** đi xuống từ `target` thì dễ, nhưng các nút ở khoảng cách `k` còn có thể nằm "phía trên": đi lên tổ tiên rồi rẽ xuống một nhánh khác. Mà nút cây chỉ biết con, không biết cha.
@@ -6040,6 +7224,23 @@ Nút 1 được tìm thấy nhờ cạnh đi lên `5 → 3`; đó chính là ph�
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân, trả về gốc của cây con nhỏ nhất chứa **tất cả** các nút ở độ sâu lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `subtreeWithAllDeepest(root: TreeNode) → TreeNode`
+
+```text
+root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]
+→ [2, 7, 4]
+
+root = [1]
+→ [1]
+
+root = [0, 1, 3, null, 2]
+→ [2]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -6124,6 +7325,24 @@ flowchart TD
 
 Đọc các lá của một cây nhị phân từ trái sang phải ta được một dãy giá trị. Hai cây gọi là "giống lá" nếu hai dãy này bằng nhau. Hãy kiểm tra hai cây cho trước có giống lá không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `leafSimilar(root1: TreeNode, root2: TreeNode) → bool`
+
+```text
+root1 = [3, 5, 1, 6, 2, 9, 8, null, null, 7, 4]
+root2 = [3, 5, 1, 6, 7, 4, 2, null, null, null, null, null, null, 9, 8]
+→ true
+
+root1 = [1, 2, 3], root2 = [1, 3, 2]
+→ false
+
+root1 = [1], root2 = [1]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Bài không quan tâm hình dạng cây, chỉ quan tâm **thứ tự các lá**. Vậy câu hỏi là: *duyệt kiểu nào thì gặp lá theo đúng thứ tự trái sang phải?*
@@ -6204,6 +7423,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho thứ tự duyệt **trước** (preorder) và duyệt **sau** (postorder) của một cây nhị phân có các giá trị đôi một khác nhau. Hãy dựng lại một cây có đúng hai thứ tự duyệt đó. Nếu có nhiều cây thỏa mãn, trả về cây nào cũng được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `constructFromPrePost(preorder: int[], postorder: int[]) → TreeNode`
+
+```text
+preorder = [1, 2, 4, 5, 3, 6, 7], postorder = [4, 5, 2, 6, 7, 3, 1]
+→ [1, 2, 3, 4, 5, 6, 7]
+
+preorder = [1], postorder = [1]
+→ [1]
+
+preorder = [1, 2], postorder = [2, 1]
+→ [1, 2]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -6291,6 +7528,24 @@ flowchart LR
 
 Liệt kê **mọi** cây nhị phân đầy đủ (mỗi nút có 0 hoặc đúng 2 con) có đúng `n` nút, mọi nút mang giá trị 0. Thứ tự các cây trong kết quả không quan trọng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `allPossibleFBT(n: int) → TreeNode[]`
+
+```text
+n = 7
+→ [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, null, null, 0, 0], [0, 0, 0, 0, 0, null, null, null, null, 0, 0], [0, 0, 0, null, null, 0, 0, 0, 0], [0, 0, 0, null, null, 0, 0, null, null, 0, 0]]
+
+n = 3
+→ [[0, 0, 0]]
+
+n = 1
+→ [[0]]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi cây nhị phân có `n` nút rồi lọc ra cây đầy đủ. Số cây nhị phân bùng nổ theo số Catalan, phần lớn bị loại, rất lãng phí.
@@ -6376,6 +7631,23 @@ flowchart LR
 
 Sắp xếp lại một cây nhị phân tìm kiếm (BST) thành một "dây xích" chỉ dùng con phải, giá trị tăng dần từ trên xuống, **dùng lại chính các nút** của cây. Trả về nút đầu dây.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `increasingBST(root: TreeNode) → TreeNode`
+
+```text
+root = [5, 3, 6, 2, 4, null, 8, 1, null, null, null, 7, 9]
+→ [1, null, 2, null, 3, null, 4, null, 5, null, 6, null, 7, null, 8, null, 9]
+
+root = [5, 1, 7]
+→ [1, null, 5, null, 7]
+
+root = [1]
+→ [1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cây lấy danh sách giá trị, sắp xếp, rồi tạo các nút mới. Chạy được nhưng tạo nút mới (đề muốn dùng lại nút) và tốn thêm bộ nhớ.
@@ -6460,6 +7732,27 @@ flowchart TD
 
 Thiết kế một lớp nhận vào một cây nhị phân **hoàn chỉnh** (complete binary tree) và giữ cho cây luôn hoàn chỉnh khi thêm nút: `insert(val)` gắn một nút mới vào chỗ trống kế tiếp và trả về giá trị của nút cha; `get_root()` trả về gốc cây.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+CBTInserter(root: TreeNode)
+insert(val: int) → int
+get_root() → TreeNode
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+CBTInserter([1, 2])
+insert(3) → 1
+insert(4) → 2
+get_root() → [1, 2, 3, 4]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần `insert`, chạy BFS từ gốc để tìm nút đầu tiên còn thiếu con. Đúng nhưng mỗi lần tốn O(n), cả chuỗi thao tác thành O(n²).
@@ -6542,6 +7835,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho gốc của một cây nhị phân tìm kiếm (BST) và đoạn `[low, high]`, tính tổng giá trị các nút nằm trong đoạn đó (tính cả hai đầu).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rangeSumBST(root: TreeNode, low: int, high: int) → int`
+
+```text
+root = [10, 5, 15, 3, 7, null, 18], low = 7, high = 15
+→ 32
+
+root = [10, 5, 15, 3, 7, 13, 18, 1, null, 6], low = 6, high = 10
+→ 23
+
+root = [5], low = 5, high = 5
+→ 5
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -6629,6 +7939,24 @@ flowchart TD
 
 Một phép "lật" đổi chỗ hai cây con trái và phải của một nút. Cho hai cây nhị phân có giá trị các nút đôi một khác nhau, hỏi có thể lật một số nút của cây thứ nhất để nó giống hệt cây thứ hai không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `flipEquiv(root1: TreeNode, root2: TreeNode) → bool`
+
+```text
+root1 = [1, 2, 3, 4, 5, 6, null, null, null, 7, 8]
+root2 = [1, 3, 2, null, 6, 4, 5, null, null, null, null, 8, 7]
+→ true
+
+root1 = [], root2 = []
+→ true
+
+root1 = [], root2 = [1]
+→ false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Định nghĩa đệ quy tự nhiên:** hai cây tương đương khi gốc bằng nhau, và hai cặp con khớp nhau **thẳng** (trái-trái, phải-phải) hoặc **chéo** (trái-phải, phải-trái).
@@ -6713,6 +8041,23 @@ flowchart LR
 
 Cho một cây nhị phân, kiểm tra xem nó có phải **cây nhị phân đầy đủ** (complete) không: mọi tầng đều kín, trừ tầng cuối, và các nút ở tầng cuối dồn hết về bên trái.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isCompleteTree(root: TreeNode) → bool`
+
+```text
+root = [1, 2, 3, 4, 5, 6]
+→ true
+
+root = [1, 2, 3, 4, 5, null, 7]
+→ false
+
+root = [1]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Cách ngây thơ:** đếm số nút từng tầng, kiểm tra tầng nào cũng đủ `2^d` nút, rồi riêng tầng cuối kiểm tra "dồn trái". Làm được nhưng rườm rà và dễ sai ở tầng áp chót (một nút ở tầng áp chót có thể thiếu con phải trong khi nút bên phải nó lại có con).
@@ -6794,6 +8139,23 @@ Với cây `[1, 2, 3, 4, 5, 6]`, dãy ô là `1..6` rồi toàn ô rỗng: khôn
 
 Kiểm tra xem mọi nút của một cây nhị phân (khác rỗng) có cùng một giá trị hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isUnivalTree(root: TreeNode) → bool`
+
+```text
+root = [1, 1, 1, 1, 1, null, 1]
+→ true
+
+root = [2, 2, 2, 5, 2]
+→ false
+
+root = [0]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - "Mọi giá trị bằng nhau" là một điều kiện so sánh **từng cặp**, nghe như phải so O(n²) cặp. Nhưng bằng nhau có tính **bắc cầu**: chỉ cần mọi nút bằng **một mốc chung**. Mốc tự nhiên nhất là giá trị của gốc.
@@ -6871,6 +8233,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Đặt camera trên các nút của một cây nhị phân; mỗi camera giám sát chính nút đó, nút cha và các nút con. Tìm số camera ít nhất để mọi nút đều được giám sát.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCameraCover(root: TreeNode) → int`
+
+```text
+root = [0, 0, null, 0, 0]
+→ 1
+
+root = [0, 0, null, 0, null, 0, null, null, 0]
+→ 2
+
+root = [0]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -6958,6 +8337,23 @@ flowchart LR
 
 Cây nhị phân có `n` nút mang các giá trị khác nhau `1..n`, và `voyage` là thứ tự duyệt trước (preorder) mong muốn. Một phép **lật** đổi chỗ hai con của một nút. Hãy trả về giá trị của ít nút nhất cần lật để preorder của cây đúng bằng `voyage` (theo thứ tự nào cũng được), hoặc `[-1]` nếu không thể.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `flipMatchVoyage(root: TreeNode, voyage: int[]) → int[]`
+
+```text
+root = [1, 2], voyage = [2, 1]
+→ [-1]
+
+root = [1, 2, 3], voyage = [1, 3, 2]
+→ [1]
+
+root = [1, 2, 3], voyage = [1, 2, 3]
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập nút để lật, 2ⁿ khả năng, không khả thi.
@@ -7043,6 +8439,23 @@ Ngăn xếp lấy ra phần tử đẩy vào **sau cùng**, nên muốn thăm co
 
 Mỗi nút của cây nhị phân có một số đồng xu, tổng số xu bằng số nút. Mỗi lần di chuyển mang **một** đồng xu qua **một** cạnh. Tìm số lần di chuyển ít nhất để nút nào cũng có đúng một xu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `distributeCoins(root: TreeNode) → int`
+
+```text
+root = [3, 0, 0]
+→ 2
+
+root = [0, 3, 0]
+→ 3
+
+root = [1]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng việc chuyển từng đồng xu, tìm nút thừa gần nút thiếu nhất... rất rối, và khó chứng minh tham lam nào là tối ưu.
@@ -7125,6 +8538,23 @@ Phần thừa của gốc luôn bằng 0 vì tổng xu bằng số nút; gốc k
 
 Gắn cho mỗi nút của cây nhị phân một tọa độ: gốc ở hàng 0, cột 0; con trái xuống một hàng và lùi một cột, con phải xuống một hàng và tiến một cột. Trả về giá trị các nút gom theo từng cột từ trái sang phải; trong một cột xếp theo hàng từ trên xuống, và các nút trùng cả hàng lẫn cột thì xếp theo giá trị tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `verticalTraversal(root: TreeNode) → int[][]`
+
+```text
+root = [3, 9, 20, null, null, 15, 7]
+→ [[9], [3, 15], [20], [7]]
+
+root = [1, 2, 3, 4, 5, 6, 7]
+→ [[4], [2], [1, 5, 6], [3], [7]]
+
+root = [1, 2, 3, 4, 6, 5, 7]
+→ [[4], [2], [1, 5, 6], [3], [7]]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên:** duyệt theo tầng (BFS) rồi gom vào bảng băm `cột → danh sách`. BFS đã cho thứ tự theo hàng, nhưng vẫn vướng quy tắc cuối cùng: hai nút **cùng hàng, cùng cột** phải xếp theo giá trị, mà BFS lại đưa chúng ra theo thứ tự trái phải. Ta sẽ phải sắp xếp lại từng nhóm nhỏ, khá rườm rà.
@@ -7203,6 +8633,23 @@ Trường hợp cùng hàng cùng cột (ví dụ cây đầy đủ `[1..7]`, c�
 ### Bài toán hỏi gì
 
 Mỗi nút của cây chứa một chữ cái (0 là `a`, 25 là `z`). Mỗi lá tạo ra một từ bằng cách đọc chữ từ lá **ngược lên** gốc. Tìm từ nhỏ nhất theo thứ tự từ điển.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `smallestFromLeaf(root: TreeNode) → string`
+
+```text
+root = [0, 1, 2, 3, 4, 3, 4]
+→ "dba"
+
+root = [25, 1, 3, 1, 3, 0, 2]
+→ "adz"
+
+root = [2, 2, 1, null, 1, 0, null, 0]
+→ "abc"
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -7287,6 +8734,23 @@ flowchart TD
 
 Cho cây nhị phân có các giá trị khác nhau và hai giá trị `x`, `y` có trong cây. Hai nút là "anh em họ" nếu chúng ở **cùng độ sâu** nhưng có **cha khác nhau**. Hỏi `x` và `y` có phải anh em họ không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isCousins(root: TreeNode, x: int, y: int) → bool`
+
+```text
+root = [1, 2, 3, 4], x = 4, y = 3
+→ false
+
+root = [1, 2, 3, null, 4, null, 5], x = 5, y = 4
+→ true
+
+root = [1, 2, 3, null, 4], x = 2, y = 3
+→ false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Định nghĩa cho biết chính xác ta cần gì về mỗi nút: **độ sâu** và **cha**. Bài toán quy về việc thu thập hai thông tin đó.
@@ -7369,6 +8833,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 "Cây cực đại" được dựng từ một mảng giá trị khác nhau: phần tử lớn nhất làm gốc, phần mảng bên trái nó dựng cây con trái, phần bên phải dựng cây con phải, đệ quy (xem bài 654). Cho một cây cực đại và giá trị mới `val`; trả về cây mà cùng cách dựng sẽ tạo ra nếu `val` được **thêm vào cuối** mảng ban đầu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `insertIntoMaxTree(root: TreeNode, val: int) → TreeNode`
+
+```text
+root = [4, 1, 3, null, null, 2], val = 5
+→ [5, 4, null, 1, 3, null, null, 2]
+
+root = [5, 2, 4, null, 1], val = 3
+→ [5, 2, 4, null, 1, null, 3]
+
+root = [5, 2, 3, null, 1], val = 4
+→ [5, 2, 4, null, 1, 3]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -7460,6 +8941,23 @@ flowchart TD
 
 Cho dãy giá trị (đôi một khác nhau) là kết quả duyệt **tiền thứ tự** (gốc, trái, phải) của một cây nhị phân tìm kiếm. Hãy dựng lại cây đó và trả về gốc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `bstFromPreorder(preorder: int[]) → TreeNode`
+
+```text
+preorder = [8, 5, 1, 7, 10, 12]
+→ [8, 5, 10, 1, 7, null, 12]
+
+preorder = [1, 3]
+→ [1, null, 3]
+
+preorder = [5]
+→ [5]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chèn lần lượt từng giá trị vào cây BST bắt đầu từ gốc. Chèn theo đúng thứ tự tiền thứ tự cho ra đúng cây ban đầu, nhưng mỗi lần chèn đi từ gốc xuống, tệ nhất O(n²) khi cây lệch.
@@ -7545,6 +9043,23 @@ flowchart TD
 
 Mỗi nút của cây nhị phân chứa một bit 0 hoặc 1. Đọc các bit từ gốc xuống một lá ta được một số nhị phân (gốc là bit cao nhất). Tính tổng các số đó trên mọi lá.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumRootToLeaf(root: TreeNode) → int`
+
+```text
+root = [1, 0, 1, 0, 1, 0, 1]
+→ 22
+
+root = [0]
+→ 0
+
+root = [1]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** ghi lại đường đi thành chuỗi bit, tới lá thì đổi chuỗi sang số. Mỗi lá tốn O(h) để dựng và đổi chuỗi.
@@ -7619,6 +9134,23 @@ Tổng các lá: 4 + 5 + 6 + 7 = 22. Không cần lưu chuỗi `100`, `101`, ...
 ### Bài toán hỏi gì
 
 Trong cây nhị phân, xét mọi cặp nút mà nút này là **tổ tiên** của nút kia. Tìm hiệu tuyệt đối lớn nhất giữa giá trị của hai nút trong một cặp như vậy.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxAncestorDiff(root: TreeNode) → int`
+
+```text
+root = [8, 3, 10, 1, 6, null, 14, null, null, 4, 7, 13]
+→ 7
+
+root = [1, null, 2, null, 0, 3]
+→ 3
+
+root = [5, 5]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -7704,6 +9236,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một cây nhị phân được ghi ra theo thứ tự **preorder** thành một chuỗi: trước mỗi giá trị là số dấu `-` bằng độ sâu của nút. Nút chỉ có một con thì con đó luôn là con trái. Hãy dựng lại cây từ chuỗi này.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `recoverFromPreorder(traversal: string) → TreeNode`
+
+```text
+traversal = "1-2--3--4-5--6--7"
+→ [1, 2, 5, 3, 4, 6, 7]
+
+traversal = "1-2--3---4-5--6---7"
+→ [1, 2, 5, 3, null, 6, null, 4, null, 7]
+
+traversal = "1-401--349---90--88"
+→ [1, 401, null, 349, 88, 90]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -7806,6 +9355,23 @@ flowchart TD
 
 Cho một cây nhị phân tìm kiếm (BST) với các giá trị khác nhau. Hãy sửa từng nút để nó chứa tổng của chính giá trị cũ cộng mọi giá trị **lớn hơn** nó trong cây, rồi trả lại chính gốc đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `bstToGst(root: TreeNode) → TreeNode`
+
+```text
+root = [4, 1, 6, 0, 2, 5, 7, null, null, null, 3, null, null, null, 8]
+→ [30, 36, 21, 36, 35, 26, 15, null, null, null, 33, null, null, null, 8]
+
+root = [0, null, 1]
+→ [1, null, 1]
+
+root = [5]
+→ [5]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt cả cây để cộng các giá trị lớn hơn. O(n²) và còn phải cẩn thận không đọc nhầm giá trị đã bị sửa.
@@ -7886,6 +9452,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho cây nhị phân và một ngưỡng `limit`. Một nút là "không đủ" nếu **mọi** đường đi từ gốc xuống lá đi qua nó đều có tổng nhỏ hơn `limit`. Xóa đồng thời mọi nút như vậy và trả về cây còn lại (có thể rỗng).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sufficientSubset(root: TreeNode, limit: int) → TreeNode`
+
+```text
+root = [1, 2, 3, 4, -99, -99, 7, 8, 9, -99, -99, 12, 13, -99, 14]
+limit = 1
+→ [1, 2, 3, 4, null, null, 7, 8, 9, null, 14]
+
+root = [5, 4, 8, 11, null, 17, 4, 7, 1, null, null, 5, 3], limit = 22
+→ [5, 4, 8, 11, null, 17, 4, 7, null, null, null, 5]
+
+root = [1, 2, -3, -5, null, 4, null], limit = -1
+→ [1, null, -3, 4]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -7971,6 +9555,24 @@ Kết quả: `[1, null, -3, 4]`. Nút `2` bị xóa dù tổng tới nó là 3, 
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân có các giá trị khác nhau và một danh sách giá trị cần xoá. Xoá hết các nút đó; phần còn lại vỡ thành nhiều cây nhỏ (một "rừng"). Trả về gốc của từng cây nhỏ, thứ tự nào cũng được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `delNodes(root: TreeNode, to_delete: int[]) → TreeNode[]`
+
+```text
+root = [1, 2, 3, 4, 5, 6, 7], to_delete = [3, 5]
+→ [[1, 2, null, 4], [6], [7]]
+
+root = [1, 2, 4, null, 3], to_delete = [3]
+→ [[1, 2, 4]]
+
+root = [1], to_delete = [1]
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -8065,6 +9667,23 @@ Rừng kết quả: `[1, 2, null, 4]`, `[6]`, `[7]`. Nút 5 là lá bị xoá n�
 
 Trong một cây nhị phân, xét các lá nằm ở độ sâu lớn nhất. Hãy trả về nút thấp nhất mà cây con của nó chứa **tất cả** các lá sâu nhất đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lcaDeepestLeaves(root: TreeNode) → TreeNode`
+
+```text
+root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]
+→ [2, 7, 4]
+
+root = [1]
+→ [1]
+
+root = [0, 1, 3, null, 2]
+→ [2]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chạy BFS để tìm độ sâu lớn nhất và danh sách lá sâu nhất, rồi tìm tổ tiên chung thấp nhất (LCA) của cả nhóm, ví dụ bằng cách áp dụng LCA hai nút ([236. Lowest Common Ancestor of a Binary Tree](#p0236)) lặp lại. Làm được, nhưng phải đi cây nhiều lượt và cài đặt khá dài.
@@ -8154,6 +9773,23 @@ Chú ý: một lá có hai con rỗng cao bằng nhau (0 = 0), nên đáp án c�
 
 Hai người chơi lần lượt tô màu các nút của một cây nhị phân có `n` nút (n lẻ); mỗi nút mới phải kề với một nút mình đã tô. Người thứ nhất đã chọn nút có giá trị `x`. Hỏi người thứ hai có cách chọn nút xuất phát nào để chắc chắn tô được nhiều nút hơn không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `btreeGameWinningMove(root: TreeNode, n: int, x: int) → bool`
+
+```text
+root = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], n = 11, x = 3
+→ true
+
+root = [1, 2, 3], n = 3, x = 1
+→ false
+
+root = [1, 2, 3], n = 3, x = 2
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi nút xuất phát cho người thứ hai rồi mô phỏng cả ván chơi với mọi nước đi của hai bên. Đó là bài toán trò chơi trên cây, không gian trạng thái bùng nổ theo cấp số mũ.
@@ -8238,6 +9874,23 @@ Vì `n` lẻ nên không có hòa: vùng lớn nhất hoặc quá nửa, hoặc 
 
 Đánh số các tầng của một cây nhị phân từ 1 (gốc là tầng 1). Hãy tìm tầng có tổng giá trị các nút lớn nhất; nếu nhiều tầng cùng lớn nhất, lấy tầng nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxLevelSum(root: TreeNode) → int`
+
+```text
+root = [1, 7, 0, 7, -8, null, null]
+→ 2
+
+root = [989, null, 10250, 98693, -89388, null, null, null, -32127]
+→ 2
+
+root = [5]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Bài hỏi về **tổng theo tầng**, nên câu hỏi đầu tiên là: cách duyệt nào đưa ta qua cây *từng tầng một*? Đó là **duyệt theo chiều rộng (BFS)** với hàng đợi, xử lý trọn một tầng mỗi vòng.
@@ -8318,6 +9971,26 @@ Mấu chốt vận hành: ở đầu mỗi vòng, hàng đợi chứa **đúng**
 ### Bài toán hỏi gì
 
 Một cây nhị phân ban đầu được đánh số theo quy tắc: gốc là `0`, con trái của nút `x` là `2x + 1`, con phải là `2x + 2`. Mọi giá trị đã bị ghi đè thành `-1`. Hãy thiết kế lớp nhận gốc cây khi khởi tạo, rồi trả lời nhiều truy vấn "giá trị `target` có trong cây không?".
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+FindElements(root: TreeNode)
+find(target: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+FindElements([-1, -1, -1, -1, -1])
+find(1) → true
+find(3) → true
+find(5) → false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -8404,6 +10077,23 @@ Bộ kiểm thử thiết kế dựng cây từ mảng theo thứ tự tầng c�
 
 Cho một cây nhị phân, tính tổng giá trị của các nút nằm ở tầng sâu nhất (tầng xa gốc nhất).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deepestLeavesSum(root: TreeNode) → int`
+
+```text
+root = [1, 2, 3, 4, 5, null, 6, 7, null, null, null, null, 8]
+→ 15
+
+root = [6, 7, 8, 2, 7, 1, 3, 9, null, 1, 4, null, null, null, 5]
+→ 19
+
+root = [42]
+→ 42
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Cách hai lượt:** lượt đầu tìm độ sâu lớn nhất của cây (như [104. Maximum Depth of Binary Tree](#p0104)), lượt sau duyệt lại và cộng các nút có độ sâu bằng giá trị đó. Đúng, O(n), nhưng phải duyệt cây hai lần.
@@ -8489,6 +10179,23 @@ Chú ý nút 5 là lá nhưng **không** ở tầng sâu nhất, nên không đ�
 
 Cho hai cây nhị phân tìm kiếm (BST), trả về toàn bộ giá trị của cả hai cây trong một danh sách tăng dần (giữ nguyên các giá trị trùng nhau).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getAllElements(root1: TreeNode, root2: TreeNode) → int[]`
+
+```text
+root1 = [2, 1, 4], root2 = [1, 0, 3]
+→ [0, 1, 1, 2, 3, 4]
+
+root1 = [1, null, 8], root2 = [8, 1]
+→ [1, 1, 8, 8]
+
+root1 = [], root2 = []
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả hai cây theo thứ tự bất kỳ, gom hết giá trị rồi sắp xếp: O((m + n) log(m + n)). Đúng, nhưng bỏ phí thông tin quý nhất của đề: đây là hai cây **tìm kiếm**.
@@ -8573,6 +10280,23 @@ Khi hai phần tử bằng nhau, lấy bên nào trước cũng đúng; dùng `<
 
 Cho một cây nhị phân. Hãy cộng giá trị của mọi nút mà **ông** của nó (cha của cha) tồn tại và mang giá trị chẵn.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumEvenGrandparent(root: TreeNode) → int`
+
+```text
+root = [6, 7, 8, 2, 7, 1, 3, 9, null, 1, 4, null, null, null, 5]
+→ 18
+
+root = [1]
+→ 0
+
+root = [2, 4]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Cách nhìn từ trên xuống hai tầng:** đứng ở mỗi nút chẵn, đi xuống bốn đứa cháu (con trái của con trái, con phải của con trái, ...) và cộng. Cách này đúng, nhưng phải kiểm tra rất nhiều con trỏ null và mã dễ rối.
@@ -8655,6 +10379,23 @@ Trong ví dụ đầu tiên của bài, gốc 6 có bốn cháu 2, 7, 1, 3 (tổ
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân và một giá trị `target`. Xóa mọi **lá** có giá trị bằng `target`. Sau khi xóa, nút cha có thể trở thành lá mang giá trị `target`, và nó cũng phải bị xóa; cứ thế cho đến khi không còn lá nào như vậy. Trả về cây còn lại (có thể rỗng).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `removeLeafNodes(root: TreeNode, target: int) → TreeNode`
+
+```text
+root = [1, 2, 3, 2, null, 2, 4], target = 2
+→ [1, null, 3, null, 4]
+
+root = [1, 3, 3, 3, 2], target = 3
+→ [1, 3, null, null, 2]
+
+root = [1, 2, null, 2, null, 2], target = 2
+→ [1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -8740,6 +10481,23 @@ Riêng gốc không có cha để cắt nó, nên kiểm tra ở cuối cùng: n
 ### Bài toán hỏi gì
 
 Cắt đúng một cạnh của cây nhị phân để cây tách thành hai cây con, sao cho tích hai tổng giá trị của chúng lớn nhất. Kết quả trả về lấy modulo 1e9 + 7.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxProduct(root: TreeNode) → int`
+
+```text
+root = [1, 2, 3, 4, 5, 6]
+→ 110
+
+root = [1, null, 2, 3, 4, null, null, 5, 6]
+→ 90
+
+root = [1, 1]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -8827,6 +10585,27 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một danh sách liên kết và một cây nhị phân. Kiểm tra xem dãy giá trị của danh sách có xuất hiện liên tiếp trên một **đường đi xuống** nào đó trong cây không (đường đi bắt đầu ở nút bất kỳ, mỗi bước đi từ cha xuống con).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isSubPath(head: ListNode, root: TreeNode) → bool`
+
+```text
+head = [4, 2, 8]
+root = [1, 4, 4, null, 2, 2, null, 1, null, 6, 8, null, null, null, null, 1, 3]
+→ true
+
+head = [1, 4, 2, 6]
+root = [1, 4, 4, null, 2, 2, null, 1, null, 6, 8, null, null, null, null, 1, 3]
+→ true
+
+head = [1, 4, 2, 6, 8]
+root = [1, 4, 4, null, 2, 2, null, 1, null, 6, 8, null, null, null, null, 1, 3]
+→ false
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -8919,6 +10698,23 @@ flowchart TD
 
 Một đường zigzag đi xuống trong cây nhị phân, luân phiên rẽ sang con trái rồi con phải (hoặc ngược lại) ở mỗi bước. Tìm số **cạnh** lớn nhất của một đường zigzag; đường có thể bắt đầu ở bất kỳ nút nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestZigZag(root: TreeNode) → int`
+
+```text
+root = [1, null, 1, 1, 1, null, null, 1, 1, null, 1, null, null, null, 1]
+→ 3
+
+root = [1, 1, 1, null, 1, null, null, 1, 1, null, 1]
+→ 4
+
+root = [1]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi nút, thử hai hướng xuất phát và đi zigzag hết mức. Mỗi lần đi mất tới O(chiều cao), tổng O(n · h), xấu nhất O(n²) với cây lệch.
@@ -9006,6 +10802,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trong các cây con của một cây nhị phân, xét những cây con là **cây nhị phân tìm kiếm** (BST) hợp lệ. Tìm tổng giá trị lớn nhất của một cây con như vậy. Cây rỗng cũng được tính, nên đáp án không bao giờ âm.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSumBST(root: TreeNode) → int`
+
+```text
+root = [1, 4, 3, 2, 4, 2, 5, null, null, null, null, null, null, 4, 6]
+→ 20
+
+root = [4, 3, null, 1, 2]
+→ 2
+
+root = [-4, -2, -5]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -9098,6 +10911,24 @@ Các lá đều là BST; tổng lớn nhất là `2`.
 
 Có một cây nhị phân `original`, một bản sao y hệt của nó là `cloned` (cùng hình dạng, cùng giá trị, nhưng là các nút **khác** trong bộ nhớ), và một nút `target` thuộc cây gốc. Hãy trả về nút của cây bản sao nằm ở **đúng vị trí** của `target`. Phải trả về chính nút đó trong `cloned`, không phải nút gốc, cũng không phải một nút mới tạo.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getTargetCopy(original: TreeNode, cloned: TreeNode, target: TreeNode) → TreeNode`
+
+```text
+tree = [7, 4, 3, null, null, 6, 19], target = 3
+→ 3
+
+tree = [7], target = 7
+→ 7
+
+tree = [8, null, 6, null, 5, null, 4, null, 3, null, 2, null, 1]
+target = 4
+→ 4
+```
+
+- Hàm nhận cây gốc, bản sao của nó và nút `target` trong cây gốc; nút được ghi bằng giá trị của nó.
+
 ### Cách nghĩ
 
 - **Cách ngây thơ:** tìm trong `cloned` một nút có `val == target.val`. Nếu mọi giá trị đều khác nhau thì cách này đúng. Nhưng câu hỏi mở rộng của đề hỏi: *nếu giá trị được phép lặp lại thì sao?* Khi đó tìm theo giá trị có thể dừng ở một nút khác cùng giá trị, sai vị trí.
@@ -9187,6 +11018,24 @@ flowchart LR
 
 Cho một cây nhị phân tìm kiếm (BST), có thể rất lệch. Hãy trả về một BST **cân bằng chiều cao** chứa đúng các giá trị đó: tại mọi nút, chiều cao cây con trái và cây con phải chênh nhau không quá 1. Có nhiều cây cân bằng hợp lệ; trả về cây nào cũng được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `balanceBST(root: TreeNode) → TreeNode`
+
+```text
+root = [1, null, 2, null, 3, null, 4, null, null]
+→ [2, 1, 3, null, null, null, 4]
+
+root = [2, 1, 3]
+→ [2, 1, 3]
+
+root = [1]
+→ [1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
 ### Cách nghĩ
 
 - **Cách nghĩ phức tạp:** dùng các phép xoay như cây AVL hay cây đỏ đen để sửa từng chỗ lệch. Làm được, nhưng nhiều trường hợp, dễ sai, và đây là việc của cấu trúc dữ liệu tự cân bằng chứ không phải của một bài phỏng vấn.
@@ -9273,6 +11122,23 @@ Tại nút 2: cây con trái cao 1, cây con phải cao 2, chênh 1, hợp lệ.
 
 Một nút của cây nhị phân gọi là "tốt" nếu trên đường đi từ gốc xuống nó không có nút nào mang giá trị lớn hơn nó. Đếm số nút tốt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `goodNodes(root: TreeNode) → int`
+
+```text
+root = [3, 1, 4, 3, null, 1, 5]
+→ 4
+
+root = [3, 3, null, 4, 2]
+→ 3
+
+root = [1]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, đi lại từ gốc xuống để tìm giá trị lớn nhất trên đường: O(n · h), tệ tới O(n²) với cây dạng chuỗi.
@@ -9355,6 +11221,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi nút của một cây nhị phân chứa một chữ số từ 1 đến 9. Đếm số đường đi từ gốc tới lá mà các chữ số trên đường đi đó **có thể sắp xếp lại** thành một dãy đối xứng (palindrome).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pseudoPalindromicPaths(root: TreeNode) → int`
+
+```text
+root = [2, 3, 1, 3, 1, null, 1]
+→ 2
+
+root = [2, 1, 1, 1, 3, null, null, null, null, null, 1]
+→ 1
+
+root = [9]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -9444,6 +11327,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân và số `distance`. Đếm số cặp lá khác nhau mà đường đi ngắn nhất giữa chúng (tính theo số cạnh) không vượt quá `distance`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPairs(root: TreeNode, distance: int) → int`
+
+```text
+root = [1, 2, 3, null, 4], distance = 3
+→ 1
+
+root = [1, 2, 3, 4, 5, 6, 7], distance = 3
+→ 2
+
+root = [7, 1, 4, 6, null, 5, 3, null, null, null, null, null, 2]
+distance = 3
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -9537,6 +11438,23 @@ flowchart LR
 
 Kiểm tra một cây nhị phân có thỏa luật "chẵn lẻ theo tầng" hay không: ở các tầng có chỉ số chẵn (0, 2, 4, ...) mọi giá trị đều lẻ và tăng ngặt từ trái sang phải; ở các tầng có chỉ số lẻ mọi giá trị đều chẵn và giảm ngặt từ trái sang phải.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isEvenOddTree(root: TreeNode) → bool`
+
+```text
+root = [1, 10, 4, 3, null, 7, 9, 12, 8, 6, null, null, 2]
+→ true
+
+root = [5, 4, 2, 3, 3, 7]
+→ false
+
+root = [5, 9, 1, 3, 5, 7]
+→ false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Luật được phát biểu **theo từng tầng, đọc từ trái sang phải**. Đó chính xác là thứ tự mà **duyệt theo chiều rộng (BFS)** cho ra, nên không cần nghĩ tới cách nào khác.
@@ -9620,6 +11538,22 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây gốc tại đỉnh 0, mỗi đỉnh mang một giá trị từ 1 đến 50. Với mỗi đỉnh, tìm **tổ tiên gần nhất** có giá trị nguyên tố cùng nhau với giá trị của đỉnh đó (ước chung lớn nhất bằng 1); không có thì ghi -1.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getCoprimes(nums: int[], edges: int[][]) → int[]`
+
+```text
+nums = [2, 3, 3, 2], edges = [[0, 1], [1, 2], [1, 3]]
+→ [-1, 0, 0, 1]
+
+nums = [5, 6, 10, 2, 3, 6, 15]
+edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]
+→ [-1, 0, -1, 0, 0, 0, -1]
+
+nums = [7], edges = []
+→ [-1]
+```
 
 ### Cách nghĩ
 
@@ -9705,6 +11639,23 @@ stateDiagram-v2
 ### Bài toán hỏi gì
 
 Cho nhiều cây nhị phân tìm kiếm (BST) nhỏ, mỗi cây tối đa 3 nút và các gốc có giá trị khác nhau. Mỗi bước ghép thay một lá của cây này bằng một cây khác có gốc cùng giá trị (cây đó bị bỏ khỏi danh sách). Hỏi có cách ghép để còn đúng một cây và cây đó là BST hợp lệ không; nếu có trả về gốc, nếu không trả về null.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `canMerge(trees: TreeNode[]) → TreeNode`
+
+```text
+trees = [[2, 1], [3, 2, 5], [5, 4]]
+→ [3, 2, 5, 1, null, 4]
+
+trees = [[5, 3, 8], [3, 2, 6]]
+→ []
+
+trees = [[5, 4], [3]]
+→ []
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -9796,6 +11747,21 @@ flowchart TD
 
 Cho một cây có gốc (dưới dạng mảng cha), mỗi nút mang một giá trị gen dương **khác nhau**. Với từng nút, tìm số nguyên dương nhỏ nhất **không** xuất hiện trong cây con của nút đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `smallestMissingValueSubtree(parents: int[], nums: int[]) → int[]`
+
+```text
+parents = [-1, 0, 0, 2], nums = [1, 2, 3, 4]
+→ [5, 1, 1, 1]
+
+parents = [-1, 0, 1, 0, 3, 3], nums = [5, 4, 6, 2, 1, 3]
+→ [7, 1, 1, 4, 2, 1]
+
+parents = [-1, 2, 3, 0, 2, 4, 1], nums = [2, 3, 4, 5, 6, 7, 8]
+→ [1, 1, 1, 1, 1, 1, 1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, thu thập mọi giá trị trong cây con rồi tìm số thiếu nhỏ nhất. Cây dạng chuỗi làm tổng kích thước các cây con lên tới O(n²).
@@ -9882,6 +11848,23 @@ flowchart LR
 
 Cho một cây nhị phân có các giá trị khác nhau, cùng hai giá trị `startValue` và `destValue`. Mô tả đường đi ngắn nhất từ nút xuất phát tới nút đích bằng một chuỗi các bước: `L` (xuống con trái), `R` (xuống con phải), `U` (lên cha).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getDirections(root: TreeNode, startValue: int, destValue: int) → string`
+
+```text
+root = [5, 1, 2, 3, null, 6, 4], startValue = 3, destValue = 6
+→ "UURL"
+
+root = [2, 1], startValue = 2, destValue = 1
+→ "L"
+
+root = [2, 1], startValue = 1, destValue = 2
+→ "U"
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** coi cây là đồ thị vô hướng (thêm cạnh lên cha) rồi BFS từ nút xuất phát, ghi lại bước đi. Đúng, O(n), nhưng phải dựng danh sách kề và truy vết đường đi.
@@ -9964,6 +11947,23 @@ Nếu đích nằm trong cây con của nút xuất phát, phần còn lại c�
 ### Bài toán hỏi gì
 
 Một cây nhị phân có các giá trị đôi một khác nhau được mô tả bằng danh sách các liên kết cha-con, mỗi liên kết cho biết con nằm bên trái hay bên phải. Hãy dựng lại cây và trả về gốc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `createBinaryTree(descriptions: int[][]) → TreeNode`
+
+```text
+descriptions = [[20, 15, 1], [20, 17, 0], [50, 20, 1], [50, 80, 0], [80, 19, 1]]
+→ [50, 20, 80, 15, 17, 19]
+
+descriptions = [[1, 2, 1], [2, 3, 0], [3, 4, 1]]
+→ [1, 2, null, null, 3, 4]
+
+descriptions = [[7, 3, 0]]
+→ [7, null, 3]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -10048,6 +12048,23 @@ flowchart LR
 
 Một cây nhị phân có đúng ba nút: gốc và hai con. Kiểm tra giá trị của gốc có bằng tổng giá trị hai con hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkTree(root: TreeNode) → bool`
+
+```text
+root = [10, 4, 6]
+→ true
+
+root = [5, 3, 1]
+→ false
+
+root = [0, 0, 0]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Bình thường, bài về cây sẽ cần duyệt (DFS, BFS). Nhưng ở đây **hình dạng cây đã cố định**: luôn có gốc, con trái và con phải, không hơn không kém.
@@ -10118,6 +12135,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây có gốc 0, mô tả bằng mảng cha, mỗi nút mang một chữ cái. Tìm số nút của đường đi dài nhất trên cây mà hai nút kề nhau trên đường luôn mang chữ cái khác nhau.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestPath(parent: int[], s: string) → int`
+
+```text
+parent = [-1, 0, 0, 1, 1, 2], s = "abacbe"
+→ 3
+
+parent = [-1, 0, 0, 0], s = "aabc"
+→ 3
+
+parent = [-1], s = "z"
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -10210,6 +12242,23 @@ flowchart LR
 
 Với mỗi nút của cây nhị phân, lấy trung bình (làm tròn xuống) của mọi giá trị trong cây con của nó, kể cả chính nút đó. Đếm số nút có giá trị bằng đúng trung bình này.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `averageOfSubtree(root: TreeNode) → int`
+
+```text
+root = [4, 8, 5, 0, 1, null, 6]
+→ 5
+
+root = [1]
+→ 1
+
+root = [0, 0, 0]
+→ 3
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt lại toàn bộ cây con để tính tổng và số nút. Trên cây dạng chuỗi (mỗi nút một con), tổng công việc là 1 + 2 + ... + n = O(n²).
@@ -10292,6 +12341,23 @@ sequenceDiagram
 ### Bài toán hỏi gì
 
 Một cây nhị phân đầy đủ biểu diễn biểu thức logic: lá mang `0` (sai) hoặc `1` (đúng), nút trong mang `2` (OR) hoặc `3` (AND) áp lên hai con. Tính giá trị của cả cây.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `evaluateTree(root: TreeNode) → bool`
+
+```text
+root = [2, 1, 3, null, null, 0, 1]
+→ true
+
+root = [0]
+→ false
+
+root = [1]
+→ true
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -10380,6 +12446,23 @@ flowchart TD
 
 Cho một cây nhị phân có các giá trị khác nhau. Lúc đầu chỉ nút mang giá trị `start` bị nhiễm; mỗi phút, bệnh lây sang mọi nút **kề** với nút đã nhiễm (con trái, con phải và cả **nút cha**). Hỏi sau bao nhiêu phút thì toàn bộ cây bị nhiễm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `amountOfTime(root: TreeNode, start: int) → int`
+
+```text
+root = [1, 5, 3, null, 4, 10, 6, 9, 2], start = 3
+→ 4
+
+root = [1], start = 1
+→ 0
+
+root = [1, 2, null, 3, null, 4, null, 5], start = 5
+→ 4
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Nhận diện:** "mỗi phút lây sang hàng xóm" chính là **BFS theo tầng**: phút thứ `t` nhiễm đúng các nút có khoảng cách `t` tới nút bắt đầu. Đáp án là **khoảng cách xa nhất** từ nút `start` tới một nút bất kỳ.
@@ -10464,6 +12547,23 @@ Lưu ý phút 1 có nút 1: đó là bước **đi lên cha**, thứ mà duyệt
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân hoàn hảo (mọi tầng đều đầy), đảo ngược thứ tự các **giá trị** trên mỗi tầng lẻ (gốc là tầng 0) rồi trả về gốc. Hình dạng cây giữ nguyên, chỉ giá trị di chuyển.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reverseOddLevels(root: TreeNode) → TreeNode`
+
+```text
+root = [2, 3, 5, 8, 13, 21, 34]
+→ [2, 5, 3, 8, 13, 21, 34]
+
+root = [7, 13, 11]
+→ [7, 11, 13]
+
+root = [0, 1, 2, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2]
+→ [0, 2, 1, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1, 1, 1]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -10552,6 +12652,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân có các giá trị khác nhau từ 1 đến n và một danh sách truy vấn. Mỗi truy vấn chỉ vào một nút (không phải gốc): hãy tưởng tượng cắt bỏ toàn bộ cây con gốc tại nút đó và cho biết chiều cao của phần cây còn lại (số cạnh trên đường dài nhất từ gốc). Các truy vấn độc lập: sau mỗi truy vấn cây trở lại nguyên vẹn.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `treeQueries(root: TreeNode, queries: int[]) → int[]`
+
+```text
+root = [1, 3, 4, 2, null, 6, 5, null, null, null, null, null, 7]
+queries = [4]
+→ [2]
+
+root = [5, 8, 9, 2, 1, 3, 7, 4, 6], queries = [3, 2, 4, 8]
+→ [3, 2, 3, 2]
+
+root = [1, 2], queries = [2]
+→ [0]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -10644,6 +12762,23 @@ flowchart TD
 
 Một thao tác là đổi chỗ giá trị của hai nút **cùng tầng** trong cây nhị phân (mọi giá trị đều khác nhau). Tìm số thao tác ít nhất để mỗi tầng, đọc từ trái sang phải, tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumOperations(root: TreeNode) → int`
+
+```text
+root = [1, 4, 3, 7, 6, 8, 5, null, null, null, null, 9, null, 10]
+→ 3
+
+root = [1, 3, 2, 7, 6, 5, 4]
+→ 3
+
+root = [1, 2, 3, 4, 5, 6]
+→ 0
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Tách bài toán:** một phép đổi chỗ không bao giờ trộn hai tầng, nên các tầng **độc lập** với nhau. Đáp án là tổng của từng tầng. Lấy từng tầng bằng BFS theo tầng.
@@ -10727,6 +12862,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân tìm kiếm (BST) và danh sách truy vấn. Với mỗi giá trị truy vấn `q`, trả về cặp gồm giá trị lớn nhất trong cây không vượt quá `q` và giá trị nhỏ nhất trong cây không nhỏ hơn `q`; thiếu bên nào thì ghi `-1` cho bên đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `closestNodes(root: TreeNode, queries: int[]) → int[][]`
+
+```text
+root = [6, 2, 13, 1, 4, 9, 15, null, null, null, null, null, null, 14]
+queries = [2, 5, 16]
+→ [[2, 2], [4, 6], [15, -1]]
+
+root = [4, null, 9], queries = [3]
+→ [[-1, 4]]
+
+root = [5], queries = [5, 1, 9]
+→ [[5, 5], [-1, 5], [5, -1]]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -10814,6 +12967,21 @@ Chỉ cần **một** lần tìm kiếm nhị phân cho cả hai đầu: trần 
 
 Các đỉnh của một cây nhị phân đầy đủ được đánh số kiểu heap: gốc là 1, đỉnh `v` có hai con `2v` và `2v + 1`. Với mỗi truy vấn, tạm nối thêm một cạnh giữa hai đỉnh và cho biết **độ dài chu trình** vừa tạo ra (cạnh đó bị gỡ trước truy vấn sau).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `cycleLengthQueries(n: int, queries: int[][]) → int[]`
+
+```text
+n = 3, queries = [[5, 3], [4, 7], [2, 3]]
+→ [4, 5, 3]
+
+n = 2, queries = [[1, 2]]
+→ [2]
+
+n = 4, queries = [[8, 9], [8, 15], [1, 15], [4, 8]]
+→ [3, 7, 4, 2]
+```
+
 ### Cách nghĩ
 
 - **Chu trình gồm gì?** Trong cây, giữa hai đỉnh có đúng một đường đi. Thêm cạnh nối hai đầu đường đi đó tạo thành chu trình, nên độ dài = **khoảng cách trên cây + 1**.
@@ -10897,6 +13065,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có một cây không gốc, mỗi đỉnh mang một giá dương. Nếu chọn một đỉnh làm gốc, "chi phí" của lựa chọn đó là tổng giá của đường đi đắt nhất xuất phát từ gốc trừ đi tổng giá của đường đi rẻ nhất xuất phát từ gốc. Tìm chi phí lớn nhất trên mọi cách chọn gốc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxOutput(n: int, edges: int[][], price: int[]) → int`
+
+```text
+n = 6
+edges = [[0, 1], [1, 2], [1, 3], [3, 4], [3, 5]]
+price = [9, 8, 7, 6, 10, 5]
+→ 24
+
+n = 3, edges = [[0, 1], [1, 2]], price = [1, 1, 1]
+→ 2
+
+n = 1, edges = [], price = [5]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -10983,6 +13168,25 @@ Ví dụ đường thẳng `0 - 1 - 2` với giá `[1, 1, 1]`: đường dài nh
 ### Bài toán hỏi gì
 
 Cho một cây vô hướng `n` đỉnh và một danh sách dự đoán, mỗi dự đoán nói "`u` là cha của `v`" (hai đỉnh này kề nhau). Với mỗi cách chọn gốc, một số dự đoán sẽ đúng. Đếm xem có bao nhiêu đỉnh mà khi chọn làm gốc thì có ít nhất `k` dự đoán đúng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rootCount(edges: int[][], guesses: int[][], k: int) → int`
+
+```text
+edges = [[0, 1], [1, 2], [1, 3], [4, 2]]
+guesses = [[1, 3], [0, 1], [1, 0], [2, 4]]
+k = 3
+→ 3
+
+edges = [[0, 1], [1, 2], [2, 3], [3, 4]]
+guesses = [[1, 0], [3, 4], [2, 1], [3, 2]]
+k = 1
+→ 5
+
+edges = [[0, 1]], guesses = [[0, 1]], k = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -11075,6 +13279,23 @@ flowchart LR
 
 Cộng giá trị các nút trên từng tầng (cùng độ sâu) của một cây nhị phân. Trả về tổng tầng lớn thứ `k` (các tổng bằng nhau vẫn tính riêng), hoặc `-1` nếu cây có ít hơn `k` tầng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kthLargestLevelSum(root: TreeNode, k: int) → int`
+
+```text
+root = [5, 8, 9, 2, 1, 3, 7, 4, 6], k = 2
+→ 13
+
+root = [1, 2, null, 3], k = 1
+→ 3
+
+root = [7], k = 1
+→ 7
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - Bài gồm hai việc tách bạch: **(1)** tính tổng của mỗi tầng, **(2)** chọn phần tử lớn thứ `k` trong một danh sách số.
@@ -11165,6 +13386,23 @@ flowchart TD
 
 Thay giá trị của mỗi nút trong cây nhị phân bằng **tổng giá trị ban đầu của các "anh em họ"** của nó: những nút cùng độ sâu nhưng có cha khác. Trả về cây sau khi sửa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `replaceValueInTree(root: TreeNode) → TreeNode`
+
+```text
+root = [5, 4, 9, 1, 10, null, 7]
+→ [0, 0, 0, 7, 7, null, 11]
+
+root = [3, 1, 2]
+→ [0, 0, 0]
+
+root = [1]
+→ [0]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt cả tầng của nó và cộng các nút khác cha: O(w²) mỗi tầng, tệ nhất O(n²).
@@ -11247,6 +13485,21 @@ flowchart LR
 
 Một cây nhị phân hoàn hảo `n` nút được lưu trong mảng (nút `i` có con `2i` và `2i + 1`, đánh số từ 1), mỗi nút có một chi phí. Mỗi thao tác tăng chi phí một nút thêm 1. Tìm số thao tác ít nhất để mọi đường từ gốc tới lá có tổng chi phí bằng nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minIncrements(n: int, cost: int[]) → int`
+
+```text
+n = 7, cost = [1, 5, 2, 2, 3, 3, 1]
+→ 6
+
+n = 3, cost = [5, 3, 3]
+→ 0
+
+n = 1, cost = [42]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Chỉ được tăng, không được giảm:** vì vậy đích đến tự nhiên là đưa mọi đường lên bằng đường **đắt nhất**, nhưng tăng ở đâu cho rẻ?
@@ -11328,6 +13581,22 @@ Mọi đường sau khi chỉnh đều có tổng 9.
 ### Bài toán hỏi gì
 
 Cho một cây có trọng số trên cạnh, gốc là đỉnh 0, mỗi đỉnh mang một giá trị. Xét các đường đi đi xuống (từ tổ tiên tới hậu duệ) mà mọi giá trị trên đường đều khác nhau. Tìm tổng độ dài lớn nhất của một đường như vậy, và trong các đường dài nhất, số đỉnh ít nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestSpecialPath(edges: int[][], nums: int[]) → int[]`
+
+```text
+edges = [[0, 1, 2], [1, 2, 3], [1, 3, 5], [1, 4, 4], [2, 5, 6]]
+nums = [2, 1, 2, 1, 3, 1]
+→ [6, 2]
+
+edges = [[1, 0, 8]], nums = [2, 2]
+→ [0, 1]
+
+edges = [], nums = [5]
+→ [0, 1]
+```
 
 ### Cách nghĩ
 
@@ -11419,6 +13688,22 @@ flowchart TD
 
 Cho một cây có trọng số trên cạnh, gốc là đỉnh 0, mỗi đỉnh mang một giá trị. Xét các đường đi **đi xuống** (từ một tổ tiên tới một hậu duệ) mà các giá trị trên đó đều khác nhau, ngoại trừ **tối đa một giá trị được xuất hiện hai lần**. Trả về độ dài lớn nhất (tổng trọng số) và, trong các đường dài nhất, số đỉnh ít nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestSpecialPath(edges: int[][], nums: int[]) → int[]`
+
+```text
+edges = [[0, 1, 1], [1, 2, 3], [1, 3, 1], [2, 4, 6], [4, 7, 2], [3, 5, 2], [3, 6, 5], [6, 8, 3]]
+nums = [1, 1, 0, 3, 1, 2, 1, 1, 0]
+→ [9, 3]
+
+edges = [[1, 0, 3], [0, 2, 4], [0, 3, 5]], nums = [1, 1, 0, 2]
+→ [5, 2]
+
+edges = [], nums = [7]
+→ [0, 1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi đỉnh đi ngược lên gốc, kiểm tra điều kiện bằng bảng đếm: O(n²) trên cây suy biến thành đường thẳng.
@@ -11509,6 +13794,25 @@ flowchart TD
 
 Cây gốc 0, mỗi đỉnh có một giá trị. "Đảo" một đỉnh là nhân mọi giá trị trong cây con của nó với -1. Có thể đảo một tập đỉnh tùy ý, miễn là hai đỉnh được đảo mà một đỉnh là tổ tiên của đỉnh kia thì phải cách nhau ít nhất `k` cạnh. Tìm tổng lớn nhất của cả cây.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `subtreeInversionSum(edges: int[][], nums: int[], k: int) → int`
+
+```text
+edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]
+nums = [4, -8, -6, 3, 7, -2, 5]
+k = 2
+→ 27
+
+edges = [[0, 1], [1, 2], [2, 3], [3, 4]]
+nums = [-1, 3, -2, 4, -5]
+k = 2
+→ 9
+
+edges = [[0, 1], [0, 2]], nums = [0, -1, -2], k = 3
+→ 3
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập đỉnh để đảo: 2^n, không khả thi.
@@ -11593,6 +13897,23 @@ flowchart TD
 
 Cho một cây có trọng số trên cạnh và nhiều truy vấn, mỗi truy vấn gồm hai nguồn và một đích. Với mỗi truy vấn, tìm tổng trọng số nhỏ nhất của một phần cây liên thông nối được cả hai nguồn tới đích.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumWeight(edges: int[][], queries: int[][]) → int[]`
+
+```text
+edges = [[0, 1, 2], [1, 2, 3], [1, 3, 5], [1, 4, 4], [2, 5, 6]]
+queries = [[2, 3, 4], [0, 2, 5]]
+→ [12, 11]
+
+edges = [[1, 0, 8], [0, 2, 7]], queries = [[0, 1, 2]]
+→ [15]
+
+edges = [[0, 1, 10000], [1, 2, 10000], [2, 3, 10000]]
+queries = [[0, 3, 1], [3, 0, 2], [1, 2, 0]]
+→ [30000, 30000, 20000]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn DFS tìm đường đi rồi hợp các cạnh: O(n) mỗi truy vấn, O(n·q) tổng, quá chậm với 10^5 truy vấn.
@@ -11675,6 +13996,21 @@ flowchart LR
 
 Một cây gốc tại đỉnh 1. Chọn một đỉnh sâu nhất; mỗi cạnh trên đường từ gốc tới đỉnh đó được gán trọng số 1 hoặc 2. Đếm số cách gán để tổng trọng số là **lẻ**, lấy modulo 10^9 + 7.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `assignEdgeWeights(edges: int[][]) → int`
+
+```text
+edges = [[1, 2]]
+→ 1
+
+edges = [[1, 2], [1, 3], [3, 4], [3, 5]]
+→ 2
+
+edges = [[2, 1], [3, 2], [4, 3], [5, 4], [6, 5]]
+→ 16
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi 2^d cách gán: vô vọng khi d lớn.
@@ -11752,6 +14088,33 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Nhân viên tạo thành một cây với CEO là gốc. Mỗi người có thể mua một cổ phiếu với giá hôm nay và bán với giá ngày mai; nếu **sếp trực tiếp** đã mua thì người đó được mua nửa giá (làm tròn xuống). Với tổng chi tiêu không quá `budget`, tìm lợi nhuận lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxProfit(n: int, present: int[], future: int[], hierarchy: int[][], budget: int) → int`
+
+```text
+n = 2
+present = [1, 2]
+future = [4, 3]
+hierarchy = [[1, 2]]
+budget = 3
+→ 5
+
+n = 2
+present = [3, 4]
+future = [5, 8]
+hierarchy = [[1, 2]]
+budget = 4
+→ 4
+
+n = 3
+present = [4, 6, 8]
+future = [7, 9, 11]
+hierarchy = [[1, 2], [1, 3]]
+budget = 10
+→ 10
+```
 
 ### Cách nghĩ
 
@@ -11833,6 +14196,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cây có gốc, mỗi nút mang một giá trị. Với mỗi nút, chọn một tập nút trong cây con của nó sao cho khi viết các giá trị được chọn ra dạng thập phân thì **không chữ số nào xuất hiện hai lần** (tính gộp tất cả). Điểm của nút là tổng lớn nhất có thể. Trả về tổng điểm của mọi nút, lấy dư 10^9 + 7.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `goodSubtreeSum(vals: int[], par: int[]) → int`
+
+```text
+vals = [2, 3], par = [-1, 0]
+→ 8
+
+vals = [1, 5, 2], par = [-1, 0, 0]
+→ 15
+
+vals = [34, 1, 2], par = [-1, 0, 1]
+→ 42
+```
 
 ### Cách nghĩ
 
@@ -11919,6 +14297,25 @@ Vì `B[0] = 0` luôn đúng, lựa chọn "chỉ dùng phần của A" cũng đ�
 ### Bài toán hỏi gì
 
 Cho một cây có trọng số trên cạnh và nhiều truy vấn `(u, v)`. Với mỗi truy vấn, đi trên đường từ `u` đến `v` và tìm nút **đầu tiên** mà tổng trọng số đã đi từ `u` đạt ít nhất một nửa tổng trọng số của cả đường. Trả về nút đó cho từng truy vấn.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMedian(n: int, edges: int[][], queries: int[][]) → int[]`
+
+```text
+n = 2, edges = [[0, 1, 7]], queries = [[1, 0], [0, 1]]
+→ [0, 1]
+
+n = 3
+edges = [[0, 1, 2], [2, 0, 4]]
+queries = [[0, 1], [2, 0], [1, 2]]
+→ [1, 0, 2]
+
+n = 5
+edges = [[0, 1, 2], [0, 2, 5], [1, 3, 1], [2, 4, 3]]
+queries = [[3, 4], [1, 2]]
+→ [2, 2]
+```
 
 ### Cách nghĩ
 
@@ -12010,6 +14407,23 @@ flowchart TD
 
 Cây có gốc 0, mỗi nút mang một giá trị; "XOR đường đi" của một nút là XOR các giá trị từ gốc xuống nút đó. Với mỗi truy vấn `(u, k)`, xét các XOR đường đi **khác nhau** của các nút trong cây con gốc `u` và trả về giá trị nhỏ thứ `k`, hoặc `-1` nếu không đủ `k` giá trị.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kthSmallest(par: int[], vals: int[], queries: int[][]) → int[]`
+
+```text
+par = [-1, 0, 0], vals = [1, 1, 1], queries = [[0, 1], [0, 2], [0, 3]]
+→ [0, 1, -1]
+
+par = [-1, 0, 1]
+vals = [5, 2, 7]
+queries = [[0, 1], [1, 2], [1, 3], [2, 1]]
+→ [0, 7, -1, 0]
+
+par = [-1], vals = [9], queries = [[0, 1], [0, 2]]
+→ [9, -1]
+```
+
 ### Cách nghĩ
 
 - **XOR đường đi** tính một lượt từ trên xuống: `xr[con] = xr[cha] ^ vals[con]`. Phần này dễ.
@@ -12091,6 +14505,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cây gốc 0, mỗi nút có chi phí. Được tăng chi phí của một số nút (mỗi nút tăng bao nhiêu tùy ý) để mọi đường từ gốc tới lá có cùng tổng. Tìm số nút ít nhất phải thay đổi.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minIncrease(n: int, edges: int[][], cost: int[]) → int`
+
+```text
+n = 3, edges = [[0, 1], [0, 2]], cost = [2, 1, 3]
+→ 1
+
+n = 3, edges = [[0, 1], [1, 2]], cost = [5, 1, 4]
+→ 0
+
+n = 5
+edges = [[0, 4], [0, 1], [1, 2], [1, 3]]
+cost = [3, 4, 1, 1, 7]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -12174,6 +14605,21 @@ flowchart LR
 
 Cho cây gốc 0, mỗi nút mang một giá trị. Với mỗi nút, đếm số tổ tiên của nó mà tích giá trị của tổ tiên và giá trị của nút là số chính phương; trả về tổng các số đếm đó trên mọi nút.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumOfAncestors(n: int, edges: int[][], nums: int[]) → int`
+
+```text
+n = 3, edges = [[0, 1], [1, 2]], nums = [2, 8, 2]
+→ 3
+
+n = 3, edges = [[0, 1], [0, 2]], nums = [1, 2, 4]
+→ 1
+
+n = 4, edges = [[0, 1], [0, 2], [1, 3]], nums = [1, 2, 9, 4]
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, đi ngược lên gốc và kiểm tra từng tích: O(n · độ sâu), tới O(n²) với cây dạng đường thẳng.
@@ -12255,6 +14701,23 @@ Thao tác "ra" (giảm `count`) bảo đảm các nút ở nhánh anh em không 
 ### Bài toán hỏi gì
 
 Cho một cây, mỗi đỉnh là "tốt" hoặc "xấu". Điểm của một tập đỉnh liên thông bằng số đỉnh tốt trừ số đỉnh xấu. Với **mỗi** đỉnh, tìm điểm lớn nhất của một tập liên thông có chứa đỉnh đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSubgraphScore(n: int, edges: int[][], good: int[]) → int[]`
+
+```text
+n = 3, edges = [[0, 1], [1, 2]], good = [1, 0, 1]
+→ [1, 1, 1]
+
+n = 5
+edges = [[1, 0], [1, 2], [1, 3], [3, 4]]
+good = [0, 1, 0, 1, 1]
+→ [2, 3, 2, 3, 3]
+
+n = 2, edges = [[0, 1]], good = [0, 0]
+→ [-1, -1]
+```
 
 ### Cách nghĩ
 
@@ -12346,6 +14809,21 @@ flowchart LR
 
 Mỗi đỉnh của một cây được gán một nhãn nhóm. Với mọi cặp đỉnh khác nhau có cùng nhãn, lấy số cạnh trên đường đi giữa chúng; trả về tổng của tất cả các khoảng cách đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `interactionCosts(n: int, edges: int[][], group: int[]) → int`
+
+```text
+n = 3, edges = [[0, 1], [1, 2]], group = [1, 1, 1]
+→ 4
+
+n = 3, edges = [[0, 1], [1, 2]], group = [3, 2, 3]
+→ 2
+
+n = 4, edges = [[0, 1], [0, 2], [0, 3]], group = [1, 1, 4, 4]
+→ 3
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS từ mỗi đỉnh để có khoảng cách tới mọi đỉnh khác, rồi cộng các cặp cùng nhóm: O(n²), quá chậm với n cỡ 10^5.
@@ -12427,6 +14905,24 @@ Vì ta đi thứ tự DFS từ cuối lên đầu, mọi con đều được x�
 ### Bài toán hỏi gì
 
 Mỗi nút của một cây có màu 0 hoặc 1. Bật một cạnh sẽ lật màu cả hai đầu của cạnh đó. Tìm danh sách ngắn nhất các chỉ số cạnh (xếp tăng dần) biến màu ban đầu thành màu đích, hoặc trả về `[-1]` nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumFlips(n: int, edges: int[][], start: string, target: string) → int[]`
+
+```text
+n = 3, edges = [[0, 1], [1, 2]], start = "010", target = "100"
+→ [0]
+
+n = 7
+edges = [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [1, 6]]
+start = "0011000"
+target = "0010001"
+→ [1, 2, 5]
+
+n = 2, edges = [[0, 1]], start = "00", target = "01"
+→ [-1]
+```
 
 ### Cách nghĩ
 
@@ -12510,6 +15006,21 @@ Tại gốc, phần nhu cầu còn lại bằng tính chẵn lẻ của tổng b
 ### Bài toán hỏi gì
 
 Cho một cây và ba đỉnh đánh dấu phân biệt `x`, `y`, `z`. Một đỉnh được gọi là đặc biệt nếu ba khoảng cách từ nó tới ba đỉnh đánh dấu, sau khi sắp xếp tăng dần thành `a ≤ b ≤ c`, thỏa `a² + b² = c²`. Đếm số đỉnh đặc biệt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `specialNodes(n: int, edges: int[][], x: int, y: int, z: int) → int`
+
+```text
+n = 4, edges = [[0, 1], [0, 2], [0, 3]], x = 1, y = 2, z = 3
+→ 3
+
+n = 4, edges = [[0, 1], [1, 2], [2, 3]], x = 0, y = 3, z = 2
+→ 0
+
+n = 4, edges = [[0, 1], [1, 2], [1, 3]], x = 1, y = 3, z = 0
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -12598,6 +15109,30 @@ flowchart TD
 
 Cho một cây, mỗi đỉnh mang một chữ cái thường. Lần lượt xử lý các lệnh: hoặc đổi chữ của một đỉnh, hoặc hỏi các chữ trên đường đi duy nhất giữa hai đỉnh có thể sắp xếp lại thành một xâu đối xứng hay không. Trả về danh sách câu trả lời cho các câu hỏi.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `palindromePath(n: int, edges: int[][], s: string, queries: string[]) → bool[]`
+
+```text
+n = 3
+edges = [[0, 1], [1, 2]]
+s = "aac"
+queries = ["query 0 2", "update 1 b", "query 0 2"]
+→ [true, false]
+
+n = 4
+edges = [[0, 1], [0, 2], [0, 3]]
+s = "abca"
+queries = ["query 1 2", "update 0 b", "query 2 3", "update 3 a", "query 1 3"]
+→ [false, false, true]
+
+n = 1
+edges = []
+s = "z"
+queries = ["query 0 0", "update 0 a", "query 0 0"]
+→ [true, true]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi câu hỏi, đi dọc đường đi và đếm chữ: O(n) mỗi câu, tổng 5·10^4 · 5·10^4 = 2,5·10^9, quá chậm.
@@ -12684,6 +15219,21 @@ flowchart TD
 
 Cho một cây có gốc, mỗi nút có một giá trị. Đếm số tập nút **khác rỗng** sao cho không có cặp cha - con nào cùng được chọn và tổng giá trị chia hết cho `k`. Trả về kết quả modulo 10^9 + 7.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countValidSubsets(parent: int[], nums: int[], k: int) → int`
+
+```text
+parent = [-1, 0, 1], nums = [1, 2, 3], k = 3
+→ 1
+
+parent = [-1, 0, 0, 0], nums = [2, 1, 2, 1], k = 3
+→ 2
+
+parent = [-1], nums = [5], k = 5
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt mọi tập con, 2^n với `n` tới 1000: bất khả thi.
@@ -12769,6 +15319,21 @@ Trừ 1 ở cuối vì tập rỗng được tính trong `out[gốc][0]`.
 
 Các công việc tạo thành cây gốc 0. Công việc lá xong ở thời điểm bằng thời gian cơ sở của nó. Công việc khác xong ở `latest + (latest - earliest) + baseTime`, với `earliest`, `latest` là thời điểm xong nhỏ nhất và lớn nhất của các con. Tính thời điểm xong của gốc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `finishTime(n: int, edges: int[][], baseTime: int[]) → int`
+
+```text
+n = 3, edges = [[0, 1], [1, 2]], baseTime = [9, 5, 3]
+→ 17
+
+n = 3, edges = [[0, 1], [0, 2]], baseTime = [4, 7, 6]
+→ 12
+
+n = 4, edges = [[0, 1], [0, 2], [2, 3]], baseTime = [5, 8, 2, 1]
+→ 18
+```
+
 ### Cách nghĩ
 
 - Giá trị của một nút chỉ phụ thuộc vào các con: đây đúng là **DP trên cây theo thứ tự hậu tố** (con trước, cha sau).
@@ -12843,6 +15408,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây nhị phân hoàn chỉnh, đếm số nút có giá trị bằng giá trị lớn nhất trong cây con của chính nó (bằng nhau vẫn tính).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countDominantNodes(root: TreeNode) → int`
+
+```text
+root = [5, 3, 8, 2, 4, 7, 1]
+→ 5
+
+root = [1, 2, 3, 1, 2]
+→ 4
+
+root = [1]
+→ 1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -12925,6 +15507,21 @@ flowchart LR
 
 Cây có gốc 0 được cho bằng mảng cha, mỗi nút có một giá trị. Gốc có độ sâu 1, chiều cao `h` là độ sâu lớn nhất. Nút ở độ sâu `d` đóng góp `giá trị · (h - d + 1)`, tức là càng gần gốc càng được nhân nhiều. Tính tổng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `weightedSum(parent: int[], nums: int[]) → int`
+
+```text
+parent = [-1, 0, 0, 0, 2, 2], nums = [5, 2, 3, 1, 4, 6]
+→ 37
+
+parent = [-1, 0, 1, 2], nums = [1, 2, 3, 4]
+→ 20
+
+parent = [-1], nums = [7]
+→ 7
+```
+
 ### Cách nghĩ
 
 - **Vướng mắc:** trọng số của một nút phụ thuộc chiều cao của **cả cây**, mà ta chỉ biết `h` sau khi đã thấy mọi nút. Không thể tính dồn trong một lượt duyệt đơn giản (trừ khi tách công thức).
@@ -13004,6 +15601,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây, mỗi đỉnh tô một trong ba màu R, B, W. Tìm một đỉnh làm gốc sao cho mỗi đỉnh có tối đa hai con và các tầng (theo độ sâu) có màu đồng nhất, đi theo vòng R → B → W → R. Trả về đỉnh đó hoặc -1.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findColoredRoot(edges: int[][], colors: string) → int`
+
+```text
+edges = [[3, 1], [3, 2], [1, 4], [2, 0]], colors = "BRRWB"
+→ 3
+
+edges = [[0, 1], [1, 2], [2, 3]], colors = "RBRB"
+→ -1
+
+edges = [[0, 1]], colors = "RB"
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -13085,6 +15697,22 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây có trọng số trên cạnh, mỗi đỉnh mang một giá trị. Tìm đường đi giữa hai đỉnh khác nhau có tổng trọng số nhỏ nhất sao cho XOR các giá trị của mọi đỉnh trên đường có **số bit 1 chẵn**; nếu không có, trả về -1.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minActivationCost(edges: int[][], values: int[]) → int`
+
+```text
+edges = [[0, 1, 4], [0, 2, 6], [0, 3, 3], [3, 4, 5]]
+values = [3, 1, 7, 1, 3]
+→ 7
+
+edges = [[0, 1, 5], [1, 2, 10]], values = [1, 7, 3]
+→ 5
+
+edges = [[0, 1, 5], [0, 2, 7], [0, 3, 9]], values = [1, 3, 5, 9]
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -13168,6 +15796,21 @@ Thứ tự quan trọng: **cập nhật đáp án trước, ghép con sau**, đ�
 ### Bài toán hỏi gì
 
 Mỗi đỉnh của một cây có gốc được tô đỏ hoặc xanh. Đổi màu một đỉnh tốn chi phí bằng kích thước cây con của nó. Tìm tổng chi phí nhỏ nhất để mọi đỉnh đỏ tạo thành **một** thành phần liên thông (không còn đỉnh đỏ nào cũng được chấp nhận).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCost(n: int, colors: string, edges: int[][]) → int`
+
+```text
+n = 3, colors = "RBR", edges = [[0, 1], [1, 2]]
+→ 1
+
+n = 3, colors = "RBR", edges = [[0, 1], [0, 2]]
+→ 0
+
+n = 4, colors = "BRRR", edges = [[0, 1], [0, 2], [0, 3]]
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -13254,6 +15897,23 @@ Kết quả 1: giữ đỉnh 0 đỏ, cắt cây con của đỉnh 1 (đổi đ�
 ### Bài toán hỏi gì
 
 Trong một cây có gốc, mỗi đỉnh trong (không phải lá) phải chọn một con và xóa về 0 điểm của **toàn bộ cây con** của đứa con đó: có thể bỏ qua nếu `op = 0`, bắt buộc nếu `op = 1`. Hãy chọn sao cho tổng điểm còn lại lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxScore(parent: int[], op: int[], score: int[]) → int`
+
+```text
+parent = [-1, 0, 0, 0, 1, 2, 3, 3]
+op = [1, 1, 0, 0, 1, 1, 0, 1]
+score = [5, 6, 1, 2, 3, 2, 3, -3]
+→ 16
+
+parent = [-1, 0, 0], op = [0, 0, 0], score = [1, 2, 3]
+→ 6
+
+parent = [-1], op = [1], score = [-10]
+→ -10
+```
 
 ### Cách nghĩ
 

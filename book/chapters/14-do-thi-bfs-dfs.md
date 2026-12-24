@@ -280,6 +280,28 @@ flowchart TD
 
 Hai từ là "kề nhau" nếu khác nhau đúng một chữ cái. Đi từ từ bắt đầu, mỗi bước sang một từ kề có trong từ điển, hãy liệt kê **tất cả** các chuỗi biến đổi **ngắn nhất** đến từ đích (thứ tự tùy ý). Nếu không đến được thì trả về danh sách rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findLadders(beginWord: string, endWord: string, wordList: string[]) → string[][]`
+
+```text
+beginWord = "hit"
+endWord = "cog"
+wordList = ["hot", "dot", "dog", "lot", "log", "cog"]
+→ [["hit", "hot", "dot", "dog", "cog"],
+   ["hit", "hot", "lot", "log", "cog"]]
+
+beginWord = "hit"
+endWord = "cog"
+wordList = ["hot", "dot", "dog", "lot", "log"]
+→ []
+
+beginWord = "a", endWord = "c", wordList = ["a", "b", "c"]
+→ [["a", "c"]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Mô hình hóa:** mỗi từ là một đỉnh, hai từ kề nhau có một cạnh. Đường ngắn nhất trên đồ thị **không trọng số** là việc của **BFS**.
@@ -370,6 +392,25 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Hai từ là "kề nhau" nếu khác nhau đúng một chữ cái. Chỉ đi qua các từ trong từ điển, tìm số từ (tính cả hai đầu) của chuỗi biến đổi ngắn nhất từ từ bắt đầu đến từ đích; trả về 0 nếu không có chuỗi nào.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `ladderLength(beginWord: string, endWord: string, wordList: string[]) → int`
+
+```text
+beginWord = "hit"
+endWord = "cog"
+wordList = ["hot", "dot", "dog", "lot", "log", "cog"]
+→ 5
+
+beginWord = "hit"
+endWord = "cog"
+wordList = ["hot", "dot", "dog", "lot", "log"]
+→ 0
+
+beginWord = "a", endWord = "c", wordList = ["a", "b", "c"]
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -464,6 +505,29 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một lưới gồm các ô `'X'` và `'O'`. Mọi vùng ô `'O'` liên thông (theo bốn hướng) mà **không chạm tới mép lưới** đều bị `'X'` bao kín và phải đổi thành `'X'`. Sửa trực tiếp trên lưới.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `solve(board: string[][])`
+
+```text
+board = [["X", "X", "X", "X"],
+         ["X", "O", "O", "X"],
+         ["X", "X", "O", "X"],
+         ["X", "O", "X", "X"]]
+→ board = [["X", "X", "X", "X"],
+           ["X", "X", "X", "X"],
+           ["X", "X", "X", "X"],
+           ["X", "O", "X", "X"]]
+
+board = [["X"]]
+→ board = [["X"]]
+
+board = [["O"]]
+→ board = [["O"]]
+```
+
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
 ### Cách nghĩ
 
@@ -562,6 +626,23 @@ flowchart TD
 
 Cho một nút của một đồ thị vô hướng liên thông, hãy tạo **bản sao sâu** của toàn bộ đồ thị: các nút mới hoàn toàn, cùng giá trị và cùng danh sách hàng xóm, không dùng chung nút nào với đồ thị gốc. Trả về bản sao của nút được cho.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `cloneGraph(node: GraphNode) → GraphNode`
+
+```text
+node = [[2, 4], [1, 3], [2, 4], [1, 3]]
+→ [[2, 4], [1, 3], [2, 4], [1, 3]]
+
+node = [[]]
+→ [[]]
+
+node = []
+→ []
+```
+
+- Đồ thị được viết thành danh sách kề: phần tử thứ `i` (đếm từ 1) là các hàng xóm của nút `i`.
+
 ### Cách nghĩ
 
 - **Thử sao chép đệ quy ngây thơ:** sao nút hiện tại, rồi gọi đệ quy sao từng hàng xóm. Với cây thì ổn, nhưng đồ thị có **chu trình**: nút 1 gọi nút 2, nút 2 lại gọi nút 1... lặp vô hạn. Ngay cả khi không có chu trình, một nút tới được bằng hai đường sẽ bị sao **hai lần**, phá vỡ cấu trúc.
@@ -645,6 +726,27 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 ### Bài toán hỏi gì
 
 Một lưới gồm `'1'` (đất) và `'0'` (nước). Các ô đất kề nhau theo bốn hướng (trên, dưới, trái, phải) thuộc cùng một hòn đảo. Đếm số hòn đảo.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numIslands(grid: string[][]) → int`
+
+```text
+grid = [["1", "1", "1", "1", "0"],
+        ["1", "1", "0", "1", "0"],
+        ["1", "1", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"]]
+→ 1
+
+grid = [["1", "1", "0", "0", "0"],
+        ["1", "1", "0", "0", "0"],
+        ["0", "0", "1", "0", "0"],
+        ["0", "0", "0", "1", "1"]]
+→ 3
+
+grid = [["0"]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -742,6 +844,21 @@ flowchart TD
 
 Có `n` môn học đánh số `0..n-1` và một danh sách cặp `[a, b]` nghĩa là phải học xong `b` rồi mới được học `a`. Hỏi có cách nào học hết tất cả các môn hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `canFinish(numCourses: int, prerequisites: int[][]) → bool`
+
+```text
+numCourses = 2, prerequisites = [[1, 0]]
+→ true
+
+numCourses = 2, prerequisites = [[1, 0], [0, 1]]
+→ false
+
+numCourses = 1, prerequisites = []
+→ true
+```
+
 ### Cách nghĩ
 
 - **Mô hình hóa trước đã:** mỗi môn là một đỉnh, mỗi điều kiện `[a, b]` là một cạnh có hướng `b → a` ("b mở khóa a"). Câu hỏi "học hết được không" trở thành câu hỏi thuần đồ thị: *đồ thị có hướng này có chu trình không?* Nếu có vòng `A → B → C → A`, mỗi môn trong vòng đều chờ môn trước nó, không môn nào bắt đầu được.
@@ -833,6 +950,23 @@ Với đồ thị bên phải, ban đầu không môn nào có bậc vào 0, hà
 
 Cùng bối cảnh với [207. Course Schedule](#p0207): `n` môn học và các cặp `[a, b]` nghĩa là `b` phải học trước `a`. Lần này phải trả về **một** thứ tự học hợp lệ cho tất cả các môn, hoặc mảng rỗng nếu không tồn tại.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findOrder(numCourses: int, prerequisites: int[][]) → int[]`
+
+```text
+numCourses = 2, prerequisites = [[1, 0]]
+→ [0, 1]
+
+numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]
+→ [0, 1, 2, 3]
+
+numCourses = 1, prerequisites = []
+→ [0]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
 ### Cách nghĩ
 
 - Một thứ tự thỏa mọi ràng buộc "b trước a" chính là **thứ tự tô-pô** của đồ thị có hướng với cạnh `b → a`. Nó tồn tại khi và chỉ khi đồ thị không có chu trình.
@@ -916,6 +1050,23 @@ flowchart TD
 
 Cho một cây vô hướng `n` đỉnh. Có thể chọn bất kỳ đỉnh nào làm gốc; hãy trả về **mọi** đỉnh mà khi làm gốc thì chiều cao cây là nhỏ nhất (thứ tự tùy ý).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMinHeightTrees(n: int, edges: int[][]) → int[]`
+
+```text
+n = 4, edges = [[1, 0], [1, 2], [1, 3]]
+→ [1]
+
+n = 6, edges = [[3, 0], [3, 1], [3, 2], [3, 4], [5, 4]]
+→ [3, 4]
+
+n = 1, edges = []
+→ [0]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS từ mỗi đỉnh để đo chiều cao, O(n²). Với n đến 2·10⁴, quá chậm.
@@ -997,6 +1148,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trong một lưới số nguyên, tìm độ dài đường đi dài nhất, mỗi bước đi lên, xuống, trái hoặc phải, sao cho giá trị tăng ngặt sau mỗi bước.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestIncreasingPath(matrix: int[][]) → int`
+
+```text
+matrix = [[9, 9, 4], [6, 6, 8], [2, 1, 1]]
+→ 4
+
+matrix = [[3, 4, 5], [3, 2, 6], [2, 2, 1]]
+→ 4
+
+matrix = [[1]]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -1082,6 +1248,21 @@ flowchart TD
 
 Cho danh sách vé máy bay dạng `[đi, đến]`. Hãy dựng một hành trình xuất phát từ `"JFK"` dùng **mỗi vé đúng một lần**. Nếu có nhiều hành trình, chọn hành trình nhỏ nhất theo thứ tự từ điển khi đọc như một danh sách sân bay.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findItinerary(tickets: string[][]) → string[]`
+
+```text
+tickets = [["MUC", "LHR"], ["JFK", "MUC"], ["SFO", "SJC"], ["LHR", "SFO"]]
+→ ["JFK", "MUC", "LHR", "SFO", "SJC"]
+
+tickets = [["JFK", "SFO"], ["JFK", "ATL"], ["SFO", "ATL"], ["ATL", "JFK"], ["ATL", "SFO"]]
+→ ["JFK", "ATL", "JFK", "SFO", "ATL", "SFO"]
+
+tickets = [["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]
+→ ["JFK", "NRT", "JFK", "KUL"]
+```
+
 ### Cách nghĩ
 
 - **Mô hình hóa:** sân bay là đỉnh, mỗi vé là một cạnh có hướng. Hành trình đi qua mọi cạnh đúng một lần là **đường đi Euler**. Đề đảm bảo đường như vậy tồn tại.
@@ -1166,6 +1347,29 @@ Sắp xếp danh sách kề **giảm dần** để lấy phần tử nhỏ nhấ
 
 Ta biết một số tỉ số dạng `a / b = v` giữa các biến được đặt tên. Với mỗi truy vấn `c / d`, hãy tính giá trị nếu có thể suy ra từ các tỉ số đã biết, ngược lại trả về `-1.0` (kể cả khi biến chưa từng xuất hiện).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `calcEquation(equations: string[][], values: float[], queries: string[][]) → float[]`
+
+```text
+equations = [["a", "b"], ["b", "c"]]
+values = [2.0, 3.0]
+queries = [["a", "c"], ["b", "a"], ["a", "e"], ["a", "a"], ["x", "x"]]
+→ [6.0, 0.5, -1.0, 1.0, -1.0]
+
+equations = [["a", "b"], ["b", "c"], ["bc", "cd"]]
+values = [1.5, 2.5, 5.0]
+queries = [["a", "c"], ["c", "b"], ["bc", "cd"], ["cd", "bc"]]
+→ [3.75, 0.4, 5.0, 0.2]
+
+equations = [["a", "b"]]
+values = [0.5]
+queries = [["a", "b"], ["b", "a"], ["a", "c"], ["x", "y"]]
+→ [0.5, 2.0, -1.0, -1.0]
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
+
 ### Cách nghĩ
 
 - **Mô hình hóa thành đồ thị:** mỗi biến là một đỉnh; `a / b = v` cho cạnh `a → b` trọng số `v` và cạnh `b → a` trọng số `1/v`. Truy vấn `c / d` là **tích các trọng số trên một đường đi** từ `c` tới `d`. Không có đường đi thì trả về -1.
@@ -1249,6 +1453,25 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một lưới độ cao của địa hình. Sau khi mưa, nước đọng lại trong các vùng trũng; tính tổng thể tích nước bị giữ lại.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `trapRainWater(heightMap: int[][]) → int`
+
+```text
+heightMap = [[1, 4, 3, 1, 3, 2], [3, 2, 1, 3, 2, 4], [2, 3, 3, 2, 3, 1]]
+→ 4
+
+heightMap = [[3, 3, 3, 3, 3],
+             [3, 2, 2, 2, 3],
+             [3, 2, 1, 2, 3],
+             [3, 2, 2, 2, 3],
+             [3, 3, 3, 3, 3]]
+→ 10
+
+heightMap = [[5]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -1336,6 +1559,27 @@ flowchart LR
 
 Cho lưới độ cao. Nước chảy từ một ô sang ô kề có độ cao bằng hoặc thấp hơn. Thái Bình Dương chạm cạnh trên và cạnh trái, Đại Tây Dương chạm cạnh dưới và cạnh phải. Liệt kê mọi ô mà nước từ đó chảy được ra **cả hai** đại dương.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pacificAtlantic(heights: int[][]) → int[][]`
+
+```text
+heights = [[1, 2, 2, 3, 5],
+           [3, 2, 3, 4, 4],
+           [2, 4, 5, 3, 1],
+           [6, 7, 1, 4, 5],
+           [5, 1, 1, 2, 4]]
+→ [[0, 4], [1, 3], [1, 4], [2, 2], [3, 0], [3, 1], [4, 0]]
+
+heights = [[1]]
+→ [[0, 0]]
+
+heights = [[1, 2, 3]]
+→ [[0, 0], [0, 1], [0, 2]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi ô chạy một DFS xuống dốc, xem có chạm được cạnh của từng đại dương không. Mỗi lần tìm kiếm O(mn), tổng O((mn)²), và lặp lại rất nhiều công việc.
@@ -1417,6 +1661,23 @@ Ví dụ: ô ở giữa một "lòng chảo" (thấp hơn mọi hàng xóm) khô
 ### Bài toán hỏi gì
 
 Một gen là chuỗi 8 ký tự gồm A, C, G, T. Mỗi lần đột biến đổi đúng một ký tự, và mọi gen trung gian cũng như gen đích phải nằm trong một "ngân hàng" cho trước. Tìm số lần đột biến ít nhất để đi từ gen đầu tới gen đích, hoặc −1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMutation(startGene: string, endGene: string, bank: string[]) → int`
+
+```text
+startGene = "AACCGGTT", endGene = "AACCGGTA", bank = ["AACCGGTA"]
+→ 1
+
+startGene = "AACCGGTT"
+endGene = "AAACGGTA"
+bank = ["AACCGGTA", "AACCGCTA", "AAACGGTA"]
+→ 2
+
+startGene = "AACCGGTT", endGene = "AACCGGTA", bank = []
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -1501,6 +1762,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một lưới gồm ô nước (0) và ô đất (1), trong đó đất tạo thành đúng một hòn đảo liền nhau theo cạnh. Tính độ dài đường viền của hòn đảo.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `islandPerimeter(grid: int[][]) → int`
+
+```text
+grid = [[0, 1, 0, 0], [1, 1, 1, 0], [0, 1, 0, 0], [1, 1, 0, 0]]
+→ 16
+
+grid = [[1]]
+→ 4
+
+grid = [[1, 0]]
+→ 4
+```
 
 ### Cách nghĩ
 
@@ -1587,6 +1863,21 @@ Kiểm tra bằng mắt: hình chữ nhật 1 × 4 có chu vi `2 × (1 + 4) = 10
 ### Bài toán hỏi gì
 
 Có một hàng bi màu (tối đa 16 viên) và một nắm bi trên tay (tối đa 5 viên). Mỗi lượt chèn một viên từ tay vào bất kỳ vị trí nào của hàng; nhóm từ 3 viên cùng màu liền nhau trở lên sẽ biến mất, và việc biến mất có thể gây phản ứng dây chuyền. Tìm số lượt chèn ít nhất để xóa sạch hàng, hoặc -1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMinStep(board: string, hand: string) → int`
+
+```text
+board = "WRRBBW", hand = "RB"
+→ -1
+
+board = "WWRRBBWW", hand = "WRBRW"
+→ 2
+
+board = "G", hand = "GGGGG"
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -1677,6 +1968,21 @@ flowchart TD
 
 Cho một lưới gồm các ô 0 và 1 (có ít nhất một ô 0). Trả về lưới cùng kích thước, trong đó mỗi ô ghi số bước đi lên/xuống/trái/phải ít nhất để đến ô 0 gần nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `updateMatrix(mat: int[][]) → int[][]`
+
+```text
+mat = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+→ [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+
+mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]
+→ [[0, 0, 0], [0, 1, 0], [1, 2, 1]]
+
+mat = [[0]]
+→ [[0]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi ô 1 chạy một BFS riêng để tìm ô 0 gần nhất. Mỗi BFS có thể duyệt cả lưới, tổng cộng O((m·n)²), quá chậm với lưới 10^4 ô.
@@ -1760,6 +2066,21 @@ flowchart TD
 
 Có `n` thành phố, cho bằng một ma trận kề đối xứng (ô `[i][j] = 1` nghĩa là hai thành phố nối trực tiếp). Các thành phố nối với nhau trực tiếp hoặc qua thành phố khác tạo thành một tỉnh. Đếm số tỉnh, tức số **thành phần liên thông** của đồ thị.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findCircleNum(isConnected: int[][]) → int`
+
+```text
+isConnected = [[1, 1, 0], [1, 1, 0], [0, 0, 1]]
+→ 2
+
+isConnected = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+→ 3
+
+isConnected = [[1]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - Bài này không cần "mẹo": chỉ cần **nhận ra** nó là bài đếm thành phần liên thông, được ngụy trang bằng ngôn ngữ thành phố và tỉnh. Nhận dạng đúng mô hình là kỹ năng chính.
@@ -1840,6 +2161,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một khu rừng dạng lưới: ô `0` không đi được, ô `1` là đất trống, ô lớn hơn 1 là cây với chiều cao tương ứng. Xuất phát ở góc trên trái, đi theo 4 hướng, phải chặt các cây theo thứ tự chiều cao **tăng dần**. Hỏi tổng số bước đi ít nhất, hoặc `-1` nếu có cây không tới được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `cutOffTree(forest: int[][]) → int`
+
+```text
+forest = [[1, 2, 3], [0, 0, 4], [7, 6, 5]]
+→ 6
+
+forest = [[1, 2, 3], [0, 0, 0], [7, 6, 5]]
+→ -1
+
+forest = [[2, 3, 4], [0, 0, 5], [8, 7, 6]]
+→ 6
+```
 
 ### Cách nghĩ
 
@@ -1931,6 +2267,21 @@ flowchart TD
 
 Một cây có `n` đỉnh đánh số `1..n` bị thêm vào **một** cạnh thừa, nên đồ thị vô hướng (cho dưới dạng danh sách cạnh) có đúng một chu trình. Tìm một cạnh mà khi bỏ đi đồ thị trở lại thành cây; nếu có nhiều đáp án, chọn cạnh xuất hiện **sau cùng** trong danh sách.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findRedundantConnection(edges: int[][]) → int[]`
+
+```text
+edges = [[1, 2], [1, 3], [2, 3]]
+→ [2, 3]
+
+edges = [[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]
+→ [1, 4]
+
+edges = [[1, 2], [2, 3], [3, 1]]
+→ [3, 1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử bỏ từng cạnh từ cuối danh sách lên, mỗi lần kiểm tra phần còn lại có liên thông và không chu trình (DFS O(n)). Tổng O(n²).
@@ -2011,6 +2362,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một cây có gốc (mỗi nút trừ gốc có đúng một cha, mọi cạnh hướng từ cha xuống con) bị thêm vào **một cạnh có hướng** thừa. Hãy tìm một cạnh mà khi bỏ đi, đồ thị trở lại thành cây có gốc; nếu có nhiều cạnh như vậy thì chọn cạnh xuất hiện **sau cùng** trong danh sách.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findRedundantDirectedConnection(edges: int[][]) → int[]`
+
+```text
+edges = [[1, 2], [1, 3], [2, 3]]
+→ [2, 3]
+
+edges = [[1, 2], [2, 3], [3, 4], [4, 1], [1, 5]]
+→ [4, 1]
+
+edges = [[2, 1], [3, 1], [4, 2], [1, 4]]
+→ [2, 1]
+```
 
 ### Cách nghĩ
 
@@ -2105,6 +2471,23 @@ Bỏ `[2,1]` thì còn `3 → 1 → 4 → 2`, một cây có gốc 3. Nếu bỏ
 
 Mỗi nhân viên có mã số, một điểm "tầm quan trọng" và danh sách mã số của các cấp dưới trực tiếp. Cho một mã số, hãy tính tổng điểm của nhân viên đó cộng với mọi người nằm dưới họ trong chuỗi báo cáo, ở bất kỳ độ sâu nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getImportance(employees: Employee[], id: int) → int`
+
+```text
+employees = [[1, 5, [2, 3]], [2, 3, []], [3, 3, []]], id = 1
+→ 11
+
+employees = [[1, 2, [5]], [5, -3, []]], id = 5
+→ -3
+
+employees = [[7, 42, []]], id = 7
+→ 42
+```
+
+- Mỗi nhân viên được viết là `[id, importance, subordinates]`.
+
 ### Cách nghĩ
 
 - **Nhận diện cấu trúc:** mỗi người có tối đa một quản lý trực tiếp, nên quan hệ báo cáo tạo thành một **cây** (hay một rừng). Câu hỏi "tổng của người này và mọi cấp dưới" chính là **tổng trên cây con** gốc tại mã số đã cho.
@@ -2187,6 +2570,21 @@ Nếu hỏi mã số 2 thì chỉ duyệt cây con {2, 4}, ra 4. Điểm có th�
 ### Bài toán hỏi gì
 
 Cho một lưới gồm 0 (nước) và 1 (đất). Một hòn đảo là nhóm ô đất nối với nhau theo bốn hướng trên, dưới, trái, phải. Trả về diện tích (số ô) của hòn đảo lớn nhất, hoặc 0 nếu không có đất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxAreaOfIsland(grid: int[][]) → int`
+
+```text
+grid = [[0, 0, 0, 0, 0, 0, 0, 0]]
+→ 0
+
+grid = [[1]]
+→ 1
+
+grid = [[1, 1], [1, 1]]
+→ 4
+```
 
 ### Cách nghĩ
 
@@ -2276,6 +2674,23 @@ flowchart TD
 
 Mỗi tài khoản gồm một tên và một số email. Hai tài khoản thuộc cùng một người nếu chúng có chung ít nhất một email, trực tiếp hoặc qua một chuỗi tài khoản trung gian. Hãy gộp lại và trả về, cho mỗi người, tên kèm toàn bộ email đã sắp xếp.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `accountsMerge(accounts: string[][]) → string[][]`
+
+```text
+accounts = [["Alex", "a@x.com"]]
+→ [["Alex", "a@x.com"]]
+
+accounts = [["Alex", "c@x.com", "b@x.com"], ["Alex", "b@x.com", "a@x.com"]]
+→ [["Alex", "a@x.com", "b@x.com", "c@x.com"]]
+
+accounts = [["Sam", "s1@q.io", "s2@q.io"], ["Sam", "s4@q.io"], ["Sam", "s3@q.io", "s2@q.io"], ["Sam", "s5@q.io", "s3@q.io"]]
+→ [["Sam", "s1@q.io", "s2@q.io", "s3@q.io", "s5@q.io"], ["Sam", "s4@q.io"]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** so từng cặp tài khoản, gộp khi có email chung, rồi lặp lại cho tới khi không gộp thêm được. Mỗi vòng tốn O(n²) phép so sánh tập hợp và có thể phải lặp nhiều vòng vì quan hệ **bắc cầu** (A chung với B, B chung với C thì A, B, C là một người).
@@ -2361,6 +2776,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có `n` nút mạng nối bằng các cạnh **có hướng**, mỗi cạnh có thời gian truyền không âm. Một tín hiệu phát ra từ nút `k`. Hỏi sau bao lâu mọi nút đều nhận được tín hiệu, hoặc -1 nếu có nút không bao giờ nhận được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `networkDelayTime(times: int[][], n: int, k: int) → int`
+
+```text
+times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2
+→ 2
+
+times = [[1, 2, 1]], n = 2, k = 1
+→ 1
+
+times = [[1, 2, 1]], n = 2, k = 2
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -2451,6 +2881,26 @@ flowchart TD
 
 Trên lưới, một số ô bị nhiễm virus. Mỗi đêm virus lan sang bốn ô kề chưa nhiễm. Mỗi ngày bạn được xây tường quanh **một** vùng nhiễm liên thông: vùng đang đe dọa nhiều ô lành nhất. Tường đặt trên các cạnh giữa vùng đó và ô lành. Mô phỏng tới khi virus không lan được nữa và trả về tổng số đoạn tường đã xây.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `containVirus(isInfected: int[][]) → int`
+
+```text
+isInfected = [[0, 1, 0, 0, 0, 0, 0, 1],
+              [0, 1, 0, 0, 0, 0, 0, 1],
+              [0, 0, 0, 0, 0, 0, 0, 1],
+              [0, 0, 0, 0, 0, 0, 0, 0]]
+→ 10
+
+isInfected = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+→ 4
+
+isInfected = [[1, 1, 1, 0, 0, 0, 0, 0, 0],
+              [1, 0, 1, 0, 1, 1, 1, 1, 1],
+              [1, 1, 1, 0, 0, 0, 0, 0, 0]]
+→ 13
+```
+
 ### Cách nghĩ
 
 - Đề bài đã **chỉ định chiến lược** (luôn chặn vùng nguy hiểm nhất), nên không có gì để tối ưu: việc của ta là **mô phỏng chính xác**. Độ khó nằm ở việc tách đúng các khái niệm và cập nhật trạng thái cẩn thận.
@@ -2536,6 +2986,22 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một ổ khóa có 4 bánh xe, mỗi bánh từ 0 đến 9 và quay vòng (9 lên thành 0, 0 xuống thành 9), ban đầu ở `0000`. Mỗi lần xoay một bánh đi một nấc. Một số tổ hợp bị cấm (khóa sẽ kẹt). Tìm số lần xoay ít nhất để tới tổ hợp đích, hoặc -1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `openLock(deadends: string[], target: string) → int`
+
+```text
+deadends = ["0201", "0101", "0102", "1212", "2002"], target = "0202"
+→ 6
+
+deadends = ["8888"], target = "0009"
+→ 1
+
+deadends = ["8887", "8889", "8878", "8898", "8788", "8988", "7888", "9888"]
+target = "8888"
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -2628,6 +3094,23 @@ Ví dụ đích `0009` với tổ hợp cấm `8888`: `0009` là hàng xóm tr�
 
 Một két sắt mở ngay khi `n` chữ số gõ gần nhất (mỗi chữ số trong `0 … k-1`) trùng với mật mã. Tìm một chuỗi **ngắn nhất** mà gõ hết chuỗi đó chắc chắn mở được két, tức là chuỗi chứa mọi mã `n` chữ số làm một đoạn con liên tiếp.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `crackSafe(n: int, k: int) → string`
+
+```text
+n = 1, k = 2
+→ "01"
+
+n = 2, k = 2
+→ "00110"
+
+n = 1, k = 1
+→ "0"
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
 ### Cách nghĩ
 
 - **Cận dưới:** có `k^n` mã khác nhau, còn một chuỗi dài `L` chỉ có `L - n + 1` "cửa sổ" độ dài `n`. Vậy `L ≥ k^n + n - 1`, và đạt được cận này khi và chỉ khi **mọi cửa sổ là một mã khác nhau**. Chuỗi như vậy gọi là **dãy de Bruijn**.
@@ -2715,6 +3198,21 @@ Bộ kiểm thử của repo không so với một chuỗi cố định (có r�
 ### Bài toán hỏi gì
 
 Một bảng 2 x 3 chứa các ô số 1 đến 5 và một ô trống (số 0). Mỗi bước được trượt một ô kề cạnh vào chỗ trống. Hỏi cần ít nhất bao nhiêu bước để bảng về đúng thứ tự `[[1,2,3],[4,5,0]]`, hoặc trả về -1 nếu không bao giờ đạt được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `slidingPuzzle(board: int[][]) → int`
+
+```text
+board = [[1, 2, 3], [4, 0, 5]]
+→ 1
+
+board = [[1, 2, 3], [5, 4, 0]]
+→ -1
+
+board = [[4, 1, 2], [5, 0, 3]]
+→ 5
+```
 
 ### Cách nghĩ
 
@@ -2807,6 +3305,25 @@ Mỗi trạng thái chỉ được đưa vào hàng đợi **một lần** (lầ
 
 Một lưới n x n chứa các độ cao khác nhau từ 0 đến n²-1. Tại thời điểm t, mực nước là t và ta được đi tức thời giữa các ô kề nhau nếu cả hai ô đều có độ cao không quá t. Tìm thời điểm sớm nhất có thể đi từ góc trên trái tới góc dưới phải.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `swimInWater(grid: int[][]) → int`
+
+```text
+grid = [[0, 2], [1, 3]]
+→ 3
+
+grid = [[0, 1, 2, 3, 4],
+        [24, 23, 22, 21, 5],
+        [12, 13, 14, 15, 16],
+        [11, 17, 18, 19, 20],
+        [10, 9, 8, 7, 6]]
+→ 16
+
+grid = [[0]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Diễn đạt lại:** đi được tại thời điểm t nghĩa là có một đường đi mà **ô cao nhất trên đường ≤ t**. Vậy đáp án là: trong mọi đường đi, chọn đường có **giá trị lớn nhất nhỏ nhất**. Đây là bài **minimax path**, không phải tổng trọng số như đường đi ngắn nhất thông thường.
@@ -2890,6 +3407,21 @@ So sánh ba hướng: tìm kiếm nhị phân hỏi "t này đủ chưa?" nhiề
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng dưới dạng danh sách kề (có thể không liên thông). Hỏi có thể chia các đỉnh thành hai nhóm sao cho mọi cạnh đều nối hai đỉnh thuộc hai nhóm khác nhau không (đồ thị hai phía).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isBipartite(graph: int[][]) → bool`
+
+```text
+graph = [[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]]
+→ false
+
+graph = [[1, 3], [0, 2], [1, 3], [0, 2]]
+→ true
+
+graph = [[]]
+→ true
+```
 
 ### Cách nghĩ
 
@@ -2982,6 +3514,33 @@ flowchart TD
 
 Có `n` thành phố và các chuyến bay một chiều kèm giá vé. Tìm tổng giá rẻ nhất để đi từ `src` tới `dst` mà dừng chân trung gian không quá `k` lần; nếu không có cách nào thì trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findCheapestPrice(n: int, flights: int[][], src: int, dst: int, k: int) → int`
+
+```text
+n = 4
+flights = [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]]
+src = 0
+dst = 3
+k = 1
+→ 700
+
+n = 3
+flights = [[0, 1, 100], [1, 2, 100], [0, 2, 500]]
+src = 0
+dst = 2
+k = 1
+→ 200
+
+n = 3
+flights = [[0, 1, 100], [1, 2, 100], [0, 2, 500]]
+src = 0
+dst = 2
+k = 0
+→ 500
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt mọi lộ trình bằng DFS với độ sâu tối đa `k + 1` chuyến. Số lộ trình bùng nổ theo hàm mũ.
@@ -3059,6 +3618,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một đồ thị có hướng không chu trình (DAG) với các đỉnh `0 .. n-1`, dưới dạng danh sách kề. Liệt kê mọi đường đi từ đỉnh 0 tới đỉnh `n - 1` (thứ tự các đường không quan trọng).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `allPathsSourceTarget(graph: int[][]) → int[][]`
+
+```text
+graph = [[1, 2], [3], [3], []]
+→ [[0, 1, 3], [0, 2, 3]]
+
+graph = [[4, 3, 1], [3, 2, 4], [3], [4], []]
+→ [[0, 4], [0, 3, 4], [0, 1, 3, 4], [0, 1, 2, 3, 4], [0, 1, 4]]
+
+graph = [[1], []]
+→ [[0, 1]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -3142,6 +3718,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một đồ thị có hướng. Một đỉnh gọi là **an toàn** nếu mọi đường đi xuất phát từ nó đều dừng lại ở một đỉnh không có cạnh ra. Liệt kê các đỉnh an toàn theo thứ tự tăng dần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `eventualSafeNodes(graph: int[][]) → int[]`
+
+```text
+graph = [[1, 2], [2, 3], [5], [0], [5], [], []]
+→ [2, 4, 5, 6]
+
+graph = [[1, 2, 3, 4], [1, 2], [3, 4], [0, 4], []]
+→ [4]
+
+graph = [[]]
+→ [0]
+```
 
 ### Cách nghĩ
 
@@ -3227,6 +3818,21 @@ flowchart TD
 
 Một lưới gồm các viên gạch; viên gạch chỉ đứng vững nếu nối được (qua các ô kề cạnh) tới hàng trên cùng. Lần lượt đập vỡ một số ô; sau mỗi lần đập, mọi viên mất kết nối với hàng trên cùng sẽ rơi mất. Cho biết mỗi lần đập làm rơi bao nhiêu viên.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `hitBricks(grid: int[][], hits: int[][]) → int[]`
+
+```text
+grid = [[1, 0, 0, 0], [1, 1, 1, 0]], hits = [[1, 0]]
+→ [2]
+
+grid = [[1, 0, 0, 0], [1, 1, 0, 0]], hits = [[1, 1], [1, 0]]
+→ [0, 0]
+
+grid = [[1]], hits = [[0, 0]]
+→ [0]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sau mỗi lần đập, chạy BFS/DFS từ hàng trên cùng để tìm các viên còn đứng, rồi xóa phần còn lại. Mỗi lần O(R·C), với tới 4·10⁴ lần đập thì quá chậm.
@@ -3309,6 +3915,23 @@ flowchart LR
 
 Mỗi tuyến xe buýt chạy vòng mãi qua một danh sách bến cố định. Đứng ở một bến xuất phát và chỉ đi bằng xe buýt, tìm số **chuyến xe ít nhất** phải lên để tới bến đích, hoặc -1 nếu không thể.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numBusesToDestination(routes: int[][], source: int, target: int) → int`
+
+```text
+routes = [[1, 2, 7], [3, 6, 7]], source = 1, target = 6
+→ 2
+
+routes = [[7, 12], [4, 5, 15], [6], [15, 19], [9, 12, 13]]
+source = 15
+target = 12
+→ -1
+
+routes = [[1, 2, 3]], source = 2, target = 2
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Đọc kỹ chi phí:** ta đếm số lần **lên xe**, không đếm số bến. Đi dọc một tuyến bao xa cũng miễn phí; chỉ việc đổi sang tuyến khác mới tốn 1. Mọi bước đều có cùng giá 1, nên đây là bài **đường đi ngắn nhất không trọng số**, công cụ chuẩn là **BFS theo tầng**.
@@ -3389,6 +4012,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trên lưới n × n gồm đất (1) và nước (0), được phép biến **tối đa một** ô nước thành đất. Tìm diện tích lớn nhất của một hòn đảo (các ô đất nối nhau theo 4 hướng) có thể có sau đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestIsland(grid: int[][]) → int`
+
+```text
+grid = [[1, 0], [0, 1]]
+→ 3
+
+grid = [[1, 1], [1, 0]]
+→ 4
+
+grid = [[1, 1], [1, 1]]
+→ 4
+```
 
 ### Cách nghĩ
 
@@ -3471,6 +4109,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một cây vô hướng `n` đỉnh đánh số `0..n-1`. Với **mỗi** đỉnh, tính tổng khoảng cách (số cạnh) từ nó tới tất cả các đỉnh còn lại.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumOfDistancesInTree(n: int, edges: int[][]) → int[]`
+
+```text
+n = 6, edges = [[0, 1], [0, 2], [2, 3], [2, 4], [2, 5]]
+→ [8, 12, 6, 10, 10, 10]
+
+n = 1, edges = []
+→ [0]
+
+n = 2, edges = [[1, 0]]
+→ [1, 1]
+```
 
 ### Cách nghĩ
 
@@ -3563,6 +4216,21 @@ Ví dụ khi sang đỉnh 2: bốn đỉnh `{2, 3, 4, 5}` gần hơn 1, hai đ�
 
 Cho một danh sách từ, tất cả là **hoán vị chữ cái** (anagram) của nhau. Hai từ gọi là "tương tự" nếu chúng bằng nhau hoặc đổi chỗ đúng hai chữ cái của từ này thì được từ kia. Các từ nối với nhau qua một chuỗi cặp tương tự thuộc cùng một nhóm. Đếm số nhóm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numSimilarGroups(strs: string[]) → int`
+
+```text
+strs = ["tars", "rats", "arts", "star"]
+→ 2
+
+strs = ["omv", "ovm"]
+→ 1
+
+strs = ["abc"]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Nhận dạng mô hình:** "nối qua một chuỗi quan hệ" là dấu hiệu của **thành phần liên thông**. Mỗi từ là một đỉnh, mỗi cặp tương tự là một cạnh, và đáp án là số thành phần liên thông.
@@ -3643,6 +4311,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có `n` phòng đánh số `0 .. n-1`, chỉ phòng 0 mở sẵn. Trong mỗi phòng có một số chìa khóa mở các phòng khác. Hỏi bắt đầu từ phòng 0, ta có vào được tất cả các phòng hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `canVisitAllRooms(rooms: int[][]) → bool`
+
+```text
+rooms = [[1], [2], [3], []]
+→ true
+
+rooms = [[1, 3], [3, 0, 1], [2], [0]]
+→ false
+
+rooms = [[]]
+→ true
+```
 
 ### Cách nghĩ
 
@@ -3727,6 +4410,25 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một từ bí mật nằm trong danh sách các từ khác nhau, cùng độ dài. Ta chỉ được hỏi qua đối tượng `Master`: `master.guess(word)` cho biết `word` trùng với từ bí mật ở bao nhiêu **vị trí** (hoặc `-1` nếu từ không có trong danh sách). Hãy đoán trúng từ bí mật mà không vượt quá số lần hỏi cho phép. Hàm không trả về gì; trình chấm chỉ xem ta có đoán trúng kịp hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findSecretWord(words: string[], master: Master)`
+
+```text
+words = ["acckzz", "ccbazz", "eiowzz", "abcczz"]
+secret = "acckzz"
+allowedGuesses = 10
+→ "You guessed the secret word correctly."
+
+words = ["hamada", "khaled"], secret = "hamada", allowedGuesses = 10
+→ "You guessed the secret word correctly."
+
+words = ["abcdef"], secret = "abcdef", allowedGuesses = 10
+→ "You guessed the secret word correctly."
+```
+
+- `secret` là từ ẩn: hàm nhận `words` và đối tượng `master`; `master.guess(word)` trả về số vị trí khớp với từ ẩn, hoặc `-1` nếu từ không có trong `words`. Được đoán tối đa `allowedGuesses` lần.
 
 ### Cách nghĩ
 
@@ -3816,6 +4518,21 @@ Thăm dò `acckzz` chia ba ứng viên còn lại thành ba nhóm một phần t
 
 Cho một đồ thị vô hướng liên thông có tối đa 12 đỉnh. Tìm độ dài (số cạnh) của đường đi ngắn nhất ghé qua **mọi** đỉnh ít nhất một lần. Được bắt đầu và kết thúc ở bất kỳ đâu, được đi lại đỉnh và cạnh cũ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestPathLength(graph: int[][]) → int`
+
+```text
+graph = [[1, 2, 3], [0], [0], [0]]
+→ 4
+
+graph = [[1], [0, 2, 4], [1, 3, 4], [2], [1, 2]]
+→ 4
+
+graph = [[]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Thử BFS thông thường:** BFS trên đỉnh tìm đường ngắn nhất giữa hai đỉnh, nhưng ở đây ta **được phép và thường phải** quay lại đỉnh cũ (ví dụ đồ thị hình sao: đi từ lá này sang lá khác phải qua tâm nhiều lần). Nếu đánh dấu `visited` theo đỉnh, BFS sẽ cấm những bước cần thiết.
@@ -3903,6 +4620,22 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có `n` người, mỗi người một độ "ồn ào" khác nhau, và một danh sách sự thật dạng "người `a` giàu hơn người `b`" (không mâu thuẫn). Với mỗi người `x`, tìm người **ít ồn ào nhất** trong số những người chắc chắn giàu ít nhất bằng `x` (kể cả `x`).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `loudAndRich(richer: int[][], quiet: int[]) → int[]`
+
+```text
+richer = [[1, 0], [2, 1], [3, 1], [3, 7], [4, 3], [5, 3], [6, 3]]
+quiet = [3, 2, 5, 4, 6, 1, 7, 0]
+→ [5, 5, 2, 5, 4, 5, 6, 7]
+
+richer = [], quiet = [0]
+→ [0]
+
+richer = [], quiet = [2, 0, 1]
+→ [0, 1, 2]
+```
 
 ### Cách nghĩ
 
@@ -3993,6 +4726,21 @@ flowchart TD
 
 Cho hai chuỗi là hoán vị chữ cái của nhau (chỉ gồm `a` tới `f`, dài tối đa 20). Tìm số lần **đổi chỗ hai ký tự** ít nhất trong chuỗi thứ nhất để biến nó thành chuỗi thứ hai.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kSimilarity(s1: string, s2: string) → int`
+
+```text
+s1 = "ab", s2 = "ba"
+→ 1
+
+s1 = "abc", s2 = "bca"
+→ 2
+
+s1 = "a", s2 = "a"
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Nếu mọi ký tự khác nhau:** đây là bài hoán vị, đáp án là `n - số chu trình`. Nhưng ở đây ký tự **lặp lại**, nên không xác định được duy nhất "ký tự này phải đi đâu"; cách ghép khác nhau tạo ra số chu trình khác nhau. Không có công thức đơn giản.
@@ -4076,6 +4824,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trên một lưới có tường, một ô xuất phát, tối đa sáu chìa khóa (chữ thường) và các ổ khóa tương ứng (chữ hoa), tìm số bước di chuyển ít nhất để nhặt đủ mọi chìa khóa. Chỉ đi vào ô ổ khóa khi đã có chìa của nó. Không làm được thì trả về `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestPathAllKeys(grid: string[]) → int`
+
+```text
+grid = ["@.a..", "###.#", "b.A.B"]
+→ 8
+
+grid = ["@..aA", "..B#.", "....b"]
+→ 6
+
+grid = ["@Aa"]
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -4164,6 +4927,25 @@ Nếu đánh dấu theo ô, bước thứ hai vào `(0,2)` sẽ bị chặn và 
 
 Cho một đồ thị vô hướng; mỗi cạnh được "chia nhỏ" bằng cách chèn thêm một số nút mới vào giữa, biến cạnh thành một chuỗi. Xuất phát từ nút 0 và được đi tối đa `maxMoves` bước, hỏi có bao nhiêu nút (cả nút gốc lẫn nút mới) có thể tới được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reachableNodes(edges: int[][], maxMoves: int, n: int) → int`
+
+```text
+edges = [[0, 1, 10], [0, 2, 1], [1, 2, 2]], maxMoves = 6, n = 3
+→ 13
+
+edges = [[0, 1, 4], [1, 2, 6], [0, 2, 8], [1, 3, 1]]
+maxMoves = 10
+n = 4
+→ 23
+
+edges = [[1, 2, 4], [1, 4, 5], [1, 3, 1], [2, 3, 4], [3, 4, 5]]
+maxMoves = 17
+n = 5
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng thật đồ thị đã chia nhỏ rồi BFS từ nút 0. Mỗi cạnh có thể chèn tới 10^4 nút, với 10^4 cạnh là tới 10^8 nút: quá tốn bộ nhớ và thời gian.
@@ -4249,6 +5031,21 @@ Ví dụ: cạnh `(0, 1, 10)`, `(0, 2, 1)`, `(1, 2, 2)`, `maxMoves = 6`. Dijkstr
 
 Có `n` người, một số cặp người không ưa nhau nên không được ở chung nhóm. Hỏi có thể chia tất cả thành **hai nhóm** sao cho không cặp nào như vậy chung một nhóm hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `possibleBipartition(n: int, dislikes: int[][]) → bool`
+
+```text
+n = 4, dislikes = [[1, 2], [1, 3], [2, 4]]
+→ true
+
+n = 3, dislikes = [[1, 2], [1, 3], [2, 3]]
+→ false
+
+n = 1, dislikes = []
+→ true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chia hai nhóm, `2^n` khả năng. Vô vọng với `n` tới 2000.
@@ -4329,6 +5126,26 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Bàn cờ `n × n` được đánh số từ 1 tới `n²`, bắt đầu ở góc dưới bên trái và đổi chiều sau mỗi hàng (kiểu "zíc zắc"). Một số ô có rắn hoặc thang đưa ta tới ô khác. Mỗi lượt gieo xúc xắc đi 1 tới 6 bước; nếu dừng ở ô có rắn/thang thì bắt buộc đi theo, nhưng chỉ đi **một lần** (không nối tiếp sang rắn/thang ở ô đích). Tìm số lượt ít nhất để từ ô 1 tới ô `n²`, hoặc −1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `snakesAndLadders(board: int[][]) → int`
+
+```text
+board = [[-1, -1, -1, -1, -1, -1],
+         [-1, -1, -1, -1, -1, -1],
+         [-1, -1, -1, -1, -1, -1],
+         [-1, 35, -1, -1, 13, -1],
+         [-1, -1, -1, -1, -1, -1],
+         [-1, 15, -1, -1, -1, -1]]
+→ 4
+
+board = [[-1, -1], [-1, 3]]
+→ 1
+
+board = [[-1, -1], [-1, -1]]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -4417,6 +5234,21 @@ Với bàn cờ trống `n = 3`: từ ô 1 gieo 6 tới ô 7, rồi gieo 2 tới
 
 Một mạng máy được cho bằng ma trận kề, một số máy nhiễm mã độc từ đầu; mã độc lan sang mọi máy nối với máy nhiễm. Được phép gỡ **một** máy khỏi danh sách nhiễm ban đầu (máy đó vẫn ở trong mạng và có thể bị lây lại). Chọn máy để số máy nhiễm cuối cùng ít nhất; nếu hòa thì chọn chỉ số nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMalwareSpread(graph: int[][], initial: int[]) → int`
+
+```text
+graph = [[1, 1, 0], [1, 1, 0], [0, 0, 1]], initial = [0, 1]
+→ 0
+
+graph = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], initial = [0, 2]
+→ 0
+
+graph = [[1, 1, 1], [1, 1, 1], [1, 1, 1]], initial = [1, 2]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi máy trong danh sách, gỡ nó rồi mô phỏng lây lan bằng BFS/DFS, đếm số máy nhiễm. Chi phí O(|initial| · n²), với n = 300 vẫn chạy được nhưng không cho thấy bản chất.
@@ -4502,7 +5334,23 @@ flowchart TD
 
 ### Bài toán hỏi gì
 
-Cùng mạng máy và luật lây lan như bài 924, nhưng lần này máy được chọn bị **xóa hẳn** khỏi mạng cùng mọi kết nối của nó. Chọn máy trong danh sách nhiễm ban đầu để sau khi xóa, số máy nhiễm cuối cùng ít nhất; hòa thì chọn chỉ số nhỏ nhất.
+Một mạng máy được cho bằng ma trận kề (`graph[i][j] = 1` nghĩa là máy `i` nối trực tiếp với máy `j`), một số máy trong danh sách `initial` nhiễm mã độc từ đầu; mã độc lan sang mọi máy nối với máy nhiễm cho tới khi không lan được nữa. Ta được chọn đúng một máy trong `initial` và **xóa hẳn** nó khỏi mạng cùng mọi kết nối của nó (ở bài [924. Minimize Malware Spread](#p0924) thì máy vẫn ở lại mạng). Chọn máy để số máy nhiễm cuối cùng ít nhất; hòa thì chọn chỉ số nhỏ nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMalwareSpread(graph: int[][], initial: int[]) → int`
+
+```text
+graph = [[1, 1, 0], [1, 1, 0], [0, 0, 1]], initial = [0, 1]
+→ 0
+
+graph = [[1, 1, 0], [1, 1, 1], [0, 1, 1]], initial = [0, 1]
+→ 1
+
+graph = [[1, 1, 0, 0], [1, 1, 1, 0], [0, 1, 1, 1], [0, 0, 1, 1]]
+initial = [0, 1]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -4590,6 +5438,25 @@ flowchart TD
 
 Một lưới vuông 0/1 có đúng hai hòn đảo (các ô đất 1 nối nhau theo bốn hướng). Hỏi phải lấp ít nhất bao nhiêu ô nước để hai đảo dính vào nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestBridge(grid: int[][]) → int`
+
+```text
+grid = [[0, 1], [1, 0]]
+→ 1
+
+grid = [[0, 1, 0], [0, 0, 0], [0, 0, 1]]
+→ 2
+
+grid = [[1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1],
+        [1, 0, 1, 0, 1],
+        [1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ô của đảo A, chạy BFS tới đảo B rồi lấy nhỏ nhất. Mỗi BFS tốn O(n²), lặp lại cho O(n²) ô đất là O(n⁴).
@@ -4670,6 +5537,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có các viên đá nằm ở những điểm nguyên khác nhau trên lưới. Một viên đá được phép bỏ đi nếu vẫn còn một viên khác cùng hàng hoặc cùng cột với nó. Hỏi bỏ được nhiều nhất bao nhiêu viên.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `removeStones(stones: int[][]) → int`
+
+```text
+stones = [[0, 0], [0, 1], [1, 0], [1, 2], [2, 1], [2, 2]]
+→ 5
+
+stones = [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]]
+→ 3
+
+stones = [[0, 0]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -4757,6 +5639,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Coi mỗi số trong mảng (các số khác nhau) là một đỉnh; hai số được nối nếu chúng có ước chung lớn hơn 1. Tìm số đỉnh của thành phần liên thông lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestComponentSize(nums: int[]) → int`
+
+```text
+nums = [4, 6, 15, 35]
+→ 4
+
+nums = [20, 50, 9, 63]
+→ 2
+
+nums = [2, 3, 6, 7, 4, 12, 21, 39]
+→ 8
+```
 
 ### Cách nghĩ
 
@@ -4849,6 +5746,21 @@ flowchart TD
 
 Một lưới vuông `n x n`, mỗi ô chứa `/`, `\` hoặc khoảng trắng; mỗi dấu gạch là một bức tường chạy theo đường chéo của ô. Hãy đếm xem các bức tường chia hình vuông lớn thành bao nhiêu vùng liền nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `regionsBySlashes(grid: string[]) → int`
+
+```text
+grid = [" /", "/ "]
+→ 2
+
+grid = [" /", "  "]
+→ 1
+
+grid = ["/\\", "\\/"]
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Khó khăn:** các vùng ở đây không phải ô nguyên vẹn. Một dấu gạch cắt ô làm hai tam giác, nên không thể đếm "đảo" trên lưới ô như bài [200. Number of Islands](#p0200).
@@ -4940,6 +5852,21 @@ Ví dụ lưới `["/\\", "\\/"]` (một hình thoi ở giữa): 4 góc bị c�
 
 Cho danh sách các phương trình trên các biến một chữ cái, mỗi phương trình nói hai biến bằng nhau (`a==b`) hoặc khác nhau (`a!=b`). Hỏi có thể gán số nguyên cho các biến sao cho mọi phương trình đều đúng không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `equationsPossible(equations: string[]) → bool`
+
+```text
+equations = ["a==b", "b!=a"]
+→ false
+
+equations = ["b==a", "a==b"]
+→ true
+
+equations = ["a!=a"]
+→ false
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử gán giá trị cho 26 biến, quá nhiều khả năng.
@@ -5028,6 +5955,21 @@ flowchart TD
 
 Một lưới gồm ô trống, cam tươi và cam thối. Mỗi phút, mọi quả cam tươi kề cạnh (trên, dưới, trái, phải) với một quả cam thối sẽ bị thối theo. Hỏi sau bao nhiêu phút thì không còn cam tươi, hoặc trả `-1` nếu có quả không bao giờ thối.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `orangesRotting(grid: int[][]) → int`
+
+```text
+grid = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]
+→ 4
+
+grid = [[2, 1, 1], [0, 1, 1], [1, 0, 1]]
+→ -1
+
+grid = [[0, 2]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng phút bằng cách quét cả lưới, tìm cam tươi cạnh cam thối, lặp tới khi không đổi. Mỗi phút O(R·C), số phút có thể tới O(R·C), tổng O((R·C)²).
@@ -5109,6 +6051,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho lưới 0/1, ô 1 là đất. Đếm số ô đất mà từ đó **không thể** đi ra mép lưới, nếu chỉ được bước sang ô đất kề cạnh (trên, dưới, trái, phải).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numEnclaves(grid: int[][]) → int`
+
+```text
+grid = [[0, 0, 0, 0], [1, 0, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]]
+→ 3
+
+grid = [[0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 0, 0]]
+→ 0
+
+grid = [[1]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -5196,6 +6153,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trên một lưới màu, xét **vùng liên thông** (theo 4 hướng) các ô cùng màu chứa một ô cho trước. Chỉ tô lại các ô nằm trên **viền** của vùng đó, tức các ô ở mép lưới hoặc kề một ô khác màu, rồi trả về lưới.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `colorBorder(grid: int[][], row: int, col: int, color: int) → int[][]`
+
+```text
+grid = [[1, 1], [1, 2]], row = 0, col = 0, color = 3
+→ [[3, 3], [3, 2]]
+
+grid = [[1, 2, 2], [2, 3, 2]], row = 0, col = 1, color = 3
+→ [[1, 3, 3], [2, 3, 3]]
+
+grid = [[1, 1, 1], [1, 1, 1], [1, 1, 1]], row = 1, col = 1, color = 2
+→ [[2, 2, 2], [2, 1, 2], [2, 2, 2]]
+```
 
 ### Cách nghĩ
 
@@ -5285,6 +6257,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trên lưới khổng lồ một triệu × một triệu ô, có tối đa vài trăm ô bị chặn. Hỏi có thể đi (lên, xuống, trái, phải) từ ô nguồn tới ô đích mà không bước vào ô bị chặn và không ra khỏi lưới hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isEscapePossible(blocked: int[][], source: int[], target: int[]) → bool`
+
+```text
+blocked = [[0, 1], [1, 0]], source = [0, 0], target = [0, 2]
+→ false
+
+blocked = [], source = [0, 0], target = [999999, 999999]
+→ true
+
+blocked = [[0, 2], [1, 1], [2, 0]], source = [0, 0], target = [5, 5]
+→ false
+```
 
 ### Cách nghĩ
 
@@ -5378,6 +6365,23 @@ flowchart TD
 
 Có `n` khu vườn nối với nhau bằng các lối đi hai chiều, mỗi vườn chạm tối đa ba lối đi. Hãy chọn cho mỗi vườn một trong bốn loại hoa sao cho hai vườn có lối đi nối nhau luôn trồng hai loại khác nhau. Trả về một cách chọn bất kỳ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `gardenNoAdj(n: int, paths: int[][]) → int[]`
+
+```text
+n = 3, paths = [[1, 2], [2, 3], [3, 1]]
+→ [1, 2, 3]
+
+n = 4, paths = [[1, 2], [3, 4]]
+→ [1, 2, 1, 2]
+
+n = 4, paths = [[1, 2], [2, 3], [3, 4], [4, 1], [1, 3], [2, 4]]
+→ [1, 2, 3, 4]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
 ### Cách nghĩ
 
 - **Nhận ra dạng bài:** vườn là đỉnh, lối đi là cạnh, loại hoa là màu: đây là bài **tô màu đồ thị** với 4 màu.
@@ -5458,6 +6462,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Hai chuỗi cùng độ dài ghép các chữ cái theo từng vị trí thành từng cặp "tương đương". Quan hệ tương đương có tính phản xạ, đối xứng và bắc cầu. Hãy thay mỗi chữ trong chuỗi thứ ba bằng một chữ tương đương với nó sao cho kết quả nhỏ nhất theo thứ tự từ điển.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `smallestEquivalentString(s1: string, s2: string, baseStr: string) → string`
+
+```text
+s1 = "parker", s2 = "morris", baseStr = "parser"
+→ "makkek"
+
+s1 = "hello", s2 = "world", baseStr = "hold"
+→ "hdld"
+
+s1 = "leetcode", s2 = "programs", baseStr = "sourcecode"
+→ "aauaaaaada"
+```
 
 ### Cách nghĩ
 
@@ -5546,6 +6565,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho lưới vuông gồm ô 0 (đi được) và ô 1 (chặn). Tìm số ô trên đường đi ngắn nhất từ góc trên trái tới góc dưới phải, được đi sang 8 ô kề (cả đường chéo) và chỉ qua ô 0. Không có đường thì trả `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestPathBinaryMatrix(grid: int[][]) → int`
+
+```text
+grid = [[0, 1], [1, 0]]
+→ 2
+
+grid = [[0, 0, 0], [1, 1, 0], [1, 1, 0]]
+→ 4
+
+grid = [[1, 0, 0], [1, 1, 0], [1, 1, 0]]
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -5643,6 +6677,21 @@ flowchart TD
 
 Một đồ thị có hướng với các đỉnh `0..n-1` có hai loại cạnh: đỏ và xanh (có thể có khuyên và cạnh song song). Với mỗi đỉnh, tìm độ dài đường đi ngắn nhất từ đỉnh 0 mà màu các cạnh **xen kẽ** nhau, hoặc `-1` nếu không tồn tại.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestAlternatingPaths(n: int, redEdges: int[][], blueEdges: int[][]) → int[]`
+
+```text
+n = 3, redEdges = [[0, 1], [1, 2]], blueEdges = []
+→ [0, 1, -1]
+
+n = 3, redEdges = [[0, 1]], blueEdges = [[2, 1]]
+→ [0, 1, -1]
+
+n = 1, redEdges = [], blueEdges = []
+→ [0]
+```
+
 ### Cách nghĩ
 
 - **Thử BFS thường:** BFS trên đỉnh, đánh dấu mỗi đỉnh đã thăm một lần. Sai! Đến một đỉnh bằng cạnh đỏ và đến nó bằng cạnh xanh cho ra **các bước tiếp theo khác nhau**: lần trước chỉ đi tiếp được cạnh xanh, lần sau chỉ đi tiếp được cạnh đỏ. Nếu đánh dấu đỉnh ngay lần đầu, ta có thể chặn mất con đường duy nhất tới đỉnh khác.
@@ -5726,6 +6775,21 @@ flowchart TD
 
 Cho lưới vuông gồm ô đất (1) và ô nước (0). Với mỗi ô nước, xét khoảng cách Manhattan đến ô đất gần nhất; hãy trả về giá trị lớn nhất của khoảng cách đó. Nếu lưới không có đất hoặc không có nước, trả `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxDistance(grid: int[][]) → int`
+
+```text
+grid = [[1, 0, 1], [0, 0, 0], [1, 0, 1]]
+→ 2
+
+grid = [[1, 0, 0], [0, 0, 0], [0, 0, 0]]
+→ 4
+
+grid = [[0, 0], [0, 0]]
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ô nước, chạy BFS (hoặc duyệt mọi ô đất) để tìm đất gần nhất. Có n² ô nước, mỗi lần tốn n², tổng O(n⁴): quá chậm khi n = 100.
@@ -5805,6 +6869,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có `n` máy chủ nối với nhau thành một mạng vô hướng, liên thông. Một kết nối là "then chốt" nếu cắt nó đi thì có những máy không còn liên lạc được với nhau. Liệt kê mọi kết nối then chốt (thứ tự tùy ý). Trong lý thuyết đồ thị, đây chính là các **cầu (bridge)**.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `criticalConnections(n: int, connections: int[][]) → int[][]`
+
+```text
+n = 4, connections = [[0, 1], [1, 2], [2, 0], [1, 3]]
+→ [[1, 3]]
+
+n = 2, connections = [[0, 1]]
+→ [[0, 1]]
+
+n = 3, connections = [[0, 1], [1, 2], [2, 0]]
+→ []
+```
+
+- Thứ tự các nhóm và thứ tự bên trong mỗi nhóm không quan trọng.
 
 ### Cách nghĩ
 
@@ -5901,6 +6982,21 @@ flowchart TD
 
 Cho một chuỗi và danh sách các cặp chỉ số; mỗi cặp cho phép đổi chỗ hai ký tự ở hai vị trí đó, bao nhiêu lần cũng được. Tìm chuỗi nhỏ nhất theo thứ tự từ điển có thể tạo ra.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `smallestStringWithSwaps(s: string, pairs: int[][]) → string`
+
+```text
+s = "dcab", pairs = [[0, 3], [1, 2]]
+→ "bacd"
+
+s = "dcab", pairs = [[0, 3], [1, 2], [0, 2]]
+→ "abcd"
+
+s = "cba", pairs = [[0, 1], [1, 2]]
+→ "abc"
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng mọi phép đổi, duyệt toàn bộ các chuỗi đạt được: số trạng thái có thể lên tới n!, không khả thi.
@@ -5984,6 +7080,29 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có `n` món đồ, mỗi món thuộc một nhóm (hoặc không thuộc nhóm nào), cùng một danh sách quy tắc "món `j` phải đứng trước món `i`". Hãy xếp tất cả thành một hàng sao cho mọi quy tắc được giữ và các món cùng nhóm đứng liền nhau thành một khối. Nếu không xếp được thì trả về danh sách rỗng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortItems(n: int, m: int, group: int[], beforeItems: int[][]) → int[]`
+
+```text
+n = 8
+m = 2
+group = [-1, -1, 1, 0, 0, 1, 0, -1]
+beforeItems = [[], [6], [5], [6], [3, 6], [], [], []]
+→ [6, 3, 4, 5, 2, 0, 7, 1]
+
+n = 8
+m = 2
+group = [-1, -1, 1, 0, 0, 1, 0, -1]
+beforeItems = [[], [6], [5], [6], [3], [], [4], []]
+→ []
+
+n = 1, m = 1, group = [-1], beforeItems = [[]]
+→ [0]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -6082,6 +7201,31 @@ Một thứ tự nhóm hợp lệ: 0, 1, 2, 4, 3. Bên trong nhóm 0 lấy 6, 3,
 
 Một con rắn dài hai ô bắt đầu nằm ngang ở góc trên trái của lưới `n x n` có các ô bị chặn. Mỗi bước nó có thể trượt sang phải, trượt xuống, hoặc xoay 90 độ quanh ô đuôi (từ ngang sang dọc theo chiều kim đồng hồ, từ dọc sang ngang ngược chiều) nếu các ô cần thiết trống. Tìm số bước ít nhất để nó nằm ngang ở góc dưới phải, hoặc -1 nếu không thể.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumMoves(grid: int[][]) → int`
+
+```text
+grid = [[0, 0, 0, 0, 0, 1],
+        [1, 1, 0, 0, 1, 0],
+        [0, 0, 0, 0, 1, 1],
+        [0, 0, 1, 0, 1, 0],
+        [0, 1, 1, 0, 0, 0],
+        [0, 1, 1, 0, 0, 0]]
+→ 11
+
+grid = [[0, 0, 1, 1, 1, 1],
+        [0, 0, 0, 0, 1, 1],
+        [1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 0, 0, 0]]
+→ 9
+
+grid = [[0, 0], [0, 0]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Đọc ra cấu trúc:** "số bước ít nhất" và mỗi bước có chi phí 1 là dấu hiệu của **BFS**. Câu hỏi duy nhất là: **trạng thái là gì?**
@@ -6163,6 +7307,31 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Lưới gồm đất (`0`) và nước (`1`). Một vùng đất liền theo bốn hướng được gọi là **khép kín** nếu không ô nào của nó nằm trên mép lưới, tức là bị nước bao quanh hoàn toàn. Đếm số vùng khép kín.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `closedIsland(grid: int[][]) → int`
+
+```text
+grid = [[1, 1, 1, 1, 1, 1, 1, 0],
+        [1, 0, 0, 0, 0, 1, 1, 0],
+        [1, 0, 1, 0, 1, 1, 1, 0],
+        [1, 0, 0, 0, 0, 1, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1, 0]]
+→ 2
+
+grid = [[0, 0, 1, 0, 0], [0, 1, 0, 1, 0], [0, 1, 1, 1, 0]]
+→ 1
+
+grid = [[1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 0, 1],
+        [1, 0, 1, 0, 1, 0, 1],
+        [1, 0, 1, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]]
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -6249,6 +7418,36 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trên một lưới có tường, người chơi đi tự do qua các ô trống và có thể **đẩy** chiếc hộp bằng cách bước vào ô của nó (hộp trượt thêm một ô cùng hướng, nếu ô đó trống). Tìm số lần đẩy ít nhất để đưa hộp tới đích, hoặc `-1` nếu không thể. Đây là một màn Sokoban thu nhỏ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minPushBox(grid: string[][]) → int`
+
+```text
+grid = [["#", "#", "#", "#", "#", "#"],
+        ["#", "T", "#", "#", "#", "#"],
+        ["#", ".", ".", "B", ".", "#"],
+        ["#", ".", "#", "#", ".", "#"],
+        ["#", ".", ".", ".", "S", "#"],
+        ["#", "#", "#", "#", "#", "#"]]
+→ 3
+
+grid = [["#", "#", "#", "#", "#", "#"],
+        ["#", "T", "#", "#", "#", "#"],
+        ["#", ".", ".", "B", ".", "#"],
+        ["#", "#", "#", "#", ".", "#"],
+        ["#", ".", ".", ".", "S", "#"],
+        ["#", "#", "#", "#", "#", "#"]]
+→ -1
+
+grid = [["#", "#", "#", "#", "#", "#"],
+        ["#", "T", ".", ".", "#", "#"],
+        ["#", ".", "#", "B", ".", "#"],
+        ["#", ".", ".", ".", ".", "#"],
+        ["#", ".", ".", ".", "S", "#"],
+        ["#", "#", "#", "#", "#", "#"]]
+→ 5
+```
 
 ### Cách nghĩ
 
@@ -6339,6 +7538,21 @@ Tại sao đúng: mọi trạng thái trong tầng `d` đều có chi phí `d`, 
 ### Bài toán hỏi gì
 
 Một lưới 0/1, ô có giá trị 1 là một máy chủ. Hai máy chủ liên lạc được nếu chúng nằm cùng hàng hoặc cùng cột. Đếm số máy chủ liên lạc được với ít nhất một máy chủ khác.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countServers(grid: int[][]) → int`
+
+```text
+grid = [[1, 0], [0, 1]]
+→ 0
+
+grid = [[1, 0], [1, 1]]
+→ 3
+
+grid = [[1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+→ 4
+```
 
 ### Cách nghĩ
 
@@ -6431,6 +7645,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có một lưới 0/1 rất nhỏ (tối đa 3 × 3). Mỗi bước chọn một ô; ô đó và các ô kề cạnh trên, dưới, trái, phải của nó đều bị đảo bit. Tìm số bước ít nhất để cả lưới thành toàn 0, hoặc trả về -1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minFlips(mat: int[][]) → int`
+
+```text
+mat = [[0, 0], [0, 1]]
+→ 3
+
+mat = [[0]]
+→ 0
+
+mat = [[1, 0, 0], [1, 0, 0]]
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -6530,6 +7759,21 @@ flowchart TD
 
 Trên lưới gồm ô trống (0) và tường (1), đi từ góc trên trái tới góc dưới phải theo 4 hướng, được phép đi xuyên qua tối đa `k` bức tường. Tìm số bước ít nhất, hoặc -1 nếu không thể.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestPath(grid: int[][], k: int) → int`
+
+```text
+grid = [[0, 0, 0], [1, 1, 0], [0, 0, 0], [0, 1, 1], [0, 0, 0]], k = 1
+→ 6
+
+grid = [[0, 1, 1], [1, 1, 1], [1, 0, 0]], k = 1
+→ -1
+
+grid = [[0]], k = 0
+→ 0
+```
+
 ### Cách nghĩ
 
 - Mỗi bước có chi phí 1, nên đường ngắn nhất là việc của **BFS**. Nhưng BFS thông thường đánh dấu "đã thăm" theo ô, và ở đây điều đó sai: tới một ô khi đã phá 3 tường khác hẳn tới cùng ô đó khi mới phá 1 tường. Lần tới sau có thể dài hơn nhưng còn nhiều "quyền phá tường" hơn, và chính quyền đó có thể mở ra đường tắt về sau.
@@ -6616,6 +7860,33 @@ Ví dụ lưới 5 x 3 với `k = 1` (hàng 2 là `1 1 0`, hàng 4 là `0 1 1`):
 
 Có một số hộp, mỗi hộp đang mở hoặc bị khóa; bên trong mỗi hộp có kẹo, chìa khóa của một số hộp khác và có thể chứa thêm các hộp khác. Bắt đầu với vài hộp trong tay, hãy mở được càng nhiều càng tốt và trả về tổng số kẹo thu được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxCandies(status: int[], candies: int[], keys: int[][], containedBoxes: int[][], initialBoxes: int[]) → int`
+
+```text
+status = [1, 0, 1, 0]
+candies = [7, 5, 4, 100]
+keys = [[], [], [1], []]
+containedBoxes = [[1, 2], [3], [], []]
+initialBoxes = [0]
+→ 16
+
+status = [1, 0, 0, 0, 0, 0]
+candies = [1, 1, 1, 1, 1, 1]
+keys = [[1, 2, 3, 4, 5], [], [], [], [], []]
+containedBoxes = [[1, 2, 3, 4, 5], [], [], [], [], []]
+initialBoxes = [0]
+→ 6
+
+status = [0]
+candies = [5]
+keys = [[]]
+containedBoxes = [[]]
+initialBoxes = [0]
+→ 0
+```
+
 ### Cách nghĩ
 
 - Thoạt nhìn có vẻ phải chọn **thứ tự mở** khôn ngoan. Nhưng mở một hộp chỉ **thêm** thứ vào tay (kẹo, chìa, hộp), không bao giờ lấy mất gì. Vậy không có lựa chọn nào "tệ": cứ mở mọi hộp mở được, thứ tự không ảnh hưởng tổng kẹo. Bài thực chất là tìm **tập mọi hộp có thể mở**, tức là bài lan truyền / duyệt đồ thị.
@@ -6698,6 +7969,21 @@ Hộp 1 là trường hợp "có hộp trước, chìa sau": nếu chỉ kiểm 
 ### Bài toán hỏi gì
 
 Cho một mảng số không âm và vị trí xuất phát `start`. Đứng ở chỉ số `i`, ta được nhảy tới `i + arr[i]` hoặc `i - arr[i]` (miễn là vẫn nằm trong mảng). Hỏi có thể nhảy tới một chỉ số mang giá trị 0 hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `canReach(arr: int[], start: int) → bool`
+
+```text
+arr = [4, 2, 3, 0, 3, 1, 2], start = 5
+→ true
+
+arr = [4, 2, 3, 0, 3, 1, 2], start = 0
+→ true
+
+arr = [3, 0, 2, 1, 2], start = 2
+→ false
+```
 
 ### Cách nghĩ
 
@@ -6792,6 +8078,30 @@ Ví dụ `arr = [3, 0, 2, 1, 2]`, `start = 2`: từ 2 tới 0 và 4; từ 0 ch�
 
 Có `n` người, quan hệ bạn bè là đồ thị vô hướng, và mỗi người có danh sách video đã xem. Từ một người cho trước, lấy những người có **khoảng cách ngắn nhất đúng bằng** `level`, đếm số lần mỗi video xuất hiện trong danh sách của họ, rồi trả về các video theo số lần tăng dần, hòa thì theo thứ tự chữ cái.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `watchedVideosByFriends(watchedVideos: string[][], friends: int[][], id: int, level: int) → string[]`
+
+```text
+watchedVideos = [["A", "B"], ["C"], ["B", "C"], ["D"]]
+friends = [[1, 2], [0, 3], [0, 3], [1, 2]]
+id = 0
+level = 1
+→ ["B", "C"]
+
+watchedVideos = [["A", "B"], ["C"], ["B", "C"], ["D"]]
+friends = [[1, 2], [0, 3], [0, 3], [1, 2]]
+id = 0
+level = 2
+→ ["D"]
+
+watchedVideos = [["x"], ["y"]]
+friends = [[1], [0]]
+id = 1
+level = 1
+→ ["x"]
+```
+
 ### Cách nghĩ
 
 - Bài này có hai phần độc lập: **tìm đúng nhóm người**, rồi **đếm và sắp xếp**. Phần thứ hai là kỹ thuật quen thuộc (bảng băm đếm tần suất + sắp xếp theo khóa ghép). Cái bẫy nằm ở phần thứ nhất.
@@ -6873,6 +8183,21 @@ Người 3 tới được qua cả người 1 lẫn người 2, nhưng nhờ `se
 ### Bài toán hỏi gì
 
 Có `n` máy tính đánh số `0..n-1` và một danh sách dây cáp nối từng cặp máy. Mỗi thao tác được rút một dây đang có và cắm lại giữa hai máy bất kỳ. Tìm số thao tác ít nhất để mọi máy liên lạc được với nhau; nếu không thể thì trả về `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `makeConnected(n: int, connections: int[][]) → int`
+
+```text
+n = 4, connections = [[0, 1], [0, 2], [1, 2]]
+→ 1
+
+n = 6, connections = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]]
+→ 2
+
+n = 6, connections = [[0, 1], [0, 2], [0, 3], [1, 2]]
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -6961,6 +8286,25 @@ Có 3 thành phần nên cần 2 thao tác. Thành phần 1 có 4 đỉnh nhưng
 ### Bài toán hỏi gì
 
 Có `n` thành phố nối bằng các con đường hai chiều có độ dài. Với mỗi thành phố, đếm số thành phố khác đi tới được bằng đường ngắn nhất không vượt quá một ngưỡng. Trả về thành phố có số đếm nhỏ nhất; nếu hòa, lấy thành phố có số hiệu lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findTheCity(n: int, edges: int[][], distanceThreshold: int) → int`
+
+```text
+n = 4
+edges = [[0, 1, 3], [1, 2, 1], [1, 3, 4], [2, 3, 1]]
+distanceThreshold = 4
+→ 3
+
+n = 5
+edges = [[0, 1, 2], [0, 4, 8], [1, 2, 3], [1, 4, 2], [2, 3, 1], [3, 4, 1]]
+distanceThreshold = 2
+→ 0
+
+n = 3, edges = [[0, 1, 1]], distanceThreshold = 5
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -7052,6 +8396,21 @@ flowchart LR
 
 Bắt đầu ở chỉ số 0. Mỗi bước được sang ô bên trái, ô bên phải, hoặc nhảy tới bất kỳ chỉ số nào khác có **cùng giá trị**. Tìm số bước ít nhất để tới chỉ số cuối.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minJumps(arr: int[]) → int`
+
+```text
+arr = [100, -23, -23, 404, 100, 23, 23, 23, 3, 404]
+→ 3
+
+arr = [7]
+→ 0
+
+arr = [7, 6, 9, 6, 9, 6, 9, 7]
+→ 1
+```
+
 ### Cách nghĩ
 
 - Mọi bước đều tốn như nhau, nên đây là **đường đi ngắn nhất trên đồ thị không trọng số**: dùng BFS.
@@ -7135,6 +8494,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có `n` nút đánh số `0..n-1`; với mỗi nút cho biết con trái và con phải (hoặc -1 nếu không có). Kiểm tra xem các liên kết này có tạo thành **đúng một** cây nhị phân chứa **tất cả** các nút hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `validateBinaryTreeNodes(n: int, leftChild: int[], rightChild: int[]) → bool`
+
+```text
+n = 4, leftChild = [1, -1, 3, -1], rightChild = [2, -1, -1, -1]
+→ true
+
+n = 4, leftChild = [1, -1, 3, -1], rightChild = [2, 3, -1, -1]
+→ false
+
+n = 2, leftChild = [1, 0], rightChild = [-1, -1]
+→ false
+```
 
 ### Cách nghĩ
 
@@ -7224,6 +8598,21 @@ Bậc vào: nút 0, 1, 3 đều bằng 1, nút 2 bằng 0, qua được hai bư�
 
 Mỗi ô của lưới chứa một mũi tên (1 sang phải, 2 sang trái, 3 xuống, 4 lên). Xuất phát từ ô trên cùng bên trái và đi theo mũi tên, ta muốn tới ô dưới cùng bên phải. Có thể đổi hướng mũi tên của một ô với chi phí 1 (mỗi ô đổi tối đa một lần). Tìm tổng chi phí nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCost(grid: int[][]) → int`
+
+```text
+grid = [[1, 1, 1, 1], [2, 2, 2, 2], [1, 1, 1, 1], [2, 2, 2, 2]]
+→ 3
+
+grid = [[1, 1, 3], [3, 2, 2], [1, 1, 4]]
+→ 0
+
+grid = [[1, 2], [4, 3]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Cách nghĩ sai thường gặp:** đi theo mũi tên tới khi bị kẹt rồi "sửa" chỗ kẹt. Tham lam kiểu này không biết nên sửa ở đâu và theo hướng nào, rất dễ sai.
@@ -7310,6 +8699,24 @@ flowchart TD
 
 Công ty có `n` nhân viên tạo thành một cây, người đứng đầu là gốc. Mỗi quản lý cần một số phút cố định để báo tin cho tất cả cấp dưới trực tiếp, rồi những người này lại báo tiếp xuống dưới. Hỏi sau bao nhiêu phút thì người cuối cùng nhận được tin.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numOfMinutes(n: int, headID: int, manager: int[], informTime: int[]) → int`
+
+```text
+n = 1, headID = 0, manager = [-1], informTime = [0]
+→ 0
+
+n = 6
+headID = 2
+manager = [2, 2, -1, 2, 2, 2]
+informTime = [0, 0, 1, 0, 0, 0]
+→ 1
+
+n = 4, headID = 0, manager = [-1, 0, 1, 2], informTime = [1, 2, 3, 0]
+→ 6
+```
+
 ### Cách nghĩ
 
 - Thoạt nhìn giống mô phỏng theo thời gian: phút nào ai biết tin. Nhưng các nhánh báo tin **song song và độc lập**: tin đi xuống nhánh này không làm chậm nhánh kia.
@@ -7394,6 +8801,29 @@ Thứ tự lấy ra không quan trọng: mỗi nút mang sẵn thời điểm c�
 ### Bài toán hỏi gì
 
 Một con ếch bắt đầu ở đỉnh 1 của một cây vô hướng. Mỗi giây nó nhảy ngẫu nhiên đều sang một đỉnh kề **chưa từng ghé**; nếu không còn đỉnh nào như vậy thì nó đứng yên mãi mãi. Tính xác suất sau đúng `t` giây con ếch đứng ở đỉnh `target`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `frogPosition(n: int, edges: int[][], t: int, target: int) → float`
+
+```text
+n = 7
+edges = [[1, 2], [1, 3], [1, 7], [2, 4], [2, 6], [3, 5]]
+t = 2
+target = 4
+→ 0.16666666666666666
+
+n = 7
+edges = [[1, 2], [1, 3], [1, 7], [2, 4], [2, 6], [3, 5]]
+t = 1
+target = 7
+→ 0.3333333333333333
+
+n = 1, edges = [], t = 1, target = 1
+→ 1.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
 
 ### Cách nghĩ
 
@@ -7485,6 +8915,21 @@ Với `t = 2, target = 4`: `d = 2 = t`, đáp án 1/6. Với `t = 1, target = 7`
 ### Bài toán hỏi gì
 
 Mỗi ô của lưới là một đoạn đường thuộc một trong sáu loại, mỗi loại nối hai trong bốn cạnh của ô (trái-phải, trên-dưới, hoặc một trong bốn kiểu rẽ góc). Không được xoay đoạn đường. Hỏi từ ô trên cùng bên trái có đi theo đường tới được ô dưới cùng bên phải không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `hasValidPath(grid: int[][]) → bool`
+
+```text
+grid = [[2, 4, 3], [6, 5, 2]]
+→ true
+
+grid = [[1, 2, 1], [1, 2, 1]]
+→ false
+
+grid = [[1, 1, 2]]
+→ false
+```
 
 ### Cách nghĩ
 
@@ -7582,6 +9027,27 @@ flowchart TD
 
 Có một cây vô hướng `n` đỉnh, một số đỉnh có táo. Xuất phát từ đỉnh 0, mỗi lần đi qua một cạnh mất 1 giây; cần thu hết táo rồi quay về đỉnh 0. Tìm thời gian ngắn nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTime(n: int, edges: int[][], hasApple: bool[]) → int`
+
+```text
+n = 7
+edges = [[0, 1], [0, 2], [1, 4], [1, 5], [2, 3], [2, 6]]
+hasApple = [false, false, true, false, true, true, false]
+→ 8
+
+n = 7
+edges = [[0, 1], [0, 2], [1, 4], [1, 5], [2, 3], [2, 6]]
+hasApple = [false, false, true, false, false, true, false]
+→ 6
+
+n = 7
+edges = [[0, 1], [0, 2], [1, 4], [1, 5], [2, 3], [2, 6]]
+hasApple = [false, false, false, false, false, false, false]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đường đi, thử thứ tự thăm các quả táo: số thứ tự bùng nổ, và cũng không cần thiết.
@@ -7668,6 +9134,23 @@ flowchart TD
 
 Có `n` khóa học và các cặp điều kiện tiên quyết trực tiếp `[a, b]` (phải học `a` trước `b`), không có chu trình. Với mỗi truy vấn `[u, v]`, trả lời `u` có phải là điều kiện tiên quyết của `v` hay không, kể cả gián tiếp qua một chuỗi khóa học.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkIfPrerequisite(numCourses: int, prerequisites: int[][], queries: int[][]) → bool[]`
+
+```text
+numCourses = 2, prerequisites = [[1, 0]], queries = [[0, 1], [1, 0]]
+→ [false, true]
+
+numCourses = 2, prerequisites = [], queries = [[1, 0], [0, 1]]
+→ [false, false]
+
+numCourses = 3
+prerequisites = [[1, 2], [1, 0], [2, 0]]
+queries = [[1, 0], [1, 2]]
+→ [true, true]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, chạy BFS/DFS từ `u` xem có tới được `v` không. Mỗi truy vấn O(n + E); với tới 10⁴ truy vấn và đồ thị dày (E tới khoảng 5 000) thì vẫn chạy được nhưng lặp lại rất nhiều công việc giống nhau.
@@ -7751,6 +9234,21 @@ flowchart TD
 
 Có `n` thành phố nối bởi `n - 1` con đường một chiều; nếu bỏ qua chiều thì các con đường tạo thành một cây. Hỏi phải đảo chiều ít nhất bao nhiêu con đường để từ mọi thành phố đều lái xe được về thành phố 0.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minReorder(n: int, connections: int[][]) → int`
+
+```text
+n = 6, connections = [[0, 1], [1, 3], [2, 3], [4, 0], [4, 5]]
+→ 3
+
+n = 5, connections = [[1, 0], [1, 2], [3, 2], [3, 4]]
+→ 2
+
+n = 3, connections = [[1, 0], [2, 0]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử đảo từng tập con đường rồi kiểm tra; số tập là 2^(n-1), bất khả thi. Hoặc với mỗi thành phố tìm đường về 0 rồi đếm cạnh sai, O(n²) và dễ đếm trùng.
@@ -7830,6 +9328,22 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng liên thông có trọng số. Phân loại các cạnh (theo chỉ số): cạnh **thiết yếu** là cạnh có mặt trong mọi cây khung nhỏ nhất (MST); cạnh **bán thiết yếu** là cạnh có mặt trong ít nhất một MST nhưng không phải mọi MST.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findCriticalAndPseudoCriticalEdges(n: int, edges: int[][]) → int[][]`
+
+```text
+n = 5
+edges = [[0, 1, 1], [1, 2, 1], [2, 3, 2], [0, 3, 2], [0, 4, 3], [3, 4, 3], [1, 4, 6]]
+→ [[0, 1], [2, 3, 4, 5]]
+
+n = 4, edges = [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 3, 1]]
+→ [[], [0, 1, 2, 3]]
+
+n = 2, edges = [[0, 1, 5]]
+→ [[0], []]
+```
 
 ### Cách nghĩ
 
@@ -7914,6 +9428,35 @@ flowchart LR
 
 Cho đồ thị vô hướng, mỗi cạnh có một xác suất đi qua thành công. Xác suất của một đường đi là tích xác suất các cạnh trên nó. Tìm xác suất lớn nhất để đi từ đỉnh xuất phát tới đỉnh đích, hoặc 0 nếu không có đường.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxProbability(n: int, edges: int[][], succProb: float[], start_node: int, end_node: int) → float`
+
+```text
+n = 3
+edges = [[0, 1], [1, 2], [0, 2]]
+succProb = [0.5, 0.5, 0.2]
+start_node = 0
+end_node = 2
+→ 0.25
+
+n = 3
+edges = [[0, 1], [1, 2], [0, 2]]
+succProb = [0.5, 0.5, 0.3]
+start_node = 0
+end_node = 2
+→ 0.3
+
+n = 3
+edges = [[0, 1]]
+succProb = [0.5]
+start_node = 0
+end_node = 2
+→ 0.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường đi đơn giữa hai đỉnh: số đường tăng theo hàm mũ.
@@ -7997,6 +9540,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây n đỉnh (gốc là đỉnh 0, cạnh vô hướng), mỗi đỉnh mang một chữ cái thường. Với từng đỉnh, đếm xem trong cây con của nó (tính cả chính nó) có bao nhiêu đỉnh mang cùng chữ cái với nó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubTrees(n: int, edges: int[][], labels: string) → int[]`
+
+```text
+n = 7
+edges = [[0, 1], [0, 2], [1, 4], [1, 5], [2, 3], [2, 6]]
+labels = "abaedcd"
+→ [2, 1, 1, 1, 1, 1, 1]
+
+n = 4, edges = [[0, 1], [1, 2], [0, 3]], labels = "bbbb"
+→ [4, 2, 1, 1]
+
+n = 5, edges = [[0, 1], [0, 2], [1, 3], [0, 4]], labels = "aabab"
+→ [3, 2, 1, 1, 1]
+```
 
 ### Cách nghĩ
 
@@ -8095,6 +9655,27 @@ flowchart LR
 
 Cho một lưới chữ cái, hỏi có tồn tại một **đường đi khép kín** dài ít nhất 4 ô, đi qua các ô kề cạnh có **cùng chữ cái**, và không bao giờ quay ngay lại ô vừa rời đi hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `containsCycle(grid: string[][]) → bool`
+
+```text
+grid = [["a", "a", "a", "a"],
+        ["a", "b", "b", "a"],
+        ["a", "b", "b", "a"],
+        ["a", "a", "a", "a"]]
+→ true
+
+grid = [["c", "c", "c", "a"],
+        ["c", "d", "c", "c"],
+        ["c", "c", "e", "c"],
+        ["f", "c", "c", "c"]]
+→ true
+
+grid = [["a", "b", "b"], ["b", "z", "b"], ["b", "b", "a"]]
+→ false
+```
+
 ### Cách nghĩ
 
 - **Đổi góc nhìn sang đồ thị:** mỗi ô là một đỉnh, nối hai ô kề cạnh nếu chúng cùng chữ. Câu hỏi trở thành: **đồ thị vô hướng này có chu trình không?**
@@ -8179,6 +9760,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một lưới 0/1 (1 là đất). Mỗi ngày được biến một ô đất thành nước. Hỏi cần ít nhất bao nhiêu ngày để lưới **không còn đúng một hòn đảo** (không còn đảo nào hoặc có từ hai đảo trở lên đều được tính).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minDays(grid: int[][]) → int`
+
+```text
+grid = [[0, 1, 1, 0], [0, 1, 1, 0], [0, 0, 0, 0]]
+→ 2
+
+grid = [[1, 1]]
+→ 2
+
+grid = [[0, 0], [0, 0]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -8272,6 +9868,22 @@ Ví dụ: hai khối 2 cột nối nhau bằng một ô duy nhất, ô nối đ�
 
 Một đồ thị vô hướng có ba loại cạnh: loại 1 chỉ Alice đi được, loại 2 chỉ Bob đi được, loại 3 cả hai cùng đi được. Hãy xóa nhiều cạnh nhất có thể mà mỗi người vẫn đi tới được mọi đỉnh; nếu ngay từ đầu một trong hai người đã không đi hết được đồ thị thì trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxNumEdgesToRemove(n: int, edges: int[][]) → int`
+
+```text
+n = 4
+edges = [[3, 1, 2], [3, 2, 3], [1, 1, 3], [1, 2, 4], [1, 1, 2], [2, 3, 4]]
+→ 2
+
+n = 4, edges = [[3, 1, 2], [3, 2, 3], [1, 1, 4], [2, 1, 4]]
+→ 0
+
+n = 4, edges = [[3, 2, 3], [1, 1, 2], [2, 3, 4]]
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Đảo câu hỏi:** "xóa nhiều nhất" tương đương "giữ lại ít nhất". Mỗi người cần một **cây khung** trên các cạnh mình được dùng, tức đúng `n - 1` cạnh có ích. Cạnh nào không giúp nối thêm hai thành phần thì xóa được.
@@ -8364,6 +9976,21 @@ flowchart LR
 
 Cho các điểm trên mặt phẳng, nối hai điểm tốn chi phí bằng khoảng cách Manhattan giữa chúng. Hãy nối sao cho mọi điểm đi tới được nhau với tổng chi phí nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCostConnectPoints(points: int[][]) → int`
+
+```text
+points = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]
+→ 20
+
+points = [[3, 12], [-2, 5], [-4, 1]]
+→ 18
+
+points = [[0, 0]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Nhận dạng:** "nối tất cả, tổng chi phí nhỏ nhất" là bài **cây khung nhỏ nhất (MST)**. Kết quả tối ưu không bao giờ có chu trình (bỏ cạnh đắt nhất trên chu trình vẫn liên thông và rẻ hơn), nên đó là một cây `n - 1` cạnh.
@@ -8450,6 +10077,21 @@ Mỗi bước chỉ "nhìn" các điểm ngoài cây và giữ cạnh rẻ nhấ
 ### Bài toán hỏi gì
 
 Một máy in kỳ lạ mỗi lần chỉ in được một hình chữ nhật đặc một màu, lớp sau đè lên lớp trước, và mỗi màu chỉ được dùng **đúng một lần**. Cho bức tranh cuối cùng dưới dạng lưới màu, hỏi máy có in ra được bức tranh đó hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isPrintable(targetGrid: int[][]) → bool`
+
+```text
+targetGrid = [[1, 1, 1, 1], [1, 2, 2, 1], [1, 2, 2, 1], [1, 1, 1, 1]]
+→ true
+
+targetGrid = [[1, 1, 1, 1], [1, 1, 3, 3], [1, 1, 3, 4], [5, 5, 1, 4]]
+→ true
+
+targetGrid = [[1, 2, 1], [2, 1, 2], [1, 2, 1]]
+→ false
+```
 
 ### Cách nghĩ
 
@@ -8547,6 +10189,21 @@ flowchart TD
 
 Có `n` thành phố nối với nhau bằng các con đường hai chiều. "Hạng" của một cặp hai thành phố khác nhau là số con đường chạm vào ít nhất một trong hai thành phố (đường nối thẳng hai thành phố đó chỉ tính một lần). Tìm hạng lớn nhất trong mọi cặp.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximalNetworkRank(n: int, roads: int[][]) → int`
+
+```text
+n = 4, roads = [[0, 1], [0, 3], [1, 2], [1, 3]]
+→ 4
+
+n = 5, roads = [[0, 1], [0, 3], [1, 2], [1, 3], [2, 3], [2, 4]]
+→ 5
+
+n = 8, roads = [[0, 1], [1, 2], [2, 3], [2, 4], [5, 6], [5, 7]]
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cặp `(i, j)`, duyệt toàn bộ danh sách đường để đếm: O(n² · m), với m có thể tới khoảng n²/2 thì quá chậm.
@@ -8625,6 +10282,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có `n` thành phố (đánh số từ 1) nối thành một cây. Một "cây con" ở đây là một tập thành phố liên thông khi chỉ dùng các đường nối giữa chính các thành phố trong tập. Với mỗi `d` từ 1 tới `n - 1`, đếm số cây con mà khoảng cách lớn nhất giữa hai thành phố trong đó (đường kính) đúng bằng `d`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubgraphsForEachDiameter(n: int, edges: int[][]) → int[]`
+
+```text
+n = 4, edges = [[1, 2], [2, 3], [2, 4]]
+→ [3, 4, 0]
+
+n = 2, edges = [[1, 2]]
+→ [1]
+
+n = 3, edges = [[1, 2], [2, 3]]
+→ [2, 1]
+```
 
 ### Cách nghĩ
 
@@ -8715,6 +10387,25 @@ Kết quả `[3, 4, 0]`.
 
 Có `n` thành phố đánh số từ 1 đến n. Hai thành phố có đường nối trực tiếp khi chúng có một ước chung **lớn hơn** ngưỡng `threshold`. Với mỗi truy vấn gồm hai thành phố, cho biết chúng có liên thông với nhau (trực tiếp hoặc qua các thành phố khác) hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `areConnected(n: int, threshold: int, queries: int[][]) → bool[]`
+
+```text
+n = 6, threshold = 2, queries = [[1, 4], [2, 5], [3, 6]]
+→ [false, false, true]
+
+n = 6
+threshold = 0
+queries = [[4, 5], [3, 4], [3, 2], [2, 6], [1, 3]]
+→ [true, true, true, true, true]
+
+n = 5
+threshold = 1
+queries = [[4, 5], [4, 5], [3, 2], [2, 3], [3, 4]]
+→ [false, false, false, false, false]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp `(x, y)`, tính `gcd`, nếu lớn hơn ngưỡng thì nối. Có khoảng n²/2 = 5 × 10⁷ cặp với n = 10⁴, mỗi cặp một lần tính gcd: quá chậm, và số cạnh cũng quá nhiều để lưu.
@@ -8798,6 +10489,25 @@ Nếu `threshold = 0` thì `z = 1` nối mọi thành phố với nhau, đúng n
 ### Bài toán hỏi gì
 
 Cho một lưới độ cao, đi từ ô góc trên trái tới ô góc dưới phải, mỗi bước sang một trong bốn ô kề cạnh. "Công sức" của một lộ trình là **bước chênh lệch độ cao lớn nhất** trên lộ trình đó. Tìm công sức nhỏ nhất có thể đạt được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumEffortPath(heights: int[][]) → int`
+
+```text
+heights = [[1, 2, 2], [3, 8, 2], [5, 3, 5]]
+→ 2
+
+heights = [[1, 2, 3], [3, 8, 4], [5, 3, 5]]
+→ 1
+
+heights = [[1, 2, 1, 1, 1],
+           [1, 2, 1, 2, 1],
+           [1, 2, 1, 2, 1],
+           [1, 2, 1, 2, 1],
+           [1, 1, 1, 2, 1]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -8887,6 +10597,21 @@ flowchart LR
 
 Thay mỗi phần tử của ma trận bằng một **hạng** nguyên dương sao cho trong cùng một hàng hoặc cùng một cột, thứ tự giữa các hạng khớp với thứ tự giữa các giá trị (bằng nhau thì cùng hạng, lớn hơn thì hạng lớn hơn), và các hạng nhỏ nhất có thể.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `matrixRankTransform(matrix: int[][]) → int[][]`
+
+```text
+matrix = [[1, 2], [3, 4]]
+→ [[1, 2], [2, 3]]
+
+matrix = [[7, 7], [7, 7]]
+→ [[1, 1], [1, 1]]
+
+matrix = [[20, -21, 14], [-19, 4, 19], [22, -47, 24], [-19, 4, 19]]
+→ [[4, 2, 3], [1, 3, 4], [5, 1, 6], [1, 3, 4]]
+```
+
 ### Cách nghĩ
 
 - **Trường hợp một chiều** ([1331. Rank Transform of an Array](01-mang-va-bang-bam.md#p1331)) rất dễ: sắp xếp, giá trị khác nhau tăng dần thì hạng tăng 1. Nhưng ở ma trận, ràng buộc chỉ áp dụng **trong từng hàng và từng cột**, nên hai giá trị khác hàng khác cột có thể cùng hạng.
@@ -8975,6 +10700,21 @@ Sau đó giá trị 2 ở (0,2) và (2,0) không cùng hàng cùng cột nên l�
 
 Một con bọ đứng ở vị trí 0 trên trục số và muốn về nhà ở vị trí `x`. Mỗi bước nó nhảy tới `a` hoặc lùi `b`, không được lùi hai lần liên tiếp, không được xuống vị trí âm và không được đáp xuống các vị trí cấm. Tìm số bước ít nhất, hoặc -1 nếu không về được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumJumps(forbidden: int[], a: int, b: int, x: int) → int`
+
+```text
+forbidden = [14, 4, 18, 1, 15], a = 3, b = 15, x = 9
+→ 3
+
+forbidden = [8, 3, 16, 6, 12, 20], a = 15, b = 13, x = 11
+→ -1
+
+forbidden = [1, 6, 2, 14, 5, 17, 4], a = 16, b = 9, x = 7
+→ 2
+```
+
 ### Cách nghĩ
 
 - Mỗi bước nhảy tốn đúng 1, và câu hỏi là **số bước ít nhất**: đây là dấu hiệu của **BFS** trên đồ thị ngầm, mỗi vị trí là một đỉnh.
@@ -9058,6 +10798,25 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng có trọng số trên cạnh (có thể có nhiều cạnh giữa cùng một cặp đỉnh) và nhiều truy vấn `(p, q, limit)`. Với mỗi truy vấn, hỏi có đường đi từ `p` tới `q` mà **mọi cạnh** trên đường đều ngắn hơn hẳn `limit` hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `distanceLimitedPathsExist(n: int, edgeList: int[][], queries: int[][]) → bool[]`
+
+```text
+n = 3
+edgeList = [[0, 1, 2], [1, 2, 4], [2, 0, 8], [1, 0, 16]]
+queries = [[0, 1, 2], [0, 2, 5]]
+→ [false, true]
+
+n = 5
+edgeList = [[0, 1, 10], [1, 2, 5], [2, 3, 9], [3, 4, 13]]
+queries = [[0, 4, 14], [1, 4, 13]]
+→ [true, false]
+
+n = 2, edgeList = [[0, 1, 5]], queries = [[0, 1, 5], [1, 0, 6]]
+→ [false, true]
+```
 
 ### Cách nghĩ
 
@@ -9144,6 +10903,21 @@ Cạnh dài đúng 13 **không** được thêm cho truy vấn `limit = 13`, vì
 ### Bài toán hỏi gì
 
 Cho danh sách các cặp nút. Đếm số cây có gốc dựng trên đúng các nút này sao cho hai nút tạo thành một cặp **khi và chỉ khi** nút này là tổ tiên của nút kia. Trả về 0 nếu không có cây nào, 1 nếu có đúng một cây, 2 nếu có nhiều hơn một.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkWays(pairs: int[][]) → int`
+
+```text
+pairs = [[1, 2], [2, 3]]
+→ 1
+
+pairs = [[1, 2], [2, 3], [1, 3]]
+→ 2
+
+pairs = [[1, 2], [2, 3], [2, 4], [1, 5]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -9236,6 +11010,25 @@ flowchart LR
 
 Cho hai mảng cùng độ dài `source` và `target`, cùng một danh sách các cặp chỉ số mà ta được phép đổi chỗ hai phần tử của `source`, bao nhiêu lần và theo thứ tự nào cũng được. Hỏi số vị trí mà `source` và `target` vẫn khác nhau, nhỏ nhất là bao nhiêu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumHammingDistance(source: int[], target: int[], allowedSwaps: int[][]) → int`
+
+```text
+source = [1, 2, 3, 4]
+target = [2, 1, 4, 5]
+allowedSwaps = [[0, 1], [2, 3]]
+→ 1
+
+source = [1, 2, 3, 4], target = [1, 3, 2, 4], allowedSwaps = []
+→ 2
+
+source = [5, 1, 2, 4, 3]
+target = [1, 5, 4, 2, 3]
+allowedSwaps = [[0, 4], [4, 2], [1, 3], [1, 4]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng các phép đổi chỗ để tìm cách sắp xếp tốt nhất. Không gian trạng thái là mọi hoán vị, quá lớn.
@@ -9320,6 +11113,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trên một lưới nhỏ có tường, chuột và mèo lần lượt di chuyển (chuột đi trước). Mỗi con được đứng yên hoặc nhảy thẳng theo một hướng tối đa một số ô cho trước, không xuyên tường. Mèo thắng nếu bắt được chuột hoặc tới chỗ thức ăn trước; chuột thắng nếu tới thức ăn; nếu ván kéo dài mãi thì mèo thắng. Hỏi chuột có chắc thắng không khi cả hai chơi tối ưu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `canMouseWin(grid: string[], catJump: int, mouseJump: int) → bool`
+
+```text
+grid = ["####F", "#C...", "M...."], catJump = 1, mouseJump = 2
+→ true
+
+grid = ["M.C...F"], catJump = 1, mouseJump = 4
+→ true
+
+grid = ["M.C...F"], catJump = 1, mouseJump = 3
+→ false
+```
 
 ### Cách nghĩ
 
@@ -9414,6 +11222,25 @@ Ví dụ `["M.C...F"]`: với bước nhảy chuột 4, chuột nhảy qua mèo 
 
 Có một số người dùng, mỗi người biết vài ngôn ngữ, và một danh sách cặp bạn bè. Được chọn **đúng một** ngôn ngữ để dạy cho một số người. Hỏi phải dạy ít nhất bao nhiêu người để mọi cặp bạn bè đều có chung ít nhất một ngôn ngữ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumTeachings(n: int, languages: int[][], friendships: int[][]) → int`
+
+```text
+n = 2
+languages = [[1], [2], [1, 2]]
+friendships = [[1, 2], [1, 3], [2, 3]]
+→ 1
+
+n = 3
+languages = [[2], [1, 3], [1, 2], [3]]
+friendships = [[1, 4], [1, 2], [3, 4], [2, 3]]
+→ 2
+
+n = 2, languages = [[1], [1]], friendships = [[1, 2]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử từng ngôn ngữ `L`, rồi với mỗi cặp bạn chưa nói chuyện được thì dạy `L` cho ai chưa biết. Thực ra đây đã gần đúng lời giải, chỉ cần làm rõ "ai phải học".
@@ -9495,6 +11322,22 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng. Một **bộ ba liên thông** là ba đỉnh đôi một có cạnh nối (một tam giác). **Bậc** của bộ ba là số cạnh có đúng một đầu nằm trong bộ ba. Tìm bậc nhỏ nhất của một bộ ba, hoặc trả về -1 nếu đồ thị không có tam giác.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTrioDegree(n: int, edges: int[][]) → int`
+
+```text
+n = 6, edges = [[1, 2], [1, 3], [3, 2], [4, 1], [5, 2], [3, 6]]
+→ 3
+
+n = 7
+edges = [[1, 3], [4, 1], [4, 3], [2, 5], [5, 6], [6, 7], [7, 5], [2, 6]]
+→ 0
+
+n = 3, edges = [[1, 2], [2, 3], [3, 1]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -9580,6 +11423,21 @@ Bậc của bộ ba = `3 + 3 + 3 - 6 = 3`, đúng bằng ba cạnh tới `4`, `5
 
 Cho một lưới đánh dấu ô nước và ô đất. Cần gán cho mỗi ô một độ cao không âm: ô nước cao 0, hai ô kề nhau chênh nhau không quá 1, và ô cao nhất phải cao nhất có thể. Trả về lưới độ cao.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `highestPeak(isWater: int[][]) → int[][]`
+
+```text
+isWater = [[0, 1], [0, 0]]
+→ [[1, 0], [2, 1]]
+
+isWater = [[0, 0, 1], [1, 0, 0], [0, 0, 0]]
+→ [[1, 1, 0], [0, 1, 1], [1, 2, 2]]
+
+isWater = [[1]]
+→ [[0]]
+```
+
 ### Cách nghĩ
 
 - **Hiểu ràng buộc trước khi tìm thuật toán:** đi từ một ô nước, mỗi bước sang ô kề chỉ tăng được tối đa 1. Vậy một ô đất **không thể** cao hơn khoảng cách (số bước) từ nó tới ô nước gần nhất.
@@ -9662,6 +11520,25 @@ Mỗi ô chỉ được gán đúng một lần (khi còn là -1), nên không c
 ### Bài toán hỏi gì
 
 Cho một đa đồ thị vô hướng (có thể có nhiều cạnh song song) với các đỉnh 1..n. Với mỗi cặp đỉnh `a < b`, đếm số cạnh chạm vào `a` hoặc `b`. Với mỗi truy vấn `q`, cho biết có bao nhiêu cặp đỉnh có số đó **lớn hơn hẳn** `q`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPairs(n: int, edges: int[][], queries: int[]) → int[]`
+
+```text
+n = 4
+edges = [[1, 2], [2, 4], [1, 3], [2, 3], [2, 1]]
+queries = [2, 3]
+→ [6, 5]
+
+n = 5
+edges = [[1, 5], [1, 5], [3, 4], [2, 5], [1, 3], [5, 1], [2, 3], [2, 5]]
+queries = [1, 2, 3, 4, 5]
+→ [10, 10, 9, 8, 6]
+
+n = 2, edges = [[1, 2]], queries = [0, 1]
+→ [1, 0]
+```
 
 ### Cách nghĩ
 
@@ -9751,6 +11628,23 @@ Kiểm tra lại: cặp (1, 2) chỉ chạm 3 cạnh; cặp (1, 3) và (2, 3) c�
 
 Cho đồ thị vô hướng liên thông có trọng số dương, đỉnh 1..n. Gọi `dist(x)` là khoảng cách ngắn nhất từ `x` tới đỉnh `n`. Đếm số đường đi từ đỉnh 1 tới đỉnh `n` mà dọc đường `dist` **giảm hẳn** sau mỗi bước, lấy modulo 10⁹ + 7.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countRestrictedPaths(n: int, edges: int[][]) → int`
+
+```text
+n = 5
+edges = [[1, 2, 3], [1, 3, 3], [2, 3, 1], [1, 4, 2], [5, 2, 2], [3, 5, 1], [5, 4, 10]]
+→ 3
+
+n = 7
+edges = [[1, 3, 1], [4, 1, 2], [7, 3, 4], [2, 5, 3], [5, 6, 1], [6, 7, 2], [7, 5, 3], [2, 6, 4]]
+→ 1
+
+n = 2, edges = [[1, 2, 5]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Bài này là hai bài ghép lại.** Nhận ra điều đó là đã giải được một nửa.
@@ -9838,6 +11732,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi đỉnh của một đồ thị có hướng được tô một màu (một chữ cái thường). Giá trị của một đường đi là số lần xuất hiện của màu xuất hiện nhiều nhất trên đường đó. Hãy tìm giá trị lớn nhất trên mọi đường đi, hoặc trả về -1 nếu đồ thị có chu trình.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestPathValue(colors: string, edges: int[][]) → int`
+
+```text
+colors = "abaca", edges = [[0, 1], [0, 2], [2, 3], [3, 4]]
+→ 3
+
+colors = "a", edges = [[0, 0]]
+→ -1
+
+colors = "abc", edges = []
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -9928,6 +11837,39 @@ flowchart TD
 
 Có hai lưới nhị phân cùng kích thước, ô 1 là đất. Đếm số hòn đảo (nhóm ô đất liên thông theo bốn hướng) của **lưới thứ hai** mà **mọi ô** của nó cũng là đất trong lưới thứ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubIslands(grid1: int[][], grid2: int[][]) → int`
+
+```text
+grid1 = [[1, 1, 1, 0, 0],
+         [0, 1, 1, 1, 1],
+         [0, 0, 0, 0, 0],
+         [1, 0, 0, 0, 0],
+         [1, 1, 0, 1, 1]]
+grid2 = [[1, 1, 1, 0, 0],
+         [0, 0, 1, 1, 1],
+         [0, 1, 0, 0, 0],
+         [1, 0, 1, 1, 0],
+         [0, 1, 0, 1, 0]]
+→ 3
+
+grid1 = [[1, 0, 1, 0, 1],
+         [1, 1, 1, 1, 1],
+         [0, 0, 0, 0, 0],
+         [1, 1, 1, 1, 1],
+         [1, 0, 1, 0, 1]]
+grid2 = [[0, 0, 0, 0, 0],
+         [1, 1, 1, 1, 1],
+         [0, 1, 0, 1, 0],
+         [0, 1, 0, 1, 0],
+         [1, 0, 0, 0, 1]]
+→ 2
+
+grid1 = [[1]], grid2 = [[1]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tìm từng đảo trong lưới 1 và từng đảo trong lưới 2, rồi so sánh tập ô xem đảo nào chứa đảo nào. Tốn bộ nhớ và rắc rối.
@@ -10015,6 +11957,25 @@ flowchart LR
 
 Mê cung là lưới gồm ô trống `.` và tường `+`. Từ ô lối vào, tìm số bước ít nhất để tới một ô trống nằm trên **viền** lưới (không tính chính ô lối vào). Không tới được thì trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `nearestExit(maze: string[][], entrance: int[]) → int`
+
+```text
+maze = [["+", "+", ".", "+"],
+        [".", ".", ".", "+"],
+        ["+", "+", "+", "."]]
+entrance = [1, 2]
+→ 1
+
+maze = [["+", "+", "+"], [".", ".", "."], ["+", "+", "+"]]
+entrance = [1, 0]
+→ 2
+
+maze = [[".", "+"]], entrance = [0, 0]
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** DFS thử mọi đường đi rồi lấy đường ngắn nhất: số đường đi có thể bùng nổ theo cấp số mũ, và DFS không cho ra khoảng cách ngắn nhất một cách tự nhiên.
@@ -10097,6 +12058,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một lưới ban đầu toàn đất liền; mỗi ngày có thêm một ô (theo thứ tự cho trước) bị ngập nước. Tìm ngày cuối cùng mà vẫn còn đi được trên đất, theo bốn hướng, từ một ô nào đó ở hàng trên cùng xuống một ô nào đó ở hàng dưới cùng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `latestDayToCross(row: int, col: int, cells: int[][]) → int`
+
+```text
+row = 2, col = 2, cells = [[1, 1], [2, 1], [1, 2], [2, 2]]
+→ 2
+
+row = 2, col = 2, cells = [[1, 1], [1, 2], [2, 1], [2, 2]]
+→ 1
+
+row = 3
+col = 3
+cells = [[1, 2], [2, 1], [3, 3], [2, 2], [1, 1], [1, 3], [2, 3], [3, 2], [3, 1]]
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -10181,6 +12159,24 @@ Ngược lại, nếu dùng tìm kiếm nhị phân: chọn ngày `mid`, ngập 
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng với các đỉnh `0..n-1` dưới dạng danh sách cạnh. Hỏi hai đỉnh `source` và `destination` có nằm trong cùng một thành phần liên thông hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `validPath(n: int, edges: int[][], source: int, destination: int) → bool`
+
+```text
+n = 3, edges = [[0, 1], [1, 2], [2, 0]], source = 0, destination = 2
+→ true
+
+n = 6
+edges = [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]]
+source = 0
+destination = 5
+→ false
+
+n = 1, edges = [], source = 0, destination = 0
+→ true
+```
 
 ### Cách nghĩ
 
@@ -10271,6 +12267,22 @@ flowchart TD
 
 Có `n` giao lộ nối bằng các con đường hai chiều, mỗi đường mất một thời gian dương. Hãy đếm xem có bao nhiêu lộ trình khác nhau đi từ giao lộ `0` tới giao lộ `n − 1` với **tổng thời gian nhỏ nhất**, lấy kết quả modulo `10^9 + 7`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPaths(n: int, roads: int[][]) → int`
+
+```text
+n = 7
+roads = [[0, 6, 7], [0, 1, 2], [1, 2, 3], [1, 3, 3], [6, 3, 3], [3, 5, 1], [6, 5, 1], [2, 5, 1], [0, 4, 5], [4, 6, 2]]
+→ 4
+
+n = 2, roads = [[1, 0, 10]]
+→ 1
+
+n = 1, roads = []
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường đi đơn từ `0` tới `n − 1`, tính độ dài, đếm những đường ngắn nhất. Số đường đi đơn tăng theo cấp số mũ nên không khả thi.
@@ -10356,6 +12368,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một lưới 0/1, trong đó các ô 1 (đất trồng) luôn gom thành những **hình chữ nhật đặc**, và hai hình chữ nhật không bao giờ chạm nhau theo cạnh. Hãy liệt kê mọi hình chữ nhật bằng tọa độ góc trên-trái và góc dưới-phải, theo thứ tự bất kỳ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findFarmland(land: int[][]) → int[][]`
+
+```text
+land = [[1, 0, 0], [0, 1, 1], [0, 1, 1]]
+→ [[0, 0, 0, 0], [1, 1, 2, 2]]
+
+land = [[1, 1], [1, 1]]
+→ [[0, 0, 1, 1]]
+
+land = [[0]]
+→ []
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -10446,6 +12475,21 @@ flowchart LR
 
 Máy chủ 0 là máy chủ chính; mỗi máy chủ khác gửi một tin nhắn tới nó lúc thời điểm 0, tin đi theo đường ngắn nhất (mỗi cạnh mất 1 giây) và được trả lời ngược lại theo cùng cách. Khi chưa nhận được phản hồi, máy chủ `i` gửi lại mỗi `patience[i]` giây. Tìm giây đầu tiên mà mạng không còn tin nhắn nào đang di chuyển.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `networkBecomesIdle(edges: int[][], patience: int[]) → int`
+
+```text
+edges = [[0, 1], [1, 2]], patience = [0, 2, 1]
+→ 8
+
+edges = [[0, 1], [0, 2], [1, 2]], patience = [0, 10, 10]
+→ 3
+
+edges = [[0, 1]], patience = [0, 1]
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng giây, theo dõi mọi tin nhắn trên mạng: số tin nhắn và số giây đều có thể rất lớn.
@@ -10533,6 +12577,24 @@ Công thức cho đúng: `last = (4 - 1) // 1 · 1 = 3`, `finish = 3 + 4 = 7`. N
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng liên thông, mọi cạnh tốn cùng một khoảng thời gian `time`. Mỗi đỉnh có đèn giao thông, tất cả đổi màu cùng lúc mỗi `change` phút, bắt đầu bằng xanh; chỉ được rời đỉnh khi đèn xanh, gặp đèn đỏ phải đứng chờ. Được phép đi lại đỉnh và cạnh cũ. Xuất phát từ đỉnh 1 lúc 0, hãy tìm thời điểm đến đỉnh `n` nhỏ nhất mà **lớn hơn ngặt** thời điểm đến sớm nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `secondMinimum(n: int, edges: int[][], time: int, change: int) → int`
+
+```text
+n = 5
+edges = [[1, 2], [1, 3], [1, 4], [3, 4], [4, 5]]
+time = 3
+change = 5
+→ 13
+
+n = 2, edges = [[1, 2]], time = 3, change = 2
+→ 11
+
+n = 3, edges = [[1, 2], [2, 3], [1, 3]], time = 1, change = 1
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -10628,6 +12690,21 @@ flowchart TD
 
 Cho một cây nhị phân với các nút `0..n-1`, biểu diễn bằng mảng cha (gốc là 0). Nếu xóa một nút cùng các cạnh của nó, cây vỡ thành vài mảnh; **điểm** của nút là tích kích thước các mảnh. Hãy đếm số nút có điểm cao nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countHighestScoreNodes(parents: int[]) → int`
+
+```text
+parents = [-1, 2, 0, 2, 0]
+→ 3
+
+parents = [-1, 2, 0]
+→ 2
+
+parents = [-1, 0]
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, xóa nó rồi duyệt đồ thị để đếm kích thước từng mảnh. Mỗi nút tốn O(n), tổng O(n²): quá chậm với n = 10^5.
@@ -10714,6 +12791,23 @@ flowchart LR
 
 Có `n` khóa học, mỗi khóa cần một số tháng nhất định để hoàn thành, và một số quan hệ "khóa này phải xong trước khi khóa kia bắt đầu" (không có chu trình). Được học song song bao nhiêu khóa cũng được. Hãy tìm số tháng ít nhất để hoàn thành tất cả.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumTime(n: int, relations: int[][], time: int[]) → int`
+
+```text
+n = 3, relations = [[1, 3], [2, 3]], time = [3, 2, 5]
+→ 8
+
+n = 5
+relations = [[1, 5], [2, 5], [3, 5], [3, 4], [4, 5]]
+time = [1, 2, 3, 4, 5]
+→ 12
+
+n = 1, relations = [], time = [7]
+→ 7
+```
+
 ### Cách nghĩ
 
 - **Song song không giới hạn đổi hẳn bản chất bài toán:** không cần lên lịch hay chọn khóa nào học trước; mỗi khóa cứ bắt đầu **ngay khi** khóa tiên quyết cuối cùng của nó xong. Trì hoãn chẳng bao giờ có lợi.
@@ -10799,6 +12893,21 @@ flowchart TD
 
 Bắt đầu với `x = start`. Mỗi thao tác chọn một số trong mảng `nums` rồi cộng, trừ hoặc XOR số đó vào `x`. Chỉ được thao tác khi `x` còn nằm trong `[0, 1000]`, nhưng kết quả được phép vượt ra ngoài. Tìm số thao tác ít nhất để `x` bằng `goal`, hoặc -1 nếu không thể.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumOperations(nums: int[], start: int, goal: int) → int`
+
+```text
+nums = [2, 4, 12], start = 2, goal = 12
+→ 2
+
+nums = [3, 5, 7], start = 0, goal = -4
+→ 2
+
+nums = [2, 8, 16], start = 0, goal = 1
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Nhận dạng:** "số thao tác ít nhất", mỗi thao tác có chi phí 1, trạng thái là một con số. Đây là **đường đi ngắn nhất trên đồ thị không trọng số**, tức là BFS.
@@ -10882,6 +12991,23 @@ Thứ tự hai câu hỏi trong sơ đồ chính là điểm mấu chốt của 
 ### Bài toán hỏi gì
 
 Có `n` người. Tình bạn có tính bắc cầu: bạn của bạn cũng nằm chung một nhóm. Một số cặp người **không bao giờ** được nằm chung nhóm, dù trực tiếp hay gián tiếp. Các lời mời kết bạn đến lần lượt; với mỗi lời mời, chấp nhận (và gộp hai nhóm) chỉ khi việc gộp không vi phạm cặp cấm nào. Trả về kết quả chấp nhận hay từ chối cho từng lời mời.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `friendRequests(n: int, restrictions: int[][], requests: int[][]) → bool[]`
+
+```text
+n = 3, restrictions = [[0, 1]], requests = [[0, 2], [2, 1]]
+→ [true, false]
+
+n = 3, restrictions = [[0, 1]], requests = [[1, 2], [0, 2]]
+→ [true, false]
+
+n = 5
+restrictions = [[0, 1], [1, 2], [2, 3]]
+requests = [[0, 4], [1, 2], [3, 1], [3, 4]]
+→ [true, false, true, false]
+```
 
 ### Cách nghĩ
 
@@ -10970,6 +13096,23 @@ flowchart TD
 
 Người số 0 biết một bí mật và kể cho `firstPerson` ở thời điểm 0. Sau đó có nhiều cuộc gặp, mỗi cuộc gặp giữa hai người vào một thời điểm; ai biết bí mật sẽ kể cho người kia ngay lập tức, và bí mật có thể lan qua nhiều cuộc gặp diễn ra **cùng một thời điểm**. Trả về tất cả những người biết bí mật ở cuối cùng (thứ tự tuỳ ý).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findAllPeople(n: int, meetings: int[][], firstPerson: int) → int[]`
+
+```text
+n = 6, meetings = [[1, 2, 5], [2, 3, 8], [1, 5, 10]], firstPerson = 1
+→ [0, 1, 2, 3, 5]
+
+n = 4, meetings = [[3, 1, 3], [1, 2, 2], [0, 3, 3]], firstPerson = 3
+→ [0, 1, 3]
+
+n = 5, meetings = [[3, 4, 2], [1, 2, 1], [2, 3, 1]], firstPerson = 1
+→ [0, 1, 2, 3, 4]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** coi mọi cuộc gặp là cạnh của một đồ thị rồi tìm thành phần liên thông chứa người 0. Sai, vì **thời gian có chiều**: nếu A gặp B lúc 5 rồi B mới biết bí mật lúc 8, thì A không biết được.
@@ -11053,6 +13196,23 @@ Nếu quên bước đặt lại, ở `t = 7` cả 3 cũng bị coi là biết b
 ### Bài toán hỏi gì
 
 Cho một danh sách các cặp `[đầu, cuối]`. Hãy xếp **tất cả** các cặp thành một hàng sao cho phần cuối của mỗi cặp bằng phần đầu của cặp kế tiếp. Đề đảm bảo luôn có cách xếp; trả về một cách bất kỳ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `validArrangement(pairs: int[][]) → int[][]`
+
+```text
+pairs = [[5, 1], [4, 5], [11, 9], [9, 4]]
+→ [[11, 9], [9, 4], [4, 5], [5, 1]]
+
+pairs = [[1, 3], [3, 2], [2, 1]]
+→ [[1, 3], [3, 2], [2, 1]]
+
+pairs = [[1, 2], [1, 3], [2, 1]]
+→ [[1, 2], [2, 1], [1, 3]]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -11142,6 +13302,21 @@ Ngõ cụt `3` được ghi **đầu tiên**, nên sau khi đảo nó nằm **cu
 
 Mỗi quả bom có toạ độ tâm và bán kính nổ. Khi một quả nổ, mọi quả bom có tâm nằm trong (hoặc trên) vòng tròn nổ của nó cũng nổ theo, và dây chuyền cứ thế tiếp tục. Được kích nổ đúng một quả, hỏi tối đa bao nhiêu quả bom sẽ nổ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumDetonation(bombs: int[][]) → int`
+
+```text
+bombs = [[2, 1, 3], [6, 1, 4]]
+→ 2
+
+bombs = [[1, 1, 5], [10, 10, 5]]
+→ 1
+
+bombs = [[1, 2, 3], [2, 3, 1], [3, 4, 2], [4, 5, 3], [5, 6, 4]]
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng trực tiếp: kích quả `s`, lặp lại "tìm quả nào trong vòng nổ của các quả đã nổ" cho tới khi không còn quả mới. Làm vậy cho mọi `s` vẫn ổn với n nhỏ, nhưng nếu mỗi lần lại tính khoảng cách từ đầu thì lãng phí và dễ viết rối.
@@ -11224,6 +13399,29 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi công thức nấu ăn cần một danh sách nguyên liệu, và một nguyên liệu có thể lại chính là một công thức khác. Ta có sẵn vô hạn một số nguyên liệu cơ bản. Hãy liệt kê mọi công thức có thể nấu được, theo thứ tự bất kỳ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findAllRecipes(recipes: string[], ingredients: string[][], supplies: string[]) → string[]`
+
+```text
+recipes = ["bread"]
+ingredients = [["yeast", "flour"]]
+supplies = ["yeast", "flour", "corn"]
+→ ["bread"]
+
+recipes = ["bread", "sandwich"]
+ingredients = [["yeast", "flour"], ["bread", "meat"]]
+supplies = ["yeast", "flour", "meat"]
+→ ["bread", "sandwich"]
+
+recipes = ["bread", "sandwich", "burger"]
+ingredients = [["yeast", "flour"], ["bread", "meat"], ["sandwich", "meat", "bread"]]
+supplies = ["yeast", "flour", "meat"]
+→ ["bread", "sandwich", "burger"]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -11311,6 +13509,21 @@ Nếu thêm hai công thức `x` cần `y` và `y` cần `x`, bộ đếm của 
 ### Bài toán hỏi gì
 
 Mỗi nhân viên có đúng một đồng nghiệp yêu thích (không phải chính mình) và chỉ dự họp nếu được ngồi **cạnh** người đó ở một bàn tròn. Hãy tìm số nhân viên lớn nhất có thể mời sao cho ai cũng ngồi cạnh người mình yêu thích.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumInvitations(favorite: int[]) → int`
+
+```text
+favorite = [2, 2, 1, 2]
+→ 3
+
+favorite = [1, 2, 0]
+→ 3
+
+favorite = [3, 0, 1, 4, 1]
+→ 4
+```
 
 ### Cách nghĩ
 
@@ -11416,6 +13629,30 @@ flowchart TD
 
 Một lưới gồm tường (0), ô trống (1) và ô có hàng (số lớn hơn 1 là giá). Từ ô xuất phát, đi bốn hướng, hãy tìm tối đa `k` món hàng đi tới được và có giá trong một khoảng cho trước, xếp hạng theo: quãng đường ngắn hơn, rồi giá thấp hơn, rồi hàng nhỏ hơn, rồi cột nhỏ hơn. Trả về vị trí của chúng theo thứ hạng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `highestRankedKItems(grid: int[][], pricing: int[], start: int[], k: int) → int[][]`
+
+```text
+grid = [[1, 2, 0, 1], [1, 3, 0, 1], [0, 2, 5, 1]]
+pricing = [2, 5]
+start = [0, 0]
+k = 3
+→ [[0, 1], [1, 1], [2, 1]]
+
+grid = [[1, 2, 0, 1], [1, 3, 3, 1], [0, 2, 5, 1]]
+pricing = [2, 3]
+start = [2, 3]
+k = 2
+→ [[2, 1], [1, 2]]
+
+grid = [[1, 1, 1], [0, 0, 1], [2, 3, 4]]
+pricing = [2, 3]
+start = [0, 0]
+k = 3
+→ [[2, 1], [2, 0]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS toàn bộ lưới để có khoảng cách mọi ô, gom mọi món hợp lệ thành bộ `(khoảng cách, giá, hàng, cột)`, sắp xếp rồi lấy `k` món đầu. Đúng, O(RC log RC), chấp nhận được, nhưng luôn duyệt hết lưới.
@@ -11499,6 +13736,23 @@ Món ở `(2,2)` giá 5 cũng hợp lệ nhưng ở tầng 4, ta đã dừng tr�
 ### Bài toán hỏi gì
 
 Cho một đồ thị có hướng không chu trình (DAG) với các đỉnh `0..n-1`. Với mỗi đỉnh, liệt kê tất cả các đỉnh có đường đi tới nó (tổ tiên của nó), theo thứ tự tăng dần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getAncestors(n: int, edges: int[][]) → int[][]`
+
+```text
+n = 8
+edges = [[0, 3], [0, 4], [1, 3], [2, 4], [2, 7], [3, 5], [3, 6], [3, 7], [4, 6]]
+→ [[], [], [], [0, 1], [0, 2], [0, 1, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3]]
+
+n = 5
+edges = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]
+→ [[], [0], [0, 1], [0, 1, 2], [0, 1, 2, 3]]
+
+n = 1, edges = []
+→ [[]]
+```
 
 ### Cách nghĩ
 
@@ -11587,6 +13841,25 @@ Mẹo cài đặt: thay vì tạo mảng `seen` mới cho mỗi lượt, lưu **
 
 Cho đồ thị **có hướng**, trọng số dương, cùng ba đỉnh `src1`, `src2`, `dest`. Chọn một tập cạnh có tổng trọng số nhỏ nhất sao cho cả `src1` lẫn `src2` đều đi tới được `dest` chỉ bằng các cạnh đã chọn. Trả về tổng đó, hoặc -1 nếu không làm được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumWeight(n: int, edges: int[][], src1: int, src2: int, dest: int) → int`
+
+```text
+n = 6
+edges = [[0, 2, 2], [0, 5, 6], [1, 0, 3], [1, 4, 5], [2, 1, 1], [2, 3, 3], [2, 3, 4], [3, 4, 2], [4, 5, 1]]
+src1 = 0
+src2 = 1
+dest = 5
+→ 9
+
+n = 3, edges = [[0, 1, 1], [2, 1, 1]], src1 = 0, src2 = 1, dest = 2
+→ -1
+
+n = 3, edges = [[0, 2, 5], [1, 2, 7]], src1 = 0, src2 = 1, dest = 2
+→ 12
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** cộng đường ngắn nhất `src1 → dest` với `src2 → dest`. Sai, vì hai đường có thể **dùng chung** cạnh, và cạnh chung chỉ được tính một lần. Đi chung một đoạn dài có thể rẻ hơn hai đường riêng.
@@ -11672,6 +13945,23 @@ flowchart TD
 
 Cho một đồ thị vô hướng, mỗi đỉnh có một điểm. Tìm một đường đi gồm **đúng 4 đỉnh phân biệt** (hai đỉnh liền kề phải có cạnh nối) có tổng điểm lớn nhất. Nếu không tồn tại thì trả về -1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumScore(scores: int[], edges: int[][]) → int`
+
+```text
+scores = [5, 2, 9, 8, 4]
+edges = [[0, 1], [1, 2], [2, 3], [0, 2], [1, 3], [2, 4]]
+→ 24
+
+scores = [9, 20, 6, 4, 11, 12]
+edges = [[0, 3], [5, 3], [2, 4], [1, 3]]
+→ -1
+
+scores = [1, 1, 1, 1], edges = [[0, 1], [1, 2], [2, 3]]
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi bộ 4 đỉnh, hoặc từ mỗi đỉnh đi DFS độ sâu 3. Với 5 × 10^4 đỉnh và cạnh, số đường đi có thể bùng nổ (một đỉnh bậc cao tạo ra rất nhiều cặp).
@@ -11751,6 +14041,25 @@ Ví dụ `scores = [5, 2, 9, 8, 4]`, các cạnh `0-1, 1-2, 2-3, 0-2, 1-3, 2-4`.
 ### Bài toán hỏi gì
 
 Trên lưới gồm cỏ, lửa và tường, bạn đứng ở góc trên trái và cần tới nhà an toàn ở góc dưới phải. Mỗi phút bạn đi một bước, sau đó lửa lan sang mọi ô cỏ kề bên. Hỏi bạn có thể đứng chờ ở vị trí xuất phát nhiều nhất bao nhiêu phút mà vẫn thoát được: trả về `-1` nếu không thể thoát, `10^9` nếu chờ bao lâu cũng được. Tới nhà an toàn cùng lúc với lửa vẫn tính là thoát, còn ở các ô khác bạn phải tới trước lửa.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumMinutes(grid: int[][]) → int`
+
+```text
+grid = [[0, 2, 0, 0, 0, 0, 0],
+        [0, 0, 0, 2, 2, 1, 0],
+        [0, 2, 0, 0, 1, 2, 0],
+        [0, 0, 2, 2, 2, 0, 2],
+        [0, 0, 0, 0, 0, 0, 0]]
+→ 3
+
+grid = [[0, 0, 0, 0], [0, 1, 2, 0], [0, 2, 0, 0]]
+→ -1
+
+grid = [[0, 0, 0], [2, 2, 0], [1, 2, 0]]
+→ 1000000000
+```
 
 ### Cách nghĩ
 
@@ -11850,6 +14159,21 @@ Vì sao "lửa không bao giờ tới đích" nghĩa là an toàn mãi mãi? M�
 
 Trên một lưới gồm ô trống (0) và chướng ngại (1), đi theo bốn hướng từ góc trên trái tới góc dưới phải. Hỏi phải dỡ bỏ ít nhất bao nhiêu chướng ngại để có đường đi.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumObstacles(grid: int[][]) → int`
+
+```text
+grid = [[0, 1, 1], [1, 1, 0], [1, 1, 0]]
+→ 2
+
+grid = [[0, 1, 0, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 1, 0]]
+→ 0
+
+grid = [[0, 0]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Mô hình hoá:** "dỡ một chướng ngại rồi bước lên nó" chẳng khác gì **trả 1 đồng để vào ô đó**; vào ô trống thì miễn phí. Bài toán thành tìm **đường đi ngắn nhất** trên đồ thị lưới, trọng số cạnh là giá trị của ô đích: 0 hoặc 1.
@@ -11941,6 +14265,21 @@ Hai ô trống cuối cột phải được đẩy vào **đầu** deque nên đ
 
 Cho đồ thị vô hướng `n` đỉnh. Đếm số cặp đỉnh khác nhau (không tính thứ tự) mà **không có đường đi** giữa chúng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPairs(n: int, edges: int[][]) → int`
+
+```text
+n = 3, edges = [[0, 1], [0, 2], [1, 2]]
+→ 0
+
+n = 7, edges = [[0, 2], [0, 5], [2, 4], [1, 6], [5, 4]]
+→ 14
+
+n = 1, edges = []
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cặp đỉnh, chạy BFS kiểm tra đường đi: O(n² · (n + e)), không khả thi khi `n` tới 10⁵.
@@ -12027,6 +14366,22 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây có giá trị ở mỗi đỉnh. Xóa **hai cạnh khác nhau** để cây tách thành ba thành phần; tính XOR các giá trị trong từng thành phần. Điểm là XOR lớn nhất trừ XOR nhỏ nhất. Tìm điểm nhỏ nhất qua mọi cách chọn hai cạnh.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumScore(nums: int[], edges: int[][]) → int`
+
+```text
+nums = [1, 5, 5, 4, 11], edges = [[0, 1], [1, 2], [1, 3], [3, 4]]
+→ 9
+
+nums = [5, 5, 2, 4, 4, 2]
+edges = [[0, 1], [1, 2], [5, 2], [4, 3], [1, 3]]
+→ 0
+
+nums = [1, 2, 3], edges = [[0, 1], [1, 2]]
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -12129,6 +14484,21 @@ flowchart TD
 
 Cho một đồ thị có hướng `n` đỉnh, mỗi đỉnh có **tối đa một** cạnh đi ra (`edges[i] = -1` nghĩa là không có). Cho hai đỉnh xuất phát. Tìm đỉnh đi tới được từ cả hai sao cho quãng đường **dài hơn** trong hai quãng đường là ngắn nhất; nếu hòa thì lấy chỉ số nhỏ nhất, nếu không có thì trả về -1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `closestMeetingNode(edges: int[], node1: int, node2: int) → int`
+
+```text
+edges = [2, 2, 3, -1], node1 = 0, node2 = 1
+→ 2
+
+edges = [1, 2, -1], node1 = 0, node2 = 2
+→ 2
+
+edges = [-1], node1 = 0, node2 = 0
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Cách tổng quát:** chạy BFS từ mỗi đỉnh xuất phát để có khoảng cách tới mọi đỉnh, rồi chọn đỉnh tối ưu. Cách này đúng cho mọi đồ thị.
@@ -12209,6 +14579,21 @@ Sau khi có `d1` và `d2`, duyệt `i` từ 0 tới `n − 1`, chỉ xét đỉn
 ### Bài toán hỏi gì
 
 Cho một đồ thị có hướng `n` đỉnh, mỗi đỉnh có **tối đa một** cạnh đi ra. Trả về số đỉnh trên chu trình dài nhất, hoặc -1 nếu đồ thị không có chu trình.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestCycle(edges: int[]) → int`
+
+```text
+edges = [3, 3, 4, 2, 3]
+→ 3
+
+edges = [2, -1, 3, 1]
+→ -1
+
+edges = [1, 0]
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -12297,6 +14682,25 @@ flowchart TD
 
 Cho một cây vô hướng `n` đỉnh và một danh sách đỉnh bị cấm (không bao giờ có đỉnh 0). Đếm số đỉnh có thể đi tới từ đỉnh 0 mà không bước qua đỉnh bị cấm nào, tính cả đỉnh 0.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reachableNodes(n: int, edges: int[][], restricted: int[]) → int`
+
+```text
+n = 7
+edges = [[0, 1], [1, 2], [3, 1], [4, 0], [0, 5], [5, 6]]
+restricted = [4, 5]
+→ 4
+
+n = 7
+edges = [[0, 1], [0, 2], [0, 5], [0, 4], [3, 2], [6, 5]]
+restricted = [4, 2, 1]
+→ 3
+
+n = 2, edges = [[0, 1]], restricted = [1]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Nhận dạng:** đây là bài **tìm các đỉnh liên thông** từ một đỉnh nguồn, chỉ khác là một số đỉnh bị "xóa" khỏi đồ thị. Không cần gì cao siêu: BFS hoặc DFS từ đỉnh 0.
@@ -12381,6 +14785,21 @@ flowchart TD
 
 Trong một đồ thị có hướng, mỗi đỉnh `i` có đúng một cạnh đi ra, tới `edges[i]`. Điểm của một đỉnh là tổng nhãn của các đỉnh trỏ tới nó. Tìm đỉnh có điểm cao nhất; nếu hòa, chọn nhãn nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `edgeScore(edges: int[]) → int`
+
+```text
+edges = [1, 0, 0, 0, 0, 7, 7, 5]
+→ 7
+
+edges = [2, 0, 0, 2]
+→ 0
+
+edges = [1, 0]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Đừng để chữ "đồ thị" đánh lừa:** không cần BFS, DFS hay tìm chu trình. Điểm của một đỉnh chỉ phụ thuộc các cạnh **đi vào** nó, và mỗi cạnh `i → edges[i]` đóng góp đúng `i` cho đích của nó.
@@ -12463,6 +14882,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cần xếp các số từ `1` đến `k` vào một lưới `k x k` (mỗi số đúng một lần, ô còn lại là 0) sao cho thỏa hai danh sách ràng buộc: một danh sách nói số nào phải nằm ở **hàng cao hơn** số nào, danh sách kia nói số nào phải nằm ở **cột bên trái** số nào. Trả về một lưới hợp lệ bất kỳ, hoặc `[]` nếu không có.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `buildMatrix(k: int, rowConditions: int[][], colConditions: int[][]) → int[][]`
+
+```text
+k = 3
+rowConditions = [[1, 2], [3, 2]]
+colConditions = [[2, 1], [3, 2]]
+→ [[0, 0, 1], [3, 0, 0], [0, 2, 0]]
+
+k = 3
+rowConditions = [[1, 2], [2, 3], [3, 1], [2, 3]]
+colConditions = [[2, 1]]
+→ []
+
+k = 2, rowConditions = [[1, 2]], colConditions = [[1, 2]]
+→ [[1, 0], [0, 2]]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -12559,6 +14999,21 @@ Kiểm tra: `1` ở hàng 0, `3` ở hàng 1, cả hai đều trên `2` ở hàn
 
 Mỗi nút của một cây mang một giá trị. Một đường đi là tốt nếu hai đầu có giá trị bằng nhau và không nút nào trên đường có giá trị lớn hơn hai đầu. Đếm số đường đi tốt (đường đi và chiều ngược của nó tính là một; mỗi nút đơn lẻ cũng là một đường tốt).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfGoodPaths(vals: int[], edges: int[][]) → int`
+
+```text
+vals = [1, 3, 2, 1, 3], edges = [[0, 1], [0, 2], [2, 3], [2, 4]]
+→ 6
+
+vals = [1, 1, 2, 2, 3], edges = [[0, 1], [1, 2], [2, 3], [2, 4]]
+→ 7
+
+vals = [1], edges = []
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cặp nút cùng giá trị, đi đường giữa chúng và kiểm tra giá trị lớn nhất: O(n²) cặp, mỗi cặp O(n). Không khả thi với n tới 3 · 10^4.
@@ -12643,6 +15098,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Mỗi đỉnh của một cây mang một giá trị dương. Hãy xóa một số cạnh sao cho mọi thành phần liên thông còn lại có **cùng tổng giá trị**, và trả về số cạnh xóa được nhiều nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `componentValue(nums: int[], edges: int[][]) → int`
+
+```text
+nums = [6, 2, 2, 2, 6], edges = [[0, 1], [1, 2], [1, 3], [3, 4]]
+→ 2
+
+nums = [2], edges = []
+→ 0
+
+nums = [1, 1, 1, 1], edges = [[0, 1], [1, 2], [2, 3]]
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -12738,6 +15208,23 @@ Duyệt **ngược thứ tự BFS** cho ta con trước cha mà không cần đ�
 
 Một cây gốc tại nút 0, mỗi nút có một cánh cổng với số tiền (âm là phải trả, dương là được nhận). Alice đi từ gốc xuống một lá, đồng thời Bob đi từ nút của mình lên gốc, cùng tốc độ. Ai tới cổng trước thì lấy trọn số tiền; tới cùng lúc thì chia đôi; tới sau thì cổng đã mở, không được gì. Tìm **thu nhập ròng lớn nhất** Alice có thể đạt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mostProfitablePath(edges: int[][], bob: int, amount: int[]) → int`
+
+```text
+edges = [[0, 1], [1, 2], [1, 3], [3, 4]]
+bob = 3
+amount = [-2, 4, 2, -4, 6]
+→ 6
+
+edges = [[0, 1]], bob = 1, amount = [-7280, 2350]
+→ -7280
+
+edges = [[0, 1], [0, 2]], bob = 2, amount = [10, -4, 8]
+→ 10
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng giây cho mỗi lá mà Alice có thể chọn, mỗi lần đi lại cả đường của Bob: O(n²) với cây dạng chuỗi 10⁵ nút, quá chậm.
@@ -12824,6 +15311,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các thành phố nối với nhau thành một cây, thủ đô là đỉnh 0. Mỗi thành phố khác cử một đại diện lái xe về thủ đô; xe có số ghế cố định, đại diện được phép xuống xe này lên xe khác ở bất kỳ thành phố nào, và mỗi xe đi qua một con đường tốn một lít xăng. Tìm tổng lượng xăng ít nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumFuelCost(roads: int[][], seats: int) → int`
+
+```text
+roads = [[0, 1], [0, 2], [0, 3]], seats = 5
+→ 3
+
+roads = [[3, 1], [3, 2], [1, 0], [0, 4], [0, 5], [4, 6]], seats = 2
+→ 7
+
+roads = [], seats = 1
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -12913,6 +15415,21 @@ flowchart TD
 
 Có `n` thành phố nối bởi các con đường hai chiều có độ dài. **Điểm** của một đường đi là độ dài con đường **ngắn nhất** trên đường đi đó, và đường đi được phép lặp lại thành phố lẫn con đường. Tìm điểm nhỏ nhất có thể của một đường đi từ thành phố 1 tới thành phố `n` (đề đảm bảo hai thành phố này liên thông).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minScore(n: int, roads: int[][]) → int`
+
+```text
+n = 4, roads = [[1, 2, 9], [2, 3, 6], [2, 4, 5], [1, 4, 7]]
+→ 5
+
+n = 4, roads = [[1, 2, 2], [1, 3, 4], [3, 4, 7]]
+→ 2
+
+n = 2, roads = [[1, 2, 10000]]
+→ 10000
+```
+
 ### Cách nghĩ
 
 - **Phản xạ sai:** thấy chữ "đường đi" và "nhỏ nhất" là nghĩ ngay tới Dijkstra. Nhưng điểm ở đây không phải tổng độ dài, mà là **min** các cạnh, và ta muốn min đó càng nhỏ càng tốt.
@@ -12997,6 +15514,21 @@ flowchart TD
 
 Chia các đỉnh của một đồ thị vô hướng (có thể không liên thông) vào các nhóm đánh số 1, 2, 3, ... sao cho hai đầu của mỗi cạnh luôn nằm ở hai nhóm có số thứ tự **chênh nhau đúng 1**. Tìm số nhóm lớn nhất có thể, hoặc trả về -1 nếu không có cách chia nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `magnificentSets(n: int, edges: int[][]) → int`
+
+```text
+n = 6, edges = [[1, 2], [1, 4], [1, 5], [2, 6], [2, 3], [4, 6]]
+→ 4
+
+n = 3, edges = [[1, 2], [2, 3], [3, 1]]
+→ -1
+
+n = 1, edges = []
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Khi nào bất khả thi?** Đi dọc một cạnh, số nhóm đổi đúng 1 nên **tính chẵn lẻ** đổi. Một chu trình độ dài lẻ sẽ quay về đỉnh xuất phát với tính chẵn lẻ khác, mâu thuẫn. Vậy đồ thị phải là **đồ thị hai phía**; có chu trình lẻ thì trả về -1.
@@ -13079,6 +15611,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một lưới số và nhiều truy vấn. Với mỗi truy vấn `q`, xuất phát từ ô trên cùng bên trái, chỉ được bước sang ô kề cạnh có giá trị **nhỏ hơn hẳn** `q`; điểm của truy vấn là số ô khác nhau đi tới được (0 nếu ngay ô đầu đã không nhỏ hơn `q`). Trả về điểm cho từng truy vấn.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxPoints(grid: int[][], queries: int[]) → int[]`
+
+```text
+grid = [[1, 2, 3], [2, 5, 7], [3, 5, 1]], queries = [5, 6, 2]
+→ [5, 8, 1]
+
+grid = [[5, 2, 1], [1, 1, 2]], queries = [3]
+→ [0]
+
+grid = [[7]], queries = [7, 8, 1]
+→ [0, 1, 0]
+```
 
 ### Cách nghĩ
 
@@ -13163,6 +15710,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng (không có cạnh lặp, không có khuyên). Hỏi có thể thêm **tối đa hai cạnh mới** (cũng không lặp, không khuyên) để mọi đỉnh đều có bậc chẵn hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isPossible(n: int, edges: int[][]) → bool`
+
+```text
+n = 5, edges = [[1, 2], [2, 3], [3, 4], [4, 2], [1, 4], [2, 5]]
+→ true
+
+n = 4, edges = [[1, 2], [3, 4]]
+→ true
+
+n = 4, edges = [[1, 2], [1, 3], [1, 4]]
+→ false
+```
 
 ### Cách nghĩ
 
@@ -13257,6 +15819,21 @@ Sau khi thêm, `a` và `b` mỗi đỉnh tăng 1 (thành chẵn), `c` tăng 2 (v
 
 Bắt đầu ở ô trên cùng bên trái tại thời điểm 0. Mỗi giây **bắt buộc** bước sang một ô kề cạnh, và chỉ được vào một ô khi đồng hồ đã đạt tới giá trị ghi trên ô đó. Tìm thời điểm sớm nhất tới được ô dưới cùng bên phải, hoặc -1 nếu không bao giờ tới được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumTime(grid: int[][]) → int`
+
+```text
+grid = [[0, 1, 3, 2], [5, 1, 2, 5], [4, 3, 8, 6]]
+→ 7
+
+grid = [[0, 2, 4], [3, 2, 1], [1, 0, 4]]
+→ -1
+
+grid = [[0, 1], [1, 1]]
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** BFS theo trạng thái `(ô, thời gian)`. Thời gian có thể tới 10^5 trên lưới 10^5 ô, số trạng thái quá lớn.
@@ -13344,6 +15921,29 @@ Ví dụ lưới `[[0,1],[2,5]]`: đến ô `(0,1)` lúc 1. Ô đích đòi 5, `
 
 Một bàn cờ `n x n` chứa mỗi số từ `0` tới `n² - 1` đúng một lần; số trong ô cho biết quân mã đi tới ô đó ở bước thứ mấy. Kiểm tra xem đây có phải một hành trình hợp lệ của quân mã xuất phát từ góc trên bên trái hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkValidGrid(grid: int[][]) → bool`
+
+```text
+grid = [[0, 11, 16, 5, 20],
+        [17, 4, 19, 10, 15],
+        [12, 1, 8, 21, 6],
+        [3, 18, 23, 14, 9],
+        [24, 13, 2, 7, 22]]
+→ true
+
+grid = [[0, 3, 6], [5, 8, 1], [2, 7, 4]]
+→ false
+
+grid = [[24, 11, 16, 5, 20],
+        [17, 4, 19, 10, 15],
+        [12, 1, 8, 21, 6],
+        [3, 18, 23, 14, 9],
+        [0, 13, 2, 7, 22]]
+→ false
+```
+
 ### Cách nghĩ
 
 - **Cái bẫy:** thấy chữ "quân mã" và tag DFS/BFS, dễ nghĩ phải tìm đường đi. Nhưng đề **không** yêu cầu tìm hành trình: hành trình đã được ghi sẵn trên bàn cờ. Việc của ta chỉ là **kiểm tra**.
@@ -13422,6 +16022,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một cây có một số đỉnh chứa đồng xu. Đứng ở một đỉnh thì nhặt được mọi đồng xu cách đỉnh đó không quá 2 cạnh. Chọn điểm xuất phát tùy ý, phải nhặt hết đồng xu rồi quay về điểm xuất phát; tìm số cạnh phải đi ít nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `collectTheCoins(coins: int[], edges: int[][]) → int`
+
+```text
+coins = [1, 0, 0, 0, 0, 1]
+edges = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]]
+→ 2
+
+coins = [0, 0, 0, 1, 1, 0, 0, 1]
+edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [5, 6], [5, 7]]
+→ 2
+
+coins = [1], edges = []
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -13508,6 +16125,22 @@ Lưu ý: hai lượt bóc lá phải xóa **tất cả lá cùng lúc** trong m�
 
 Cho một đồ thị vô hướng đơn (không có cạnh lặp, không có khuyên). Tìm độ dài **chu trình ngắn nhất** của đồ thị, hoặc trả về -1 nếu đồ thị không có chu trình.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findShortestCycle(n: int, edges: int[][]) → int`
+
+```text
+n = 7
+edges = [[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 6], [6, 3]]
+→ 3
+
+n = 4, edges = [[0, 1], [0, 2]]
+→ -1
+
+n = 2, edges = [[0, 1]]
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi chu trình bằng DFS: số chu trình có thể bùng nổ theo cấp số mũ.
@@ -13589,6 +16222,21 @@ Vì sao phải kiểm tra cha: trong đồ thị vô hướng, cạnh cây `cha 
 ### Bài toán hỏi gì
 
 Một mảng dài `n` có duy nhất một số 1 ở vị trí `p`, còn lại là 0. Mỗi thao tác đảo ngược một đoạn con dài đúng `k`, nhưng số 1 không bao giờ được rơi vào các vị trí bị cấm. Với mọi vị trí, tìm số thao tác ít nhất để đưa số 1 tới đó, hoặc -1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minReverseOperations(n: int, p: int, banned: int[], k: int) → int[]`
+
+```text
+n = 4, p = 0, banned = [1, 2], k = 4
+→ [0, -1, -1, 1]
+
+n = 5, p = 0, banned = [2, 4], k = 3
+→ [0, -1, -1, -1, -1]
+
+n = 4, p = 2, banned = [0, 1, 3], k = 1
+→ [-1, -1, 0, -1]
+```
 
 ### Cách nghĩ
 
@@ -13686,6 +16334,21 @@ Hai vị trí `n` và `n + 1` là lính canh (một cho mỗi tính chẵn lẻ)
 
 Trên một lưới, từ ô góc trên trái, giá trị của mỗi ô cho biết ta được nhảy tối đa bao xa sang **phải** (trong cùng hàng) hoặc xuống **dưới** (trong cùng cột). Tìm số ô ít nhất phải đi qua (tính cả ô đầu và ô cuối) để tới ô góc dưới phải, hoặc -1 nếu không tới được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumVisitedCells(grid: int[][]) → int`
+
+```text
+grid = [[3, 4, 2, 1], [4, 2, 3, 1], [2, 1, 0, 0], [2, 4, 0, 0]]
+→ 4
+
+grid = [[3, 4, 2, 1], [4, 2, 1, 1], [2, 1, 1, 0], [3, 4, 1, 0]]
+→ 3
+
+grid = [[2, 1, 0], [1, 0, 0]]
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Mô hình hoá:** mỗi bước nhảy tốn như nhau, nên đây là bài **đường đi ngắn nhất trên đồ thị không trọng số**: BFS là đủ.
@@ -13773,6 +16436,26 @@ Chú ý: khi thăm `(i, k)` ta xoá nó **cả trong hàng `i` lẫn trong cột
 
 Thiết kế một lớp quản lý đồ thị có hướng, có trọng số dương: khởi tạo với `n` đỉnh và danh sách cạnh, cho phép thêm cạnh mới bất cứ lúc nào, và trả lời truy vấn chi phí nhỏ nhất đi từ đỉnh này tới đỉnh kia (`-1` nếu không có đường).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Graph(n: int, edges: int[][])
+addEdge(edge: int[])
+shortestPath(node1: int, node2: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Graph(4, [[0, 2, 5], [0, 1, 2], [1, 2, 1], [3, 0, 3]])
+shortestPath(3, 2) → 6
+shortestPath(0, 3) → -1
+addEdge([1, 3, 4])
+shortestPath(0, 3) → 6
+```
+
 ### Cách nghĩ
 
 - **Trọng số đều dương** ⇒ mỗi truy vấn là bài đường đi ngắn nhất một nguồn: **Dijkstra**.
@@ -13856,6 +16539,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một cây có giá ở mỗi nút; mỗi chuyến đi trong danh sách đi theo con đường duy nhất giữa hai nút và trả giá của mọi nút trên đường. Trước khi đi, ta được chọn một tập nút để **giảm nửa giá**, với điều kiện không có hai nút được chọn nào nối trực tiếp với nhau. Tìm tổng chi phí nhỏ nhất của tất cả các chuyến.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumTotalPrice(n: int, edges: int[][], price: int[], trips: int[][]) → int`
+
+```text
+n = 4
+edges = [[0, 1], [1, 2], [1, 3]]
+price = [2, 2, 10, 6]
+trips = [[0, 3], [2, 1], [2, 3]]
+→ 23
+
+n = 2, edges = [[0, 1]], price = [2, 2], trips = [[0, 0]]
+→ 1
+
+n = 1, edges = [], price = [10], trips = [[0, 0], [0, 0]]
+→ 10
+```
 
 ### Cách nghĩ
 
@@ -13942,6 +16643,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trên một lưới, ô có giá trị dương là ô nước chứa số cá tương ứng, ô 0 là đất. Người câu cá xuất phát từ một ô nước bất kỳ, đi qua các ô nước kề cạnh và bắt hết cá trên đường. Tìm số cá lớn nhất bắt được (0 nếu không có ô nước).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMaxFish(grid: int[][]) → int`
+
+```text
+grid = [[0, 2, 1, 0], [4, 0, 0, 3], [1, 0, 0, 4], [0, 3, 2, 0]]
+→ 7
+
+grid = [[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]]
+→ 1
+
+grid = [[0]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -14035,6 +16751,33 @@ flowchart TD
 
 Đi trên mặt phẳng lưới từ `start` tới `target`; đi bộ giữa hai điểm tốn khoảng cách Manhattan. Ngoài ra có một số đường đặc biệt một chiều, đi từ một điểm tới một điểm khác với giá cố định. Tìm tổng chi phí nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumCost(start: int[], target: int[], specialRoads: int[][]) → int`
+
+```text
+start = [1, 1]
+target = [4, 5]
+specialRoads = [[1, 2, 3, 3, 2], [3, 4, 4, 5, 1]]
+→ 5
+
+start = [3, 2]
+target = [5, 7]
+specialRoads = [[5, 7, 3, 2, 1],
+                [3, 2, 3, 4, 4],
+                [3, 3, 5, 5, 5],
+                [3, 4, 5, 6, 6]]
+→ 7
+
+start = [1, 1]
+target = [10, 4]
+specialRoads = [[4, 2, 1, 1, 3],
+                [1, 2, 7, 4, 4],
+                [10, 3, 6, 1, 2],
+                [6, 1, 1, 2, 3]]
+→ 8
+```
+
 ### Cách nghĩ
 
 - **Không thể dựng đồ thị trên mọi ô:** tọa độ tới 10⁵, lưới có tới 10¹⁰ ô.
@@ -14119,6 +16862,21 @@ flowchart TD
 
 Cho một đồ thị vô hướng `n` đỉnh, không có cạnh lặp. Hãy đếm số thành phần liên thông **đầy đủ**, tức là trong thành phần đó mọi cặp đỉnh đều nối trực tiếp với nhau bằng một cạnh.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countCompleteComponents(n: int, edges: int[][]) → int`
+
+```text
+n = 6, edges = [[0, 1], [0, 2], [1, 2], [3, 4]]
+→ 3
+
+n = 6, edges = [[0, 1], [0, 2], [1, 2], [3, 4], [3, 5]]
+→ 1
+
+n = 1, edges = []
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tìm từng thành phần, rồi kiểm tra mọi cặp đỉnh trong đó có cạnh hay không. Với thành phần `v` đỉnh, việc kiểm tra cặp tốn O(v²) và cần ma trận kề hoặc tập cạnh để tra.
@@ -14200,6 +16958,35 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một đồ thị vô hướng, liên thông có một số cạnh đã biết trọng số dương và một số cạnh mang trọng số `-1` mà ta được tự chọn (số nguyên dương, tối đa `2 * 10^9`). Hãy chọn trọng số cho các cạnh tự do sao cho đường đi ngắn nhất từ `source` tới `destination` đúng bằng `target`; trả về danh sách cạnh sau khi gán, hoặc mảng rỗng nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `modifiedGraphEdges(n: int, edges: int[][], source: int, destination: int, target: int) → int[][]`
+
+```text
+n = 5
+edges = [[4, 1, -1], [2, 0, -1], [0, 3, -1], [4, 3, -1]]
+source = 0
+destination = 1
+target = 5
+→ [[4, 1, 1], [2, 0, 3], [0, 3, 3], [4, 3, 1]]
+
+n = 3
+edges = [[0, 1, -1], [0, 2, 5]]
+source = 0
+destination = 2
+target = 6
+→ []
+
+n = 4
+edges = [[1, 0, 4], [1, 2, 3], [2, 3, 5], [0, 3, -1]]
+source = 0
+destination = 2
+target = 6
+→ [[1, 0, 4], [1, 2, 3], [2, 3, 5], [0, 3, 1]]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -14290,6 +17077,21 @@ Toàn bộ độ chùng được dồn vào cạnh tự do đầu tiên trên đ
 
 Cho một ma trận số nguyên. Từ một ô bất kỳ, ta được nhảy tới bất kỳ ô nào **cùng hàng hoặc cùng cột** có giá trị **lớn hơn hẳn**. Hãy tìm số ô nhiều nhất mà một đường đi có thể ghé qua.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxIncreasingCells(mat: int[][]) → int`
+
+```text
+mat = [[3, 1], [3, 4]]
+→ 2
+
+mat = [[1, 1], [1, 1]]
+→ 1
+
+mat = [[3, 1, 6], [-9, 5, 7]]
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** coi mỗi ô là một đỉnh, nối tới mọi ô lớn hơn cùng hàng/cột, rồi tìm đường dài nhất trên đồ thị có hướng không chu trình bằng DFS + ghi nhớ. Mỗi ô có tới `m + n` cạnh, tổng số cạnh O(m · n · (m + n)), với ma trận lớn (m · n tới 10^5) là quá chậm.
@@ -14372,6 +17174,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một cây gốc 0 cho bằng mảng cha; cạnh từ mỗi đỉnh lên cha mang một chữ cái thường. Đếm số cặp đỉnh khác nhau `u < v` sao cho các chữ trên đường đi giữa chúng **sắp lại được** thành một palindrome.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPalindromePaths(parent: int[], s: string) → int`
+
+```text
+parent = [-1, 0, 0, 1, 1, 2], s = "acaabc"
+→ 8
+
+parent = [-1, 0, 0, 0, 0], s = "aaaaa"
+→ 10
+
+parent = [-1], s = "a"
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -14460,6 +17277,25 @@ Cặp `(3, 5)` có cùng mặt nạ `{a, c}`, XOR rỗng: đường `a, c, a, c`
 
 Cho một cây có trọng số cạnh từ 1 đến 26. Với mỗi truy vấn `(a, b)`, cần biết phải đổi trọng số ít nhất bao nhiêu cạnh trên đường đi từ `a` đến `b` để mọi cạnh trên đường đó có cùng trọng số. Các truy vấn độc lập với nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minOperationsQueries(n: int, edges: int[][], queries: int[][]) → int[]`
+
+```text
+n = 7
+edges = [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 2], [4, 5, 2], [5, 6, 2]]
+queries = [[0, 3], [3, 6], [2, 6], [0, 6]]
+→ [0, 0, 1, 3]
+
+n = 8
+edges = [[1, 2, 6], [1, 3, 4], [2, 4, 6], [2, 5, 3], [3, 6, 6], [3, 0, 8], [7, 0, 2]]
+queries = [[4, 6], [0, 4], [6, 5], [7, 4]]
+→ [1, 2, 2, 3]
+
+n = 1, edges = [], queries = [[0, 0]]
+→ [0]
+```
+
 ### Cách nghĩ
 
 - **Bước 1, quy về đếm:** trên một đường đi gồm `L` cạnh, cách tốt nhất là giữ nguyên trọng số xuất hiện nhiều nhất và đổi mọi cạnh còn lại. Đáp án là `L - (số lần xuất hiện nhiều nhất của một trọng số)`. Vậy với mỗi truy vấn ta cần **bảng tần suất 26 trọng số** trên đường đi.
@@ -14543,6 +17379,21 @@ Tìm LCA bằng nhảy nhị phân: đưa nút sâu hơn lên cùng độ sâu b
 ### Bài toán hỏi gì
 
 Cho một đồ thị có hướng, nếu bỏ chiều đi thì nó là một cây `n` đỉnh. Với **từng** đỉnh `i`, hãy tính số cạnh ít nhất cần đảo chiều để từ `i` đi theo chiều cạnh tới được mọi đỉnh khác.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minEdgeReversals(n: int, edges: int[][]) → int[]`
+
+```text
+n = 4, edges = [[2, 0], [2, 1], [1, 3]]
+→ [1, 1, 0, 2]
+
+n = 3, edges = [[1, 2], [2, 0]]
+→ [2, 0, 1]
+
+n = 2, edges = [[0, 1]]
+→ [0, 1]
+```
 
 ### Cách nghĩ
 
@@ -14631,6 +17482,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây `n` đỉnh, đánh nhãn từ 1 đến `n`. Đếm số cặp đỉnh không thứ tự `(a, b)`, `a != b`, mà đường đi giữa chúng chứa **đúng một** đỉnh có nhãn là số nguyên tố.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPaths(n: int, edges: int[][]) → int`
+
+```text
+n = 5, edges = [[1, 2], [1, 3], [2, 4], [2, 5]]
+→ 4
+
+n = 6, edges = [[1, 2], [1, 3], [2, 4], [3, 5], [3, 6]]
+→ 6
+
+n = 1, edges = []
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -14727,6 +17593,27 @@ flowchart TD
 
 Cho một cây `n` đỉnh, mỗi đỉnh mang một giá trị, và tổng mọi giá trị chia hết cho `k`. Được xóa một số cạnh để tách cây thành các thành phần liên thông sao cho tổng giá trị của **mỗi** thành phần đều chia hết cho `k`. Hỏi số thành phần nhiều nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxKDivisibleComponents(n: int, edges: int[][], values: int[], k: int) → int`
+
+```text
+n = 5
+edges = [[0, 2], [1, 2], [1, 3], [2, 4]]
+values = [1, 8, 1, 4, 4]
+k = 6
+→ 2
+
+n = 7
+edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]
+values = [3, 0, 6, 1, 5, 2, 1]
+k = 3
+→ 3
+
+n = 1, edges = [], values = [0], k = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tập cạnh để xóa, 2^(n-1) khả năng. Không khả thi.
@@ -14811,6 +17698,21 @@ Khi `rem[u] = 0`, cộng nó vào cha hay không cũng như nhau, nên chỉ c�
 
 Mỗi đỉnh của đồ thị có hướng có đúng một cạnh đi ra (không tự trỏ vào mình). Xuất phát từ một đỉnh, đi theo cạnh cho đến khi gặp lại đỉnh đã thăm. Với **mỗi** đỉnh xuất phát, hãy cho biết số đỉnh phân biệt đã thăm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countVisitedNodes(edges: int[]) → int[]`
+
+```text
+edges = [1, 2, 0, 0]
+→ [3, 3, 3, 4]
+
+edges = [1, 2, 3, 4, 0]
+→ [5, 5, 5, 5, 5]
+
+edges = [1, 0]
+→ [2, 2]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từ từng đỉnh, mỗi lần tối đa `n` bước, tổng O(n²). Với `n = 10^5` là quá chậm.
@@ -14893,6 +17795,21 @@ Với ví dụ trên: chỉ đỉnh 3 bị bóc; 0, 1, 2 còn bậc vào dương
 ### Bài toán hỏi gì
 
 Một cây gốc 0, mỗi đỉnh có một số xu. Ta phải thu xu ở mọi đỉnh, cha trước con. Ở mỗi đỉnh chọn một trong hai cách: lấy toàn bộ số xu hiện có trừ đi `k` điểm, hoặc lấy một nửa (làm tròn xuống) nhưng đồng thời **chia đôi số xu của toàn bộ cây con** bên dưới. Tìm tổng điểm lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumPoints(edges: int[][], coins: int[], k: int) → int`
+
+```text
+edges = [[0, 1], [1, 2], [2, 3]], coins = [10, 10, 3, 3], k = 5
+→ 11
+
+edges = [[0, 1], [0, 2]], coins = [8, 4, 4], k = 0
+→ 16
+
+edges = [[0, 1]], coins = [7, 3], k = 3
+→ 5
+```
 
 ### Cách nghĩ
 
@@ -14984,6 +17901,21 @@ Ví dụ đường `0-1-2-3`, xu `[10, 10, 3, 3]`, `k = 5`: lấy kiểu 1 ở h
 
 Có `n` đội, quan hệ "mạnh hơn" cho dưới dạng các cạnh có hướng `u → v` (đội `u` mạnh hơn đội `v`), và đồ thị không có chu trình. Đội vô địch là đội không bị đội nào mạnh hơn. Trả về đội đó nếu nó **duy nhất**, ngược lại trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findChampion(n: int, edges: int[][]) → int`
+
+```text
+n = 3, edges = [[0, 1], [1, 2]]
+→ 0
+
+n = 4, edges = [[0, 2], [1, 3], [1, 2]]
+→ -1
+
+n = 1, edges = []
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi đội chạy DFS xem nó có đi tới mọi đội khác không, mất O(n · (n + m)).
@@ -15062,6 +17994,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một cây gốc 0, mỗi đỉnh có một giá trị dương. Lấy một đỉnh thì cộng giá trị của nó vào điểm và đặt nó về 0. Cây phải luôn "khỏe": mọi đường đi từ gốc xuống một lá vẫn còn ít nhất một đỉnh khác 0. Tìm số điểm lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumScoreAfterOperations(edges: int[][], values: int[]) → int`
+
+```text
+edges = [[0, 1], [0, 2], [0, 3], [2, 4], [4, 5]]
+values = [5, 2, 5, 2, 1, 1]
+→ 11
+
+edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]
+values = [20, 10, 9, 7, 4, 3, 5]
+→ 40
+
+edges = [[0, 1]], values = [3, 7]
+→ 7
+```
 
 ### Cách nghĩ
 
@@ -15152,6 +18101,21 @@ Tổng là 66, phải để lại 10 (chính gốc), nên điểm tối đa là 
 
 Được phép đổi chỗ hai phần tử bất kỳ nếu giá trị của chúng chênh nhau không quá `limit`, và làm bao nhiêu lần cũng được. Tìm mảng nhỏ nhất theo thứ tự từ điển có thể đạt được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lexicographicallySmallestArray(nums: int[], limit: int) → int[]`
+
+```text
+nums = [1, 5, 3, 9, 8], limit = 2
+→ [1, 3, 5, 8, 9]
+
+nums = [1, 7, 6, 18, 2, 1], limit = 3
+→ [1, 6, 7, 18, 1, 2]
+
+nums = [1, 7, 28, 19, 10], limit = 3
+→ [1, 7, 28, 19, 10]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đổi chỗ, ví dụ sắp xếp nổi bọt chỉ với các cặp được phép. Vừa chậm (O(n²)) vừa khó chứng minh đúng, vì đôi khi cần đi "đường vòng" qua phần tử trung gian.
@@ -15230,6 +18194,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Có tối đa 10 chi nhánh nối với nhau bằng các con đường có độ dài (đồ thị vô hướng có trọng số, có thể có nhiều đường giữa cùng một cặp). Có thể đóng cửa một số chi nhánh; đường đi chỉ được qua chi nhánh còn mở. Đếm số cách đóng sao cho mọi cặp chi nhánh còn mở đều đi được tới nhau với khoảng cách ngắn nhất không vượt `maxDistance`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfSets(n: int, maxDistance: int, roads: int[][]) → int`
+
+```text
+n = 3, maxDistance = 5, roads = [[0, 1, 2], [1, 2, 10], [0, 2, 10]]
+→ 5
+
+n = 3
+maxDistance = 5
+roads = [[0, 1, 20], [0, 1, 10], [1, 2, 2], [0, 2, 2]]
+→ 7
+
+n = 1, maxDistance = 10, roads = []
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -15319,6 +18300,23 @@ flowchart LR
 
 Cây gốc 0, mỗi nút có một giá trị chi phí (có thể âm). Với mỗi nút: nếu cây con của nó có ít hơn 3 nút thì ghi 1; ngược lại ghi tích lớn nhất của ba chi phí khác nhau trong cây con, hoặc 0 nếu tích đó âm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `placedCoins(edges: int[][], cost: int[]) → int[]`
+
+```text
+edges = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]]
+cost = [1, 2, 3, 4, 5, 6]
+→ [120, 1, 1, 1, 1, 1]
+
+edges = [[0, 1], [0, 2], [1, 3], [1, 4], [1, 5], [2, 6], [2, 7], [2, 8]]
+cost = [1, 4, 2, 3, 5, 7, 8, -4, 2]
+→ [280, 140, 32, 1, 1, 1, 1, 1, 1]
+
+edges = [[0, 1], [0, 2]], cost = [1, 2, -2]
+→ [0, 1, 1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, gom toàn bộ chi phí của cây con rồi sắp xếp: tổng có thể tới O(n²) phần tử (cây dạng chuỗi).
@@ -15403,6 +18401,33 @@ flowchart LR
 
 Cần biến chuỗi `source` thành `target` cùng độ dài, từng ký tự một. Mỗi quy tắc cho phép đổi một chữ cái thành chữ cái khác với một chi phí, và có thể đổi nhiều lần liên tiếp. Tìm tổng chi phí nhỏ nhất, hoặc -1 nếu có vị trí không đổi được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumCost(source: string, target: string, original: string[], changed: string[], cost: int[]) → int`
+
+```text
+source = "abcd"
+target = "acbe"
+original = ["a", "b", "c", "c", "e", "d"]
+changed = ["b", "c", "b", "e", "b", "e"]
+cost = [2, 5, 5, 1, 2, 20]
+→ 28
+
+source = "aaaa"
+target = "bbbb"
+original = ["a", "c"]
+changed = ["c", "b"]
+cost = [1, 2]
+→ 12
+
+source = "abcd"
+target = "abce"
+original = ["a"]
+changed = ["e"]
+cost = [10000]
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí, tìm kiếm xem có chuỗi đổi nào từ `source[i]` sang `target[i]`. Có tới 10^5 vị trí, chạy Dijkstra riêng cho từng vị trí là lãng phí vì các câu hỏi lặp lại.
@@ -15483,7 +18508,34 @@ flowchart TD
 
 ### Bài toán hỏi gì
 
-Mở rộng của [2976. Minimum Cost to Convert String I](#p2976): mỗi quy tắc giờ đổi cả một **chuỗi con** thành một chuỗi khác cùng độ dài, với chi phí cho trước. Các thao tác được chọn phải hoặc nằm trên những đoạn rời nhau, hoặc trên **đúng cùng một đoạn**. Tìm chi phí nhỏ nhất để biến `source` thành `target`, hoặc -1.
+Cần biến chuỗi `source` thành `target` cùng độ dài. Quy tắc thứ `i` đổi chuỗi con `original[i]` thành `changed[i]` (cùng độ dài) với chi phí `cost[i]`; mỗi quy tắc dùng được bao nhiêu lần cũng được. Hai thao tác bất kỳ phải hoặc nằm trên hai đoạn vị trí rời nhau, hoặc trên **đúng cùng một đoạn**. Tìm tổng chi phí nhỏ nhất, hoặc -1 nếu không thể. (Bài [2976. Minimum Cost to Convert String I](#p2976) chỉ đổi từng ký tự.)
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumCost(source: string, target: string, original: string[], changed: string[], cost: int[]) → int`
+
+```text
+source = "abcd"
+target = "acbe"
+original = ["a", "b", "c", "c", "e", "d"]
+changed = ["b", "c", "b", "e", "b", "e"]
+cost = [2, 5, 5, 1, 2, 20]
+→ 28
+
+source = "abcdefgh"
+target = "acdeeghh"
+original = ["bcd", "fgh", "thh"]
+changed = ["cde", "thh", "ghh"]
+cost = [1, 3, 5]
+→ 9
+
+source = "abcdefgh"
+target = "addddddd"
+original = ["bcd", "defgh"]
+changed = ["ddd", "ddddd"]
+cost = [100, 1578]
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -15571,6 +18623,21 @@ flowchart TD
 
 Các nhà `1..n` nằm trên một đường thẳng, mỗi nhà nối với nhà kề bằng một con đường, cộng thêm một con đường phụ nối nhà `x` với nhà `y`. Với mỗi `d` từ 1 đến `n`, đếm số cặp nhà có thứ tự mà khoảng cách ngắn nhất giữa chúng đúng bằng `d`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countOfPairs(n: int, x: int, y: int) → int[]`
+
+```text
+n = 3, x = 1, y = 3
+→ [6, 0, 0]
+
+n = 5, x = 2, y = 4
+→ [10, 8, 2, 0, 0]
+
+n = 4, x = 1, y = 1
+→ [6, 4, 2, 0]
+```
+
 ### Cách nghĩ
 
 - **Cách tổng quát:** chạy BFS từ mỗi nhà, O(n · (n + m)) = O(n²). Với `n ≤ 100` hoàn toàn ổn, nhưng có cách gọn hơn nhờ cấu trúc đặc biệt của đồ thị.
@@ -15654,6 +18721,21 @@ Làm vậy cho mọi cặp thu được `[10, 8, 2, 0, 0]`.
 ### Bài toán hỏi gì
 
 Có `n` ngôi nhà đánh số `1..n` nằm trên một đường thẳng, nhà kề nhau nối bằng một con đường, thêm một con đường phụ giữa nhà `x` và nhà `y`. Với mỗi `k` từ 1 đến `n`, đếm số cặp nhà có thứ tự mà khoảng cách ngắn nhất giữa chúng đúng bằng `k`. Ở bản này `n` lên tới 10^5.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countOfPairs(n: int, x: int, y: int) → int[]`
+
+```text
+n = 3, x = 1, y = 3
+→ [6, 0, 0]
+
+n = 5, x = 2, y = 4
+→ [10, 8, 2, 0, 0]
+
+n = 4, x = 1, y = 1
+→ [6, 4, 2, 0]
+```
 
 ### Cách nghĩ
 
@@ -15744,6 +18826,23 @@ Lưu ý: tính khoảng cách từ mọi nguồn nghĩa là mỗi cặp có th�
 
 Cho một cây có trọng số trên cạnh và số `signalSpeed`. Với mỗi đỉnh `c`, đếm số cặp đỉnh khác `a`, `b` sao cho khoảng cách từ `c` tới mỗi đỉnh đều chia hết cho `signalSpeed`, và đường đi từ `c` tới `a` và tới `b` không dùng chung cạnh nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPairsOfConnectableServers(edges: int[][], signalSpeed: int) → int[]`
+
+```text
+edges = [[0, 1, 1], [1, 2, 5], [2, 3, 13], [3, 4, 9], [4, 5, 2]]
+signalSpeed = 1
+→ [0, 4, 6, 6, 4, 0]
+
+edges = [[0, 6, 3], [6, 5, 3], [0, 3, 1], [3, 2, 7], [3, 1, 6], [3, 4, 2]]
+signalSpeed = 3
+→ [2, 0, 0, 0, 0, 0, 2]
+
+edges = [[0, 1, 5]], signalSpeed = 2
+→ [0, 0]
+```
+
 ### Cách nghĩ
 
 - **"Không dùng chung cạnh" nghĩa là gì?** Trong cây, đường từ `c` tới `a` và tới `b` tách nhau ngay tại `c` khi và chỉ khi `a` và `b` nằm ở **hai nhánh khác nhau** của `c` (hai cây con treo dưới hai đỉnh kề khác nhau của `c`).
@@ -15826,6 +18925,25 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Bắt đầu ở đỉnh 0 tại thời điểm 0 trên một đồ thị vô hướng có trọng số. Mỗi đỉnh **biến mất** tại thời điểm `disappear[i]`, nên chỉ được có mặt ở đó **trước** thời điểm ấy. Với mỗi đỉnh, tìm thời điểm sớm nhất có thể tới, hoặc `-1` nếu không bao giờ tới được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumTime(n: int, edges: int[][], disappear: int[]) → int[]`
+
+```text
+n = 3
+edges = [[0, 1, 2], [1, 2, 1], [0, 2, 4]]
+disappear = [1, 1, 5]
+→ [0, -1, 4]
+
+n = 3
+edges = [[0, 1, 2], [1, 2, 1], [0, 2, 4]]
+disappear = [1, 3, 5]
+→ [0, 2, 3]
+
+n = 2, edges = [[0, 1, 1]], disappear = [1, 1]
+→ [0, -1]
+```
 
 ### Cách nghĩ
 
@@ -15910,6 +19028,22 @@ flowchart TD
 
 Cho đồ thị vô hướng có trọng số dương với `n` đỉnh. Với từng cạnh, xác định xem nó có nằm trên **ít nhất một** đường đi ngắn nhất từ đỉnh 0 tới đỉnh `n - 1` hay không. Trả về mảng boolean theo thứ tự cạnh.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findAnswer(n: int, edges: int[][]) → bool[]`
+
+```text
+n = 6
+edges = [[0, 1, 4], [0, 2, 1], [1, 3, 2], [1, 4, 3], [1, 5, 1], [2, 3, 1], [3, 5, 3], [4, 5, 2]]
+→ [true, true, true, false, true, true, true, false]
+
+n = 4, edges = [[2, 0, 1], [0, 1, 1], [0, 3, 4], [3, 2, 2]]
+→ [true, false, false, true]
+
+n = 2, edges = [[0, 1, 5]]
+→ [true]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi đường đi ngắn nhất rồi đánh dấu cạnh. Số đường ngắn nhất có thể tăng theo hàm mũ, không khả thi.
@@ -15988,6 +19122,22 @@ Ví dụ nhỏ: 4 đỉnh, cạnh `2-0 (1)`, `0-1 (1)`, `0-3 (4)`, `3-2 (2)`. Ta
 ### Bài toán hỏi gì
 
 Có hai cây rời nhau, cho dưới dạng danh sách cạnh. Ta được nối thêm đúng một cạnh giữa một đỉnh của cây thứ nhất và một đỉnh của cây thứ hai. Hãy chọn cạnh nối sao cho **đường kính** (đường đi dài nhất, tính theo số cạnh) của cây gộp nhỏ nhất, và trả về giá trị đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumDiameterAfterMerge(edges1: int[][], edges2: int[][]) → int`
+
+```text
+edges1 = [[0, 1], [0, 2], [0, 3]], edges2 = [[0, 1]]
+→ 3
+
+edges1 = [[0, 1], [0, 2], [0, 3], [2, 4], [2, 5], [3, 6], [2, 7]]
+edges2 = [[0, 1], [0, 2], [0, 3], [2, 4], [2, 5], [3, 6], [2, 7]]
+→ 5
+
+edges1 = [], edges2 = []
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -16080,6 +19230,21 @@ Vì sao BFS từ đỉnh bất kỳ lại chạm tới đầu đường kính? G
 
 Cho một cây. Đánh dấu một nút ở thời điểm 0; từ đó dấu lan sang hàng xóm: nút số lẻ được đánh dấu sau hàng xóm 1 đơn vị thời gian, nút số chẵn sau 2 đơn vị. Với **mỗi** nút làm điểm bắt đầu, cho biết lúc nào toàn bộ cây được đánh dấu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `timeTaken(edges: int[][]) → int[]`
+
+```text
+edges = [[0, 1], [0, 2]]
+→ [2, 4, 3]
+
+edges = [[0, 1]]
+→ [1, 2]
+
+edges = [[2, 4], [0, 1], [2, 3], [0, 2]]
+→ [4, 6, 3, 5, 5]
+```
+
 ### Cách nghĩ
 
 - **Mô hình hóa:** dấu lan như đường đi ngắn nhất, trong đó **đi vào** nút `v` tốn `1` nếu `v` lẻ, `2` nếu `v` chẵn. Trên cây đường đi giữa hai nút là duy nhất, nên thời điểm nút `u` được đánh dấu chính là tổng chi phí trên đường từ gốc tới `u`. Đáp án cho điểm bắt đầu `s` là **khoảng cách có trọng số xa nhất** từ `s`.
@@ -16161,6 +19326,21 @@ flowchart LR
 
 Có `n` thành phố đánh số `0..n-1`, ban đầu chỉ có đường một chiều từ `i` sang `i + 1`. Lần lượt thêm các con đường một chiều mới; sau mỗi lần thêm, cho biết đường đi ngắn nhất (số con đường) từ thành phố 0 tới thành phố `n - 1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestDistanceAfterQueries(n: int, queries: int[][]) → int[]`
+
+```text
+n = 5, queries = [[2, 4], [0, 2], [0, 4]]
+→ [3, 2, 1]
+
+n = 4, queries = [[0, 3], [0, 2]]
+→ [1, 1]
+
+n = 3, queries = [[0, 2]]
+→ [1]
+```
+
 ### Cách nghĩ
 
 - Mọi con đường dài như nhau, nên "ngắn nhất" là **ít cạnh nhất**: đúng sở trường của **BFS**.
@@ -16239,6 +19419,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Giống bài trước: các thành phố `0..n-1` nối bằng đường `i → i + 1`, lần lượt thêm đường một chiều mới và hỏi đường ngắn nhất từ 0 tới `n - 1` sau mỗi lần. Khác biệt: `n` và số truy vấn lên tới 10^5, và đề **đảm bảo các con đường mới không cắt nhau** (không có hai đường `a → b`, `c → d` với `a < c < b < d`).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestDistanceAfterQueries(n: int, queries: int[][]) → int[]`
+
+```text
+n = 5, queries = [[2, 4], [0, 2], [0, 4]]
+→ [3, 2, 1]
+
+n = 4, queries = [[0, 3], [0, 2]]
+→ [1, 1]
+
+n = 3, queries = [[0, 2]]
+→ [1]
+```
 
 ### Cách nghĩ
 
@@ -16324,6 +19519,21 @@ flowchart TD
 
 Cho một cây gốc tại nút 0. Một nút là **tốt** nếu mọi cây con của các con trực tiếp của nó có **cùng số nút** (lá cũng được tính là tốt). Đếm số nút tốt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countGoodNodes(edges: int[][]) → int`
+
+```text
+edges = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]
+→ 7
+
+edges = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [1, 6], [2, 7], [3, 8]]
+→ 6
+
+edges = [[0, 1], [1, 2], [1, 3], [1, 4], [0, 5], [5, 6], [6, 7], [7, 8], [0, 9], [9, 10], [9, 12], [10, 11]]
+→ 12
+```
+
 ### Cách nghĩ
 
 - Điều kiện chỉ cần biết **kích thước cây con** của từng con. Kích thước cây con của một nút phụ thuộc vào kích thước cây con của các con: đây là bài toán **hậu tự** (xử lý con trước cha) điển hình.
@@ -16405,6 +19615,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trên bàn cờ 50 x 50 có một quân mã và tối đa 15 quân tốt. Alice và Bob lần lượt chơi, Alice đi trước. Mỗi lượt, người chơi chọn một quân tốt còn lại, quân mã đi tới đó theo **số nước ít nhất** (đi ngang qua các tốt khác mà không ăn) và ăn nó. Alice muốn tổng số nước đi của quân mã lớn nhất, Bob muốn nhỏ nhất. Tìm tổng số nước khi cả hai chơi tối ưu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxMoves(kx: int, ky: int, positions: int[][]) → int`
+
+```text
+kx = 1, ky = 1, positions = [[0, 0]]
+→ 4
+
+kx = 0, ky = 2, positions = [[1, 1], [2, 2], [3, 3]]
+→ 8
+
+kx = 0, ky = 0, positions = [[1, 2], [2, 4]]
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -16493,6 +19718,25 @@ Alice cố tình ăn con tốt xa hơn trước để kéo dài ván.
 
 Đi từ ô trên cùng bên trái tới ô dưới cùng bên phải của một lưới 0/1, mỗi bước sang một ô kề cạnh. Mỗi ô có giá trị 1 mà ta đứng lên (kể cả ô xuất phát và ô đích) làm mất 1 máu. Hỏi có cách đi để tới đích mà vẫn còn ít nhất 1 máu không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findSafeWalk(grid: int[][], health: int) → bool`
+
+```text
+grid = [[0, 1, 0, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 1, 0]], health = 1
+→ true
+
+grid = [[0, 1, 1, 0, 0, 0],
+        [1, 0, 1, 0, 0, 0],
+        [0, 1, 1, 1, 0, 1],
+        [0, 0, 1, 0, 1, 0]]
+health = 3
+→ false
+
+grid = [[1, 1, 1], [1, 0, 1], [1, 1, 1]], health = 5
+→ true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** DFS thử mọi đường đi rồi kiểm tra máu. Số đường đi tăng theo hàm mũ, và còn phải xử lý đi vòng.
@@ -16578,6 +19822,23 @@ flowchart TD
 
 Có `n` phương thức và danh sách lời gọi `a → b`. Phương thức `k` có lỗi; nó cùng mọi phương thức mà nó gọi tới (trực tiếp hay gián tiếp) tạo thành **nhóm đáng ngờ**. Nhóm này chỉ được xóa cùng lúc và chỉ khi không phương thức nào ngoài nhóm gọi vào trong nhóm. Trả về các phương thức còn lại (thứ tự bất kỳ).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `remainingMethods(n: int, k: int, invocations: int[][]) → int[]`
+
+```text
+n = 4, k = 1, invocations = [[1, 2], [0, 1], [3, 2]]
+→ [0, 1, 2, 3]
+
+n = 5, k = 0, invocations = [[1, 2], [0, 2], [0, 1], [3, 4]]
+→ [3, 4]
+
+n = 3, k = 2, invocations = [[1, 2], [0, 1], [2, 0]]
+→ []
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Bước 1, nhóm đáng ngờ là gì?** Chính là tập đỉnh **đến được từ `k`** trong đồ thị có hướng. Một lần DFS/BFS là xong.
@@ -16658,6 +19919,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một đồ thị vô hướng `n` đỉnh mà thực chất là một **lưới chữ nhật** đã bị xáo nhãn. Hãy xếp các đỉnh vào một mảng hai chiều sao cho hai đỉnh kề nhau trong mảng (trái/phải hoặc trên/dưới) khi và chỉ khi có cạnh nối chúng. Chấp nhận mọi cách xếp đúng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `constructGridLayout(n: int, edges: int[][]) → int[][]`
+
+```text
+n = 4, edges = [[0, 1], [0, 2], [1, 3], [2, 3]]
+→ [[0, 1], [2, 3]]
+
+n = 5, edges = [[0, 1], [1, 3], [2, 3], [2, 4]]
+→ [[0, 1, 3, 2, 4]]
+
+n = 9
+edges = [[0, 1], [0, 4], [0, 5], [1, 7], [2, 3], [2, 4], [2, 5], [3, 6], [4, 6], [4, 7], [6, 8], [7, 8]]
+→ [[1, 0, 5], [7, 4, 2], [8, 6, 3]]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -16749,6 +20028,23 @@ flowchart TD
 
 Trong một cây nhị phân, xét mọi cây con **hoàn hảo** (mọi tầng đều đầy đủ nút). Sắp kích thước của chúng giảm dần (kích thước bằng nhau vẫn tính riêng) và trả về kích thước thứ `k`, hoặc -1 nếu không có đủ `k` cây con như vậy.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `kthLargestPerfectSubtree(root: TreeNode, k: int) → int`
+
+```text
+root = [5, 3, 6, 5, 2, 5, 7, 1, 8, null, null, 6, 8], k = 2
+→ 3
+
+root = [1, 2, 3, 4, 5, 6, 7], k = 1
+→ 7
+
+root = [1, 2, 3, null, 4], k = 3
+→ -1
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút, duyệt lại cả cây con của nó để kiểm tra có hoàn hảo không. Mỗi lần kiểm tra tốn O(kích thước), tổng có thể lên O(n²) với cây lệch.
@@ -16830,6 +20126,21 @@ Danh sách kích thước là `[7, 3, 3, 1, 1, 1, 1]`: với `k = 1` đáp án l
 ### Bài toán hỏi gì
 
 Cho một cây gốc 0, mỗi nút mang một chữ cái. Cùng một lúc, mọi nút (trừ gốc) được gắn lại vào **tổ tiên gần nhất có cùng chữ cái** với nó, nếu có. Hãy trả về kích thước cây con của mọi nút trong cây mới.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findSubtreeSizes(parent: int[], s: string) → int[]`
+
+```text
+parent = [-1, 0, 0, 1, 1, 1], s = "abaabc"
+→ [6, 3, 1, 1, 1, 1]
+
+parent = [-1, 0, 4, 0, 1], s = "abbba"
+→ [5, 2, 1, 1, 1]
+
+parent = [-1], s = "a"
+→ [1]
+```
 
 ### Cách nghĩ
 
@@ -16913,6 +20224,21 @@ Kết quả `[6, 3, 1, 1, 1, 1]`.
 
 Các phòng xếp thành lưới `n x m`. Ta đứng ở phòng góc trên trái lúc thời điểm 0. Mỗi bước sang phòng kề cạnh mất 1 giây, và chỉ được bắt đầu bước vào phòng `(i, j)` khi thời gian đã đạt `moveTime[i][j]`. Tìm thời điểm sớm nhất có mặt ở phòng góc dưới phải.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTimeToReach(moveTime: int[][]) → int`
+
+```text
+moveTime = [[0, 4], [4, 4]]
+→ 6
+
+moveTime = [[0, 0, 0], [0, 0, 0]]
+→ 3
+
+moveTime = [[0, 1], [1, 2]]
+→ 3
+```
+
 ### Cách nghĩ
 
 - **BFS thường không đủ:** BFS tìm đường ít bước nhất, nhưng ở đây đường ít bước có thể phải chờ rất lâu trước một phòng "đóng cửa muộn", trong khi đường vòng lại tới sớm hơn. Thời gian, không phải số bước, mới là thứ cần tối thiểu.
@@ -16994,7 +20320,22 @@ flowchart TD
 
 ### Bài toán hỏi gì
 
-Cùng lưới phòng và thời điểm mở cửa `moveTime` như phần I, nhưng độ dài các bước đi xen kẽ: bước thứ nhất mất 1 giây, bước thứ hai 2 giây, bước thứ ba lại 1 giây, cứ thế. Tìm thời điểm sớm nhất tới phòng góc dưới phải. Lưới lớn tới 750 x 750.
+Các phòng xếp thành lưới. Ta đứng ở phòng góc trên trái lúc thời điểm 0 và chỉ được **bắt đầu** bước vào phòng `(i, j)` khi thời gian đã đạt `moveTime[i][j]`. Mỗi bước sang phòng kề cạnh, độ dài các bước xen kẽ: bước thứ nhất mất 1 giây, bước thứ hai 2 giây, bước thứ ba lại 1 giây, cứ thế. Tìm thời điểm sớm nhất tới phòng góc dưới phải. Lưới lớn tới 750 x 750.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTimeToReach(moveTime: int[][]) → int`
+
+```text
+moveTime = [[0, 4], [4, 4]]
+→ 7
+
+moveTime = [[0, 0, 0, 0], [0, 0, 0, 0]]
+→ 6
+
+moveTime = [[0, 1], [1, 2]]
+→ 4
+```
 
 ### Cách nghĩ
 
@@ -17072,6 +20413,22 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một cây có trọng số trên cạnh và một số `k`. Ta được xóa cạnh sao cho mỗi đỉnh còn lại **không quá `k` cạnh** nối với nó. Hãy giữ lại các cạnh sao cho tổng trọng số còn lại lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximizeSumOfWeights(edges: int[][], k: int) → int`
+
+```text
+edges = [[0, 1, 4], [0, 2, 2], [2, 3, 12], [2, 4, 6]], k = 2
+→ 22
+
+edges = [[0, 1, 5], [1, 2, 10], [0, 3, 15], [3, 4, 20], [3, 5, 5], [0, 6, 10]]
+k = 3
+→ 65
+
+edges = [[0, 1, 7]], k = 1
+→ 7
+```
 
 ### Cách nghĩ
 
@@ -17158,6 +20515,25 @@ flowchart LR
 
 Có hai cây riêng biệt. Với mỗi đỉnh `i` của cây thứ nhất, ta được nối thêm **một cạnh** giữa một đỉnh cây 1 và một đỉnh cây 2, rồi đếm số đỉnh cách `i` không quá `k` cạnh. Hãy trả về số đếm lớn nhất cho từng `i` (mỗi truy vấn độc lập, cạnh thêm bị gỡ sau đó).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxTargetNodes(edges1: int[][], edges2: int[][], k: int) → int[]`
+
+```text
+edges1 = [[0, 1], [0, 2], [2, 3], [2, 4]]
+edges2 = [[0, 1], [0, 2], [0, 3], [2, 7], [1, 4], [4, 5], [4, 6]]
+k = 2
+→ [9, 7, 9, 8, 8]
+
+edges1 = [[0, 1], [0, 2], [0, 3], [0, 4]]
+edges2 = [[0, 1], [1, 2], [2, 3]]
+k = 1
+→ [6, 3, 3, 3, 3]
+
+edges1 = [[0, 1]], edges2 = [[0, 1]], k = 0
+→ [1, 1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `i`, thử mọi cặp đỉnh để nối rồi BFS trên đồ thị ghép: O(n · n · m · (n + m)), quá chậm.
@@ -17237,7 +20613,24 @@ flowchart TD
 
 ### Bài toán hỏi gì
 
-Bối cảnh giống phần I: hai cây, nối thêm một cạnh giữa chúng cho mỗi truy vấn. Nhưng giờ một đỉnh là "mục tiêu" của `i` khi đường đi giữa chúng có **số cạnh chẵn**. Với mỗi đỉnh `i` của cây 1, tìm số mục tiêu lớn nhất.
+Có hai cây riêng biệt, cho bằng danh sách cạnh `edges1` và `edges2`. Một đỉnh là "mục tiêu" của đỉnh `i` khi đường đi giữa chúng có **số cạnh chẵn** (đỉnh `i` cũng là mục tiêu của chính nó). Với mỗi đỉnh `i` của cây thứ nhất, ta được nối thêm **một cạnh** giữa một đỉnh cây 1 và một đỉnh cây 2, rồi đếm số mục tiêu của `i` trong cả hai cây. Trả về số đếm lớn nhất cho từng `i`; mỗi truy vấn độc lập, cạnh thêm được gỡ sau đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxTargetNodes(edges1: int[][], edges2: int[][]) → int[]`
+
+```text
+edges1 = [[0, 1], [0, 2], [2, 3], [2, 4]]
+edges2 = [[0, 1], [0, 2], [0, 3], [2, 7], [1, 4], [4, 5], [4, 6]]
+→ [8, 7, 7, 8, 8]
+
+edges1 = [[0, 1], [0, 2], [0, 3], [0, 4]]
+edges2 = [[0, 1], [1, 2], [2, 3]]
+→ [3, 6, 6, 6, 6]
+
+edges1 = [[0, 1]], edges2 = [[0, 1]]
+→ [2, 2]
+```
 
 ### Cách nghĩ
 
@@ -17316,6 +20709,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Biến số `n` thành số `m` (cùng số chữ số) bằng cách mỗi bước tăng một chữ số khác 9 lên 1 hoặc giảm một chữ số khác 0 xuống 1. Không lúc nào được đi qua số nguyên tố, kể cả lúc đầu. Chi phí là **tổng mọi giá trị** mà số đó đã đi qua (tính cả `n` ban đầu). Tìm chi phí nhỏ nhất hoặc `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minOperations(n: int, m: int) → int`
+
+```text
+n = 10, m = 12
+→ 85
+
+n = 4, m = 8
+→ -1
+
+n = 6, m = 2
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -17405,6 +20813,35 @@ flowchart TD
 
 Bắt đầu với 1 đơn vị của một đồng tiền. Ngày thứ nhất được đổi tiền theo các cặp tỉ giá của ngày 1 (mỗi cặp đổi được cả hai chiều, chiều ngược dùng tỉ giá nghịch đảo), ngày thứ hai đổi theo các cặp của ngày 2, mỗi ngày đổi bao nhiêu lần cũng được. Hỏi cuối ngày 2 có thể cầm nhiều nhất bao nhiêu đơn vị đồng tiền ban đầu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxAmount(initialCurrency: string, pairs1: string[][], rates1: float[], pairs2: string[][], rates2: float[]) → float`
+
+```text
+initialCurrency = "EUR"
+pairs1 = [["EUR", "USD"], ["USD", "JPY"]]
+rates1 = [2.0, 3.0]
+pairs2 = [["JPY", "USD"], ["USD", "CHF"], ["CHF", "EUR"]]
+rates2 = [4.0, 5.0, 6.0]
+→ 720.0
+
+initialCurrency = "NGN"
+pairs1 = [["NGN", "EUR"]]
+rates1 = [9.0]
+pairs2 = [["NGN", "EUR"]]
+rates2 = [6.0]
+→ 1.5
+
+initialCurrency = "USD"
+pairs1 = [["USD", "EUR"]]
+rates1 = [1.0]
+pairs2 = [["EUR", "JPY"]]
+rates2 = [10.0]
+→ 1.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi chuỗi đổi tiền trong ngày 1 rồi mọi chuỗi trong ngày 2. Số đường đi có thể bùng nổ, và còn có chu trình.
@@ -17487,6 +20924,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một đồ thị có hướng, mỗi cạnh có trọng số. Ta được xóa bớt cạnh sao cho từ mọi đỉnh vẫn đi được tới đỉnh 0, và mỗi đỉnh giữ lại không quá `threshold` cạnh đi ra. Hỏi trọng số lớn nhất trong các cạnh còn lại nhỏ nhất có thể là bao nhiêu (hoặc `-1` nếu không làm được).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMaxWeight(n: int, edges: int[][], threshold: int) → int`
+
+```text
+n = 5
+edges = [[1, 0, 1], [2, 0, 2], [3, 0, 1], [4, 3, 1], [2, 1, 1]]
+threshold = 2
+→ 1
+
+n = 5
+edges = [[0, 1, 1], [0, 2, 2], [0, 3, 1], [0, 4, 1], [1, 2, 1], [1, 4, 1]]
+threshold = 1
+→ -1
+
+n = 5
+edges = [[1, 2, 1], [1, 3, 3], [1, 4, 5], [2, 3, 2], [3, 4, 2], [4, 0, 1]]
+threshold = 1
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -17571,6 +21029,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một danh sách từ, mỗi từ dài đúng hai chữ cái, tổng cộng không quá 16 chữ cái khác nhau. Xét các chuỗi ngắn nhất chứa mọi từ như một dãy con. Trả về các bảng tần suất chữ cái (26 số) của những chuỗi đó, mỗi bảng khác nhau một lần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `supersequences(words: string[]) → int[][]`
+
+```text
+words = ["ab", "ba"]
+→ [[1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+   [2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+
+words = ["aa", "ac"]
+→ [[2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+
+words = ["aa", "bb", "cc"]
+→ [[2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -17660,6 +21136,21 @@ flowchart TD
 
 Mỗi hàng của ma trận `properties` là một đỉnh. Hai đỉnh được nối cạnh nếu hai hàng có **ít nhất `k` giá trị khác nhau chung**. Hãy đếm số thành phần liên thông của đồ thị đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfComponents(properties: int[][], k: int) → int`
+
+```text
+properties = [[1, 2], [1, 1], [3, 4], [4, 5], [5, 6], [7, 7]], k = 1
+→ 3
+
+properties = [[1, 2, 3], [2, 3, 4], [4, 3, 5]], k = 2
+→ 1
+
+properties = [[1, 1], [1, 1]], k = 2
+→ 2
+```
+
 ### Cách nghĩ
 
 - Đồ thị không được cho sẵn, ta phải **tự dựng cạnh** từ định nghĩa. Với tối đa 100 hàng, mỗi hàng 100 giá trị, kiểm tra mọi cặp hàng là chấp nhận được: khoảng 5·10^3 cặp, mỗi cặp tốn cỡ 100 phép so sánh.
@@ -17745,6 +21236,21 @@ flowchart TD
 
 Có `n` loại đơn vị và `n - 1` quy tắc đổi, mỗi quy tắc cho biết một đơn vị loại nguồn bằng bao nhiêu đơn vị loại đích. Từ loại 0 có thể đổi sang mọi loại khác theo đúng một cách. Với mỗi loại `i`, tính một đơn vị loại 0 bằng bao nhiêu đơn vị loại `i`, modulo 10^9 + 7.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `baseUnitConversion(conversions: int[][]) → int[]`
+
+```text
+conversions = [[0, 1, 2], [1, 2, 3]]
+→ [1, 2, 6]
+
+conversions = [[0, 1, 2], [0, 2, 3], [1, 3, 4], [1, 4, 5], [2, 5, 2], [4, 6, 3], [5, 7, 4]]
+→ [1, 2, 3, 8, 10, 6, 30, 24]
+
+conversions = [[0, 1, 1]]
+→ [1, 1]
+```
+
 ### Cách nghĩ
 
 - **Mô hình hóa:** mỗi loại đơn vị là một đỉnh, mỗi quy tắc là một cạnh có trọng số (hệ số). `n` đỉnh, `n - 1` cạnh và mọi đỉnh đi tới được từ 0: đó là **cây gốc 0**.
@@ -17822,6 +21328,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đi từ ô góc trên trái tới ô góc dưới phải của một lưới có tường. Mỗi bước sang ô kề tốn 1; đứng trên ô có chữ cái thì được dịch chuyển miễn phí tới mọi ô khác cùng chữ, nhưng **mỗi chữ chỉ dùng cổng một lần** trong cả hành trình. Trả về số bước ít nhất, hoặc -1.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMoves(matrix: string[]) → int`
+
+```text
+matrix = ["A..", ".A.", "..."]
+→ 2
+
+matrix = [".#...", ".#.#.", ".#.#.", "...#."]
+→ 13
+
+matrix = ["."]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -17905,6 +21426,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một lưới lớp học có ô xuất phát, tối đa 10 mẩu rác, vật cản và các ô "nạp lại năng lượng". Mỗi bước đi tốn 1 đơn vị năng lượng, bước vào ô nạp thì năng lượng đầy trở lại, và hết năng lượng thì không đi tiếp được. Tìm số bước ít nhất để nhặt hết rác, hoặc -1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMoves(classroom: string[], energy: int) → int`
+
+```text
+classroom = ["S.", "XL"], energy = 2
+→ 2
+
+classroom = ["LS", "RL"], energy = 4
+→ 3
+
+classroom = ["L.S", "RXL"], energy = 3
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -18001,6 +21537,23 @@ Lưu ý: đến nơi với năng lượng 0 vẫn hợp lệ (nhặt được r�
 
 Tối đa 12 người cần qua sông bằng một chiếc thuyền chở tối đa `k` người. Mỗi chuyến mất thời gian bằng người chèo chậm nhất nhân với hệ số của "giai đoạn" hiện tại; sau chuyến đi, giai đoạn tiến thêm phần nguyên của thời gian đó (theo modulo `m`). Nếu còn người ở bờ xuất phát, một người ở bờ bên kia phải chèo thuyền về một mình, theo cùng quy tắc. Tìm tổng thời gian nhỏ nhất, hoặc `-1` nếu không thể đưa hết mọi người qua.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTime(n: int, k: int, m: int, time: int[], mul: float[]) → float`
+
+```text
+n = 1, k = 1, m = 1, time = [5], mul = [1.0]
+→ 5.0
+
+n = 2, k = 1, m = 2, time = [10, 10], mul = [2.0, 2.0]
+→ -1.0
+
+n = 3, k = 2, m = 2, time = [2, 5, 8], mul = [1.0, 1.5]
+→ 15.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi kịch bản chuyến đi bằng quay lui: cây tìm kiếm khổng lồ, lại có thể lặp vô hạn (người qua rồi về).
@@ -18086,6 +21639,21 @@ Dijkstra tìm ra mẹo "hai người chậm nhất đi cùng nhau" mà không c�
 
 Cho đồ thị có cạnh bắt buộc và cạnh tùy chọn, mỗi cạnh có độ bền. Cần dựng một cây khung chứa mọi cạnh bắt buộc; được nâng cấp tối đa `k` cạnh tùy chọn trong cây (độ bền nhân đôi). Độ ổn định của cây là độ bền nhỏ nhất của các cạnh trong cây. Tìm độ ổn định lớn nhất, hoặc `-1` nếu không dựng được cây khung hợp lệ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxStability(n: int, edges: int[][], k: int) → int`
+
+```text
+n = 3, edges = [[0, 1, 2, 1], [1, 2, 3, 0]], k = 1
+→ 2
+
+n = 3, edges = [[0, 1, 4, 0], [1, 2, 3, 0], [0, 2, 1, 0]], k = 2
+→ 6
+
+n = 3, edges = [[0, 1, 1, 1], [1, 2, 1, 1], [2, 0, 1, 1]], k = 0
+→ -1
+```
+
 ### Cách nghĩ
 
 - **"Tối đa hóa giá trị nhỏ nhất"** gợi ý ngay **tìm kiếm nhị phân trên đáp án**: nếu đạt được độ ổn định `x` thì cũng đạt mọi giá trị nhỏ hơn. Ta chỉ cần trả lời câu hỏi có/không: "có cây khung mà mọi cạnh đạt độ bền ≥ x không?".
@@ -18170,6 +21738,22 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Đồ thị có hướng, mỗi cạnh chỉ được **bắt đầu đi** vào một thời điểm nguyên nằm trong khoảng `[start, end]` của nó, và đi qua mất một đơn vị thời gian. Xuất phát ở đỉnh 0 lúc 0, được phép đứng chờ ở bất kỳ đâu; hỏi sớm nhất lúc nào tới được đỉnh `n − 1`, hoặc `-1` nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTime(n: int, edges: int[][]) → int`
+
+```text
+n = 3, edges = [[0, 1, 0, 1], [1, 2, 2, 5]]
+→ 3
+
+n = 4
+edges = [[0, 1, 0, 3], [1, 3, 7, 8], [0, 2, 1, 5], [2, 3, 4, 7]]
+→ 5
+
+n = 3, edges = [[1, 0, 1, 3], [1, 2, 3, 5]]
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -18257,6 +21841,23 @@ flowchart TD
 
 Các trạm điện `1..c` nối với nhau bằng cáp hai chiều thành các lưới (thành phần liên thông). Có hai loại truy vấn: cho trạm `x` ngừng hoạt động vĩnh viễn, và hỏi ai xử lý kiểm tra tại `x`: chính `x` nếu còn hoạt động, nếu không thì trạm có số hiệu nhỏ nhất còn hoạt động trong cùng lưới, hoặc `-1` nếu cả lưới đã tắt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `processQueries(c: int, connections: int[][], queries: int[][]) → int[]`
+
+```text
+c = 5
+connections = [[1, 2], [2, 3], [3, 4], [4, 5]]
+queries = [[1, 3], [2, 1], [1, 1], [2, 2], [1, 2]]
+→ [3, 2, 3]
+
+c = 3, connections = [], queries = [[1, 1], [2, 1], [1, 1]]
+→ [1, -1]
+
+c = 1, connections = [], queries = [[1, 1], [2, 1], [2, 1], [1, 1]]
+→ [1, -1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn hỏi thì duyệt cả lưới tìm trạm nhỏ nhất còn sống, O(c) mỗi lần, quá chậm với `10^5` truy vấn.
@@ -18340,6 +21941,21 @@ flowchart LR
 
 Đồ thị vô hướng `n` đỉnh, mỗi cạnh có một thời điểm; tại thời điểm `t`, mọi cạnh có thời điểm `≤ t` đều biến mất. Tìm `t` nhỏ nhất để đồ thị còn lại có **ít nhất** `k` thành phần liên thông.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTime(n: int, edges: int[][], k: int) → int`
+
+```text
+n = 2, edges = [[0, 1, 3]], k = 2
+→ 3
+
+n = 3, edges = [[0, 1, 2], [1, 2, 4]], k = 3
+→ 4
+
+n = 3, edges = [[0, 2, 5]], k = 2
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Cách thẳng:** tìm kiếm nhị phân trên `t`, mỗi lần dựng union-find với các cạnh có thời điểm `> t` rồi đếm thành phần. Đúng, vì số thành phần chỉ tăng khi `t` tăng, nhưng tốn thêm một thừa số log.
@@ -18416,6 +22032,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho đồ thị vô hướng liên thông có trọng số và số `k`. Được xóa bao nhiêu cạnh tùy ý, miễn là còn **tối đa** `k` thành phần liên thông. Chi phí một thành phần là trọng số cạnh lớn nhất trong nó (0 nếu không có cạnh). Hãy làm cho chi phí lớn nhất giữa các thành phần nhỏ nhất có thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCost(n: int, edges: int[][], k: int) → int`
+
+```text
+n = 5, edges = [[0, 1, 4], [1, 2, 3], [1, 3, 2], [3, 4, 6]], k = 2
+→ 4
+
+n = 4, edges = [[0, 1, 5], [1, 2, 5], [2, 3, 5]], k = 1
+→ 5
+
+n = 1, edges = [], k = 1
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -18495,6 +22126,26 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một lưới số nguyên không âm. Các ô dương nối nhau theo bốn hướng tạo thành một "đảo". Đếm xem có bao nhiêu đảo mà tổng giá trị các ô của nó chia hết cho `k`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countIslands(grid: int[][], k: int) → int`
+
+```text
+grid = [[0, 2, 1, 0, 0],
+        [0, 5, 0, 0, 5],
+        [0, 0, 1, 0, 0],
+        [0, 1, 4, 7, 0],
+        [0, 2, 0, 0, 8]]
+k = 5
+→ 2
+
+grid = [[3, 0, 3, 0], [0, 3, 0, 3], [3, 0, 3, 0]], k = 3
+→ 6
+
+grid = [[0]], k = 1
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -18586,6 +22237,21 @@ flowchart LR
 
 Đứng ở chỉ số `i` của mảng, một bước có thể sang `i − 1`, `i + 1`, hoặc, nếu `nums[i]` là số nguyên tố `p`, "dịch chuyển" tới bất kỳ chỉ số nào có giá trị chia hết cho `p`. Tìm số bước ít nhất để đi từ chỉ số 0 tới chỉ số cuối.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minJumps(nums: int[]) → int`
+
+```text
+nums = [1, 2, 4, 6]
+→ 2
+
+nums = [2, 3, 4, 7, 9]
+→ 2
+
+nums = [4, 6, 5, 8]
+→ 3
+```
+
 ### Cách nghĩ
 
 - **Mọi bước đều tốn 1** → đường ngắn nhất trên đồ thị không trọng số → **BFS**.
@@ -18668,6 +22334,21 @@ flowchart LR
 
 Có một đồ thị có hướng, cạnh có trọng số dương. Tại mỗi đỉnh, ta được dùng một lần quyền "đảo ngược" một cạnh đi vào đỉnh đó và đi ngay theo chiều mới với chi phí gấp đôi. Tìm chi phí nhỏ nhất đi từ đỉnh 0 tới đỉnh `n − 1`, hoặc `-1` nếu không tới được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCost(n: int, edges: int[][]) → int`
+
+```text
+n = 4, edges = [[0, 1, 3], [3, 1, 1], [2, 3, 4], [0, 2, 2]]
+→ 5
+
+n = 4, edges = [[0, 2, 1], [2, 1, 1], [1, 3, 1], [2, 3, 3]]
+→ 3
+
+n = 2, edges = []
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đưa trạng thái "đã dùng quyền ở những đỉnh nào" vào Dijkstra: số trạng thái bùng nổ theo cấp số mũ.
@@ -18749,6 +22430,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi thao tác lật đúng `k` vị trí khác nhau của một chuỗi nhị phân. Tìm số thao tác ít nhất để mọi ký tự thành `'1'`, hoặc trả về -1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minOperations(s: string, k: int) → int`
+
+```text
+s = "110", k = 1
+→ 1
+
+s = "0101", k = 3
+→ 2
+
+s = "101", k = 2
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -18834,6 +22530,21 @@ Kiểm chứng: lật vị trí 0, 1, 3 được `"1000"`, rồi lật 1, 2, 3 �
 
 Một thao tác là cắt ra một đoạn liên tiếp của `nums1` rồi chèn đoạn đó vào bất kỳ vị trí nào của phần còn lại. Hỏi cần ít nhất bao nhiêu thao tác để `nums1` trở thành `nums2` (hai mảng chứa cùng các giá trị, chỉ khác thứ tự).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minSplitMerge(nums1: int[], nums2: int[]) → int`
+
+```text
+nums1 = [3, 1, 2], nums2 = [1, 2, 3]
+→ 1
+
+nums1 = [1, 1, 2, 3, 4, 5], nums2 = [5, 4, 3, 2, 1, 1]
+→ 3
+
+nums1 = [4, 5], nums2 = [4, 5]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Thử tìm công thức:** bài toán "sắp xếp bằng cắt dán khối" (block move) nói chung rất khó, không có công thức đơn giản. Cố gắng tham lam dễ sai.
@@ -18917,6 +22628,21 @@ flowchart TD
 
 Một điểm được kích hoạt sẽ kích hoạt mọi điểm cùng hoành độ hoặc cùng tung độ với nó, và cứ thế lan rộng. Ta được thêm đúng một điểm mới ở một vị trí nguyên còn trống và kích hoạt nó đầu tiên. Hỏi tối đa bao nhiêu điểm (kể cả điểm mới) được kích hoạt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxActivated(points: int[][]) → int`
+
+```text
+points = [[1, 1], [1, 2], [2, 2]]
+→ 4
+
+points = [[2, 2], [1, 1], [3, 3]]
+→ 3
+
+points = [[2, 3], [2, 2], [1, 1], [4, 5]]
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí đặt điểm mới rồi loang (BFS). Tọa độ tới 10^9 và có 10^5 điểm, không khả thi.
@@ -18993,6 +22719,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các cạnh có trọng số 0 hoặc 1 lần lượt được thêm vào một đồ thị vô hướng. Một cạnh chỉ được giữ nếu sau khi thêm, **mọi** chu trình đều có tổng trọng số chẵn. Đếm số cạnh được giữ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfEdgesAdded(n: int, edges: int[][]) → int`
+
+```text
+n = 3, edges = [[0, 1, 1], [1, 2, 1], [0, 2, 1]]
+→ 2
+
+n = 3, edges = [[0, 1, 1], [1, 2, 1], [0, 2, 0]]
+→ 3
+
+n = 3, edges = [[0, 1, 0]]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -19072,6 +22813,21 @@ flowchart LR
 
 Cho ma trận kề 0/1 của một đồ thị vô hướng không có khuyên, trả về bậc (số cạnh nối vào) của từng đỉnh.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findDegrees(matrix: int[][]) → int[]`
+
+```text
+matrix = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+→ [2, 2, 2]
+
+matrix = [[0, 1, 0], [1, 0, 0], [0, 0, 0]]
+→ [1, 1, 0]
+
+matrix = [[0]]
+→ [0]
+```
+
 ### Cách nghĩ
 
 - Trong ma trận kề, ô `[i][j] = 1` nghĩa là có cạnh giữa `i` và `j`. Hàng `i` vì thế liệt kê đúng các hàng xóm của `i`.
@@ -19141,6 +22897,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một lưới `n x m` có vài ô được tô màu sẵn. Mỗi bước, mọi ô đã có màu đồng thời tô sang các ô kề cạnh còn trống. Nếu cùng một bước có nhiều màu chạm tới một ô, ô đó lấy màu có giá trị lớn nhất. Trả về lưới khi không còn ô nào thay đổi.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `colorGrid(n: int, m: int, sources: int[][]) → int[][]`
+
+```text
+n = 3, m = 3, sources = [[0, 0, 1], [2, 2, 2]]
+→ [[1, 1, 2], [1, 2, 2], [2, 2, 2]]
+
+n = 3, m = 3, sources = [[0, 1, 3], [1, 1, 5]]
+→ [[3, 3, 3], [5, 5, 5], [5, 5, 5]]
+
+n = 2, m = 2, sources = [[1, 1, 5]]
+→ [[5, 5], [5, 5]]
+```
 
 ### Cách nghĩ
 
@@ -19223,6 +22994,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một đồ thị vô hướng nhỏ (tối đa 13 đỉnh), mỗi đỉnh mang giá trị 0 hoặc 1. Đếm các tập đỉnh khác rỗng sao cho đồ thị con cảm sinh (giữ các đỉnh trong tập và các cạnh có cả hai đầu trong tập) liên thông và tổng giá trị là số chẵn.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `evenSumSubgraphs(nums: int[], edges: int[][]) → int`
+
+```text
+nums = [1, 0, 1], edges = [[0, 1], [1, 2]]
+→ 2
+
+nums = [1], edges = []
+→ 0
+
+nums = [0, 0, 0], edges = [[0, 1], [1, 2], [0, 2]]
+→ 7
+```
 
 ### Cách nghĩ
 
@@ -19308,6 +23094,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Các cửa hàng nối bằng đường hai chiều. Ở mỗi cửa hàng có thể mua táo tại chỗ, hoặc đi tay không tới cửa hàng khác (trả giá gốc mỗi con đường), mua táo rồi mang về (trả giá gốc nhân hệ số thuế của từng con đường). Đường đi và đường về có thể khác nhau. Với mỗi cửa hàng, tìm chi phí nhỏ nhất để có táo ở nhà.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCost(n: int, prices: int[], roads: int[][]) → int[]`
+
+```text
+n = 2, prices = [8, 3], roads = [[0, 1, 1, 2]]
+→ [6, 3]
+
+n = 3, prices = [9, 4, 6], roads = [[0, 1, 1, 3], [1, 2, 4, 2]]
+→ [8, 4, 6]
+
+n = 3
+prices = [10, 11, 1]
+roads = [[0, 2, 1, 3], [1, 2, 3, 4], [0, 1, 5, 2]]
+→ [5, 11, 1]
+```
 
 ### Cách nghĩ
 
@@ -19397,6 +23200,27 @@ flowchart TD
 
 Mỗi đỉnh của một đồ thị có hướng, có trọng số, mang một chữ cái. Tìm đường đi rẻ nhất từ đỉnh 0 đến đỉnh `n - 1` sao cho khi đọc lần lượt chữ cái của các đỉnh đi qua, không có chữ nào lặp liên tiếp quá `k` lần. Được phép đi lại đỉnh và cạnh cũ; nếu không có đường hợp lệ thì trả về -1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestPath(n: int, edges: int[][], labels: string, k: int) → int`
+
+```text
+n = 3
+edges = [[0, 1, 1], [1, 2, 1], [0, 2, 3]]
+labels = "aab"
+k = 1
+→ 3
+
+n = 3
+edges = [[0, 1, 1], [1, 2, 1], [0, 2, 3]]
+labels = "aab"
+k = 2
+→ 2
+
+n = 3, edges = [[0, 1, 1], [1, 2, 1]], labels = "aaa", k = 2
+→ -1
+```
+
 ### Cách nghĩ
 
 - **Thử Dijkstra thường trên đỉnh:** sai. Đến một đỉnh với chi phí nhỏ hơn chưa chắc tốt hơn, vì có thể đang mang một chuỗi chữ giống nhau dài hơn, làm chặn các bước đi sau. Hai lần đến cùng một đỉnh **không so sánh được** chỉ bằng chi phí.
@@ -19483,6 +23307,36 @@ flowchart TD
 
 Một tín hiệu đi trên đồ thị có hướng từ `source` đến `target`. Rời một đỉnh `u` tốn `cost[u]` năng lượng (chỉ được rời nếu còn đủ), mỗi cạnh tốn một khoảng thời gian. Tìm thời gian đến `target` nhỏ nhất, và trong các đường đi đạt thời gian đó, lượng năng lượng còn lại lớn nhất. Không tới được thì trả về `[-1, -1]`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTimeMaxPower(n: int, edges: int[][], power: int, cost: int[], source: int, target: int) → int[]`
+
+```text
+n = 5
+edges = [[0, 1, 1], [1, 4, 1], [0, 2, 1], [2, 3, 1], [3, 4, 1]]
+power = 4
+cost = [2, 3, 1, 1, 1]
+source = 0
+target = 4
+→ [3, 0]
+
+n = 3
+edges = [[0, 1, 2], [1, 2, 2], [2, 0, 2]]
+power = 3
+cost = [1, 1, 1]
+source = 1
+target = 1
+→ [0, 3]
+
+n = 4
+edges = [[0, 1, 3], [2, 3, 4]]
+power = 3
+cost = [1, 1, 1, 1]
+source = 0
+target = 3
+→ [-1, -1]
+```
+
 ### Cách nghĩ
 
 - **Dijkstra theo thời gian trên đỉnh:** sai, vì đến một đỉnh nhanh hơn nhưng còn ít năng lượng có thể không đi tiếp được, trong khi đường chậm hơn còn nhiều năng lượng lại tới đích.
@@ -19567,6 +23421,21 @@ flowchart TD
 
 Đi từ ô trên trái tới ô dưới phải của lưới `m x n`. Vào ô `(i, j)` tốn `(i + 1)(j + 1)` (kể cả ô xuất phát). Các hành động được đánh số 1, 2, 3, ...: hành động lẻ "nên" đi phải hoặc xuống, hành động chẵn "nên" đi trái hoặc lên. Đi ngược quy tắc phải trả thêm phạt của ô đang rời; cũng có thể đứng chờ tại chỗ với giá bằng phạt của ô đó. Mỗi hành động làm đổi tính chẵn lẻ. Tìm tổng chi phí nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCost(m: int, n: int, penalty: int[][]) → int`
+
+```text
+m = 2, n = 2, penalty = [[5, 3], [1, 4]]
+→ 8
+
+m = 2, n = 2, penalty = [[0, 7], [3, 2]]
+→ 7
+
+m = 2, n = 3, penalty = [[8, 0, 9], [7, 4, 1]]
+→ 12
+```
+
 ### Cách nghĩ
 
 - **Thử quy hoạch động theo hàng/cột như [64. Minimum Path Sum](10-quy-hoach-dong.md#p0064)?** Không được: ở đây được đi cả bốn hướng và được đứng chờ, nên đường tối ưu có thể vòng vèo (ví dụ chờ một nhịp với phạt 0 để lần đi tiếp theo hợp quy tắc). Không có thứ tự tô bảng nào bảo đảm ô trước đã tối ưu.
@@ -19647,6 +23516,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đi từ ô trên trái tới ô dưới phải của lưới, mỗi bước sang một ô kề theo bốn hướng, trả chi phí bằng giá trị mỗi ô ghé qua (ghé lại thì trả lại). Một lần **rẽ** là khi hướng của hai bước liên tiếp khác nhau. Tìm chi phí nhỏ nhất với tối đa `k` lần rẽ, hoặc `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minCost(grid: int[][], k: int) → int`
+
+```text
+grid = [[2, 7, 3], [1, 4, 5]], k = 1
+→ 12
+
+grid = [[4, 1, 9], [3, 2, 5], [4, 8, 6]], k = 2
+→ 20
+
+grid = [[1, 9], [3, 4]], k = 0
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -19729,6 +23613,25 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trên một đồ thị có hướng với độ trễ dương trên mỗi cạnh, đỉnh 0 bật lúc thời điểm 0; mỗi đỉnh khi bật sẽ gửi một tín hiệu theo từng cạnh đi ra. Một đỉnh khác chỉ bật khi đã nhận tín hiệu từ đủ một số lượng đỉnh kề vào khác nhau. Tính thời điểm bật sớm nhất của mọi đỉnh (hoặc -1 nếu không bao giờ bật).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `earliestActivationTimes(n: int, edges: int[][], requiredSignals: int[]) → int[]`
+
+```text
+n = 3, edges = [[0, 1, 1], [0, 2, 1]], requiredSignals = [1, 1, 2]
+→ [0, 1, -1]
+
+n = 4
+edges = [[0, 1, 1], [0, 2, 1], [1, 3, 2], [2, 3, 2]]
+requiredSignals = [3, 1, 1, 2]
+→ [0, 1, 1, 3]
+
+n = 4
+edges = [[0, 1, 2], [1, 2, 3], [0, 2, 5], [2, 3, 1]]
+requiredSignals = [3, 1, 2, 1]
+→ [0, 2, 5, 6]
+```
 
 ### Cách nghĩ
 
@@ -19822,6 +23725,21 @@ flowchart TD
 
 Mỗi ô của lưới lưu một mặt nạ 4 bit cho biết cạnh nào đang mở (1 lên, 2 phải, 4 xuống, 8 trái); hai ô kề nhau luôn thống nhất về cạnh chung. Ta chỉ được vào lưới từ ngoài qua một cạnh mở trên biên, và di chuyển giữa các ô qua cạnh mở; mỗi lần vào hoặc di chuyển tốn 1 bước. Tìm số bước ít nhất để tới ô đích, hoặc -1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minStepsToTarget(grid: int[][], target: int[]) → int`
+
+```text
+grid = [[3, 12, 0], [0, 3, 8]], target = [1, 2]
+→ 4
+
+grid = [[6, 12], [3, 9]], target = [1, 1]
+→ -1
+
+grid = [[1]], target = [0, 0]
+→ 1
+```
+
 ### Cách nghĩ
 
 - Mọi bước đều tốn 1, nên đây là **đường đi ngắn nhất trên đồ thị không trọng số**: BFS.
@@ -19902,6 +23820,21 @@ flowchart TD
 
 Mỗi thao tác chọn một giá trị `x` và đổi **mọi** chỗ có `x` thành một giá trị `y`. Hỏi cần ít nhất bao nhiêu thao tác để mảng trở thành mảng đối xứng (palindrome).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minOperations(nums: int[]) → int`
+
+```text
+nums = [1, 2, 3, 3, 1, 4]
+→ 2
+
+nums = [1, 2, 3, 4, 5]
+→ 2
+
+nums = [3, 4, 3]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng: gặp cặp đối xứng khác nhau thì đổi một bên thành bên kia. Cách này dễ đếm sai, vì một lần đổi `x` ảnh hưởng tới mọi vị trí chứa `x`, có thể sửa luôn (hoặc làm hỏng) những cặp khác.
@@ -19981,6 +23914,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mảng là một hoán vị của `0..n-1` với `n ≤ 8`. Có một số độ dài tiền tố được phép đảo ngược, mỗi độ dài có giá riêng. Tìm tổng chi phí nhỏ nhất để sắp xếp tăng dần, hoặc `-1` nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortArray(nums: int[], pre: int[], cost: int[]) → int`
+
+```text
+nums = [3, 2, 0, 1], pre = [2, 3, 4], cost = [2, 3, 7]
+→ 9
+
+nums = [2, 1, 0], pre = [2, 1], cost = [5, 8]
+→ -1
+
+nums = [0, 1, 3, 2], pre = [2, 3, 4], cost = [1, 1, 9]
+→ 12
+```
 
 ### Cách nghĩ
 

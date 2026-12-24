@@ -169,6 +169,21 @@ flowchart TD
 
 Cho một chuỗi, tìm độ dài của đoạn con liên tiếp dài nhất mà trong đó không có ký tự nào xuất hiện hai lần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lengthOfLongestSubstring(s: string) → int`
+
+```text
+s = "abcabcbb"
+→ 3
+
+s = "bbbbb"
+→ 1
+
+s = "pwwkew"
+→ 3
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi đoạn `s[i..j]` và kiểm tra có ký tự trùng không. Có O(n²) đoạn, mỗi đoạn kiểm tra mất O(n) (hoặc O(1) nếu mở rộng dần với một tập hợp), tổng O(n²) đến O(n³).
@@ -253,6 +268,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một chuỗi `s` và một danh sách từ có cùng độ dài. Tìm mọi vị trí bắt đầu trong `s` mà từ đó đọc ra được một khối gồm tất cả các từ nối liền nhau, mỗi từ dùng đúng số lần nó có trong danh sách, theo thứ tự bất kỳ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findSubstring(s: string, words: string[]) → int[]`
+
+```text
+s = "barfoothefoobarman", words = ["foo", "bar"]
+→ [0, 9]
+
+s = "wordgoodgoodgoodbestword"
+words = ["word", "good", "best", "word"]
+→ []
+
+s = "barfoofoobarthefoobarman", words = ["bar", "foo", "the"]
+→ [6, 9, 12]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -340,6 +373,21 @@ Xử lý khi một từ bị thừa: giả sử cần `{foo:1, bar:1}` mà cửa
 ### Bài toán hỏi gì
 
 Cho hai chuỗi `s` và `t`, tìm đoạn con liên tiếp ngắn nhất của `s` chứa đủ mọi ký tự của `t`, tính cả số lần lặp (nếu `t` có hai chữ `a` thì đoạn đó cần ít nhất hai chữ `a`). Nếu không có đoạn nào như vậy, trả về chuỗi rỗng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minWindow(s: string, t: string) → string`
+
+```text
+s = "ADOBECODEBANC", t = "ABC"
+→ "BANC"
+
+s = "a", t = "a"
+→ "a"
+
+s = "a", t = "aa"
+→ ""
+```
 
 ### Cách nghĩ
 
@@ -435,6 +483,21 @@ flowchart TD
 
 Cho một mảng số nguyên **dương** và một ngưỡng `target`. Tìm độ dài ngắn nhất của một đoạn con liên tiếp có tổng **không nhỏ hơn** `target`; nếu không đoạn nào đạt, trả về 0.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minSubArrayLen(target: int, nums: int[]) → int`
+
+```text
+target = 7, nums = [2, 3, 1, 2, 4, 3]
+→ 2
+
+target = 4, nums = [1, 4, 4]
+→ 1
+
+target = 11, nums = [1, 1, 1, 1, 1, 1, 1, 1]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi điểm đầu `i`, cộng dần sang phải đến khi đủ ngưỡng: O(n²). Với tổng tiền tố cũng chỉ giúp tính tổng mỗi đoạn nhanh hơn, số đoạn vẫn là O(n²).
@@ -518,6 +581,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Kiểm tra xem trong mảng có hai vị trí khác nhau cách nhau không quá `indexDiff` chỉ số, đồng thời giá trị chênh nhau không quá `valueDiff` hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `containsNearbyAlmostDuplicate(nums: int[], indexDiff: int, valueDiff: int) → bool`
+
+```text
+nums = [1, 2, 3, 1], indexDiff = 3, valueDiff = 0
+→ true
+
+nums = [1, 5, 9, 1, 5, 9], indexDiff = 2, valueDiff = 3
+→ false
+
+nums = [1, 3], indexDiff = 1, valueDiff = 1
+→ false
+```
 
 ### Cách nghĩ
 
@@ -609,6 +687,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một cửa sổ độ rộng cố định `k` trượt trên mảng số nguyên từ trái sang phải, mỗi lần một bước. Với mỗi vị trí của cửa sổ, cho biết giá trị lớn nhất nằm trong nó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSlidingWindow(nums: int[], k: int) → int[]`
+
+```text
+nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3
+→ [3, 3, 5, 5, 6, 7]
+
+nums = [1], k = 1
+→ [1]
+
+nums = [4, -2, 7], k = 1
+→ [4, -2, 7]
+```
 
 ### Cách nghĩ
 
@@ -709,6 +802,21 @@ flowchart TD
 
 Cho một chuỗi chữ hoa và số `k`. Được đổi tối đa `k` ký tự thành bất kỳ chữ nào, hãy tìm độ dài lớn nhất của một đoạn con liên tiếp có thể biến thành toàn một chữ cái.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `characterReplacement(s: string, k: int) → int`
+
+```text
+s = "ABAB", k = 2
+→ 4
+
+s = "AABABBA", k = 1
+→ 4
+
+s = "A", k = 0
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi đoạn con, đếm chữ cái nhiều nhất, kiểm tra phần còn lại có ≤ k không. O(n²) đoạn.
@@ -787,6 +895,21 @@ flowchart TD
 
 Cho hai chuỗi chữ thường `s` và `p`, tìm tất cả các vị trí bắt đầu trong `s` mà đoạn con dài `len(p)` tại đó là một hoán vị (anagram) của `p`. Trả về các vị trí theo thứ tự tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findAnagrams(s: string, p: string) → int[]`
+
+```text
+s = "cbaebabacd", p = "abc"
+→ [0, 6]
+
+s = "abab", p = "ab"
+→ [0, 1, 2]
+
+s = "a", p = "ab"
+→ []
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí, cắt đoạn con rồi sắp xếp hoặc đếm lại từ đầu để so với `p`: O(n·m).
@@ -864,6 +987,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trượt một cửa sổ kích thước `k` qua mảng, mỗi lần dịch một ô, và báo trung vị của mọi vị trí cửa sổ (với `k` chẵn, trung vị là trung bình của hai giá trị giữa).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `medianSlidingWindow(nums: int[], k: int) → float[]`
+
+```text
+nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3
+→ [1.0, -1.0, -1.0, 3.0, 5.0, 6.0]
+
+nums = [1, 2, 3, 4, 2, 3, 1, 4, 2], k = 3
+→ [2.0, 3.0, 3.0, 3.0, 2.0, 3.0, 2.0]
+
+nums = [5], k = 1
+→ [5.0]
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
 
 ### Cách nghĩ
 
@@ -953,6 +1093,21 @@ flowchart LR
 
 Cho hai chuỗi chữ thường `s1` và `s2`. Kiểm tra xem `s2` có chứa một **đoạn liên tiếp** là một cách sắp xếp lại các chữ của `s1` hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkInclusion(s1: string, s2: string) → bool`
+
+```text
+s1 = "ab", s2 = "eidbaooo"
+→ true
+
+s1 = "ab", s2 = "eidboaoo"
+→ false
+
+s1 = "abc", s2 = "ab"
+→ false
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi hoán vị của `s1` rồi tìm trong `s2`: số hoán vị là giai thừa, vô vọng. Cách đỡ hơn: với mỗi đoạn dài `len(s1)` của `s2`, sắp xếp rồi so với `s1` đã sắp xếp, tốn O(n·k log k).
@@ -1039,6 +1194,21 @@ Chữ vào cửa sổ có `delta = -1`, chữ ra khỏi cửa sổ có `delta = 
 ### Bài toán hỏi gì
 
 Cho `k` danh sách số nguyên, mỗi danh sách đã sắp xếp tăng dần. Tìm đoạn `[a, b]` hẹp nhất chứa ít nhất một số của mọi danh sách; nếu hai đoạn rộng bằng nhau thì chọn đoạn có đầu `a` nhỏ hơn.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `smallestRange(nums: int[][]) → int[]`
+
+```text
+nums = [[4, 10, 15, 24, 26], [0, 9, 12, 20], [5, 18, 22, 30]]
+→ [20, 24]
+
+nums = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]
+→ [1, 1]
+
+nums = [[5]]
+→ [5, 5]
+```
 
 ### Cách nghĩ
 
@@ -1127,6 +1297,23 @@ flowchart LR
 
 Cho một mảng số nguyên và số `k`, tìm đoạn con liên tiếp dài đúng `k` phần tử có trung bình cộng lớn nhất và trả về giá trị trung bình đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMaxAverage(nums: int[], k: int) → float`
+
+```text
+nums = [1, 12, -5, -6, 50, 3], k = 4
+→ 12.75
+
+nums = [5], k = 1
+→ 5.0
+
+nums = [-1], k = 1
+→ -1.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí bắt đầu, cộng lại `k` phần tử: O(n · k), có thể lên tới O(n²) khi `k` khoảng n/2.
@@ -1205,6 +1392,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho mảng số dương và độ dài `k`. Chọn **ba đoạn con không chồng lên nhau**, mỗi đoạn dài đúng `k`, sao cho tổng của cả ba lớn nhất, rồi trả về chỉ số bắt đầu của ba đoạn. Nếu có nhiều cách cùng tổng lớn nhất, chọn danh sách chỉ số nhỏ nhất theo thứ tự từ điển.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSumOfThreeSubarrays(nums: int[], k: int) → int[]`
+
+```text
+nums = [1, 2, 1, 2, 6, 7, 5, 1], k = 2
+→ [0, 3, 5]
+
+nums = [1, 2, 1, 2, 1, 2, 1, 2, 1], k = 2
+→ [0, 2, 4]
+
+nums = [4, 5, 6], k = 1
+→ [0, 1, 2]
+```
 
 ### Cách nghĩ
 
@@ -1290,6 +1492,21 @@ flowchart TD
 
 Cho một mảng số nguyên dương và một số `k`. Đếm số mảng con liên tiếp có tích các phần tử **nhỏ hơn hẳn** `k`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numSubarrayProductLessThanK(nums: int[], k: int) → int`
+
+```text
+nums = [10, 5, 2, 6], k = 100
+→ 8
+
+nums = [1, 2, 3], k = 0
+→ 0
+
+nums = [1, 1, 1], k = 1
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp đầu–cuối, nhân dần: O(n²). Với n = 3·10⁴ là khoảng 4,5·10⁸ phép tính, quá chậm.
@@ -1373,6 +1590,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho hai mảng số nguyên. Tìm độ dài lớn nhất của một đoạn **liên tiếp** các giá trị xuất hiện y hệt trong cả hai mảng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findLength(nums1: int[], nums2: int[]) → int`
+
+```text
+nums1 = [1, 2, 3, 2, 1], nums2 = [3, 2, 1, 4, 7]
+→ 3
+
+nums1 = [0, 0, 0, 0, 0], nums2 = [0, 0, 0, 0, 0]
+→ 5
+
+nums1 = [1], nums2 = [2]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -1458,6 +1690,21 @@ Nếu duyệt trái sang phải, `dp[j-1]` đã bị ghi giá trị của hàng 
 ### Bài toán hỏi gì
 
 Cho một mảng số nguyên (có thể âm) và số `k`. Tìm độ dài ngắn nhất của một đoạn con liên tiếp, khác rỗng, có tổng ít nhất bằng `k`; nếu không có đoạn nào thì trả về `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestSubarray(nums: int[], k: int) → int`
+
+```text
+nums = [1], k = 1
+→ 1
+
+nums = [1, 2], k = 4
+→ -1
+
+nums = [2, -1, 2], k = 3
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -1546,6 +1793,21 @@ flowchart LR
 
 Một hàng cây, mỗi cây cho một loại quả. Ta có hai giỏ, mỗi giỏ chỉ đựng một loại. Bắt đầu ở một cây bất kỳ và hái liên tục sang phải. Hỏi đoạn cây liên tiếp dài nhất chỉ chứa **tối đa hai loại quả** dài bao nhiêu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `totalFruit(fruits: int[]) → int`
+
+```text
+fruits = [1, 2, 1]
+→ 3
+
+fruits = [0, 1, 2, 2]
+→ 3
+
+fruits = [1, 2, 3, 2, 2]
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Gỡ lớp vỏ câu chuyện:** "hai giỏ, đi sang phải, dừng khi gặp loại thứ ba" chính là: *tìm mảng con liên tiếp dài nhất có không quá 2 giá trị khác nhau*.
@@ -1627,6 +1889,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một mảng chỉ gồm 0 và 1 cùng một số nguyên `goal`, đếm số **đoạn con liên tiếp, không rỗng** có tổng đúng bằng `goal`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numSubarraysWithSum(nums: int[], goal: int) → int`
+
+```text
+nums = [1, 0, 1, 0, 1], goal = 2
+→ 4
+
+nums = [0, 0, 0, 0, 0], goal = 0
+→ 15
+
+nums = [1], goal = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -1712,6 +1989,21 @@ Lưu ý thứ tự: **tra trước, ghi sau**, để không ghép một tiền t
 ### Bài toán hỏi gì
 
 Một mảng con gọi là "nhấp nhô" khi quan hệ giữa hai phần tử kề nhau đổi chiều liên tục: lớn hơn, nhỏ hơn, lớn hơn, ... (hoặc bắt đầu bằng nhỏ hơn), và không có hai phần tử kề nhau bằng nhau. Tìm độ dài mảng con nhấp nhô dài nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxTurbulenceSize(arr: int[]) → int`
+
+```text
+arr = [9, 4, 2, 10, 7, 8, 8, 1, 9]
+→ 5
+
+arr = [4, 8, 12, 16]
+→ 2
+
+arr = [100]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -1803,6 +2095,21 @@ Giá trị lớn nhất xuất hiện là 5, ứng với đoạn `[4, 2, 10, 7, 
 
 Đếm số mảng con liên tiếp có **đúng** `k` giá trị phân biệt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `subarraysWithKDistinct(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 1, 2, 3], k = 2
+→ 7
+
+nums = [1, 2, 1, 3, 4], k = 3
+→ 3
+
+nums = [1], k = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi mảng con, đếm giá trị phân biệt bằng tập hợp: O(n²) cặp đầu cuối, quá chậm với n tới 2·10^4.
@@ -1885,6 +2192,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một thao tác đảo mọi bit trong một đoạn **đúng** `k` vị trí liên tiếp của mảng nhị phân. Tìm số thao tác ít nhất để mọi bit thành 1, hoặc `-1` nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minKBitFlips(nums: int[], k: int) → int`
+
+```text
+nums = [0, 1, 0], k = 1
+→ 2
+
+nums = [1, 1, 0], k = 2
+→ -1
+
+nums = [0, 0, 0, 1, 0, 1, 1, 0], k = 3
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -1974,6 +2296,22 @@ flowchart TD
 
 Cho mảng nhị phân và số `k`. Được đổi tối đa `k` số 0 thành 1; hỏi đoạn liên tiếp toàn số 1 dài nhất có thể đạt được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestOnes(nums: int[], k: int) → int`
+
+```text
+nums = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], k = 2
+→ 6
+
+nums = [0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1]
+k = 3
+→ 10
+
+nums = [0, 0, 0], k = 0
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi đoạn `[i, j]`, đếm số 0 bên trong, giữ đoạn dài nhất có không quá `k` số 0. O(n²) với tổng tiền tố, quá chậm với n = 10⁵.
@@ -2060,6 +2398,21 @@ flowchart LR
 
 Từ một mảng số không âm, chọn hai đoạn con liên tiếp có độ dài cố định `firstLen` và `secondLen`, không chồng lên nhau (đoạn nào đứng trước cũng được), sao cho tổng các phần tử trong hai đoạn lớn nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSumTwoNoOverlap(nums: int[], firstLen: int, secondLen: int) → int`
+
+```text
+nums = [0, 6, 5, 2, 2, 5, 1, 9, 4], firstLen = 1, secondLen = 2
+→ 20
+
+nums = [3, 8, 1, 3, 2, 1, 8, 9, 0], firstLen = 3, secondLen = 2
+→ 29
+
+nums = [2, 1, 5, 6, 0, 9, 5, 0, 3, 8], firstLen = 4, secondLen = 3
+→ 31
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí của đoạn thứ nhất và mọi vị trí của đoạn thứ hai, kiểm tra không chồng nhau, tính tổng bằng tổng tiền tố. O(n²) cặp, chấp nhận được với n nhỏ nhưng chưa khéo.
@@ -2145,6 +2498,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các viên đá nằm ở những vị trí nguyên khác nhau trên trục số. Mỗi lượt, ta nhấc một viên đang ở **đầu mút** (nhỏ nhất hoặc lớn nhất) và đặt vào một ô trống sao cho nó **không còn là đầu mút**. Trò chơi dừng khi các viên đá nằm liền nhau. Trả về số lượt ít nhất và nhiều nhất có thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numMovesStonesII(stones: int[]) → int[]`
+
+```text
+stones = [7, 4, 9]
+→ [1, 2]
+
+stones = [6, 5, 4, 3, 10]
+→ [2, 3]
+
+stones = [100, 101, 104, 102, 103]
+→ [0, 0]
+```
 
 ### Cách nghĩ
 
@@ -2236,6 +2604,23 @@ flowchart TD
 
 Một cửa hàng mở trong `n` phút, mỗi phút có một số khách ghé. Ở những phút chủ cửa hàng cáu kỉnh, khách của phút đó ra về không hài lòng. Chủ có một "bí kíp" giữ bình tĩnh trong đúng `minutes` phút liên tiếp, dùng một lần. Hãy chọn đoạn đó để số khách hài lòng là lớn nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSatisfied(customers: int[], grumpy: int[], minutes: int) → int`
+
+```text
+customers = [1, 0, 1, 2, 1, 1, 7, 5]
+grumpy = [0, 1, 0, 1, 0, 1, 0, 1]
+minutes = 3
+→ 16
+
+customers = [1], grumpy = [0], minutes = 1
+→ 1
+
+customers = [4], grumpy = [1], minutes = 1
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí bắt đầu của đoạn bình tĩnh, rồi tính lại tổng khách hài lòng cho cả ngày: O(n · minutes) hoặc O(n²). Quá chậm với n tới 2·10⁴.
@@ -2316,6 +2701,21 @@ Mỗi bước dịch: cộng khách của phút mới vào (nếu là phút cáu
 ### Bài toán hỏi gì
 
 Cho hai chuỗi `s` và `t` cùng độ dài. Đổi `s[i]` thành `t[i]` tốn chi phí bằng khoảng cách giữa hai mã ký tự. Với ngân sách `maxCost`, tìm độ dài lớn nhất của một đoạn liên tiếp các vị trí mà tổng chi phí biến đổi cả đoạn không vượt ngân sách.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `equalSubstring(s: string, t: string, maxCost: int) → int`
+
+```text
+s = "abcd", t = "bcdf", maxCost = 3
+→ 3
+
+s = "abcd", t = "cdef", maxCost = 3
+→ 1
+
+s = "abcd", t = "acde", maxCost = 0
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -2398,6 +2798,21 @@ flowchart TD
 
 Một chuỗi chỉ gồm bốn chữ `Q`, `W`, `E`, `R`, độ dài chia hết cho 4. Được thay một đoạn con liên tiếp bằng bất kỳ chuỗi nào cùng độ dài, sao cho cuối cùng mỗi chữ xuất hiện đúng `n / 4` lần. Hỏi đoạn cần thay ngắn nhất dài bao nhiêu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `balancedString(s: string) → int`
+
+```text
+s = "QWER"
+→ 0
+
+s = "QQWE"
+→ 1
+
+s = "QQQW"
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi đoạn `[i, j]`, đếm lại chữ cái rồi kiểm tra: O(n²) đoạn, mỗi đoạn tốn thêm công đếm. Với n tới 10⁵ là quá chậm.
@@ -2477,6 +2892,21 @@ Thay `"QQ"` bằng `"ER"` cho `"ERQW"`: cân bằng.
 ### Bài toán hỏi gì
 
 Đếm số đoạn con liên tiếp của mảng chứa **đúng** `k` số lẻ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfSubarrays(nums: int[], k: int) → int`
+
+```text
+nums = [1, 1, 2, 1, 1], k = 3
+→ 2
+
+nums = [2, 4, 6], k = 1
+→ 0
+
+nums = [2, 2, 2, 1, 2, 2, 1, 2, 2, 2], k = 2
+→ 16
+```
 
 ### Cách nghĩ
 
@@ -2561,6 +2991,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Xét mọi chuỗi con có độ dài từ `minSize` đến `maxSize` và dùng không quá `maxLetters` chữ cái khác nhau. Trong số đó, tìm số lần xuất hiện nhiều nhất của một chuỗi con (các lần xuất hiện được phép chồng lên nhau); không có chuỗi nào hợp lệ thì trả về 0.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxFreq(s: string, maxLetters: int, minSize: int, maxSize: int) → int`
+
+```text
+s = "aababcaab", maxLetters = 2, minSize = 3, maxSize = 4
+→ 2
+
+s = "aaaa", maxLetters = 1, minSize = 3, maxSize = 3
+→ 2
+
+s = "a", maxLetters = 1, minSize = 1, maxSize = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -2648,6 +3093,21 @@ flowchart LR
 
 Đếm số đoạn con liên tiếp có đúng `k` phần tử mà trung bình cộng không nhỏ hơn một ngưỡng cho trước.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numOfSubarrays(arr: int[], k: int, threshold: int) → int`
+
+```text
+arr = [2, 2, 2, 2, 5, 5, 5, 8], k = 3, threshold = 4
+→ 3
+
+arr = [11, 13, 17, 23, 29, 31, 7, 5, 2, 3], k = 3, threshold = 5
+→ 6
+
+arr = [1], k = 1, threshold = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí bắt đầu, cộng lại `k` phần tử. Tổng chi phí O(n·k), có thể tới 10¹⁰ phép tính.
@@ -2731,6 +3191,21 @@ flowchart TD
 
 Cho một chuỗi chỉ gồm các chữ `a`, `b`, `c`. Đếm số chuỗi con (liên tiếp) chứa **mỗi** chữ trong ba chữ ấy ít nhất một lần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfSubstrings(s: string) → int`
+
+```text
+s = "abcabc"
+→ 10
+
+s = "aaacb"
+→ 3
+
+s = "abc"
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp đầu, cuối rồi kiểm tra: O(n²) chuỗi con, mỗi chuỗi kiểm tra thêm chi phí. Với n = 5 · 10⁴ là quá chậm.
@@ -2813,6 +3288,21 @@ flowchart TD
 
 Các lá bài có điểm số xếp thành một hàng. Phải lấy đúng `k` lá, mỗi lần chỉ được lấy ở đầu trái hoặc đầu phải của hàng còn lại. Tìm tổng điểm lớn nhất có thể đạt được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxScore(cardPoints: int[], k: int) → int`
+
+```text
+cardPoints = [1, 2, 3, 4, 5, 6, 1], k = 3
+→ 12
+
+cardPoints = [2, 2, 2], k = 2
+→ 4
+
+cardPoints = [9, 7, 7, 9, 7, 7, 9], k = 7
+→ 55
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đệ quy thử "lấy trái" hay "lấy phải" ở mỗi bước: `2^k` nhánh. Thêm ghi nhớ theo (số lá lấy bên trái, số lá lấy bên phải) thì còn O(k²), vẫn thừa.
@@ -2890,6 +3380,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho mảng số nguyên và số `limit`. Tìm độ dài đoạn con liên tiếp dài nhất mà hiệu tuyệt đối giữa **hai phần tử bất kỳ** trong đoạn không vượt quá `limit`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestSubarray(nums: int[], limit: int) → int`
+
+```text
+nums = [8, 2, 4, 7], limit = 4
+→ 2
+
+nums = [10, 1, 2, 4, 7, 2], limit = 5
+→ 4
+
+nums = [4, 2, 2, 2, 4, 4, 2, 2], limit = 0
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -2976,6 +3481,21 @@ flowchart TD
 
 Trong tất cả các chuỗi con có độ dài **đúng bằng `k`** của một chuỗi chữ thường, tìm số nguyên âm (`a`, `e`, `i`, `o`, `u`) lớn nhất mà một chuỗi con như vậy có thể chứa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxVowels(s: string, k: int) → int`
+
+```text
+s = "abciiidef", k = 3
+→ 3
+
+s = "aeiou", k = 2
+→ 2
+
+s = "leetcode", k = 3
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí bắt đầu, đếm lại số nguyên âm trong `k` ký tự. Có khoảng `n` cửa sổ, mỗi cửa sổ tốn O(k), tổng O(n·k); với `n = k/2 = 50 000` thì là hàng tỷ phép tính.
@@ -3059,6 +3579,21 @@ flowchart TD
 
 Cho một mảng nhị phân, bắt buộc xóa đúng một phần tử. Trả về độ dài đoạn liên tiếp dài nhất chỉ gồm số 1 có thể còn lại sau khi xóa (0 nếu không có).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestSubarray(nums: int[]) → int`
+
+```text
+nums = [1, 1, 0, 1]
+→ 3
+
+nums = [0, 1, 1, 1, 0, 1, 1, 0, 1]
+→ 5
+
+nums = [1, 1, 1]
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử xóa từng vị trí, rồi đếm đoạn 1 dài nhất. O(n²).
@@ -3137,6 +3672,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho các điểm trên mặt phẳng, đã sắp theo `x` tăng ngặt, và số `k`. Trong các cặp điểm có hoành độ cách nhau không quá `k`, tìm giá trị lớn nhất của `yi + yj + |xi - xj|`. Đề đảm bảo có ít nhất một cặp hợp lệ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMaxValueOfEquation(points: int[][], k: int) → int`
+
+```text
+points = [[1, 3], [2, 0], [5, 10], [6, -10]], k = 1
+→ 4
+
+points = [[0, 0], [3, 0], [9, 2]], k = 3
+→ 3
+
+points = [[1, 5], [3, 7]], k = 2
+→ 14
+```
 
 ### Cách nghĩ
 
@@ -3223,6 +3773,21 @@ flowchart LR
 
 Cho một mảng số nguyên và hai số `m`, `k`. Hỏi có một khối gồm `m` phần tử liên tiếp nào được lặp lại **liền nhau** ít nhất `k` lần (không chồng lên nhau, không có khoảng trống) ở đâu đó trong mảng hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `containsPattern(arr: int[], m: int, k: int) → bool`
+
+```text
+arr = [1, 2, 4, 4, 4, 4], m = 1, k = 3
+→ true
+
+arr = [1, 2, 1, 2, 1, 1, 1, 3], m = 2, k = 2
+→ true
+
+arr = [1, 2, 1, 2, 1, 3], m = 2, k = 3
+→ false
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí bắt đầu `i`, rồi so khối `arr[i..i+m-1]` với `k − 1` khối tiếp theo. Chi phí O(n · m · k), vẫn ổn với mảng nhỏ nhưng làm nhiều phép so sánh thừa.
@@ -3299,6 +3864,21 @@ Mỗi mũi tên cần `m` lần khớp, có `k − 1` mũi tên, tổng `m · (k
 ### Bài toán hỏi gì
 
 Cho mảng số nguyên dương và số `x`. Mỗi bước được lấy một phần tử ở **đầu trái** hoặc **đầu phải** của mảng rồi trừ nó khỏi `x`. Tìm số bước ít nhất để `x` về đúng 0, hoặc trả về -1 nếu không thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minOperations(nums: int[], x: int) → int`
+
+```text
+nums = [1, 1, 4, 2, 3], x = 5
+→ 2
+
+nums = [5, 6, 7, 8, 9], x = 4
+→ -1
+
+nums = [3, 2, 20, 1, 1, 3], x = 10
+→ 5
+```
 
 ### Cách nghĩ
 
@@ -3379,6 +3959,21 @@ Tức là lấy 3 và 2 bên trái, cùng 1, 1, 3 bên phải: 5 bước.
 
 Cho một mảng số nguyên dương. Trong các đoạn con liên tiếp **không có giá trị nào lặp lại**, tìm đoạn có tổng lớn nhất và trả về tổng đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumUniqueSubarray(nums: int[]) → int`
+
+```text
+nums = [4, 2, 4, 5, 6]
+→ 17
+
+nums = [5, 2, 1, 2, 5, 2, 1, 2, 5]
+→ 8
+
+nums = [7]
+→ 7
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi đoạn `i..j`, kiểm tra trùng lặp bằng tập hợp và tính tổng. O(n²) đoạn, mỗi đoạn kiểm tra thêm chi phí: quá chậm với n tới 10^5.
@@ -3457,6 +4052,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một mảng chỉ gồm 0 và 1 cùng số `k`. Mỗi bước được đổi chỗ hai phần tử kề nhau. Tìm số bước ít nhất để có `k` số 1 đứng liền nhau ở đâu đó trong mảng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMoves(nums: int[], k: int) → int`
+
+```text
+nums = [1, 0, 0, 1, 0, 1], k = 2
+→ 1
+
+nums = [1, 0, 0, 0, 0, 0, 1, 1], k = 3
+→ 5
+
+nums = [1, 1, 0, 1], k = 2
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -3541,6 +4151,21 @@ Vì sao cần `q`? Nếu dồn thẳng `p` về trung vị, các số 1 sẽ ch�
 
 Cho một mảng số nguyên và một ngân sách `k`: mỗi lần được cộng thêm 1 vào một phần tử bất kỳ, tổng cộng không quá `k` lần. Hỏi sau khi thao tác, giá trị nào đó có thể xuất hiện nhiều nhất bao nhiêu lần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxFrequency(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 4], k = 5
+→ 3
+
+nums = [1, 4, 8, 13], k = 5
+→ 2
+
+nums = [3, 9, 6], k = 2
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử từng giá trị đích `t`, rồi tham lam nâng các phần tử nhỏ hơn và gần `t` nhất lên `t` cho tới khi hết ngân sách. O(n²) hoặc tệ hơn: quá chậm với 10^5 phần tử.
@@ -3623,6 +4248,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một chuỗi chỉ gồm các nguyên âm `a, e, i, o, u`. Tìm độ dài của đoạn con liên tiếp dài nhất mà các chữ cái **không bao giờ giảm** theo thứ tự bảng chữ cái và có mặt **đủ cả năm** nguyên âm; nếu không có đoạn nào như vậy, trả về 0.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestBeautifulSubstring(word: string) → int`
+
+```text
+word = "aeiaaioaaaaeiiiiouuuooaauuaeiu"
+→ 13
+
+word = "aeeeiiiioooauuuaeiou"
+→ 5
+
+word = "a"
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -3717,6 +4357,21 @@ flowchart LR
 
 Đếm số chuỗi con gồm đúng ba ký tự liên tiếp mà cả ba ký tự đều khác nhau. Hai chuỗi con giống nhau ở hai vị trí khác nhau vẫn được đếm riêng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countGoodSubstrings(s: string) → int`
+
+```text
+s = "xyzzaz"
+→ 1
+
+s = "aababcabc"
+→ 4
+
+s = "a"
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Cách tổng quát:** dùng cửa sổ trượt dài `k` với bảng đếm ký tự, mỗi khi trượt thì thêm một ký tự, bớt một ký tự, và theo dõi số ký tự trùng. Cách này đúng cho mọi `k`.
@@ -3794,6 +4449,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một chuỗi nhị phân với hai loại thao tác: chuyển ký tự đầu xuống cuối (miễn phí) và lật một ký tự (tính phí). Tìm số lần lật ít nhất để chuỗi trở thành xen kẽ, tức không có hai ký tự kề nhau bằng nhau.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minFlips(s: string) → int`
+
+```text
+s = "111000"
+→ 2
+
+s = "010"
+→ 0
+
+s = "1110"
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -3881,6 +4551,21 @@ flowchart TD
 
 Cho điểm của các học sinh, chọn ra đúng `k` điểm sao cho chênh lệch giữa điểm cao nhất và thấp nhất trong nhóm được chọn là nhỏ nhất. Trả về chênh lệch đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumDifference(nums: int[], k: int) → int`
+
+```text
+nums = [90], k = 1
+→ 0
+
+nums = [9, 4, 1, 7], k = 2
+→ 2
+
+nums = [1, 5, 9], k = 3
+→ 8
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi nhóm `k` phần tử, C(n, k) cách, quá nhiều.
@@ -3954,6 +4639,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một mảng dài `n` gọi là "liên tục" khi các giá trị đôi một khác nhau và hiệu giữa lớn nhất với nhỏ nhất đúng bằng `n - 1`, tức là nó là một khối `n` số nguyên liên tiếp (theo thứ tự bất kỳ). Mỗi thao tác được thay một phần tử bằng số bất kỳ. Tìm số thao tác ít nhất để mảng trở nên liên tục.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minOperations(nums: int[]) → int`
+
+```text
+nums = [4, 2, 5, 3]
+→ 0
+
+nums = [1, 2, 3, 5, 6]
+→ 1
+
+nums = [1, 10, 100, 1000]
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -4038,6 +4738,21 @@ flowchart TD
 
 Cho một chuỗi chỉ gồm `'T'` và `'F'` (đáp án đúng / sai của một bài thi) và được phép đổi tối đa `k` ký tự. Tìm độ dài lớn nhất của một đoạn liên tiếp toàn cùng một ký tự sau khi đổi.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxConsecutiveAnswers(answerKey: string, k: int) → int`
+
+```text
+answerKey = "TTFF", k = 2
+→ 4
+
+answerKey = "TFFT", k = 1
+→ 3
+
+answerKey = "TTFTTFTT", k = 1
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi đoạn `[i, j]`, đếm số `'T'` và `'F'`, O(n²) đoạn (hoặc O(n³) nếu đếm lại từ đầu).
@@ -4116,6 +4831,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đếm số chuỗi con liên tiếp chỉ gồm nguyên âm và chứa **đủ cả năm** nguyên âm `a`, `e`, `i`, `o`, `u` (mỗi nguyên âm ít nhất một lần).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countVowelSubstrings(word: string) → int`
+
+```text
+word = "aeiouu"
+→ 2
+
+word = "unicornarihan"
+→ 0
+
+word = "cuaieuouac"
+→ 7
+```
 
 ### Cách nghĩ
 
@@ -4203,6 +4933,21 @@ Khi gặp phụ âm, `lastConsonant` nhảy lên, nên mọi `last` cũ nằm tr
 
 Với mỗi vị trí `i` của mảng, lấy cửa sổ gồm `k` phần tử bên trái, `k` phần tử bên phải và chính `nums[i]`, rồi tính trung bình làm tròn xuống. Nếu cửa sổ tràn ra ngoài mảng thì ghi `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getAverages(nums: int[], k: int) → int[]`
+
+```text
+nums = [7, 4, 3, 9, 1, 8, 5, 2, 6], k = 3
+→ [-1, -1, -1, 5, 4, 4, -1, -1, -1]
+
+nums = [100000], k = 0
+→ [100000]
+
+nums = [8], k = 100000
+→ [-1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi tâm, cộng lại `2k + 1` phần tử: O(n · k), có thể tới 10^10 phép tính.
@@ -4279,6 +5024,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các đống trái cây nằm ở những vị trí khác nhau trên trục số (đã sắp theo vị trí). Đứng ở `startPos`, ta được đi tổng cộng tối đa `k` bước sang trái hoặc phải và nhặt hết trái cây ở mọi vị trí đi qua. Hỏi nhặt được nhiều nhất bao nhiêu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxTotalFruits(fruits: int[][], startPos: int, k: int) → int`
+
+```text
+fruits = [[2, 8], [6, 3], [8, 6]], startPos = 5, k = 4
+→ 9
+
+fruits = [[0, 9], [4, 1], [5, 7], [6, 2], [7, 4], [10, 9]]
+startPos = 5
+k = 4
+→ 14
+
+fruits = [[0, 3], [6, 4], [8, 5]], startPos = 3, k = 2
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -4363,6 +5125,21 @@ flowchart TD
 
 Cho một mảng nhị phân **vòng tròn** (phần tử cuối kề phần tử đầu). Mỗi lần ta được đổi chỗ hai phần tử bất kỳ. Tìm số lần đổi chỗ ít nhất để mọi số 1 nằm liền nhau thành một khối (khối có thể vắt qua chỗ nối cuối - đầu).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minSwaps(nums: int[]) → int`
+
+```text
+nums = [0, 1, 0, 1, 1, 0, 0]
+→ 1
+
+nums = [0, 1, 1, 1, 0, 0, 1, 1, 0]
+→ 2
+
+nums = [1, 1, 0, 0, 1]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi vị trí bắt đầu của khối kết quả, với mỗi vị trí đếm lại số 0 bên trong. Có `n` vị trí, mỗi lần đếm O(k), tổng O(n·k), có thể tới O(n²).
@@ -4442,6 +5219,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi chữ cái có giá trị từ 1 (`a`) đến 26 (`z`). Hàm băm của một chuỗi độ dài `k` là tổng của giá trị ký tự thứ `j` nhân `power^j`, lấy dư cho `modulo`. Tìm chuỗi con độ dài `k` **đầu tiên** (vị trí nhỏ nhất) trong `s` có hàm băm bằng `hashValue`; đề đảm bảo luôn có đáp án.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `subStrHash(s: string, power: int, modulo: int, k: int, hashValue: int) → string`
+
+```text
+s = "leetcode", power = 7, modulo = 20, k = 2, hashValue = 0
+→ "ee"
+
+s = "fbxzaad", power = 31, modulo = 100, k = 3, hashValue = 32
+→ "fbx"
+
+s = "abc", power = 2, modulo = 1000, k = 3, hashValue = 17
+→ "abc"
+```
 
 ### Cách nghĩ
 
@@ -4529,6 +5321,21 @@ flowchart TD
 
 Trả về, theo thứ tự tăng dần, mọi chỉ số nằm cách một vị trí chứa giá trị `key` không quá `k` bước.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findKDistantIndices(nums: int[], key: int, k: int) → int[]`
+
+```text
+nums = [3, 4, 9, 1, 3, 9, 5], key = 9, k = 1
+→ [1, 2, 3, 4, 5, 6]
+
+nums = [2, 2, 2, 2, 2], key = 2, k = 2
+→ [0, 1, 2, 3, 4]
+
+nums = [7], key = 7, k = 1
+→ [0]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi chỉ số `i`, quét mọi `j` để xem có `nums[j] == key` với `|i - j| ≤ k` không: O(n²). Với n ≤ 1000 vẫn qua, nhưng có cách gọn hơn.
@@ -4604,6 +5411,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Viết số `num` dưới dạng thập phân, xét mọi khối gồm `k` chữ số liên tiếp (đọc thành số nguyên, chấp nhận số 0 ở đầu) và đếm xem bao nhiêu khối là ước khác 0 của `num`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `divisorSubstrings(num: int, k: int) → int`
+
+```text
+num = 240, k = 2
+→ 2
+
+num = 430043, k = 2
+→ 2
+
+num = 7, k = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -4682,6 +5504,22 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các ô trắng tạo thành những đoạn rời nhau trên trục số. Đặt một tấm thảm có độ dài cố định ở bất kỳ đâu; hỏi tấm thảm phủ được nhiều nhất bao nhiêu ô trắng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumWhiteTiles(tiles: int[][], carpetLen: int) → int`
+
+```text
+tiles = [[1, 5], [10, 11], [12, 18], [20, 25], [30, 32]]
+carpetLen = 10
+→ 9
+
+tiles = [[10, 11], [1, 1]], carpetLen = 2
+→ 2
+
+tiles = [[1, 1]], carpetLen = 5
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -4765,6 +5603,21 @@ Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ tr�
 ### Bài toán hỏi gì
 
 Cho mảng số nguyên dương `nums` và số `k`. "Điểm" của một mảng con liên tiếp bằng tổng các phần tử nhân với độ dài của nó. Đếm số mảng con khác rỗng có điểm nhỏ hơn hẳn `k`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubarrays(nums: int[], k: int) → int`
+
+```text
+nums = [2, 1, 4, 3, 5], k = 10
+→ 6
+
+nums = [1, 1, 1], k = 5
+→ 5
+
+nums = [5], k = 5
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -4851,6 +5704,21 @@ flowchart TD
 
 Có một dãy ô màu đen (`B`) và trắng (`W`). Hỏi cần sơn lại ít nhất bao nhiêu ô trắng thành đen để có `k` ô **liên tiếp** đều màu đen.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumRecolors(blocks: string, k: int) → int`
+
+```text
+blocks = "WBBWWBBWBW", k = 7
+→ 3
+
+blocks = "WBWBBBW", k = 2
+→ 0
+
+blocks = "W", k = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Quan sát đầu tiên:** nếu đã chọn trước đoạn `k` ô cần làm đen, chi phí chính là **số ô trắng trong đoạn đó**, không hơn không kém. Vậy bài toán thành: tìm đoạn độ dài `k` có **ít ô trắng nhất**.
@@ -4929,6 +5797,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi robot có thời gian sạc và chi phí chạy. Chạy một nhóm `k` robot **liên tiếp** tốn: thời gian sạc **lớn nhất** trong nhóm cộng `k` nhân **tổng** chi phí chạy của nhóm. Tìm `k` lớn nhất sao cho có một nhóm liên tiếp với chi phí không vượt ngân sách (trả về 0 nếu không có).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumRobots(chargeTimes: int[], runningCosts: int[], budget: int) → int`
+
+```text
+chargeTimes = [3, 6, 1, 3, 4]
+runningCosts = [2, 1, 3, 4, 5]
+budget = 25
+→ 3
+
+chargeTimes = [11, 12, 19], runningCosts = [10, 8, 7], budget = 19
+→ 0
+
+chargeTimes = [5], runningCosts = [5], budget = 10
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -5017,6 +5902,21 @@ flowchart TD
 
 Tìm đoạn con liên tiếp dài nhất của mảng sao cho **mọi cặp** phần tử trong đoạn có phép AND bằng 0, tức là không có bit nào bật ở hai phần tử khác nhau trong cùng đoạn.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestNiceSubarray(nums: int[]) → int`
+
+```text
+nums = [1, 3, 8, 48, 10]
+→ 3
+
+nums = [3, 1, 5, 11, 13]
+→ 1
+
+nums = [7]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi đoạn `[l, r]` và kiểm tra mọi cặp bên trong: O(n³), hoặc O(n²) nếu kiểm tra tăng dần. Quá chậm với n = 10⁵.
@@ -5096,6 +5996,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đếm số mảng con liên tiếp có giá trị nhỏ nhất **đúng bằng** `minK` và giá trị lớn nhất **đúng bằng** `maxK`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubarrays(nums: int[], minK: int, maxK: int) → int`
+
+```text
+nums = [1, 3, 5, 2, 7, 5], minK = 1, maxK = 5
+→ 2
+
+nums = [1, 1, 1, 1], minK = 1, maxK = 1
+→ 10
+
+nums = [5], minK = 5, maxK = 5
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -5184,6 +6099,21 @@ flowchart LR
 
 Trong các đoạn con liên tiếp dài đúng `k` phần tử mà **mọi giá trị đều khác nhau**, tìm tổng lớn nhất. Nếu không có đoạn nào như vậy thì trả về 0.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumSubarraySum(nums: int[], k: int) → int`
+
+```text
+nums = [1, 5, 4, 2, 9, 9, 9], k = 3
+→ 15
+
+nums = [4, 4, 4], k = 3
+→ 0
+
+nums = [7], k = 1
+→ 7
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí bắt đầu, lấy `k` phần tử, kiểm tra trùng bằng tập hợp và tính tổng: O(n·k), tới 10¹⁰ khi n = k = 10⁵.
@@ -5268,6 +6198,21 @@ flowchart TD
 
 Có một chuỗi chỉ gồm ba chữ `a`, `b`, `c`. Mỗi phút ta được lấy đi một ký tự ở **đầu trái hoặc đầu phải** của chuỗi. Hỏi cần ít nhất bao nhiêu phút để trong tay có ít nhất `k` chữ mỗi loại; nếu lấy hết cả chuỗi vẫn không đủ thì trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `takeCharacters(s: string, k: int) → int`
+
+```text
+s = "aabaaaacaabc", k = 2
+→ 8
+
+s = "a", k = 1
+→ -1
+
+s = "abc", k = 0
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chia "lấy `i` ký tự bên trái, `j` ký tự bên phải", đếm xem đủ chưa. Có O(n²) cặp `(i, j)`, quá chậm với chuỗi dài 10^5.
@@ -5348,6 +6293,21 @@ Ví dụ `s = "ccbaab"`, `k = 1`: mỗi chữ xuất hiện 2 lần, nên đoạ
 ### Bài toán hỏi gì
 
 Một mảng con (liên tiếp) được gọi là "tốt" nếu bên trong nó có ít nhất `k` cặp vị trí mang cùng giá trị. Đếm số mảng con tốt của mảng đã cho.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countGood(nums: int[], k: int) → int`
+
+```text
+nums = [1, 1, 1, 1, 1], k = 10
+→ 1
+
+nums = [3, 1, 4, 3, 2, 2, 4], k = 2
+→ 4
+
+nums = [1], k = 1
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -5433,6 +6393,21 @@ flowchart LR
 
 Các phần quà nằm trên trục số tại những vị trí đã sắp xếp (nhiều quà có thể chung một vị trí). Chọn hai đoạn, mỗi đoạn dài `k` (đầu mút nguyên, tính cả hai đầu), và nhận mọi phần quà nằm trong ít nhất một đoạn. Tìm số quà lớn nhất có thể nhận.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximizeWin(prizePositions: int[], k: int) → int`
+
+```text
+prizePositions = [1, 1, 2, 2, 3, 3, 5], k = 2
+→ 7
+
+prizePositions = [1, 2, 3, 4], k = 0
+→ 2
+
+prizePositions = [7], k = 5
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp điểm bắt đầu cho hai đoạn, rồi đếm. Với n = 10^5 vị trí là O(n²) cặp, quá chậm.
@@ -5514,6 +6489,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Với mỗi đoạn con liên tiếp dài `k`, tính "độ đẹp": nếu phần tử nhỏ thứ `x` của đoạn là số âm thì độ đẹp bằng nó, còn không thì bằng 0. Trả về độ đẹp của mọi đoạn theo thứ tự.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getSubarrayBeauty(nums: int[], k: int, x: int) → int[]`
+
+```text
+nums = [1, -1, -3, -2, 3], k = 3, x = 2
+→ [-1, -2, -2]
+
+nums = [-1, -2, -3, -4, -5], k = 2, x = 2
+→ [-1, -2, -3, -4]
+
+nums = [-3, 1, 2, -3, 0, -3], k = 2, x = 1
+→ [-3, 0, -3, -3, -3]
+```
 
 ### Cách nghĩ
 
@@ -5598,6 +6588,21 @@ flowchart TD
 
 Một chuỗi chữ số được gọi là "bán lặp" nếu trong nó có nhiều nhất **một** chỗ hai ký tự kề nhau giống nhau. Tìm độ dài chuỗi con liên tiếp dài nhất của `s` có tính chất này.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestSemiRepetitiveSubstring(s: string) → int`
+
+```text
+s = "52233"
+→ 4
+
+s = "5494"
+→ 4
+
+s = "1111111"
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp đầu–cuối rồi đếm số cặp kề bằng nhau bên trong, mất O(n³), hoặc O(n²) nếu đếm cộng dồn. Với chuỗi ngắn thì được, nhưng ta muốn hiểu cấu trúc bài.
@@ -5678,6 +6683,24 @@ flowchart TD
 
 Có `n` máy chủ và một danh sách nhật ký, mỗi dòng ghi một máy chủ nhận yêu cầu vào một thời điểm. Với mỗi truy vấn thời điểm `q`, đếm số máy chủ **không nhận yêu cầu nào** trong đoạn thời gian `[q - x, q]` (tính cả hai đầu).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countServers(n: int, logs: int[][], x: int, queries: int[]) → int[]`
+
+```text
+n = 3, logs = [[1, 3], [2, 6], [1, 5]], x = 5, queries = [10, 11]
+→ [1, 2]
+
+n = 3
+logs = [[2, 4], [2, 1], [1, 2], [3, 1]]
+x = 2
+queries = [3, 4]
+→ [0, 1]
+
+n = 1, logs = [[1, 1]], x = 1, queries = [2, 3]
+→ [0, 1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, duyệt toàn bộ nhật ký và đánh dấu máy chủ nào có yêu cầu trong khoảng. Mất O(Q · L), với Q và L tới 10^5 là quá chậm.
@@ -5753,6 +6776,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Tìm đoạn con liên tiếp dài nhất thỏa ba điều kiện: phần tử đầu là số chẵn, hai phần tử kề nhau luôn khác tính chẵn lẻ, và không phần tử nào vượt quá `threshold`. Trả về độ dài đoạn đó (0 nếu không có).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestAlternatingSubarray(nums: int[], threshold: int) → int`
+
+```text
+nums = [3, 2, 5, 4], threshold = 5
+→ 3
+
+nums = [1, 2], threshold = 2
+→ 1
+
+nums = [2, 3, 4, 5], threshold = 4
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -5841,6 +6879,21 @@ Lưu ý trường hợp hai số chẵn liền nhau như `[2, 4, 5]`: tại `4`,
 
 Đếm số đoạn con liên tiếp mà trong đó hai phần tử bất kỳ chênh nhau không quá 2, tức là **max - min ≤ 2**.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `continuousSubarrays(nums: int[]) → int`
+
+```text
+nums = [5, 4, 2, 4]
+→ 8
+
+nums = [1, 2, 3]
+→ 6
+
+nums = [7]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi điểm đầu, kéo dài sang phải và cập nhật max, min cho đến khi vi phạm. Trường hợp xấu (mọi phần tử gần bằng nhau) mất O(n²), với n tới 10^5 là quá chậm.
@@ -5924,6 +6977,21 @@ flowchart TD
 
 Mỗi phần tử được phép thay, nhiều nhất một lần, bằng bất kỳ giá trị nào cách nó không quá `k`. Sau khi thay, "độ đẹp" là độ dài dãy con dài nhất gồm các giá trị bằng nhau. Tìm độ đẹp lớn nhất có thể.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumBeauty(nums: int[], k: int) → int`
+
+```text
+nums = [4, 6, 1, 2], k = 2
+→ 3
+
+nums = [1, 1, 1, 1], k = 10
+→ 4
+
+nums = [5], k = 0
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi giá trị đích `t` và đếm số phần tử với `|x - t| ≤ k`. Giá trị có thể tới 10^5 cộng `k`, nhân với n phần tử là quá chậm.
@@ -6001,6 +7069,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một chuỗi và danh sách các "từ cấm". Tìm độ dài chuỗi con liên tiếp dài nhất mà không chứa bất kỳ từ cấm nào bên trong (trả về 0 nếu không có chuỗi con nào hợp lệ).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestValidSubstring(word: string, forbidden: string[]) → int`
+
+```text
+word = "cbaaaabc", forbidden = ["aaa", "cb"]
+→ 4
+
+word = "leetcode", forbidden = ["de", "le", "e"]
+→ 4
+
+word = "a", forbidden = ["a"]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -6086,6 +7169,21 @@ flowchart LR
 
 Gọi một mảng con liên tiếp là "đầy đủ" nếu nó chứa **mọi** giá trị phân biệt có trong cả mảng. Đếm số mảng con đầy đủ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countCompleteSubarrays(nums: int[]) → int`
+
+```text
+nums = [1, 3, 1, 2, 2]
+→ 4
+
+nums = [5, 5, 5, 5]
+→ 10
+
+nums = [1]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi điểm đầu `i`, kéo dài điểm cuối và đếm số giá trị phân biệt bằng tập hợp, O(n²). Chạy được với n = 1000 của đề, nhưng có cách tốt hơn và tổng quát hơn.
@@ -6168,6 +7266,21 @@ flowchart LR
 
 Được xóa tối đa `k` phần tử khỏi mảng. Sau khi xóa, tìm độ dài lớn nhất của một đoạn liên tiếp mà mọi phần tử đều bằng nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestEqualSubarray(nums: int[], k: int) → int`
+
+```text
+nums = [1, 3, 2, 3, 1, 3], k = 3
+→ 3
+
+nums = [1, 1, 2, 2, 1, 1], k = 2
+→ 4
+
+nums = [1], k = 0
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi đoạn `[l, r]`, đếm giá trị xuất hiện nhiều nhất; nếu số phần tử còn lại ≤ `k` thì có thể xóa chúng. O(n²) đoạn, quá chậm với n = 10^5.
@@ -6248,6 +7361,21 @@ Xóa hai phần tử (số 2 và số 1 ở giữa) là được ba số 3 liề
 ### Bài toán hỏi gì
 
 Xét mọi đoạn con liên tiếp dài đúng `k` phần tử. Trong các đoạn có ít nhất `m` giá trị khác nhau, tìm tổng lớn nhất; nếu không có đoạn nào thỏa thì trả về 0.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSum(nums: int[], m: int, k: int) → int`
+
+```text
+nums = [2, 6, 7, 3, 1, 7], m = 3, k = 4
+→ 18
+
+nums = [5, 9, 9, 2, 4, 5, 4], m = 1, k = 3
+→ 23
+
+nums = [1, 2, 1, 2, 1, 2, 1], m = 3, k = 3
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -6331,6 +7459,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Tưởng tượng mảng số dương `nums` được nối với chính nó vô hạn lần. Tìm độ dài đoạn con liên tiếp ngắn nhất của mảng vô hạn đó có tổng đúng bằng `target`, hoặc -1 nếu không có.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minSizeSubarray(nums: int[], target: int) → int`
+
+```text
+nums = [1, 2, 3], target = 5
+→ 2
+
+nums = [1, 1, 1, 2, 3], target = 4
+→ 2
+
+nums = [2, 4, 6, 8], target = 3
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -6418,6 +7561,21 @@ flowchart LR
 
 Trong một chuỗi nhị phân, xét các chuỗi con chứa **đúng `k` chữ số 1**. Trả về chuỗi con ngắn nhất trong số đó; nếu nhiều chuỗi cùng độ dài thì lấy chuỗi nhỏ nhất theo thứ tự từ điển; nếu không có thì trả về chuỗi rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shortestBeautifulSubstring(s: string, k: int) → string`
+
+```text
+s = "100011001", k = 3
+→ "11001"
+
+s = "1011", k = 2
+→ "11"
+
+s = "000", k = 1
+→ ""
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sinh mọi chuỗi con O(n²), đếm số 1 của mỗi chuỗi O(n): O(n³). Với `n ≤ 100` vẫn chạy, nhưng có cách gọn hơn.
@@ -6500,6 +7658,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đếm số chuỗi con thỏa hai điều kiện: mỗi chữ cái có mặt trong đó xuất hiện đúng `k` lần, và hai ký tự kề nhau bất kỳ cách nhau không quá 2 vị trí trong bảng chữ cái.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countCompleteSubstrings(word: string, k: int) → int`
+
+```text
+word = "igigee", k = 2
+→ 3
+
+word = "aaabbbccc", k = 3
+→ 6
+
+word = "a", k = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -6584,6 +7757,21 @@ Cập nhật `exact` khi một ký tự vào hoặc ra: nếu tần suất vừa
 
 Tìm độ dài mảng con liên tiếp dài nhất mà trong đó không giá trị nào xuất hiện quá `k` lần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSubarrayLength(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 3, 1, 2, 3, 1, 2], k = 2
+→ 6
+
+nums = [1, 2, 1, 2, 1, 2, 1, 2], k = 1
+→ 2
+
+nums = [5, 5, 5, 5, 5, 5, 5], k = 4
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi điểm đầu, kéo dài và đếm tần suất cho tới khi vi phạm: O(n²). Với n = 10⁵ là quá chậm.
@@ -6660,6 +7848,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Gọi `M` là giá trị lớn nhất của **cả mảng**. Đếm số mảng con liên tiếp chứa `M` ít nhất `k` lần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubarrays(nums: int[], k: int) → int`
+
+```text
+nums = [1, 3, 2, 3, 3], k = 2
+→ 6
+
+nums = [1, 4, 2, 1], k = 3
+→ 0
+
+nums = [7], k = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -6740,6 +7943,21 @@ flowchart LR
 
 Được thực hiện tối đa `k` thao tác, mỗi thao tác tăng hoặc giảm một phần tử đi 1. Sau đó, điểm là số lần xuất hiện của giá trị phổ biến nhất. Tìm điểm lớn nhất có thể đạt.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxFrequencyScore(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 6, 4], k = 3
+→ 3
+
+nums = [1, 4, 4, 2, 4], k = 0
+→ 3
+
+nums = [5], k = 0
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi giá trị đích, với mỗi đích chọn các phần tử gần nhất cho đến khi hết ngân sách. Quá chậm.
@@ -6819,6 +8037,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một chuỗi gọi là "đặc biệt" nếu chỉ gồm một chữ cái lặp lại. Tìm độ dài lớn nhất của chuỗi con đặc biệt xuất hiện **ít nhất ba lần** trong `s` (các lần xuất hiện được phép chồng lên nhau), hoặc -1 nếu không có.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumLength(s: string) → int`
+
+```text
+s = "aaaa"
+→ 2
+
+s = "abcdef"
+→ -1
+
+s = "abcaba"
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -6906,6 +8139,21 @@ flowchart TD
 
 Giống hệt bài [2981. Find Longest Special Substring That Occurs Thrice I](#p2981): tìm độ dài lớn nhất của chuỗi con chỉ gồm một chữ cái mà xuất hiện ít nhất ba lần (được chồng nhau), hoặc -1. Khác biệt duy nhất là chuỗi dài hơn rất nhiều, cỡ hàng trăm nghìn ký tự.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumLength(s: string) → int`
+
+```text
+s = "aaaa"
+→ 2
+
+s = "abcdef"
+→ -1
+
+s = "abcaba"
+→ 1
+```
+
 ### Cách nghĩ
 
 - Với chuỗi dài, mọi cách đếm theo từng độ dài `k` đều quá chậm. Ta cần một lời giải gần tuyến tính.
@@ -6983,6 +8231,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Chia mảng thành `k` đoạn liên tiếp, chi phí mỗi đoạn là phần tử đầu của nó. Ràng buộc thêm: điểm bắt đầu của đoạn thứ hai và của đoạn cuối cách nhau không quá `dist`. Tìm tổng chi phí nhỏ nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumCost(nums: int[], k: int, dist: int) → int`
+
+```text
+nums = [1, 3, 2, 6, 4, 2], k = 3, dist = 3
+→ 5
+
+nums = [10, 1, 2, 2, 2, 1], k = 4, dist = 3
+→ 15
+
+nums = [10, 8, 18, 9], k = 3, dist = 1
+→ 36
+```
 
 ### Cách nghĩ
 
@@ -7072,6 +8335,21 @@ Vì các hạng là duy nhất, khi dừng thì phần tử thứ `t` chính là
 
 Alice chọn một vị trí trong mảng nhị phân và đứng yên ở đó; nếu vị trí ấy có số 1 thì nhặt miễn phí. Mỗi bước, hoặc biến một ô 0 (không phải chỗ Alice đứng) thành 1, tối đa `maxChanges` lần, hoặc đẩy một số 1 sang ô 0 kề bên, và số 1 bị đẩy vào đúng chỗ Alice thì được nhặt. Tìm số bước ít nhất để nhặt đủ `k` số 1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumMoves(nums: int[], k: int, maxChanges: int) → int`
+
+```text
+nums = [1, 1, 0, 0, 0, 1, 1, 0, 0, 1], k = 3, maxChanges = 1
+→ 3
+
+nums = [0, 0, 0, 0], k = 2, maxChanges = 3
+→ 4
+
+nums = [1, 1], k = 2, maxChanges = 0
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng trạng thái cả mảng với BFS: số trạng thái mũ, chỉ dùng được để kiểm tra trên mảng rất nhỏ.
@@ -7158,6 +8436,21 @@ Ví dụ `nums = [1,1,0,0,0,1,1,0,0,1]`, `k = 3`, `maxChanges = 1`: `near = 2`, 
 
 Tìm độ dài của mảng con khác rỗng ngắn nhất có phép OR từng bit của các phần tử đạt ít nhất `k`; nếu không có thì trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumSubarrayLength(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 3], k = 2
+→ 1
+
+nums = [2, 1, 8], k = 10
+→ 3
+
+nums = [1, 2], k = 0
+→ 1
+```
+
 ### Cách nghĩ
 
 - Mảng chỉ có tối đa 50 phần tử, nên thử mọi điểm bắt đầu là đủ nhanh.
@@ -7224,6 +8517,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Giống bài [3095. Shortest Subarray With OR at Least K I](#p3095): tìm mảng con ngắn nhất có OR từng bit ít nhất `k`, hoặc `-1`. Nhưng giờ mảng dài tới 2·10^5 phần tử, nên cách thử mọi điểm bắt đầu không còn dùng được.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumSubarrayLength(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 3], k = 2
+→ 1
+
+nums = [2, 1, 8], k = 10
+→ 3
+
+nums = [1, 2], k = 0
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -7301,6 +8609,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Với mỗi mảng con của `nums`, đếm số giá trị phân biệt trong nó. Gom tất cả các con số đó, sắp xếp tăng dần, rồi trả về trung vị (nếu số phần tử chẵn thì lấy phần tử giữa nhỏ hơn).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `medianOfUniquenessArray(nums: int[]) → int`
+
+```text
+nums = [1, 2, 3]
+→ 1
+
+nums = [3, 4, 3, 4, 5]
+→ 2
+
+nums = [4, 3, 5, 4]
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -7387,6 +8710,21 @@ Ví dụ `[3, 4, 3, 4, 5]`: có 15 mảng con, `need = 8`. `atMost(1) = 5` (ch�
 
 Xét mọi mảng con liên tiếp khác rỗng, lấy phép OR theo bit của các phần tử trong đó. Tìm giá trị nhỏ nhất của `|k - OR|`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumDifference(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 4, 5], k = 3
+→ 0
+
+nums = [1, 3, 1, 3], k = 2
+→ 1
+
+nums = [1], k = 10
+→ 9
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** có O(n²) mảng con; cố định đầu trái rồi kéo dài đầu phải, cập nhật OR dần là O(n²) tổng cộng. Với `n = 10^5` thì quá chậm.
@@ -7472,6 +8810,21 @@ Vì mỗi danh sách có tối đa ~31 phần tử, mỗi bước chỉ tốn O(
 
 Các viên gạch màu 0 hoặc 1 xếp thành **vòng tròn**. Đếm số bộ ba viên liên tiếp (có thể vòng qua cuối mảng về đầu) mà viên ở giữa khác màu với cả hai viên bên cạnh.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfAlternatingGroups(colors: int[]) → int`
+
+```text
+colors = [1, 1, 1]
+→ 0
+
+colors = [0, 1, 0, 0, 1]
+→ 3
+
+colors = [0, 1, 0, 1]
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí bắt đầu, lấy ba viên liên tiếp và kiểm tra. Cách này đã là O(n), chỉ cần cẩn thận phần vòng tròn.
@@ -7551,6 +8904,21 @@ Bộ ba đếm được ở `i = 0` là `(4, 0, 1)`, chính là bộ ba vòng qu
 ### Bài toán hỏi gì
 
 Các viên gạch màu 0 hoặc 1 xếp thành **vòng tròn**. Đếm số vị trí bắt đầu sao cho `k` viên liên tiếp từ đó (có thể vòng qua cuối) có màu xen kẽ: hai viên kề nhau luôn khác màu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfAlternatingGroups(colors: int[], k: int) → int`
+
+```text
+colors = [0, 1, 0, 1, 0], k = 3
+→ 3
+
+colors = [0, 1, 0, 0, 1, 0, 1], k = 6
+→ 2
+
+colors = [1, 1, 0, 1], k = 4
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -7642,6 +9010,21 @@ Chỗ nối vòng (viên 4 màu 0 kề viên 0 màu 0) cắt đứt đoạn xen 
 
 Với mỗi cửa sổ gồm `k` phần tử liên tiếp, nếu các phần tử trong cửa sổ tăng đúng 1 đơn vị ở mỗi bước (kiểu `4, 5, 6`) thì ghi lại phần tử lớn nhất của cửa sổ, ngược lại ghi `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `resultsArray(nums: int[], k: int) → int[]`
+
+```text
+nums = [1, 2, 3, 4, 3, 2, 5], k = 3
+→ [3, 4, -1, -1, -1]
+
+nums = [2, 2, 2, 2, 2], k = 4
+→ [-1, -1]
+
+nums = [3, 2, 3, 2, 3, 2], k = 2
+→ [-1, 3, -1, 3, -1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi cửa sổ, đi lại `k - 1` bước để kiểm tra, tổng O(n·k). Với giới hạn của bài này (n ≤ 500) vẫn chạy được, nhưng ta đang kiểm tra đi kiểm tra lại cùng một cặp phần tử kề nhau rất nhiều lần.
@@ -7727,6 +9110,21 @@ flowchart TD
 
 Giống phiên bản I: với mỗi cửa sổ `k` phần tử liên tiếp, trả về phần tử lớn nhất nếu cửa sổ tăng đúng 1 ở mỗi bước, ngược lại `-1`. Khác biệt là mảng có thể dài tới 10^5 phần tử, nên lời giải O(n·k) không còn dùng được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `resultsArray(nums: int[], k: int) → int[]`
+
+```text
+nums = [1, 2, 3, 4, 3, 2, 5], k = 3
+→ [3, 4, -1, -1, -1]
+
+nums = [2, 2, 2, 2, 2], k = 4
+→ [-1, -1]
+
+nums = [3, 2, 3, 2, 3, 2], k = 2
+→ [-1, 3, -1, 3, -1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** kiểm tra từng cửa sổ, O(n·k). Với n và k cùng cỡ 10^5, đó là 10^10 phép so sánh: quá chậm.
@@ -7807,6 +9205,21 @@ flowchart TD
 
 Cho một chuỗi nhị phân và số `k`. Đếm số chuỗi con thỏa "ràng buộc k": số ký tự `0` không quá `k`, **hoặc** số ký tự `1` không quá `k`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countKConstraintSubstrings(s: string, k: int) → int`
+
+```text
+s = "10101", k = 1
+→ 12
+
+s = "1010101", k = 2
+→ 25
+
+s = "11111", k = 1
+→ 15
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi chuỗi con và đếm, O(n²) nếu đếm dần, O(n³) nếu đếm lại từ đầu. Với n ≤ 50 thì chạy được, nhưng ta nên tìm cách tổng quát.
@@ -7884,6 +9297,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cùng điều kiện như phiên bản I (chuỗi con có không quá `k` ký tự `0` hoặc không quá `k` ký tự `1`), nhưng giờ có nhiều truy vấn `[l, r]`: với mỗi truy vấn, đếm số chuỗi con hợp lệ nằm trọn trong `s[l..r]`. Kết quả có thể vượt 32 bit.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countKConstraintSubstrings(s: string, k: int, queries: int[][]) → int[]`
+
+```text
+s = "0001111", k = 2, queries = [[0, 6]]
+→ [26]
+
+s = "010101", k = 1, queries = [[0, 5], [1, 4], [2, 3]]
+→ [15, 9, 3]
+
+s = "1", k = 1, queries = [[0, 0]]
+→ [1]
+```
 
 ### Cách nghĩ
 
@@ -7969,6 +9397,21 @@ flowchart LR
 
 Đếm số xâu con của `word1` mà sau khi sắp xếp lại các ký tự có thể nhận `word2` làm tiền tố. Điều đó tương đương: xâu con chứa mỗi chữ cái của `word2` ít nhất bằng số lần nó xuất hiện trong `word2`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `validSubstringCount(word1: string, word2: string) → int`
+
+```text
+word1 = "bcca", word2 = "abc"
+→ 1
+
+word1 = "abcabc", word2 = "abc"
+→ 10
+
+word1 = "abcabc", word2 = "aaabc"
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Dịch đề:** "sắp xếp lại để có tiền tố `word2`" chỉ phụ thuộc vào **số lượng** từng chữ cái. Xâu con hợp lệ khi và chỉ khi nó "phủ" được bảng đếm của `word2`.
@@ -8052,6 +9495,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Giống phiên bản I: đếm số xâu con của `word1` có thể sắp xếp lại để nhận `word2` làm tiền tố, tức là chứa đủ mọi chữ cái của `word2` theo đúng số lượng. Phiên bản này đòi hỏi lời giải tuyến tính và tiết kiệm bộ nhớ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `validSubstringCount(word1: string, word2: string) → int`
+
+```text
+word1 = "bcca", word2 = "abc"
+→ 1
+
+word1 = "abcabc", word2 = "abc"
+→ 10
+
+word1 = "abcabc", word2 = "aaabc"
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -8141,6 +9599,21 @@ Ví dụ `word1 = "bcca"`, `word2 = "abc"`: chỉ khi cửa sổ là toàn bộ 
 
 Đếm số chuỗi con (liên tiếp) của một từ chứa **đủ cả năm nguyên âm** `a, e, i, o, u` (mỗi cái ít nhất một lần) và có **đúng `k` phụ âm**.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countOfSubstrings(word: string, k: int) → int`
+
+```text
+word = "aeioqq", k = 1
+→ 0
+
+word = "aeiou", k = 0
+→ 1
+
+word = "ieaouqqieaouqq", k = 1
+→ 3
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp đầu, cuối và đếm; với độ dài 250 thì O(n²) vẫn chạy được, nhưng phiên bản II ([3306. Count of Substrings Containing Every Vowel and K Consonants II](#p3306)) có độ dài 2·10^5, nên nên học luôn cách tuyến tính.
@@ -8219,6 +9692,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Giống [3305. Count of Substrings Containing Every Vowel and K Consonants I](#p3305): đếm chuỗi con chứa đủ năm nguyên âm và đúng `k` phụ âm, nhưng từ có thể dài tới 2·10^5 nên số chuỗi con có thể vượt quá 32 bit.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countOfSubstrings(word: string, k: int) → int`
+
+```text
+word = "aeioqq", k = 1
+→ 0
+
+word = "aeiou", k = 0
+→ 1
+
+word = "ieaouqqieaouqq", k = 1
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -8299,6 +9787,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Với mỗi cửa sổ gồm `k` phần tử liên tiếp, chỉ giữ lại `x` giá trị xuất hiện nhiều nhất (nếu số lần bằng nhau thì giá trị lớn hơn được ưu tiên), rồi cộng tất cả các lần xuất hiện của chúng trong cửa sổ. Cửa sổ có ít hơn `x` giá trị khác nhau thì giữ toàn bộ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findXSum(nums: int[], k: int, x: int) → int[]`
+
+```text
+nums = [1, 1, 2, 2, 3, 4, 2, 3], k = 6, x = 2
+→ [6, 10, 12]
+
+nums = [3, 8, 7, 8, 7, 5], k = 2, x = 2
+→ [11, 15, 15, 15, 12]
+
+nums = [5], k = 1, x = 1
+→ [5]
+```
 
 ### Cách nghĩ
 
@@ -8382,6 +9885,21 @@ Lưu ý: khi hai giá trị có cùng số lần, giá trị **lớn hơn** th�
 ### Bài toán hỏi gì
 
 Giống hệt [3318. Find X-Sum of All K-Long Subarrays I](#p3318): với mỗi cửa sổ dài `k`, cộng mọi lần xuất hiện của `x` giá trị "mạnh" nhất (xếp theo số lần, rồi theo giá trị). Khác biệt là mảng giờ dài tới cỡ 10^5, nên không thể đếm lại từ đầu cho từng cửa sổ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findXSum(nums: int[], k: int, x: int) → int[]`
+
+```text
+nums = [1, 1, 2, 2, 3, 4, 2, 3], k = 6, x = 2
+→ [6, 10, 12]
+
+nums = [3, 8, 7, 8, 7, 5], k = 2, x = 2
+→ [11, 15, 15, 15, 12]
+
+nums = [1000000000], k = 1, x = 1
+→ [1000000000]
+```
 
 ### Cách nghĩ
 
@@ -8468,6 +9986,21 @@ Khi cửa sổ có ít hơn `x` giá trị, phép hạ bậc đi hết cây và 
 
 Đếm số chuỗi con mà trong đó có ít nhất một chữ cái xuất hiện từ `k` lần trở lên.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfSubstrings(s: string, k: int) → int`
+
+```text
+s = "abacb", k = 2
+→ 4
+
+s = "abcde", k = 1
+→ 15
+
+s = "a", k = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi cặp `(l, r)` và đếm tần suất, O(n²) cặp với chi phí đếm tăng dần; dù tối ưu được thành O(26 · n²) vẫn khá nặng.
@@ -8545,6 +10078,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một mảng, số `k` và số lượt `numOperations`. Mỗi lượt chọn một chỉ số **chưa từng được chọn** và cộng vào phần tử đó một số nguyên bất kỳ trong đoạn `[-k, k]`. Hỏi sau tối đa `numOperations` lượt, một giá trị có thể xuất hiện nhiều nhất bao nhiêu lần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxFrequency(nums: int[], k: int, numOperations: int) → int`
+
+```text
+nums = [1, 4, 5], k = 1, numOperations = 2
+→ 2
+
+nums = [5, 11, 20, 20], k = 5, numOperations = 1
+→ 2
+
+nums = [7], k = 0, numOperations = 0
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -8628,6 +10176,21 @@ flowchart LR
 
 Giống phần I: tối đa `numOperations` lượt, mỗi lượt chọn một chỉ số chưa chọn và cộng vào đó một số trong `[-k, k]`; tìm tần suất lớn nhất của một giá trị. Khác biệt là giá trị phần tử và `k` lên tới 10^9, nên không thể thử từng giá trị đích.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxFrequency(nums: int[], k: int, numOperations: int) → int`
+
+```text
+nums = [1, 4, 5], k = 1, numOperations = 2
+→ 2
+
+nums = [5, 11, 20, 20], k = 5, numOperations = 1
+→ 2
+
+nums = [7], k = 0, numOperations = 0
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Lời giải "thử mọi đích" của phần I hỏng ở đâu?** Nếu phần I được giải bằng mảng đếm trên toàn miền giá trị (tới khoảng 2·10^5), thì ở đây miền giá trị là 2·10^9, không thể cấp phát hay duyệt.
@@ -8709,6 +10272,21 @@ flowchart LR
 
 Xét các đoạn con có độ dài từ `l` tới `r`. Trong số đó, tìm tổng nhỏ nhất mà vẫn **dương hẳn**; nếu không đoạn nào có tổng dương thì trả về -1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumSumSubarray(nums: int[], l: int, r: int) → int`
+
+```text
+nums = [3, -2, 1, 4], l = 2, r = 3
+→ 1
+
+nums = [-2, 2, -3, 1], l = 2, r = 3
+→ -1
+
+nums = [1, 2, 3, 4], l = 2, r = 4
+→ 3
+```
+
 ### Cách nghĩ
 
 - Ràng buộc "tổng nhỏ nhất nhưng phải dương" phá vỡ các kỹ thuật quen thuộc: cửa sổ trượt cần tính đơn điệu (không có vì có số âm), còn "tổng nhỏ nhất" thuần túy kiểu Kadane thì không quan tâm điều kiện dương.
@@ -8785,6 +10363,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một mảng con gọi là "tốt" nếu tích các phần tử của nó bằng bội chung nhỏ nhất nhân ước chung lớn nhất của chúng. Tìm độ dài mảng con tốt dài nhất (các phần tử là số nguyên dương nhỏ).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxLength(nums: int[]) → int`
+
+```text
+nums = [1, 2, 1, 2, 1, 1, 1]
+→ 5
+
+nums = [2, 3, 4, 5, 6]
+→ 3
+
+nums = [1, 2, 3, 1, 4, 5, 1]
+→ 5
+```
 
 ### Cách nghĩ
 
@@ -8868,6 +10461,21 @@ flowchart TD
 
 Trên trục số, mỗi vị trí nguyên là một túi. Các đoạn rời nhau `[l, r, c]` cho biết mọi túi từ `l` đến `r` chứa `c` đồng xu; túi khác rỗng. Chọn `k` túi liên tiếp sao cho tổng xu lớn nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumCoins(coins: int[][], k: int) → int`
+
+```text
+coins = [[8, 10, 1], [1, 3, 2], [5, 6, 4]], k = 4
+→ 10
+
+coins = [[1, 10, 3]], k = 2
+→ 6
+
+coins = [[1, 1, 5]], k = 1
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi điểm bắt đầu của cửa sổ: tọa độ tới 10^9, không thể.
@@ -8949,6 +10557,24 @@ flowchart TD
 
 Trong khoảng thời gian `[0, eventTime]` có `n` cuộc họp không chồng nhau. Ta được dời tối đa `k` cuộc họp (giữ nguyên độ dài, giữ nguyên thứ tự, vẫn không chồng nhau). Hỏi khoảng trống liên tục dài nhất có thể đạt được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxFreeTime(eventTime: int, k: int, startTime: int[], endTime: int[]) → int`
+
+```text
+eventTime = 5, k = 1, startTime = [1, 3], endTime = [2, 5]
+→ 2
+
+eventTime = 10, k = 1, startTime = [0, 2, 9], endTime = [1, 4, 10]
+→ 6
+
+eventTime = 5
+k = 2
+startTime = [0, 1, 2, 3, 4]
+endTime = [1, 2, 3, 4, 5]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chọn `k` cuộc họp và mọi vị trí mới cho chúng: bùng nổ tổ hợp.
@@ -9027,6 +10653,21 @@ Nếu `k >= n` thì cửa sổ là toàn bộ mảng: dồn hết các cuộc h�
 ### Bài toán hỏi gì
 
 Chuỗi chỉ gồm các chữ số 0 đến 4. Xét mọi chuỗi con dài ít nhất `k`; trong chuỗi con đó chọn một ký tự `a` xuất hiện số **lẻ** lần và một ký tự `b` xuất hiện số **chẵn dương** lần. Tìm giá trị lớn nhất của `tần suất(a) - tần suất(b)`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxDifference(s: string, k: int) → int`
+
+```text
+s = "12233", k = 4
+→ -1
+
+s = "1122211", k = 3
+→ 1
+
+s = "110", k = 3
+→ -1
+```
 
 ### Cách nghĩ
 
@@ -9111,6 +10752,21 @@ Vì sao chỉ cần min trong từng ngăn? Các `l` trong cùng ngăn đều th
 ### Bài toán hỏi gì
 
 Đếm số cách cắt mảng thành các đoạn liên tiếp khác rỗng sao cho trong mỗi đoạn, hiệu giữa giá trị lớn nhất và nhỏ nhất không vượt quá `k`. Lấy dư 10^9 + 7.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPartitions(nums: int[], k: int) → int`
+
+```text
+nums = [9, 4, 1, 3, 7], k = 4
+→ 6
+
+nums = [3, 3, 4], k = 0
+→ 2
+
+nums = [5], k = 0
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -9197,6 +10853,21 @@ flowchart TD
 
 Đếm số mảng con chứa **ít nhất hai** số nguyên tố, đồng thời hiệu giữa số nguyên tố lớn nhất và nhỏ nhất bên trong không vượt quá `k`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `primeSubarray(nums: int[], k: int) → int`
+
+```text
+nums = [1, 2, 3], k = 1
+→ 2
+
+nums = [2, 3, 5, 7], k = 3
+→ 4
+
+nums = [1], k = 0
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** liệt kê mọi mảng con O(n²), mỗi cái kiểm tra thêm O(n) hoặc duy trì tăng dần: tổng O(n²), vẫn chậm với n = 5·10^4.
@@ -9279,6 +10950,21 @@ flowchart TD
 
 Một mảng được gọi là cân bằng khi phần tử lớn nhất không vượt quá `k` lần phần tử nhỏ nhất. Hãy xóa ít phần tử nhất để phần còn lại cân bằng và trả về số phần tử phải xóa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minRemoval(nums: int[], k: int) → int`
+
+```text
+nums = [2, 1, 5], k = 2
+→ 1
+
+nums = [1, 6, 2, 9], k = 3
+→ 2
+
+nums = [4, 6], k = 2
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Đổi mục tiêu:** xóa ít nhất ⇔ **giữ nhiều nhất**.
@@ -9353,6 +11039,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi ngày có một giá và một hành động: mua (-1), giữ (0) hoặc bán (1); lợi nhuận là tổng của hành động nhân giá. Bạn được phép sửa **một** khối đúng `k` ngày liên tiếp (k chẵn) sao cho nửa đầu thành "giữ" và nửa sau thành "bán", hoặc không sửa gì. Hãy tìm lợi nhuận lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxProfit(prices: int[], strategy: int[], k: int) → int`
+
+```text
+prices = [4, 2, 8], strategy = [-1, 0, 1], k = 2
+→ 10
+
+prices = [5, 4, 3], strategy = [1, 1, 0], k = 2
+→ 9
+
+prices = [1, 2], strategy = [1, 1], k = 2
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -9437,6 +11138,21 @@ flowchart TD
 
 Mỗi ngày có đúng một món hàng đến, mang một loại nào đó. Trong số hàng được **giữ lại**, mọi cửa sổ gồm `w` ngày liên tiếp không được chứa quá `m` món cùng loại. Món hàng chỉ có thể bị loại bỏ ngay ngày nó đến. Tìm số món phải loại ít nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minArrivalsToDiscard(arrivals: int[], w: int, m: int) → int`
+
+```text
+arrivals = [1, 2, 1, 3, 1], w = 4, m = 2
+→ 0
+
+arrivals = [1, 2, 3, 3, 3, 4], w = 3, m = 2
+→ 1
+
+arrivals = [5], w = 1, m = 1
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cách chọn giữ/loại: 2^n khả năng, không khả thi.
@@ -9516,6 +11232,21 @@ flowchart LR
 
 Cho chuỗi lệnh di chuyển `U`, `D`, `L`, `R` xuất phát từ gốc tọa độ. Bắt buộc xóa đúng một đoạn liên tiếp dài `k`, rồi đi theo các lệnh còn lại. Hỏi có bao nhiêu điểm kết thúc khác nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `distinctPoints(s: string, k: int) → int`
+
+```text
+s = "LUL", k = 1
+→ 2
+
+s = "UDLR", k = 4
+→ 1
+
+s = "UU", k = 1
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí xóa, mô phỏng lại toàn bộ đường đi: O(n · (n − k)), quá chậm khi n tới 10⁵.
@@ -9593,6 +11324,21 @@ Trong JS/TS/C#, cặp `(dx, dy)` được gói thành một số: `(dx + k) · (
 ### Bài toán hỏi gì
 
 Với một đoạn con liên tiếp của mảng, cộng các giá trị nhưng mỗi giá trị khác nhau chỉ tính một lần. Tìm độ dài ngắn nhất của đoạn con có tổng như vậy đạt ít nhất `k`, hoặc `-1` nếu không có.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minLength(nums: int[], k: int) → int`
+
+```text
+nums = [2, 2, 3, 1], k = 4
+→ 2
+
+nums = [3, 2, 3, 4], k = 5
+→ 2
+
+nums = [5, 5, 4], k = 5
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -9672,6 +11418,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Chi phí của một đoạn con là (giá trị lớn nhất trừ giá trị nhỏ nhất) nhân với độ dài đoạn. Đếm số đoạn con có chi phí không vượt quá `k`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubarrays(nums: int[], k: int) → int`
+
+```text
+nums = [1, 3, 2], k = 4
+→ 5
+
+nums = [5, 5, 5, 5], k = 0
+→ 10
+
+nums = [1, 2, 3], k = 0
+→ 3
+```
 
 ### Cách nghĩ
 
@@ -9754,6 +11515,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đếm số mảng con liên tiếp chứa **đúng** `k` giá trị khác nhau, đồng thời mỗi giá trị trong đó xuất hiện **ít nhất** `m` lần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countSubarrays(nums: int[], k: int, m: int) → int`
+
+```text
+nums = [1, 2, 1, 2, 2], k = 2, m = 2
+→ 2
+
+nums = [3, 1, 2, 4], k = 2, m = 1
+→ 3
+
+nums = [5], k = 1, m = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -9843,6 +11619,21 @@ flowchart LR
 
 Cho mảng số nguyên dương và một chữ số `x`. Đếm số đoạn con liên tiếp mà tổng của đoạn có chữ số đầu tiên và chữ số cuối cùng đều bằng `x`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countValidSubarrays(nums: int[], x: int) → int`
+
+```text
+nums = [1, 100, 1], x = 1
+→ 4
+
+nums = [1], x = 2
+→ 0
+
+nums = [5], x = 5
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Nhìn ràng buộc trước:** n ≤ 1500, nên số đoạn con khoảng n²/2 ≈ 1.1 triệu. Duyệt hết là khả thi, miễn mỗi đoạn được xử lý O(1) (hoặc gần O(1)).
@@ -9928,6 +11719,21 @@ flowchart LR
 
 Tìm độ dài mảng con dài nhất sao cho hợp các thừa số nguyên tố phân biệt của mọi phần tử trong nó có không quá `k` số.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestSubarray(nums: int[], k: int) → int`
+
+```text
+nums = [7, 6, 10, 12, 11], k = 3
+→ 3
+
+nums = [4, 6, 9, 18], k = 4
+→ 4
+
+nums = [6, 10, 15], k = 2
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** xét mọi mảng con và hợp tập thừa số: O(n²), quá chậm với 10^5.
@@ -10006,6 +11812,21 @@ flowchart LR
 
 Xét cả `n` phép xoay vòng của một chuỗi. Điểm của một phép xoay là số vị trí mà ký tự bằng ký tự ngay sau nó. Đếm số phép xoay có điểm đúng bằng `k`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countRotations(s: string, k: int) → int`
+
+```text
+s = "aab", k = 1
+→ 2
+
+s = "abca", k = 0
+→ 1
+
+s = "aa", k = 1
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng từng phép xoay và đếm, O(n²). Với `n ≤ 100` vẫn chạy tốt, nhưng có cách nhìn hay hơn và O(n).
@@ -10081,6 +11902,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho mảng độ dài chẵn `n`. Đếm số phép xoay vòng mà tổng nửa đầu **lớn hơn hẳn** tổng nửa sau.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countGoodRotations(nums: int[]) → int`
+
+```text
+nums = [1, 2, 3, 4, 5, 6]
+→ 3
+
+nums = [1, 2, 1, 2]
+→ 0
+
+nums = [1, 1]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -10162,6 +11998,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một mảng con là tốt nếu không có phần tử nào trong nó bằng tổng của hai phần tử khác (ở hai vị trí khác nhau) cũng trong mảng con đó. Tìm độ dài lớn nhất của mảng con tốt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSubarray(nums: int[]) → int`
+
+```text
+nums = [2, 3, 5, 3, 2, 1]
+→ 3
+
+nums = [3, 4, 5, 6]
+→ 4
+
+nums = [1]
+→ 1
+```
 
 ### Cách nghĩ
 

@@ -58,6 +58,28 @@ flowchart TD
 
 Cho đầu một danh sách liên kết đơn. Xây một đối tượng có `getRandom()` trả về giá trị của một nút được chọn ngẫu nhiên, mọi nút có xác suất như nhau. Câu hỏi mở rộng: nếu danh sách rất dài, không biết trước độ dài, và không được dùng thêm bộ nhớ thì sao?
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(head: ListNode)
+getRandom() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution([1, 2, 3])
+getRandom() → một trong 1, 2, 3
+getRandom() → một trong 1, 2, 3
+getRandom() → một trong 1, 2, 3
+getRandom() → một trong 1, 2, 3
+getRandom() → một trong 1, 2, 3
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Cách dễ nhất:** chép các giá trị vào một mảng trong hàm khởi tạo; `getRandom` lấy một chỉ số ngẫu nhiên, O(1). Tốn O(n) bộ nhớ.
@@ -142,6 +164,25 @@ Bộ kiểm thử chấp nhận một lần gọi nếu kết quả là giá tr�
 
 Thiết kế một lớp dựng từ một mảng số nguyên với hai thao tác: `shuffle()` trả về một cách sắp xếp ngẫu nhiên của mảng sao cho **mọi hoán vị có xác suất như nhau**, và `reset()` trả về mảng theo thứ tự ban đầu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(nums: int[])
+reset() → int[]
+shuffle() → int[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution([1, 2, 3])
+shuffle() → [1, 2, 3] (thứ tự bất kỳ)
+reset() → [1, 2, 3]
+shuffle() → [1, 2, 3] (thứ tự bất kỳ)
+```
+
 ### Cách nghĩ
 
 - **Ý tưởng tự nhiên:** rút ngẫu nhiên từng phần tử ra khỏi một "túi" và xếp lần lượt. Đúng và đều, nhưng xóa khỏi giữa mảng tốn O(n) mỗi lần, tổng O(n²).
@@ -223,6 +264,24 @@ Bộ kiểm thử không thể đòi một thứ tự cố định. Một lần 
 
 Cho một mảng số nguyên có thể có phần tử trùng. Xây một đối tượng có `pick(target)` trả về một chỉ số `i` với `nums[i] == target`, chọn ngẫu nhiên đều trong mọi chỉ số như vậy. Giá trị `target` luôn có trong mảng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(nums: int[])
+pick(target: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution([1, 2, 3, 3, 3])
+pick(3) → một trong 2, 3, 4
+pick(1) → 0
+pick(3) → một trong 2, 3, 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần `pick`, quét mảng gom các chỉ số khớp vào một danh sách tạm rồi chọn ngẫu nhiên. Đúng, nhưng tốn O(n) thời gian **và** O(n) bộ nhớ tạm cho mỗi lần gọi.
@@ -299,6 +358,17 @@ Bộ kiểm thử chấp nhận một lần `pick` nếu kết quả là một t
 ### Bài toán hỏi gì
 
 Chỉ có sẵn hàm `rand7()` trả về số nguyên ngẫu nhiên đều trong 1..7. Hãy viết `rand10()` trả về số nguyên ngẫu nhiên **đều** trong 1..10, chỉ được dùng `rand7()`. Câu hỏi mở rộng: giảm số lần gọi `rand7()` trung bình.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rand10() → int`
+
+```text
+rand10()
+→ một trong 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 với xác suất bằng nhau
+```
+
+- Hàm không nhận tham số nào và chỉ được lấy số ngẫu nhiên từ `rand7()`.
 
 ### Cách nghĩ
 
@@ -382,6 +452,24 @@ Bộ kiểm thử của repo gọi `rand10()` tới 200000 lần và kiểm tra 
 
 Cho một hình tròn (bán kính và tọa độ tâm). Xây một đối tượng có `randPoint()` trả về một điểm ngẫu nhiên **phân bố đều** bên trong hình tròn: hai vùng có diện tích bằng nhau thì có xác suất như nhau. Điểm nằm trên đường tròn cũng được tính là bên trong.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(radius: float, x_center: float, y_center: float)
+randPoint() → float[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution(1.0, 0.0, 0.0)
+randPoint() → một điểm ngẫu nhiên trong hình tròn
+randPoint() → một điểm ngẫu nhiên trong hình tròn
+randPoint() → một điểm ngẫu nhiên trong hình tròn
+```
+
 ### Cách nghĩ
 
 - **Cách 1, lấy mẫu loại bỏ:** chọn điểm đều trong hình vuông bao quanh, nếu rơi ra ngoài hình tròn thì chọn lại. Đúng, vì điểm đều trong hình vuông, với điều kiện nằm trong hình tròn, là điểm đều trong hình tròn. Xác suất chấp nhận π/4 ≈ 0,785, trung bình khoảng 1,27 lần thử.
@@ -458,6 +546,26 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm nằm trong hình tròn, v
 ### Bài toán hỏi gì
 
 Cho vài hình chữ nhật song song trục tọa độ, không chồng lên nhau, mỗi hình cho bằng góc dưới trái và góc trên phải (tọa độ nguyên). Xây một đối tượng có `pick()` trả về một **điểm nguyên** nằm trong một trong các hình (kể cả trên cạnh), sao cho mọi điểm nguyên như vậy có xác suất như nhau.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(rects: int[][])
+pick() → int[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution([[-2, -2, 1, 1], [2, 2, 4, 6]])
+pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
+pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
+pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
+pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
+pick() → một điểm nguyên ngẫu nhiên trong các hình chữ nhật
+```
 
 ### Cách nghĩ
 
@@ -539,6 +647,27 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm là điểm nguyên nằm 
 ### Bài toán hỏi gì
 
 Một lưới `m x n` ban đầu toàn số 0. Thiết kế đối tượng có `flip()` chọn **ngẫu nhiên đều** một ô còn là 0, đổi nó thành 1 và trả về `[hàng, cột]`; `reset()` đưa mọi ô về 0. Lưới có thể tới 10^8 ô, còn số lần gọi thì ít, nên lời giải phải tốn bộ nhớ theo **số lần lật**, không theo số ô, và nên gọi hàm sinh số ngẫu nhiên càng ít càng tốt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(m: int, n: int)
+flip() → int[]
+reset()
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution(1, 1)
+flip() → [0, 0]
+reset()
+flip() → [0, 0]
+reset()
+flip() → [0, 0]
+```
 
 ### Cách nghĩ
 
@@ -625,6 +754,26 @@ Bộ kiểm thử của repo kiểm tra ba điều: trên lưới nhỏ, lật h
 
 Cho mảng trọng số dương `w`. Xây một đối tượng có `pickIndex()` trả về một chỉ số ngẫu nhiên `i`, với xác suất tỉ lệ thuận với `w[i]`, tức là `w[i] / tổng(w)`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(w: int[])
+pickIndex() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution([1, 3])
+pickIndex() → một trong 0, 1
+pickIndex() → một trong 0, 1
+pickIndex() → một trong 0, 1
+pickIndex() → một trong 0, 1
+pickIndex() → một trong 0, 1
+```
+
 ### Cách nghĩ
 
 - **Cách ngây thơ 1:** tạo một mảng trong đó chỉ số `i` lặp lại `w[i]` lần, rồi chọn đều một phần tử. Đúng, nhưng tổng trọng số có thể tới hàng tỉ: không đủ bộ nhớ.
@@ -703,6 +852,28 @@ Bộ kiểm thử của repo gọi `pickIndex` hàng chục nghìn lần và so 
 ### Bài toán hỏi gì
 
 Có các số nguyên `0 … n-1`, trong đó một số nằm trong "danh sách đen". Xây một đối tượng có `pick()` trả về một số **không** bị cấm, mọi số được phép có xác suất như nhau. `n` có thể tới cả tỉ, còn danh sách đen thì ngắn, và đề muốn gọi hàm sinh ngẫu nhiên càng ít càng tốt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Solution(n: int, blacklist: int[])
+pick() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Solution(7, [2, 3, 5])
+pick() → một trong 0, 1, 4, 6
+pick() → một trong 0, 1, 4, 6
+pick() → một trong 0, 1, 4, 6
+pick() → một trong 0, 1, 4, 6
+pick() → một trong 0, 1, 4, 6
+pick() → một trong 0, 1, 4, 6
+pick() → một trong 0, 1, 4, 6
+```
 
 ### Cách nghĩ
 

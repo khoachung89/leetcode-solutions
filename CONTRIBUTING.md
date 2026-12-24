@@ -355,6 +355,14 @@ The key insight.
 - **Space:** O(...)
 ```
 
+## Problem statement in the book
+
+A book page (`book/problems/NNNN.md`) opens with `### Bài toán hỏi gì`: the task in our own words, complete enough
+to follow without LeetCode and without another page (no bare "like part I"). `tools/build_book.py` then adds
+`### Đầu vào, đầu ra và ví dụ` (the signature and up to three examples) from `solution.py` and `tests.json`, see
+`tools/book_examples.py`; do not write that section by hand. It shows the first short cases, so keep the most
+telling ones at the top of `tests.json`.
+
 ## Checks
 
 ```bash

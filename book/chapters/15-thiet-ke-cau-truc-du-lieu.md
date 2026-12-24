@@ -118,6 +118,31 @@ flowchart TD
 
 Thiết kế một bộ nhớ đệm khóa-giá trị có sức chứa cố định. `get(key)` trả về giá trị của khóa (hoặc -1 nếu không có); `put(key, value)` thêm hoặc cập nhật khóa. Khi đầy mà cần thêm khóa mới, phải loại bỏ khóa **lâu nhất chưa được dùng** (LRU). Cả hai thao tác phải chạy O(1) trung bình.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+LRUCache(capacity: int)
+get(key: int) → int
+put(key: int, value: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+LRUCache(2)
+put(1, 1)
+put(2, 2)
+get(1) → 1
+put(3, 3)
+get(2) → -1
+put(4, 4)
+get(1) → -1
+get(3) → 3
+get(4) → 4
+```
+
 ### Cách nghĩ
 
 - **Chỉ dùng bảng băm:** tra cứu O(1), nhưng muốn biết khóa nào lâu nhất chưa dùng thì phải lưu thời điểm dùng và quét toàn bộ: O(n) mỗi lần loại bỏ.
@@ -211,6 +236,31 @@ flowchart TD
 
 Thiết kế một ngăn xếp có đủ các thao tác quen thuộc (`push`, `pop`, `top`) và thêm `getMin()` trả về phần tử nhỏ nhất hiện có. Mọi thao tác đều phải chạy trong O(1).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MinStack()
+push(val: int)
+pop()
+top() → int
+getMin() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MinStack()
+push(-2)
+push(0)
+push(-3)
+getMin() → -3
+pop()
+top() → 0
+getMin() → -2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần gọi `getMin()` thì quét cả ngăn xếp, mất O(n). Hoặc giữ một biến `min` toàn cục: `push` cập nhật dễ, nhưng khi `pop` đúng phần tử nhỏ nhất thì ta không biết phần tử nhỏ nhất **tiếp theo** là gì, lại phải quét.
@@ -290,6 +340,33 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Bọc một cây nhị phân tìm kiếm (BST) thành một **bộ lặp**: mỗi lần gọi `next()` trả về giá trị nhỏ nhất chưa được trả, còn `hasNext()` cho biết còn giá trị nào không. Mục tiêu là O(1) khấu hao mỗi lần gọi và bộ nhớ chỉ tỉ lệ với **chiều cao** cây, không phải số nút.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+BSTIterator(root: TreeNode)
+next() → int
+hasNext() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+BSTIterator([7, 3, 15, null, null, 9, 20])
+next() → 3
+next() → 7
+hasNext() → true
+next() → 9
+hasNext() → true
+next() → 15
+hasNext() → true
+next() → 20
+hasNext() → false
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -377,6 +454,29 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 
 Xây dựng một ngăn xếp (vào sau, ra trước) với các thao tác `push`, `pop`, `top`, `empty`, nhưng bên trong chỉ được dùng các thao tác của **hàng đợi**: thêm vào cuối, lấy ra hoặc xem phần tử ở đầu, hỏi kích thước và kiểm tra rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyStack()
+push(x: int)
+pop() → int
+top() → int
+empty() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyStack()
+push(1)
+push(2)
+top() → 2
+pop() → 2
+empty() → false
+```
+
 ### Cách nghĩ
 
 - Hàng đợi trả phần tử theo **thứ tự đến**, ngăn xếp trả theo **thứ tự ngược lại**. Mâu thuẫn nằm ở chỗ: phần tử mới nhất lại nằm ở cuối hàng, chỗ ta không lấy ra được.
@@ -459,6 +559,29 @@ flowchart LR
 
 Xây dựng một hàng đợi (vào trước, ra trước) với `push`, `pop`, `peek`, `empty`, nhưng bên trong chỉ được dùng thao tác của **ngăn xếp**: đẩy lên đỉnh, xem hoặc lấy phần tử ở đỉnh, hỏi kích thước. Yêu cầu nâng cao: mỗi thao tác chạy O(1) **khấu hao**.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyQueue()
+push(x: int)
+pop() → int
+peek() → int
+empty() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyQueue()
+push(1)
+push(2)
+peek() → 1
+pop() → 1
+empty() → false
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần `pop`, đổ hết ngăn xếp sang một ngăn xếp phụ để lấy phần tử dưới đáy, rồi đổ ngược về. Mỗi `pop` tốn O(n), cả chuỗi n thao tác tốn O(n²).
@@ -539,6 +662,30 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho sẵn một bộ duyệt (iterator) chỉ có `next()` và `hasNext()`. Hãy bọc nó trong một lớp có thêm `peek()`: xem phần tử mà `next()` sắp trả về, nhưng **không** tiêu thụ nó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+PeekingIterator(iterator: Iterator)
+peek() → int
+next() → int
+hasNext() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+PeekingIterator([1, 2, 3])
+next() → 1
+peek() → 2
+next() → 2
+next() → 3
+hasNext() → false
+```
+
+- Bộ lặp gốc được viết thành mảng các giá trị mà nó sẽ lần lượt trả về.
 
 ### Cách nghĩ
 
@@ -625,6 +772,27 @@ Lưu ý riêng cho C#: trên LeetCode, `IEnumerator<int>` được truyền vào
 ### Bài toán hỏi gì
 
 Thiết kế một cấu trúc nhận lần lượt từng số nguyên (`addNum`) và có thể trả lời bất cứ lúc nào **trung vị** của mọi số đã nhận (`findMedian`): phần tử ở giữa nếu số lượng lẻ, trung bình cộng hai phần tử giữa nếu số lượng chẵn.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MedianFinder()
+addNum(num: int)
+findMedian() → float
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MedianFinder()
+addNum(1)
+addNum(2)
+findMedian() → 1.5
+addNum(3)
+findMedian() → 2.0
+```
 
 ### Cách nghĩ
 
@@ -721,6 +889,27 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Viết hai hàm: một hàm biến cây nhị phân thành một chuỗi, hàm kia dựng lại từ chuỗi đó một cây giống hệt (cùng hình dạng, cùng giá trị). Định dạng chuỗi do ta tự chọn; yêu cầu duy nhất là giải mã một chuỗi đã mã hóa phải cho lại đúng cây ban đầu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Codec()
+serialize(root: TreeNode) → string
+deserialize(data: string) → TreeNode
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Codec()
+serialize([1, 2, 3, null, null, 4, 5])
+Codec()
+deserialize(kết quả của serialize) → [1, 2, 3, null, null, 4, 5]
+```
+
+- Cây được viết theo từng tầng, từ trái sang phải; `null` là chỗ không có nút.
 
 ### Cách nghĩ
 
@@ -823,6 +1012,32 @@ Bộ kiểm thử của repo kiểm tra theo kiểu khứ hồi giống LeetCode
 
 Cho một danh sách mà mỗi phần tử hoặc là số nguyên, hoặc lại là một danh sách cùng kiểu (lồng nhau tùy ý). Hãy xây một bộ duyệt với `hasNext()` và `next()` trả lần lượt mọi số nguyên theo thứ tự từ trái sang phải, như thể cấu trúc đã được "duỗi phẳng".
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+NestedIterator(nestedList: NestedInteger[])
+next() → int
+hasNext() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+NestedIterator([[], [3], [[]], [[4]], []])
+hasNext() → true
+hasNext() → true
+next() → 3
+hasNext() → true
+hasNext() → true
+next() → 4
+hasNext() → false
+hasNext() → false
+```
+
+- `NestedInteger` là một số nguyên hoặc một danh sách các `NestedInteger`.
+
 ### Cách nghĩ
 
 - **Nhìn ra cấu trúc:** danh sách lồng nhau chính là một **cây**: số nguyên là lá, danh sách là nút trong. Thứ tự cần trả về là thứ tự mà phép duyệt theo chiều sâu (DFS) gặp các lá.
@@ -912,6 +1127,31 @@ Bộ kiểm thử chạy bộ duyệt đúng như LeetCode: gọi `hasNext()`/`n
 
 Thiết kế lớp `Twitter` thu nhỏ: người dùng đăng tweet, theo dõi và bỏ theo dõi nhau, và xem **bảng tin** gồm id của 10 tweet mới nhất do chính họ hoặc những người họ đang theo dõi đăng, mới nhất trước.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Twitter()
+postTweet(userId: int, tweetId: int)
+getNewsFeed(userId: int) → int[]
+follow(followerId: int, followeeId: int)
+unfollow(followerId: int, followeeId: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Twitter()
+postTweet(1, 5)
+getNewsFeed(1) → [5]
+follow(1, 2)
+postTweet(2, 6)
+getNewsFeed(1) → [6, 5]
+unfollow(1, 2)
+getNewsFeed(1) → [5]
+```
+
 ### Cách nghĩ
 
 - **Thời gian là gì?** Id tweet không phản ánh thứ tự đăng, nên cần một **đồng hồ toàn cục**: mỗi tweet nhận một số thứ tự tăng dần.
@@ -999,6 +1239,30 @@ flowchart TD
 
 Thiết kế một tập hợp số nguyên với ba thao tác, mỗi thao tác chạy trung bình O(1): thêm một giá trị (báo nó có mới không), xóa một giá trị (báo nó có tồn tại không), và trả về một phần tử ngẫu nhiên, mọi phần tử có xác suất như nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+RandomizedSet()
+insert(val: int) → bool
+remove(val: int) → bool
+getRandom() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+RandomizedSet()
+insert(1) → true
+remove(2) → false
+insert(2) → true
+getRandom() → một trong 1, 2
+remove(1) → true
+insert(2) → false
+getRandom() → 2
+```
+
 ### Cách nghĩ
 
 - **Thử từng cấu trúc quen thuộc:**
@@ -1082,7 +1346,30 @@ Kiểm thử bài ngẫu nhiên thế nào? Không thể đòi một giá trị 
 
 ### Bài toán hỏi gì
 
-Giống [380. Insert Delete GetRandom O(1)](#p0380) nhưng là **đa tập**: một giá trị có thể được thêm nhiều lần. `insert` báo giá trị có vắng mặt trước đó không, `remove` xóa một bản sao, còn `getRandom` trả về một giá trị với xác suất tỉ lệ với số bản sao của nó. Mọi thao tác trung bình O(1).
+Thiết kế một **đa tập** số nguyên, tức là một giá trị có thể được thêm nhiều lần (khác với [380. Insert Delete GetRandom O(1)](#p0380)). `insert(val)` thêm một bản sao và báo giá trị có vắng mặt trước đó không; `remove(val)` xóa một bản sao và báo giá trị có tồn tại không; `getRandom()` trả về một giá trị với xác suất tỉ lệ với số bản sao của nó. Mọi thao tác trung bình O(1).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+RandomizedCollection()
+insert(val: int) → bool
+remove(val: int) → bool
+getRandom() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+RandomizedCollection()
+insert(1) → true
+insert(1) → false
+insert(2) → true
+getRandom() → một trong 1, 2
+remove(1) → true
+getRandom() → một trong 1, 2
+```
 
 ### Cách nghĩ
 
@@ -1168,6 +1455,31 @@ Kiểm thử: một lần `getRandom` được chấp nhận nếu là một tro
 
 Thiết kế một bộ đếm cho các khóa chuỗi: tăng số đếm của một khóa, giảm số đếm (về 0 thì khóa biến mất), lấy ra một khóa có số đếm lớn nhất và một khóa có số đếm nhỏ nhất. Mọi thao tác phải chạy trong O(1) trung bình; khi rỗng thì hai truy vấn trả về chuỗi rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+AllOne()
+inc(key: string)
+dec(key: string)
+getMaxKey() → string
+getMinKey() → string
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+AllOne()
+inc("hello")
+inc("hello")
+getMaxKey() → "hello"
+getMinKey() → "hello"
+inc("leet")
+getMaxKey() → "hello"
+getMinKey() → "leet"
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** bảng băm khóa → số đếm, mỗi lần truy vấn max/min thì quét toàn bộ: O(n). Thêm một heap thì max/min nhanh nhưng tăng/giảm tốn O(log n) và phải xử lý phần tử lỗi thời.
@@ -1249,6 +1561,32 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Thiết kế bộ nhớ đệm khóa-giá trị có sức chứa cố định, `get` và `put` đều O(1) trung bình. Khi đầy mà cần thêm khóa mới, loại khóa được dùng **ít lần nhất**; nếu hòa, loại khóa có lần dùng gần nhất **cũ nhất**. Cả `get` lẫn `put` lên khóa đã có đều tính là một lần dùng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+LFUCache(capacity: int)
+get(key: int) → int
+put(key: int, value: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+LFUCache(2)
+put(1, 1)
+put(2, 2)
+get(1) → 1
+put(3, 3)
+get(2) → -1
+get(3) → 3
+put(4, 4)
+get(1) → -1
+get(3) → 3
+get(4) → 4
+```
 
 ### Cách nghĩ
 
@@ -1341,6 +1679,28 @@ flowchart TD
 
 Thiết kế một dịch vụ rút gọn đường dẫn: `encode` biến một URL dài thành một URL ngắn, và `decode` phải trả lại đúng URL dài ban đầu cho mọi URL ngắn mà `encode` đã sinh ra. Định dạng URL ngắn do ta tự chọn.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Codec()
+encode(longUrl: string) → string
+decode(shortUrl: string) → string
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Codec()
+encode("http://example.com/a?b=c&d=e#frag")
+encode("https://Example.com/Path")
+encode("https://example.com/path")
+decode(kết quả của encode) → "https://example.com/path"
+decode(kết quả của encode) → "http://example.com/a?b=c&d=e#frag"
+decode(kết quả của encode) → "https://Example.com/Path"
+```
+
 ### Cách nghĩ
 
 - **Hiểu đúng yêu cầu:** đề không đòi "nén" URL. Không có cách nào nén mọi chuỗi dài thành chuỗi ngắn mà vẫn giải nén được (số chuỗi ngắn ít hơn số chuỗi dài). Vậy thông tin phải nằm ở **phía máy chủ**: URL ngắn chỉ là một **khóa** để tra bảng.
@@ -1425,6 +1785,35 @@ Bộ kiểm thử của repo gọi `decode` trên chính giá trị mà `encode`
 ### Bài toán hỏi gì
 
 Thiết kế một hàng đợi FIFO có sức chứa cố định `k`: thêm vào cuối, lấy ra ở đầu, xem phần tử đầu và cuối, và cho biết hàng đợi đang rỗng hay đầy. Thao tác không làm được thì trả về `false` (hoặc `-1` khi xem).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyCircularQueue(k: int)
+enQueue(value: int) → bool
+deQueue() → bool
+Front() → int
+Rear() → int
+isEmpty() → bool
+isFull() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyCircularQueue(3)
+enQueue(1) → true
+enQueue(2) → true
+enQueue(3) → true
+enQueue(4) → false
+Rear() → 3
+isFull() → true
+deQueue() → true
+enQueue(4) → true
+Rear() → 4
+```
 
 ### Cách nghĩ
 
@@ -1512,6 +1901,37 @@ Lưu ý `deQueue` không cần xóa giá trị cũ trong mảng: ô đó đã n�
 
 Thiết kế một hàng đợi hai đầu (deque) có sức chứa cố định `k`: thêm và xóa được ở cả đầu lẫn cuối, xem phần tử ở hai đầu, và cho biết deque rỗng hay đầy. Thao tác không làm được thì trả về `false` (hoặc `-1` khi xem).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyCircularDeque(k: int)
+insertFront(value: int) → bool
+insertLast(value: int) → bool
+deleteFront() → bool
+deleteLast() → bool
+getFront() → int
+getRear() → int
+isEmpty() → bool
+isFull() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyCircularDeque(3)
+insertLast(1) → true
+insertLast(2) → true
+insertFront(3) → true
+insertFront(4) → false
+getRear() → 2
+isFull() → true
+deleteLast() → true
+insertFront(4) → true
+getFront() → 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dùng mảng thường, thêm vào đầu bằng cách dịch mọi phần tử sang phải. Mỗi lần `insertFront` mất O(k).
@@ -1598,6 +2018,26 @@ Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước
 
 Thiết kế một lớp nhận vào số `k` cố định và một danh sách số ban đầu. Sau đó các số mới đến lần lượt; sau mỗi lần thêm, lớp phải trả về số lớn thứ `k` trong tất cả các số đã thấy.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+KthLargest(k: int, nums: int[])
+add(val: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+KthLargest(3, [4, 5, 8, 2])
+add(3) → 4
+add(5) → 5
+add(10) → 5
+add(9) → 8
+add(4) → 8
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ mọi số trong một mảng, mỗi lần thêm thì sắp xếp lại và lấy phần tử thứ `k` từ cuối: O(n log n) cho mỗi lần thêm. Giữ mảng luôn sắp xếp và chèn đúng chỗ thì còn O(n) mỗi lần, vẫn chậm khi luồng dữ liệu dài.
@@ -1681,6 +2121,31 @@ Nhánh "ít hơn k phần tử" cần thiết vì danh sách ban đầu có th�
 
 Tự cài đặt một tập hợp (set) các số nguyên không âm với ba thao tác: thêm, xóa và kiểm tra có hay không, mà không được dùng bảng băm có sẵn của ngôn ngữ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyHashSet()
+add(key: int)
+remove(key: int)
+contains(key: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyHashSet()
+add(1)
+add(2)
+contains(1) → true
+contains(3) → false
+add(2)
+contains(2) → true
+remove(2)
+contains(2) → false
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** giữ mọi khóa trong một danh sách và tìm tuần tự: mỗi thao tác O(n).
@@ -1762,6 +2227,31 @@ flowchart TD
 
 Tự cài đặt một bảng ánh xạ (map) từ khóa nguyên không âm sang giá trị nguyên, với ba thao tác: đặt giá trị cho khóa (thêm mới hoặc ghi đè), lấy giá trị (trả về `-1` nếu không có) và xóa khóa. Không được dùng bảng băm có sẵn.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyHashMap()
+put(key: int, value: int)
+get(key: int) → int
+remove(key: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyHashMap()
+put(1, 1)
+put(2, 2)
+get(1) → 1
+get(3) → -1
+put(2, 1)
+get(2) → 1
+remove(2)
+get(2) → -1
+```
+
 ### Cách nghĩ
 
 - Đây là "anh em" của [705. Design HashSet](#p0705). Một set chỉ cần nhớ khóa; một map phải nhớ **cặp (khóa, giá trị)**. Mọi thứ khác giữ nguyên: mảng thùng, hàm băm `key % 1009`, chuỗi riêng khi va chạm.
@@ -1839,6 +2329,28 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Thiết kế một lớp quản lý một dãy `n` ghế thi (n có thể tới 10⁹). `seat()` xếp một thí sinh mới vào ghế trống **xa người gần nhất nhất** (hòa thì chọn số ghế nhỏ nhất, phòng trống thì chọn ghế 0) và trả về số ghế; `leave(p)` cho thí sinh ở ghế `p` rời phòng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+ExamRoom(n: int)
+seat() → int
+leave(p: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+ExamRoom(10)
+seat() → 0
+seat() → 9
+seat() → 4
+seat() → 2
+leave(4)
+seat() → 5
+```
 
 ### Cách nghĩ
 
@@ -1932,6 +2444,32 @@ flowchart TD
 
 Thiết kế một cấu trúc giống ngăn xếp với hai thao tác: `push` thêm một giá trị, `pop` lấy ra giá trị **đang xuất hiện nhiều lần nhất**; nếu nhiều giá trị cùng tần suất cao nhất, lấy giá trị được thêm vào **gần đây nhất** trong số đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+FreqStack()
+push(val: int)
+pop() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+FreqStack()
+push(5)
+push(7)
+push(5)
+push(7)
+push(4)
+push(5)
+pop() → 5
+pop() → 7
+pop() → 5
+pop() → 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu cả dãy, mỗi lần `pop` đếm tần suất và quét tìm. O(n) mỗi thao tác.
@@ -2018,6 +2556,25 @@ stateDiagram-v2
 
 Một dãy số được cho ở dạng nén theo **độ dài loạt (run-length)**: các cặp `(số lần, giá trị)`, nghĩa là `giá trị` lặp lại `số lần` lần. Thiết kế bộ lặp có hàm `next(n)`: bỏ qua `n` phần tử tiếp theo và trả về phần tử cuối cùng bị bỏ qua, hoặc `-1` nếu dãy hết trước.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+RLEIterator(encoding: int[])
+next(n: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+RLEIterator([3, 8, 0, 9, 2, 5])
+next(2) → 8
+next(1) → 8
+next(1) → 5
+next(2) → -1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giải nén ra mảng đầy đủ rồi dùng một chỉ số. Số lần có thể tới 10^9, nên giải nén là bất khả.
@@ -2100,6 +2657,25 @@ flowchart TD
 
 Thiết kế một bộ đếm nhận lần lượt các thời điểm yêu cầu (tăng dần, đơn vị mili giây). Sau mỗi yêu cầu mới tại thời điểm `t`, cho biết có bao nhiêu yêu cầu nằm trong khoảng `[t - 3000, t]`, tính cả yêu cầu vừa tới.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+RecentCounter()
+ping(t: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+RecentCounter()
+ping(1) → 1
+ping(100) → 2
+ping(3001) → 3
+ping(3002) → 3
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu mọi thời điểm, mỗi lần gọi đếm lại từ đầu. Chi phí tăng dần theo số lần gọi, tổng O(q²).
@@ -2174,6 +2750,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Thiết kế một mảng ban đầu toàn số 0, hỗ trợ: ghi giá trị vào một vị trí, chụp ảnh nhanh (trả về mã ảnh tăng dần từ 0), và đọc giá trị của một vị trí **tại thời điểm** của một ảnh đã chụp.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+SnapshotArray(length: int)
+set(index: int, val: int)
+snap() → int
+get(index: int, snap_id: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+SnapshotArray(3)
+set(0, 5)
+snap() → 0
+set(0, 6)
+get(0, 0) → 5
+```
 
 ### Cách nghĩ
 
@@ -2265,6 +2862,37 @@ Luôn tồn tại mục như vậy vì mục đầu tiên có mã 0.
 
 Thiết kế một dãy chồng đĩa (stack) xếp từ trái sang phải, mọi chồng có cùng sức chứa. Thao tác đẩy đặt đĩa lên **chồng trái nhất còn chỗ** (mở chồng mới bên phải nếu tất cả đã đầy); thao tác lấy thường lấy từ **chồng phải nhất còn đĩa**; thao tác lấy theo chỉ số lấy từ đúng chồng được chỉ định. Lấy không được thì trả về -1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+DinnerPlates(capacity: int)
+push(val: int)
+pop() → int
+popAtStack(index: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+DinnerPlates(2)
+push(1)
+push(2)
+push(3)
+push(4)
+push(5)
+popAtStack(0) → 2
+push(20)
+push(21)
+popAtStack(0) → 20
+popAtStack(2) → 21
+pop() → 5
+pop() → 4
+pop() → 3
+...
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ danh sách các chồng; mỗi lần đẩy thì quét từ trái tìm chồng chưa đầy, mỗi lần lấy thì quét từ phải tìm chồng còn đĩa. Có tới 2·10^5 thao tác và số chồng cũng có thể lên tới cỡ đó, nên O(n) mỗi thao tác là quá chậm.
@@ -2354,6 +2982,32 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 
 Tự cài đặt một skip list (không dùng cấu trúc có thứ tự sẵn có) hỗ trợ ba thao tác: tìm một số, thêm một số (cho phép trùng), xóa một bản sao của một số. Mỗi thao tác cần chạy trung bình O(log n).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Skiplist()
+search(target: int) → bool
+add(num: int)
+erase(num: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Skiplist()
+add(1)
+add(2)
+add(3)
+search(0) → false
+add(4)
+search(1) → true
+erase(0) → false
+erase(1) → true
+search(1) → false
+```
+
 ### Cách nghĩ
 
 - **Danh sách liên kết có thứ tự:** thêm và xóa O(1) khi đã đứng đúng chỗ, nhưng **tìm chỗ** mất O(n) vì phải đi từng nút.
@@ -2442,6 +3096,28 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Thiết kế một bộ lặp (iterator) nhận một chuỗi các chữ cái khác nhau đã sắp xếp và một độ dài `k`. Mỗi lần gọi `next()` trả về tổ hợp `k` chữ cái kế tiếp (giữ nguyên thứ tự chữ trong chuỗi) theo thứ tự từ điển; `hasNext()` cho biết còn tổ hợp nào chưa trả về không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+CombinationIterator(characters: string, combinationLength: int)
+next() → string
+hasNext() → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+CombinationIterator("abc", 2)
+next() → "ab"
+hasNext() → true
+next() → "ac"
+hasNext() → true
+next() → "bc"
+hasNext() → false
+```
 
 ### Cách nghĩ
 
@@ -2534,6 +3210,29 @@ Ta luôn giữ sẵn tổ hợp **sẽ trả về lần tới**; `next()` dựng
 
 Thiết kế một lớp ghi nhận các tweet (tên và thời điểm tính bằng giây). Với một tên và một khoảng thời gian đóng, lớp phải trả về số tweet trong từng "khúc" liên tiếp dài một phút, một giờ hoặc một ngày, tính từ đầu khoảng; khúc cuối có thể bị cắt ngắn bởi điểm kết thúc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+TweetCounts()
+recordTweet(tweetName: string, time: int)
+getTweetCountsPerFrequency(freq: string, tweetName: string, startTime: int, endTime: int) → int[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+TweetCounts()
+recordTweet("tweet3", 0)
+recordTweet("tweet3", 60)
+recordTweet("tweet3", 10)
+getTweetCountsPerFrequency("minute", "tweet3", 0, 59) → [2]
+getTweetCountsPerFrequency("minute", "tweet3", 0, 60) → [2, 1]
+recordTweet("tweet3", 120)
+getTweetCountsPerFrequency("hour", "tweet3", 0, 210) → [4]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu mọi thời điểm của mỗi tên trong một danh sách chưa sắp, mỗi truy vấn duyệt hết danh sách. Đúng, nhưng mỗi truy vấn tốn O(số tweet của tên đó) dù khoảng hỏi rất hẹp.
@@ -2616,6 +3315,32 @@ Tweet tại 30 và 200 nằm ngoài khoảng nên tìm kiếm nhị phân bỏ q
 
 Thiết kế một lớp nhận lần lượt các số nguyên không âm và trả lời được ngay: tích của `k` số được thêm vào gần đây nhất là bao nhiêu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+ProductOfNumbers()
+add(num: int)
+getProduct(k: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+ProductOfNumbers()
+add(3)
+add(0)
+add(2)
+add(5)
+add(4)
+getProduct(2) → 20
+getProduct(3) → 40
+getProduct(4) → 0
+add(8)
+getProduct(2) → 32
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu danh sách, mỗi truy vấn nhân `k` số cuối: O(k) mỗi lần, tệ khi có hàng chục nghìn truy vấn với `k` lớn.
@@ -2697,6 +3422,28 @@ Phần tử canh `1` ở đầu giúp công thức chia vẫn đúng khi `k` b�
 ### Bài toán hỏi gì
 
 Thiết kế máy tính tiền cho một cửa hàng: biết đơn giá từng sản phẩm, và cứ mỗi khách thứ `n` thì được giảm một tỷ lệ phần trăm cố định. Với mỗi khách (danh sách mã sản phẩm và số lượng), trả về số tiền phải trả.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Cashier(n: int, discount: int, products: int[], prices: int[])
+getBill(product: int[], amount: int[]) → float
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Cashier(3, 50, [1, 2, 3, 4, 5, 6, 7], [100, 200, 300, 400, 300, 200, 100])
+getBill([1, 2], [1, 2]) → 500.0
+getBill([3, 7], [10, 10]) → 4000.0
+getBill([1, 2, 3, 4, 5, 6, 7], [1, 1, 1, 1, 1, 1, 1]) → 800.0
+getBill([4], [10]) → 4000.0
+getBill([7, 3], [10, 10]) → 4000.0
+getBill([7, 5, 3, 1, 6, 4, 2], [10, 10, 10, 9, 9, 9, 7]) → 7350.0
+getBill([2, 3, 5], [5, 3, 2]) → 2500.0
+```
 
 ### Cách nghĩ
 
@@ -2782,6 +3529,35 @@ sequenceDiagram
 ### Bài toán hỏi gì
 
 Thiết kế một lớp ghi nhận hành khách quẹt thẻ vào ga và ra ga (mã thẻ, tên ga, thời điểm), và khi được hỏi thì trả về **thời gian đi trung bình** của mọi chuyến đã hoàn tất từ một ga cho trước tới một ga khác. Chiều đi có ý nghĩa: A → B khác B → A.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+UndergroundSystem()
+checkIn(id: int, stationName: string, t: int)
+checkOut(id: int, stationName: string, t: int)
+getAverageTime(startStation: string, endStation: string) → float
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+UndergroundSystem()
+checkIn(45, "Leyton", 3)
+checkIn(32, "Paradise", 8)
+checkIn(27, "Leyton", 10)
+checkOut(45, "Waterloo", 15)
+checkOut(27, "Waterloo", 20)
+checkOut(32, "Cambridge", 22)
+getAverageTime("Paradise", "Cambridge") → 14.0
+getAverageTime("Leyton", "Waterloo") → 11.0
+checkIn(10, "Leyton", 24)
+getAverageTime("Leyton", "Waterloo") → 11.0
+checkOut(10, "Waterloo", 38)
+getAverageTime("Leyton", "Waterloo") → 12.0
+```
 
 ### Cách nghĩ
 
@@ -2873,6 +3649,33 @@ sequenceDiagram
 
 Thiết kế lịch sử duyệt web của một tab: bắt đầu ở trang chủ, có thể **truy cập** trang mới (xóa toàn bộ lịch sử "tiến tới"), **lùi** hoặc **tiến** tối đa một số bước (dừng lại ở đầu hoặc cuối lịch sử) và trả về trang đang đứng sau khi di chuyển.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+BrowserHistory(homepage: string)
+visit(url: string)
+back(steps: int) → string
+forward(steps: int) → string
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+BrowserHistory("leetcode.com")
+visit("google.com")
+visit("facebook.com")
+visit("youtube.com")
+back(1) → "facebook.com"
+back(1) → "google.com"
+forward(1) → "facebook.com"
+visit("linkedin.com")
+forward(2) → "linkedin.com"
+back(2) → "google.com"
+back(7) → "leetcode.com"
+```
+
 ### Cách nghĩ
 
 - **Cách tự nhiên 1, hai ngăn xếp:** một ngăn xếp "lùi", một ngăn xếp "tiến". Lùi `s` bước là chuyển `s` trang từ ngăn này sang ngăn kia. Đúng nhưng mỗi lần lùi/tiến tốn O(steps).
@@ -2954,6 +3757,29 @@ stateDiagram-v2
 
 Thiết kế một lớp bọc quanh một ma trận số nguyên, hỗ trợ hai thao tác: gán cùng một giá trị cho mọi ô trong một hình chữ nhật con, và đọc giá trị hiện tại của một ô.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+SubrectangleQueries(rectangle: int[][])
+updateSubrectangle(row1: int, col1: int, row2: int, col2: int, newValue: int)
+getValue(row: int, col: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+SubrectangleQueries([[1, 2, 1], [4, 3, 4], [3, 2, 1], [1, 1, 1]])
+getValue(0, 2) → 1
+updateSubrectangle(0, 0, 3, 2, 5)
+getValue(0, 2) → 5
+getValue(3, 1) → 5
+updateSubrectangle(3, 0, 3, 2, 10)
+getValue(3, 1) → 10
+getValue(0, 2) → 5
+```
+
 ### Cách nghĩ
 
 - **Cách hiển nhiên:** khi cập nhật, tô lại từng ô của hình chữ nhật. Đọc một ô là O(1), nhưng cập nhật tốn O(số hàng × số cột). Cách này hoàn toàn được chấp nhận với giới hạn của bài (ma trận tối đa 100 × 100, tối đa 500 thao tác).
@@ -3032,6 +3858,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một cây có gốc được cho dưới dạng mảng cha (cha của gốc là -1). Thiết kế một lớp trả lời nhiều truy vấn dạng "đi lên `k` bước từ nút này thì tới nút nào?", trả về -1 nếu đường lên gốc ngắn hơn `k`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+TreeAncestor(n: int, parent: int[])
+getKthAncestor(node: int, k: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+TreeAncestor(7, [-1, 0, 0, 1, 1, 2, 2])
+getKthAncestor(3, 1) → 1
+getKthAncestor(5, 2) → 0
+getKthAncestor(6, 3) → -1
+```
 
 ### Cách nghĩ
 
@@ -3129,6 +3973,32 @@ flowchart LR
 
 Thiết kế một lớp quản lý dòng dõi hoàng gia: ghi nhận việc một người sinh thêm con (đứa con nhỏ nhất), ghi nhận một người qua đời, và khi được hỏi thì trả về danh sách những người **còn sống** theo thứ tự kế vị. Thứ tự bắt đầu từ nhà vua; sau mỗi người là lần lượt các con của họ từ lớn tới nhỏ, mỗi người con kéo theo toàn bộ hậu duệ của mình trước khi tới anh chị em kế tiếp.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+ThroneInheritance(kingName: string)
+birth(parentName: string, childName: string)
+death(name: string)
+getInheritanceOrder() → string[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+ThroneInheritance("king")
+birth("king", "andy")
+birth("king", "bob")
+birth("king", "catherine")
+birth("andy", "matthew")
+birth("bob", "alex")
+birth("bob", "asha")
+getInheritanceOrder() → ["king", "andy", "matthew", "bob", "alex", "asha", "catherine"]
+death("bob")
+getInheritanceOrder() → ["king", "andy", "matthew", "alex", "asha", "catherine"]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duy trì sẵn danh sách thứ tự kế vị và chèn người mới vào đúng chỗ mỗi lần có ai sinh ra. Tìm chỗ chèn và chèn vào giữa danh sách đều tốn O(N) mỗi lần, và phải tự xử lý quy tắc thứ tự rất rối.
@@ -3216,6 +4086,25 @@ flowchart TD
 
 Thiết kế một bãi đỗ xe có sẵn số chỗ cố định cho ba cỡ xe: lớn, vừa, nhỏ. Mỗi lần có xe đến (biết cỡ), trả lời xe đó có đỗ được không, và nếu được thì chiếm một chỗ đúng cỡ của nó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+ParkingSystem(big: int, medium: int, small: int)
+addCar(carType: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+ParkingSystem(1, 1, 0)
+addCar(1) → true
+addCar(2) → true
+addCar(3) → false
+addCar(1) → false
+```
+
 ### Cách nghĩ
 
 - **Xác định trạng thái tối thiểu:** xe không bao giờ rời bãi và mỗi xe chỉ đỗ vào chỗ đúng cỡ. Vậy ta không cần biết xe nào đỗ ở đâu, chỉ cần biết **mỗi cỡ còn bao nhiêu chỗ trống**: ba con đếm độc lập.
@@ -3290,6 +4179,35 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Thiết kế lớp `Fancy` giữ một dãy số nguyên với bốn thao tác: thêm một số vào cuối, cộng một hằng số vào **mọi** phần tử, nhân **mọi** phần tử với một hằng số (từ 1 đến 100), và đọc giá trị tại một chỉ số theo modulo 10⁹ + 7 (trả về -1 nếu chỉ số chưa tồn tại).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Fancy()
+append(val: int)
+addAll(inc: int)
+multAll(m: int)
+getIndex(idx: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Fancy()
+append(2)
+addAll(3)
+append(7)
+multAll(2)
+getIndex(0) → 10
+addAll(3)
+append(10)
+multAll(2)
+getIndex(0) → 26
+getIndex(1) → 34
+getIndex(2) → 20
+```
 
 ### Cách nghĩ
 
@@ -3382,6 +4300,26 @@ Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó số
 
 Thiết kế một "dòng chảy có thứ tự": có `n` cặp (id, giá trị) với id từ 1 đến `n`, được đưa vào theo thứ tự lộn xộn, mỗi id đúng một lần. Sau mỗi lần chèn, trả về khối giá trị dài nhất có thể "nhả ra" theo đúng thứ tự id, bắt đầu từ id nhỏ nhất chưa được nhả.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+OrderedStream(n: int)
+insert(idKey: int, value: string) → string[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+OrderedStream(5)
+insert(3, "ccccc") → []
+insert(1, "aaaaa") → ["aaaaa"]
+insert(2, "bbbbb") → ["bbbbb", "ccccc"]
+insert(5, "eeeee") → []
+insert(4, "ddddd") → ["ddddd", "eeeee"]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sau mỗi lần chèn, quét lại từ id 1 để tìm đoạn liên tiếp đã có giá trị. Mỗi lần chèn tốn O(n), tổng O(n²), và còn phải nhớ đoạn nào đã trả về rồi.
@@ -3465,6 +4403,35 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thiết kế một hàng đợi cho phép thêm và lấy phần tử ở **ba chỗ**: đầu, cuối và giữa. Khi số phần tử chẵn thì có hai vị trí "giữa", và ta luôn chọn vị trí gần đầu hơn. Lấy từ hàng đợi rỗng thì trả về `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+FrontMiddleBackQueue()
+pushFront(val: int)
+pushMiddle(val: int)
+pushBack(val: int)
+popFront() → int
+popMiddle() → int
+popBack() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+FrontMiddleBackQueue()
+pushFront(1)
+pushBack(2)
+pushMiddle(3)
+pushMiddle(4)
+popFront() → 1
+popMiddle() → 3
+popMiddle() → 4
+popBack() → 2
+popFront() → -1
+```
 
 ### Cách nghĩ
 
@@ -3554,6 +4521,30 @@ flowchart TD
 
 Thiết kế một bộ quản lý mã xác thực: mỗi mã sống trong một khoảng thời gian cố định kể từ lúc tạo hoặc gia hạn. Cần hỗ trợ tạo mã, gia hạn một mã còn hiệu lực (mã đã hết hạn hoặc không tồn tại thì bỏ qua), và đếm số mã còn hiệu lực tại một thời điểm. Mã hết hạn đúng vào thời điểm đang xét coi như đã hết hạn.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+AuthenticationManager(timeToLive: int)
+generate(tokenId: string, currentTime: int)
+renew(tokenId: string, currentTime: int)
+countUnexpiredTokens(currentTime: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+AuthenticationManager(5)
+renew("aaa", 1)
+generate("aaa", 2)
+countUnexpiredTokens(6) → 1
+generate("bbb", 7)
+renew("aaa", 8)
+renew("bbb", 10)
+countUnexpiredTokens(15) → 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu bảng băm `mã → hạn`. Tạo và gia hạn là O(1), nhưng đếm phải quét toàn bộ bảng: O(n) mỗi lần, và bảng phình ra vì mã hết hạn không bao giờ bị xóa.
@@ -3640,6 +4631,31 @@ Ví dụ với thời gian sống 5: tạo `aaa` lúc 2 (hạn 7); lúc 6 đếm
 ### Bài toán hỏi gì
 
 Thiết kế một dòng dữ liệu với hai tham số `m` và `k`. Các số được thêm vào lần lượt; khi được hỏi, xét `m` số mới nhất, bỏ đi `k` số nhỏ nhất và `k` số lớn nhất, trả về phần nguyên của trung bình các số còn lại, hoặc `-1` nếu chưa đủ `m` số.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MKAverage(m: int, k: int)
+addElement(num: int)
+calculateMKAverage() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MKAverage(3, 1)
+addElement(3)
+addElement(1)
+calculateMKAverage() → -1
+addElement(10)
+calculateMKAverage() → 3
+addElement(5)
+addElement(5)
+addElement(5)
+calculateMKAverage() → 5
+```
 
 ### Cách nghĩ
 
@@ -3741,6 +4757,30 @@ flowchart TD
 
 Có `n` ghế đánh số từ 1 đến `n`, ban đầu đều trống. Thiết kế một bộ quản lý: mỗi lần đặt chỗ thì giao ghế trống có số nhỏ nhất, mỗi lần hủy thì nhận lại một ghế đã giao.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+SeatManager(n: int)
+reserve() → int
+unreserve(seatNumber: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+SeatManager(5)
+reserve() → 1
+reserve() → 2
+unreserve(2)
+reserve() → 2
+reserve() → 3
+reserve() → 4
+reserve() → 5
+unreserve(5)
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mảng đánh dấu ghế trống, mỗi lần đặt chỗ duyệt từ ghế 1: O(n) mỗi lần, với 1e5 thao tác là quá chậm.
@@ -3820,6 +4860,29 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thiết kế một đối tượng giữ hai mảng số nguyên. Một thao tác cộng thêm vào một phần tử của mảng thứ hai; thao tác kia hỏi có bao nhiêu cặp chỉ số `(i, j)` mà `nums1[i] + nums2[j]` bằng một tổng cho trước.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+FindSumPairs(nums1: int[], nums2: int[])
+add(index: int, val: int)
+count(tot: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+FindSumPairs([1, 1, 2, 2, 2, 3], [1, 4, 5, 2, 5, 4])
+count(7) → 8
+add(3, 2)
+count(8) → 2
+count(4) → 1
+add(0, 1)
+add(1, 1)
+count(7) → 11
+```
 
 ### Cách nghĩ
 
@@ -3903,6 +4966,30 @@ Thiết kế một hệ thống cho thuê phim gồm nhiều cửa hàng; mỗi 
 - `search(movie)`: tối đa 5 cửa hàng **còn bản chưa thuê** của phim đó, rẻ nhất trước, hòa giá thì cửa hàng số nhỏ trước;
 - `rent(shop, movie)` và `drop(shop, movie)`: cho thuê và nhận trả một bản;
 - `report()`: tối đa 5 bản **đang được thuê** rẻ nhất, dạng `[shop, movie]`, hòa giá thì xét cửa hàng rồi tới phim.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MovieRentingSystem(n: int, entries: int[][])
+search(movie: int) → int[]
+rent(shop: int, movie: int)
+drop(shop: int, movie: int)
+report() → int[][]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MovieRentingSystem(3, [[0, 1, 5], [0, 2, 6], [0, 3, 7], [1, 1, 4], [1, 2, 7], [2, 1, 5]])
+search(1) → [1, 0, 2]
+rent(0, 1)
+rent(1, 2)
+report() → [[0, 1], [1, 2]]
+drop(1, 2)
+search(2) → [0, 1]
+```
 
 ### Cách nghĩ
 
@@ -4017,6 +5104,29 @@ stateDiagram-v2
 
 Thiết kế một lớp quản lý **khóa** trên một cây có gốc (cho dưới dạng mảng cha). Người dùng có thể khóa một nút đang trống, mở khóa nút do chính mình khóa, và "nâng cấp" một nút: khóa nút đó và mở hết các nút con cháu đang bị khóa, nhưng chỉ khi nút đang trống, không tổ tiên nào bị khóa và có ít nhất một con cháu đang bị khóa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+LockingTree(parent: int[])
+lock(num: int, user: int) → bool
+unlock(num: int, user: int) → bool
+upgrade(num: int, user: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+LockingTree([-1, 0, 0, 1, 1, 2, 2])
+lock(2, 2) → true
+unlock(2, 3) → false
+unlock(2, 2) → true
+lock(4, 5) → true
+upgrade(0, 1) → true
+lock(0, 1) → false
+```
+
 ### Cách nghĩ
 
 - **Trạng thái cần lưu:** mỗi nút đang bị ai khóa. Một mảng `locked[v]` (0 nghĩa là trống, ngược lại là mã người dùng) là đủ cho `lock` và `unlock`: cả hai chỉ là một phép so sánh O(1).
@@ -4105,6 +5215,29 @@ flowchart TD
 
 Thiết kế một cấu trúc nhận dần các điểm trên lưới (điểm có thể trùng, mỗi bản sao tính riêng). Với một điểm truy vấn, đếm số cách chọn ba điểm đã lưu để cùng điểm truy vấn tạo thành một **hình vuông có cạnh song song trục** và diện tích dương.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+DetectSquares()
+add(point: int[])
+count(point: int[]) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+DetectSquares()
+add([3, 10])
+add([11, 2])
+add([3, 2])
+count([11, 10]) → 1
+count([14, 8]) → 0
+add([11, 2])
+count([11, 10]) → 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi bộ ba điểm đã lưu, O(m³) mỗi truy vấn, quá chậm.
@@ -4188,6 +5321,32 @@ Thêm một bản sao `(11,2)` nữa thì `cnt[11][2] = 2` và kết quả thàn
 ### Bài toán hỏi gì
 
 Thiết kế lớp `StockPrice` nhận các bản ghi `(thời điểm, giá)` đến không theo thứ tự; bản ghi mới cho cùng một thời điểm sẽ **sửa** giá cũ. Lớp phải trả lời: giá ở thời điểm mới nhất, giá cao nhất và giá thấp nhất trong các bản ghi hiện hành (đã sửa).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+StockPrice()
+update(timestamp: int, price: int)
+current() → int
+maximum() → int
+minimum() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+StockPrice()
+update(1, 10)
+update(2, 5)
+current() → 5
+maximum() → 10
+update(1, 3)
+maximum() → 5
+update(4, 2)
+minimum() → 2
+```
 
 ### Cách nghĩ
 
@@ -4276,6 +5435,28 @@ Ví dụ: `update(1, 10)`, `update(2, 5)`, rồi sửa `update(1, 3)`. Heap max 
 
 Thiết kế lớp `Bank` quản lý một dãy tài khoản đánh số từ 1, mỗi tài khoản có số dư ban đầu. Lớp hỗ trợ chuyển tiền giữa hai tài khoản, gửi tiền và rút tiền; mỗi thao tác trả về việc nó có hợp lệ hay không (số tài khoản phải tồn tại, không tài khoản nào bị âm tiền), và thao tác không hợp lệ thì không được thay đổi gì.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Bank(balance: int[])
+transfer(account1: int, account2: int, money: int) → bool
+deposit(account: int, money: int) → bool
+withdraw(account: int, money: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Bank([10, 100, 20, 50, 30])
+withdraw(3, 10) → true
+transfer(5, 1, 20) → true
+deposit(5, 20) → true
+transfer(3, 4, 15) → false
+withdraw(10, 50) → false
+```
+
 ### Cách nghĩ
 
 - **Trạng thái tối thiểu:** tài khoản được đánh số liên tiếp `1..n`, nên chỉ cần một mảng số dư, tài khoản `a` nằm ở chỉ số `a - 1`. Không cần bảng băm.
@@ -4356,6 +5537,32 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thiết kế một robot trên lưới `width x height`, bắt đầu ở góc dưới trái `(0, 0)` và quay mặt về hướng Đông. Mỗi bước nó tiến một ô; nếu ô phía trước nằm ngoài lưới thì nó quay trái 90 độ rồi thử lại. Cần hỗ trợ ba thao tác: đi `num` bước, hỏi vị trí hiện tại và hỏi hướng hiện tại.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Robot(width: int, height: int)
+step(num: int)
+getPos() → int[]
+getDir() → string
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Robot(6, 3)
+step(2)
+step(2)
+getPos() → [4, 0]
+getDir() → "East"
+step(2)
+step(1)
+step(4)
+getPos() → [1, 2]
+getDir() → "West"
+```
 
 ### Cách nghĩ
 
@@ -4447,6 +5654,24 @@ Ví dụ trên lưới `6 x 3`: đi 2, rồi 2 thì offset 4, vị trí `(4, 0)`
 
 Thiết kế một cấu trúc dữ liệu trên một mảng **không đổi**, trả lời nhanh nhiều truy vấn dạng: giá trị `value` xuất hiện bao nhiêu lần trong đoạn chỉ số từ `left` đến `right` (tính cả hai đầu)?
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+RangeFreqQuery(arr: int[])
+query(left: int, right: int, value: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+RangeFreqQuery([5])
+query(0, 0, 5) → 1
+query(0, 0, 6) → 0
+query(0, 0, 1) → 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi truy vấn duyệt đoạn `[left, right]` và đếm, O(n) mỗi truy vấn. Với tới 10^5 truy vấn trên mảng 10^5 phần tử, tổng là 10^10: quá chậm.
@@ -4524,6 +5749,27 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thiết kế lớp `ATM` lưu năm loại tiền 20, 50, 100, 200, 500. `deposit` nạp thêm số tờ mỗi loại. `withdraw` phải rút đúng theo cách của chiếc máy này: luôn lấy nhiều tờ mệnh giá lớn nhất có thể rồi mới xuống mệnh giá nhỏ hơn. Nếu cách đó không ra đúng số tiền thì từ chối, trả về `[-1]` và không tờ nào rời máy; nếu được thì trả về số tờ đã dùng của từng loại.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+ATM()
+deposit(banknotesCount: int[])
+withdraw(amount: int) → int[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+ATM()
+deposit([0, 0, 1, 2, 1])
+withdraw(600) → [0, 0, 1, 0, 1]
+deposit([0, 1, 0, 1, 1])
+withdraw(600) → [-1]
+withdraw(550) → [0, 1, 0, 0, 1]
+```
 
 ### Cách nghĩ
 
@@ -4607,6 +5853,32 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thiết kế một trình soạn thảo nhỏ có con trỏ: chèn văn bản tại con trỏ, xoá tối đa `k` ký tự bên trái con trỏ (trả về số ký tự đã xoá), và dời con trỏ sang trái hoặc phải tối đa `k` vị trí (trả về tối đa 10 ký tự nằm ngay bên trái con trỏ sau khi dời). Con trỏ không bao giờ ra ngoài văn bản.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+TextEditor()
+addText(text: string)
+deleteText(k: int) → int
+cursorLeft(k: int) → string
+cursorRight(k: int) → string
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+TextEditor()
+addText("leetcode")
+deleteText(4) → 4
+addText("practice")
+cursorRight(3) → "etpractice"
+cursorLeft(8) → "leet"
+deleteText(10) → 4
+cursorLeft(2) → ""
+cursorRight(6) → "practi"
+```
 
 ### Cách nghĩ
 
@@ -4698,6 +5970,30 @@ flowchart LR
 
 Thiết kế một tập hợp ban đầu chứa **mọi số nguyên dương**. Thao tác `popSmallest` lấy ra và xóa số nhỏ nhất đang có; thao tác `addBack(num)` trả `num` lại vào tập nếu nó chưa có trong đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+SmallestInfiniteSet()
+popSmallest() → int
+addBack(num: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+SmallestInfiniteSet()
+addBack(2)
+popSmallest() → 1
+popSmallest() → 2
+popSmallest() → 3
+addBack(1)
+popSmallest() → 1
+popSmallest() → 4
+popSmallest() → 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tập vô hạn không lưu được. Có thể lưu một mảng đánh dấu "đã bị lấy" cho các số đến giới hạn nào đó rồi quét từ 1 mỗi lần `popSmallest`, nhưng việc quét là O(n) và phụ thuộc vào giới hạn của đề.
@@ -4782,6 +6078,30 @@ flowchart TD
 
 Thiết kế một hệ thống "ô chứa" đánh số bằng chỉ số. `change(index, number)` ghi `number` vào ô `index` (đè lên giá trị cũ nếu có), còn `find(number)` trả về **chỉ số nhỏ nhất** của ô đang chứa `number`, hoặc `-1` nếu không ô nào chứa nó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+NumberContainers()
+change(index: int, number: int)
+find(number: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+NumberContainers()
+find(10) → -1
+change(2, 10)
+change(1, 10)
+change(3, 10)
+change(5, 10)
+find(10) → 1
+change(1, 20)
+find(10) → 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu `index → number` rồi mỗi lần `find` thì quét mọi ô. Mỗi truy vấn O(n), quá chậm khi có tới 10⁵ thao tác.
@@ -4863,6 +6183,28 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Mỗi món ăn thuộc một ẩm thực và có một điểm đánh giá. Cần hỗ trợ hai thao tác: đổi điểm của một món, và hỏi món **tốt nhất** của một ẩm thực, tức món có điểm cao nhất; nếu hòa điểm thì chọn món có tên nhỏ hơn theo thứ tự từ điển.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+FoodRatings(foods: string[], cuisines: string[], ratings: int[])
+changeRating(food: string, newRating: int)
+highestRated(cuisine: string) → string
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+FoodRatings(["kimchi", "miso", "sushi", "moussaka", "ramen", "bulgogi"], ["korean", "japanese", "japanese", "greek", "japanese", "korean"], [9, 12, 8, 15, 14, 7])
+highestRated("korean") → "kimchi"
+highestRated("japanese") → "ramen"
+changeRating("sushi", 16)
+highestRated("japanese") → "sushi"
+changeRating("ramen", 16)
+highestRated("japanese") → "ramen"
+```
 
 ### Cách nghĩ
 
@@ -4946,6 +6288,31 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Xây một "cơ sở dữ liệu" tí hon trong bộ nhớ: lúc tạo được cho tên các bảng và số cột của từng bảng. Cần hỗ trợ bốn thao tác: chèn một hàng (`ins`, báo thành công hay không), xóa hàng theo mã (`rmv`), đọc một ô (`sel`, trả `"<null>"` nếu không tồn tại) và xuất cả bảng thành các dòng chữ `"mã,giá trị 1,giá trị 2,..."` (`exp`). Mã hàng của mỗi bảng bắt đầu từ 1, tăng sau mỗi lần chèn thành công và không bao giờ được dùng lại.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+SQL(names: string[], columns: int[])
+ins(name: string, row: string[]) → bool
+rmv(name: string, rowId: int)
+sel(name: string, rowId: int, columnId: int) → string
+exp(name: string) → string[]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+SQL(["one", "two", "three"], [2, 3, 1])
+ins("two", ["first", "second", "third"]) → true
+sel("two", 1, 3) → "third"
+ins("two", ["fourth", "fifth", "sixth"]) → true
+exp("two") → ["1,first,second,third", "2,fourth,fifth,sixth"]
+rmv("two", 1)
+sel("two", 2, 2) → "fifth"
+exp("two") → ["2,fourth,fifth,sixth"]
+```
 
 ### Cách nghĩ
 
@@ -5036,6 +6403,28 @@ flowchart TD
 
 Các video đánh số `1..n` được tải lên lần lượt theo thứ tự bất kỳ, mỗi video đúng một lần. Ở mọi thời điểm cần trả lời: `i` lớn nhất sao cho các video `1, 2, ..., i` đều đã được tải lên (bằng 0 nếu video 1 chưa có).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+LUPrefix(n: int)
+upload(video: int)
+longest() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+LUPrefix(4)
+upload(3)
+longest() → 0
+upload(1)
+longest() → 1
+upload(2)
+longest() → 3
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần hỏi `longest`, đếm từ 1 lên cho tới video đầu tiên còn thiếu. Mỗi truy vấn O(n), tổng có thể O(n²).
@@ -5115,6 +6504,32 @@ stateDiagram-v2
 ### Bài toán hỏi gì
 
 Mô phỏng một dãy `n` ô nhớ. Thao tác `allocate(size, mID)` phải cấp đoạn `size` ô trống liên tiếp **nằm bên trái nhất** cho mã `mID` và trả về vị trí bắt đầu (hoặc -1 nếu không có chỗ). Thao tác `freeMemory(mID)` giải phóng **mọi** ô đang thuộc mã đó (có thể nằm ở nhiều khối khác nhau) và trả về số ô đã giải phóng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Allocator(n: int)
+allocate(size: int, mID: int) → int
+freeMemory(mID: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Allocator(10)
+allocate(1, 1) → 0
+allocate(1, 2) → 1
+allocate(1, 3) → 2
+freeMemory(2) → 1
+allocate(3, 4) → 3
+allocate(1, 1) → 1
+allocate(1, 1) → 6
+freeMemory(1) → 3
+allocate(10, 2) → -1
+freeMemory(7) → 0
+```
 
 ### Cách nghĩ
 
@@ -5204,6 +6619,25 @@ Chú ý bước `allocate(1, 1)` thứ hai: ô 1 vừa bị chiếm nên chuỗi
 
 Các số nguyên đến lần lượt theo một luồng. Sau mỗi số, cho biết `k` số **gần nhất** (nếu đã có đủ `k` số) có cùng bằng một giá trị cố định `value` hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+DataStream(value: int, k: int)
+consec(num: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+DataStream(4, 3)
+consec(4) → false
+consec(4) → false
+consec(4) → true
+consec(3) → false
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ một hàng đợi chứa `k` số gần nhất, mỗi lần nhận số mới thì đẩy vào, bỏ số cũ ra, rồi kiểm tra cả hàng đợi. Mỗi lần kiểm tra tốn O(k), với `k` tới 10⁵ và 10⁵ lời gọi thì quá chậm.
@@ -5281,6 +6715,26 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thiết kế một cấu trúc lưu các số, hỗ trợ thêm một số, xóa một bản sao của một số (không làm gì nếu số đó không có), và hỏi xem có số nào đang xuất hiện **đúng** `f` lần hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+FrequencyTracker()
+add(number: int)
+deleteOne(number: int)
+hasFrequency(frequency: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+FrequencyTracker()
+add(3)
+add(3)
+hasFrequency(2) → true
+```
 
 ### Cách nghĩ
 
@@ -5361,6 +6815,26 @@ flowchart TD
 
 Thiết kế một lớp nhận lưới vuông `n x n` chứa mỗi số từ `0` tới `n² - 1` đúng một lần. Với một giá trị cho trước, trả về tổng các ô kề cạnh (trên, dưới, trái, phải) hoặc tổng các ô kề chéo của ô chứa giá trị đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+NeighborSum(grid: int[][])
+adjacentSum(value: int) → int
+diagonalSum(value: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+NeighborSum([[0, 1, 2], [3, 4, 5], [6, 7, 8]])
+adjacentSum(1) → 6
+adjacentSum(4) → 16
+diagonalSum(4) → 16
+diagonalSum(8) → 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mỗi lần hỏi, quét cả lưới để tìm ô chứa giá trị: O(n²) mỗi truy vấn.
@@ -5436,6 +6910,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Các vật cản lần lượt được đặt vào mặt phẳng tại những điểm khác nhau. Sau mỗi lần đặt, cho biết khoảng cách Manhattan `|x| + |y|` từ gốc tọa độ đến vật cản gần thứ `k`, hoặc `-1` nếu chưa đủ `k` vật cản.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `resultsArray(queries: int[][], k: int) → int[]`
+
+```text
+queries = [[1, 2], [3, 4], [2, 3], [-3, 0]], k = 2
+→ [-1, 7, 5, 3]
+
+queries = [[5, 5], [4, 4], [3, 3]], k = 1
+→ [10, 8, 6]
+
+queries = [[1, 1]], k = 2
+→ [-1]
+```
 
 ### Cách nghĩ
 
@@ -5522,6 +7011,30 @@ flowchart TD
 
 Thiết kế một bộ quản lý công việc: mỗi việc có người sở hữu, mã việc và độ ưu tiên. Cần hỗ trợ thêm việc, sửa độ ưu tiên, xóa việc, và "chạy việc đứng đầu": lấy việc có độ ưu tiên cao nhất (hòa thì mã việc lớn hơn), xóa nó và trả về người sở hữu, hoặc -1 nếu không còn việc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+TaskManager(tasks: int[][])
+add(userId: int, taskId: int, priority: int)
+edit(taskId: int, newPriority: int)
+rmv(taskId: int)
+execTopTask() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+TaskManager([[1, 101, 10], [2, 102, 20], [3, 103, 15]])
+add(4, 104, 5)
+edit(102, 8)
+execTopTask() → 3
+rmv(101)
+add(5, 105, 15)
+execTopTask() → 5
+```
+
 ### Cách nghĩ
 
 - **Thao tác chính** là "lấy phần tử lớn nhất rồi xóa": dấu hiệu rõ ràng của **heap (hàng đợi ưu tiên)**.
@@ -5606,6 +7119,30 @@ stateDiagram-v2
 ### Bài toán hỏi gì
 
 Thiết kế một bảng tính nhỏ có 26 cột (`A` tới `Z`) và một số hàng. Cần hỗ trợ: gán giá trị cho một ô, đặt lại ô về 0, và tính công thức dạng `=X+Y`, trong đó mỗi toán hạng là tên ô (như `B7`) hoặc một số nguyên không âm.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Spreadsheet(rows: int)
+setCell(cell: string, value: int)
+resetCell(cell: string)
+getValue(formula: string) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Spreadsheet(3)
+getValue("=5+7") → 12
+setCell("A1", 10)
+getValue("=A1+6") → 16
+setCell("B2", 15)
+getValue("=A1+B2") → 25
+resetCell("A1")
+getValue("=A1+B2") → 15
+```
 
 ### Cách nghĩ
 
@@ -5698,6 +7235,22 @@ flowchart TD
 
 Cho một mảng và rất nhiều truy vấn, mỗi truy vấn gồm một đoạn chỉ số `[l, r]` và một ngưỡng. Với mỗi truy vấn, cần tìm giá trị xuất hiện nhiều lần nhất trong đoạn (nếu hòa thì lấy giá trị nhỏ nhất); nếu số lần xuất hiện của nó đạt ngưỡng thì trả về giá trị đó, ngược lại trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `subarrayMajority(nums: int[], queries: int[][]) → int[]`
+
+```text
+nums = [1, 1, 2, 2, 1, 1], queries = [[0, 5, 4], [0, 3, 3], [2, 3, 2]]
+→ [1, -1, 2]
+
+nums = [3, 2, 3, 2, 3, 2, 3]
+queries = [[0, 6, 4], [1, 5, 2], [2, 4, 1], [3, 3, 1]]
+→ [3, 2, 3, 2]
+
+nums = [7], queries = [[0, 0, 1]]
+→ [7]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, đếm tần suất cả đoạn bằng bảng băm: O(n) mỗi truy vấn, tổng O(n·q). Với n = 10⁴ và q = 5·10⁴ là khoảng 5·10⁸ thao tác, quá chậm.
@@ -5785,6 +7338,29 @@ Ví dụ `nums = [1,1,2,2,1,1]`, truy vấn `[0,5,4]`: yếu vị là 1 với 4 
 
 Thiết kế một lớp ghi lại điểm các bài thi kèm thời điểm (thời điểm tăng dần qua các lần ghi), và trả lời truy vấn: tổng điểm của các bài thi có thời điểm nằm trong một khoảng `[startTime, endTime]`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+ExamTracker()
+record(time: int, score: int)
+totalScore(startTime: int, endTime: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+ExamTracker()
+record(1, 98)
+totalScore(1, 1) → 98
+record(5, 99)
+totalScore(1, 3) → 98
+totalScore(1, 5) → 197
+totalScore(3, 4) → 0
+totalScore(2, 5) → 99
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu danh sách, mỗi truy vấn duyệt toàn bộ: O(m) mỗi truy vấn, với 10^5 thao tác thì có thể tới 10^10 bước.
@@ -5866,6 +7442,32 @@ Truy vấn `[3, 4]` cho `lo = hi = 1`: không có bài thi nào, kết quả 0.
 ### Bài toán hỏi gì
 
 Thiết kế một hệ thống đấu giá: mỗi người dùng có tối đa một giá đặt cho mỗi món hàng; hỗ trợ thêm (hoặc thay) giá, sửa giá, xóa giá, và hỏi ai đang trả giá cao nhất cho một món (hòa thì người có mã lớn hơn), trả -1 nếu món đó chưa có ai đặt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+AuctionSystem()
+addBid(userId: int, itemId: int, bidAmount: int)
+updateBid(userId: int, itemId: int, newAmount: int)
+removeBid(userId: int, itemId: int)
+getHighestBidder(itemId: int) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+AuctionSystem()
+addBid(1, 7, 5)
+addBid(2, 7, 6)
+getHighestBidder(7) → 2
+updateBid(1, 7, 8)
+getHighestBidder(7) → 1
+removeBid(2, 7)
+getHighestBidder(7) → 1
+getHighestBidder(3) → -1
+```
 
 ### Cách nghĩ
 
@@ -5950,6 +7552,32 @@ Bản ghi `(5, 1)` và `(6, 2)` chỉ bị dọn khi chúng nổi lên đỉnh.
 ### Bài toán hỏi gì
 
 Thiết kế một hệ thống ghép xe: tài xế và hành khách lần lượt xuất hiện, lệnh ghép nối tài xế chờ lâu nhất với hành khách chờ lâu nhất (hoặc báo `[-1, -1]` nếu một bên trống), và hành khách đang chờ có thể hủy yêu cầu.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+RideSharingSystem()
+addRider(riderId: int)
+addDriver(driverId: int)
+matchDriverWithRider() → int[]
+cancelRider(riderId: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+RideSharingSystem()
+addRider(3)
+addDriver(2)
+addRider(1)
+matchDriverWithRider() → [2, 3]
+addDriver(5)
+cancelRider(3)
+matchDriverWithRider() → [5, 1]
+matchDriverWithRider() → [-1, -1]
+```
 
 ### Cách nghĩ
 
@@ -6037,6 +7665,26 @@ Ví dụ: thêm hành khách 3, tài xế 2, hành khách 1, ghép → `[2, 3]`;
 
 Thiết kế một hàng đợi sự kiện: ban đầu có một danh sách sự kiện, mỗi sự kiện có mã riêng và một mức ưu tiên. Ta có thể đổi ưu tiên của một sự kiện còn trong hàng, và mỗi lần "lấy ra" phải trả về sự kiện ưu tiên cao nhất (hòa thì mã nhỏ nhất) rồi xóa nó; hàng rỗng thì trả về -1.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+EventManager(events: int[][])
+updatePriority(eventId: int, newPriority: int)
+pollHighest() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+EventManager([[5, 7], [2, 7], [9, 4]])
+pollHighest() → 2
+updatePriority(9, 7)
+pollHighest() → 5
+pollHighest() → 9
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** giữ một danh sách, mỗi lần lấy ra thì duyệt hết để tìm phần tử lớn nhất: O(n) mỗi lần, với 10^5 lệnh là 10^10 bước.
@@ -6118,6 +7766,31 @@ Chú ý trường hợp đổi ưu tiên A → B → A: trong heap có hai bản
 ### Bài toán hỏi gì
 
 Xe buýt có nhiều hàng, mỗi hàng bốn ghế A, B, C, D (A, D sát cửa sổ; B, C ở giữa, A cạnh B, D cạnh C). Đặt ghế mất 1 giây, riêng ghế cửa sổ mất 3 giây nếu ghế giữa bên cạnh đã có người đặt. Cần hỗ trợ: bật/tắt đặt một ghế, tổng thời gian thực tế của các ghế đang được đặt (theo đúng thứ tự đã đặt), và tổng thời gian nhỏ nhất có thể nếu được chọn thứ tự đặt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+BusBooking(n: int)
+toggle(seat: string)
+getTotalTime() → int
+getMinTime() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+BusBooking(20)
+toggle("B3")
+toggle("A3")
+getTotalTime() → 4
+getMinTime() → 2
+toggle("C3")
+toggle("D3")
+getTotalTime() → 8
+getMinTime() → 4
+```
 
 ### Cách nghĩ
 

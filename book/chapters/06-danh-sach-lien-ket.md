@@ -94,6 +94,23 @@ flowchart TD
 
 Hai số nguyên không âm được lưu dưới dạng danh sách liên kết, mỗi nút là một chữ số, **chữ số hàng đơn vị đứng đầu**. Hãy trả về tổng của chúng, cũng dưới dạng danh sách liên kết theo cùng quy ước.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `addTwoNumbers(l1: ListNode, l2: ListNode) → ListNode`
+
+```text
+l1 = [2, 4, 3], l2 = [5, 6, 4]
+→ [7, 0, 8]
+
+l1 = [0], l2 = [0]
+→ [0]
+
+l1 = [9, 9, 9, 9, 9, 9, 9], l2 = [9, 9, 9, 9]
+→ [8, 9, 9, 9, 0, 0, 0, 1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đọc mỗi danh sách thành một số nguyên, cộng lại, rồi tách tổng thành chữ số. Cách này vỡ ngay khi danh sách dài cả trăm nút: số vượt quá `int`/`long` (Python thì chịu được nhờ số lớn, nhưng JS, C# thì không), và nó bỏ qua cấu trúc sẵn có của dữ liệu.
@@ -178,6 +195,24 @@ flowchart TD
 
 Cho một danh sách liên kết đơn và số `n`, hãy bỏ đi nút đứng ở vị trí thứ `n` **tính từ cuối** (n = 1 là nút cuối cùng), rồi trả về đầu danh sách sau khi xóa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `removeNthFromEnd(head: ListNode, n: int) → ListNode`
+
+```text
+head = [1, 2, 3, 4, 5], n = 2
+→ [1, 2, 3, 5]
+
+head = [1], n = 1
+→ []
+
+head = [1, 2], n = 1
+→ [1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
 ### Cách nghĩ
 
 - **Ngây thơ (hai lượt):** đi một lượt để đếm độ dài `L`, rồi đi lượt thứ hai tới nút thứ `L - n` (nút đứng trước nút cần xóa). Cách này hoàn toàn đúng và vẫn O(L), nhưng đề gợi ý thử làm trong **một lượt**.
@@ -259,6 +294,24 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có hai danh sách liên kết, mỗi danh sách đã được sắp xếp tăng dần (cho phép bằng nhau). Hãy ghép chúng thành **một** danh sách tăng dần, dùng lại chính các nút đã có, và trả về đầu danh sách mới.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mergeTwoLists(list1: ListNode, list2: ListNode) → ListNode`
+
+```text
+list1 = [1, 2, 4], list2 = [1, 3, 4]
+→ [1, 1, 2, 3, 4, 4]
+
+list1 = [], list2 = []
+→ []
+
+list1 = [], list2 = [0]
+→ [0]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -345,6 +398,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một mảng gồm `k` danh sách liên kết, mỗi danh sách đã sắp xếp tăng dần (có thể rỗng). Hãy gộp tất cả các nút thành một danh sách tăng dần duy nhất và trả về đầu của nó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mergeKLists(lists: ListNode[]) → ListNode`
+
+```text
+lists = [[1, 4, 5], [1, 3, 4], [2, 6]]
+→ [1, 1, 2, 3, 4, 4, 5, 6]
+
+lists = []
+→ []
+
+lists = [[]]
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -439,6 +510,24 @@ flowchart LR
 
 Đổi chỗ từng cặp nút liền kề trong danh sách liên kết (nút 1 với nút 2, nút 3 với nút 4, ...) bằng cách **nối lại con trỏ**, không được đổi giá trị trong nút. Nếu số nút lẻ, nút cuối giữ nguyên.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `swapPairs(head: ListNode) → ListNode`
+
+```text
+head = [1, 2, 3, 4]
+→ [2, 1, 4, 3]
+
+head = []
+→ []
+
+head = [1]
+→ [1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
+
 ### Cách nghĩ
 
 - **Đường tắt bị cấm:** đổi `val` của hai nút là xong, nhưng đề không cho. Đề muốn ta luyện thao tác thật sự với con trỏ.
@@ -527,6 +616,23 @@ Ví dụ `1 → 2 → 3 → 4 → 5`: cặp (1,2) thành `2 → 1`, cặp (3,4) 
 ### Bài toán hỏi gì
 
 Chia danh sách liên kết thành các khối liên tiếp gồm `k` nút và **đảo ngược thứ tự nút trong mỗi khối đủ k nút**; khối cuối nếu thiếu thì giữ nguyên. Chỉ được nối lại con trỏ (không đổi giá trị) và bộ nhớ phụ nên là O(1).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reverseKGroup(head: ListNode, k: int) → ListNode`
+
+```text
+head = [1, 2, 3, 4, 5], k = 2
+→ [2, 1, 4, 3, 5]
+
+head = [1, 2, 3, 4, 5], k = 3
+→ [3, 2, 1, 4, 5]
+
+head = [1], k = 1
+→ [1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -619,6 +725,23 @@ Nhóm thứ hai (3, 4) cũng được đảo; nhóm cuối chỉ có nút 5, thi
 
 Xoay một danh sách liên kết sang phải `k` lần, mỗi lần đưa nút cuối lên đầu, rồi trả về đầu danh sách mới. `k` có thể lớn hơn rất nhiều so với độ dài danh sách.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rotateRight(head: ListNode, k: int) → ListNode`
+
+```text
+head = [1, 2, 3, 4, 5], k = 2
+→ [4, 5, 1, 2, 3]
+
+head = [0, 1, 2], k = 4
+→ [2, 0, 1]
+
+head = [], k = 0
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đúng như đề: lặp `k` lần, mỗi lần đi tới nút áp chót để cắt nút cuối đưa lên đầu. Mỗi lần mất O(L), tổng O(k · L); với `k` tới hai tỷ thì không thể.
@@ -709,6 +832,23 @@ Một cách nhìn khác: nối đuôi vào đầu để tạo **vòng tròn**, r
 
 Cho một danh sách liên kết đã sắp xếp, hãy loại bỏ **mọi** giá trị xuất hiện từ hai lần trở lên (xóa sạch tất cả các bản của nó), chỉ giữ lại những giá trị vốn chỉ xuất hiện một lần, và trả về danh sách (vẫn đã sắp xếp).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deleteDuplicates(head: ListNode) → ListNode`
+
+```text
+head = [1, 2, 3, 3, 4, 4, 5]
+→ [1, 2, 5]
+
+head = [1, 1, 1, 2, 3]
+→ [2, 3]
+
+head = []
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đếm tần suất bằng bảng băm trong lượt đầu, lượt hai xóa các nút có tần suất lớn hơn 1. Đúng, O(n) thời gian nhưng O(n) bộ nhớ, và bỏ phí thông tin "đã sắp xếp".
@@ -797,6 +937,23 @@ Bước C và D cho thấy vì sao `prev` phải đứng yên sau khi bỏ một
 
 Cho một danh sách liên kết đã sắp xếp, giữ lại **đúng một nút** cho mỗi giá trị và bỏ các bản sao thừa, rồi trả về danh sách (vẫn đã sắp xếp).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deleteDuplicates(head: ListNode) → ListNode`
+
+```text
+head = [1, 1, 2]
+→ [1, 2]
+
+head = [1, 1, 2, 3, 3]
+→ [1, 2, 3]
+
+head = []
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dùng một tập hợp ghi nhận các giá trị đã gặp, nút nào có giá trị đã có trong tập thì xóa. Đúng với cả danh sách chưa sắp xếp, nhưng tốn O(n) bộ nhớ.
@@ -880,6 +1037,23 @@ flowchart LR
 
 Cho danh sách liên kết và giá trị `x`, sắp xếp lại các nút sao cho mọi nút có giá trị nhỏ hơn `x` đứng trước mọi nút có giá trị lớn hơn hoặc bằng `x`. Trong mỗi nhóm, các nút phải giữ **nguyên thứ tự tương đối** như ban đầu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `partition(head: ListNode, x: int) → ListNode`
+
+```text
+head = [1, 4, 3, 2, 5, 2], x = 3
+→ [1, 2, 2, 4, 3, 5]
+
+head = [2, 1], x = 2
+→ [1, 2]
+
+head = [], x = 0
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép giá trị ra hai mảng (nhỏ hơn `x` và còn lại), rồi ghi đè lần lượt vào các nút. Đúng nhưng tốn O(n) bộ nhớ.
@@ -959,6 +1133,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho danh sách liên kết đơn và hai vị trí (đánh số từ 1) `left <= right`, chỉ đảo ngược đoạn nút từ vị trí `left` tới `right`, phần còn lại giữ nguyên, rồi trả về đầu danh sách. Nên làm trong một lượt duyệt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reverseBetween(head: ListNode, left: int, right: int) → ListNode`
+
+```text
+head = [1, 2, 3, 4, 5], left = 2, right = 4
+→ [1, 4, 3, 2, 5]
+
+head = [5], left = 1, right = 1
+→ [5]
+
+head = [3, 5], left = 1, right = 2
+→ [5, 3]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -1044,6 +1235,23 @@ Bất biến: sau mỗi lần, đoạn từ `before.next` tới `first` là ph�
 
 Mỗi nút của danh sách liên kết có thêm con trỏ `random` trỏ tới một nút bất kỳ trong danh sách hoặc `null`. Hãy tạo **bản sao sâu**: các nút mới có cùng giá trị, `next` và `random` của bản sao trỏ vào các nút **của bản sao**, không bao giờ trỏ ngược về danh sách gốc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `copyRandomList(head: RandomListNode) → RandomListNode`
+
+```text
+head = [[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]
+→ [[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]
+
+head = [[1, 1], [2, 1]]
+→ [[1, 1], [2, 1]]
+
+head = [[3, null], [3, 0], [3, null]]
+→ [[3, null], [3, 0], [3, null]]
+```
+
+- Mỗi nút được viết là `[val, chỉ số nút mà random trỏ tới]`.
+
 ### Cách nghĩ
 
 - **Khó khăn thật sự** nằm ở `random`: khi sao nút `X`, nút mà `X.random` trỏ tới có thể ở phía sau và **chưa được sao**. Ta không biết trỏ bản sao vào đâu.
@@ -1126,6 +1334,23 @@ Thứ tự lượt 2 và 3 không đảo được: nếu tách trước, mối l
 
 Cho đầu một danh sách liên kết, hãy cho biết nếu cứ đi theo `next` thì có lúc nào quay lại một nút đã đi qua không, tức là danh sách có **chu trình** hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `hasCycle(head: ListNode) → bool`
+
+```text
+head = [3, 2, 0, -4], pos = 1
+→ true
+
+head = [1, 2], pos = 0
+→ true
+
+head = [1], pos = -1
+→ false
+```
+
+- `pos` là chỉ số của nút mà nút cuối nối tới (`-1` là không có vòng). Nó chỉ dùng để mô tả danh sách, hàm không nhận được giá trị này.
+
 ### Cách nghĩ
 
 - **Ngây thơ 1:** đi mãi và đếm bước, quá một ngưỡng thì kết luận có vòng. Dựa vào giới hạn đề, mong manh và không phải thuật toán thật sự.
@@ -1205,6 +1430,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Nếu danh sách liên kết có chu trình, hãy trả về **nút đầu tiên của chu trình** (nút đầu tiên bị gặp lại khi đi từ đầu danh sách); nếu không có chu trình thì trả về `null`. Không được sửa danh sách.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `detectCycle(head: ListNode) → ListNode`
+
+```text
+head = [3, 2, 0, -4], pos = 1
+→ 1
+
+head = [1, 2], pos = 0
+→ 0
+
+head = [1], pos = -1
+→ -1
+```
+
+- `pos` là chỉ số của nút mà nút cuối nối tới (`-1` là không có vòng). Nó chỉ dùng để mô tả danh sách, hàm không nhận được giá trị này.
+- Kết quả được ghi bằng chỉ số của nút trả về (`-1` nếu hàm trả về `null`).
 
 ### Cách nghĩ
 
@@ -1286,6 +1529,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một danh sách liên kết đơn `L0 → L1 → … → Ln`. Hãy sắp xếp lại **tại chỗ** (chỉ đổi con trỏ, không đổi giá trị) để các nút xen kẽ từ đầu và từ cuối: `L0 → Ln → L1 → Ln-1 → L2 → …`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reorderList(head: ListNode)`
+
+```text
+head = [1, 2, 3, 4]
+→ head = [1, 4, 2, 3]
+
+head = [1, 2, 3, 4, 5]
+→ head = [1, 5, 2, 4, 3]
+
+head = [1]
+→ head = [1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
 ### Cách nghĩ
 
@@ -1378,6 +1639,23 @@ Nét đậm là con trỏ mới; vòng lặp dừng khi nửa sau hết nút. N�
 
 Sắp xếp một danh sách liên kết đơn theo thứ tự tăng dần bằng **sắp xếp chèn** (insertion sort), trả về đầu danh sách mới.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `insertionSortList(head: ListNode) → ListNode`
+
+```text
+head = [4, 2, 1, 3]
+→ [1, 2, 3, 4]
+
+head = [-1, 5, 3, 4, 0]
+→ [-1, 0, 3, 4, 5]
+
+head = [1]
+→ [1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Nhắc lại sắp xếp chèn trên mảng:** giữ một tiền tố đã sắp xếp; lấy phần tử kế tiếp, dịch các phần tử lớn hơn sang phải để chừa chỗ, rồi đặt nó vào. Chi phí lớn nằm ở việc **dịch chuyển**.
@@ -1465,6 +1743,23 @@ flowchart TD
 
 Sắp xếp một danh sách liên kết tăng dần và trả về đầu danh sách, lý tưởng là trong thời gian O(n log n) và bộ nhớ thêm O(1).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortList(head: ListNode) → ListNode`
+
+```text
+head = [4, 2, 1, 3]
+→ [1, 2, 3, 4]
+
+head = [-1, 5, 3, 4, 0]
+→ [-1, 0, 3, 4, 5]
+
+head = []
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép giá trị ra mảng, sắp xếp, ghi lại vào các nút. O(n log n) nhưng O(n) bộ nhớ, và né mất bản chất của bài.
@@ -1549,6 +1844,35 @@ flowchart TD
 
 Hai danh sách liên kết đơn có thể "nhập làm một" tại một nút nào đó và dùng chung toàn bộ phần đuôi phía sau. Tìm nút chung đầu tiên đó (chung theo **danh tính**, tức cùng một đối tượng, không phải chỉ cùng giá trị), hoặc trả về null nếu hai danh sách không gặp nhau. Không được làm thay đổi cấu trúc danh sách.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getIntersectionNode(headA: ListNode, headB: ListNode) → ListNode`
+
+```text
+intersectVal = 8
+listA = [4, 1, 8, 4, 5]
+listB = [5, 6, 1, 8, 4, 5]
+skipA = 2
+skipB = 3
+→ 8
+
+intersectVal = 2
+listA = [1, 9, 1, 2, 4]
+listB = [3, 2, 4]
+skipA = 3
+skipB = 1
+→ 2
+
+intersectVal = 0
+listA = [2, 6, 4]
+listB = [1, 5]
+skipA = 3
+skipB = 2
+→ null
+```
+
+- `skipA`, `skipB` là số nút trước chỗ giao nhau (`intersectVal = 0`: không giao). Chúng chỉ mô tả dữ liệu; hàm chỉ nhận hai nút đầu `headA`, `headB`.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi nút của A, duyệt cả B để xem có nút nào trùng: O(m·n).
@@ -1632,6 +1956,23 @@ Vòng lặp chỉ có một điều kiện `while p is not q`, nên trường h�
 
 Cho một danh sách liên kết và một giá trị, xóa mọi nút mang giá trị đó rồi trả về đầu của danh sách còn lại (có thể là danh sách rỗng).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `removeElements(head: ListNode, val: int) → ListNode`
+
+```text
+head = [1, 2, 6, 3, 4, 5, 6], val = 6
+→ [1, 2, 3, 4, 5]
+
+head = [], val = 1
+→ []
+
+head = [7, 7, 7, 7], val = 7
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - Trong danh sách liên kết đơn, muốn bỏ một nút thì phải sửa `next` của **nút đứng trước** nó. Vì vậy con trỏ duyệt nên đứng ở nút trước, và nhìn sang nút kế tiếp để quyết định.
@@ -1714,6 +2055,23 @@ Diễn biến: `dummy` bỏ `6` đầu tiên, rồi tiến tới `1`; tại `1` 
 
 Đảo ngược thứ tự một danh sách liên kết đơn ngay trên chính các nút của nó, rồi trả về đầu mới.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reverseList(head: ListNode) → ListNode`
+
+```text
+head = [1, 2, 3, 4, 5]
+→ [5, 4, 3, 2, 1]
+
+head = [1, 2]
+→ [2, 1]
+
+head = []
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép các giá trị ra mảng, rồi tạo danh sách mới (hoặc ghi đè giá trị) theo thứ tự ngược. Đúng, nhưng tốn O(n) bộ nhớ và không thật sự "đảo các liên kết".
@@ -1794,6 +2152,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho đầu một danh sách liên kết đơn, kiểm tra dãy giá trị của nó đọc xuôi và đọc ngược có giống nhau không (danh sách đối xứng).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isPalindrome(head: ListNode) → bool`
+
+```text
+head = [1, 2, 2, 1]
+→ true
+
+head = [1, 2]
+→ false
+
+head = [7]
+→ true
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -1887,6 +2262,24 @@ Với độ dài lẻ, nút giữa chỉ thuộc nửa đã đảo, nên nửa �
 
 Ta chỉ được cho tham chiếu tới **một nút** của danh sách liên kết đơn, không có nút đầu. Nút này chắc chắn không phải nút cuối, và các giá trị trong danh sách khác nhau. Hãy sửa danh sách sao cho giá trị của nút đó biến mất, các giá trị còn lại giữ nguyên thứ tự.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deleteNode(node: ListNode)`
+
+```text
+head = [4, 5, 1, 9], node = 5
+→ head = [4, 1, 9]
+
+head = [4, 5, 1, 9], node = 1
+→ head = [4, 5, 9]
+
+head = [1, 2], node = 1
+→ head = [2]
+```
+
+- Hàm chỉ nhận nút cần xóa `node`, không nhận `head`; kết quả là danh sách sau khi gọi hàm.
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
 ### Cách nghĩ
 
 - **Cách xóa quen thuộc:** tìm nút đứng trước rồi cho nó trỏ vượt qua nút cần xóa. Nhưng ở đây ta **không có** nút đầu, và liên kết chỉ đi một chiều, nên không thể quay lại nút đứng trước.
@@ -1957,6 +2350,23 @@ Nút đối tượng chứa `1` ban đầu bị tách khỏi danh sách; nút `n
 ### Bài toán hỏi gì
 
 Sắp xếp lại một danh sách liên kết đơn sao cho các nút ở vị trí lẻ (thứ 1, 3, 5...) đứng trước, sau đó mới đến các nút ở vị trí chẵn; trong mỗi nhóm giữ nguyên thứ tự cũ. Phải làm ngay trên danh sách với O(1) bộ nhớ phụ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `oddEvenList(head: ListNode) → ListNode`
+
+```text
+head = [1, 2, 3, 4, 5]
+→ [1, 3, 5, 2, 4]
+
+head = [2, 1, 3, 5, 6, 4, 7]
+→ [2, 3, 6, 7, 1, 5, 4]
+
+head = []
+→ []
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -2044,6 +2454,23 @@ Mỗi nút của một danh sách liên kết đôi có thể trỏ (qua `child`
 
 LeetCode gọi lớp nút là `Node`; trong repo này nó tên là `MultilevelNode` (`val`, `prev`, `next`, `child`).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `flatten(head: MultilevelNode) → MultilevelNode`
+
+```text
+head = [1, 2, 3, 4, 5, 6, null, null, null, 7, 8, 9, 10, null, null, 11, 12]
+→ [1, 2, 3, 7, 8, 11, 12, 9, 10, 4, 5, 6]
+
+head = [1, 2, null, 3]
+→ [1, 3, 2]
+
+head = []
+→ []
+```
+
+- Danh sách được viết theo từng tầng; các `null` cho biết danh sách con bắt đầu dưới nút nào.
+
 ### Cách nghĩ
 
 - **Nhận dạng thứ tự:** kết quả là "nút, rồi toàn bộ những gì nằm dưới `child` của nó, rồi mới tới `next`". Xoay cấu trúc 90 độ, `child` giống con trái và `next` giống con phải: đó là **duyệt tiền thứ tự** (pre-order) của một cây nhị phân, giống hệt [114. Flatten Binary Tree to Linked List](13-cay-nhi-phan.md#p0114).
@@ -2129,6 +2556,23 @@ Lưu ý thứ tự gán: phải đọc `node.next` (next cũ) **trước** khi g
 
 Hai số nguyên không âm được lưu dưới dạng danh sách liên kết, mỗi nút một chữ số, **chữ số hàng cao nhất đứng đầu**. Trả về tổng của chúng dưới dạng danh sách cùng định dạng, không đảo ngược danh sách đầu vào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `addTwoNumbers(l1: ListNode, l2: ListNode) → ListNode`
+
+```text
+l1 = [7, 2, 4, 3], l2 = [5, 6, 4]
+→ [7, 8, 0, 7]
+
+l1 = [2, 4, 3], l2 = [5, 6, 4]
+→ [8, 0, 7]
+
+l1 = [0], l2 = [0]
+→ [0]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Khác biệt với [2. Add Two Numbers](#p0002):** ở bài đó chữ số hàng đơn vị đứng đầu, nên cộng ngay khi duyệt. Ở đây phép cộng phải bắt đầu từ **cuối** danh sách, mà danh sách liên kết đơn chỉ đi được về phía trước.
@@ -2210,6 +2654,31 @@ flowchart TD
 
 Tự viết một lớp danh sách liên kết hỗ trợ thao tác theo chỉ số: đọc giá trị tại vị trí `index`, chèn vào đầu, chèn vào cuối, chèn trước vị trí `index`, và xóa phần tử tại `index`. Chỉ số không hợp lệ thì đọc trả về `-1`, còn chèn/xóa thì không làm gì.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyLinkedList()
+get(index: int) → int
+addAtHead(val: int)
+addAtTail(val: int)
+addAtIndex(index: int, val: int)
+deleteAtIndex(index: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyLinkedList()
+addAtHead(1)
+addAtTail(3)
+addAtIndex(1, 2)
+get(1) → 2
+deleteAtIndex(1)
+get(1) → 3
+```
+
 ### Cách nghĩ
 
 - Bài không có "thuật toán" khó; cái khó là **viết đúng** với ít trường hợp đặc biệt nhất. Cách viết ngây thơ thường có một rừng `if`: danh sách rỗng, chèn vào đầu (phải đổi `head`), xóa phần tử đầu, xóa phần tử cuối...
@@ -2290,6 +2759,23 @@ Xóa tại chỉ số 1 thì ngược lại: `prev.next = prev.next.next`, nút 
 ### Bài toán hỏi gì
 
 Chia một danh sách liên kết thành `k` đoạn liên tiếp sao cho kích thước các đoạn chênh nhau không quá 1 và các đoạn lớn đứng trước. Nếu danh sách ngắn hơn `k` thì các đoạn cuối là rỗng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `splitListToParts(head: ListNode, k: int) → ListNode[]`
+
+```text
+head = [1, 2, 3], k = 5
+→ [[1], [2], [3], [], []]
+
+head = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], k = 3
+→ [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]]
+
+head = [], k = 3
+→ [[], [], []]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -2381,6 +2867,23 @@ flowchart TD
 
 Một danh sách liên kết chứa các giá trị khác nhau, và ta được cho một tập con các giá trị đó. Đếm số nhóm lớn nhất gồm các giá trị trong tập con nằm **liền nhau** trong danh sách.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numComponents(head: ListNode, nums: int[]) → int`
+
+```text
+head = [0, 1, 2, 3], nums = [0, 1, 3]
+→ 2
+
+head = [0, 1, 2, 3, 4], nums = [0, 3, 1, 4]
+→ 2
+
+head = [0], nums = [0]
+→ 1
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dựng đồ thị nối hai giá trị kề nhau trong danh sách nếu cả hai thuộc tập con, rồi đếm thành phần liên thông bằng DFS hoặc Union-Find. Đúng, nhưng quá nặng cho một cấu trúc chỉ có một chiều.
@@ -2459,6 +2962,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một danh sách liên kết số nguyên, lặp lại việc cắt bỏ các đoạn nút liên tiếp có tổng bằng 0 cho tới khi không còn đoạn nào như vậy, rồi trả về đầu danh sách còn lại (có thể rỗng). Thứ tự cắt khác nhau có thể cho kết quả khác nhau; kết quả nào hợp lệ cũng được chấp nhận.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `removeZeroSumSublists(head: ListNode) → ListNode`
+
+```text
+head = [1, 2, -3, 3, 1]
+→ [3, 1]
+
+head = [1, 2, 3, -3, 4]
+→ [1, 2, 4]
+
+head = [1, 2, 3, -3, -2]
+→ [1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -2542,6 +3063,23 @@ flowchart TD
 
 Một danh sách liên kết đơn chứa các bit 0/1 của một số nhị phân, bit cao nhất ở đầu danh sách. Trả về giá trị thập phân của số đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getDecimalValue(head: ListNode) → int`
+
+```text
+head = [1, 0, 1]
+→ 5
+
+head = [0]
+→ 0
+
+head = [1]
+→ 1
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Cách nghĩ đầu tiên:** bit thứ `i` tính từ cuối có trọng số `2^i`. Muốn biết trọng số của bit đầu tiên thì phải biết **độ dài** danh sách, nên ta đi một lượt để đếm, rồi đi lượt nữa để cộng `bit · 2^(len - 1 - i)`. Hoặc chép ra mảng rồi đi ngược. Đúng, nhưng vòng vèo.
@@ -2619,6 +3157,29 @@ Hai biểu thức bằng nhau vì khai triển Horner chính là nhóm lại t�
 ### Bài toán hỏi gì
 
 Cho hai danh sách liên kết. Hãy cắt bỏ đoạn nút từ vị trí `a` đến vị trí `b` (đánh số từ 0) của danh sách thứ nhất, rồi lắp nguyên danh sách thứ hai vào chỗ trống đó. Trả về đầu của danh sách thứ nhất sau khi ghép.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mergeInBetween(list1: ListNode, a: int, b: int, list2: ListNode) → ListNode`
+
+```text
+list1 = [10, 1, 13, 6, 9, 5]
+a = 3
+b = 4
+list2 = [1000000, 1000001, 1000002]
+→ [10, 1, 13, 1000000, 1000001, 1000002, 5]
+
+list1 = [0, 1, 2, 3, 4, 5, 6]
+a = 2
+b = 5
+list2 = [1000000, 1000001, 1000002, 1000003, 1000004]
+→ [0, 1, 1000000, 1000001, 1000002, 1000003, 1000004, 6]
+
+list1 = [1, 2, 3], a = 1, b = 1, list2 = [7]
+→ [1, 7, 3]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -2701,6 +3262,23 @@ flowchart TD
 
 Cho đầu một danh sách liên kết đơn và số `k`. Hoán đổi giá trị của nút thứ `k` tính từ đầu và nút thứ `k` tính từ cuối, rồi trả về đầu danh sách.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `swapNodes(head: ListNode, k: int) → ListNode`
+
+```text
+head = [1, 2, 3, 4, 5], k = 2
+→ [1, 4, 3, 2, 5]
+
+head = [7, 9, 6, 6, 7, 8, 3, 0, 9, 5], k = 5
+→ [7, 9, 6, 6, 8, 7, 3, 0, 9, 5]
+
+head = [1], k = 1
+→ [1]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đi một lượt để đếm độ dài `L`, rồi đi lượt nữa tới nút thứ `k` và nút thứ `L - k + 1`. Vẫn O(n), nhưng cần hai lượt và phải biết độ dài.
@@ -2778,6 +3356,23 @@ Nếu danh sách có độ dài lẻ và `k` trỏ đúng giữa, `front` và `b
 ### Bài toán hỏi gì
 
 Trong một danh sách liên kết, một nút (có cả nút trước và nút sau) là **điểm tới hạn** nếu nó là đỉnh cục bộ (lớn hơn hẳn hai bên) hoặc đáy cục bộ (nhỏ hơn hẳn hai bên). Trả về khoảng cách nhỏ nhất và lớn nhất giữa hai điểm tới hạn khác nhau, hoặc `[-1, -1]` nếu có ít hơn hai điểm.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `nodesBetweenCriticalPoints(head: ListNode) → int[]`
+
+```text
+head = [3, 1]
+→ [-1, -1]
+
+head = [5, 3, 1, 2, 5, 1, 2]
+→ [1, 3]
+
+head = [1, 3, 2, 2, 3, 2, 2, 2, 7]
+→ [3, 3]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -2864,6 +3459,23 @@ Cuối cùng, nếu `first == last` (không có điểm nào hoặc chỉ có m�
 ### Bài toán hỏi gì
 
 Cắt một danh sách liên kết thành các nhóm liên tiếp có kích thước 1, 2, 3, ... (nhóm cuối có thể thiếu). Đảo ngược thứ tự nút trong mọi nhóm có **số nút thực tế** là số chẵn, rồi trả về danh sách.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reverseEvenLengthGroups(head: ListNode) → ListNode`
+
+```text
+head = [5, 2, 6, 3, 9, 1, 7, 3, 8, 4]
+→ [5, 6, 2, 3, 9, 1, 4, 8, 3, 7]
+
+head = [1, 1, 0, 6]
+→ [1, 0, 1, 6]
+
+head = [1, 1, 0, 6, 5]
+→ [1, 0, 1, 5, 6]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -2952,6 +3564,23 @@ Ví dụ nhóm cuối bị thiếu: `[1, 1, 0, 6, 5]` có nhóm 3 danh nghĩa nh
 
 Xoá nút ở giữa của một danh sách liên kết đơn có `n` nút, tức nút ở vị trí `⌊n / 2⌋` (đánh số từ 0), rồi trả về đầu danh sách. Với `n` chẵn, đó là nút thứ hai trong hai nút ở giữa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deleteMiddle(head: ListNode) → ListNode`
+
+```text
+head = [1, 3, 4, 7, 1, 2, 6]
+→ [1, 3, 4, 1, 2, 6]
+
+head = [1, 2, 3, 4]
+→ [1, 2, 4]
+
+head = [2, 1]
+→ [2]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đi một lượt để đếm `n`, đi lượt thứ hai tới nút đứng trước vị trí `⌊n / 2⌋` rồi bỏ qua nút giữa. Đúng, O(n), nhưng cần hai lượt.
@@ -3031,6 +3660,23 @@ flowchart TD
 
 Cho một danh sách liên kết có số nút chẵn. Ghép nút thứ `i` tính từ đầu với nút thứ `i` tính từ cuối thành một cặp "song sinh"; hãy tìm tổng lớn nhất của một cặp như vậy.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pairSum(head: ListNode) → int`
+
+```text
+head = [5, 4, 2, 1]
+→ 6
+
+head = [4, 2, 2, 3]
+→ 7
+
+head = [1, 100000]
+→ 100001
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép các giá trị vào mảng, rồi dùng hai chỉ số `i` và `n - 1 - i`. Đơn giản, O(n) thời gian nhưng tốn O(n) bộ nhớ. Một biến thể là đẩy nửa đầu vào ngăn xếp rồi rút ra khi đi nửa sau, cũng O(n) bộ nhớ.
@@ -3109,6 +3755,23 @@ Lưu ý: sau pha 2, nút cuối của nửa đầu (`4`) vẫn trỏ vào `2`, n
 ### Bài toán hỏi gì
 
 Một danh sách liên kết bắt đầu và kết thúc bằng số 0, giữa đó các số 0 chia danh sách thành từng đoạn (không có hai số 0 liền nhau). Hãy thay mỗi đoạn bằng **một nút duy nhất mang tổng của đoạn**, bỏ hết các số 0.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `mergeNodes(head: ListNode) → ListNode`
+
+```text
+head = [0, 3, 1, 0, 4, 5, 2, 0]
+→ [4, 11]
+
+head = [0, 1, 0, 3, 0, 2, 2, 0]
+→ [1, 3, 4]
+
+head = [0, 7, 0]
+→ [7]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -3190,6 +3853,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một danh sách liên kết đơn. Xóa mọi nút mà phía sau nó (ở bất kỳ đâu về bên phải) có một nút mang giá trị **lớn hơn hẳn**, rồi trả về đầu danh sách còn lại.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `removeNodes(head: ListNode) → ListNode`
+
+```text
+head = [5, 2, 13, 3, 8]
+→ [13, 8]
+
+head = [1, 1, 1, 1]
+→ [1, 1, 1, 1]
+
+head = [7]
+→ [7]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -3280,6 +3960,23 @@ Chú ý dùng `≥` chứ không phải `>`: các giá trị **bằng nhau** đ�
 
 Cho một danh sách liên kết đơn. Giữa mỗi cặp nút kề nhau, chèn thêm một nút mới mang giá trị là ước chung lớn nhất (ƯCLN) của hai nút đó, rồi trả về đầu danh sách.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `insertGreatestCommonDivisors(head: ListNode) → ListNode`
+
+```text
+head = [18, 6, 10, 3]
+→ [18, 6, 6, 2, 10, 1, 3]
+
+head = [7]
+→ [7]
+
+head = [4, 4]
+→ [4, 4, 4]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** chép giá trị ra mảng, xây mảng mới có xen ƯCLN, rồi dựng lại danh sách. Đúng nhưng tốn O(n) bộ nhớ phụ và bỏ qua thế mạnh của danh sách liên kết: chèn giữa chỉ tốn O(1).
@@ -3354,6 +4051,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một số không âm được lưu trong danh sách liên kết đơn, chữ số hàng cao nhất đứng đầu, không có số 0 thừa ở đầu. Trả về danh sách biểu diễn số gấp đôi.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `doubleIt(head: ListNode) → ListNode`
+
+```text
+head = [1, 8, 9]
+→ [3, 7, 8]
+
+head = [9, 9, 9]
+→ [1, 9, 9, 8]
+
+head = [0]
+→ [0]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -3435,6 +4149,23 @@ Lưu ý thứ tự: khi sửa nút hiện tại ta đọc giá trị **gốc** c
 ### Bài toán hỏi gì
 
 Cho một mảng số và một danh sách liên kết. Xóa khỏi danh sách mọi nút có giá trị xuất hiện trong mảng, trả về đầu của danh sách còn lại.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `modifiedList(nums: int[], head: ListNode) → ListNode`
+
+```text
+nums = [1, 2, 3], head = [1, 2, 3, 4, 5]
+→ [4, 5]
+
+nums = [1], head = [1, 2, 1, 2, 1, 2]
+→ [2, 2, 2]
+
+nums = [5], head = [1, 2, 3, 4]
+→ [1, 2, 3, 4]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -3522,6 +4253,21 @@ Ba lần xóa liên tiếp đều xảy ra khi `prev` vẫn là `dummy`. Nếu s
 
 Lặp lại thao tác: tìm cặp phần tử kề nhau có tổng nhỏ nhất (nếu hòa thì lấy cặp bên trái nhất) và thay cả cặp bằng một phần tử là tổng của chúng. Hỏi cần bao nhiêu thao tác để mảng trở thành không giảm. Mảng có tối đa 50 phần tử.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumPairRemoval(nums: int[]) → int`
+
+```text
+nums = [5, 2, 3, 1]
+→ 2
+
+nums = [1, 2, 2]
+→ 0
+
+nums = [7]
+→ 0
+```
+
 ### Cách nghĩ
 
 - Đọc kỹ đề: **không có lựa chọn nào cả**. Mỗi bước, cặp bị gộp được xác định duy nhất bởi luật "tổng nhỏ nhất, bên trái nhất". Vì thế không cần tham lam hay quy hoạch động: chỉ cần **mô phỏng** đúng luật và đếm.
@@ -3601,6 +4347,21 @@ Chú ý: luật chọn cặp **không** nhắm vào chỗ đang sai thứ tự. 
 ### Bài toán hỏi gì
 
 Cùng luật với phiên bản I: liên tục gộp cặp kề nhau có tổng nhỏ nhất (bên trái nhất khi hòa) thành tổng của chúng, đếm số lần gộp cho tới khi mảng không giảm. Nhưng giờ mảng có tới 10^5 phần tử, giá trị tới 10^9 về trị tuyệt đối.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumPairRemoval(nums: int[]) → int`
+
+```text
+nums = [5, 2, 3, 1]
+→ 2
+
+nums = [1, 2, 2]
+→ 0
+
+nums = [7]
+→ 0
+```
 
 ### Cách nghĩ
 

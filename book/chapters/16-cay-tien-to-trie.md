@@ -75,6 +75,29 @@ flowchart TD
 
 Cài đặt cây tiền tố (trie) cho các từ chữ thường với ba thao tác: thêm một từ, kiểm tra một từ có được thêm đúng nguyên văn hay chưa, và kiểm tra có từ nào đã thêm bắt đầu bằng một tiền tố cho trước hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Trie()
+insert(word: string)
+search(word: string) → bool
+startsWith(prefix: string) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Trie()
+insert("apple")
+search("apple") → true
+search("app") → false
+startsWith("app") → true
+insert("app")
+search("app") → true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu các từ trong một tập hợp băm. `search` là O(L), nhưng `startsWith` phải duyệt mọi từ và so tiền tố, mất O(n·L).
@@ -165,6 +188,29 @@ flowchart LR
 
 Thiết kế một cấu trúc lưu các từ chữ thường, có thao tác thêm từ và thao tác tìm theo **mẫu**: mẫu khớp một từ đã lưu nếu cùng độ dài và từng vị trí trùng chữ, trong đó dấu `.` khớp với bất kỳ chữ cái nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+WordDictionary()
+addWord(word: string)
+search(word: string) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+WordDictionary()
+addWord("bad")
+addWord("dad")
+addWord("mad")
+search("pad") → false
+search("bad") → true
+search(".ad") → true
+search("b..") → true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu các từ trong danh sách (hoặc nhóm theo độ dài), mỗi lần tìm thì so mẫu với từng từ: O(n·L) mỗi truy vấn, chậm khi có nhiều từ.
@@ -248,6 +294,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một lưới chữ cái và một danh sách từ. Trả về mọi từ có thể đánh vần bằng một đường đi qua các ô kề nhau theo bốn hướng, không dùng lại ô nào trong cùng một từ. Thứ tự kết quả không quan trọng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findWords(board: string[][], words: string[]) → string[]`
+
+```text
+board = [["o", "a", "a", "n"],
+         ["e", "t", "a", "e"],
+         ["i", "h", "k", "r"],
+         ["i", "f", "l", "v"]]
+words = ["oath", "pea", "eat", "rain"]
+→ ["eat", "oath"]
+
+board = [["a", "b"], ["c", "d"]], words = ["abcb"]
+→ []
+
+board = [["a"]], words = ["a"]
+→ ["a"]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -344,6 +411,21 @@ flowchart TD
 
 Liệt kê các số từ 1 đến `n` theo **thứ tự từ điển** của chuỗi chữ số (ví dụ `10` đứng trước `2`). Yêu cầu O(n) thời gian và O(1) bộ nhớ phụ ngoài kết quả.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lexicalOrder(n: int) → int[]`
+
+```text
+n = 13
+→ [1, 10, 11, 12, 13, 2, 3, 4, 5, 6, 7, 8, 9]
+
+n = 2
+→ [1, 2]
+
+n = 1
+→ [1]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đổi mọi số thành chuỗi rồi sắp xếp. O(n log n) và tốn bộ nhớ cho các chuỗi, không đạt yêu cầu.
@@ -433,6 +515,21 @@ Ví dụ tại `cur = 13` với `n = 13`: `130 > 13`, và `14 > 13` nên leo lê
 
 Cho một mảng số nguyên không âm, chọn hai phần tử (có thể trùng nhau) sao cho phép XOR của chúng lớn nhất, và trả về giá trị XOR đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findMaximumXOR(nums: int[]) → int`
+
+```text
+nums = [3, 10, 5, 25, 2, 8]
+→ 28
+
+nums = [14, 70, 53, 83, 49, 91, 36, 80, 92, 51, 66, 70]
+→ 127
+
+nums = [0]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi cặp, O(n²). Với n lên tới 2·10⁵ thì quá chậm.
@@ -514,6 +611,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Viết các số từ 1 đến `n` dưới dạng chuỗi, sắp theo thứ tự từ điển, rồi trả về số đứng ở vị trí thứ `k`. `n` có thể lên tới 10⁹ nên không thể liệt kê ra.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findKthNumber(n: int, k: int) → int`
+
+```text
+n = 13, k = 2
+→ 10
+
+n = 1, k = 1
+→ 1
+
+n = 13, k = 6
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -610,6 +722,23 @@ flowchart TD
 
 Cho một danh sách từ khác nhau, trả về (theo thứ tự bất kỳ) mọi từ có thể viết thành **hai từ khác trở lên** trong danh sách ghép liền nhau; một từ được phép dùng nhiều lần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findAllConcatenatedWordsInADict(words: string[]) → string[]`
+
+```text
+words = ["cat", "cats", "catsdogcats", "dog", "dogcatsdog", "hippopotamuses", "rat", "ratcatdogcat"]
+→ ["catsdogcats", "dogcatsdog", "ratcatdogcat"]
+
+words = ["cat", "dog", "catdog"]
+→ ["catdog"]
+
+words = ["a"]
+→ []
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Với một từ**, câu hỏi "có cắt được thành các từ trong từ điển không?" chính là bài [139. Word Break](10-quy-hoach-dong.md#p0139) (Word Break): DP trên tiền tố, `ok[i]` đúng nếu `i` ký tự đầu cắt được.
@@ -697,6 +826,23 @@ Mỗi mũi tên là một bước "từ điểm cắt `j` hợp lệ, đoạn `w
 
 Cho một danh sách "từ gốc" và một câu gồm các từ viết thường cách nhau bởi một dấu cách. Thay mỗi từ trong câu có tiền tố là một từ gốc bằng từ gốc **ngắn nhất** như vậy, rồi trả về câu mới.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `replaceWords(dictionary: string[], sentence: string) → string`
+
+```text
+dictionary = ["cat", "bat", "rat"]
+sentence = "the cattle was rattled by the battery"
+→ "the cat was rat by the bat"
+
+dictionary = ["a", "b", "c"]
+sentence = "aadsfasf absbs bbab cadsfafs"
+→ "a a b c"
+
+dictionary = ["a", "aa", "aaa"], sentence = "aaaa aaa aa a"
+→ "a a a a"
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi từ, so với từng từ gốc xem có phải tiền tố không: O(số từ · số gốc · độ dài), chậm khi cả hai danh sách đều lớn.
@@ -774,6 +920,27 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Nạp một danh sách từ khác nhau vào "từ điển", sau đó trả lời các truy vấn: từ được hỏi có thể biến thành một từ trong từ điển bằng cách đổi **đúng một** chữ cái (sang chữ khác) hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MagicDictionary()
+buildDict(dictionary: string[])
+search(searchWord: string) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MagicDictionary()
+buildDict(["hello", "leetcode"])
+search("hello") → false
+search("hhllo") → true
+search("hell") → false
+search("leetcoded") → false
+```
 
 ### Cách nghĩ
 
@@ -865,6 +1032,26 @@ flowchart TD
 
 Duy trì một bảng ánh xạ từ khóa chuỗi sang giá trị nguyên (chèn lại khóa cũ thì giá trị mới thay giá trị cũ), và trả lời truy vấn: tổng giá trị của mọi khóa bắt đầu bằng một tiền tố cho trước.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MapSum()
+insert(key: string, val: int)
+sum(prefix: string) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MapSum()
+insert("apple", 3)
+sum("ap") → 3
+insert("app", 2)
+sum("ap") → 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu một bảng băm, khi hỏi tổng thì duyệt mọi khóa và cộng những khóa có tiền tố phù hợp. Mỗi truy vấn tốn O(n · L).
@@ -946,6 +1133,21 @@ Nếu lỡ cộng 10 thay vì 7, `sum("ap")` sẽ ra 15, tính giá trị cũ c�
 
 Cho một danh sách từ. Tìm từ dài nhất có thể "xây" dần từng chữ cái, nghĩa là mọi tiền tố của nó (bỏ dần chữ cuối) cũng đều có trong danh sách. Nếu nhiều từ cùng dài, chọn từ nhỏ nhất theo thứ tự từ điển; không có từ nào thì trả về chuỗi rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestWord(words: string[]) → string`
+
+```text
+words = ["w", "wo", "wor", "worl", "world"]
+→ "world"
+
+words = ["a", "banana", "app", "appl", "ap", "apply", "apple"]
+→ "apple"
+
+words = ["b", "ba", "a", "ab"]
+→ "ab"
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi từ, kiểm tra từng tiền tố có trong một tập hợp không. Với tổng độ dài S, mỗi từ dài L tốn O(L²) để cắt chuỗi, vẫn chấp nhận được nhưng lặp lại nhiều việc.
@@ -1021,6 +1223,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Thiết kế lớp `WordFilter` nhận một danh sách từ. Truy vấn `f(pref, suff)` trả về **chỉ số lớn nhất** của một từ vừa bắt đầu bằng `pref` vừa kết thúc bằng `suff`, hoặc -1 nếu không có từ nào như vậy.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+WordFilter(words: string[])
+f(pref: string, suff: string) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+WordFilter(["apple", "apply", "ape", "apex"])
+f("ap", "e") → 2
+f("app", "y") → 1
+f("a", "x") → 3
+f("b", "e") → -1
+f("apple", "apple") → 0
+f("a", "p") → -1
+```
 
 ### Cách nghĩ
 
@@ -1106,6 +1329,21 @@ flowchart TD
 
 Cần ghép mọi từ vào một chuỗi tham chiếu sao cho mỗi từ đọc được bằng cách bắt đầu ở một chỉ số nào đó và dừng ngay trước ký tự `#` kế tiếp. Tìm độ dài ngắn nhất của chuỗi đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumLengthEncoding(words: string[]) → int`
+
+```text
+words = ["time", "me", "bell"]
+→ 10
+
+words = ["t"]
+→ 2
+
+words = ["time", "time", "time"]
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** nối từng từ với `#`: tổng `len + 1` của mọi từ. Câu hỏi là khi nào hai từ **dùng chung chỗ** được.
@@ -1190,6 +1428,33 @@ Tổng (độ sâu lá + 1) = 5 + 5 = 10.
 
 Thiết kế lớp `StreamChecker` nhận một danh sách từ. Sau đó các chữ cái tới lần lượt từng chữ một; sau mỗi chữ, cho biết có từ nào trong danh sách là **hậu tố** của toàn bộ chuỗi đã nhận hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+StreamChecker(words: string[])
+query(letter: string) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+StreamChecker(["cd", "f", "kl"])
+query("a") → false
+query("b") → false
+query("c") → false
+query("d") → true
+query("e") → false
+query("f") → true
+query("g") → false
+query("h") → false
+query("i") → false
+query("j") → false
+query("k") → false
+query("l") → true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sau mỗi chữ, với mỗi từ, so sánh từ đó với phần cuối của luồng. Chi phí mỗi truy vấn là tổng độ dài các từ, quá chậm khi có hàng nghìn từ và hàng chục nghìn truy vấn.
@@ -1273,6 +1538,22 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có một danh sách tên sản phẩm và một từ khóa được gõ dần từng chữ. Sau mỗi chữ cái, cần gợi ý tối đa ba sản phẩm bắt đầu bằng phần đã gõ, chọn ba tên nhỏ nhất theo thứ tự từ điển. Trả về một danh sách gợi ý cho mỗi chữ cái.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `suggestedProducts(products: string[], searchWord: string) → string[][]`
+
+```text
+products = ["mobile", "mouse", "moneypot", "monitor", "mousepad"]
+searchWord = "mouse"
+→ [["mobile", "moneypot", "monitor"], ["mobile", "moneypot", "monitor"], ["mouse", "mousepad"], ["mouse", "mousepad"], ["mouse", "mousepad"]]
+
+products = ["havana"], searchWord = "havana"
+→ [["havana"], ["havana"], ["havana"], ["havana"], ["havana"], ["havana"]]
+
+products = ["apple"], searchWord = "b"
+→ [[]]
+```
 
 ### Cách nghĩ
 
@@ -1361,6 +1642,21 @@ Lưu ý: khi một tiền tố không còn khớp từ nào, mọi tiền tố d
 
 Cho một mảng số nguyên không âm và nhiều truy vấn `[x, m]`. Với mỗi truy vấn, tìm giá trị lớn nhất của `x XOR v` trong số các phần tử `v` của mảng thỏa `v <= m`; nếu không có phần tử nào như vậy thì trả về `-1`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximizeXor(nums: int[], queries: int[][]) → int[]`
+
+```text
+nums = [0, 1, 2, 3, 4], queries = [[3, 1], [1, 3], [5, 6]]
+→ [3, 3, 7]
+
+nums = [5, 2, 4, 6, 6, 3], queries = [[12, 4], [8, 1], [6, 3]]
+→ [15, -1, 5]
+
+nums = [7], queries = [[0, 6], [0, 7]]
+→ [-1, 7]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, duyệt cả mảng: O(n·q), tới `10^10` phép tính.
@@ -1447,6 +1743,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đếm số cặp chỉ số `i < j` mà `nums[i] XOR nums[j]` nằm trong đoạn `[low, high]`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPairs(nums: int[], low: int, high: int) → int`
+
+```text
+nums = [1, 4, 2, 7], low = 2, high = 6
+→ 6
+
+nums = [9, 8, 4, 2, 1], low = 5, high = 14
+→ 8
+
+nums = [5], low = 1, high = 20000
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -1535,6 +1846,22 @@ Kiểm tra lại: `2 ^ 1 = 3 < 4` được đếm, `2 ^ 4 = 6` không. Đúng.
 
 Cho một cây có gốc, mỗi nút mang nhãn chính là chỉ số của nó. Mỗi truy vấn gồm một nút và một giá trị `val`; hãy tìm giá trị XOR lớn nhất giữa `val` và nhãn của một nút bất kỳ trên đường đi từ nút đó lên tới gốc (tính cả chính nút đó).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxGeneticDifference(parents: int[], queries: int[][]) → int[]`
+
+```text
+parents = [-1, 0, 1, 1], queries = [[0, 2], [3, 2], [2, 5]]
+→ [2, 3, 7]
+
+parents = [3, 7, -1, 2, 0, 7, 0, 2]
+queries = [[4, 6], [1, 15], [0, 5]]
+→ [6, 14, 7]
+
+parents = [-1], queries = [[0, 0], [0, 200000]]
+→ [0, 200000]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, leo từ nút lên gốc và thử XOR từng tổ tiên. Cây có thể là một chuỗi dài 10^5, nên mỗi truy vấn tốn O(n), tổng cộng O(n·q), quá chậm.
@@ -1620,6 +1947,23 @@ Nhãn và giá trị đều nhỏ hơn 2^18, nên trie chỉ có 18 tầng. Đ�
 ### Bài toán hỏi gì
 
 Một hệ thống thư mục được cho dưới dạng danh sách đường dẫn. Hai thư mục là trùng lặp nếu chúng chứa cùng một cấu trúc thư mục con **khác rỗng** (cùng tên, đệ quy xuống dưới), bất kể chúng nằm ở đâu hay tên của chính chúng là gì. Mọi thư mục có bản trùng đều bị xóa cùng toàn bộ phần bên dưới, chỉ trong **một lượt**; trả về các đường dẫn còn lại theo thứ tự tùy ý.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deleteDuplicateFolder(paths: string[][]) → string[][]`
+
+```text
+paths = [["a"], ["c"], ["d"], ["a", "b"], ["c", "b"], ["d", "a"]]
+→ [["d"], ["d", "a"]]
+
+paths = [["a"], ["c"], ["a", "b"], ["c", "b"], ["a", "b", "x"], ["a", "b", "x", "y"], ["w"], ["w", "y"]]
+→ [["a"], ["a", "b"], ["c"], ["c", "b"]]
+
+paths = [["a", "b"], ["c", "d"], ["c"], ["a"]]
+→ [["a"], ["a", "b"], ["c"], ["c", "d"]]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -1708,6 +2052,27 @@ flowchart LR
 
 Thiết kế lớp `Encrypter` nhận một danh sách ký tự, một danh sách mã hai chữ cái (mỗi ký tự một mã) và một từ điển. `encrypt` thay từng ký tự của một từ bằng mã của nó (trả về chuỗi rỗng nếu có ký tự không có mã). `decrypt` nhận một chuỗi đã mã hóa và đếm xem có bao nhiêu từ trong từ điển có thể sinh ra chuỗi đó.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+Encrypter(keys: string[], values: string[], dictionary: string[])
+encrypt(word1: string) → string
+decrypt(word2: string) → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+Encrypter(["a", "b"], ["xy", "zw"], ["ab", "ba", "abc", "aa"])
+encrypt("abz") → ""
+encrypt("ba") → "zwxy"
+decrypt("zwxy") → 1
+decrypt("xyzwxy") → 0
+decrypt("xyx") → 0
+```
+
 ### Cách nghĩ
 
 - **Mã hóa** là tra bảng trực tiếp, không có gì khó.
@@ -1790,6 +2155,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đếm số mảng con **khác nhau** (hai mảng con coi là giống nhau nếu nội dung giống hệt) mà trong đó có không quá `k` phần tử chia hết cho `p`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countDistinct(nums: int[], k: int, p: int) → int`
+
+```text
+nums = [2, 3, 3, 2, 2], k = 2, p = 2
+→ 11
+
+nums = [1, 2, 3, 4], k = 4, p = 1
+→ 10
+
+nums = [5], k = 1, p = 5
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -1885,6 +2265,21 @@ flowchart TD
 
 Với mỗi từ trong danh sách, xét mọi tiền tố khác rỗng của nó; điểm của một tiền tố là số từ trong danh sách bắt đầu bằng tiền tố đó. Trả về tổng điểm các tiền tố của từng từ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumPrefixScores(words: string[]) → int[]`
+
+```text
+words = ["abc", "ab", "bc", "b"]
+→ [5, 4, 3, 2]
+
+words = ["abcd"]
+→ [4]
+
+words = ["a", "a", "a"]
+→ [3, 3, 3]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi từ và mỗi tiền tố, quét cả danh sách để đếm. Với n từ, độ dài tới L, chi phí cỡ O(n² · L²): không thể chạy.
@@ -1969,6 +2364,21 @@ flowchart LR
 
 Giống [2932. Maximum Strong Pair XOR I](05-toan-va-bit.md#p2932): hai giá trị là **cặp mạnh** khi khoảng cách giữa chúng không vượt quá số nhỏ hơn, và ta cần XOR lớn nhất trong các cặp mạnh. Khác biệt: mảng có tới hàng chục nghìn phần tử, nên duyệt mọi cặp là quá chậm.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maximumStrongPairXor(nums: int[]) → int`
+
+```text
+nums = [1, 2, 3, 4, 5]
+→ 7
+
+nums = [10, 100]
+→ 0
+
+nums = [500, 520, 2500, 3000]
+→ 1020
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** O(n²) cặp, khoảng 10⁹ phép tính. Không được.
@@ -2052,6 +2462,21 @@ Mảng `[1, 2, 3, 4, 5]`: khi `y = 4`, cửa sổ là `{2, 3, 4}` (vì `1 < 4/2`
 
 Cho một danh sách từ, đếm số cặp chỉ số `i < j` mà `words[i]` vừa là **tiền tố** vừa là **hậu tố** của `words[j]`.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPrefixSuffixPairs(words: string[]) → int`
+
+```text
+words = ["a", "aba", "ababa", "aa"]
+→ 4
+
+words = ["pa", "papa", "ma", "mama"]
+→ 2
+
+words = ["abab", "ab"]
+→ 0
+```
+
 ### Cách nghĩ
 
 - Ràng buộc rất nhỏ (tối đa 50 từ, mỗi từ tối đa 10 ký tự), nên cách thẳng thắn nhất là thử mọi cặp và kiểm tra bằng hàm có sẵn `startsWith` / `endsWith`.
@@ -2127,6 +2552,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Giống [3042. Count Prefix and Suffix Pairs I](#p3042): đếm số cặp `i < j` mà `words[i]` vừa là tiền tố vừa là hậu tố của `words[j]`. Nhưng có tới 10^5 từ, tổng độ dài tới 5·10^5, nên không thể thử mọi cặp.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countPrefixSuffixPairs(words: string[]) → int`
+
+```text
+words = ["a", "aba", "ababa", "aa"]
+→ 4
+
+words = ["pa", "papa", "ma", "mama"]
+→ 2
+
+words = ["abab", "ab"]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -2217,6 +2657,23 @@ Cộng `ends` trong lúc đi và chỉ tăng `ends` sau khi đi xong đảm bả
 
 Với mỗi từ truy vấn, chọn từ trong danh sách gốc có **hậu tố chung dài nhất** với nó. Nếu hòa, ưu tiên từ gốc ngắn nhất, rồi đến chỉ số nhỏ nhất. Trả về các chỉ số được chọn.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `stringIndices(wordsContainer: string[], wordsQuery: string[]) → int[]`
+
+```text
+wordsContainer = ["abcd", "bcd", "xbcd"]
+wordsQuery = ["cd", "bcd", "xyz"]
+→ [1, 1, 1]
+
+wordsContainer = ["abcdefgh", "poiuygh", "ghghgh"]
+wordsQuery = ["gh", "acbfgh", "acbfegh"]
+→ [2, 0, 2]
+
+wordsContainer = ["a"], wordsQuery = ["b"]
+→ [0]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi truy vấn, so hậu tố với mọi từ gốc. Tổng độ dài lên tới 5·10^5 mỗi bên, nên O(Q·N·L) là quá chậm.
@@ -2294,6 +2751,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho danh sách từ và số `k`. Với mỗi từ, hãy tạm bỏ nó ra khỏi danh sách rồi tìm độ dài tiền tố chung dài nhất mà **ít nhất `k` từ còn lại** cùng có (bằng 0 nếu còn ít hơn `k` từ hoặc không có tiền tố chung). Trả về kết quả cho từng từ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `longestCommonPrefix(words: string[], k: int) → int[]`
+
+```text
+words = ["jump", "run", "run", "jump", "run"], k = 2
+→ [3, 4, 4, 3, 4]
+
+words = ["dog", "racer", "car"], k = 2
+→ [0, 0, 0]
+
+words = ["a"], k = 1
+→ [0]
+```
 
 ### Cách nghĩ
 
@@ -2378,6 +2850,21 @@ flowchart TD
 
 Cắt một chuỗi từ trái sang phải: mỗi đoạn được kéo dài từng ký tự cho tới khi nó **khác** mọi đoạn đã cắt trước đó thì đóng đoạn lại. Phần dư cuối chuỗi nếu trùng một đoạn cũ thì bỏ. Trả về các đoạn theo thứ tự.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `partitionString(s: string) → string[]`
+
+```text
+s = "abbccccd"
+→ ["a", "b", "bc", "c", "cc", "d"]
+
+s = "aaaa"
+→ ["a", "aa"]
+
+s = "z"
+→ ["z"]
+```
+
 ### Cách nghĩ
 
 - **Mô phỏng thẳng:** giữ một tập băm các chuỗi đã gặp; kéo dài đoạn hiện tại và kiểm tra trong tập. Đúng, nhưng mỗi lần kiểm tra phải băm lại cả đoạn đang lớn dần.
@@ -2453,6 +2940,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho mảng số nguyên không âm và số `k`. Chỉ xét các mảng con mà chênh lệch giữa phần tử lớn nhất và nhỏ nhất không vượt quá `k`; giá trị của mảng con là XOR của mọi phần tử. Tìm giá trị lớn nhất.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxXor(nums: int[], k: int) → int`
+
+```text
+nums = [5, 4, 5, 6], k = 2
+→ 7
+
+nums = [5, 4, 5, 6], k = 1
+→ 6
+
+nums = [0], k = 0
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -2537,6 +3039,21 @@ Ví dụ `nums = [5, 4, 5, 6]`, `k = 2`: cả mảng hợp lệ (6 - 4 = 2), và
 ### Bài toán hỏi gì
 
 Dựng cây tiền tố (trie) từ các từ; tại mỗi nút được tự chọn thứ tự thăm các con. Duyệt tiền thứ tự cho ra một dãy chỉ số từ, và ta muốn dãy này lệch khỏi thứ tự đích `target` ít nhất: trả về số cặp nghịch thế nhỏ nhất có thể.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minInversions(words: string[], target: int[]) → int`
+
+```text
+words = ["bad", "bag", "fig", "fed"], target = [3, 1, 0, 2]
+→ 2
+
+words = ["ab", "ac", "ba", "bc"], target = [0, 3, 1, 2]
+→ 1
+
+words = ["a"], target = [0]
+→ 0
+```
 
 ### Cách nghĩ
 

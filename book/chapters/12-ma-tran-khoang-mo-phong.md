@@ -158,6 +158,29 @@ flowchart TD
 
 Xoay một ma trận vuông `n x n` một góc 90° theo chiều kim đồng hồ, và phải thay đổi **ngay trên ma trận đã cho**, không được tạo ma trận thứ hai.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rotate(matrix: int[][])`
+
+```text
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ matrix = [[7, 4, 1], [8, 5, 2], [9, 6, 3]]
+
+matrix = [[5, 1, 9, 11],
+          [2, 4, 8, 10],
+          [13, 3, 6, 7],
+          [15, 14, 12, 16]]
+→ matrix = [[15, 13, 2, 5],
+            [14, 3, 4, 1],
+            [12, 6, 8, 9],
+            [16, 7, 10, 11]]
+
+matrix = [[1]]
+→ matrix = [[1]]
+```
+
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tạo ma trận mới `res[j][n-1-i] = matrix[i][j]` rồi chép lại. Dễ, nhưng tốn O(n²) bộ nhớ phụ, vi phạm yêu cầu.
@@ -238,6 +261,21 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 ### Bài toán hỏi gì
 
 Đọc mọi phần tử của ma trận `m x n` theo thứ tự xoắn ốc thuận chiều kim đồng hồ: dọc hàng trên cùng, xuống cạnh phải, ngược lại hàng dưới cùng, lên cạnh trái, rồi lặp lại với vòng bên trong.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `spiralOrder(matrix: int[][]) → int[]`
+
+```text
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ [1, 2, 3, 6, 9, 8, 7, 4, 5]
+
+matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]
+→ [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+
+matrix = [[7]]
+→ [7]
+```
 
 ### Cách nghĩ
 
@@ -330,6 +368,21 @@ flowchart TD
 
 Cho một danh sách khoảng đóng `[start, end]` theo thứ tự bất kỳ. Gộp mọi nhóm khoảng chồng lấn nhau (chạm nhau ở một đầu mút cũng tính là chồng lấn) và trả về các khoảng rời nhau sau khi gộp.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `merge(intervals: int[][]) → int[][]`
+
+```text
+intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]
+→ [[1, 6], [8, 10], [15, 18]]
+
+intervals = [[1, 4], [4, 5]]
+→ [[1, 5]]
+
+intervals = [[4, 7], [1, 4]]
+→ [[1, 7]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** so mọi cặp khoảng, gộp khi chồng lấn, lặp lại tới khi không còn gì để gộp. O(n²) hoặc tệ hơn, và dễ sót vì gộp hai khoảng có thể tạo ra khoảng mới chồng với khoảng thứ ba.
@@ -407,6 +460,22 @@ Dùng `max` vì một khoảng có thể nằm **trọn trong** khoảng trướ
 ### Bài toán hỏi gì
 
 Cho một danh sách khoảng **đã sắp theo điểm đầu và không chồng lấn**, cùng một khoảng mới. Chèn khoảng mới vào và gộp khi cần, sao cho danh sách vẫn được sắp và không còn chồng lấn.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `insert(intervals: int[][], newInterval: int[]) → int[][]`
+
+```text
+intervals = [[1, 3], [6, 9]], newInterval = [2, 5]
+→ [[1, 5], [6, 9]]
+
+intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]]
+newInterval = [4, 8]
+→ [[1, 2], [3, 10], [12, 16]]
+
+intervals = [], newInterval = [5, 7]
+→ [[5, 7]]
+```
 
 ### Cách nghĩ
 
@@ -504,6 +573,21 @@ stateDiagram-v2
 
 Dựng một ma trận `n x n` chứa các số từ `1` tới `n²`, đặt theo thứ tự xoắn ốc thuận chiều kim đồng hồ bắt đầu từ góc trên trái.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `generateMatrix(n: int) → int[][]`
+
+```text
+n = 3
+→ [[1, 2, 3], [8, 9, 4], [7, 6, 5]]
+
+n = 1
+→ [[1]]
+
+n = 2
+→ [[1, 2], [4, 3]]
+```
+
 ### Cách nghĩ
 
 - **Nhận ra bài cũ:** đây chính là [54. Spiral Matrix](#p0054) chạy ngược. Bài 54 đi theo đường xoắn ốc và **đọc** giá trị; bài này đi theo cùng đường đó và **ghi** một bộ đếm tăng dần. Thứ tự đi không đổi, chỉ đổi việc làm tại mỗi ô.
@@ -583,6 +667,23 @@ Với `n` chẵn, vòng cuối là khung 2 x 2, đủ bốn lượt và không c
 ### Bài toán hỏi gì
 
 Cho một lưới 0/1 (0 là ô chết, 1 là ô sống), tính trạng thái của **thế hệ kế tiếp** trong trò chơi Game of Life của Conway và ghi đè lên chính lưới đó. Trạng thái mới của mỗi ô phụ thuộc vào trạng thái hiện tại của nó và số ô sống trong tám ô lân cận.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `gameOfLife(board: int[][])`
+
+```text
+board = [[0, 1, 0], [0, 0, 1], [1, 1, 1], [0, 0, 0]]
+→ board = [[0, 0, 0], [1, 0, 1], [0, 1, 1], [0, 1, 0]]
+
+board = [[1, 1], [1, 0]]
+→ board = [[1, 1], [1, 1]]
+
+board = [[1]]
+→ board = [[0]]
+```
+
+- Hàm sửa dữ liệu tại chỗ; ví dụ ghi trạng thái sau khi gọi hàm.
 
 ### Cách nghĩ
 
@@ -671,6 +772,32 @@ Ví dụ hàng `[1, 1, 1]` (lưới 1×3): hai ô ở mép chỉ có 1 hàng xó
 
 Thiết kế lớp `SummaryRanges` nhận dần các số nguyên không âm (`addNum`) và, khi được hỏi (`getIntervals`), mô tả mọi số đã nhận dưới dạng danh sách các đoạn `[đầu, cuối]` gồm số liên tiếp, rời nhau và sắp tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+SummaryRanges()
+addNum(value: int)
+getIntervals() → int[][]
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+SummaryRanges()
+addNum(1)
+getIntervals() → [[1, 1]]
+addNum(3)
+getIntervals() → [[1, 1], [3, 3]]
+addNum(7)
+getIntervals() → [[1, 1], [3, 3], [7, 7]]
+addNum(2)
+getIntervals() → [[1, 3], [7, 7]]
+addNum(6)
+getIntervals() → [[1, 3], [6, 7]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** lưu tập các số; mỗi lần hỏi thì sắp xếp rồi gom số liên tiếp. Thêm O(1) nhưng hỏi O(n log n) (hoặc O(miền giá trị) nếu dùng mảng đánh dấu). Tệ khi hỏi nhiều.
@@ -758,6 +885,21 @@ flowchart LR
 
 Cho một lưới số nguyên (có thể âm) và một ngưỡng `k`. Trong mọi hình chữ nhật con có cạnh song song với lưới, tìm tổng lớn nhất mà **không vượt quá** `k`. Đề đảm bảo luôn có ít nhất một hình chữ nhật thỏa mãn.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSumSubmatrix(matrix: int[][], k: int) → int`
+
+```text
+matrix = [[1, 0, 1], [0, -2, 3]], k = 2
+→ 2
+
+matrix = [[2, 2, -1]], k = 3
+→ 3
+
+matrix = [[5]], k = 5
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Vét cạn:** chọn hai hàng và hai cột là O(m²n²) hình chữ nhật; nếu tính tổng bằng mảng tổng tiền tố 2D thì mỗi hình chữ nhật O(1), tổng cộng O(m²n²). Với lưới 100 × 100 đó là 10⁸, chạy được nhưng sát nút, và không cho ta bài học gì mới.
@@ -844,6 +986,25 @@ flowchart LR
 
 Cho một danh sách hình chữ nhật có cạnh song song với trục tọa độ. Hỏi chúng có ghép lại **khít** thành đúng một hình chữ nhật lớn hay không: không có khe hở, không có chỗ chồng lên nhau.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isRectangleCover(rectangles: int[][]) → bool`
+
+```text
+rectangles = [[1, 1, 3, 3],
+              [3, 1, 4, 2],
+              [3, 2, 4, 4],
+              [1, 3, 2, 4],
+              [2, 3, 3, 4]]
+→ true
+
+rectangles = [[1, 1, 2, 3], [1, 3, 2, 4], [3, 1, 4, 2], [3, 2, 4, 4]]
+→ false
+
+rectangles = [[1, 1, 3, 3], [3, 1, 4, 2], [1, 3, 2, 4], [2, 2, 4, 4]]
+→ false
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** tô từng ô đơn vị lên lưới rồi kiểm tra mỗi ô được phủ đúng một lần. Tọa độ tới 10⁵ nên lưới có thể có 10¹⁰ ô, không khả thi.
@@ -929,6 +1090,21 @@ flowchart TD
 
 Với mỗi số từ 1 đến `n`, ghi "Fizz" nếu chia hết cho 3, "Buzz" nếu chia hết cho 5, "FizzBuzz" nếu chia hết cho cả hai, còn lại ghi chính số đó dưới dạng chuỗi.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `fizzBuzz(n: int) → string[]`
+
+```text
+n = 3
+→ ["1", "2", "Fizz"]
+
+n = 5
+→ ["1", "2", "Fizz", "4", "Buzz"]
+
+n = 15
+→ ["1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz", "13", "14", "FizzBuzz"]
+```
+
 ### Cách nghĩ
 
 - **Cách viết thường gặp:** chuỗi `if / else if` với bốn nhánh. Bẫy kinh điển: nếu kiểm tra "chia hết cho 3" **trước** "chia hết cho 15", số 15 sẽ bị gán "Fizz" và không bao giờ tới nhánh "FizzBuzz". Thứ tự các nhánh trở thành chỗ dễ sai.
@@ -1007,6 +1183,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trên một bàn cờ gồm ô tàu `'X'` và ô nước `'.'`, mỗi chiến hạm là một đoạn thẳng ngang hoặc dọc các ô `'X'`, và hai chiến hạm không bao giờ nằm kề nhau theo cạnh. Đếm số chiến hạm.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countBattleships(board: string[][]) → int`
+
+```text
+board = [["X", ".", ".", "X"],
+         [".", ".", ".", "X"],
+         [".", ".", ".", "X"]]
+→ 2
+
+board = [["."]]
+→ 0
+
+board = [["X"]]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -1087,6 +1280,21 @@ flowchart LR
 
 Mỗi đòn tấn công tại thời điểm `t` (các thời điểm tăng dần) làm mục tiêu trúng độc trong `duration` giây, và một đòn mới **đặt lại** đồng hồ độc. Tính tổng số giây mục tiêu bị trúng độc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findPoisonedDuration(timeSeries: int[], duration: int) → int`
+
+```text
+timeSeries = [1, 4], duration = 2
+→ 4
+
+timeSeries = [1, 2], duration = 2
+→ 3
+
+timeSeries = [5], duration = 10
+→ 10
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** đánh dấu từng giây bị trúng độc vào một tập hợp rồi đếm. Thời gian và `duration` có thể tới 10⁷, nên tốn bộ nhớ và thời gian vô ích.
@@ -1153,6 +1361,21 @@ Các giây trúng độc là 1, 2, 3, 4, 5 (từ ba đòn đầu chồng lên nh
 ### Bài toán hỏi gì
 
 Đọc mọi ô của ma trận `m × n` theo các **đường chéo phụ** (từ dưới trái lên trên phải), xen kẽ chiều: đường chéo đầu đi lên, đường chéo sau đi xuống, rồi lại đi lên... và trả về một danh sách phẳng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findDiagonalOrder(mat: int[][]) → int[]`
+
+```text
+mat = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ [1, 2, 4, 7, 5, 3, 6, 8, 9]
+
+mat = [[1, 2], [3, 4]]
+→ [1, 2, 3, 4]
+
+mat = [[7]]
+→ [7]
+```
 
 ### Cách nghĩ
 
@@ -1230,6 +1453,35 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho bàn cờ dò mìn đang chơi dở (`M` là mìn chưa lộ, `E` là ô trống chưa mở, `B` là ô trống đã mở không có mìn xung quanh, chữ số là ô đã mở kèm số mìn kề, `X` là mìn đã lộ) và vị trí một cú nhấp. Trả về bàn cờ sau cú nhấp đó theo luật chơi quen thuộc.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `updateBoard(board: string[][], click: int[]) → string[][]`
+
+```text
+board = [["E", "E", "E", "E", "E"],
+         ["E", "E", "M", "E", "E"],
+         ["E", "E", "E", "E", "E"],
+         ["E", "E", "E", "E", "E"]]
+click = [3, 0]
+→ [["B", "1", "E", "1", "B"],
+   ["B", "1", "M", "1", "B"],
+   ["B", "1", "1", "1", "B"],
+   ["B", "B", "B", "B", "B"]]
+
+board = [["B", "1", "E", "1", "B"],
+         ["B", "1", "M", "1", "B"],
+         ["B", "1", "1", "1", "B"],
+         ["B", "B", "B", "B", "B"]]
+click = [1, 2]
+→ [["B", "1", "E", "1", "B"],
+   ["B", "1", "X", "1", "B"],
+   ["B", "1", "1", "1", "B"],
+   ["B", "B", "B", "B", "B"]]
+
+board = [["M"]], click = [0, 0]
+→ [["X"]]
+```
 
 ### Cách nghĩ
 
@@ -1320,6 +1572,21 @@ flowchart LR
 
 Cho ma trận `m x n` và kích thước mới `r x c`. Xếp lại các phần tử theo đúng thứ tự đọc từng hàng vào ma trận mới. Nếu số phần tử không khớp (`m·n ≠ r·c`) thì trả về ma trận cũ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `matrixReshape(mat: int[][], r: int, c: int) → int[][]`
+
+```text
+mat = [[1, 2], [3, 4]], r = 1, c = 4
+→ [[1, 2, 3, 4]]
+
+mat = [[1, 2], [3, 4]], r = 2, c = 4
+→ [[1, 2], [3, 4]]
+
+mat = [[1, 2, 3, 4, 5, 6]], r = 3, c = 2
+→ [[1, 2], [3, 4], [5, 6]]
+```
+
 ### Cách nghĩ
 
 - **Cách trực quan:** trải phẳng ma trận thành một mảng một chiều, rồi cắt mảng đó thành `r` hàng, mỗi hàng `c` phần tử. Đúng, nhưng tốn thêm một mảng trung gian.
@@ -1393,6 +1660,21 @@ Mỗi ô ghi "vị trí cũ → vị trí mới": vị trí cũ tính với `n =
 ### Bài toán hỏi gì
 
 Làm mịn một ảnh xám: mỗi ô được thay bằng trung bình (làm tròn xuống) của chính nó và các ô kề xung quanh (tối đa 8 ô) còn nằm trong ảnh.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `imageSmoother(img: int[][]) → int[][]`
+
+```text
+img = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+→ [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+
+img = [[100, 200, 100], [200, 50, 200], [100, 200, 100]]
+→ [[137, 141, 137], [141, 138, 141], [137, 141, 137]]
+
+img = [[7]]
+→ [[7]]
+```
 
 ### Cách nghĩ
 
@@ -1470,6 +1752,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Tìm độ dài của đoạn **liên tiếp** dài nhất trong mảng mà các phần tử tăng ngặt từ trái sang phải.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findLengthOfLCIS(nums: int[]) → int`
+
+```text
+nums = [1, 3, 5, 4, 7]
+→ 3
+
+nums = [2, 2, 2, 2, 2]
+→ 1
+
+nums = [5]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -1550,6 +1847,28 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Thiết kế một cấu trúc theo dõi một tập số thực thông qua các khoảng nửa mở `[l, r)`: `addRange` bắt đầu theo dõi cả khoảng, `removeRange` thôi theo dõi cả khoảng, còn `queryRange` hỏi xem **mọi** số trong `[l, r)` có đang được theo dõi hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+RangeModule()
+addRange(left: int, right: int)
+queryRange(left: int, right: int) → bool
+removeRange(left: int, right: int)
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+RangeModule()
+addRange(10, 20)
+removeRange(14, 16)
+queryRange(10, 14) → true
+queryRange(13, 15) → false
+queryRange(16, 17) → true
+```
 
 ### Cách nghĩ
 
@@ -1634,6 +1953,24 @@ Lời giải giữ hai danh sách song song `starts` và `ends` để tìm kiế
 
 Thiết kế một lịch nhận lần lượt các lượt đặt chỗ dạng nửa mở `[start, end)`. Một lượt chỉ được nhận nếu nó không trùng bất kỳ thời điểm nào với các lượt đã nhận trước đó; `book` trả về có nhận hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyCalendar()
+book(startTime: int, endTime: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyCalendar()
+book(10, 20) → true
+book(15, 25) → false
+book(20, 30) → true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** so lượt mới với **mọi** lượt đã nhận. Hai khoảng `[a, b)` và `[s, e)` giao nhau khi `a < e` và `s < b`. Mỗi lần O(n), tổng O(n²); với 1000 lượt gọi thì vẫn chạy được, và đây là một lời giải hợp lệ.
@@ -1713,6 +2050,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Giống My Calendar I, nhưng một thời điểm được phép bị đặt **hai** lần. Lượt đặt `[start, end)` chỉ bị từ chối nếu nhận nó sẽ làm một thời điểm nào đó bị đặt ba lần. `book` trả về có nhận hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+MyCalendarTwo()
+book(startTime: int, endTime: int) → bool
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+MyCalendarTwo()
+book(10, 20) → true
+book(50, 60) → true
+book(10, 40) → true
+book(5, 15) → false
+book(5, 10) → true
+book(25, 55) → true
+```
 
 ### Cách nghĩ
 
@@ -1795,6 +2153,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một ảnh dạng lưới số, một ô bắt đầu và một màu mới. Tô màu mới cho ô bắt đầu và mọi ô nối với nó qua các ô kề trên/dưới/trái/phải có cùng màu ban đầu, giống công cụ "đổ màu" trong phần mềm vẽ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `floodFill(image: int[][], sr: int, sc: int, color: int) → int[][]`
+
+```text
+image = [[1, 1, 1], [1, 1, 0], [1, 0, 1]], sr = 1, sc = 1, color = 2
+→ [[2, 2, 2], [2, 2, 0], [2, 0, 1]]
+
+image = [[0, 0, 0], [0, 0, 0]], sr = 0, sc = 0, color = 0
+→ [[0, 0, 0], [0, 0, 0]]
+
+image = [[5]], sr = 0, sc = 0, color = 7
+→ [[7]]
+```
 
 ### Cách nghĩ
 
@@ -1882,6 +2255,21 @@ flowchart TD
 
 Kiểm tra xem một ma trận có hằng số trên mọi đường chéo chạy từ trên-trái xuống dưới-phải hay không (ma trận Toeplitz).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isToeplitzMatrix(matrix: int[][]) → bool`
+
+```text
+matrix = [[1, 2, 3, 4], [5, 1, 2, 3], [9, 5, 1, 2]]
+→ true
+
+matrix = [[1, 2], [2, 2]]
+→ false
+
+matrix = [[7]]
+→ true
+```
+
 ### Cách nghĩ
 
 - **Cách trực tiếp:** liệt kê từng đường chéo (bắt đầu từ mỗi ô của hàng đầu và cột đầu), đi dọc theo nó và so sánh mọi phần tử với phần tử đầu tiên. Đúng, nhưng phải viết hai vòng khởi đầu và tính toán điểm dừng.
@@ -1959,6 +2347,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một bàn cờ caro 3 x 3 gồm `X`, `O` và ô trống. Hỏi thế cờ này có thể xuất hiện trong một ván thật hay không, biết X đi trước, hai bên đi luân phiên, và ván dừng ngay khi có người tạo được một hàng ba.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `validTicTacToe(board: string[]) → bool`
+
+```text
+board = ["O  ", "   ", "   "]
+→ false
+
+board = ["XOX", " X ", "   "]
+→ false
+
+board = ["XOX", "O O", "XOX"]
+→ true
+```
 
 ### Cách nghĩ
 
@@ -2041,6 +2444,24 @@ flowchart LR
 
 Mỗi chữ cái có một độ rộng (tính bằng điểm ảnh), mỗi dòng chứa tối đa 100 điểm ảnh. Viết chuỗi từ trái sang phải; chữ nào không vừa phần còn lại của dòng thì xuống dòng mới. Trả về số dòng và độ rộng đã dùng ở dòng cuối.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numberOfLines(widths: int[], s: string) → int[]`
+
+```text
+widths = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+s = "abcdefghijklmnopqrstuvwxyz"
+→ [3, 60]
+
+widths = [4, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+s = "bbbcccdddaaa"
+→ [2, 4]
+
+widths = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+s = "a"
+→ [1, 10]
+```
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng tham lam**: luôn nhét chữ vào dòng hiện tại nếu còn vừa. Đề đã cố định quy tắc nên không có lựa chọn nào khác để tối ưu.
@@ -2109,6 +2530,21 @@ Ví dụ mọi chữ rộng 10, chuỗi 26 chữ cái: 10 chữ đầy dòng 1 (
 ### Bài toán hỏi gì
 
 Một lưới vuông cho chiều cao các tòa nhà. Hãy nâng các tòa nhà lên sao cho tổng phần tăng là lớn nhất, nhưng **đường chân trời** nhìn từ bốn phía không đổi (tức là giá trị lớn nhất của mỗi hàng và mỗi cột giữ nguyên).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxIncreaseKeepingSkyline(grid: int[][]) → int`
+
+```text
+grid = [[3, 0, 8, 4], [2, 4, 5, 7], [9, 2, 6, 3], [0, 3, 1, 0]]
+→ 35
+
+grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+→ 0
+
+grid = [[5, 5], [5, 5]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -2185,6 +2621,22 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho hai ảnh vuông cùng kích thước gồm 0 và 1. Ta được trượt ảnh thứ nhất lên, xuống, trái, phải bao nhiêu ô cũng được (không xoay, phần trượt ra ngoài bị mất). Tìm số ô nhiều nhất mà cả hai ảnh cùng có 1 sau khi trượt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestOverlap(img1: int[][], img2: int[][]) → int`
+
+```text
+img1 = [[1, 1, 0], [0, 1, 0], [0, 1, 0]]
+img2 = [[0, 0, 0], [0, 1, 1], [0, 0, 1]]
+→ 3
+
+img1 = [[1]], img2 = [[1]]
+→ 1
+
+img1 = [[0]], img2 = [[0]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -2267,6 +2719,21 @@ flowchart TD
 
 Trả về ma trận chuyển vị của một ma trận (không nhất thiết vuông): hàng thành cột, cột thành hàng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `transpose(matrix: int[][]) → int[][]`
+
+```text
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+
+matrix = [[1, 2, 3], [4, 5, 6]]
+→ [[1, 4], [2, 5], [3, 6]]
+
+matrix = [[5]]
+→ [[5]]
+```
+
 ### Cách nghĩ
 
 - Chuyển vị của ma trận `m x n` là ma trận `n x m` với `result[j][i] = matrix[i][j]`. Không có thuật toán phức tạp, chỉ cần đặt đúng chỉ số.
@@ -2337,6 +2804,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một robot đứng ở gốc tọa độ, quay mặt về hướng bắc, và thực hiện lần lượt các lệnh: rẽ trái, rẽ phải, hoặc đi thẳng một số bước. Có những ô chướng ngại; nếu bước tới bị chặn thì robot đứng yên và bỏ phần còn lại của lệnh đó. Hãy trả về bình phương khoảng cách Euclid lớn nhất từ gốc mà robot từng đạt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `robotSim(commands: int[], obstacles: int[][]) → int`
+
+```text
+commands = [4, -1, 3], obstacles = []
+→ 25
+
+commands = [4, -1, 4, -2, 4], obstacles = [[2, 4]]
+→ 65
+
+commands = [6, -1, -1, 6], obstacles = [[0, 0]]
+→ 36
+```
 
 ### Cách nghĩ
 
@@ -2424,6 +2906,21 @@ Ví dụ: lệnh `[4, -1, 4, -2, 4]` với chướng ngại ở `(2, 4)`: robot 
 
 Đứng ở một ô cho trước trong lưới `rows × cols`, quay mặt về hướng đông, rồi đi theo hình xoắn ốc **theo chiều kim đồng hồ, loang dần ra ngoài**. Đường đi có thể ra khỏi lưới rồi quay lại. Liệt kê các ô của lưới theo thứ tự lần đầu được ghé tới, cho đến khi đủ mọi ô.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `spiralMatrixIII(rows: int, cols: int, rStart: int, cStart: int) → int[][]`
+
+```text
+rows = 1, cols = 4, rStart = 0, cStart = 0
+→ [[0, 0], [0, 1], [0, 2], [0, 3]]
+
+rows = 1, cols = 1, rStart = 0, cStart = 0
+→ [[0, 0]]
+
+rows = 2, cols = 2, rStart = 1, cStart = 1
+→ [[1, 1], [1, 0], [0, 0], [0, 1]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** cố gắng "đi xoắn ốc nhưng chỉ trong lưới", tức là phải tính chỗ rẽ, chỗ nhảy cóc khi đường xoắn ốc tạm ra ngoài biên. Rất dễ sai ở các góc và các trường hợp ô xuất phát nằm sát biên.
@@ -2505,6 +3002,21 @@ Ví dụ lưới `2 × 2`, bắt đầu ở `(1, 1)`: đông 1 bước ra `(1, 2
 
 Các lá bài được lật theo quy tắc: lật lá trên cùng, rồi chuyển lá trên cùng tiếp theo xuống đáy, lặp lại cho tới hết. Hãy sắp xếp một bộ bài (các giá trị khác nhau) sao cho quy trình này lật ra các lá theo thứ tự tăng dần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `deckRevealedIncreasing(deck: int[]) → int[]`
+
+```text
+deck = [17, 13, 11, 2, 3, 5, 7]
+→ [2, 13, 3, 11, 5, 17, 7]
+
+deck = [1, 1000]
+→ [1, 1000]
+
+deck = [42]
+→ [42]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi hoán vị rồi mô phỏng, O(n! · n). Hoặc cố "đi ngược" quy trình một cách mò mẫm.
@@ -2584,6 +3096,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi truy vấn `[val, index]` cộng `val` vào một phần tử của mảng. Sau mỗi truy vấn, cho biết tổng các phần tử **chẵn** của mảng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sumEvenAfterQueries(nums: int[], queries: int[][]) → int[]`
+
+```text
+nums = [1, 2, 3, 4], queries = [[1, 0], [-3, 1], [-4, 0], [2, 3]]
+→ [8, 6, 2, 4]
+
+nums = [1], queries = [[4, 0]]
+→ [0]
+
+nums = [0], queries = [[0, 0], [1, 0], [-1, 0]]
+→ [0, 0, 0]
+```
 
 ### Cách nghĩ
 
@@ -2666,6 +3193,22 @@ flowchart LR
 
 Trên bàn cờ 8 × 8 có đúng một quân xe trắng `R`, một số tượng trắng `B`, một số tốt đen `p` và ô trống `.`. Đếm số quân tốt mà xe đang tấn công được, tức là tới được theo hàng hoặc cột mà không phải đi qua quân nào khác.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numRookCaptures(board: string[][]) → int`
+
+```text
+board = [[".", ".", ".", ".", ".", ".", ".", "."],
+         [".", ".", ".", "p", ".", ".", ".", "."],
+         [".", ".", ".", "R", ".", ".", ".", "p"],
+         [".", ".", ".", ".", ".", ".", ".", "."],
+         [".", ".", ".", ".", ".", ".", ".", "."],
+         [".", ".", ".", "p", ".", ".", ".", "."],
+         [".", ".", ".", ".", ".", ".", ".", "."],
+         [".", ".", ".", ".", ".", ".", ".", "."]]
+→ 3
+```
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: không cần thuật toán phức tạp, chỉ cần mô hình đúng luật.
@@ -2744,6 +3287,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một lưới `rows x cols` và một ô tâm `(rCenter, cCenter)`. Hãy liệt kê tất cả các ô của lưới theo thứ tự khoảng cách Manhattan đến ô tâm tăng dần; các ô cách đều nhau có thể đứng theo thứ tự bất kỳ.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `allCellsDistOrder(rows: int, cols: int, rCenter: int, cCenter: int) → int[][]`
+
+```text
+rows = 1, cols = 2, rCenter = 0, cCenter = 0
+→ [[0, 0], [0, 1]]
+
+rows = 2, cols = 2, rCenter = 0, cCenter = 1
+→ [[0, 1], [0, 0], [1, 1], [1, 0]]
+
+rows = 2, cols = 3, rCenter = 1, cCenter = 2
+→ [[1, 2], [0, 2], [1, 1], [0, 1], [1, 0], [0, 0]]
+```
+
+- Có thể có nhiều đáp án đúng; ví dụ ghi một trong số đó.
 
 ### Cách nghĩ
 
@@ -2829,6 +3389,21 @@ flowchart TD
 
 Một robot bắt đầu ở gốc tọa độ, quay mặt về hướng bắc, và lặp lại mãi một chuỗi lệnh: `G` đi tới một bước, `L` và `R` quay trái hoặc phải 90 độ. Hỏi robot có luôn ở trong một vùng giới hạn (không đi xa vô tận) hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isRobotBounded(instructions: string) → bool`
+
+```text
+instructions = "GGLLGG"
+→ true
+
+instructions = "GG"
+→ false
+
+instructions = "GL"
+→ true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng thật nhiều lần và xem robot có đi xa không. Nhưng "nhiều" là bao nhiêu? Không có ngưỡng rõ ràng, nên cần một lập luận.
@@ -2907,6 +3482,25 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trên bàn cờ 8×8 có nhiều quân hậu đen và một quân vua trắng. Liệt kê những quân hậu đang tấn công trực tiếp quân vua: cùng hàng, cùng cột hoặc cùng đường chéo với vua và không bị quân hậu khác chắn giữa. Thứ tự kết quả không quan trọng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `queensAttacktheKing(queens: int[][], king: int[]) → int[][]`
+
+```text
+queens = [[0, 1], [1, 0], [4, 0], [0, 4], [3, 3], [2, 4]]
+king = [0, 0]
+→ [[0, 1], [1, 0], [3, 3]]
+
+queens = [[0, 0], [1, 1], [2, 2], [3, 4], [3, 5], [4, 4], [4, 5]]
+king = [3, 3]
+→ [[2, 2], [3, 4], [4, 4]]
+
+queens = [[5, 6]], king = [0, 0]
+→ []
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
 
 ### Cách nghĩ
 
@@ -2993,6 +3587,28 @@ flowchart TD
 
 Dịch mọi phần tử của lưới `m x n` lên một bước, lặp lại `k` lần. Một bước dịch đi dọc theo hàng; phần tử cuối hàng sang đầu hàng kế tiếp, phần tử cuối lưới quay về ô đầu tiên. Trả về lưới sau khi dịch.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `shiftGrid(grid: int[][], k: int) → int[][]`
+
+```text
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]], k = 1
+→ [[9, 1, 2], [3, 4, 5], [6, 7, 8]]
+
+grid = [[3, 8, 1, 9],
+        [19, 7, 2, 5],
+        [4, 6, 11, 10],
+        [12, 0, 21, 13]]
+k = 4
+→ [[12, 0, 21, 13],
+   [3, 8, 1, 9],
+   [19, 7, 2, 5],
+   [4, 6, 11, 10]]
+
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]], k = 9
+→ [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng `k` lần, mỗi lần dịch cả lưới O(m·n). Tổng O(k·m·n), và `k` có thể lớn hơn nhiều so với kích thước lưới.
@@ -3068,6 +3684,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Hai người chơi A và B lần lượt đánh dấu lên bàn cờ caro 3 × 3, A đi trước. Cho danh sách các nước đã đi (luôn hợp lệ), cho biết ai thắng (`"A"` hoặc `"B"`), hay hòa (`"Draw"`, bàn đã kín), hay ván còn dở (`"Pending"`).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `tictactoe(moves: int[][]) → string`
+
+```text
+moves = [[0, 0], [2, 0], [1, 1], [2, 1], [2, 2]]
+→ "A"
+
+moves = [[0, 0], [1, 1], [0, 1], [0, 2], [1, 0], [2, 0]]
+→ "B"
+
+moves = [[0, 0], [1, 1], [2, 0], [1, 0], [1, 2], [2, 1], [0, 1], [0, 2], [2, 2]]
+→ "Draw"
+```
 
 ### Cách nghĩ
 
@@ -3156,6 +3787,29 @@ flowchart TD
 
 Cho một ma trận số nguyên. Sắp xếp tăng dần từng **đường chéo** chạy từ trên trái xuống dưới phải, mỗi đường chéo độc lập với nhau, rồi trả về ma trận.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `diagonalSort(mat: int[][]) → int[][]`
+
+```text
+mat = [[3, 3, 1, 1], [2, 2, 1, 2], [1, 1, 1, 2]]
+→ [[1, 1, 1, 1], [1, 2, 2, 2], [1, 2, 3, 3]]
+
+mat = [[11, 25, 66, 1, 69, 7],
+       [23, 55, 17, 45, 15, 52],
+       [75, 31, 36, 44, 58, 8],
+       [22, 27, 33, 25, 68, 4],
+       [84, 28, 14, 11, 5, 50]]
+→ [[5, 17, 4, 1, 52, 7],
+   [11, 11, 25, 45, 8, 69],
+   [14, 23, 25, 44, 58, 15],
+   [22, 27, 31, 36, 50, 66],
+   [84, 28, 75, 33, 55, 68]]
+
+mat = [[7]]
+→ [[7]]
+```
+
 ### Cách nghĩ
 
 - **Vấn đề thật sự** không nằm ở việc sắp xếp, mà ở việc **duyệt đúng** từng đường chéo.
@@ -3241,6 +3895,23 @@ flowchart LR
 
 Cho một ma trận gồm các số **khác nhau**. Tìm mọi phần tử vừa là nhỏ nhất trong hàng của nó, vừa là lớn nhất trong cột của nó. Thứ tự kết quả tùy ý.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `luckyNumbers(matrix: int[][]) → int[]`
+
+```text
+matrix = [[3, 7, 8], [9, 11, 13], [15, 16, 17]]
+→ [15]
+
+matrix = [[1, 10, 4, 2], [9, 3, 8, 7], [15, 16, 17, 12]]
+→ [12]
+
+matrix = [[7, 8], [1, 2]]
+→ [7]
+```
+
+- Thứ tự các phần tử trong kết quả không quan trọng.
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi ô, quét cả hàng và cả cột để kiểm tra. Mỗi ô mất O(m + n), tổng O(m·n·(m + n)). Chạy được với ma trận nhỏ nhưng làm lặp lại rất nhiều.
@@ -3317,6 +3988,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một mảng hai chiều "răng cưa" (các hàng có thể dài ngắn khác nhau). Liệt kê mọi phần tử theo từng đường chéo ngược, bắt đầu từ góc trên trái; trong mỗi đường chéo, đọc từ ô dưới cùng bên trái lên ô trên cùng bên phải.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findDiagonalOrder(nums: int[][]) → int[]`
+
+```text
+nums = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ [1, 4, 2, 7, 5, 3, 8, 6, 9]
+
+nums = [[1, 2, 3, 4, 5], [6, 7], [8], [9, 10, 11], [12, 13, 14, 15, 16]]
+→ [1, 6, 2, 8, 7, 3, 9, 4, 12, 10, 5, 13, 11, 14, 15, 16]
+
+nums = [[5]]
+→ [5]
+```
 
 ### Cách nghĩ
 
@@ -3395,6 +4081,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một chuỗi nhị phân dài `n` ban đầu toàn số 0. Ở mỗi bước, một vị trí (theo một hoán vị cho trước) được bật thành 1. Tìm **bước cuối cùng** mà sau bước đó vẫn còn một khối 1 liên tiếp (không mở rộng thêm được) có độ dài **đúng bằng `m`**; nếu chưa bao giờ có thì trả về −1.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findLatestStep(arr: int[], m: int) → int`
+
+```text
+arr = [3, 5, 1, 2, 4], m = 1
+→ 4
+
+arr = [3, 1, 5, 4, 2], m = 2
+→ -1
+
+arr = [1], m = 1
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -3481,6 +4182,21 @@ flowchart LR
 
 Cho một ma trận vuông, tính tổng các phần tử nằm trên hai đường chéo (chéo chính và chéo phụ); ô nằm trên cả hai đường chéo chỉ được tính một lần.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `diagonalSum(mat: int[][]) → int`
+
+```text
+mat = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ 25
+
+mat = [[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]
+→ 8
+
+mat = [[5]]
+→ 5
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** duyệt cả ma trận n x n, kiểm tra từng ô có nằm trên đường chéo không: O(n²). Chạy được nhưng lãng phí.
@@ -3551,6 +4267,21 @@ Với `[[1,2,3],[4,5,6],[7,8,9]]`: cộng `(1+3) + (5+5) + (9+7) = 30`, trừ ô
 ### Bài toán hỏi gì
 
 Cho một ma trận chỉ gồm 0 và 1. Đếm số ô mang giá trị 1 mà là số 1 **duy nhất** trên hàng của nó và cũng là số 1 duy nhất trên cột của nó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `numSpecial(mat: int[][]) → int`
+
+```text
+mat = [[1, 0, 0], [0, 0, 1], [1, 0, 0]]
+→ 1
+
+mat = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+→ 3
+
+mat = [[0]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -3636,6 +4367,25 @@ flowchart LR
 
 Có `n` người bạn (n chẵn) đã được ghép thành từng cặp, và mỗi người có một danh sách xếp hạng những người còn lại theo mức độ yêu thích. Người `x` (đang ghép với `y`) là "không vui" nếu tồn tại `u` mà `x` thích hơn `y`, đồng thời `u` cũng thích `x` hơn người đang ghép với `u`. Đếm số người không vui.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `unhappyFriends(n: int, preferences: int[][], pairs: int[][]) → int`
+
+```text
+n = 4
+preferences = [[1, 2, 3], [3, 2, 0], [3, 1, 0], [1, 2, 0]]
+pairs = [[0, 1], [2, 3]]
+→ 2
+
+n = 2, preferences = [[1], [0]], pairs = [[1, 0]]
+→ 0
+
+n = 4
+preferences = [[1, 3, 2], [2, 3, 0], [1, 3, 0], [0, 2, 1]]
+pairs = [[1, 3], [0, 2]]
+→ 4
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi `x`, thử mọi `u`, và mỗi lần so sánh "a thích b hơn c?" lại tìm vị trí của `b`, `c` trong danh sách của `a` bằng cách quét, mất O(n). Tổng O(n³), thừa thãi.
@@ -3715,6 +4465,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho một mảng số nguyên và nhiều truy vấn, mỗi truy vấn là một đoạn `[l, r]`. Với mỗi đoạn, cho biết các phần tử trong đó có thể **sắp xếp lại** thành một cấp số cộng (mọi cặp phần tử kề nhau chênh nhau cùng một lượng) hay không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkArithmeticSubarrays(nums: int[], l: int[], r: int[]) → bool[]`
+
+```text
+nums = [4, 6, 5, 9, 3, 7], l = [0, 0, 2], r = [2, 3, 5]
+→ [true, false, true]
+
+nums = [-12, -9, -3, -12, -6, 15, 20, -25, -20, -15, -10]
+l = [0, 1, 6, 4, 8, 7]
+r = [4, 4, 9, 7, 9, 10]
+→ [false, true, false, false, true, true]
+
+nums = [7, 7, 7, 7], l = [0, 1], r = [3, 2]
+→ [true, true]
+```
 
 ### Cách nghĩ
 
@@ -3801,6 +4568,21 @@ Còn đoạn `[1, 3, 3, 5]`: d = 4 / 3 không nguyên, trả về false ngay.
 
 Mảng có độ dài chẵn; phần tử thứ `i` bắt cặp với phần tử thứ `n - 1 - i`. Mỗi bước được thay một phần tử bằng một số bất kỳ trong khoảng `1..limit`. Tìm số bước ít nhất để **mọi cặp có cùng một tổng**.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMoves(nums: int[], limit: int) → int`
+
+```text
+nums = [1, 2, 4, 3], limit = 4
+→ 1
+
+nums = [1, 2, 2, 1], limit = 2
+→ 2
+
+nums = [1, 2, 1, 2], limit = 2
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi tổng chung `s` từ `2` đến `2 · limit`, với mỗi `s` duyệt mọi cặp để đếm số bước. Có `2 · limit` giá trị `s` và `n / 2` cặp: O(n · limit), quá chậm khi cả hai cỡ 10⁵.
@@ -3882,6 +4664,28 @@ Ví dụ `nums = [1, 2, 4, 3]`, `limit = 4`: cặp `(1, 3)` có tổng 4, cặp 
 ### Bài toán hỏi gì
 
 Một hộp dạng lưới, mỗi ô có một tấm ván chéo: `1` nghiêng đẩy bi sang phải, `-1` nghiêng đẩy bi sang trái. Thả một viên bi vào đỉnh mỗi cột; với mỗi viên, cho biết nó rơi ra ở cột nào dưới đáy, hoặc `-1` nếu bị kẹt.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `findBall(grid: int[][]) → int[]`
+
+```text
+grid = [[1, 1, 1, -1, -1],
+        [1, 1, 1, -1, -1],
+        [-1, -1, -1, 1, 1],
+        [1, 1, 1, 1, -1],
+        [-1, -1, -1, -1, -1]]
+→ [1, -1, -1, -1, -1]
+
+grid = [[-1]]
+→ [-1]
+
+grid = [[1, 1, 1, 1, 1, 1],
+        [-1, -1, -1, -1, -1, -1],
+        [1, 1, 1, 1, 1, 1],
+        [-1, -1, -1, -1, -1, -1]]
+→ [0, 1, 2, 3, 4, -1]
+```
 
 ### Cách nghĩ
 
@@ -3966,6 +4770,21 @@ Viên bi ở cột 2 thì kẹt ngay hàng 0: ván ở cột 2 đẩy sang phả
 
 Cho ma trận 0/1, được phép sắp xếp lại thứ tự các **cột** tùy ý. Hỏi sau khi sắp xếp khéo nhất, hình chữ nhật con toàn số 1 lớn nhất có diện tích bao nhiêu.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestSubmatrix(matrix: int[][]) → int`
+
+```text
+matrix = [[0, 0, 1], [1, 1, 1], [1, 0, 1]]
+→ 4
+
+matrix = [[1, 0, 1, 0, 1]]
+→ 3
+
+matrix = [[1, 1, 0], [1, 0, 1]]
+→ 2
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi hoán vị cột rồi tìm hình chữ nhật toàn 1, số hoán vị là n!, vô vọng.
@@ -4044,6 +4863,21 @@ flowchart LR
 
 Một chuyến đi bắt đầu ở độ cao 0, mỗi phần tử của mảng cho biết độ cao thay đổi bao nhiêu khi sang điểm kế tiếp. Hãy tìm độ cao lớn nhất từng đạt được, tính cả điểm xuất phát.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestAltitude(gain: int[]) → int`
+
+```text
+gain = [-5, 1, 5, 0, -7]
+→ 1
+
+gain = [-4, -3, -2, -1, 4, 3, 2]
+→ 0
+
+gain = [7]
+→ 7
+```
+
 ### Cách nghĩ
 
 - Độ cao tại mỗi điểm **không được cho trực tiếp**, chỉ có "chênh lệch". Câu hỏi tự nhiên: làm sao đi từ chênh lệch về giá trị thật? Trả lời: cộng dồn, tức là **tổng tiền tố**.
@@ -4120,6 +4954,21 @@ flowchart TD
 
 Bạn đứng ở toạ độ `(x, y)`. Trong danh sách điểm, chỉ những điểm cùng hoành độ hoặc cùng tung độ với bạn là hợp lệ. Trả về chỉ số của điểm hợp lệ có khoảng cách Manhattan nhỏ nhất (bằng nhau thì lấy chỉ số nhỏ hơn), hoặc -1 nếu không có điểm nào.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `nearestValidPoint(x: int, y: int, points: int[][]) → int`
+
+```text
+x = 3, y = 4, points = [[1, 2], [3, 1], [2, 4], [2, 3], [4, 4]]
+→ 2
+
+x = 3, y = 4, points = [[3, 4]]
+→ 0
+
+x = 3, y = 4, points = [[2, 3]]
+→ -1
+```
+
 ### Cách nghĩ
 
 - Đây là bài **"tìm phần tử tốt nhất theo điều kiện"** cơ bản: một lượt duyệt, lọc theo điều kiện, giữ lại ứng viên tốt nhất.
@@ -4189,6 +5038,21 @@ Bước cuối minh hoạ vì sao phải so sánh **nhỏ hơn hẳn**: điểm 
 ### Bài toán hỏi gì
 
 Hai thanh nhớ có lượng bộ nhớ trống ban đầu cho trước. Ở giây thứ `i` (bắt đầu từ 1), một chương trình lấy `i` đơn vị từ thanh đang trống nhiều hơn (hòa thì lấy thanh thứ nhất). Khi thanh được chọn không đủ `i` đơn vị, chương trình sập. Hãy trả về giây sập và lượng trống còn lại của hai thanh.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `memLeak(memory1: int, memory2: int) → int[]`
+
+```text
+memory1 = 2, memory2 = 2
+→ [3, 1, 0]
+
+memory1 = 8, memory2 = 11
+→ [6, 0, 4]
+
+memory1 = 0, memory2 = 0
+→ [1, 0, 0]
+```
 
 ### Cách nghĩ
 
@@ -4272,6 +5136,23 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một chiếc hộp nhìn từ bên cạnh là một lưới gồm đá `'#'`, vật cản cố định `'*'` và ô trống `'.'`. Xoay hộp 90 độ theo chiều kim đồng hồ, rồi để trọng lực kéo mọi viên đá rơi xuống cho đến khi chạm vật cản, đá khác hoặc đáy. Hãy trả về lưới kết quả.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rotateTheBox(boxGrid: string[][]) → string[][]`
+
+```text
+boxGrid = [["#", ".", "#"]]
+→ [["."], ["#"], ["#"]]
+
+boxGrid = [["#", ".", "*", "."], ["#", "#", "*", "."]]
+→ [["#", "."], ["#", "#"], ["*", "*"], [".", "."]]
+
+boxGrid = [["#", "#", "*", ".", "*", "."],
+           ["#", "#", "#", "*", ".", "."],
+           ["#", "#", "#", ".", "#", "."]]
+→ [[".", "#", "#"], [".", "#", "#"], ["#", "#", "*"], ["#", "*", "."], ["#", ".", "*"], ["#", ".", "."]]
+```
 
 ### Cách nghĩ
 
@@ -4359,6 +5240,25 @@ flowchart TD
 
 Trong một lưới số, "hình thoi" là một hình vuông xoay 45 độ có bốn đỉnh nằm trên các ô; tổng của nó là tổng các ô **trên viền** (một ô đơn lẻ cũng là hình thoi kích thước 0). Trả về ba tổng **khác nhau** lớn nhất theo thứ tự giảm dần (ít hơn ba nếu không đủ).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `getBiggestThree(grid: int[][]) → int[]`
+
+```text
+grid = [[3, 4, 5, 1, 3],
+        [3, 3, 4, 2, 3],
+        [20, 30, 200, 40, 10],
+        [1, 5, 5, 4, 1],
+        [4, 3, 2, 2, 5]]
+→ [228, 216, 211]
+
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ [20, 9, 8]
+
+grid = [[7, 7, 7]]
+→ [7]
+```
+
 ### Cách nghĩ
 
 - **Mô tả một hình thoi bằng con số:** chọn đỉnh trên `(r, c)` và nửa bề rộng `k`. Hai đỉnh bên là `(r + k, c - k)` và `(r + k, c + k)`, đỉnh dưới là `(r + 2k, c)`. Hình thoi hợp lệ khi ba đỉnh này nằm trong lưới. Có thể liệt kê đầy đủ mà không bỏ sót hay lặp.
@@ -4442,6 +5342,24 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trong một lưới số nguyên, tìm cạnh của hình vuông con lớn nhất mà mọi hàng, mọi cột và cả hai đường chéo của nó đều có cùng một tổng. Một ô đơn lẻ luôn thỏa, nên đáp án ít nhất là 1.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestMagicSquare(grid: int[][]) → int`
+
+```text
+grid = [[7, 1, 4, 5, 6],
+        [2, 5, 1, 6, 4],
+        [1, 5, 4, 3, 2],
+        [1, 2, 7, 3, 4]]
+→ 3
+
+grid = [[5, 1, 3, 1], [9, 3, 3, 1], [1, 3, 3, 8]]
+→ 2
+
+grid = [[42]]
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -4530,6 +5448,28 @@ flowchart LR
 
 Một lưới có số hàng và số cột đều chẵn được chia thành các **vòng** chữ nhật lồng nhau (như vỏ hành). Xoay mỗi vòng ngược chiều kim đồng hồ `k` bước, mỗi bước mọi phần tử của vòng dịch sang ô kế tiếp, rồi trả về lưới.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `rotateGrid(grid: int[][], k: int) → int[][]`
+
+```text
+grid = [[40, 10], [30, 20]], k = 1
+→ [[10, 20], [40, 30]]
+
+grid = [[1, 2, 3, 4],
+        [5, 6, 7, 8],
+        [9, 10, 11, 12],
+        [13, 14, 15, 16]]
+k = 2
+→ [[3, 4, 8, 12],
+   [2, 11, 10, 16],
+   [1, 7, 6, 15],
+   [5, 9, 13, 14]]
+
+grid = [[1, 2], [3, 4]], k = 4
+→ [[1, 2], [3, 4]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng bước một: mỗi bước dịch cả vòng mất O(độ dài vòng), làm `k` lần. Nhưng `k` có thể tới 10^9, nên cách này quá chậm.
@@ -4609,6 +5549,25 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Trên bàn cờ 8 × 8 gồm ô đen, ô trắng và ô trống, người chơi đặt một quân màu của mình vào một ô trống. Nước đi hợp lệ nếu theo một hướng thẳng nào đó (ngang, dọc hoặc chéo), quân mới trở thành **một đầu** của một đoạn dài ít nhất ba ô, hai đầu cùng màu người chơi và mọi ô ở giữa đều mang màu đối phương. Hỏi nước đi có hợp lệ không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkMove(board: string[][], rMove: int, cMove: int, color: string) → bool`
+
+```text
+board = [[".", ".", ".", "B", ".", ".", ".", "."],
+         [".", ".", ".", "W", ".", ".", ".", "."],
+         [".", ".", ".", "W", ".", ".", ".", "."],
+         [".", ".", ".", "W", ".", ".", ".", "."],
+         ["W", "B", "B", ".", "W", "W", "W", "B"],
+         [".", ".", ".", "B", ".", ".", ".", "."],
+         [".", ".", ".", "B", ".", ".", ".", "."],
+         [".", ".", ".", "W", ".", ".", ".", "."]]
+rMove = 4
+cMove = 3
+color = "B"
+→ true
+```
 
 ### Cách nghĩ
 
@@ -4699,6 +5658,24 @@ Ví dụ: đặt quân đen, đi xuống gặp `W, W, W` rồi gặp `B`: đoạ
 
 Một bảng ô chữ có ô trống (`' '`), ô bị chặn (`'#'`) và ô đã có sẵn chữ cái. Hỏi có thể điền một từ vào bảng theo hàng ngang hoặc cột dọc, đọc theo chiều nào cũng được, sao cho từ lấp **kín** một dãy ô không bị chặn (hai đầu dãy phải là `'#'` hoặc mép bảng) và mọi chữ cái có sẵn trong dãy đều khớp với từ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `placeWordInCrossword(board: string[][], word: string) → bool`
+
+```text
+board = [["#", " ", "#"], [" ", " ", "#"], ["#", "c", " "]]
+word = "abc"
+→ true
+
+board = [[" ", "#", "a"], [" ", "#", "c"], [" ", "#", "a"]]
+word = "ac"
+→ false
+
+board = [["#", " ", "#"], [" ", " ", "#"], ["#", " ", "c"]]
+word = "ca"
+→ true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử mọi ô làm điểm bắt đầu, mọi hướng trong 4 hướng, kiểm tra ô trước điểm đầu và ô sau điểm cuối có bị chặn không, rồi so từng chữ. Làm được, nhưng rất dễ sai ở các điều kiện biên.
@@ -4779,6 +5756,21 @@ Ví dụ khe `a _ c` khớp với từ `cba` vì từ đảo là `abc`: ô 0 là
 
 Cho một mảng một chiều và hai số `m`, `n`. Hãy xếp các phần tử thành một ma trận `m` hàng, `n` cột theo đúng thứ tự, lấp từng hàng từ trái sang phải. Nếu mảng không có đúng `m · n` phần tử thì trả về ma trận rỗng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `construct2DArray(original: int[], m: int, n: int) → int[][]`
+
+```text
+original = [1, 2, 3, 4], m = 2, n = 2
+→ [[1, 2], [3, 4]]
+
+original = [1, 2, 3], m = 1, n = 3
+→ [[1, 2, 3]]
+
+original = [1, 2], m = 1, n = 1
+→ []
+```
+
 ### Cách nghĩ
 
 - Bài không có "mẹo" thuật toán; điều cần thấy là **mảng phẳng và ma trận theo hàng (row-major) là cùng một dữ liệu**: ô `(r, c)` nằm ở chỉ số phẳng `r · n + c`, và ngược lại chỉ số `i` ứng với ô `(i / n, i % n)`.
@@ -4853,6 +5845,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một hàng người xếp hàng mua vé, mỗi người cần một số vé. Mỗi giây người đầu hàng mua đúng một vé; nếu còn cần thêm thì quay về cuối hàng, mua đủ rồi thì rời đi. Hỏi sau bao nhiêu giây người ở vị trí `k` mua xong.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `timeRequiredToBuy(tickets: int[], k: int) → int`
+
+```text
+tickets = [2, 3, 2], k = 2
+→ 6
+
+tickets = [5, 1, 1, 1], k = 0
+→ 8
+
+tickets = [1], k = 0
+→ 1
+```
 
 ### Cách nghĩ
 
@@ -4929,6 +5936,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một robot đứng ở một ô của lưới `n x n` và nhận chuỗi lệnh `L`, `R`, `U`, `D`. Với mỗi chỉ số `i`, cho robot xuất phát lại từ ô ban đầu và thực hiện các lệnh từ `i` trở đi; hãy đếm robot làm được bao nhiêu lệnh trước khi bước ra khỏi lưới (hoặc hết lệnh).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `executeInstructions(n: int, startPos: int[], s: string) → int[]`
+
+```text
+n = 3, startPos = [0, 1], s = "RRDDLU"
+→ [1, 5, 4, 3, 1, 0]
+
+n = 2, startPos = [1, 1], s = "LURD"
+→ [4, 1, 0, 0]
+
+n = 1, startPos = [0, 0], s = "LRUD"
+→ [0, 0, 0, 0]
+```
 
 ### Cách nghĩ
 
@@ -5018,6 +6040,29 @@ flowchart TD
 
 Cho một lưới nhị phân, ô 1 là ô bị chiếm, ô 0 là ô trống. Ta có tem hình chữ nhật kích thước cố định (không được xoay), được đặt nhiều lần, được chồng lên nhau, nhưng phải nằm trọn trong lưới và không được phủ lên ô bị chiếm nào. Hỏi có phủ kín được mọi ô trống hay không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `possibleToStamp(grid: int[][], stampHeight: int, stampWidth: int) → bool`
+
+```text
+grid = [[1, 0, 0, 0],
+        [1, 0, 0, 0],
+        [1, 0, 0, 0],
+        [1, 0, 0, 0],
+        [1, 0, 0, 0]]
+stampHeight = 4
+stampWidth = 3
+→ true
+
+grid = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+stampHeight = 2
+stampWidth = 2
+→ false
+
+grid = [[1, 1], [1, 1]], stampHeight = 3, stampWidth = 3
+→ true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử chọn tập vị trí đặt tem, hoặc với mỗi ô trống thử mọi vị trí tem có thể chứa nó và kiểm tra từng ô trong tem. Kiểm tra một vị trí tốn O(h·w), tổng cộng O(m·n·h·w), quá chậm khi lưới tới 10^5 ô.
@@ -5106,6 +6151,21 @@ Ví dụ lưới chéo 4×4 có các ô 1 trên đường chéo chính, tem 2×2
 
 Cho mảng `nums` và một giá trị `pivot` có trong mảng. Sắp lại mảng thành ba khối: các giá trị nhỏ hơn `pivot`, rồi mọi giá trị bằng `pivot`, rồi các giá trị lớn hơn. Trong khối "nhỏ hơn" và khối "lớn hơn", thứ tự tương đối ban đầu phải được giữ nguyên.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `pivotArray(nums: int[], pivot: int) → int[]`
+
+```text
+nums = [9, 12, 5, 10, 14, 3, 10], pivot = 10
+→ [9, 5, 3, 10, 10, 12, 14]
+
+nums = [-3, 4, 3, 2], pivot = 2
+→ [-3, 2, 4, 3]
+
+nums = [7], pivot = 7
+→ [7]
+```
+
 ### Cách nghĩ
 
 - **Phản xạ đầu tiên:** đây là phân hoạch ba phần kiểu cờ Hà Lan ([75. Sort Colors](02-hai-con-tro.md#p0075)). Nhưng phân hoạch bằng hoán đổi tại chỗ **không ổn định**: nó làm xáo trộn thứ tự các phần tử cùng khối. Đề lại yêu cầu ổn định.
@@ -5189,6 +6249,21 @@ flowchart TD
 
 Sắp xếp lại một mảng sao cho các giá trị ở **vị trí chẵn** tăng dần (không giảm) khi xét riêng với nhau, còn các giá trị ở **vị trí lẻ** giảm dần (không tăng) khi xét riêng với nhau. Giá trị không được chuyển giữa vị trí chẵn và vị trí lẻ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortEvenOdd(nums: int[]) → int[]`
+
+```text
+nums = [4, 1, 2, 3]
+→ [2, 3, 4, 1]
+
+nums = [2, 1]
+→ [2, 1]
+
+nums = [5]
+→ [5]
+```
+
 ### Cách nghĩ
 
 - **Quan sát chính:** hai nhóm vị trí chẵn và lẻ **không bao giờ tương tác**. Một giá trị ở vị trí chẵn chỉ đổi chỗ với giá trị ở vị trí chẵn khác. Vậy đây thực chất là **hai bài sắp xếp độc lập** đặt xen kẽ trên cùng một mảng.
@@ -5265,6 +6340,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Một "đồi" là một đoạn liên tiếp các giá trị bằng nhau mà hai hàng xóm khác giá trị gần nhất ở hai bên đều nhỏ hơn nó; "thung lũng" là đoạn mà hai hàng xóm đó đều lớn hơn. Đoạn nào thiếu hàng xóm khác giá trị ở một bên thì không tính. Đếm tổng số đồi và thung lũng, mỗi đoạn bằng nhau chỉ tính một lần.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countHillValley(nums: int[]) → int`
+
+```text
+nums = [2, 4, 1, 1, 6, 5]
+→ 3
+
+nums = [6, 6, 5, 5, 4, 1]
+→ 0
+
+nums = [1, 2, 3]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -5347,6 +6437,25 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Trên một lưới số nguyên dương, một "đường có góc" đi thẳng theo hàng hoặc cột và được rẽ 90 độ nhiều nhất một lần, không đi lại ô cũ. Tìm số chữ số 0 ở cuối lớn nhất của tích các ô trên một đường như vậy.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxTrailingZeros(grid: int[][]) → int`
+
+```text
+grid = [[23, 17, 15, 3, 20],
+        [8, 1, 20, 27, 11],
+        [9, 4, 6, 2, 21],
+        [40, 9, 1, 10, 6],
+        [22, 7, 4, 5, 3]]
+→ 3
+
+grid = [[4, 3, 2], [7, 6, 1], [8, 8, 8]]
+→ 0
+
+grid = [[7]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -5436,6 +6545,27 @@ flowchart LR
 
 Trên lưới `m x n` có một số lính gác và một số bức tường. Mỗi lính gác nhìn thẳng theo bốn hướng cho tới khi bị tường hoặc lính gác khác chắn. Đếm số ô trống không bị ai nhìn thấy.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countUnguarded(m: int, n: int, guards: int[][], walls: int[][]) → int`
+
+```text
+m = 4
+n = 6
+guards = [[0, 0], [1, 1], [2, 3]]
+walls = [[0, 1], [2, 2], [1, 4]]
+→ 7
+
+m = 3
+n = 3
+guards = [[1, 1]]
+walls = [[0, 1], [1, 0], [2, 1], [1, 2]]
+→ 4
+
+m = 1, n = 2, guards = [[0, 0]], walls = [[0, 1]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** từ mỗi lính gác bắn bốn "tia" cho tới khi bị chặn. Nghe ổn, nhưng nếu có nhiều lính gác cùng nhìn dọc một hành lang dài, các tia đi lại trên cùng những ô đó nhiều lần; trường hợp xấu gần O(m·n·(m + n)).
@@ -5514,6 +6644,27 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thiết kế một cấu trúc nhận lần lượt các đoạn số nguyên đóng `[left, right]`, và bất cứ lúc nào cũng trả lời được: hợp của tất cả các đoạn đã thêm phủ bao nhiêu số nguyên khác nhau.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Lớp cần viết:**
+
+```text
+CountIntervals()
+add(left: int, right: int)
+count() → int
+```
+
+Ví dụ, các lệnh được gọi lần lượt:
+
+```text
+CountIntervals()
+add(2, 3)
+add(7, 10)
+count() → 6
+add(5, 8)
+count() → 8
+```
 
 ### Cách nghĩ
 
@@ -5606,6 +6757,21 @@ flowchart TD
 
 Một mảng có độ dài là lũy thừa của 2 được rút gọn liên tục: mỗi cặp phần tử kề nhau gộp thành một số, vị trí chẵn của mảng mới lấy **min** của cặp, vị trí lẻ lấy **max**. Trả về số duy nhất còn lại.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minMaxGame(nums: int[]) → int`
+
+```text
+nums = [1, 3, 5, 2, 4, 8, 2, 2]
+→ 1
+
+nums = [3]
+→ 3
+
+nums = [9, 4]
+→ 4
+```
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng** thuần tuý: đề đã mô tả chính xác quy trình, ta chỉ cần làm đúng và gọn.
@@ -5681,6 +6847,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Thu nhập bị đánh thuế theo bậc: mỗi bậc có một mức trần và một tỉ lệ phần trăm, áp dụng cho phần thu nhập nằm giữa mức trần của bậc trước và mức trần của bậc đó. Cho danh sách bậc (đã sắp xếp theo mức trần) và thu nhập, tính tổng tiền thuế phải nộp.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `calculateTax(brackets: int[][], income: int) → float`
+
+```text
+brackets = [[3, 50], [7, 10], [12, 25]], income = 10
+→ 2.65
+
+brackets = [[1, 0], [4, 25], [5, 50]], income = 2
+→ 0.25
+
+brackets = [[2, 50]], income = 0
+→ 0.0
+```
+
+- Kết quả là số thực, được phép sai số rất nhỏ.
 
 ### Cách nghĩ
 
@@ -5760,6 +6943,21 @@ flowchart TD
 
 Một ma trận vuông là "ma trận X" khi mọi ô trên **hai đường chéo** đều khác 0 và mọi ô còn lại đều bằng 0. Kiểm tra ma trận đã cho có phải ma trận X không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `checkXMatrix(grid: int[][]) → bool`
+
+```text
+grid = [[2, 0, 0, 1], [0, 3, 1, 0], [0, 5, 2, 0], [4, 0, 0, 2]]
+→ true
+
+grid = [[5, 7, 0], [0, 3, 1], [0, 5, 0]]
+→ false
+
+grid = [[1, 0, 2], [0, 3, 0], [4, 0, 5]]
+→ true
+```
+
 ### Cách nghĩ
 
 - Bài này không có thuật toán "thông minh hơn" việc xem từng ô, vì ô nào cũng có thể phá điều kiện. Điểm cần nghĩ là **mô tả hai đường chéo bằng chỉ số** cho chính xác.
@@ -5835,6 +7033,23 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Đặt lần lượt các giá trị của một danh sách liên kết vào lưới `m x n` theo đường xoắn ốc thuận chiều kim đồng hồ, bắt đầu từ góc trên bên trái. Những ô danh sách không đi tới được giữ giá trị `-1`.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `spiralMatrix(m: int, n: int, head: ListNode) → int[][]`
+
+```text
+m = 3, n = 5, head = [3, 0, 2, 6, 8, 1, 7, 9, 4, 2, 5, 5, 0]
+→ [[3, 0, 2, 6, 8], [5, 0, -1, -1, 1], [5, 2, 4, 9, 7]]
+
+m = 1, n = 4, head = [0, 1, 2]
+→ [[0, 1, 2, -1]]
+
+m = 1, n = 1, head = [7]
+→ [[7]]
+```
+
+- Danh sách liên kết được viết thành mảng các giá trị, từ đầu đến cuối.
 
 ### Cách nghĩ
 
@@ -5928,6 +7143,21 @@ Ví dụ lưới `3 x 3` với 9 giá trị `1..9`: đi phải `1 2 3`, rẽ xu�
 
 Cho một ma trận vuông `n × n`. Đếm số cặp (hàng `r`, cột `c`) mà dãy giá trị của hàng `r` (đọc trái sang phải) trùng hoàn toàn với dãy giá trị của cột `c` (đọc trên xuống dưới).
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `equalPairs(grid: int[][]) → int`
+
+```text
+grid = [[3, 2, 1], [1, 7, 6], [2, 7, 7]]
+→ 1
+
+grid = [[3, 1, 2, 2], [1, 4, 4, 5], [2, 4, 2, 2], [2, 4, 2, 2]]
+→ 3
+
+grid = [[5]]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** có `n²` cặp (hàng, cột), mỗi cặp so sánh `n` phần tử: O(n³). Với `n = 200` là 8 triệu phép so sánh, vẫn chạy được, nhưng có cách gọn hơn.
@@ -6018,6 +7248,21 @@ flowchart TD
 
 Có một dãy công việc, mỗi việc mang một loại. Phải làm đúng theo thứ tự cho sẵn, mỗi ngày làm tối đa một việc (hoặc nghỉ). Sau khi làm một việc loại `t`, phải chờ ít nhất `space` ngày trọn vẹn mới được làm việc loại `t` tiếp theo. Hỏi ngày nào thì xong việc cuối cùng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `taskSchedulerII(tasks: int[], space: int) → int`
+
+```text
+tasks = [1, 2, 1, 2, 3, 1], space = 3
+→ 9
+
+tasks = [5, 8, 8, 5], space = 2
+→ 6
+
+tasks = [7], space = 5
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng ngày một: mỗi ngày xem việc kế tiếp có được làm chưa, nếu chưa thì nghỉ. Số ngày có thể lên tới khoảng `n · (space + 1)`, tức 10¹⁰ khi `n` và `space` cỡ 10⁵. Quá chậm.
@@ -6101,6 +7346,25 @@ Lưu ý `nextFree[t] = day + space + 1`: phải có `space` ngày **trọn vẹn
 
 Cho một lưới vuông `n × n`. Tạo lưới mới kích thước `(n − 2) × (n − 2)`, trong đó ô `(i, j)` chứa giá trị lớn nhất của khối 3 × 3 có góc trên trái tại `(i, j)` trong lưới gốc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `largestLocal(grid: int[][]) → int[][]`
+
+```text
+grid = [[9, 9, 8, 1], [5, 6, 2, 6], [8, 2, 6, 4], [6, 2, 2, 2]]
+→ [[9, 9], [8, 6]]
+
+grid = [[1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1],
+        [1, 1, 2, 1, 1],
+        [1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1]]
+→ [[2, 2, 2], [2, 2, 2], [2, 2, 2]]
+
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ [[9]]
+```
+
 ### Cách nghĩ
 
 - **Cách trực tiếp:** mỗi ô kết quả chỉ nhìn đúng 9 ô của lưới gốc. Tính thẳng tốn `9 · (n − 2)²` phép so sánh. Với `n ≤ 100` đó là chưa tới 10⁵ phép tính: quá đủ nhanh.
@@ -6178,6 +7442,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Một "đồng hồ cát" trong ma trận gồm 7 ô: ba ô liền nhau ở một hàng, ô chính giữa của hàng dưới nó, và ba ô liền nhau ở hàng tiếp theo, cùng các cột. Tìm tổng lớn nhất của một đồng hồ cát nằm trọn trong lưới.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `maxSum(grid: int[][]) → int`
+
+```text
+grid = [[6, 2, 1, 3], [4, 2, 1, 5], [9, 2, 8, 7], [4, 1, 2, 9]]
+→ 30
+
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ 35
+
+grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -6268,6 +7547,21 @@ Ví dụ lưới 3 × 3 chứa 1..9 chỉ có đúng một đồng hồ cát: `1
 
 Các công việc được làm nối tiếp nhau, bắt đầu từ thời điểm 0. Mỗi bản ghi cho biết ai làm việc đó và thời điểm việc đó kết thúc. Tìm nhân viên làm **một** việc lâu nhất; nếu hòa thì chọn mã nhân viên nhỏ nhất.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `hardestWorker(n: int, logs: int[][]) → int`
+
+```text
+n = 10, logs = [[0, 3], [2, 5], [0, 9], [1, 15]]
+→ 1
+
+n = 26, logs = [[1, 1], [3, 7], [2, 12], [7, 17]]
+→ 3
+
+n = 2, logs = [[0, 10], [1, 20]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Dữ liệu cho thời điểm kết thúc, không cho thời lượng.** Câu hỏi đầu tiên là: việc thứ `i` bắt đầu khi nào? Vì các việc nối tiếp liền nhau, nó bắt đầu đúng lúc việc trước kết thúc. Vậy thời lượng = `leave_i − leave_{i−1}`, với việc đầu tiên thì "kết thúc trước đó" là 0.
@@ -6351,6 +7645,21 @@ flowchart TD
 
 Duyệt mảng từ trái sang phải; mỗi khi một phần tử bằng phần tử ngay sau nó thì nhân đôi phần tử đó và đặt phần tử sau thành 0. Các thao tác này làm tuần tự trên mảng đang thay đổi. Sau cùng, dồn mọi số 0 về cuối mảng nhưng giữ nguyên thứ tự các số khác 0.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `applyOperations(nums: int[]) → int[]`
+
+```text
+nums = [1, 2, 2, 1, 1, 0]
+→ [1, 4, 2, 0, 0, 0]
+
+nums = [0, 1]
+→ [1, 0]
+
+nums = [0, 0]
+→ [0, 0]
+```
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: chỉ cần làm đúng những gì mô tả, nhưng phải để ý hai chỗ dễ sai.
@@ -6430,6 +7739,21 @@ flowchart LR
 
 Lặp lại việc rút ra số nhỏ nhất và số lớn nhất còn lại trong mảng, ghi lại trung bình cộng của hai số đó. Hỏi có bao nhiêu giá trị trung bình **khác nhau**.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `distinctAverages(nums: int[]) → int`
+
+```text
+nums = [4, 1, 4, 0, 3, 5]
+→ 2
+
+nums = [1, 100]
+→ 1
+
+nums = [7, 7, 7, 7]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng đúng như đề: mỗi lượt tìm min và max (O(n)) rồi xóa khỏi mảng. Tổng O(n²): chạy được với n nhỏ nhưng làm thừa việc.
@@ -6501,6 +7825,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho ma trận nhị phân `m × n`. Với mỗi ô, tính (số chữ số 1 trên hàng của nó + số chữ số 1 trên cột của nó) trừ đi (số chữ số 0 trên hàng + số chữ số 0 trên cột), và trả về ma trận các giá trị đó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `onesMinusZeros(grid: int[][]) → int[][]`
+
+```text
+grid = [[0, 1, 1], [1, 0, 1], [0, 0, 1]]
+→ [[0, 0, 4], [0, 0, 4], [-2, -2, 2]]
+
+grid = [[1, 1, 1], [1, 1, 1]]
+→ [[5, 5, 5], [5, 5, 5]]
+
+grid = [[0]]
+→ [[-2]]
+```
 
 ### Cách nghĩ
 
@@ -6577,6 +7916,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho danh sách các đoạn số nguyên (tính cả hai đầu mút). Cần chia chúng vào hai nhóm (nhóm nào cũng có thể rỗng) sao cho hai đoạn có điểm chung luôn nằm cùng nhóm. Đếm số cách chia, lấy dư cho 10^9 + 7.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countWays(ranges: int[][]) → int`
+
+```text
+ranges = [[6, 10], [5, 15]]
+→ 2
+
+ranges = [[1, 3], [10, 20], [2, 5], [4, 8]]
+→ 4
+
+ranges = [[0, 0]]
+→ 2
+```
 
 ### Cách nghĩ
 
@@ -6660,6 +8014,21 @@ flowchart TD
 
 Hai người chơi bowling, mỗi người có danh sách số ki đổ ở từng lượt. Một lượt được tính gấp đôi nếu một trong hai lượt ngay trước đó của chính người đó đổ đủ 10 ki. So tổng điểm: trả về 1 hoặc 2 cho người cao hơn, 0 nếu hòa.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `isWinner(player1: int[], player2: int[]) → int`
+
+```text
+player1 = [4, 10, 7, 9], player2 = [6, 5, 2, 3]
+→ 1
+
+player1 = [3, 5, 7, 6], player2 = [8, 10, 10, 2]
+→ 2
+
+player1 = [2, 3], player2 = [4, 1]
+→ 0
+```
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng thuần**: không có mẹo, chỉ cần cài đúng luật.
@@ -6732,6 +8101,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một hoán vị của `1..n`. Chỉ được đổi chỗ hai phần tử kề nhau. Hỏi cần ít nhất bao nhiêu lần đổi để số 1 đứng đầu và số `n` đứng cuối (các số còn lại ở đâu cũng được).
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `semiOrderedPermutation(nums: int[]) → int`
+
+```text
+nums = [2, 1, 4, 3]
+→ 2
+
+nums = [2, 4, 1, 3]
+→ 3
+
+nums = [1, 3, 4, 2, 5]
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -6810,6 +8194,21 @@ flowchart TD
 
 Một xe tải đi 10 km cho mỗi lít trong bình chính. Cứ mỗi lần bình chính dùng hết đúng 5 lít, nếu bình phụ còn nhiên liệu thì 1 lít được chuyển sang bình chính. Tính quãng đường tối đa xe đi được.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `distanceTraveled(mainTank: int, additionalTank: int) → int`
+
+```text
+mainTank = 5, additionalTank = 10
+→ 60
+
+mainTank = 1, additionalTank = 2
+→ 10
+
+mainTank = 4, additionalTank = 100
+→ 40
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng lít một, đếm số lít đã dùng và chuyển nhiên liệu đúng lúc. Được, nhưng dễ nhầm điều kiện "đúng 5 lít".
@@ -6881,6 +8280,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Cho một ma trận số nguyên, dựng ma trận cùng kích thước mà mỗi ô chứa **tích của tất cả các ô còn lại**, lấy modulo 12345.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `constructProductMatrix(grid: int[][]) → int[][]`
+
+```text
+grid = [[1, 2], [3, 4]]
+→ [[24, 12], [8, 6]]
+
+grid = [[12345], [2], [1]]
+→ [[2], [0], [0]]
+
+grid = [[7]]
+→ [[1]]
+```
 
 ### Cách nghĩ
 
@@ -6963,6 +8377,21 @@ flowchart TD
 
 Cho một lưới số nguyên không âm. Mỗi thao tác tăng một ô lên 1 đơn vị. Cần ít nhất bao nhiêu thao tác để mọi cột đều **tăng ngặt** khi đọc từ trên xuống dưới?
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minimumOperations(grid: int[][]) → int`
+
+```text
+grid = [[3, 2], [1, 3], [3, 4], [0, 1]]
+→ 15
+
+grid = [[3, 2, 1], [2, 1, 0], [1, 2, 3]]
+→ 12
+
+grid = [[5, 7, 9]]
+→ 0
+```
+
 ### Cách nghĩ
 
 - **Quan sát 1:** thao tác chỉ đụng đến một ô, và điều kiện chỉ nói về từng cột. Vậy các cột **độc lập**: tổng chi phí là tổng chi phí từng cột.
@@ -7039,6 +8468,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Đi qua lưới theo kiểu "rắn bò": hàng đầu từ trái sang phải, hàng sau từ phải sang trái, cứ thế xen kẽ. Trên đường đi, lấy ô thứ nhất, bỏ ô thứ hai, lấy ô thứ ba... và trả về các giá trị đã lấy theo thứ tự đi.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `zigzagTraversal(grid: int[][]) → int[]`
+
+```text
+grid = [[1, 2], [3, 4]]
+→ [1, 4]
+
+grid = [[2, 1], [2, 1], [2, 1]]
+→ [2, 1, 2]
+
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+→ [1, 3, 5, 7, 9]
+```
 
 ### Cách nghĩ
 
@@ -7124,6 +8568,24 @@ flowchart TD
 
 Có một nhật ký sự kiện (không theo thứ tự thời gian) gồm tin nhắn và sự kiện "người dùng ngoại tuyến". Tin nhắn có thể nhắc danh sách id cụ thể, nhắc tất cả (`ALL`), hoặc nhắc mọi người đang trực tuyến (`HERE`). Người dùng ngoại tuyến sẽ tự trực tuyến trở lại sau 60 đơn vị thời gian. Đếm số lần mỗi người được nhắc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countMentions(numberOfUsers: int, events: string[][]) → int[]`
+
+```text
+numberOfUsers = 2
+events = [["MESSAGE", "10", "id1 id0"], ["OFFLINE", "11", "0"], ["MESSAGE", "71", "HERE"]]
+→ [2, 2]
+
+numberOfUsers = 2
+events = [["MESSAGE", "10", "id1 id0"], ["OFFLINE", "11", "0"], ["MESSAGE", "12", "ALL"]]
+→ [2, 2]
+
+numberOfUsers = 2
+events = [["OFFLINE", "10", "0"], ["MESSAGE", "12", "HERE"]]
+→ [0, 1]
+```
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: phát lại các sự kiện theo đúng thứ tự thời gian, giữ trạng thái từng người.
@@ -7200,6 +8662,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Cho ma trận vuông. Sắp xếp lại từng đường chéo chạy từ trên-trái xuống dưới-phải: các đường chéo nằm ở nửa dưới-trái (kể cả đường chéo chính) xếp **giảm dần**, các đường chéo ở nửa trên-phải xếp **tăng dần**.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `sortMatrix(grid: int[][]) → int[][]`
+
+```text
+grid = [[1, 7, 3], [9, 8, 2], [4, 5, 6]]
+→ [[8, 2, 3], [9, 6, 7], [4, 5, 1]]
+
+grid = [[0, 1], [1, 2]]
+→ [[2, 1], [1, 0]]
+
+grid = [[1]]
+→ [[1]]
+```
 
 ### Cách nghĩ
 
@@ -7289,6 +8766,21 @@ flowchart LR
 
 Có `n` phù thủy làm việc theo dây chuyền và `m` lọ thuốc được pha lần lượt. Phù thủy `i` cần `skill[i] * mana[j]` đơn vị thời gian cho lọ `j`; mỗi phù thủy chỉ làm một lọ một lúc, và lọ thuốc phải được chuyền **ngay lập tức** sang phù thủy kế tiếp khi xong (không được chờ giữa chừng). Tìm thời điểm lọ cuối cùng hoàn thành.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minTime(skill: int[], mana: int[]) → int`
+
+```text
+skill = [1, 5, 2, 4], mana = [5, 1, 4, 2]
+→ 110
+
+skill = [1, 1, 1], mana = [1, 1, 1]
+→ 5
+
+skill = [1, 2, 3, 4], mana = [1, 2]
+→ 21
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** mô phỏng từng mốc thời gian, hoặc thử dời thời điểm bắt đầu của mỗi lọ từng đơn vị một cho tới khi không xung đột. Thời gian có thể lên tới cỡ 10^14, nên không thể đi từng bước.
@@ -7374,6 +8866,22 @@ sequenceDiagram
 
 Có một "chương trình" gồm các lệnh `add` và `jump`, mỗi lệnh kèm một giá trị. Bắt đầu ở lệnh 0 với điểm 0: lệnh `add` cộng giá trị vào điểm rồi sang lệnh kế tiếp, lệnh `jump` nhảy đi một khoảng bằng giá trị. Chương trình dừng khi ra khỏi danh sách hoặc quay lại một lệnh đã chạy. Trả về điểm cuối cùng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `calculateScore(instructions: string[], values: int[]) → int`
+
+```text
+instructions = ["jump", "add", "add", "jump", "add", "jump"]
+values = [2, 1, 3, 1, -2, -3]
+→ 1
+
+instructions = ["jump", "add", "add"], values = [3, 1, 1]
+→ 0
+
+instructions = ["jump"], values = [0]
+→ 0
+```
+
 ### Cách nghĩ
 
 - Đề bài đã mô tả đúng một quy trình, nên cách tự nhiên là **mô phỏng**. Câu hỏi duy nhất là: mô phỏng có thể chạy mãi không?
@@ -7457,6 +8965,24 @@ flowchart LR
 
 Điền các số `0 .. 4^N - 1` vào lưới `2^N × 2^N` (mỗi số một lần) sao cho lưới "đặc biệt": mọi số ở góc phần tư trên-phải nhỏ hơn mọi số ở dưới-phải, những số này nhỏ hơn dưới-trái, và dưới-trái nhỏ hơn trên-trái; đồng thời mỗi góc phần tư cũng phải đặc biệt theo cùng quy tắc.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `specialGrid(N: int) → int[][]`
+
+```text
+N = 0
+→ [[0]]
+
+N = 1
+→ [[3, 0], [2, 1]]
+
+N = 2
+→ [[15, 12, 3, 0],
+   [14, 13, 2, 1],
+   [11, 8, 7, 4],
+   [10, 9, 6, 5]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** thử hoán vị rồi kiểm tra là vô vọng; nhưng đề thực ra gần như "đọc" luôn lời giải.
@@ -7537,6 +9063,21 @@ Ghép lại được lưới: hàng đầu `15 12 3 0`, hàng hai `14 13 2 1`, h
 
 Cho lưới số nguyên dương. Hỏi có thể cắt **một nhát thẳng** (giữa hai hàng hoặc giữa hai cột) để chia lưới thành hai phần khác rỗng có tổng bằng nhau không.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `canPartitionGrid(grid: int[][]) → bool`
+
+```text
+grid = [[1, 4], [2, 3]]
+→ true
+
+grid = [[1, 3], [2, 4]]
+→ false
+
+grid = [[5, 5]]
+→ true
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** với mỗi vị trí cắt, cộng lại cả hai phần: O((m + n) · m · n).
@@ -7603,6 +9144,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Giống phần I (một nhát cắt ngang hoặc dọc chia lưới thành hai phần), nhưng giờ được phép **bỏ qua một ô** ở một trong hai phần, miễn là phần đó vẫn **liên thông** sau khi bỏ ô. Hỏi có thể làm hai tổng bằng nhau không.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `canPartitionGrid(grid: int[][]) → bool`
+
+```text
+grid = [[1, 4], [2, 3]]
+→ true
+
+grid = [[1, 2], [3, 4]]
+→ true
+
+grid = [[1, 2, 4], [2, 3, 5]]
+→ false
+```
 
 ### Cách nghĩ
 
@@ -7692,6 +9248,21 @@ Bỏ ô `1` làm phần phải đứt thành `[4]` và `[2]`, nên đáp án là
 
 Với mỗi ô vuông con kích thước `k x k` trong lưới, tìm hiệu tuyệt đối nhỏ nhất giữa hai giá trị **khác nhau** bên trong nó (0 nếu mọi giá trị bằng nhau). Trả về ma trận các đáp án.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minAbsDiff(grid: int[][], k: int) → int[][]`
+
+```text
+grid = [[1, 8], [3, -2]], k = 2
+→ [[2]]
+
+grid = [[3, -1]], k = 1
+→ [[0, 0]]
+
+grid = [[1, -2, 3], [2, 3, 5]], k = 2
+→ [[1, 2]]
+```
+
 ### Cách nghĩ
 
 - **Đọc giới hạn:** lưới tối đa 30 x 30. Số cửa sổ tối đa vài trăm, mỗi cửa sổ tối đa 900 ô. Làm trực tiếp từng cửa sổ là đủ nhanh, không cần cấu trúc trượt phức tạp.
@@ -7771,6 +9342,30 @@ flowchart TD
 
 Cho một lưới số, một góc trên trái `(x, y)` và cạnh `k`. Lật ngược theo chiều dọc ô vuông `k × k` đó (hàng trên cùng đổi chỗ với hàng dưới cùng, và cứ thế vào trong), phần còn lại của lưới giữ nguyên.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `reverseSubmatrix(grid: int[][], x: int, y: int, k: int) → int[][]`
+
+```text
+grid = [[1, 2, 3, 4],
+        [5, 6, 7, 8],
+        [9, 10, 11, 12],
+        [13, 14, 15, 16]]
+x = 1
+y = 0
+k = 3
+→ [[1, 2, 3, 4],
+   [13, 14, 15, 8],
+   [9, 10, 11, 12],
+   [5, 6, 7, 16]]
+
+grid = [[3, 4, 2, 3], [2, 3, 4, 2]], x = 0, y = 2, k = 2
+→ [[3, 4, 4, 2], [2, 3, 2, 3]]
+
+grid = [[7]], x = 0, y = 0, k = 1
+→ [[7]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** sao chép ô vuông ra một mảng tạm, rồi ghi ngược lại. Đúng, nhưng tốn thêm O(k²) bộ nhớ.
@@ -7846,6 +9441,21 @@ Cột 3 (giá trị 8 và 16) nằm ngoài ô vuông nên không đổi.
 
 Tính tổng xen kẽ của mảng: cộng phần tử ở chỉ số chẵn, trừ phần tử ở chỉ số lẻ.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `alternatingSum(nums: int[]) → int`
+
+```text
+nums = [1, 3, 5, 7]
+→ -4
+
+nums = [100]
+→ 100
+
+nums = [1, 1]
+→ 0
+```
+
 ### Cách nghĩ
 
 - Dấu của mỗi phần tử chỉ phụ thuộc vào **tính chẵn lẻ của chỉ số**, không phụ thuộc vào giá trị hay các phần tử khác. Vậy chỉ cần một lượt duyệt, cộng hoặc trừ tùy chỉ số.
@@ -7920,6 +9530,27 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi ô khác 0 có giá trị `x` xét các ô cách nó không quá `x` hàng và `x` cột, trừ bốn ô ở đúng bốn góc của hình vuông đó. Đếm các ô khác 0 mà không ô nào được xét có giá trị lớn hơn nó.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `countLocalMaximums(matrix: int[][]) → int`
+
+```text
+matrix = [[0, 0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 2, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0, 0]]
+→ 1
+
+matrix = [[1, 2], [3, 4]]
+→ 1
+
+matrix = [[1, 0, 1], [0, 1, 0], [1, 0, 1]]
+→ 5
+```
 
 ### Cách nghĩ
 
@@ -8012,6 +9643,21 @@ flowchart LR
 
 Con đường có `n` vị trí; một số bóng đèn có sẵn chiếu sáng một khoảng quanh vị trí của nó. Mỗi bóng mới lắp thêm chiếu sáng chính nó và hai vị trí kề bên. Tìm số bóng mới ít nhất để mọi vị trí đều sáng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `minLights(lights: int[]) → int`
+
+```text
+lights = [0, 0, 0, 0]
+→ 2
+
+lights = [0, 0, 0, 2, 0]
+→ 1
+
+lights = [0]
+→ 1
+```
+
 ### Cách nghĩ
 
 - **Bước 1, biết chỗ nào đã sáng.** Mỗi bóng sẵn có chiếu sáng một đoạn `[i - v, i + v]` (cắt theo biên). Tô từng đoạn là O(n²) trong trường hợp xấu. Mẹo **mảng hiệu**: cộng 1 ở đầu đoạn, trừ 1 ngay sau cuối đoạn, rồi lấy tổng tiền tố; vị trí nào có tổng dương là đã sáng. Tất cả O(n).
@@ -8087,6 +9733,21 @@ flowchart TD
 
 Thang máy bắt đầu ở tầng 0 và phục vụ các yêu cầu tầng theo đúng thứ tự cho trước, mỗi giây đi một tầng. Tính tổng thời gian.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `elevatorRequests(n: int, requests: int[]) → int`
+
+```text
+n = 5, requests = [2, 1, 4, 3]
+→ 7
+
+n = 3, requests = [2, 0, 0]
+→ 4
+
+n = 1, requests = [0]
+→ 0
+```
+
 ### Cách nghĩ
 
 - Thứ tự đã cố định nên không có gì để tối ưu: thời gian chỉ là tổng quãng đường giữa các điểm dừng liên tiếp, bắt đầu từ tầng 0.
@@ -8159,6 +9820,24 @@ flowchart TD
 
 Cho lưới vuông `n x n`. Đầu tiên xoay vòng mỗi hàng sang trái theo số bước riêng của hàng đó, sau đó xoay vòng mỗi cột của lưới mới lên trên theo số bước riêng của cột. Trả về lưới cuối cùng.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `cyclicShift(n: int, grid: int[][], rowShift: int[], colShift: int[]) → int[][]`
+
+```text
+n = 2, grid = [[1, 2], [3, 4]], rowShift = [1, 0], colShift = [0, 1]
+→ [[2, 4], [3, 1]]
+
+n = 3
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+rowShift = [1, 2, 0]
+colShift = [2, 2, 1]
+→ [[7, 8, 5], [2, 3, 9], [6, 4, 1]]
+
+n = 1, grid = [[42]], rowShift = [0], colShift = [0]
+→ [[42]]
+```
+
 ### Cách nghĩ
 
 - **Ngây thơ:** dịch từng bước một (mỗi lần dịch một ô) rồi lặp `k` lần: đúng nhưng rườm rà và dễ sai.
@@ -8229,6 +9908,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Mỗi ô của lưới ghi một hướng (L, R, U, D). Bắt đầu ở ô góc trên trái, lần lượt đi theo hướng ghi trong ô hiện tại; dừng ngay trước bước sẽ ra khỏi lưới hoặc quay lại một ô đã đi qua, và trả về tọa độ ô cuối cùng.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `lastVisitedCell(grid: string[][]) → int[]`
+
+```text
+grid = [["R", "D"], ["U", "L"]]
+→ [1, 0]
+
+grid = [["R", "R", "R"]]
+→ [0, 2]
+
+grid = [["L"]]
+→ [0, 0]
+```
 
 ### Cách nghĩ
 
@@ -8304,6 +9998,21 @@ flowchart TD
 
 Alice và Bob dùng chung một chiếc ô qua nhiều ngày. Bob cần ô vào mọi ngày mưa; Alice chỉ cần vào ngày mưa mà ngày hôm sau cũng mưa. Khi cả hai cùng cần, ô thuộc về người đã nhận ít lần hơn (hòa thì Alice). Cho biết mỗi ngày ai nhận ô.
 
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `assignUmbrella(rain: int[]) → string[]`
+
+```text
+rain = [1, 1, 0, 1, 1]
+→ ["Alice", "Bob", "None", "Alice", "Bob"]
+
+rain = [0, 1, 0, 1]
+→ ["None", "Bob", "None", "Bob"]
+
+rain = [1]
+→ ["Bob"]
+```
+
 ### Cách nghĩ
 
 - Đây là bài **mô phỏng**: quy tắc mỗi ngày chỉ phụ thuộc vào ngày hôm nay, ngày mai và hai bộ đếm. Không có gì để tối ưu, chỉ cần làm đúng thứ tự kiểm tra.
@@ -8369,6 +10078,21 @@ flowchart LR
 ### Bài toán hỏi gì
 
 Có hai hàng: người lớn và trẻ em (Bob đứng cuối hàng trẻ em). Cứ mỗi 5 phút, bắt đầu từ phút 0, cửa hàng phát một túi 12 viên kẹo: bình thường 8 viên cho hàng trẻ em và 4 viên cho hàng người lớn, phần một hàng dùng không hết thì chuyển sang hàng kia. Hỏi Bob nhận kẹo vào phút thứ mấy.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `candyDistribution(numAdults: int, numChildren: int) → int`
+
+```text
+numAdults = 9, numChildren = 15
+→ 5
+
+numAdults = 6, numChildren = 16
+→ 5
+
+numAdults = 7, numChildren = 3
+→ 0
+```
 
 ### Cách nghĩ
 
@@ -8446,6 +10170,21 @@ flowchart TD
 ### Bài toán hỏi gì
 
 Lặp `k` lần một quy tắc cục bộ: ở mỗi bước, phần tử nào lớn hơn hẳn hàng xóm bên trái thì tăng 1, phần tử nào không lớn hơn hàng xóm bên phải thì giảm 1, mọi so sánh dựa trên mảng ở đầu bước. Trả về mảng sau đúng `k` bước.
+
+### Đầu vào, đầu ra và ví dụ
+
+**Hàm cần viết:** `simulateArray(nums: int[], k: int) → int[]`
+
+```text
+nums = [3, 1, 2, 4, 2], k = 1
+→ [3, 0, 2, 5, 2]
+
+nums = [1, 1, 2, 2], k = 2
+→ [-1, -1, 2, 2]
+
+nums = [5, 5], k = 3
+→ [2, 7]
+```
 
 ### Cách nghĩ
 
