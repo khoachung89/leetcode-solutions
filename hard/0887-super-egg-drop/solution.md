@@ -1,6 +1,6 @@
 # 887. Super Egg Drop
 
-**Difficulty:** Hard · **Tags:** Math, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/super-egg-drop/)
+**Difficulty:** Hard · **Tags:** Math, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/super-egg-drop/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
