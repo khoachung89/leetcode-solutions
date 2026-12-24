@@ -1,6 +1,6 @@
 # 773. Sliding Puzzle
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Backtracking, Breadth-First Search, Memoization, Matrix, Heuristic Search, Bidirectional Search, A* Search · [Problem on LeetCode](https://leetcode.com/problems/sliding-puzzle/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Backtracking, Breadth-First Search, Memoization, Matrix, Heuristic Search, Bidirectional Search, A* Search · [Problem on LeetCode](https://leetcode.com/problems/sliding-puzzle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
