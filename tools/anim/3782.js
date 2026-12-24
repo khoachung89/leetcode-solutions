@@ -1,0 +1,45 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3782, Last Remaining Integer After Alternating Deletion Operations. The survivors are always evenly spaced, so three numbers describe them: the first one, the gap and how many are left. Viewers play, pause, step or scrub, switch language, change speed and try random n. It reads like an alternating elimination visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [14] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [8] },
+    five: { name: ["Số 1 trụ tới cùng", "The 1 survives to the end"], input: [5] },
+  },
+  random() {
+    return [4 + Math.floor(Math.random() * 11)];
+  },
+  code: [
+    "start = 1, step = 1, count = n",
+    "while count > 1:",
+    ["    if lượt từ phải và count chẵn:", "    if going from the right and count is even:"],
+    ["        start += step     # số đầu bị xóa", "        start += step     # the first is deleted"],
+    "    step *= 2",
+    ["    count = làm tròn lên(count / 2)", "    count = ceil(count / 2)"],
+    ["    đổi chiều", "    switch direction"],
+    "return start",
+  ],
+
+  record([n]) {
+    const steps = [], pic = n <= 14, push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); }, num = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "."), numE = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","); let start = 1, step = 1, count = n, left = true, lz = 1; const P = []; while (count > 1) { const drop = !left && count % 2 === 0; P.push({ start, step, count, left, drop }); if (!left) lz += step; if (drop) start += step; step *= 2; count = Math.ceil(count / 2); left = !left; } const answer = start, rows = [];
+    if (n <= 5000) { let a = Array.from({ length: n }, (_, i) => i + 1), L = true; while (a.length > 1) { const k = L ? a.filter((_, i) => i % 2 === 0) : a.filter((_, i) => (a.length - 1 - i) % 2 === 0); if (pic) rows.push({ a, keep: k, L }); a = k; L = !L; } if (a[0] !== answer) throw new Error("the three numbers differ from really deleting"); if (pic) rows.push({ a, keep: a, L }); } const bad = lz !== answer, all = rows.length, seq = pic && n <= 14 ? rows.map((r) => (r.a.length <= 7 ? r.a.join(" ") : "")).filter(Boolean) : [];
+
+    push(0, ["Giữ một, bỏ một", "Keep one, drop one"], [`Viết các số từ 1 đến ${num(n)}. Lượt đầu đi <b>từ trái</b>: giữ số đầu, bỏ số kế, cứ thế. Lượt sau làm y vậy <b>từ phải</b>. Rồi lại từ trái…`, `Write the numbers from 1 to ${numE(n)}. The first pass goes <b>from the left</b>: keep the first, drop the next, and so on. The second does the same <b>from the right</b>. Then left again…`], { show: 1 });
+    push(0, ["Số cuối cùng còn lại", "The last number standing"], [`Lặp tới khi còn một số. Với n = ${num(n)}, đó là <b>${num(answer)}</b>.`, `Repeat until one number is left. For n = ${numE(n)} it is <b>${numE(answer)}</b>.`], { show: 1, hit: answer });
+    push(1, ["Lượt từ phải luôn xóa số đầu?", "Does a right pass always drop the first?"], bad ? [`Nếu mỗi lượt từ phải đều đẩy số đầu lên thì ra <b>${num(lz)}</b>, nhưng đúng là <b>${num(answer)}</b>. Số đầu chỉ mất khi số lượng còn lại là <b>số chẵn</b>.`, `If every right pass pushed the first number up, we would get <b>${numE(lz)}</b>, but the answer is <b>${numE(answer)}</b>. The first is lost only when the count is <b>even</b>.`] : ["Ở đây coi như vậy tình cờ vẫn đúng. Nhưng số đầu chỉ mất khi số lượng còn lại là <b>số chẵn</b>; nếu lẻ thì nó được giữ.", "Here assuming so happens to work. But the first number is lost only when the count is <b>even</b>; with an odd count it stays."], { show: 1, hit: bad ? lz : undefined, bad: true });
+    push(1, ["Xóa thật từng số?", "Really delete them?"], ["n có thể tới <b>một triệu tỉ</b>. Không máy nào chứa nổi danh sách đó.", "n can be <b>a quadrillion</b>. No machine can hold that list."], { show: 1 });
+    push(2, ["Những số còn lại luôn cách đều", "Survivors are always evenly spaced"], ["Dãy cách đều mà bỏ cách một thì vẫn <b>cách đều</b>, khoảng cách <b>gấp đôi</b>. Nên chỉ cần nhớ ba số: số đầu, khoảng cách, và còn bao nhiêu số.", "Drop every other one from an evenly spaced row and it stays <b>evenly spaced</b>, with <b>double</b> the gap. So remember just three numbers: the first, the gap and how many are left."], { show: 1, tri: [1, 1, n], lines: [0] });
+    const shown = P.slice(0, pic ? P.length : 3); shown.forEach((p, z) => { const nx = P[z + 1] || { start: answer, step: p.step * 2, count: 1 }, side = p.left ? ["từ trái", "from the left"] : ["từ phải", "from the right"]; push(2, [`Lượt ${z + 1}: ${side[0]}`, `Pass ${z + 1}: ${side[1]}`], p.left ? [`Còn ${num(p.count)} số. Đi từ trái thì <b>số đầu ${num(p.start)} luôn được giữ</b>, các số gạch chéo bị bỏ.`, `${numE(p.count)} numbers left. Going from the left, <b>the first, ${numE(p.start)}, is always kept</b>; the crossed ones go.`] : p.drop ? [`Còn ${num(p.count)} số, là <b>số chẵn</b>. Đi từ phải thì cặp cuối cùng bỏ mất số đầu ${num(p.start)}.`, `${numE(p.count)} numbers left, an <b>even</b> count. Going from the right, the last pair drops the first number, ${numE(p.start)}.`] : [`Còn ${num(p.count)} số, là <b>số lẻ</b>. Đi từ phải thì số đầu ${num(p.start)} đứng lẻ một mình nên được giữ.`, `${numE(p.count)} numbers left, an <b>odd</b> count. Going from the right, the first number, ${numE(p.start)}, is left without a partner and stays.`], { show: z + 1, cut: true, tri: [p.start, p.step, p.count], lines: p.left ? [1, 2] : p.drop ? [2, 3] : [2] }); push(2, [`Còn lại ${num(nx.count)} số`, `${numE(nx.count)} left`], [`Số đầu ${nx.start === p.start ? "vẫn là" : `${num(p.start)} + ${num(p.step)} =`} <b>${num(nx.start)}</b>, khoảng cách <b>${num(nx.step)}</b>, còn <b>${num(nx.count)}</b> số.`, `The first is ${nx.start === p.start ? "still" : `${numE(p.start)} + ${numE(p.step)} =`} <b>${numE(nx.start)}</b>, the gap is <b>${numE(nx.step)}</b>, and <b>${numE(nx.count)}</b> remain${nx.count === 1 ? "s" : ""}.`], { show: z + 2, tri: [nx.start, nx.step, nx.count], chg: true, lines: [4, 5, 6] }); });
+    const end = { show: all, tri: [answer, step, 1], hit: answer, final: true }; push(3, [`Đáp án: ${num(answer)}`, `Answer: ${numE(answer)}`], [`Chỉ còn một số thì số đầu cũng là số cuối: <b>${num(answer)}</b>.`, `With one number left, the first is also the last: <b>${numE(answer)}</b>.`], { ...end, lines: [7] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi lượt số lượng giảm một nửa, nên một triệu tỉ số chỉ cần khoảng <b>50 lượt</b>. Bộ nhớ chỉ ba số.", "Each pass halves the count, so a quadrillion numbers take about <b>50 passes</b>. Memory is three numbers."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Đừng mô phỏng cả danh sách. Hãy hỏi <b>phần còn lại trông thế nào</b>: nếu luôn cách đều thì vài con số là đủ mô tả.", "Do not simulate the whole list. Ask <b>what the remainder looks like</b>: if it is always evenly spaced, a few numbers describe it."], end);
+    return { n, pic, rows, answer, steps };
+  },
+
+  draw(st, g, { n, pic, rows }) {
+    const { W } = g, side = W >= 640, num = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "."), numE = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","), h = 44, R = pic ? rows.length : 1, y0 = 26, lab = side ? 80 : 26, a = Math.min(46, (W - lab - 2) / Math.max(n, 1)), x0 = W / 2 - (n * a + lab) / 2 + lab, X = (v) => x0 + (v - .5) * a, sz = Math.min(34, a - 3), small = { size: side ? 14 : 12.5, c: "soft" };
+    if (pic) rows.forEach((r, z) => { if (z >= st.show) return; const last = z === st.show - 1, cut = z < st.show - 1 || st.cut, y = y0 + z * h, one = r.a.length === 1; g.text("w" + z, x0 - 7, y, one ? "" : side ? r.L ? ["từ trái →", "left →"] : ["từ phải ←", "right ←"] : r.L ? "→" : "←", { a: "end", size: side ? 14 : 17, bold: last, c: last ? "g1" : "soft" }); r.a.forEach((v) => { const gone = cut && !r.keep.includes(v), hit = st.hit === v, now = last && !st.final; g.box(`n${z}-${v}`, X(v), y, sz, 30, { t: v, size: Math.min(16, sz / 1.6), bold: !gone, r: 7, c: hit ? st.bad ? "red" : "g2" : gone ? "red" : "g0", fill: hit ? "solid" : gone ? "pane" : now ? "tint" : "pane", dim: gone && (last ? .75 : .35) }); if (gone) g.line(`c${z}-${v}`, X(v) - sz * .32, y + 10, X(v) + sz * .32, y - 10, { c: "red", w: 2, dim: last ? .8 : .35 }); }); });
+    else g.text("big", W / 2, y0, [`1 đến ${num(n)}`, `1 to ${numE(n)}`], { size: 16, c: "soft" });
+    const y = y0 + R * h + 14; if (st.tri) { const w = Math.min(150, (W - 4) / 3), L = [["số đầu", "first"], ["khoảng cách", "gap"], ["còn lại", "left"]]; st.tri.forEach((v, i) => { const x = W / 2 + (i - 1) * w, t = num(v); g.box("t" + i, x, y + 10, w - 8, 50, { c: i ? "g3" : "g1", fill: st.chg ? "tint" : "pane", r: 9, layer: 0 }); g.text("tl" + i, x, y - 3, L[i], small); g.text("tv" + i, x, y + 18, [num(v), numE(v)], { size: Math.min(20, (w - 12) * 1.7 / t.length), bold: true, c: i ? "g3" : "g1" }); }); }
+    g.text("floor", 0, y + 40, "");
+  },
+};
