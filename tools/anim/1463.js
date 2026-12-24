@@ -1,0 +1,47 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1463, Cherry Pickup II. Two robots go down the grid together and a small table holds the best total for every pair of columns. Viewers play, pause, step or scrub, switch language, change speed and try random grids. It reads like a two-robot dynamic programming visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[9, 4, 7], [2, 6, 2], [2, 0, 0], [7, 8, 8]]] },
+    lc: { name: ["Lưới 3 cột", "Three columns"], input: [[[3, 1, 1], [2, 5, 1], [1, 5, 5], [2, 1, 1]]] },
+    share: { name: ["Cùng nhắm một ô", "One rich cell"], input: [[[1, 0, 1], [0, 9, 0], [0, 0, 0]]] },
+  },
+  random() { const c = 3 + Math.floor(Math.random() * 2); return [Array.from({ length: 4 }, () => Array.from({ length: c }, () => Math.floor(Math.random() * 10)))]; },
+  code: [
+    ["dp[0][cols-1] = hai góc trên     # các ô khác: -inf", "dp[0][cols-1] = both top corners # others: -inf"],
+    ["for mỗi hàng tiếp theo r:", "for each next row r:"],
+    ["    for mỗi cặp cột (a, b):", "    for each pair of columns (a, b):"],
+    ["        best = lớn nhất trong 9 ô dp quanh (a, b)", "        best = max of the 9 dp cells around (a, b)"],
+    "        gain = grid[r][a] + (grid[r][b] if a != b else 0)",
+    "        new[a][b] = best + gain",
+    ["return số lớn nhất trong dp", "return max of dp"],
+  ],
+
+  record([G]) {
+    const R = G.length, C = G[0].length, steps = [], push = (part, title, text, extra = {}) => steps.push({ part, title, text, ...extra }), small = R <= 5 && C <= 4, N = -Infinity; let dp = Array.from({ length: C }, () => Array(C).fill(N)); dp[0][C - 1] = G[0][0] + (C > 1 ? G[0][C - 1] : 0); const logs = [dp], par = [null];
+    for (let r = 1; r < R; r++) { const w = Array.from({ length: C }, () => Array(C).fill(N)), pr = Array.from({ length: C }, () => Array(C).fill(null)); for (let a = 0; a < C; a++) for (let b = 0; b < C; b++) { let v = N; for (let p = Math.max(0, a - 1); p <= Math.min(C - 1, a + 1); p++) for (let q = Math.max(0, b - 1); q <= Math.min(C - 1, b + 1); q++) if (dp[p][q] > v) { v = dp[p][q]; pr[a][b] = [p, q]; } if (v > N) w[a][b] = v + G[r][a] + (a !== b ? G[r][b] : 0); } dp = w; logs.push(w); par.push(pr); }
+    const ans = Math.max(...dp.flat()); if (R <= 5 && C <= 4) { let z = 0; const go = (r, a, b, t) => { if (r === R) { z = Math.max(z, t); return; } for (const x of [a - 1, a, a + 1]) for (const y of [b - 1, b, b + 1]) if (x >= 0 && y >= 0 && x < C && y < C) go(r + 1, x, y, t + G[r][x] + (x !== y ? G[r][y] : 0)); }; go(1, 0, C - 1, logs[0][0][C - 1]); if (z !== ans) throw new Error(`walking every route gives ${z}, not ${ans}`); }
+    let e = [0, C - 1]; dp.forEach((row, a) => row.forEach((v, b) => { if (v > dp[e[0]][e[1]]) e = [a, b]; })); const tail = (r, p) => { const l = [p]; for (let q = r; q > 0; q--) l.unshift(par[q][l[0][0]][l[0][1]]); return l; }, full = tail(R - 1, e);
+    let g1 = [[0, C - 1]], gs = logs[0][0][C - 1]; for (let r = 1; r < R; r++) { const [a, b] = g1.at(-1); let bv = -1, bp = null; for (const x of [a - 1, a, a + 1]) for (const y of [b - 1, b, b + 1]) if (x >= 0 && y >= 0 && x < C && y < C) { const v = G[r][x] + (x !== y ? G[r][y] : 0); if (v > bv) { bv = v; bp = [x, y]; } } g1.push(bp); gs += bv; }
+
+    push(0, ["Hai robot hái anh đào", "Two robots pick cherries"], ["Hai robot xuất phát ở <b>hai góc trên</b>, mỗi bước xuống một hàng, thẳng hoặc chéo sang ô bên. Cùng vào một ô thì chỉ tính <b>một lần</b>. Hái được nhiều nhất bao nhiêu?", "Two robots start in <b>the top corners</b> and step down one row at a time, straight or diagonally. A shared cell counts <b>once</b>. How many cherries at most?"], { path: [[0, C - 1]] });
+    push(1, ["Mỗi bước hái nhiều nhất?", "Grab the most each step?"], gs < ans ? [`Mỗi hàng chọn hai ô nhiều nhất trong tầm với thì chỉ được <b>${gs}</b>, chưa phải nhiều nhất. Còn thử mọi đường thì mỗi hàng <b>nhân 9</b>.`, `Taking the two richest cells in reach each time gives only <b>${gs}</b>, not the most. Trying every route multiplies by <b>9 per row</b>.`] : [`Lần này cũng được ${gs}, nhưng cách tham đó <b>không phải lúc nào cũng đúng</b>. Còn thử mọi đường thì mỗi hàng <b>nhân 9</b>.`, `Here that also gives ${gs}, but being greedy <b>is not always right</b>. Trying every route multiplies by <b>9 per row</b>.`], small ? { path: g1, all: true } : {});
+    push(2, ["Hai robot luôn cùng hàng", "They always share a row"], [`Nên chỉ cần nhớ <b>robot 1 ở cột nào, robot 2 ở cột nào</b>. Ban đầu có đúng một cặp: hai góc, hái được ${logs[0][0][C - 1]}.`, `So remember only <b>which column each robot is in</b>. At first there is just one pair, the two corners, worth ${logs[0][0][C - 1]}.`], small ? { t: 0, path: [[0, C - 1]], hot: [0, C - 1], lines: [0] } : { lines: [0] });
+    if (small) for (let r = 1; r < R; r++) { const [a, b] = full[r], [p, q] = full[r - 1], same = a === b, gn = G[r][a] + (same ? 0 : G[r][b]); push(2, [`Hàng ${r + 1}`, `Row ${r + 1}`], [`Ví dụ cặp cột (${a + 1}, ${b + 1}): lấy số lớn nhất trong <b>các cặp kề ở bảng trước</b> rồi cộng ${same ? "ô chung" : "hai ô"} mới.`, `Take columns (${a + 1}, ${b + 1}): the largest of <b>the neighbouring pairs before</b>, plus the ${same ? "shared cell" : "two new cells"}.`], { prev: r - 1, t: r, hot: [a, b], src: [p, q], path: full.slice(0, r + 1), calc: [{ t: `${logs[r - 1][p][q]} + ${same ? G[r][a] : `${G[r][a]} + ${G[r][b]}`} = ${logs[r][a][b]}`, c: "g2" }], lines: [1, 2, 3, 4, 5] }); }
+    else push(2, ["Xuống từng hàng", "Row by row"], ["Mỗi cặp cột nhìn tối đa 9 cặp ở hàng trên.", "Each pair of columns looks at up to 9 pairs above."], { lines: [1, 2, 3, 4, 5] });
+    const E = small ? { t: R - 1, hot: e, path: full, all: true, win: true } : {};
+    push(3, [`Kết quả: ${ans}`, `Result: ${ans}`], [`Số lớn nhất ở bảng cuối: <b>${ans} quả</b>.`, `The largest number in the last table: <b>${ans} ${ans === 1 ? "cherry" : "cherries"}</b>.`], { ...E, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi hàng có C² cặp cột, mỗi cặp nhìn 9 ô: <b>R × C² × 9</b>.", "Each row has C² pairs and each looks at 9 cells: <b>R × C² × 9</b>."], E);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Hai người đi cùng lúc? Cho họ <b>bước cùng nhịp</b> và nhớ vị trí của cả hai <b>trong một trạng thái</b>.", "Two walkers at once? Move them <b>in step</b> and keep both positions <b>in one state</b>."], E);
+    return { answer: ans, steps, G, R, C, logs, small };
+  },
+
+  draw(st, g, { G, R, C, logs, small }) {
+    const { W } = g, side = W > 640; if (!small) { g.text("big", W / 2, 60, [`lưới ${R} × ${C}`, `a ${R} × ${C} grid`], { size: 16 }); g.text("floor", 0, 200, ""); return; }
+    const two = st.t !== undefined, three = st.prev !== undefined, u = Math.min(side ? 52 : 40, (W - 50) / (2 * C)), gw = C * u, gx = two ? (side ? W / 2 - (three ? gw * 1.5 + 64 : gw + 32) : 4) : W / 2 - gw / 2, y0 = 52, X = (c) => gx + (c + 0.5) * u, Y = (r) => y0 + (r + 0.5) * u, rn = st.path.length - 1;
+    G.forEach((row, r) => row.forEach((v, c) => { const p = st.path[r], a = p && p[0] === c, b = p && p[1] === c, cc = a && b ? "g3" : a ? "g0" : b ? "g1" : "soft"; g.box(`g${r}-${c}`, X(c), Y(r), u - 4, u - 4, { t: String(v), size: 17, bold: cc !== "soft", c: cc, fill: cc === "soft" ? "pane" : "tint", on: (a || b) && (r === rn || !!st.win), dim: r > rn && !st.all, r: 6 }); }));
+    st.path.forEach((p, r) => { if (!r) return; [0, 1].forEach((k) => g.line(`l${k}-${r}`, X(st.path[r - 1][k]) + (k ? 5 : -5), Y(r - 1) + u * 0.34, X(p[k]) + (k ? 5 : -5), Y(r) - u * 0.34, { c: k ? "g1" : "g0", w: 3, layer: 2 })); }); g.text("gl", gx + gw / 2, 20, ["lưới anh đào", "cherries"], { size: 14, bold: true });
+    const tab = (id, t, L, Yt) => { g.text("tt" + id, L + gw / 2, Yt - 31, [`tới hàng ${t + 1}`, `up to row ${t + 1}`], { size: 14, bold: true }); logs[t].forEach((row, a) => row.forEach((v, b) => { const hot = id === "n" && st.hot && st.hot[0] === a && st.hot[1] === b, src = id === "o" && st.src[0] === a && st.src[1] === b, nb = id === "o" && Math.abs(a - st.hot[0]) < 2 && Math.abs(b - st.hot[1]) < 2, c = hot ? "g2" : src ? "g3" : "soft"; g.box(`${id}${a}-${b}`, L + (b + 0.5) * u, Yt + (a + 0.5) * u, u - 4, u - 4, { t: v === -Infinity ? "–" : String(v), size: 16, bold: c !== "soft", c, fill: hot || src ? "tint" : "pane", on: hot || src, dim: v === -Infinity || (id === "o" && !nb), r: 5 }); })); for (let a = 0; a < C; a++) g.text(`${id}r${a}`, L - 8, Yt + (a + 0.5) * u, String(a + 1), { size: 14, c: "g0", a: "end" }); for (let b = 0; b < C; b++) g.text(`${id}c${b}`, L + (b + 0.5) * u, Yt - 11, String(b + 1), { size: 14, c: "g1" }); };
+    let bot = y0 + R * u; if (three) { if (side) { tab("o", st.prev, W / 2 - gw / 2, y0); tab("n", st.t, W / 2 + gw / 2 + 64, y0); } else { tab("o", st.prev, W - gw - 4, y0); tab("n", st.t, W - gw - 4, y0 + C * u + 54); bot = Math.max(bot, y0 + 2 * C * u + 54); } } else if (two) tab("n", st.t, side ? W / 2 + 32 : W - gw - 4, y0);
+    if (two) { if (side) g.text("k", W / 2, bot + 20, ["bảng: hàng là cột của robot 1 (xanh), cột là cột của robot 2 (cam)", "table: rows are robot 1's column (blue), columns are robot 2's (orange)"], { size: 14 }); else { g.text("k1", gx, y0 + R * u + 22, ["hàng: robot 1", "row: robot 1"], { size: 14, c: "g0", a: "start" }); g.text("k2", gx, y0 + R * u + 42, ["cột: robot 2", "column: robot 2"], { size: 14, c: "g1", a: "start" }); bot = Math.max(bot, y0 + R * u + 48); } } g.text("floor", 0, bot + (side ? 34 : 8), "");
+  },
+};
