@@ -1,6 +1,6 @@
 # 1799. Maximize Score After N Operations
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Backtracking, Bit Manipulation, Number Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximize-score-after-n-operations/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Backtracking, Bit Manipulation, Number Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximize-score-after-n-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

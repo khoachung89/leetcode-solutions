@@ -1,6 +1,6 @@
 # 1622. Fancy Sequence
 
-**Difficulty:** Hard · **Tags:** Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/fancy-sequence/)
+**Difficulty:** Hard · **Tags:** Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/fancy-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

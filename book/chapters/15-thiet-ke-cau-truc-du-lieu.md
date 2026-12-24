@@ -57,12 +57,12 @@ flowchart TD
 | 705 | [Design HashSet](#p0705) | Dễ | Bucket array with separate chaining |
 | 706 | [Design HashMap](#p0706) | Dễ | Bucket array with separate chaining of key-value pairs |
 | 855 | [Exam Room](#p0855) | Trung bình | Sorted list of taken seats; scan the gaps and the two ends on each seat |
-| 895 | [Maximum Frequency Stack](#p0895) | Khó | One stack per frequency level plus a count map |
+| 895 | [Maximum Frequency Stack](#p0895) · [▶ Hoạt hình](../../hard/0895-maximum-frequency-stack/animation.html) | Khó | One stack per frequency level plus a count map |
 | 900 | [RLE Iterator](#p0900) | Trung bình | Pointer into the run-length pairs, consuming counts in place |
 | 933 | [Number of Recent Calls](#p0933) | Dễ | Queue as a sliding time window |
 | 1146 | [Snapshot Array](#p1146) | Trung bình | Per-index change history with binary search by snap id |
-| 1172 | [Dinner Plate Stacks](#p1172) | Khó | List of stacks plus a lazy min-heap of indexes with room |
-| 1206 | [Design Skiplist](#p1206) | Khó | Skip list with randomized tower heights |
+| 1172 | [Dinner Plate Stacks](#p1172) · [▶ Hoạt hình](../../hard/1172-dinner-plate-stacks/animation.html) | Khó | List of stacks plus a lazy min-heap of indexes with room |
+| 1206 | [Design Skiplist](#p1206) · [▶ Hoạt hình](../../hard/1206-design-skiplist/animation.html) | Khó | Skip list with randomized tower heights |
 | 1286 | [Iterator for Combination](#p1286) | Trung bình | Next combination by advancing an index array |
 | 1348 | [Tweet Counts Per Frequency](#p1348) | Trung bình | Sorted time lists per name, binary search and bucket by chunk |
 | 1352 | [Product of the Last K Numbers](#p1352) | Trung bình | Prefix products reset at every zero |
@@ -70,17 +70,17 @@ flowchart TD
 | 1396 | [Design Underground System](#p1396) | Trung bình | Two hash maps: open trips and running totals per route |
 | 1472 | [Design Browser History](#p1472) | Trung bình | Array with a cursor and a live-end index |
 | 1476 | [Subrectangle Queries](#p1476) | Trung bình | Update log scanned newest first |
-| 1483 | [Kth Ancestor of a Tree Node](#p1483) | Khó | Binary lifting (jump pointers by powers of two) |
+| 1483 | [Kth Ancestor of a Tree Node](#p1483) · [▶ Hoạt hình](../../hard/1483-kth-ancestor-of-a-tree-node/animation.html) | Khó | Binary lifting (jump pointers by powers of two) |
 | 1600 | [Throne Inheritance](#p1600) | Trung bình | Family tree with lazy death marks, preorder DFS |
 | 1603 | [Design Parking System](#p1603) | Dễ | One free-slot counter per car type |
-| 1622 | [Fancy Sequence](#p1622) | Khó | Global affine map with modular inverse |
+| 1622 | [Fancy Sequence](#p1622) · [▶ Hoạt hình](../../hard/1622-fancy-sequence/animation.html) | Khó | Global affine map with modular inverse |
 | 1656 | [Design an Ordered Stream](#p1656) | Dễ | Array of slots with a moving pointer |
 | 1670 | [Design Front Middle Back Queue](#p1670) | Trung bình | Two balanced deques split at the middle |
 | 1797 | [Design Authentication Manager](#p1797) | Trung bình | Hash map in expiry order with lazy eviction |
-| 1825 | [Finding MK Average](#p1825) | Khó | Sliding window with Fenwick trees of counts and sums over values |
+| 1825 | [Finding MK Average](#p1825) · [▶ Hoạt hình](../../hard/1825-finding-mk-average/animation.html) | Khó | Sliding window with Fenwick trees of counts and sums over values |
 | 1845 | [Seat Reservation Manager](#p1845) | Trung bình | Min-heap of returned seats plus a counter for untouched ones |
 | 1865 | [Finding Pairs With a Certain Sum](#p1865) | Trung bình | Hash map of the long array's values, scan the short array |
-| 1912 | [Design Movie Rental System](#p1912) | Khó | Min-heaps with lazy deletion |
+| 1912 | [Design Movie Rental System](#p1912) · [▶ Hoạt hình](../../hard/1912-design-movie-rental-system/animation.html) | Khó | Min-heaps with lazy deletion |
 | 1993 | [Operations on Tree](#p1993) | Trung bình | Lock owner array, ancestor walk and subtree DFS |
 | 2013 | [Detect Squares](#p2013) | Trung bình | Point counts with diagonal enumeration |
 | 2034 | [Stock Price Fluctuation](#p2034) | Trung bình | Hash map plus two heaps with lazy deletion |
@@ -101,7 +101,7 @@ flowchart TD
 | 3275 | [K-th Nearest Obstacle Queries](#p3275) | Trung bình | Max-heap of the k smallest distances |
 | 3408 | [Design Task Manager](#p3408) | Trung bình | Max-heap with lazy deletion checked against a hash map |
 | 3484 | [Design Spreadsheet](#p3484) | Trung bình | Hash map of set cells and formula parsing |
-| 3636 | [Threshold Majority Queries](#p3636) | Khó | Rollback Mo's algorithm |
+| 3636 | [Threshold Majority Queries](#p3636) · [▶ Hoạt hình](../../hard/3636-threshold-majority-queries/animation.html) | Khó | Rollback Mo's algorithm |
 | 3709 | [Design Exam Scores Tracker](#p3709) | Trung bình | Prefix sums with binary search |
 | 3815 | [Design Auction System](#p3815) | Trung bình | Per-item max-heap with lazy deletion, checked against a bid map |
 | 3829 | [Design Ride Sharing System](#p3829) | Trung bình | Two FIFO queues with lazy deletion of cancelled riders |
@@ -2651,7 +2651,7 @@ flowchart TD
 
 ## <a id="p0895"></a>895. Maximum Frequency Stack
 
-**Độ khó:** Khó · **Tag:** Hash Table, Stack, Design, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-stack/) · [Lời giải 4 ngôn ngữ](../../hard/0895-maximum-frequency-stack/)
+**Độ khó:** Khó · **Tag:** Hash Table, Stack, Design, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-stack/) · [Lời giải 4 ngôn ngữ](../../hard/0895-maximum-frequency-stack/) · **[▶ Xem hoạt hình](../../hard/0895-maximum-frequency-stack/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3113,7 +3113,7 @@ Luôn tồn tại mục như vậy vì mục đầu tiên có mã 0.
 
 ## <a id="p1172"></a>1172. Dinner Plate Stacks
 
-**Độ khó:** Khó · **Tag:** Hash Table, Stack, Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/dinner-plate-stacks/) · [Lời giải 4 ngôn ngữ](../../hard/1172-dinner-plate-stacks/)
+**Độ khó:** Khó · **Tag:** Hash Table, Stack, Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/dinner-plate-stacks/) · [Lời giải 4 ngôn ngữ](../../hard/1172-dinner-plate-stacks/) · **[▶ Xem hoạt hình](../../hard/1172-dinner-plate-stacks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3244,7 +3244,7 @@ Khi lấy, sau khi lấy đĩa ra ta cắt các chồng rỗng ở đuôi. Các 
 
 ## <a id="p1206"></a>1206. Design Skiplist
 
-**Độ khó:** Khó · **Tag:** Linked List, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-skiplist/) · [Lời giải 4 ngôn ngữ](../../hard/1206-design-skiplist/)
+**Độ khó:** Khó · **Tag:** Linked List, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-skiplist/) · [Lời giải 4 ngôn ngữ](../../hard/1206-design-skiplist/) · **[▶ Xem hoạt hình](../../hard/1206-design-skiplist/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4223,7 +4223,7 @@ flowchart TD
 
 ## <a id="p1483"></a>1483. Kth Ancestor of a Tree Node
 
-**Độ khó:** Khó · **Tag:** Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) · [Lời giải 4 ngôn ngữ](../../hard/1483-kth-ancestor-of-a-tree-node/)
+**Độ khó:** Khó · **Tag:** Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) · [Lời giải 4 ngôn ngữ](../../hard/1483-kth-ancestor-of-a-tree-node/) · **[▶ Xem hoạt hình](../../hard/1483-kth-ancestor-of-a-tree-node/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4581,7 +4581,7 @@ flowchart TD
 
 ## <a id="p1622"></a>1622. Fancy Sequence
 
-**Độ khó:** Khó · **Tag:** Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/fancy-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/1622-fancy-sequence/)
+**Độ khó:** Khó · **Tag:** Math, Design, Segment Tree, Number Theory, Fermat's Little Theorem · [Đề bài trên LeetCode](https://leetcode.com/problems/fancy-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/1622-fancy-sequence/) · **[▶ Xem hoạt hình](../../hard/1622-fancy-sequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5079,7 +5079,7 @@ Ví dụ với thời gian sống 5: tạo `aaa` lúc 2 (hạn 7); lúc 6 đếm
 
 ## <a id="p1825"></a>1825. Finding MK Average
 
-**Độ khó:** Khó · **Tag:** Design, Queue, Heap (Priority Queue), Data Stream, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-mk-average/) · [Lời giải 4 ngôn ngữ](../../hard/1825-finding-mk-average/)
+**Độ khó:** Khó · **Tag:** Design, Queue, Heap (Priority Queue), Data Stream, Ordered Set, Treap · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-mk-average/) · [Lời giải 4 ngôn ngữ](../../hard/1825-finding-mk-average/) · **[▶ Xem hoạt hình](../../hard/1825-finding-mk-average/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5448,7 +5448,7 @@ flowchart TD
 
 ## <a id="p1912"></a>1912. Design Movie Rental System
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-movie-rental-system/) · [Lời giải 4 ngôn ngữ](../../hard/1912-design-movie-rental-system/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-movie-rental-system/) · [Lời giải 4 ngôn ngữ](../../hard/1912-design-movie-rental-system/) · **[▶ Xem hoạt hình](../../hard/1912-design-movie-rental-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7964,7 +7964,7 @@ flowchart TD
 
 ## <a id="p3636"></a>3636. Threshold Majority Queries
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Divide and Conquer, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/threshold-majority-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3636-threshold-majority-queries/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Divide and Conquer, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/threshold-majority-queries/) · [Lời giải 4 ngôn ngữ](../../hard/3636-threshold-majority-queries/) · **[▶ Xem hoạt hình](../../hard/3636-threshold-majority-queries/animation.html)**
 
 ### Bài toán hỏi gì
 

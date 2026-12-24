@@ -1,6 +1,6 @@
 # 3620. Network Recovery Pathways
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/network-recovery-pathways/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/network-recovery-pathways/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

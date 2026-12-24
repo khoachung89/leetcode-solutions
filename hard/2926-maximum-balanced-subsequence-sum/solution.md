@@ -1,6 +1,6 @@
 # 2926. Maximum Balanced Subsequence Sum
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-balanced-subsequence-sum/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-balanced-subsequence-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

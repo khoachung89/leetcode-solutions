@@ -1,6 +1,6 @@
 # 975. Odd Even Jump
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Sorting, Monotonic Stack, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/odd-even-jump/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Sorting, Monotonic Stack, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/odd-even-jump/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

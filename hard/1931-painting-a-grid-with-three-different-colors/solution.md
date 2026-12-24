@@ -1,6 +1,6 @@
 # 1931. Painting a Grid With Three Different Colors
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Graph Coloring · [Problem on LeetCode](https://leetcode.com/problems/painting-a-grid-with-three-different-colors/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Graph Coloring · [Problem on LeetCode](https://leetcode.com/problems/painting-a-grid-with-three-different-colors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

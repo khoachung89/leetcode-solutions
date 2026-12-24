@@ -1,6 +1,6 @@
 # 1250. Check If It Is a Good Array
 
-**Difficulty:** Hard · **Tags:** Array, Math, Number Theory, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm · [Problem on LeetCode](https://leetcode.com/problems/check-if-it-is-a-good-array/)
+**Difficulty:** Hard · **Tags:** Array, Math, Number Theory, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm · [Problem on LeetCode](https://leetcode.com/problems/check-if-it-is-a-good-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

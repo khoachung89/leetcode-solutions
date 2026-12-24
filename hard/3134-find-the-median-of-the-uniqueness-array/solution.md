@@ -1,6 +1,6 @@
 # 3134. Find the Median of the Uniqueness Array
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-median-of-the-uniqueness-array/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-median-of-the-uniqueness-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

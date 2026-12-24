@@ -1,6 +1,6 @@
 # 1537. Get the Maximum Score
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/get-the-maximum-score/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/get-the-maximum-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

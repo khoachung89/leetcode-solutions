@@ -1,6 +1,6 @@
 # 1316. Distinct Echo Substrings
 
-**Difficulty:** Hard · **Tags:** String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree · [Problem on LeetCode](https://leetcode.com/problems/distinct-echo-substrings/)
+**Difficulty:** Hard · **Tags:** String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree · [Problem on LeetCode](https://leetcode.com/problems/distinct-echo-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

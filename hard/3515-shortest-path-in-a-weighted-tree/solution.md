@@ -1,6 +1,6 @@
 # 3515. Shortest Path in a Weighted Tree
 
-**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-in-a-weighted-tree/)
+**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-in-a-weighted-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

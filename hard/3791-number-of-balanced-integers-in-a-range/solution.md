@@ -1,6 +1,6 @@
 # 3791. Number of Balanced Integers in a Range
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/number-of-balanced-integers-in-a-range/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/number-of-balanced-integers-in-a-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Call an integer balanced when it has at least two digits and its digits in odd positions add up to the same total as its digits in even positions. Count the balanced integers between `low` and `high` (up to about 10^15).

@@ -1,6 +1,6 @@
 # 4037. Maximum Valid Split Positions II
 
-**Difficulty:** Hard · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-valid-split-positions-ii/)
+**Difficulty:** Hard · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-valid-split-positions-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Same as problem 4035 (delete at most one element, then count cut points whose two sides have equal gcd, maximise), but with up to `10^5` elements.

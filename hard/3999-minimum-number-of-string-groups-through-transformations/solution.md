@@ -1,6 +1,6 @@
 # 3999. Minimum Number of String Groups Through Transformations
 
-**Difficulty:** Hard · **Tags:** Hash Table, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-string-groups-through-transformations/)
+**Difficulty:** Hard · **Tags:** Hash Table, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-string-groups-through-transformations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A transformation of a string rotates the characters at even indices among themselves and, independently, those at odd indices. Two strings are equivalent if one transformation turns one into the other. Split the words into the fewest groups in which all pairs are equivalent.

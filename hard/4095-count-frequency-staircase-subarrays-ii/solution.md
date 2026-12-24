@@ -1,6 +1,6 @@
 # 4095. Count Frequency Staircase Subarrays II
 
-**Difficulty:** Hard · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/count-frequency-staircase-subarrays-ii/)
+**Difficulty:** Hard · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/count-frequency-staircase-subarrays-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Same as part I (count subarrays whose values, in order of first appearance, occur exactly 1, 2, ..., k times), but with `n` up to 5 * 10^4.

@@ -1,6 +1,6 @@
 # 3363. Find the Maximum Number of Fruits Collected
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-number-of-fruits-collected/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-number-of-fruits-collected/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

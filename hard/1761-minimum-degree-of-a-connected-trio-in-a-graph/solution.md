@@ -1,6 +1,6 @@
 # 1761. Minimum Degree of a Connected Trio in a Graph
 
-**Difficulty:** Hard · **Tags:** Graph Theory, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-degree-of-a-connected-trio-in-a-graph/)
+**Difficulty:** Hard · **Tags:** Graph Theory, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-degree-of-a-connected-trio-in-a-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In an undirected graph, a trio is three nodes that are all connected to each other (a triangle). Its degree is the number of edges that leave the trio, with one endpoint inside and one outside. Return the smallest trio degree, or -1 if there is no triangle.

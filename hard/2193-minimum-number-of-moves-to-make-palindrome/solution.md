@@ -1,6 +1,6 @@
 # 2193. Minimum Number of Moves to Make Palindrome
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Greedy, Binary Indexed Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Greedy, Binary Indexed Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

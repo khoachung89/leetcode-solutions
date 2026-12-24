@@ -1,6 +1,6 @@
 # 3915. Maximum Sum of Alternating Subsequence With Distance at Least K
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-alternating-subsequence-with-distance-at-least-k/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-alternating-subsequence-with-distance-at-least-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Choose indices whose consecutive gaps are at least `k`, so that the chosen values go strictly up, down, up, ... or strictly down, up, down, ... (one element alone is fine). Maximise the sum of the chosen values.

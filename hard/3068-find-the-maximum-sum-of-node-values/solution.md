@@ -1,6 +1,6 @@
 # 3068. Find the Maximum Sum of Node Values
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Bit Manipulation, Tree, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-sum-of-node-values/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Bit Manipulation, Tree, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-sum-of-node-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

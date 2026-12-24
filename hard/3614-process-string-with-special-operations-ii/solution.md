@@ -1,6 +1,6 @@
 # 3614. Process String with Special Operations II
 
-**Difficulty:** Hard · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/process-string-with-special-operations-ii/)
+**Difficulty:** Hard · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/process-string-with-special-operations-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

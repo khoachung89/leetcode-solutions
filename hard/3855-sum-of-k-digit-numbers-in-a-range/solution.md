@@ -1,6 +1,6 @@
 # 3855. Sum of K-Digit Numbers in a Range
 
-**Difficulty:** Hard · **Tags:** Math, Divide and Conquer, Combinatorics, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-k-digit-numbers-in-a-range/)
+**Difficulty:** Hard · **Tags:** Math, Divide and Conquer, Combinatorics, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-k-digit-numbers-in-a-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3022. Minimize OR of Remaining Elements Using Operations
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimize-or-of-remaining-elements-using-operations/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimize-or-of-remaining-elements-using-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

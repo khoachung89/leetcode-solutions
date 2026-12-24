@@ -1,6 +1,6 @@
 # 4147. Sum of Subarray Extremum Ratios II
 
-**Difficulty:** Hard · **Tags:** Array, Math, Divide and Conquer, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-ii/)
+**Difficulty:** Hard · **Tags:** Array, Math, Divide and Conquer, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

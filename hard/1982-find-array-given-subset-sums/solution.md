@@ -1,6 +1,6 @@
 # 1982. Find Array Given Subset Sums
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-array-given-subset-sums/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-array-given-subset-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

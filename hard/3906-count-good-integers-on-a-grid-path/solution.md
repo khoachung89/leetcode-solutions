@@ -1,6 +1,6 @@
 # 3906. Count Good Integers on a Grid Path
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-good-integers-on-a-grid-path/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-good-integers-on-a-grid-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Write each integer of `[l, r]` as 16 digits (with leading zeros) filling a 4 x 4 grid row by row. A fixed monotone path of three downs and three rights visits 7 cells from the top-left to the bottom-right. Count the integers whose 7 visited digits never decrease along the path.

@@ -1,6 +1,6 @@
 # 2136. Earliest Possible Day of Full Bloom
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/earliest-possible-day-of-full-bloom/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/earliest-possible-day-of-full-bloom/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1178. Number of Valid Words for Each Puzzle
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1420. Build Array Where You Can Find The Maximum Exactly K Comparisons
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

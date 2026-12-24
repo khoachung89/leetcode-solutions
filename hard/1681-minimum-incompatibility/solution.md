@@ -1,6 +1,6 @@
 # 1681. Minimum Incompatibility
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Bit Manipulation, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-incompatibility/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Bit Manipulation, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-incompatibility/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

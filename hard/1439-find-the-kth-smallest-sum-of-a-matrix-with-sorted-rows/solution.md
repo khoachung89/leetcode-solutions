@@ -1,6 +1,6 @@
 # 1439. Find the Kth Smallest Sum of a Matrix With Sorted Rows
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

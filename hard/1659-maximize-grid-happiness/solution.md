@@ -1,6 +1,6 @@
 # 1659. Maximize Grid Happiness
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximize-grid-happiness/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximize-grid-happiness/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

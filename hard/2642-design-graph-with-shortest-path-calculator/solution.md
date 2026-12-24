@@ -1,6 +1,6 @@
 # 2642. Design Graph With Shortest Path Calculator
 
-**Difficulty:** Hard · **Tags:** Graph Theory, Design, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/)
+**Difficulty:** Hard · **Tags:** Graph Theory, Design, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/design-graph-with-shortest-path-calculator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

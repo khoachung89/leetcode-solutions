@@ -1,6 +1,6 @@
 # 3734. Lexicographically Smallest Palindromic Permutation Greater Than Target
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindromic-permutation-greater-than-target/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindromic-permutation-greater-than-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

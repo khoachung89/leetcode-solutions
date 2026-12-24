@@ -1,6 +1,6 @@
 # 2122. Recover the Original Array
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Two Pointers, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/recover-the-original-array/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Two Pointers, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/recover-the-original-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

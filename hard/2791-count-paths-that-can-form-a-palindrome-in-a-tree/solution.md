@@ -1,6 +1,6 @@
 # 2791. Count Paths That Can Form a Palindrome in a Tree
 
-**Difficulty:** Hard · **Tags:** Hash Table, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-paths-that-can-form-a-palindrome-in-a-tree/)
+**Difficulty:** Hard · **Tags:** Hash Table, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-paths-that-can-form-a-palindrome-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

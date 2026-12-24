@@ -1,6 +1,6 @@
 # 1563. Stone Game V
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/stone-game-v/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/stone-game-v/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1307. Verbal Arithmetic Puzzle
 
-**Difficulty:** Hard · **Tags:** Array, Math, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/verbal-arithmetic-puzzle/)
+**Difficulty:** Hard · **Tags:** Array, Math, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/verbal-arithmetic-puzzle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

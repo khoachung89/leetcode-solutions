@@ -1,6 +1,6 @@
 # 3812. Minimum Edge Toggles on a Tree
 
-**Difficulty:** Hard · **Tags:** Tree, Depth-First Search, Graph Theory, Topological Sort, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-edge-toggles-on-a-tree/)
+**Difficulty:** Hard · **Tags:** Tree, Depth-First Search, Graph Theory, Topological Sort, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-edge-toggles-on-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

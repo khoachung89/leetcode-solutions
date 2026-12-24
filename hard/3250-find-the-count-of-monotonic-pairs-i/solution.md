@@ -1,6 +1,6 @@
 # 3250. Find the Count of Monotonic Pairs I
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Combinatorics, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-i/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Combinatorics, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-count-of-monotonic-pairs-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

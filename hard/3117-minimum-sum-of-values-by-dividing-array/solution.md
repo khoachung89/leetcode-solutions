@@ -1,6 +1,6 @@
 # 3117. Minimum Sum of Values by Dividing Array
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Bit Manipulation, Segment Tree, Queue · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-values-by-dividing-array/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Bit Manipulation, Segment Tree, Queue · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-values-by-dividing-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

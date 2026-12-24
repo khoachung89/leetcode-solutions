@@ -1,6 +1,6 @@
 # 3093. Longest Common Suffix Queries
 
-**Difficulty:** Hard · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/longest-common-suffix-queries/)
+**Difficulty:** Hard · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/longest-common-suffix-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

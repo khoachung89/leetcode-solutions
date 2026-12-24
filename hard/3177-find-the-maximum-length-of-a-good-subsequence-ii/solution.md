@@ -1,6 +1,6 @@
 # 3177. Find the Maximum Length of a Good Subsequence II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-a-good-subsequence-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-a-good-subsequence-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

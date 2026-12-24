@@ -1,6 +1,6 @@
 # 3910. Count Connected Subgraphs with Even Node Sum
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-connected-subgraphs-with-even-node-sum/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-connected-subgraphs-with-even-node-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A small undirected graph (at most 13 nodes) has a 0 or 1 on every node. Count the non-empty node sets that induce a connected subgraph and whose values add up to an even number.

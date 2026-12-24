@@ -1,6 +1,6 @@
 # 3098. Find the Sum of Subsequence Powers
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-sum-of-subsequence-powers/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-sum-of-subsequence-powers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1723. Find Minimum Time to Finish All Jobs
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

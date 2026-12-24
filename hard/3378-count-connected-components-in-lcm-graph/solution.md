@@ -1,6 +1,6 @@
 # 3378. Count Connected Components in LCM Graph
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Union-Find, Number Theory, Least Common Multiple, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/count-connected-components-in-lcm-graph/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Union-Find, Number Theory, Least Common Multiple, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/count-connected-components-in-lcm-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

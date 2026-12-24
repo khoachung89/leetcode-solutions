@@ -1,6 +1,6 @@
 # 3985. Palindromic Subarray Sum
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Hash Function, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/palindromic-subarray-sum/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Hash Function, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/palindromic-subarray-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the largest sum of a contiguous piece of the array that reads the same forwards and backwards.

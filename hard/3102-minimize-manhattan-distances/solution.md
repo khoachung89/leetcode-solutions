@@ -1,6 +1,6 @@
 # 3102. Minimize Manhattan Distances
 
-**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimize-manhattan-distances/)
+**Difficulty:** Hard · **Tags:** Array, Math, Geometry, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimize-manhattan-distances/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

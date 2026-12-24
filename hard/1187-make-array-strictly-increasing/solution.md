@@ -1,6 +1,6 @@
 # 1187. Make Array Strictly Increasing
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/make-array-strictly-increasing/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/make-array-strictly-increasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

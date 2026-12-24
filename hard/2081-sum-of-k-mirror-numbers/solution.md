@@ -1,6 +1,6 @@
 # 2081. Sum of k-Mirror Numbers
 
-**Difficulty:** Hard · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-k-mirror-numbers/)
+**Difficulty:** Hard · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-k-mirror-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

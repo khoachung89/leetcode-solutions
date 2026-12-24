@@ -1,6 +1,6 @@
 # 2790. Maximum Number of Groups With Increasing Length
 
-**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-groups-with-increasing-length/)
+**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-groups-with-increasing-length/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

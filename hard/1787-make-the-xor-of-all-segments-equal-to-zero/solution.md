@@ -1,6 +1,6 @@
 # 1787. Make the XOR of All Segments Equal to Zero
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/make-the-xor-of-all-segments-equal-to-zero/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/make-the-xor-of-all-segments-equal-to-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

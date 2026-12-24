@@ -1,6 +1,6 @@
 # 3464. Maximize the Distance Between Points on a Square
 
-**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Geometry, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-distance-between-points-on-a-square/)
+**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Geometry, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-distance-between-points-on-a-square/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

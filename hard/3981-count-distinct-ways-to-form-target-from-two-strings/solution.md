@@ -1,6 +1,6 @@
 # 3981. Count Distinct Ways to Form Target from Two Strings
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-distinct-ways-to-form-target-from-two-strings/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-distinct-ways-to-form-target-from-two-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

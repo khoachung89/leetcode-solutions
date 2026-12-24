@@ -1,6 +1,6 @@
 # 3321. Find X-Sum of All K-Long Subarrays II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Sliding Window, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-x-sum-of-all-k-long-subarrays-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Sliding Window, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-x-sum-of-all-k-long-subarrays-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

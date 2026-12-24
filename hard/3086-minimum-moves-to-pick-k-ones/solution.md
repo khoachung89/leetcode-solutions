@@ -1,6 +1,6 @@
 # 3086. Minimum Moves to Pick K Ones
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-pick-k-ones/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-pick-k-ones/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

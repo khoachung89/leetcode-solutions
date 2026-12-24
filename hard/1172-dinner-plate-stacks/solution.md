@@ -1,6 +1,6 @@
 # 1172. Dinner Plate Stacks
 
-**Difficulty:** Hard · **Tags:** Hash Table, Stack, Design, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/dinner-plate-stacks/)
+**Difficulty:** Hard · **Tags:** Hash Table, Stack, Design, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/dinner-plate-stacks/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

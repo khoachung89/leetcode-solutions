@@ -1,6 +1,6 @@
 # 3887. Incremental Even-Weighted Cycle Queries
 
-**Difficulty:** Hard · **Tags:** Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/incremental-even-weighted-cycle-queries/)
+**Difficulty:** Hard · **Tags:** Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/incremental-even-weighted-cycle-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3962. Maximum Subarray Sum After at Most K Swaps
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Binary Indexed Tree, Sorting, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-sum-after-at-most-k-swaps/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Binary Indexed Tree, Sorting, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-sum-after-at-most-k-swaps/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 With at most `k` swaps of any two elements, make some subarray's sum as large as possible and return that sum.

@@ -1,6 +1,6 @@
 # 2836. Maximize Value of Function in a Ball Passing Game
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximize-value-of-function-in-a-ball-passing-game/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximize-value-of-function-in-a-ball-passing-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

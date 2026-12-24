@@ -1,6 +1,6 @@
 # 3585. Find Weighted Median Node in Tree
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/find-weighted-median-node-in-tree/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/find-weighted-median-node-in-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

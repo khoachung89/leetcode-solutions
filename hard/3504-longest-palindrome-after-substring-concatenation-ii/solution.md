@@ -1,6 +1,6 @@
 # 3504. Longest Palindrome After Substring Concatenation II
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-palindrome-after-substring-concatenation-ii/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-palindrome-after-substring-concatenation-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

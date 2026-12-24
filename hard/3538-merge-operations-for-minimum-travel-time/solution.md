@@ -1,6 +1,6 @@
 # 3538. Merge Operations for Minimum Travel Time
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/merge-operations-for-minimum-travel-time/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/merge-operations-for-minimum-travel-time/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

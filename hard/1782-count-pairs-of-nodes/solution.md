@@ -1,6 +1,6 @@
 # 1782. Count Pairs Of Nodes
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Graph Theory, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-nodes/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Graph Theory, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

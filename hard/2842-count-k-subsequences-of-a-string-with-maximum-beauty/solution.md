@@ -1,6 +1,6 @@
 # 2842. Count K-Subsequences of a String With Maximum Beauty
 
-**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Greedy, Sorting, Combinatorics, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-k-subsequences-of-a-string-with-maximum-beauty/)
+**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Greedy, Sorting, Combinatorics, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-k-subsequences-of-a-string-with-maximum-beauty/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

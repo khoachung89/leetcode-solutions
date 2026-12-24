@@ -1,6 +1,6 @@
 # 1494. Parallel Courses II
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/parallel-courses-ii/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Bit Manipulation, Graph Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/parallel-courses-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

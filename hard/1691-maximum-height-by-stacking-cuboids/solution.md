@@ -1,6 +1,6 @@
 # 1691. Maximum Height by Stacking Cuboids
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-height-by-stacking-cuboids/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-height-by-stacking-cuboids/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

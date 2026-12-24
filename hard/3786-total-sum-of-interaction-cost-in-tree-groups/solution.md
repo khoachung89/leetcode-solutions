@@ -1,6 +1,6 @@
 # 3786. Total Sum of Interaction Cost in Tree Groups
 
-**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/total-sum-of-interaction-cost-in-tree-groups/)
+**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/total-sum-of-interaction-cost-in-tree-groups/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Every node of a tree carries a group label. For every unordered pair of distinct nodes that share a label, take the number of edges between them; return the sum of all these distances.

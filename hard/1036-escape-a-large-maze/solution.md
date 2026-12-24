@@ -1,6 +1,6 @@
 # 1036. Escape a Large Maze
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/escape-a-large-maze/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/escape-a-large-maze/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

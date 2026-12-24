@@ -1,6 +1,6 @@
 # 1467. Probability of a Two Boxes Having The Same Number of Distinct Balls
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Backtracking, Combinatorics, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/probability-of-a-two-boxes-having-the-same-number-of-distinct-balls/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Backtracking, Combinatorics, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/probability-of-a-two-boxes-having-the-same-number-of-distinct-balls/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

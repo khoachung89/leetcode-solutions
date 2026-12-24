@@ -1,6 +1,6 @@
 # 3130. Find All Possible Stable Binary Arrays II
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-all-possible-stable-binary-arrays-ii/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-all-possible-stable-binary-arrays-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

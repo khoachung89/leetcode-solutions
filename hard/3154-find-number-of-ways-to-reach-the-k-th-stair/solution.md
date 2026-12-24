@@ -1,6 +1,6 @@
 # 3154. Find Number of Ways to Reach the K-th Stair
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Bit Manipulation, Memoization, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/find-number-of-ways-to-reach-the-k-th-stair/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Bit Manipulation, Memoization, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/find-number-of-ways-to-reach-the-k-th-stair/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

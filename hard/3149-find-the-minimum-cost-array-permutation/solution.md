@@ -1,6 +1,6 @@
 # 3149. Find the Minimum Cost Array Permutation
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/find-the-minimum-cost-array-permutation/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/find-the-minimum-cost-array-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1655. Distribute Repeating Integers
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/distribute-repeating-integers/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/distribute-repeating-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 There are at most 50 distinct values in `nums`, and at most 10 customers, each wanting a given number of copies that must all be the same value. Decide whether every customer can be served at once.

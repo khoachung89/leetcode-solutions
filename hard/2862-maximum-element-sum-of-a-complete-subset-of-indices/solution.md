@@ -1,6 +1,6 @@
 # 2862. Maximum Element-Sum of a Complete Subset of Indices
 
-**Difficulty:** Hard · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-element-sum-of-a-complete-subset-of-indices/)
+**Difficulty:** Hard · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-element-sum-of-a-complete-subset-of-indices/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

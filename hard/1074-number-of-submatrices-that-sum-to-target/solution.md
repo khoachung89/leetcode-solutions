@@ -1,6 +1,6 @@
 # 1074. Number of Submatrices That Sum to Target
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

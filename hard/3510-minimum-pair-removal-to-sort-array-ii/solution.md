@@ -1,6 +1,6 @@
 # 3510. Minimum Pair Removal to Sort Array II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

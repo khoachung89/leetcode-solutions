@@ -1,6 +1,6 @@
 # 1793. Maximum Score of a Good Subarray
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack, Cartesian Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-of-a-good-subarray/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack, Cartesian Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-of-a-good-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

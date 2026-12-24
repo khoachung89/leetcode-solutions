@@ -1,6 +1,6 @@
 # 2581. Count Number of Possible Root Nodes
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-possible-root-nodes/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-possible-root-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

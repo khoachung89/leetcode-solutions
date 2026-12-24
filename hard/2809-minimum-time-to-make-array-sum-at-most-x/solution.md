@@ -1,6 +1,6 @@
 # 2809. Minimum Time to Make Array Sum At Most x
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-make-array-sum-at-most-x/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-make-array-sum-at-most-x/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

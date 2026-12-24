@@ -1,6 +1,6 @@
 # 2106. Maximum Fruits Harvested After at Most K Steps
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-fruits-harvested-after-at-most-k-steps/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-fruits-harvested-after-at-most-k-steps/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

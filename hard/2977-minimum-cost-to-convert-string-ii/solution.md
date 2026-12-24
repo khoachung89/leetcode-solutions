@@ -1,6 +1,6 @@
 # 2977. Minimum Cost to Convert String II
 
-**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Graph Theory, Trie, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/)
+**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Graph Theory, Trie, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 895. Maximum Frequency Stack
 
-**Difficulty:** Hard · **Tags:** Hash Table, Stack, Design, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-frequency-stack/)
+**Difficulty:** Hard · **Tags:** Hash Table, Stack, Design, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-frequency-stack/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

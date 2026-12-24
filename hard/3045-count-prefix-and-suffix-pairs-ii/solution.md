@@ -1,6 +1,6 @@
 # 3045. Count Prefix and Suffix Pairs II
 
-**Difficulty:** Hard · **Tags:** Array, String, Trie, Rolling Hash, String Matching, Hash Function, Z Algorithm · [Problem on LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/)
+**Difficulty:** Hard · **Tags:** Array, String, Trie, Rolling Hash, String Matching, Hash Function, Z Algorithm · [Problem on LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

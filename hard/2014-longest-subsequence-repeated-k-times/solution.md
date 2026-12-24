@@ -1,6 +1,6 @@
 # 2014. Longest Subsequence Repeated k Times
 
-**Difficulty:** Hard · **Tags:** Hash Table, Two Pointers, String, Backtracking, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-repeated-k-times/)
+**Difficulty:** Hard · **Tags:** Hash Table, Two Pointers, String, Backtracking, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-repeated-k-times/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

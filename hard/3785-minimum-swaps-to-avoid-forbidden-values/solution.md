@@ -1,6 +1,6 @@
 # 3785. Minimum Swaps to Avoid Forbidden Values
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-avoid-forbidden-values/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-avoid-forbidden-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two equal-length arrays: the values we own and, for every position, one value that position refuses. By swapping entries of the first array, reach a state where no position holds its refused value, with the fewest swaps (or report that it is impossible).

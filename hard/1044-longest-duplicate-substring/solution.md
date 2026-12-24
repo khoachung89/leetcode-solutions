@@ -1,6 +1,6 @@
 # 1044. Longest Duplicate Substring
 
-**Difficulty:** Hard · **Tags:** String, Binary Search, Sliding Window, Rolling Hash, Suffix Array · [Problem on LeetCode](https://leetcode.com/problems/longest-duplicate-substring/)
+**Difficulty:** Hard · **Tags:** String, Binary Search, Sliding Window, Rolling Hash, Suffix Array · [Problem on LeetCode](https://leetcode.com/problems/longest-duplicate-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

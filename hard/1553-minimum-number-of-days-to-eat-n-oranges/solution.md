@@ -1,6 +1,6 @@
 # 1553. Minimum Number of Days to Eat N Oranges
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-eat-n-oranges/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-eat-n-oranges/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4073. Count Good Strings
 
-**Difficulty:** Hard · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/count-good-strings/)
+**Difficulty:** Hard · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/count-good-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Strings over `a` and `b` are built from single-letter blocks of odd length, and two built strings may be glued when the letters at the seam differ. Count the strings of length `n` that can be built, modulo 10^9 + 7, for `n` up to 10^15.

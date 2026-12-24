@@ -1,6 +1,6 @@
 # 2577. Minimum Time to Visit a Cell In a Grid
 
-**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/)
+**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Starting in the top-left cell at time 0, every second you must step to a neighbouring cell, and a cell may only be entered once the clock has reached that cell's value. Return the earliest time at which the bottom-right cell can be reached, or -1 if it never can.

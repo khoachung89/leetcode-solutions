@@ -1,6 +1,6 @@
 # 1434. Number of Ways to Wear Different Hats to Each Other
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Bitmask, Bipartite Graph, Matching (Graph), Perfect Matching · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Bitmask, Bipartite Graph, Matching (Graph), Perfect Matching · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

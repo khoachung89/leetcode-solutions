@@ -1,6 +1,6 @@
 # 3806. Maximum Bitwise AND After Increment Operations
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-bitwise-and-after-increment-operations/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-bitwise-and-after-increment-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

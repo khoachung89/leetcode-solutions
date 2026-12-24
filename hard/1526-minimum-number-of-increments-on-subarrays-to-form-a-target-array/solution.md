@@ -1,6 +1,6 @@
 # 1526. Minimum Number of Increments on Subarrays to Form a Target Array
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Start from an all-zero array of the same length as `target`. One operation adds 1 to every element of some contiguous range. Find the fewest operations that turn the zeros into `target`.

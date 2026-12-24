@@ -1,6 +1,6 @@
 # 2538. Difference Between Maximum and Minimum Price Sum
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/difference-between-maximum-and-minimum-price-sum/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/difference-between-maximum-and-minimum-price-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

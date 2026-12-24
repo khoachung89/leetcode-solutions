@@ -1,6 +1,6 @@
 # 2092. Find All People With Secret
 
-**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-all-people-with-secret/)
+**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-all-people-with-secret/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

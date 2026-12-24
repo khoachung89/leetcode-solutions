@@ -1,6 +1,6 @@
 # 4086. Minimum Interval Selection to Cover Target Intervals
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-interval-selection-to-cover-target-intervals/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-interval-selection-to-cover-target-intervals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Choose the fewest closed intervals from an available list so that every real point lying in some target interval is covered; return -1 if that is impossible.

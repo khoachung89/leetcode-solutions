@@ -1,6 +1,6 @@
 # 4128. Weighted Range Sum Queries
 
-**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/weighted-range-sum-queries/)
+**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/weighted-range-sum-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Handle a stream of two kinds of queries on an array: point assignment `nums[idx] = val`, and a range query that returns `1*nums[l] + 2*nums[l+1] + ... + (r-l+1)*nums[r]`. Return the answers of the range queries in order.

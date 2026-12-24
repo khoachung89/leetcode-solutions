@@ -1,6 +1,6 @@
 # 3830. Longest Alternating Subarray After Removing At Most One Element
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-alternating-subarray-after-removing-at-most-one-element/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-alternating-subarray-after-removing-at-most-one-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

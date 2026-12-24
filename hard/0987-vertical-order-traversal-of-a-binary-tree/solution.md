@@ -1,6 +1,6 @@
 # 987. Vertical Order Traversal of a Binary Tree
 
-**Difficulty:** Hard · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/)
+**Difficulty:** Hard · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

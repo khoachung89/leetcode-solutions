@@ -1,6 +1,6 @@
 # 4013. Count Subarrays With Even Odd Ratio II
 
-**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-ii/)
+**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

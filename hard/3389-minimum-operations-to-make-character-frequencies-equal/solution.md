@@ -1,6 +1,6 @@
 # 3389. Minimum Operations to Make Character Frequencies Equal
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-character-frequencies-equal/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-character-frequencies-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

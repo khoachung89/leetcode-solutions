@@ -1,6 +1,6 @@
 # 3739. Count Subarrays With Majority Element II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Segment Tree, Merge Sort, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-majority-element-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Segment Tree, Merge Sort, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-majority-element-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

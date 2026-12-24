@@ -1,6 +1,6 @@
 # 2931. Maximum Spending After Buying Items
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-spending-after-buying-items/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-spending-after-buying-items/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

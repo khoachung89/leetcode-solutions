@@ -1,6 +1,6 @@
 # 992. Subarrays with K Different Integers
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Sliding Window, Counting · [Problem on LeetCode](https://leetcode.com/problems/subarrays-with-k-different-integers/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Sliding Window, Counting · [Problem on LeetCode](https://leetcode.com/problems/subarrays-with-k-different-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3382. Maximum Area Rectangle With Point Constraints II
 
-**Difficulty:** Hard · **Tags:** Array, Math, Binary Indexed Tree, Segment Tree, Geometry, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-ii/)
+**Difficulty:** Hard · **Tags:** Array, Math, Binary Indexed Tree, Segment Tree, Geometry, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-area-rectangle-with-point-constraints-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

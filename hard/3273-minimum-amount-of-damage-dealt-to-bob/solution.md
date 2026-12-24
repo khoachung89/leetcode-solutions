@@ -1,6 +1,6 @@
 # 3273. Minimum Amount of Damage Dealt to Bob
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-amount-of-damage-dealt-to-bob/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-amount-of-damage-dealt-to-bob/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

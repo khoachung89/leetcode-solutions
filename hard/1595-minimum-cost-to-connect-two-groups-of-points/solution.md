@@ -1,6 +1,6 @@
 # 1595. Minimum Cost to Connect Two Groups of Points
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Minimum-Cost Flow, Flow Network · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-connect-two-groups-of-points/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Bipartite Graph, Successive Shortest Path Algorithm, Matching (Graph), Minimum-Cost Flow, Flow Network · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-connect-two-groups-of-points/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

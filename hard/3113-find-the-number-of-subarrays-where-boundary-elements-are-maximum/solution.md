@@ -1,6 +1,6 @@
 # 3113. Find the Number of Subarrays Where Boundary Elements Are Maximum
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-subarrays-where-boundary-elements-are-maximum/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-subarrays-where-boundary-elements-are-maximum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1938. Maximum Genetic Difference Query
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Depth-First Search, Trie · [Problem on LeetCode](https://leetcode.com/problems/maximum-genetic-difference-query/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Bit Manipulation, Depth-First Search, Trie · [Problem on LeetCode](https://leetcode.com/problems/maximum-genetic-difference-query/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

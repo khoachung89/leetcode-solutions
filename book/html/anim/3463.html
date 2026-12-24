@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3463. Check If Digits Are Equal in String After Operations II: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 3463, Check If Digits Are Equal in String After Operations II. Each final digit is a Pascal triangle weighted sum of the original digits, and the weights modulo 10 come from Lucas's rule modulo 2 and 5. Viewers play, pause, step or scrub, switch language, change speed and try random digits. It reads like a shrinking pyramid visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../05-toan-va-bit.html#p3463">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-ii/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">3463. Check If Digits Are Equal in String After Operations II</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3463, Check If Digits Are Equal in String After Operations II. Each final digit is a Pascal triangle weighted sum of the original digits, and the weights modulo 10 come from Lucas's rule modulo 2 and 5. Viewers play, pause, step or scrub, switch language, change speed and try random digits. It reads like a shrinking pyramid visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["3417226"] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["34789"] },
+    short: { name: ["Bốn chữ số", "Four digits"], input: ["3902"] },
+  },
+  random() { const want = Math.random() < .5, n = 5 + Math.floor(Math.random() * 3); let s; for (let t = 0; t < 60; t++) { s = Array.from({ length: n }, () => Math.floor(Math.random() * 10)).join(""); let a = [...s].map(Number); while (a.length > 2) a = a.slice(1).map((x, i) => (x + a[i]) % 10); if ((a[0] === a[1]) === want) break; } return [s]; },
+  code: [
+    ["m = len(s) - 2;  x = y = 0", "m = len(s) - 2;  x = y = 0"],
+    "for i in 0..m:",
+    ["    r2 = 1 nếu (m & i) == i, ngược lại 0", "    r2 = 1 if (m & i) == i else 0"],
+    ["    r5 = tích C(a, b) theo từng chữ số hệ 5 của m, i", "    r5 = product of C(a, b) over base-5 digits of m, i"],
+    ["    c = (5*r2 + 6*r5) % 10        # C(m, i) mod 10", "    c = (5*r2 + 6*r5) % 10        # C(m, i) mod 10"],
+    "    x += c * s[i];  y += c * s[i+1]",
+    "return x % 10 == y % 10",
+  ],
+
+  record([s]) {
+    const n = s.length, m = n - 2, d = [...s].map(Number), steps = [], push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); };
+    const T = [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]], C5 = (a, b) => (b > a ? 0 : T[a][b]), co = Array.from({ length: m + 1 }, (_, i) => { const r2 = (m & i) === i ? 1 : 0, A = m.toString(5), B = i.toString(5).padStart(A.length, "0"), fs = [...A].map((a, j) => [+a, +B[j]]), r5 = fs.reduce((p, [a, b]) => p * C5(a, b) % 5, 1); return { i, r2, r5, c: (5 * r2 + 6 * r5) % 10, A, B, A2: m.toString(2), B2: i.toString(2).padStart(m.toString(2).length, "0"), fs }; });
+    const X = co.reduce((t, q) => t + q.c * d[q.i], 0), Y = co.reduce((t, q) => t + q.c * d[q.i + 1], 0), answer = X % 10 === Y % 10, rows = [d]; if (n <= 2000) { let a = d; while (a.length > 2) { a = a.slice(1).map((x, i) => (x + a[i]) % 10); if (n <= 8) rows.push(a); } if (a[0] !== X % 10 || a[1] !== Y % 10) throw new Error("the weights differ from the real shrinking"); }
+    const pic = n <= 8, lazy = d[0] === d[n - 1], bad = lazy !== answer, x = X % 10, y = Y % 10, yn = answer ? ["bằng nhau: <b>true</b>", "equal: <b>true</b>"] : ["khác nhau: <b>false</b>", "different: <b>false</b>"];
+
+    push(0, ["Cộng từng cặp kề nhau", "Add neighbouring pairs"], ["Mỗi lượt thay chuỗi bằng <b>tổng từng cặp kề nhau</b>, chỉ giữ chữ số hàng đơn vị. Làm tới khi còn hai chữ số.", "Each round replaces the string by <b>the sums of neighbours</b>, keeping only the last digit. Repeat until two digits remain."], { pyr: 1 });
+    push(0, ["Hai chữ số cuối có bằng nhau?", "Are the last two equal?"], [`Còn lại <b>${x}</b> và <b>${y}</b>, ${yn[0]}.`, `What remains is <b>${x}</b> and <b>${y}</b>, ${yn[1]}.`], { pyr: n - 1, show: true });
+    push(1, ["So chữ số đầu với chữ số cuối?", "Compare the first and last digit?"], bad ? [`Hai kết quả dùng chung gần hết các chữ số, nên tưởng chỉ cần so <b>${d[0]}</b> với <b>${d[n - 1]}</b>. Cách đó trả lời <b>${lazy}</b>, nhưng đúng ra là <b>${answer}</b>.`, `The two results share almost all digits, so comparing just <b>${d[0]}</b> and <b>${d[n - 1]}</b> looks enough. That says <b>${lazy}</b>, but the truth is <b>${answer}</b>.`] : [`Ở đây tình cờ đúng. Nhưng các chữ số ở giữa góp vào hai kết quả với <b>số lần khác nhau</b>.`, `It happens to be right here. But the middle digits count <b>a different number of times</b> in the two results.`], { pyr: 1, ends: true, bad });
+    push(1, ["Làm từng lượt?", "Do every round?"], ["Chuỗi dài 100.000 chữ số: tổng cộng <b>5 tỉ</b> phép cộng.", "With 100,000 digits that is <b>5 billion</b> additions."], { pyr: Math.min(3, n - 1) });
+    push(2, ["Mỗi chữ số góp mấy lần?", "How often does each digit count?"], ["Thử với bốn chữ a, b, c, d. Kết quả là a + <b>2</b>b + c và b + <b>2</b>c + d. Các hệ số 1, 2, 1 chính là <b>một hàng của tam giác Pascal</b>.", "Try four letters a, b, c, d. We end with a + <b>2</b>b + c and b + <b>2</b>c + d. The weights 1, 2, 1 are <b>a row of Pascal's triangle</b>."], { abc: true, lines: [1, 5] });
+    push(2, ["Cần C(m, i) theo 10", "We need C(m, i) modulo 10"], [`Chuỗi dài ${n} thì dùng hàng m = <b>${m}</b>. Số này rất lớn khi chuỗi dài, mà chia theo modulo 10 thì <b>không được</b>. Nhưng 10 = 2 × 5, và với số nguyên tố có <b>định lý Lucas</b>.`, `With ${n} digits we use row m = <b>${m}</b>. These numbers get huge for long strings, and dividing modulo 10 <b>doesn't work</b>. But 10 = 2 × 5, and for a prime there is <b>Lucas's theorem</b>.`], { tab: 0, lines: [0, 1] });
+    push(2, ["Lucas: tách theo chữ số", "Lucas: split into digits"], ["Viết m và i trong hệ 5, rồi <b>nhân các C nhỏ</b> của từng cặp chữ số (bằng 0 khi chữ số của i lớn hơn). Hệ 2 còn dễ hơn: lẻ khi mọi bit 1 của i cũng là bit 1 của m. Ghép lại: <b>5 × (dư 2) + 6 × (dư 5)</b>.", "Write m and i in base 5 and <b>multiply the small C's</b> of matching digits (0 when the digit of i is larger). Base 2 is even simpler: odd when every 1 bit of i is also a 1 bit of m. Join them: <b>5 × (mod 2) + 6 × (mod 5)</b>."], { tab: 0, lines: [2, 3, 4] });
+    if (pic) { co.forEach((q) => { const f = q.fs.map(([a, b]) => `C(${a},${b})`).join(" × "); push(2, [`Hệ số thứ ${q.i}: C(${m}, ${q.i})`, `Weight ${q.i}: C(${m}, ${q.i})`], [`Hệ 2: ${q.A2} ${q.r2 ? "chứa hết" : "không chứa hết"} các bit của ${q.B2}, dư 2 là <b>${q.r2}</b>. Hệ 5: ${f}, dư 5 là <b>${q.r5}</b>. Ghép: 5 × ${q.r2} + 6 × ${q.r5} → <b>${q.c}</b>.`, `Base 2: ${q.A2} ${q.r2 ? "covers" : "doesn't cover"} the bits of ${q.B2}, so mod 2 is <b>${q.r2}</b>. Base 5: ${f}, so mod 5 is <b>${q.r5}</b>. Join: 5 × ${q.r2} + 6 × ${q.r5} → <b>${q.c}</b>.`], { tab: q.i + 1, lines: [1, 2, 3, 4] }); });
+      push(2, ["Chữ số thứ nhất", "The first digit"], [`${co.map((q) => `${q.c}×${d[q.i]}`).join(" + ")} = ${X}, hàng đơn vị là <b>${x}</b>.`, `${co.map((q) => `${q.c}×${d[q.i]}`).join(" + ")} = ${X}, last digit <b>${x}</b>.`], { tab: m + 1, sum: 1, lines: [5] }); push(2, ["Chữ số thứ hai", "The second digit"], [`Cùng hệ số, <b>dịch sang phải một ô</b>: ${co.map((q) => `${q.c}×${d[q.i + 1]}`).join(" + ")} = ${Y}, hàng đơn vị là <b>${y}</b>.`, `The same weights, <b>shifted one cell right</b>: ${co.map((q) => `${q.c}×${d[q.i + 1]}`).join(" + ")} = ${Y}, last digit <b>${y}</b>.`], { tab: m + 1, sum: 2, lines: [5] }); } else push(2, ["Cộng theo hệ số", "Sum with the weights"], [`Được <b>${x}</b> và <b>${y}</b>.`, `We get <b>${x}</b> and <b>${y}</b>.`], { lines: [1, 2, 3, 4, 5] });
+    const end = { tab: m + 1, sum: 2, final: true }; push(3, ["Đáp án", "Answer"], [`<b>${x}</b> và <b>${y}</b> ${yn[0]}.`, `<b>${x}</b> and <b>${y}</b> are ${yn[1]}.`], { ...end, lines: [6] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi hệ số chỉ tốn vài phép nhân, theo số chữ số hệ 5: <b>O(n log n)</b>.", "Each weight takes a few multiplications, one per base-5 digit: <b>O(n log n)</b>."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Cộng cặp kề nhau lặp lại nhiều lần thì ra <b>tam giác Pascal</b>. Modulo không nguyên tố thì <b>tách thành các thừa số nguyên tố</b> rồi ghép lại.", "Adding neighbours over and over gives <b>Pascal's triangle</b>. When the modulus isn't prime, <b>split it into primes</b> and join the results."], end);
+    return { s, d, n, m, co, rows, X, Y, answer, pic, steps };
+  },
+
+  draw(st, g, { d, n, m, co, rows, X, Y, answer, pic }) {
+    const { W } = g, side = W >= 640; if (!pic) { g.text("big", W / 2, 60, [`${n} chữ số`, `${n} digits`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const small = { size: side ? 14 : 12.5, c: "soft" }, c = W / 2, F = Math.max(292, 30 + (n - 1) * 36);
+    if (st.pyr) { const a = Math.min(52, (W - 16) / n), b = Math.min(40, a - 5); for (let r = 0; r < st.pyr; r++) rows[r].forEach((v, i) => { const last = r === n - 2, end = st.ends && !r && (i === 0 || i === n - 1); g.box(`r${r}_${i}`, c + (i - (rows[r].length - 1) / 2) * a, 24 + r * 36, b, 29, { t: v, size: 17, bold: true, r: 7, c: end ? (st.bad ? "red" : "g1") : last ? (answer ? "g2" : "g1") : r ? "soft" : "ink", fill: last ? "solid" : end ? "tint" : "pane" }); }); if (st.pyr < 2) g.text("cap", c, 66, [`${n - 2} lượt nữa thì còn hai chữ số`, `${n - 2} rounds until two digits remain`], small); }
+    if (st.abc) { const a = Math.min(112, (W - 20) / 3.2), R = [["a", "b", "c", "d"], ["a+b", "b+c", "c+d"], ["a+2b+c", "b+2c+d"]], bw = [44, 62, 92]; R.forEach((q, r) => q.forEach((t, i) => { const x = (j, k) => c + (j - (k - 1) / 2) * a; if (r) for (const j of [i, i + 1]) g.line(`l${r}_${i}_${j}`, x(j, R[r - 1].length), 40 + (r - 1) * 78 + 18, x(i, q.length), 40 + r * 78 - 18, { c: "line", w: 2, layer: 0 }); g.box(`a${r}_${i}`, x(i, q.length), 40 + r * 78, Math.min(bw[r], a - 8), 34, { t, size: 16, bold: true, r: 8, c: r === 2 ? "g3" : "ink", fill: r === 2 ? "tint" : "pane", layer: 1 }); })); g.text("p", c, 246, ["hệ số: 1, 2, 1", "weights: 1, 2, 1"], { size: 16, bold: true, c: "g3" }); }
+    if (st.tab !== undefined) { const lw = 62, a = Math.min(56, (W - 14 - lw) / (n - 1)), x0 = (W - lw - a * (n - 1)) / 2 + lw, Xc = (i) => x0 + (i + .5) * a, b = Math.min(42, a - 5), lab = { ...small, a: "end" }, y = [20, 48, 80, 114, 166, 204, 256], row = (k, yy, t, col, f = "tint", on = true) => { for (let i = 0; i <= m; i++) { const ok = i < st.tab, cur = i === st.tab - 1 && !st.sum; g.box(k + i, Xc(i), yy, b, 27, { t: ok ? t(co[i]) : "", size: 16, bold: true, r: 7, c: ok ? col : "line", fill: ok ? (cur && k === "c" ? "solid" : f) : "pane" }); } };
+      g.text("li", x0 - 6, y[0], "i", lab); for (let i = 0; i <= m; i++) g.text("i" + i, Xc(i), y[0], i, { ...small, bold: i === st.tab - 1 && !st.sum }); g.text("l1", x0 - 6, y[1], ["dư 2", "mod 2"], lab); row("t", y[1], (q) => q.r2, "g0"); g.text("l2", x0 - 6, y[2], ["dư 5", "mod 5"], lab); row("f", y[2], (q) => q.r5, "g1"); g.text("l3", x0 - 6, y[3], ["hệ số", "weight"], { ...lab, c: "g3" }); row("c", y[3], (q) => q.c, "g3");
+      [0, 1].forEach((k) => { const yy = y[4 + k]; g.text("ls" + k, x0 - 6, yy, k ? "s[i+1]" : "s[i]", lab); for (let i = 0; i <= m; i++) { const on = st.sum && st.sum > k; g.box(`s${k}_${i}`, Xc(i), yy, b, 27, { t: d[i + k], size: 16, bold: true, r: 7, c: on && co[i].c ? "g3" : on ? "soft" : "ink", fill: on && co[i].c ? "tint" : "pane" }); } if (st.sum > k) { const v = k ? Y : X; g.text("vt" + k, c + (k ? 1 : -1) * 78 - 8, y[6], `${v} →`, { a: "end", size: 15, c: "soft" }); g.box("v" + k, c + (k ? 1 : -1) * 78 + 18, y[6], 38, 34, { t: v % 10, size: 19, bold: true, r: 8, c: st.final ? (answer ? "g2" : "red") : "g3", fill: st.final ? "solid" : "tint" }); } });
+      if (st.final) g.text("eq", c + 2, y[6], answer ? "=" : "≠", { size: 20, bold: true, c: answer ? "g2" : "red" }); }
+    g.text("floor", 0, F, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

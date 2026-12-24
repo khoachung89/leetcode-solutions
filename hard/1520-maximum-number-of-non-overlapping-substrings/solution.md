@@ -1,6 +1,6 @@
 # 1520. Maximum Number of Non-Overlapping Substrings
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Pick as many pairwise disjoint substrings of `s` as possible, where each picked substring must hold every occurrence of each letter it contains. Among the choices with the largest count, return the one with the smallest total length (it is unique); the order of the returned substrings does not matter.

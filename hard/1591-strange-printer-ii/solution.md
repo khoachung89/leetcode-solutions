@@ -1,6 +1,6 @@
 # 1591. Strange Printer II
 
-**Difficulty:** Hard · **Tags:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/strange-printer-ii/)
+**Difficulty:** Hard · **Tags:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/strange-printer-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

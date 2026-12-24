@@ -1,6 +1,6 @@
 # 2569. Handling Sum Queries After Update
 
-**Difficulty:** Hard · **Tags:** Array, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/handling-sum-queries-after-update/)
+**Difficulty:** Hard · **Tags:** Array, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/handling-sum-queries-after-update/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 We hold a 0/1 array and a number array. Three kinds of queries arrive: invert every bit in a range of the first array, add `p` times the first array's value to every position of the second array, and report the sum of the second array. Return the reported sums in order.

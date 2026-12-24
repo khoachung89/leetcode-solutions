@@ -1,6 +1,6 @@
 # 4068. Maximize Meeting Earnings with Idle Gaps
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-meeting-earnings-with-idle-gaps/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-meeting-earnings-with-idle-gaps/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Pick a non-empty set of non-overlapping half-open meetings. You earn each chosen meeting's revenue plus one unit for every unit of idle time between consecutive chosen meetings. Maximise the total.

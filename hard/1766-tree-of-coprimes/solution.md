@@ -1,6 +1,6 @@
 # 1766. Tree of Coprimes
 
-**Difficulty:** Hard · **Tags:** Array, Math, Tree, Depth-First Search, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/tree-of-coprimes/)
+**Difficulty:** Hard · **Tags:** Array, Math, Tree, Depth-First Search, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/tree-of-coprimes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

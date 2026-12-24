@@ -1,6 +1,6 @@
 # 4007. Widest Possible Fence
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/widest-possible-fence/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/widest-possible-fence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1210. Minimum Moves to Reach Target with Rotations
 
-**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-reach-target-with-rotations/)
+**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-reach-target-with-rotations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

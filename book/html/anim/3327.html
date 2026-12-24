@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3327. Check if DFS Strings Are Palindromes: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 3327, Check if DFS Strings Are Palindromes. One post-order walk writes a single string in which every subtree is a block; Manacher's longest palindrome at each centre then answers every node at once. Viewers play, pause, step or scrub, switch language, change speed and try random trees. It reads like a tree flattening and palindrome centre visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../04-xu-ly-chuoi.html#p3327">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/check-if-dfs-strings-are-palindromes/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">3327. Check if DFS Strings Are Palindromes</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3327, Check if DFS Strings Are Palindromes. One post-order walk writes a single string in which every subtree is a block; Manacher's longest palindrome at each centre then answers every node at once. Viewers play, pause, step or scrub, switch language, change speed and try random trees. It reads like a tree flattening and palindrome centre visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[-1, 0, 0, 1, 1, 2], "aababa"] },
+    flat: { name: ["Mọi con đều là lá", "All children are leaves"], input: [[-1, 0, 0, 0, 0], "aabcb"] },
+    path: { name: ["Đường thẳng", "A path"], input: [[-1, 0, 1, 2], "abba"] },
+  },
+  random() { const n = 5 + Math.floor(Math.random() * 4), d = [0], p = [-1]; for (let v = 1; v < n; v++) { let q; do q = Math.floor(Math.random() * v); while (d[q] > 2); d.push(d[q] + 1); p.push(q); } return [p, Array.from({ length: n }, () => (Math.random() < .6 ? "a" : "b")).join("")]; },
+  code: [
+    ["duyệt cây từ gốc, con nhỏ trước:", "walk the tree from the root, smaller children first:"],
+    ["    start[v] = độ dài T lúc vào v", "    start[v] = length of T on entering v"],
+    ["    ghi chữ của v vào T lúc rời v;  end[v] = chỗ đó", "    write v's letter to T on leaving v;  end[v] = that place"],
+    ["rad = Manacher(T)      # palindrome dài nhất ở mỗi tâm", "rad = Manacher(T)      # longest palindrome at each centre"],
+    ["for mỗi v:", "for each v:"],
+    ["    tâm = giữa start[v] và end[v]", "    centre = middle of start[v] and end[v]"],
+    ["    ans[v] = rad[tâm] >= độ dài đoạn", "    ans[v] = rad[centre] >= length of the block"],
+  ],
+
+  record([par, s]) {
+    const n = par.length, steps = [], num = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "."), numE = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ","), es = (x) => (x === 1 ? "" : "s"), push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text, ...extra }); };
+    const kids = par.map(() => []); for (let i = 1; i < n; i++) kids[par[i]].push(i); const S = Array(n).fill(0), E = Array(n).fill(0), ord = [], dep = Array(n).fill(0), x = Array(n).fill(0); let leaf = 0; const st = [[0, 0]]; while (st.length) { const t = st[st.length - 1], v = t[0]; if (!t[1]) S[v] = ord.length; if (t[1] < kids[v].length) { const c = kids[v][t[1]++]; dep[c] = dep[v] + 1; st.push([c, 0]); } else { E[v] = ord.length; ord.push(v); x[v] = kids[v].length ? (x[kids[v][0]] + x[kids[v][kids[v].length - 1]]) / 2 : leaf++; st.pop(); } }
+    const T = ord.map((v) => s[v]).join(""), t = "#" + [...T].join("#") + "#", m = t.length, rad = Array(m).fill(0); let c = 0, R = 0; for (let i = 0; i < m; i++) { let r = i < R ? Math.min(rad[2 * c - i], R - i) : 0; while (i - r - 1 >= 0 && i + r + 1 < m && t[i - r - 1] === t[i + r + 1]) r++; rad[i] = r; if (i + r > R) { c = i; R = i + r; } }
+    const len = (v) => E[v] - S[v] + 1, cen = (v) => S[v] + E[v] + 1, answer = par.map((_, v) => rad[cen(v)] >= len(v)), blk = (v) => T.slice(S[v], E[v] + 1), rev = (z) => [...z].reverse().join(""); if (n <= 300) answer.forEach((a, v) => { const b = blk(v); if ((b === rev(b)) !== a) throw new Error("the centres differ from reading each string backwards"); });
+    const lz = Array(n).fill(true); ord.forEach((v) => { lz[v] = kids[v].every((k) => lz[k]) && T[S[v]] === s[v]; }); const wr = answer.map((a, v) => (a !== lz[v] ? v : -1)).filter((v) => v >= 0), bad = wr.length > 0, w0 = wr[0], yes = answer.filter(Boolean).length, pic = n <= 9 && Math.max(...dep) <= 4, sh = (z) => (z.length > 14 ? z.slice(0, 12) + "…" : z), bk = bad ? kids[w0].find((k) => !lz[k]) : null, inn = ord.filter((v) => kids[v].length);
+
+    push(0, ["Mỗi đỉnh cho một chuỗi", "Every node gives a string"], [`Từ một đỉnh, đi hết các con (số nhỏ trước) rồi mới <b>ghi chữ của chính nó</b>. Đỉnh 0 cho chuỗi <b>${sh(T)}</b>.`, `From a node, visit all its children (smaller number first), then <b>write its own letter</b>. Node 0 gives <b>${sh(T)}</b>.`], {});
+    push(0, ["Chuỗi nào đọc xuôi ngược như nhau?", "Which read the same backwards?"], [`Với <b>mỗi đỉnh</b>, trả lời chuỗi của nó có đọc xuôi ngược như nhau không. Ở đây ${num(yes)} trên ${num(n)} đỉnh là có.`, `For <b>every node</b>, say whether its string reads the same both ways. Here ${numE(yes)} of ${numE(n)} node${es(n)} do${yes === 1 ? "es" : ""}.`], { ans: true });
+    push(1, ["Suy ra từ các con?", "Deduce it from the children?"], bad ? [`Đòi mọi con đều đạt rồi mới xét cha thì sai ở <b>đỉnh ${num(w0)}</b>: ${answer[w0] ? `chuỗi <b>${sh(blk(w0))}</b> vẫn đạt${bk !== undefined && bk !== null ? `, dù con ${num(bk)} cho ${sh(blk(bk))} không đạt` : ""}` : `chuỗi <b>${sh(blk(w0))}</b> không đạt, dù các con đều đạt`}.`, `Requiring every child to pass before the parent is wrong at <b>node ${numE(w0)}</b>: ${answer[w0] ? `its string <b>${sh(blk(w0))}</b> passes${bk !== undefined && bk !== null ? `, though child ${numE(bk)} gives ${sh(blk(bk))}, which doesn't` : ""}` : `its string <b>${sh(blk(w0))}</b> fails, though all its children pass`}.`] : ["Ở đây tình cờ đúng. Nói chung, con không đạt mà cha vẫn có thể đạt, vì các chuỗi <b>nối lại với nhau</b>.", "It happens to be right here. In general, a parent may pass although a child fails, because the strings are <b>joined together</b>."], bad ? { hot: w0 } : {});
+    push(1, ["Tạo chuỗi riêng cho từng đỉnh?", "Build each string separately?"], ["Cây là một đường thẳng 100.000 đỉnh thì tổng độ dài các chuỗi là <b>5 tỉ</b>.", "If the tree is a path of 100,000 nodes, the strings have <b>5 billion</b> letters in all."], {});
+    push(2, ["Chỉ đi một lần", "Walk only once"], ["Đi từ gốc một lần và ghi hết vào <b>một chuỗi T</b>. Lúc đang ở trong cây con v, ta chỉ ghi chữ của cây con đó, nên chuỗi của v là <b>một đoạn liền</b> trong T, kết thúc ở chữ của v.", "Walk from the root once and write everything into <b>one string T</b>. While inside the subtree of v only its letters are written, so v's string is <b>one unbroken block</b> of T, ending at v's own letter."], { w: 0, lines: [0, 1, 2] });
+    if (pic) ord.forEach((v, i) => { const lf = !kids[v].length; push(2, [`Rời đỉnh ${v}, ghi ${s[v]}`, `Leave node ${v}, write ${s[v]}`], lf ? [`Đỉnh ${v} là lá: đoạn của nó chỉ có <b>${s[v]}</b>, ở vị trí ${i}.`, `Node ${v} is a leaf: its block is just <b>${s[v]}</b>, at place ${i}.`] : [`Các con đã ghi xong. Đoạn của đỉnh ${v} là từ ${S[v]} tới ${i}: <b>${blk(v)}</b>.`, `Its children are done. The block of node ${v} is ${S[v]} to ${i}: <b>${blk(v)}</b>.`], { w: i + 1, v, seg: [S[v], i], lines: [0, 1, 2] }); }); else push(2, ["Ghi xong chuỗi T", "The string T is ready"], [`T dài ${num(n)} chữ, mỗi đỉnh là một đoạn.`, `T has ${numE(n)} letters, one block per node.`], { lines: [0, 1, 2] });
+    push(2, ["Palindrome dài nhất ở mỗi tâm", "Longest palindrome at every centre"], ["Mỗi chữ và mỗi khe giữa hai chữ là một <b>tâm</b>. Thuật toán Manacher tìm palindrome dài nhất quanh mọi tâm trong <b>một lượt</b>, nhờ chép lại kết quả ở phía đối xứng.", "Every letter and every gap between letters is a <b>centre</b>. Manacher's algorithm finds the longest palindrome around all of them in <b>one pass</b>, by copying results from the mirrored side."], { w: n, rad: true, lines: [3] });
+    if (pic) { const lv = ord.filter((v) => !kids[v].length); push(2, [`Các lá luôn đạt`, `Leaves always pass`], [`Đỉnh ${[...lv].sort((a, b) => a - b).join(", ")}: chuỗi một chữ thì xuôi ngược như nhau.`, `Node${es(lv.length)} ${[...lv].sort((a, b) => a - b).join(", ")}: a single letter reads the same both ways.`], { w: n, rad: true, res: lv, lines: [4, 5, 6] }); inn.forEach((v, i) => push(2, [`Đỉnh ${v}: đoạn ${blk(v)}`, `Node ${v}: block ${blk(v)}`], [`Đoạn dài ${len(v)}. Quanh tâm của nó, palindrome dài nhất là ${rad[cen(v)]}${answer[v] ? `, phủ hết đoạn: <b>đạt</b>.` : `, không phủ hết: <b>không đạt</b>.`}`, `The block has length ${len(v)}. Around its centre the longest palindrome has length ${rad[cen(v)]}${answer[v] ? `, covering the block: <b>passes</b>.` : `, not enough: <b>fails</b>.`}`], { w: n, rad: true, v, seg: [S[v], E[v]], cen: cen(v), res: [...lv, ...inn.slice(0, i + 1)], lines: [4, 5, 6] })); } else push(2, ["Hỏi tâm của từng đoạn", "Ask the centre of each block"], ["Palindrome ở tâm dài bằng đoạn thì đỉnh đó <b>đạt</b>.", "If the palindrome at the centre is as long as the block, the node <b>passes</b>."], { lines: [4, 5, 6] });
+    const end = { w: n, ans: true, final: true }; push(3, ["Đáp án", "Answer"], [`<b>${num(yes)}</b> đỉnh đạt, ${num(n - yes)} đỉnh không.`, `<b>${numE(yes)}</b> node${es(yes)} pass${yes === 1 ? "es" : ""}, ${numE(n - yes)} do${n - yes === 1 ? "es" : ""} not.`], end);
+    push(3, ["Chi phí", "Cost"], ["Một lượt đi cây, một lượt Manacher, mỗi đỉnh hỏi một lần: <b>O(n)</b>.", "One tree walk, one Manacher pass, one look per node: <b>O(n)</b>."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Câu hỏi về <b>mọi cây con</b> thì trải cây thành một dãy: mỗi cây con là <b>một đoạn liền</b>, rồi dùng công cụ của chuỗi.", "For questions about <b>every subtree</b>, flatten the tree: each subtree is <b>one unbroken block</b>, and string tools apply."], end);
+    return { par: pic ? par : [], s, n, T: pic ? T : "", ord: pic ? ord : [], rad: pic ? rad : [], dep, x, leaf, pic, answer, steps };
+  },
+
+  draw(st, g, { par, s, n, T, ord, rad, dep, x, leaf, pic, answer }) {
+    const { W } = g, side = W >= 640; if (!pic) { g.text("big", W / 2, 60, [`${n} đỉnh`, `${n} nodes`], { size: 16, c: "soft" }); g.text("floor", 0, 120, ""); return; }
+    const small = { size: side ? 14 : 12.5, c: "soft" }, H = Math.max(...dep), gap = Math.min(64, (W - 50) / Math.max(1, leaf - 1)), dy = 46, X = (v) => W / 2 + (x[v] - (leaf - 1) / 2) * gap, Y = (v) => 24 + dep[v] * dy, yt = 24 + H * dy + 72, cw = Math.min(40, (W - 10) / n), P = (i) => W / 2 + (i - (n - 1) / 2) * cw, F = yt + 92, pos = {}; ord.forEach((v, i) => { pos[v] = i; }); const seg = st.seg, inS = (v) => seg && pos[v] >= seg[0] && pos[v] <= seg[1];
+    par.forEach((p, v) => { if (p >= 0) g.line("e" + v, X(p), Y(p), X(v), Y(v), { c: inS(v) && v !== st.v ? "g1" : "line", w: 2, layer: 0 }); });
+    par.forEach((_, v) => { const r = st.ans || (st.res && st.res.includes(v)), now = v === st.v || v === st.hot, done = st.w !== undefined && pos[v] < st.w; g.box("n" + v, X(v), Y(v), 30, 30, { t: s[v], size: 17, bold: true, r: 15, c: r ? (answer[v] ? "g2" : "red") : now ? "g1" : inS(v) ? "g1" : done ? "g0" : "soft", fill: now && !r ? "solid" : r || done || inS(v) ? "tint" : "pane", on: now, layer: 1 }); g.text("i" + v, X(v) + 22, Y(v) - 10, v, { size: 12, c: "soft" }); });
+    if (st.w !== undefined) { g.text("tl", W / 2, yt - 28, ["chuỗi T", "the string T"], small); for (let i = 0; i < n; i++) { const ok = i < st.w, on = seg && i >= seg[0] && i <= seg[1]; g.box("t" + i, P(i), yt, cw - 5, 32, { t: ok ? T[i] : "", size: 17, bold: true, r: 6, c: ok ? (on ? "g1" : "g0") : "line", fill: ok ? (i === st.w - 1 && st.v !== undefined && !st.rad ? "solid" : "tint") : "pane" }); } if (!st.rad) for (let i = 0; i < n; i++) g.text("p" + i, P(i), yt + 27, i, { size: 12, c: "soft" }); }
+    if (seg && st.w) g.box("sg", (P(seg[0]) + P(seg[1])) / 2, yt, (seg[1] - seg[0]) * cw + cw + 1, 40, { t: "", r: 9, c: "g1", fill: "none", layer: 0 });
+    if (st.rad) { rad.forEach((r, j) => { if (!r) return; const xx = W / 2 + (j - n) / 2 * cw, on = st.cen === j; g.text("r" + j, xx, yt + 34, r, { size: on ? 16 : 12.5, bold: on, c: on ? "g3" : "soft" }); }); g.text("rl", W / 2, yt + 60, ["độ dài palindrome dài nhất ở mỗi tâm", "longest palindrome at each centre"], small); }
+    g.text("floor", 0, F, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

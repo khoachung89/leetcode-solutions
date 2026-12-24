@@ -1,6 +1,6 @@
 # 1397. Find All Good Strings
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, String Matching · [Problem on LeetCode](https://leetcode.com/problems/find-all-good-strings/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, String Matching · [Problem on LeetCode](https://leetcode.com/problems/find-all-good-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

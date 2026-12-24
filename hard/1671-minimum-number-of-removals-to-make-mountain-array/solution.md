@@ -1,6 +1,6 @@
 # 1671. Minimum Number of Removals to Make Mountain Array
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-removals-to-make-mountain-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

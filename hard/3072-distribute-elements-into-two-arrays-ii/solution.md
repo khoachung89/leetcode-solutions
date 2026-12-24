@@ -1,6 +1,6 @@
 # 3072. Distribute Elements Into Two Arrays II
 
-**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Segment Tree, Simulation · [Problem on LeetCode](https://leetcode.com/problems/distribute-elements-into-two-arrays-ii/)
+**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Segment Tree, Simulation · [Problem on LeetCode](https://leetcode.com/problems/distribute-elements-into-two-arrays-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

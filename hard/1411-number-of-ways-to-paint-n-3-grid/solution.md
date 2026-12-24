@@ -1,6 +1,6 @@
 # 1411. Number of Ways to Paint N × 3 Grid
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Graph Coloring · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-paint-n-3-grid/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Graph Coloring · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-paint-n-3-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

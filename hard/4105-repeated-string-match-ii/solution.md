@@ -1,6 +1,6 @@
 # 4105. Repeated String Match II
 
-**Difficulty:** Hard · **Tags:** Math, String, String Matching, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/repeated-string-match-ii/)
+**Difficulty:** Hard · **Tags:** Math, String, String Matching, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/repeated-string-match-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Decide whether `b` written `y` times in a row appears inside `a` written `x` times in a row, where `x` and `y` can be up to 10^9.

@@ -1,6 +1,6 @@
 # 4119. Minimum Set Bits in a Valid Integer
 
-**Difficulty:** Hard · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/minimum-set-bits-in-a-valid-integer/)
+**Difficulty:** Hard · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/minimum-set-bits-in-a-valid-integer/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Take the bitwise AND of every window of length `k`. Find a positive integer `y` that shares at least one set bit with each of those AND values, using as few set bits as possible, or return -1 if no such `y` exists.

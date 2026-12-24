@@ -1,6 +1,6 @@
 # 2025. Maximum Number of Ways to Partition an Array
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Counting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-ways-to-partition-an-array/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Counting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-ways-to-partition-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

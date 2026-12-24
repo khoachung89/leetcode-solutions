@@ -1,6 +1,6 @@
 # 1402. Reducing Dishes
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/reducing-dishes/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/reducing-dishes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

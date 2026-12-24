@@ -1,6 +1,6 @@
 # 980. Unique Paths III
 
-**Difficulty:** Hard · **Tags:** Array, Backtracking, Bit Manipulation, Matrix, Hamiltonian Path · [Problem on LeetCode](https://leetcode.com/problems/unique-paths-iii/)
+**Difficulty:** Hard · **Tags:** Array, Backtracking, Bit Manipulation, Matrix, Hamiltonian Path · [Problem on LeetCode](https://leetcode.com/problems/unique-paths-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

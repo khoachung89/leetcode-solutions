@@ -1,6 +1,6 @@
 # 3256. Maximum Value Sum by Placing Three Rooks I
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-sum-by-placing-three-rooks-i/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-sum-by-placing-three-rooks-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

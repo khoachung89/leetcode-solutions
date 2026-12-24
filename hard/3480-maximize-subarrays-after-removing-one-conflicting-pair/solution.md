@@ -1,6 +1,6 @@
 # 3480. Maximize Subarrays After Removing One Conflicting Pair
 
-**Difficulty:** Hard · **Tags:** Array, Segment Tree, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/)
+**Difficulty:** Hard · **Tags:** Array, Segment Tree, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

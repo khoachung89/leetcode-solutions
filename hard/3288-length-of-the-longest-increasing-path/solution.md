@@ -1,6 +1,6 @@
 # 3288. Length of the Longest Increasing Path
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-increasing-path/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-increasing-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

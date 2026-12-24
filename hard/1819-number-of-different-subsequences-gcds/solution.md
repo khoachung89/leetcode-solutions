@@ -1,6 +1,6 @@
 # 1819. Number of Different Subsequences GCDs
 
-**Difficulty:** Hard · **Tags:** Array, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/number-of-different-subsequences-gcds/)
+**Difficulty:** Hard · **Tags:** Array, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/number-of-different-subsequences-gcds/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Consider every non-empty subsequence of an array of positive integers and its greatest common divisor. Count how many different GCD values appear.

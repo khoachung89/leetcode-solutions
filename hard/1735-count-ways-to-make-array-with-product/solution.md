@@ -1,6 +1,6 @@
 # 1735. Count Ways to Make Array With Product
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Combinatorics, Number Theory, Prime Factorization, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-make-array-with-product/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Combinatorics, Number Theory, Prime Factorization, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-make-array-with-product/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

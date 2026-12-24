@@ -1,6 +1,6 @@
 # 1392. Longest Happy Prefix
 
-**Difficulty:** Hard · **Tags:** String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/longest-happy-prefix/)
+**Difficulty:** Hard · **Tags:** String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/longest-happy-prefix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2267. Check if There Is a Valid Parentheses String Path
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/check-if-there-is-a-valid-parentheses-string-path/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/check-if-there-is-a-valid-parentheses-string-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1923. Longest Common Subpath
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree · [Problem on LeetCode](https://leetcode.com/problems/longest-common-subpath/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree · [Problem on LeetCode](https://leetcode.com/problems/longest-common-subpath/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Several friends each walked a path, given as a sequence of city numbers. Find the length of the longest contiguous run of cities that appears in every path (0 if there is none).

@@ -1,6 +1,6 @@
 # 3621. Number of Integers With Popcount-Depth Equal to K I
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Bit Manipulation, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-i/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Bit Manipulation, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/number-of-integers-with-popcount-depth-equal-to-k-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

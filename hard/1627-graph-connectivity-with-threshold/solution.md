@@ -1,6 +1,6 @@
 # 1627. Graph Connectivity With Threshold
 
-**Difficulty:** Hard · **Tags:** Array, Math, Union-Find, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/graph-connectivity-with-threshold/)
+**Difficulty:** Hard · **Tags:** Array, Math, Union-Find, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/graph-connectivity-with-threshold/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

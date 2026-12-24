@@ -1,6 +1,6 @@
 # 3725. Count Ways to Choose Coprime Integers from Rows
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Matrix, Combinatorics, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-choose-coprime-integers-from-rows/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Matrix, Combinatorics, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-choose-coprime-integers-from-rows/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

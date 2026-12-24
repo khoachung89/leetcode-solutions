@@ -1,6 +1,6 @@
 # 2963. Count the Number of Good Partitions
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-good-partitions/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-good-partitions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

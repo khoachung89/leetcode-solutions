@@ -1,6 +1,6 @@
 # 3869. Count Fancy Numbers in a Range
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-fancy-numbers-in-a-range/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-fancy-numbers-in-a-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Call a number "good" when its decimal digits strictly rise or strictly fall (every one-digit number counts). A number is "fancy" when it is good itself or its digit sum is good. Count the fancy numbers between `l` and `r` (up to 10^15).

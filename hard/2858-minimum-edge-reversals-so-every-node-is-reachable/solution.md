@@ -1,6 +1,6 @@
 # 2858. Minimum Edge Reversals So Every Node Is Reachable
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-edge-reversals-so-every-node-is-reachable/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

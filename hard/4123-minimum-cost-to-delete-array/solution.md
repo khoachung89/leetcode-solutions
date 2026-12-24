@@ -1,6 +1,6 @@
 # 4123. Minimum Cost to Delete Array
 
-**Difficulty:** Hard · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-delete-array/)
+**Difficulty:** Hard · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-delete-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Repeatedly remove a contiguous block of at least two elements from the current array, paying the sum of the block's first and last element, until nothing is left. Find the minimum total payment (values may be negative).

@@ -1,6 +1,6 @@
 # 1147. Longest Chunked Palindrome Decomposition
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3036. Number of Subarrays That Match a Pattern II
 
-**Difficulty:** Hard · **Tags:** Array, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/)
+**Difficulty:** Hard · **Tags:** Array, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

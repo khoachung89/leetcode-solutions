@@ -1,6 +1,6 @@
 # 2713. Maximum Strictly Increasing Cells in a Matrix
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Memoization, Sorting, Matrix, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-strictly-increasing-cells-in-a-matrix/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Memoization, Sorting, Matrix, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-strictly-increasing-cells-in-a-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 From any starting cell you may jump to any cell in the same row or column whose value is strictly larger. Return the largest number of cells a single path can visit.

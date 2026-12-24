@@ -86,31 +86,31 @@ flowchart TD
 | 842 | [Split Array into Fibonacci Sequence](#p0842) | Trung bình | Backtracking where the first two numbers fix the rest |
 | 856 | [Score of Parentheses](#p0856) | Trung bình | Count depth: each innermost "()" adds 2^depth |
 | 880 | [Decoded String at Index](#p0880) | Trung bình | Track decoded length, then unwind backwards with modulo |
-| 899 | [Orderly Queue](#p0899) | Khó | Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting |
-| 936 | [Stamping The Sequence](#p0936) | Khó | Reverse greedy: un-stamp matching windows with a queue |
+| 899 | [Orderly Queue](#p0899) · [▶ Hoạt hình](../../hard/0899-orderly-queue/animation.html) | Khó | Case split: k = 1 gives the minimal rotation, k >= 2 allows sorting |
+| 936 | [Stamping The Sequence](#p0936) · [▶ Hoạt hình](../../hard/0936-stamping-the-sequence/animation.html) | Khó | Reverse greedy: un-stamp matching windows with a queue |
 | 937 | [Reorder Data in Log Files](#p0937) | Trung bình | Partition, then sort with a composite key |
 | 944 | [Delete Columns to Make Sorted](#p0944) | Dễ | Check each column independently |
 | 955 | [Delete Columns to Make Sorted II](#p0955) | Trung bình | Greedy columns with settled-pair flags |
-| 972 | [Equal Rational Numbers](#p0972) | Khó | Convert each decimal to an exact reduced fraction |
+| 972 | [Equal Rational Numbers](#p0972) · [▶ Hoạt hình](../../hard/0972-equal-rational-numbers/animation.html) | Khó | Convert each decimal to an exact reduced fraction |
 | 984 | [String Without AAA or BBB](#p0984) | Trung bình | Greedy: write the more plentiful letter unless it would make three in a row |
 | 1016 | [Binary String With Substrings Representing 1 To N](#p1016) | Trung bình | Collect all substring values up to 30 bits in a set |
-| 1044 | [Longest Duplicate Substring](#p1044) | Khó | Binary search on length with a Rabin-Karp rolling hash |
+| 1044 | [Longest Duplicate Substring](#p1044) · [▶ Hoạt hình](../../hard/1044-longest-duplicate-substring/animation.html) | Khó | Binary search on length with a Rabin-Karp rolling hash |
 | 1071 | [Greatest Common Divisor of Strings](#p1071) | Dễ | Concatenation test, then Euclid's gcd on the lengths |
 | 1078 | [Occurrences After Bigram](#p1078) | Dễ | Split into words and slide a window of three |
 | 1108 | [Defanging an IP Address](#p1108) | Dễ | Build a new string, replacing each dot |
 | 1138 | [Alphabet Board Path](#p1138) | Trung bình | Grid coordinates with a safe move order |
-| 1147 | [Longest Chunked Palindrome Decomposition](#p1147) | Khó | Greedy: match the shortest equal prefix and suffix, then recurse inward |
+| 1147 | [Longest Chunked Palindrome Decomposition](#p1147) · [▶ Hoạt hình](../../hard/1147-longest-chunked-palindrome-decomposition/animation.html) | Khó | Greedy: match the shortest equal prefix and suffix, then recurse inward |
 | 1156 | [Swap For Longest Repeated Character Substring](#p1156) | Trung bình | Group runs, then extend one run or join two runs split by one character |
-| 1163 | [Last Substring in Lexicographical Order](#p1163) | Khó | Two candidate starts with skip-ahead comparison |
+| 1163 | [Last Substring in Lexicographical Order](#p1163) · [▶ Hoạt hình](../../hard/1163-last-substring-in-lexicographical-order/animation.html) | Khó | Two candidate starts with skip-ahead comparison |
 | 1221 | [Split a String in Balanced Strings](#p1221) | Dễ | Greedy cut whenever the running balance hits zero |
 | 1233 | [Remove Sub-Folders from the Filesystem](#p1233) | Trung bình | Sort, then compare with the last kept folder plus a slash |
 | 1247 | [Minimum Swaps to Make Strings Equal](#p1247) | Trung bình | Count the two kinds of mismatch and pair them greedily |
 | 1309 | [Decrypt String from Alphabet to Integer Mapping](#p1309) | Dễ | Left-to-right scan, look two characters ahead for '#' |
-| 1316 | [Distinct Echo Substrings](#p1316) | Khó | Longest-common-prefix DP with first-occurrence test |
+| 1316 | [Distinct Echo Substrings](#p1316) · [▶ Hoạt hình](../../hard/1316-distinct-echo-substrings/animation.html) | Khó | Longest-common-prefix DP with first-occurrence test |
 | 1324 | [Print Words Vertically](#p1324) | Trung bình | Column-wise simulation with right trim |
 | 1328 | [Break a Palindrome](#p1328) | Trung bình | Greedy: first non-'a' in the left half, else last char to 'b' |
 | 1374 | [Generate a String With Characters That Have Odd Counts](#p1374) | Dễ | Parity case split: n of one letter, or n - 1 of one and 1 of another |
-| 1392 | [Longest Happy Prefix](#p1392) | Khó | KMP prefix function |
+| 1392 | [Longest Happy Prefix](#p1392) · [▶ Hoạt hình](../../hard/1392-longest-happy-prefix/animation.html) | Khó | KMP prefix function |
 | 1400 | [Construct K Palindrome Strings](#p1400) | Trung bình | Count letters with odd frequency |
 | 1404 | [Number of Steps to Reduce a Number in Binary Representation to One](#p1404) | Trung bình | Right-to-left scan with a carry |
 | 1405 | [Longest Happy String](#p1405) | Trung bình | Greedy: write the most plentiful letter that does not make a triple |
@@ -126,8 +126,8 @@ flowchart TD
 | 1455 | [Check If a Word Occurs As a Prefix of Any Word in a Sentence](#p1455) | Dễ | Split into words and test prefixes |
 | 1461 | [Check If a String Contains All Binary Codes of Size K](#p1461) | Trung bình | Rolling bitmask over fixed windows |
 | 1507 | [Reformat Date](#p1507) | Dễ | Split into parts and map the month name to its number |
-| 1520 | [Maximum Number of Non-Overlapping Substrings](#p1520) | Khó | Closed intervals per letter, then greedy by earliest end |
-| 1531 | [String Compression II](#p1531) | Khó | DP over (position, deletions left), choosing which run the current character starts |
+| 1520 | [Maximum Number of Non-Overlapping Substrings](#p1520) · [▶ Hoạt hình](../../hard/1520-maximum-number-of-non-overlapping-substrings/animation.html) | Khó | Closed intervals per letter, then greedy by earliest end |
+| 1531 | [String Compression II](#p1531) · [▶ Hoạt hình](../../hard/1531-string-compression-ii/animation.html) | Khó | DP over (position, deletions left), choosing which run the current character starts |
 | 1541 | [Minimum Insertions to Balance a Parentheses String](#p1541) | Trung bình | Greedy scan counting open brackets, reading ')' in pairs |
 | 1544 | [Make The String Great](#p1544) | Dễ | Stack that cancels a letter against its opposite case |
 | 1576 | [Replace All ?'s to Avoid Consecutive Repeating Characters](#p1576) | Dễ | Greedy left to right, picking one of 'a', 'b', 'c' unlike both neighbours |
@@ -160,21 +160,21 @@ flowchart TD
 | 1945 | [Sum of Digits of String After Convert](#p1945) | Dễ | Simulation with digit sums, skipping the long digit string |
 | 1946 | [Largest Number After Mutating Substring](#p1946) | Trung bình | Greedy: start at the first improvable digit, stop at the first worse one |
 | 1957 | [Delete Characters to Make Fancy String](#p1957) | Dễ | Greedy one-pass build, compare with last two kept |
-| 1960 | [Maximum Product of the Length of Two Palindromic Substrings](#p1960) | Khó | Manacher plus best-prefix / best-suffix arrays |
+| 1960 | [Maximum Product of the Length of Two Palindromic Substrings](#p1960) · [▶ Hoạt hình](../../hard/1960-maximum-product-of-the-length-of-two-palindromic-substrings/animation.html) | Khó | Manacher plus best-prefix / best-suffix arrays |
 | 1961 | [Check If String Is a Prefix of Array](#p1961) | Dễ | Match words one by one with a position pointer |
 | 1974 | [Minimum Time to Type Word Using Special Typewriter](#p1974) | Dễ | Greedy: shorter arc on a circle of 26 letters |
-| 1977 | [Number of Ways to Separate Numbers](#p1977) | Khó | Suffix DP over (start, minimum length) with LCP comparisons and suffix sums |
+| 1977 | [Number of Ways to Separate Numbers](#p1977) · [▶ Hoạt hình](../../hard/1977-number-of-ways-to-separate-numbers/animation.html) | Khó | Suffix DP over (start, minimum length) with LCP comparisons and suffix sums |
 | 1980 | [Find Unique Binary String](#p1980) | Trung bình | Cantor's diagonal argument: flip the i-th bit of the i-th string |
 | 1985 | [Find the Kth Largest Integer in the Array](#p1985) | Trung bình | Sort numeric strings by (length, text) descending |
-| 1987 | [Number of Unique Good Subsequences](#p1987) | Khó | Count distinct subsequences by their last character |
+| 1987 | [Number of Unique Good Subsequences](#p1987) · [▶ Hoạt hình](../../hard/1987-number-of-unique-good-subsequences/animation.html) | Khó | Count distinct subsequences by their last character |
 | 2002 | [Maximum Product of the Length of Two Palindromic Subsequences](#p2002) | Trung bình | Bitmask enumeration with best-palindrome-in-submask DP |
-| 2014 | [Longest Subsequence Repeated k Times](#p2014) | Khó | BFS over candidate subsequences built from frequent characters |
+| 2014 | [Longest Subsequence Repeated k Times](#p2014) · [▶ Hoạt hình](../../hard/2014-longest-subsequence-repeated-k-times/animation.html) | Khó | BFS over candidate subsequences built from frequent characters |
 | 2027 | [Minimum Moves to Convert String](#p2027) | Dễ | Greedy: start a 3-wide move at the leftmost remaining X |
-| 2030 | [Smallest K-Length Subsequence With Occurrences of a Letter](#p2030) | Khó | Monotonic stack with quota guards |
+| 2030 | [Smallest K-Length Subsequence With Occurrences of a Letter](#p2030) · [▶ Hoạt hình](../../hard/2030-smallest-k-length-subsequence-with-occurrences-of-a-letter/animation.html) | Khó | Monotonic stack with quota guards |
 | 2038 | [Remove Colored Pieces if Both Neighbors are the Same Color](#p2038) | Trung bình | Count each player's independent moves |
 | 2042 | [Check if Numbers Are Ascending in a Sentence](#p2042) | Dễ | Split into tokens and track the previous number |
 | 2047 | [Number of Valid Words in a Sentence](#p2047) | Dễ | Split into tokens and validate each with one scan |
-| 2060 | [Check if an Original String Exists Given Two Encoded Strings](#p2060) | Khó | Memoized DFS on (i, j, length difference) |
+| 2060 | [Check if an Original String Exists Given Two Encoded Strings](#p2060) · [▶ Hoạt hình](../../hard/2060-check-if-an-original-string-exists-given-two-encoded-strings/animation.html) | Khó | Memoized DFS on (i, j, length difference) |
 | 2063 | [Vowels of All Substrings](#p2063) | Trung bình | Contribution counting: each vowel appears in (i + 1) * (n - i) substrings |
 | 2075 | [Decode the Slanted Ciphertext](#p2075) | Trung bình | Read the matrix along diagonals, trim trailing spaces |
 | 2103 | [Rings and Rods](#p2103) | Dễ | Colour bitmask per rod |
@@ -189,7 +189,7 @@ flowchart TD
 | 2186 | [Minimum Number of Steps to Make Two Strings Anagram II](#p2186) | Trung bình | Letter count difference |
 | 2194 | [Cells in a Range on an Excel Sheet](#p2194) | Dễ | Nested loops over column and row characters |
 | 2207 | [Maximize Number of Subsequences in a String](#p2207) | Trung bình | Count pairs in one pass; insert at the front or the end |
-| 2223 | [Sum of Scores of Built Strings](#p2223) | Khó | Z-function |
+| 2223 | [Sum of Scores of Built Strings](#p2223) · [▶ Hoạt hình](../../hard/2223-sum-of-scores-of-built-strings/animation.html) | Khó | Z-function |
 | 2232 | [Minimize Result by Adding Parentheses to Expression](#p2232) | Trung bình | Enumerate both parenthesis positions |
 | 2243 | [Calculate Digit Sum of a String](#p2243) | Dễ | Simulate rounds of grouping and summing digits |
 | 2255 | [Count Prefixes of a Given String](#p2255) | Dễ | Check each word with a prefix test |
@@ -217,35 +217,35 @@ flowchart TD
 | 2515 | [Shortest Distance to Target String in a Circular Array](#p2515) | Dễ | Linear scan with circular distance min(d, n - d) |
 | 2522 | [Partition String Into Substrings With Values at Most K](#p2522) | Trung bình | Greedy: extend each piece as long as it stays <= k |
 | 2564 | [Substring XOR Queries](#p2564) | Trung bình | XOR inversion plus a table of short substrings |
-| 2573 | [Find the String with LCP](#p2573) | Khó | Greedy letter assignment, then DP verification of the LCP table |
+| 2573 | [Find the String with LCP](#p2573) · [▶ Hoạt hình](../../hard/2573-find-the-string-with-lcp/animation.html) | Khó | Greedy letter assignment, then DP verification of the LCP table |
 | 2586 | [Count the Number of Vowel Strings in Range](#p2586) | Dễ | Linear scan checking first and last character |
 | 2609 | [Find the Longest Balanced Substring of a Binary String](#p2609) | Dễ | Scan runs of zeros followed by ones |
 | 2710 | [Remove Trailing Zeros From a String](#p2710) | Dễ | Scan from the end past the zeros |
 | 2785 | [Sort Vowels in a String](#p2785) | Trung bình | Extract, sort and write back into the vowel slots |
 | 2800 | [Shortest String That Contains Three Strings](#p2800) | Trung bình | Try all 6 orders, merging with maximum overlap |
 | 2810 | [Faulty Keyboard](#p2810) | Dễ | Lazy reversal: double-ended buffer plus a direction flag |
-| 2851 | [String Transformation](#p2851) | Khó | KMP rotation matching plus closed-form rotation counting |
+| 2851 | [String Transformation](#p2851) · [▶ Hoạt hình](../../hard/2851-string-transformation/animation.html) | Khó | KMP rotation matching plus closed-form rotation counting |
 | 2914 | [Minimum Number of Changes to Make Binary String Beautiful](#p2914) | Trung bình | Count mismatched aligned pairs |
 | 2947 | [Count Beautiful Substrings I](#p2947) | Trung bình | Enumerate substrings with running vowel and consonant counts |
-| 2949 | [Count Beautiful Substrings II](#p2949) | Khó | Prefix balance plus length modulo 2d in a hash map |
-| 2983 | [Palindrome Rearrangement Queries](#p2983) | Khó | Prefix letter counts with interval case analysis |
+| 2949 | [Count Beautiful Substrings II](#p2949) · [▶ Hoạt hình](../../hard/2949-count-beautiful-substrings-ii/animation.html) | Khó | Prefix balance plus length modulo 2d in a hash map |
+| 2983 | [Palindrome Rearrangement Queries](#p2983) · [▶ Hoạt hình](../../hard/2983-palindrome-rearrangement-queries/animation.html) | Khó | Prefix letter counts with interval case analysis |
 | 3006 | [Find Beautiful Indices in the Given Array I](#p3006) | Trung bình | KMP matching plus two pointers |
-| 3008 | [Find Beautiful Indices in the Given Array II](#p3008) | Khó | KMP matching plus two pointers |
+| 3008 | [Find Beautiful Indices in the Given Array II](#p3008) · [▶ Hoạt hình](../../hard/3008-find-beautiful-indices-in-the-given-array-ii/animation.html) | Khó | KMP matching plus two pointers |
 | 3029 | [Minimum Time to Revert Word to Initial State I](#p3029) | Trung bình | Try each shift: is the suffix at t*k a prefix of the word? |
-| 3031 | [Minimum Time to Revert Word to Initial State II](#p3031) | Khó | Z-function on suffixes at multiples of k |
+| 3031 | [Minimum Time to Revert Word to Initial State II](#p3031) · [▶ Hoạt hình](../../hard/3031-minimum-time-to-revert-word-to-initial-state-ii/animation.html) | Khó | Z-function on suffixes at multiples of k |
 | 3034 | [Number of Subarrays That Match a Pattern I](#p3034) | Trung bình | Brute-force window check on comparison signs |
-| 3036 | [Number of Subarrays That Match a Pattern II](#p3036) | Khó | KMP over the sign sequence |
-| 3213 | [Construct String with Minimum Cost](#p3213) | Khó | Aho-Corasick matches feeding a prefix DP |
+| 3036 | [Number of Subarrays That Match a Pattern II](#p3036) · [▶ Hoạt hình](../../hard/3036-number-of-subarrays-that-match-a-pattern-ii/animation.html) | Khó | KMP over the sign sequence |
+| 3213 | [Construct String with Minimum Cost](#p3213) · [▶ Hoạt hình](../../hard/3213-construct-string-with-minimum-cost/animation.html) | Khó | Aho-Corasick matches feeding a prefix DP |
 | 3234 | [Count the Number of Substrings With Dominant Ones](#p3234) | Trung bình | Enumerate the zero count up to sqrt(n) |
 | 3291 | [Minimum Number of Valid Strings to Form Target I](#p3291) | Trung bình | Z-function per word plus greedy jumps |
-| 3292 | [Minimum Number of Valid Strings to Form Target II](#p3292) | Khó | Z-function per word plus greedy jumps |
-| 3303 | [Find the Occurrence of First Almost Equal Substring](#p3303) | Khó | Z-function on the string and its reverse (prefix + suffix match) |
-| 3327 | [Check if DFS Strings Are Palindromes](#p3327) | Khó | Post-order string plus Manacher |
+| 3292 | [Minimum Number of Valid Strings to Form Target II](#p3292) · [▶ Hoạt hình](../../hard/3292-minimum-number-of-valid-strings-to-form-target-ii/animation.html) | Khó | Z-function per word plus greedy jumps |
+| 3303 | [Find the Occurrence of First Almost Equal Substring](#p3303) · [▶ Hoạt hình](../../hard/3303-find-the-occurrence-of-first-almost-equal-substring/animation.html) | Khó | Z-function on the string and its reverse (prefix + suffix match) |
+| 3327 | [Check if DFS Strings Are Palindromes](#p3327) · [▶ Hoạt hình](../../hard/3327-check-if-dfs-strings-are-palindromes/animation.html) | Khó | Post-order string plus Manacher |
 | 3388 | [Count Beautiful Splits in an Array](#p3388) | Trung bình | Z-function plus rolling LCP rows |
 | 3407 | [Substring Matching Pattern](#p3407) | Dễ | Greedy: earliest match of the left part, then search the right part after it |
 | 3442 | [Maximum Difference Between Even and Odd Frequency I](#p3442) | Dễ | Frequency count |
 | 3456 | [Find Special Substring of Length K](#p3456) | Dễ | Scan maximal runs |
-| 3474 | [Lexicographically Smallest Generated String](#p3474) | Khó | Greedy fill then break windows from the right |
+| 3474 | [Lexicographically Smallest Generated String](#p3474) · [▶ Hoạt hình](../../hard/3474-lexicographically-smallest-generated-string/animation.html) | Khó | Greedy fill then break windows from the right |
 | 3498 | [Reverse Degree of a String](#p3498) | Dễ | Single pass with weighted sum |
 | 3499 | [Maximize Active Section with Trade I](#p3499) | Trung bình | Run-length encoding, best adjacent pair of zero runs |
 | 3503 | [Longest Palindrome After Substring Concatenation I](#p3503) | Trung bình | Mirror-match DP + longest palindrome at each boundary |
@@ -258,49 +258,49 @@ flowchart TD
 | 3598 | [Longest Common Prefix Between Adjacent Strings After Removals](#p3598) | Trung bình | Prefix and suffix maxima of adjacent LCPs |
 | 3602 | [Hexadecimal and Hexatrigesimal Conversion](#p3602) | Dễ | Base conversion by repeated division |
 | 3612 | [Process String with Special Operations I](#p3612) | Trung bình | Direct simulation |
-| 3614 | [Process String with Special Operations II](#p3614) | Khó | Track lengths forward, map the index backward |
+| 3614 | [Process String with Special Operations II](#p3614) · [▶ Hoạt hình](../../hard/3614-process-string-with-special-operations-ii/animation.html) | Khó | Track lengths forward, map the index backward |
 | 3675 | [Minimum Operations to Transform String](#p3675) | Trung bình | Greedy: distance of the smallest non-'a' letter |
 | 3692 | [Majority Frequency Characters](#p3692) | Dễ | Count letters, then group letters by count |
 | 3707 | [Equal Score Substrings](#p3707) | Dễ | Prefix sum split |
 | 3713 | [Longest Balanced Substring I](#p3713) | Trung bình | Enumerate start, extend end with counts |
 | 3714 | [Longest Balanced Substring II](#p3714) | Trung bình | Prefix count differences in a hash map |
 | 3720 | [Lexicographically Smallest Permutation Greater Than Target](#p3720) | Trung bình | Greedy longest matching prefix with counts |
-| 3734 | [Lexicographically Smallest Palindromic Permutation Greater Than Target](#p3734) | Khó | Enumerate the first position that exceeds target in the first half |
+| 3734 | [Lexicographically Smallest Palindromic Permutation Greater Than Target](#p3734) · [▶ Hoạt hình](../../hard/3734-lexicographically-smallest-palindromic-permutation-greater-than-target/animation.html) | Khó | Enumerate the first position that exceeds target in the first half |
 | 3750 | [Minimum Number of Flips to Reverse Binary String](#p3750) | Dễ | Compare mirrored bits |
 | 3760 | [Maximum Substrings With Distinct Start](#p3760) | Trung bình | Count distinct characters |
 | 3784 | [Minimum Deletion Cost to Make All Characters Equal](#p3784) | Trung bình | Total cost minus the largest per-character cost sum |
 | 3798 | [Largest Even Number](#p3798) | Dễ | Cut after the last even digit |
 | 3800 | [Minimum Cost to Make Two Binary Strings Equal](#p3800) | Trung bình | Greedy pairing of mismatch types |
 | 3813 | [Vowel-Consonant Score](#p3813) | Dễ | Count vowels and consonants, skipping digits and spaces |
-| 3816 | [Lexicographically Smallest String After Deleting Duplicate Characters](#p3816) | Khó | Monotonic stack that keeps one copy of each letter, then trims the tail |
+| 3816 | [Lexicographically Smallest String After Deleting Duplicate Characters](#p3816) · [▶ Hoạt hình](../../hard/3816-lexicographically-smallest-string-after-deleting-duplicate-characters/animation.html) | Khó | Monotonic stack that keeps one copy of each letter, then trims the tail |
 | 3838 | [Weighted Word Mapping](#p3838) | Dễ | Direct simulation with modular mapping |
 | 3844 | [Longest Almost-Palindromic Substring](#p3844) | Trung bình | Center expansion with one skip |
 | 3849 | [Maximum Bitwise XOR After Rearrangement](#p3849) | Trung bình | Greedy from the most significant bit |
 | 3853 | [Merge Close Characters](#p3853) | Trung bình | Direct simulation of the merge rule |
 | 3856 | [Trim Trailing Vowels](#p3856) | Dễ | Scan back from the end |
 | 3863 | [Minimum Operations to Sort a String](#p3863) | Trung bình | Case analysis on where the minimum and maximum characters sit |
-| 3864 | [Minimum Cost to Partition a Binary String](#p3864) | Khó | Divide and conquer over halves with prefix counts |
+| 3864 | [Minimum Cost to Partition a Binary String](#p3864) · [▶ Hoạt hình](../../hard/3864-minimum-cost-to-partition-a-binary-string/animation.html) | Khó | Divide and conquer over halves with prefix counts |
 | 3894 | [Traffic Signal Color](#p3894) | Dễ | Simple conditionals |
 | 3900 | [Longest Balanced Substring After One Swap](#p3900) | Trung bình | Prefix balance with position lists and binary search |
 | 3913 | [Sort Vowels by Frequency](#p3913) | Trung bình | Count, sort five keys, refill vowel slots |
 | 3921 | [Score Validator](#p3921) | Dễ | Direct simulation |
 | 3922 | [Minimum Flips to Make Binary String Coherent](#p3922) | Trung bình | Classify coherent strings into three shapes |
 | 3931 | [Check Adjacent Digit Differences](#p3931) | Dễ | Single pass over neighbours |
-| 3934 | [Smallest Unique Subarray](#p3934) | Khó | Binary search on length with double rolling hash |
+| 3934 | [Smallest Unique Subarray](#p3934) · [▶ Hoạt hình](../../hard/3934-smallest-unique-subarray/animation.html) | Khó | Binary search on length with double rolling hash |
 | 3955 | [Valid Binary Strings With Cost Limit](#p3955) | Trung bình | Backtracking with pruning on cost |
 | 3968 | [Maximum Manhattan Distance After All Moves](#p3968) | Trung bình | Count moves; every wildcard adds one unit |
 | 3986 | [Number of Elapsed Seconds Between Two Times](#p3986) | Dễ | Convert to seconds since midnight |
-| 3995 | [Minimum Cost to Convert String III](#p3995) | Khó | Prefix DP over non-overlapping rule applications |
+| 3995 | [Minimum Cost to Convert String III](#p3995) · [▶ Hoạt hình](../../hard/3995-minimum-cost-to-convert-string-iii/animation.html) | Khó | Prefix DP over non-overlapping rule applications |
 | 4006 | [Count Valid Prefixes](#p4006) | Dễ | Running balance of zeros minus ones |
 | 4021 | [Minimum Operations to Make a Rotated Palindrome I](#p4021) | Trung bình | Enumerate rotations |
 | 4097 | [Minimum Value of Merged Integers](#p4097) | Dễ | Simulation with string concatenation |
 | 4102 | [Count Valid Substrings I](#p4102) | Trung bình | Count by right end after the last forbidden occurrence |
 | 4104 | [Count Valid Substrings II](#p4104) | Trung bình | Greedy latest a-b-c chain per right end |
-| 4105 | [Repeated String Match II](#p4105) | Khó | Offsets into the period, checked over one lcm |
+| 4105 | [Repeated String Match II](#p4105) · [▶ Hoạt hình](../../hard/4105-repeated-string-match-ii/animation.html) | Khó | Offsets into the period, checked over one lcm |
 | 4106 | [Find Mismatched Segments Between Two Strings](#p4106) | Trung bình | Linear scan over maximal runs |
-| 4109 | [Count Valid Suffix Sorts II](#p4109) | Khó | Z-function, sliding multiset and run starts |
+| 4109 | [Count Valid Suffix Sorts II](#p4109) · [▶ Hoạt hình](../../hard/4109-count-valid-suffix-sorts-ii/animation.html) | Khó | Z-function, sliding multiset and run starts |
 | 4131 | [Decrypt the Message](#p4131) | Trung bình | Split tokens, shift letters back by key mod 26 |
-| 4142 | [Smallest Balanced Split Queries](#p4142) | Khó | Monotone balance at first/last occurrences |
+| 4142 | [Smallest Balanced Split Queries](#p4142) · [▶ Hoạt hình](../../hard/4142-smallest-balanced-split-queries/animation.html) | Khó | Monotone balance at first/last occurrences |
 
 ---
 
@@ -5449,7 +5449,7 @@ flowchart TD
 
 ## <a id="p0899"></a>899. Orderly Queue
 
-**Độ khó:** Khó · **Tag:** Math, String, Sorting, Lexicographically Minimal String Rotation · [Đề bài trên LeetCode](https://leetcode.com/problems/orderly-queue/) · [Lời giải 4 ngôn ngữ](../../hard/0899-orderly-queue/)
+**Độ khó:** Khó · **Tag:** Math, String, Sorting, Lexicographically Minimal String Rotation · [Đề bài trên LeetCode](https://leetcode.com/problems/orderly-queue/) · [Lời giải 4 ngôn ngữ](../../hard/0899-orderly-queue/) · **[▶ Xem hoạt hình](../../hard/0899-orderly-queue/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5557,7 +5557,7 @@ Ví dụ `k = 1`, `s = "cba"`: các phép xoay `cba`, `bac`, `acb`; nhỏ nhất
 
 ## <a id="p0936"></a>936. Stamping The Sequence
 
-**Độ khó:** Khó · **Tag:** String, Stack, Greedy, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/stamping-the-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/0936-stamping-the-sequence/)
+**Độ khó:** Khó · **Tag:** String, Stack, Greedy, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/stamping-the-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/0936-stamping-the-sequence/) · **[▶ Xem hoạt hình](../../hard/0936-stamping-the-sequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5989,7 +5989,7 @@ flowchart TD
 
 ## <a id="p0972"></a>972. Equal Rational Numbers
 
-**Độ khó:** Khó · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-rational-numbers/) · [Lời giải 4 ngôn ngữ](../../hard/0972-equal-rational-numbers/)
+**Độ khó:** Khó · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-rational-numbers/) · [Lời giải 4 ngôn ngữ](../../hard/0972-equal-rational-numbers/) · **[▶ Xem hoạt hình](../../hard/0972-equal-rational-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6317,7 +6317,7 @@ flowchart TD
 
 ## <a id="p1044"></a>1044. Longest Duplicate Substring
 
-**Độ khó:** Khó · **Tag:** String, Binary Search, Sliding Window, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree, Z Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-duplicate-substring/) · [Lời giải 4 ngôn ngữ](../../hard/1044-longest-duplicate-substring/)
+**Độ khó:** Khó · **Tag:** String, Binary Search, Sliding Window, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree, Z Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-duplicate-substring/) · [Lời giải 4 ngôn ngữ](../../hard/1044-longest-duplicate-substring/) · **[▶ Xem hoạt hình](../../hard/1044-longest-duplicate-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6839,7 +6839,7 @@ Cả hai đường đều dài 9 bước, nhưng chỉ đường "trái trước
 
 ## <a id="p1147"></a>1147. Longest Chunked Palindrome Decomposition
 
-**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [Lời giải 4 ngôn ngữ](../../hard/1147-longest-chunked-palindrome-decomposition/)
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming, Greedy, Rolling Hash, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) · [Lời giải 4 ngôn ngữ](../../hard/1147-longest-chunked-palindrome-decomposition/) · **[▶ Xem hoạt hình](../../hard/1147-longest-chunked-palindrome-decomposition/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7060,7 +7060,7 @@ flowchart TD
 
 ## <a id="p1163"></a>1163. Last Substring in Lexicographical Order
 
-**Độ khó:** Khó · **Tag:** Two Pointers, String, Lyndon Factorization · [Đề bài trên LeetCode](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [Lời giải 4 ngôn ngữ](../../hard/1163-last-substring-in-lexicographical-order/)
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Lyndon Factorization · [Đề bài trên LeetCode](https://leetcode.com/problems/last-substring-in-lexicographical-order/) · [Lời giải 4 ngôn ngữ](../../hard/1163-last-substring-in-lexicographical-order/) · **[▶ Xem hoạt hình](../../hard/1163-last-substring-in-lexicographical-order/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7608,7 +7608,7 @@ Lưu ý ở `i = 6`, ký tự `1` không phải đầu của mã `12` vì sau `1
 
 ## <a id="p1316"></a>1316. Distinct Echo Substrings
 
-**Độ khó:** Khó · **Tag:** String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-echo-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1316-distinct-echo-substrings/)
+**Độ khó:** Khó · **Tag:** String, Trie, Rolling Hash, Suffix Array, Hash Function, Suffix Automaton, Suffix Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-echo-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1316-distinct-echo-substrings/) · **[▶ Xem hoạt hình](../../hard/1316-distinct-echo-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8031,7 +8031,7 @@ flowchart LR
 
 ## <a id="p1392"></a>1392. Longest Happy Prefix
 
-**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-happy-prefix/) · [Lời giải 4 ngôn ngữ](../../hard/1392-longest-happy-prefix/)
+**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-happy-prefix/) · [Lời giải 4 ngôn ngữ](../../hard/1392-longest-happy-prefix/) · **[▶ Xem hoạt hình](../../hard/1392-longest-happy-prefix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9724,7 +9724,7 @@ flowchart LR
 
 ## <a id="p1520"></a>1520. Maximum Number of Non-Overlapping Substrings
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1520-maximum-number-of-non-overlapping-substrings/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1520-maximum-number-of-non-overlapping-substrings/) · **[▶ Xem hoạt hình](../../hard/1520-maximum-number-of-non-overlapping-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9839,7 +9839,7 @@ flowchart LR
 
 ## <a id="p1531"></a>1531. String Compression II
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/string-compression-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1531-string-compression-ii/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/string-compression-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1531-string-compression-ii/) · **[▶ Xem hoạt hình](../../hard/1531-string-compression-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13291,7 +13291,7 @@ flowchart TD
 
 ## <a id="p1960"></a>1960. Maximum Product of the Length of Two Palindromic Substrings
 
-**Độ khó:** Khó · **Tag:** Two Pointers, String, Rolling Hash, Hash Function, Manacher, Palindromic Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1960-maximum-product-of-the-length-of-two-palindromic-substrings/)
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Rolling Hash, Hash Function, Manacher, Palindromic Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/1960-maximum-product-of-the-length-of-two-palindromic-substrings/) · **[▶ Xem hoạt hình](../../hard/1960-maximum-product-of-the-length-of-two-palindromic-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13618,7 +13618,7 @@ flowchart TD
 
 ## <a id="p1977"></a>1977. Number of Ways to Separate Numbers
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-separate-numbers/) · [Lời giải 4 ngôn ngữ](../../hard/1977-number-of-ways-to-separate-numbers/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-separate-numbers/) · [Lời giải 4 ngôn ngữ](../../hard/1977-number-of-ways-to-separate-numbers/) · **[▶ Xem hoạt hình](../../hard/1977-number-of-ways-to-separate-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13939,7 +13939,7 @@ Chú ý nếu chỉ so sánh từ điển thuần thì `"2"` sẽ đứng trư�
 
 ## <a id="p1987"></a>1987. Number of Unique Good Subsequences
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-good-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/1987-number-of-unique-good-subsequences/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-good-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/1987-number-of-unique-good-subsequences/) · **[▶ Xem hoạt hình](../../hard/1987-number-of-unique-good-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14148,7 +14148,7 @@ Bảng `best` tự lan truyền: `best[1010]` xét `palLen[1010] = 2` ('bb'), đ
 
 ## <a id="p2014"></a>2014. Longest Subsequence Repeated k Times
 
-**Độ khó:** Khó · **Tag:** Hash Table, Two Pointers, String, Backtracking, Counting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-repeated-k-times/) · [Lời giải 4 ngôn ngữ](../../hard/2014-longest-subsequence-repeated-k-times/)
+**Độ khó:** Khó · **Tag:** Hash Table, Two Pointers, String, Backtracking, Counting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-repeated-k-times/) · [Lời giải 4 ngôn ngữ](../../hard/2014-longest-subsequence-repeated-k-times/) · **[▶ Xem hoạt hình](../../hard/2014-longest-subsequence-repeated-k-times/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14369,7 +14369,7 @@ Một bước bắt đầu ở gần cuối chuỗi có thể "tràn" ra ngoài;
 
 ## <a id="p2030"></a>2030. Smallest K-Length Subsequence With Occurrences of a Letter
 
-**Độ khó:** Khó · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/) · [Lời giải 4 ngôn ngữ](../../hard/2030-smallest-k-length-subsequence-with-occurrences-of-a-letter/)
+**Độ khó:** Khó · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-k-length-subsequence-with-occurrences-of-a-letter/) · [Lời giải 4 ngôn ngữ](../../hard/2030-smallest-k-length-subsequence-with-occurrences-of-a-letter/) · **[▶ Xem hoạt hình](../../hard/2030-smallest-k-length-subsequence-with-occurrences-of-a-letter/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14807,7 +14807,7 @@ flowchart LR
 
 ## <a id="p2060"></a>2060. Check if an Original String Exists Given Two Encoded Strings
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2060-check-if-an-original-string-exists-given-two-encoded-strings/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2060-check-if-an-original-string-exists-given-two-encoded-strings/) · **[▶ Xem hoạt hình](../../hard/2060-check-if-an-original-string-exists-given-two-encoded-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16421,7 +16421,7 @@ flowchart TD
 
 ## <a id="p2223"></a>2223. Sum of Scores of Built Strings
 
-**Độ khó:** Khó · **Tag:** String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-scores-of-built-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2223-sum-of-scores-of-built-strings/)
+**Độ khó:** Khó · **Tag:** String, Binary Search, Rolling Hash, Suffix Array, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-scores-of-built-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2223-sum-of-scores-of-built-strings/) · **[▶ Xem hoạt hình](../../hard/2223-sum-of-scores-of-built-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19400,7 +19400,7 @@ Vì duyệt `i` từ trái sang phải và chỉ ghi đè khi **ngắn hơn hẳ
 
 ## <a id="p2573"></a>2573. Find the String with LCP
 
-**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Greedy, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-string-with-lcp/) · [Lời giải 4 ngôn ngữ](../../hard/2573-find-the-string-with-lcp/)
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Greedy, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-string-with-lcp/) · [Lời giải 4 ngôn ngữ](../../hard/2573-find-the-string-with-lcp/) · **[▶ Xem hoạt hình](../../hard/2573-find-the-string-with-lcp/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20124,7 +20124,7 @@ flowchart LR
 
 ## <a id="p2851"></a>2851. String Transformation
 
-**Độ khó:** Khó · **Tag:** Math, String, Dynamic Programming, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/string-transformation/) · [Lời giải 4 ngôn ngữ](../../hard/2851-string-transformation/)
+**Độ khó:** Khó · **Tag:** Math, String, Dynamic Programming, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/string-transformation/) · [Lời giải 4 ngôn ngữ](../../hard/2851-string-transformation/) · **[▶ Xem hoạt hình](../../hard/2851-string-transformation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20442,7 +20442,7 @@ flowchart TD
 
 ## <a id="p2949"></a>2949. Count Beautiful Substrings II
 
-**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Number Theory, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-beautiful-substrings-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2949-count-beautiful-substrings-ii/)
+**Độ khó:** Khó · **Tag:** Hash Table, Math, String, Number Theory, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-beautiful-substrings-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2949-count-beautiful-substrings-ii/) · **[▶ Xem hoạt hình](../../hard/2949-count-beautiful-substrings-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20558,7 +20558,7 @@ Ba chuỗi đẹp là `"ab"`, `"ba"` và `"abba"`.
 
 ## <a id="p2983"></a>2983. Palindrome Rearrangement Queries
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-rearrangement-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2983-palindrome-rearrangement-queries/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-rearrangement-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2983-palindrome-rearrangement-queries/) · **[▶ Xem hoạt hình](../../hard/2983-palindrome-rearrangement-queries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20788,7 +20788,7 @@ flowchart TD
 
 ## <a id="p3008"></a>3008. Find Beautiful Indices in the Given Array II
 
-**Độ khó:** Khó · **Tag:** Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3008-find-beautiful-indices-in-the-given-array-ii/)
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3008-find-beautiful-indices-in-the-given-array-ii/) · **[▶ Xem hoạt hình](../../hard/3008-find-beautiful-indices-in-the-given-array-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21004,7 +21004,7 @@ Với `k = 4` cùng từ đó: `t = 1` còn `"aba"`, là tiền tố của `"aba
 
 ## <a id="p3031"></a>3031. Minimum Time to Revert Word to Initial State II
 
-**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3031-minimum-time-to-revert-word-to-initial-state-ii/)
+**Độ khó:** Khó · **Tag:** String, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3031-minimum-time-to-revert-word-to-initial-state-ii/) · **[▶ Xem hoạt hình](../../hard/3031-minimum-time-to-revert-word-to-initial-state-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21215,7 +21215,7 @@ flowchart TD
 
 ## <a id="p3036"></a>3036. Number of Subarrays That Match a Pattern II
 
-**Độ khó:** Khó · **Tag:** Array, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3036-number-of-subarrays-that-match-a-pattern-ii/)
+**Độ khó:** Khó · **Tag:** Array, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subarrays-that-match-a-pattern-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3036-number-of-subarrays-that-match-a-pattern-ii/) · **[▶ Xem hoạt hình](../../hard/3036-number-of-subarrays-that-match-a-pattern-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21325,7 +21325,7 @@ flowchart TD
 
 ## <a id="p3213"></a>3213. Construct String with Minimum Cost
 
-**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Suffix Array · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-string-with-minimum-cost/) · [Lời giải 4 ngôn ngữ](../../hard/3213-construct-string-with-minimum-cost/)
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming, Suffix Array · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-string-with-minimum-cost/) · [Lời giải 4 ngôn ngữ](../../hard/3213-construct-string-with-minimum-cost/) · **[▶ Xem hoạt hình](../../hard/3213-construct-string-with-minimum-cost/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21667,7 +21667,7 @@ flowchart TD
 
 ## <a id="p3292"></a>3292. Minimum Number of Valid Strings to Form Target II
 
-**Độ khó:** Khó · **Tag:** Array, String, Binary Search, Dynamic Programming, Greedy, Segment Tree, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3292-minimum-number-of-valid-strings-to-form-target-ii/)
+**Độ khó:** Khó · **Tag:** Array, String, Binary Search, Dynamic Programming, Greedy, Segment Tree, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-valid-strings-to-form-target-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3292-minimum-number-of-valid-strings-to-form-target-ii/) · **[▶ Xem hoạt hình](../../hard/3292-minimum-number-of-valid-strings-to-form-target-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21775,7 +21775,7 @@ flowchart TD
 
 ## <a id="p3303"></a>3303. Find the Occurrence of First Almost Equal Substring
 
-**Độ khó:** Khó · **Tag:** String, String Matching, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/) · [Lời giải 4 ngôn ngữ](../../hard/3303-find-the-occurrence-of-first-almost-equal-substring/)
+**Độ khó:** Khó · **Tag:** String, String Matching, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-occurrence-of-first-almost-equal-substring/) · [Lời giải 4 ngôn ngữ](../../hard/3303-find-the-occurrence-of-first-almost-equal-substring/) · **[▶ Xem hoạt hình](../../hard/3303-find-the-occurrence-of-first-almost-equal-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21891,7 +21891,7 @@ Ký tự phân cách (không xuất hiện trong hai chuỗi) bảo đảm giá 
 
 ## <a id="p3327"></a>3327. Check if DFS Strings Are Palindromes
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Tree, Depth-First Search, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-dfs-strings-are-palindromes/) · [Lời giải 4 ngôn ngữ](../../hard/3327-check-if-dfs-strings-are-palindromes/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Tree, Depth-First Search, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-dfs-strings-are-palindromes/) · [Lời giải 4 ngôn ngữ](../../hard/3327-check-if-dfs-strings-are-palindromes/) · **[▶ Xem hoạt hình](../../hard/3327-check-if-dfs-strings-are-palindromes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22423,7 +22423,7 @@ flowchart TD
 
 ## <a id="p3474"></a>3474. Lexicographically Smallest Generated String
 
-**Độ khó:** Khó · **Tag:** String, Greedy, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-generated-string/) · [Lời giải 4 ngôn ngữ](../../hard/3474-lexicographically-smallest-generated-string/)
+**Độ khó:** Khó · **Tag:** String, Greedy, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-generated-string/) · [Lời giải 4 ngôn ngữ](../../hard/3474-lexicographically-smallest-generated-string/) · **[▶ Xem hoạt hình](../../hard/3474-lexicographically-smallest-generated-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23766,7 +23766,7 @@ flowchart TD
 
 ## <a id="p3614"></a>3614. Process String with Special Operations II
 
-**Độ khó:** Khó · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/process-string-with-special-operations-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3614-process-string-with-special-operations-ii/)
+**Độ khó:** Khó · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/process-string-with-special-operations-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3614-process-string-with-special-operations-ii/) · **[▶ Xem hoạt hình](../../hard/3614-process-string-with-special-operations-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24506,7 +24506,7 @@ flowchart LR
 
 ## <a id="p3734"></a>3734. Lexicographically Smallest Palindromic Permutation Greater Than Target
 
-**Độ khó:** Khó · **Tag:** Two Pointers, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindromic-permutation-greater-than-target/) · [Lời giải 4 ngôn ngữ](../../hard/3734-lexicographically-smallest-palindromic-permutation-greater-than-target/)
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindromic-permutation-greater-than-target/) · [Lời giải 4 ngôn ngữ](../../hard/3734-lexicographically-smallest-palindromic-permutation-greater-than-target/) · **[▶ Xem hoạt hình](../../hard/3734-lexicographically-smallest-palindromic-permutation-greater-than-target/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25219,7 +25219,7 @@ flowchart LR
 
 ## <a id="p3816"></a>3816. Lexicographically Smallest String After Deleting Duplicate Characters
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/) · [Lời giải 4 ngôn ngữ](../../hard/3816-lexicographically-smallest-string-after-deleting-duplicate-characters/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/) · [Lời giải 4 ngôn ngữ](../../hard/3816-lexicographically-smallest-string-after-deleting-duplicate-characters/) · **[▶ Xem hoạt hình](../../hard/3816-lexicographically-smallest-string-after-deleting-duplicate-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25954,7 +25954,7 @@ flowchart LR
 
 ## <a id="p3864"></a>3864. Minimum Cost to Partition a Binary String
 
-**Độ khó:** Khó · **Tag:** String, Divide and Conquer, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/) · [Lời giải 4 ngôn ngữ](../../hard/3864-minimum-cost-to-partition-a-binary-string/)
+**Độ khó:** Khó · **Tag:** String, Divide and Conquer, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-partition-a-binary-string/) · [Lời giải 4 ngôn ngữ](../../hard/3864-minimum-cost-to-partition-a-binary-string/) · **[▶ Xem hoạt hình](../../hard/3864-minimum-cost-to-partition-a-binary-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26666,7 +26666,7 @@ flowchart TD
 
 ## <a id="p3934"></a>3934. Smallest Unique Subarray
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Rolling Hash, Suffix Array, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-unique-subarray/) · [Lời giải 4 ngôn ngữ](../../hard/3934-smallest-unique-subarray/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Binary Search, Rolling Hash, Suffix Array, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-unique-subarray/) · [Lời giải 4 ngôn ngữ](../../hard/3934-smallest-unique-subarray/) · **[▶ Xem hoạt hình](../../hard/3934-smallest-unique-subarray/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27076,7 +27076,7 @@ flowchart LR
 
 ## <a id="p3995"></a>3995. Minimum Cost to Convert String III
 
-**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-iii/) · [Lời giải 4 ngôn ngữ](../../hard/3995-minimum-cost-to-convert-string-iii/)
+**Độ khó:** Khó · **Tag:** Array, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-iii/) · [Lời giải 4 ngôn ngữ](../../hard/3995-minimum-cost-to-convert-string-iii/) · **[▶ Xem hoạt hình](../../hard/3995-minimum-cost-to-convert-string-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27699,7 +27699,7 @@ flowchart TD
 
 ## <a id="p4105"></a>4105. Repeated String Match II
 
-**Độ khó:** Khó · **Tag:** Math, String, String Matching, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/repeated-string-match-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4105-repeated-string-match-ii/)
+**Độ khó:** Khó · **Tag:** Math, String, String Matching, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/repeated-string-match-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4105-repeated-string-match-ii/) · **[▶ Xem hoạt hình](../../hard/4105-repeated-string-match-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27908,7 +27908,7 @@ flowchart TD
 
 ## <a id="p4109"></a>4109. Count Valid Suffix Sorts II
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Sliding Window, Rolling Hash, String Matching, Counting, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4109-count-valid-suffix-sorts-ii/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sliding Window, Rolling Hash, String Matching, Counting, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-ii/) · [Lời giải 4 ngôn ngữ](../../hard/4109-count-valid-suffix-sorts-ii/) · **[▶ Xem hoạt hình](../../hard/4109-count-valid-suffix-sorts-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -28126,7 +28126,7 @@ flowchart TD
 
 ## <a id="p4142"></a>4142. Smallest Balanced Split Queries
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-balanced-split-queries/) · [Lời giải 4 ngôn ngữ](../../hard/4142-smallest-balanced-split-queries/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-balanced-split-queries/) · [Lời giải 4 ngôn ngữ](../../hard/4142-smallest-balanced-split-queries/) · **[▶ Xem hoạt hình](../../hard/4142-smallest-balanced-split-queries/animation.html)**
 
 ### Bài toán hỏi gì
 

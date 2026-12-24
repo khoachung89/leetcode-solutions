@@ -1,6 +1,6 @@
 # 2543. Check if Point Is Reachable
 
-**Difficulty:** Hard · **Tags:** Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/check-if-point-is-reachable/)
+**Difficulty:** Hard · **Tags:** Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/check-if-point-is-reachable/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

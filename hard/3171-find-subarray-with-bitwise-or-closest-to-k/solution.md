@@ -1,6 +1,6 @@
 # 3171. Find Subarray With Bitwise OR Closest to K
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/find-subarray-with-bitwise-or-closest-to-k/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Bit Manipulation, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/find-subarray-with-bitwise-or-closest-to-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

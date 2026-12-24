@@ -1,6 +1,6 @@
 # 2111. Minimum Operations to Make the Array K-Increasing
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-the-array-k-increasing/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-the-array-k-increasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

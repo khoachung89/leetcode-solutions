@@ -1,6 +1,6 @@
 # 1851. Minimum Interval to Include Each Query
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Sweep Line, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-interval-to-include-each-query/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Sweep Line, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-interval-to-include-each-query/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

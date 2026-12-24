@@ -1,6 +1,6 @@
 # 3245. Alternating Groups III
 
-**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/alternating-groups-iii/)
+**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/alternating-groups-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

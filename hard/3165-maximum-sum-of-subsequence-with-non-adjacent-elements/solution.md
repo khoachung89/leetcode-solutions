@@ -1,6 +1,6 @@
 # 3165. Maximum Sum of Subsequence With Non-adjacent Elements
 
-**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Dynamic Programming, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-subsequence-with-non-adjacent-elements/)
+**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Dynamic Programming, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-subsequence-with-non-adjacent-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

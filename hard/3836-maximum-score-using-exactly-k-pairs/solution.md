@@ -1,6 +1,6 @@
 # 3836. Maximum Score Using Exactly K Pairs
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-using-exactly-k-pairs/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-using-exactly-k-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two arrays are given, plus a count `k`. Pick `k` index pairs that move strictly forward in both arrays at the same time (the pairs never cross), and score each pair by the product of its two values. Report the largest possible total. Values can be negative, so the best total can be negative too.

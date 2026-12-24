@@ -1,6 +1,6 @@
 # 3470. Permutations IV
 
-**Difficulty:** Hard · **Tags:** Array, Math, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/permutations-iv/)
+**Difficulty:** Hard · **Tags:** Array, Math, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/permutations-iv/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

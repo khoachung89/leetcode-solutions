@@ -1,6 +1,6 @@
 # 3311. Construct 2D Grid Matching Graph Layout
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Graph Theory, Matrix · [Problem on LeetCode](https://leetcode.com/problems/construct-2d-grid-matching-graph-layout/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Graph Theory, Matrix · [Problem on LeetCode](https://leetcode.com/problems/construct-2d-grid-matching-graph-layout/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

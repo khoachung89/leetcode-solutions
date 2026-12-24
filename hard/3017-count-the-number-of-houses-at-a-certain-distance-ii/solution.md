@@ -1,6 +1,6 @@
 # 3017. Count the Number of Houses at a Certain Distance II
 
-**Difficulty:** Hard · **Tags:** Graph Theory, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-ii/)
+**Difficulty:** Hard · **Tags:** Graph Theory, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

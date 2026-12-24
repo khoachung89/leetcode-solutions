@@ -1,6 +1,6 @@
 # 943. Find the Shortest Superstring
 
-**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Bit Manipulation, Bitmask, Hamiltonian Path · [Problem on LeetCode](https://leetcode.com/problems/find-the-shortest-superstring/)
+**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Bit Manipulation, Bitmask, Hamiltonian Path · [Problem on LeetCode](https://leetcode.com/problems/find-the-shortest-superstring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

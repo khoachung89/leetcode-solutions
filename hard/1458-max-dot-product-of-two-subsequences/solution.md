@@ -1,6 +1,6 @@
 # 1458. Max Dot Product of Two Subsequences
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/max-dot-product-of-two-subsequences/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/max-dot-product-of-two-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

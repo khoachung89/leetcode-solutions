@@ -1,6 +1,6 @@
 # 3590. Kth Smallest Path XOR Sum
 
-**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-path-xor-sum/)
+**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-path-xor-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

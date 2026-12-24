@@ -1,6 +1,6 @@
 # 1349. Maximum Students Taking Exam
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Maximum Flow, Maximum Matching, Bipartite Graph, Edmonds–Karp Algorithm, MPM Algorithm, Push-Relabel Algorithm, Minimum Cut, Matching (Graph), Flow Network, Dinic's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/maximum-students-taking-exam/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix, Bitmask, Maximum Flow, Maximum Matching, Bipartite Graph, Edmonds–Karp Algorithm, MPM Algorithm, Push-Relabel Algorithm, Minimum Cut, Matching (Graph), Flow Network, Dinic's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/maximum-students-taking-exam/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

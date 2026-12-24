@@ -1,6 +1,6 @@
 # 3600. Maximize Spanning Tree Stability with Upgrades
 
-**Difficulty:** Hard · **Tags:** Binary Search, Greedy, Union-Find, Graph Theory, Minimum Spanning Tree · [Problem on LeetCode](https://leetcode.com/problems/maximize-spanning-tree-stability-with-upgrades/)
+**Difficulty:** Hard · **Tags:** Binary Search, Greedy, Union-Find, Graph Theory, Minimum Spanning Tree · [Problem on LeetCode](https://leetcode.com/problems/maximize-spanning-tree-stability-with-upgrades/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

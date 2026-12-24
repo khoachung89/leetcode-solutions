@@ -1,6 +1,6 @@
 # 3816. Lexicographically Smallest String After Deleting Duplicate Characters
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-deleting-duplicate-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

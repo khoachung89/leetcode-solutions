@@ -1,6 +1,6 @@
 # 3715. Sum of Perfect Square Ancestors
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Tree, Depth-First Search, Counting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-perfect-square-ancestors/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Tree, Depth-First Search, Counting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-perfect-square-ancestors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

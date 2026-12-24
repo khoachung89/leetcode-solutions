@@ -1,6 +1,6 @@
 # 2589. Minimum Time to Complete All Tasks
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-tasks/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-tasks/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3801. Minimum Cost to Merge Sorted Lists
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-merge-sorted-lists/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-merge-sorted-lists/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

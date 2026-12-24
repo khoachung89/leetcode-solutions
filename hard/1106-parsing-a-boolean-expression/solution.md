@@ -1,6 +1,6 @@
 # 1106. Parsing A Boolean Expression
 
-**Difficulty:** Hard · **Tags:** String, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/parsing-a-boolean-expression/)
+**Difficulty:** Hard · **Tags:** String, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/parsing-a-boolean-expression/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

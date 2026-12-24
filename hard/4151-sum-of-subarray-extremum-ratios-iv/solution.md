@@ -1,6 +1,6 @@
 # 4151. Sum of Subarray Extremum Ratios IV
 
-**Difficulty:** Hard · **Tags:** Array, Math, Monotonic Stack, Union Find · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iv/)
+**Difficulty:** Hard · **Tags:** Array, Math, Monotonic Stack, Union Find · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iv/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

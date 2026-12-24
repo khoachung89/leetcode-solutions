@@ -1,6 +1,6 @@
 # 1815. Maximum Number of Groups Getting Fresh Donuts
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-groups-getting-fresh-donuts/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-groups-getting-fresh-donuts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Donuts are baked in batches of a fixed size and served in order; a group is happy only if its first donut comes from a fresh batch, meaning the total served before it is a multiple of the batch size. Choose the order of the groups to maximize the number of happy groups.

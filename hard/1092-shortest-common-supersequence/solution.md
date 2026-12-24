@@ -1,6 +1,6 @@
 # 1092. Shortest Common Supersequence
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/shortest-common-supersequence/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/shortest-common-supersequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

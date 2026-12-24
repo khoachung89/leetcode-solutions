@@ -1,6 +1,6 @@
 # 3348. Smallest Divisible Digit Product II
 
-**Difficulty:** Hard · **Tags:** Math, String, Backtracking, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/smallest-divisible-digit-product-ii/)
+**Difficulty:** Hard · **Tags:** Math, String, Backtracking, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/smallest-divisible-digit-product-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

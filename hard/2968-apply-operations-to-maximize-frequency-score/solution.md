@@ -1,6 +1,6 @@
 # 2968. Apply Operations to Maximize Frequency Score
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-maximize-frequency-score/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-maximize-frequency-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

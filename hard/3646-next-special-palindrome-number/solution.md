@@ -1,6 +1,6 @@
 # 3646. Next Special Palindrome Number
 
-**Difficulty:** Hard · **Tags:** Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/next-special-palindrome-number/)
+**Difficulty:** Hard · **Tags:** Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/next-special-palindrome-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

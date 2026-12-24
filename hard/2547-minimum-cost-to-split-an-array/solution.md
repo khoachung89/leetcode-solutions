@@ -1,6 +1,6 @@
 # 2547. Minimum Cost to Split an Array
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-split-an-array/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-split-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

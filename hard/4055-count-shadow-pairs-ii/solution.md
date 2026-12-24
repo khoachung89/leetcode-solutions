@@ -1,6 +1,6 @@
 # 4055. Count Shadow Pairs II
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-shadow-pairs-ii/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Stack, Binary Indexed Tree, Segment Tree, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-shadow-pairs-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count index pairs `i < j` with `nums[i] < nums[j]` such that no index strictly between them holds a value strictly between `nums[i]` and `nums[j]`.

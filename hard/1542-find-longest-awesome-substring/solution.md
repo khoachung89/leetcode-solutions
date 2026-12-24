@@ -1,6 +1,6 @@
 # 1542. Find Longest Awesome Substring
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-longest-awesome-substring/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-longest-awesome-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

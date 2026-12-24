@@ -1,6 +1,6 @@
 # 936. Stamping The Sequence
 
-**Difficulty:** Hard · **Tags:** String, Stack, Greedy, Queue · [Problem on LeetCode](https://leetcode.com/problems/stamping-the-sequence/)
+**Difficulty:** Hard · **Tags:** String, Stack, Greedy, Queue · [Problem on LeetCode](https://leetcode.com/problems/stamping-the-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

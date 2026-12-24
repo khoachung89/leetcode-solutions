@@ -70,25 +70,25 @@ flowchart TD
 | 784 | [Letter Case Permutation](#p0784) | Trung bình | Iterative expansion of prefixes |
 | 949 | [Largest Time for Given Digits](#p0949) | Trung bình | Enumerate all digit permutations |
 | 967 | [Numbers With Same Consecutive Differences](#p0967) | Trung bình | BFS that appends one digit per level |
-| 980 | [Unique Paths III](#p0980) | Khó | Backtracking DFS counting the cells still to visit |
-| 996 | [Number of Squareful Arrays](#p0996) | Khó | Backtracking over distinct permutations with square-sum pruning |
+| 980 | [Unique Paths III](#p0980) · [▶ Hoạt hình](../../hard/0980-unique-paths-iii/animation.html) | Khó | Backtracking DFS counting the cells still to visit |
+| 996 | [Number of Squareful Arrays](#p0996) · [▶ Hoạt hình](../../hard/0996-number-of-squareful-arrays/animation.html) | Khó | Backtracking over distinct permutations with square-sum pruning |
 | 1079 | [Letter Tile Possibilities](#p1079) | Trung bình | Backtracking over letter counts |
-| 1096 | [Brace Expansion II](#p1096) | Khó | Recursive descent parser: union of concatenation products of sets |
+| 1096 | [Brace Expansion II](#p1096) · [▶ Hoạt hình](../../hard/1096-brace-expansion-ii/animation.html) | Khó | Recursive descent parser: union of concatenation products of sets |
 | 1219 | [Path with Maximum Gold](#p1219) | Trung bình | Backtracking DFS from every gold cell |
 | 1239 | [Maximum Length of a Concatenated String with Unique Characters](#p1239) | Trung bình | Backtracking over subsets with letter bitmasks |
-| 1240 | [Tiling a Rectangle with the Fewest Squares](#p1240) | Khó | Skyline backtracking with branch-and-bound pruning |
-| 1255 | [Maximum Score Words Formed by Letters](#p1255) | Khó | Backtracking over subsets of words with letter counts |
-| 1307 | [Verbal Arithmetic Puzzle](#p1307) | Khó | Column-by-column backtracking with carry, result digit forced |
+| 1240 | [Tiling a Rectangle with the Fewest Squares](#p1240) · [▶ Hoạt hình](../../hard/1240-tiling-a-rectangle-with-the-fewest-squares/animation.html) | Khó | Skyline backtracking with branch-and-bound pruning |
+| 1255 | [Maximum Score Words Formed by Letters](#p1255) · [▶ Hoạt hình](../../hard/1255-maximum-score-words-formed-by-letters/animation.html) | Khó | Backtracking over subsets of words with letter counts |
+| 1307 | [Verbal Arithmetic Puzzle](#p1307) · [▶ Hoạt hình](../../hard/1307-verbal-arithmetic-puzzle/animation.html) | Khó | Column-by-column backtracking with carry, result digit forced |
 | 1593 | [Split a String Into the Max Number of Unique Substrings](#p1593) | Trung bình | Backtracking with a used set and pruning |
-| 1601 | [Maximum Number of Achievable Transfer Requests](#p1601) | Khó | Backtracking over request subsets with net-balance check and pruning |
+| 1601 | [Maximum Number of Achievable Transfer Requests](#p1601) · [▶ Hoạt hình](../../hard/1601-maximum-number-of-achievable-transfer-requests/animation.html) | Khó | Backtracking over request subsets with net-balance check and pruning |
 | 1718 | [Construct the Lexicographically Largest Valid Sequence](#p1718) | Trung bình | Backtracking left to right, trying the largest number first |
-| 1723 | [Find Minimum Time to Finish All Jobs](#p1723) | Khó | Binary search on the answer with a pruned backtracking feasibility check |
+| 1723 | [Find Minimum Time to Finish All Jobs](#p1723) · [▶ Hoạt hình](../../hard/1723-find-minimum-time-to-finish-all-jobs/animation.html) | Khó | Binary search on the answer with a pruned backtracking feasibility check |
 | 1774 | [Closest Dessert Cost](#p1774) | Trung bình | Backtracking over 0/1/2 of each topping with pruning |
 | 1849 | [Splitting a String Into Descending Consecutive Values](#p1849) | Trung bình | Try every first piece, then backtrack with the next value forced |
 | 1986 | [Minimum Number of Work Sessions to Finish the Tasks](#p1986) | Trung bình | Bitmask DP storing (sessions, time used in the last session) |
-| 2035 | [Partition Array Into Two Arrays to Minimize Sum Difference](#p2035) | Khó | Meet in the middle grouped by subset size, binary search |
-| 2056 | [Number of Valid Move Combinations On Chessboard](#p2056) | Khó | Backtracking over each piece's moves with a per-second collision check |
-| 2065 | [Maximum Path Quality of a Graph](#p2065) | Khó | Backtracking DFS bounded by the time budget, with visit counts |
+| 2035 | [Partition Array Into Two Arrays to Minimize Sum Difference](#p2035) · [▶ Hoạt hình](../../hard/2035-partition-array-into-two-arrays-to-minimize-sum-difference/animation.html) | Khó | Meet in the middle grouped by subset size, binary search |
+| 2056 | [Number of Valid Move Combinations On Chessboard](#p2056) · [▶ Hoạt hình](../../hard/2056-number-of-valid-move-combinations-on-chessboard/animation.html) | Khó | Backtracking over each piece's moves with a per-second collision check |
+| 2065 | [Maximum Path Quality of a Graph](#p2065) · [▶ Hoạt hình](../../hard/2065-maximum-path-quality-of-a-graph/animation.html) | Khó | Backtracking DFS bounded by the time budget, with visit counts |
 | 2212 | [Maximum Points in an Archery Competition](#p2212) | Trung bình | Bitmask enumeration of the sections to win |
 | 2305 | [Fair Distribution of Cookies](#p2305) | Trung bình | Backtracking with branch-and-bound pruning |
 | 2397 | [Maximum Rows Covered by Columns](#p2397) | Trung bình | Enumerate column subsets as bitmasks |
@@ -97,7 +97,7 @@ flowchart TD
 | 2850 | [Minimum Moves to Spread Stones Over Grid](#p2850) | Trung bình | Backtracking assignment of surplus stones to empty cells |
 | 3211 | [Generate Binary Strings Without Adjacent Zeros](#p3211) | Trung bình | Backtracking that never places two zeros in a row |
 | 3483 | [Unique 3-Digit Even Numbers](#p3483) | Dễ | Enumerate candidates against digit counts |
-| 3646 | [Next Special Palindrome Number](#p3646) | Khó | Precompute all candidates + binary search |
+| 3646 | [Next Special Palindrome Number](#p3646) · [▶ Hoạt hình](../../hard/3646-next-special-palindrome-number/animation.html) | Khó | Precompute all candidates + binary search |
 | 3669 | [Balanced K-Factor Decomposition](#p3669) | Trung bình | Backtracking over divisors |
 | 3680 | [Generate Schedule](#p3680) | Trung bình | Construction by circular gap, with the gap-1 pairs reordered |
 | 3799 | [Word Squares II](#p3799) | Trung bình | Enumerate ordered quadruples of distinct words |
@@ -3061,7 +3061,7 @@ flowchart LR
 
 ## <a id="p0980"></a>980. Unique Paths III
 
-**Độ khó:** Khó · **Tag:** Array, Backtracking, Bit Manipulation, Matrix, Hamiltonian Path · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-paths-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0980-unique-paths-iii/)
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Bit Manipulation, Matrix, Hamiltonian Path · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-paths-iii/) · [Lời giải 4 ngôn ngữ](../../hard/0980-unique-paths-iii/) · **[▶ Xem hoạt hình](../../hard/0980-unique-paths-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3176,7 +3176,7 @@ Cả hai nhánh đều tới đích quá sớm nên đáp án là 0. Ở lưới
 
 ## <a id="p0996"></a>996. Number of Squareful Arrays
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-squareful-arrays/) · [Lời giải 4 ngôn ngữ](../../hard/0996-number-of-squareful-arrays/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Math, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-squareful-arrays/) · [Lời giải 4 ngôn ngữ](../../hard/0996-number-of-squareful-arrays/) · **[▶ Xem hoạt hình](../../hard/0996-number-of-squareful-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3393,7 +3393,7 @@ flowchart LR
 
 ## <a id="p1096"></a>1096. Brace Expansion II
 
-**Độ khó:** Khó · **Tag:** Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/brace-expansion-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1096-brace-expansion-ii/)
+**Độ khó:** Khó · **Tag:** Hash Table, String, Backtracking, Stack, Breadth-First Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/brace-expansion-ii/) · [Lời giải 4 ngôn ngữ](../../hard/1096-brace-expansion-ii/) · **[▶ Xem hoạt hình](../../hard/1096-brace-expansion-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3745,7 +3745,7 @@ flowchart LR
 
 ## <a id="p1240"></a>1240. Tiling a Rectangle with the Fewest Squares
 
-**Độ khó:** Khó · **Tag:** Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/) · [Lời giải 4 ngôn ngữ](../../hard/1240-tiling-a-rectangle-with-the-fewest-squares/)
+**Độ khó:** Khó · **Tag:** Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/) · [Lời giải 4 ngôn ngữ](../../hard/1240-tiling-a-rectangle-with-the-fewest-squares/) · **[▶ Xem hoạt hình](../../hard/1240-tiling-a-rectangle-with-the-fewest-squares/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3856,7 +3856,7 @@ Với `11 × 13`, nhánh đầu tiên (luôn chọn cạnh lớn nhất) cho đ�
 
 ## <a id="p1255"></a>1255. Maximum Score Words Formed by Letters
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-words-formed-by-letters/) · [Lời giải 4 ngôn ngữ](../../hard/1255-maximum-score-words-formed-by-letters/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Dynamic Programming, Backtracking, Bit Manipulation, Counting, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-words-formed-by-letters/) · [Lời giải 4 ngôn ngữ](../../hard/1255-maximum-score-words-formed-by-letters/) · **[▶ Xem hoạt hình](../../hard/1255-maximum-score-words-formed-by-letters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3979,7 +3979,7 @@ flowchart LR
 
 ## <a id="p1307"></a>1307. Verbal Arithmetic Puzzle
 
-**Độ khó:** Khó · **Tag:** Array, Math, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/verbal-arithmetic-puzzle/) · [Lời giải 4 ngôn ngữ](../../hard/1307-verbal-arithmetic-puzzle/)
+**Độ khó:** Khó · **Tag:** Array, Math, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/verbal-arithmetic-puzzle/) · [Lời giải 4 ngôn ngữ](../../hard/1307-verbal-arithmetic-puzzle/) · **[▶ Xem hoạt hình](../../hard/1307-verbal-arithmetic-puzzle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4213,7 +4213,7 @@ flowchart TD
 
 ## <a id="p1601"></a>1601. Maximum Number of Achievable Transfer Requests
 
-**Độ khó:** Khó · **Tag:** Array, Backtracking, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/) · [Lời giải 4 ngôn ngữ](../../hard/1601-maximum-number-of-achievable-transfer-requests/)
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/) · [Lời giải 4 ngôn ngữ](../../hard/1601-maximum-number-of-achievable-transfer-requests/) · **[▶ Xem hoạt hình](../../hard/1601-maximum-number-of-achievable-transfer-requests/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4437,7 +4437,7 @@ flowchart LR
 
 ## <a id="p1723"></a>1723. Find Minimum Time to Finish All Jobs
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [Lời giải 4 ngôn ngữ](../../hard/1723-find-minimum-time-to-finish-all-jobs/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/) · [Lời giải 4 ngôn ngữ](../../hard/1723-find-minimum-time-to-finish-all-jobs/) · **[▶ Xem hoạt hình](../../hard/1723-find-minimum-time-to-finish-all-jobs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4898,7 +4898,7 @@ flowchart LR
 
 ## <a id="p2035"></a>2035. Partition Array Into Two Arrays to Minimize Sum Difference
 
-**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Ordered Set, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/) · [Lời giải 4 ngôn ngữ](../../hard/2035-partition-array-into-two-arrays-to-minimize-sum-difference/)
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Binary Search, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Ordered Set, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/) · [Lời giải 4 ngôn ngữ](../../hard/2035-partition-array-into-two-arrays-to-minimize-sum-difference/) · **[▶ Xem hoạt hình](../../hard/2035-partition-array-into-two-arrays-to-minimize-sum-difference/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5009,7 +5009,7 @@ flowchart LR
 
 ## <a id="p2056"></a>2056. Number of Valid Move Combinations On Chessboard
 
-**Độ khó:** Khó · **Tag:** Array, String, Backtracking, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/) · [Lời giải 4 ngôn ngữ](../../hard/2056-number-of-valid-move-combinations-on-chessboard/)
+**Độ khó:** Khó · **Tag:** Array, String, Backtracking, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-move-combinations-on-chessboard/) · [Lời giải 4 ngôn ngữ](../../hard/2056-number-of-valid-move-combinations-on-chessboard/) · **[▶ Xem hoạt hình](../../hard/2056-number-of-valid-move-combinations-on-chessboard/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5130,7 +5130,7 @@ flowchart TD
 
 ## <a id="p2065"></a>2065. Maximum Path Quality of a Graph
 
-**Độ khó:** Khó · **Tag:** Array, Backtracking, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-path-quality-of-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/2065-maximum-path-quality-of-a-graph/)
+**Độ khó:** Khó · **Tag:** Array, Backtracking, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-path-quality-of-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/2065-maximum-path-quality-of-a-graph/) · **[▶ Xem hoạt hình](../../hard/2065-maximum-path-quality-of-a-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6144,7 +6144,7 @@ flowchart LR
 
 ## <a id="p3646"></a>3646. Next Special Palindrome Number
 
-**Độ khó:** Khó · **Tag:** Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/next-special-palindrome-number/) · [Lời giải 4 ngôn ngữ](../../hard/3646-next-special-palindrome-number/)
+**Độ khó:** Khó · **Tag:** Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/next-special-palindrome-number/) · [Lời giải 4 ngôn ngữ](../../hard/3646-next-special-palindrome-number/) · **[▶ Xem hoạt hình](../../hard/3646-next-special-palindrome-number/animation.html)**
 
 ### Bài toán hỏi gì
 

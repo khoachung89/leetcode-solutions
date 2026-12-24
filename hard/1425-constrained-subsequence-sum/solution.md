@@ -1,6 +1,6 @@
 # 1425. Constrained Subsequence Sum
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/constrained-subsequence-sum/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Queue, Sliding Window, Heap (Priority Queue), Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/constrained-subsequence-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

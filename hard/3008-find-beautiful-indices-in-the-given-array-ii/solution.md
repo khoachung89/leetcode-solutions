@@ -1,6 +1,6 @@
 # 3008. Find Beautiful Indices in the Given Array II
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Problem on LeetCode](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Binary Search, Rolling Hash, String Matching, Hash Function, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Problem on LeetCode](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1960. Maximum Product of the Length of Two Palindromic Substrings
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Rolling Hash, Hash Function, Manacher, Palindromic Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Rolling Hash, Hash Function, Manacher, Palindromic Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

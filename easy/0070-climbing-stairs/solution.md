@@ -1,6 +1,6 @@
 # 70. Climbing Stairs
 
-**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/climbing-stairs/)
+**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/climbing-stairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

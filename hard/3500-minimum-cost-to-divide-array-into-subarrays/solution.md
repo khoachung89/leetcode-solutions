@@ -1,6 +1,6 @@
 # 3500. Minimum Cost to Divide Array Into Subarrays
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum, Li Chao Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Prefix Sum, Li Chao Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

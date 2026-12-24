@@ -1,6 +1,6 @@
 # 2902. Count of Sub-Multisets With Bounded Sum
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Sliding Window, Knapsack Problem, Multiple Knapsack · [Problem on LeetCode](https://leetcode.com/problems/count-of-sub-multisets-with-bounded-sum/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Dynamic Programming, Sliding Window, Knapsack Problem, Multiple Knapsack · [Problem on LeetCode](https://leetcode.com/problems/count-of-sub-multisets-with-bounded-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

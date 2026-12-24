@@ -1,6 +1,6 @@
 # 1032. Stream of Characters
 
-**Difficulty:** Hard · **Tags:** Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm · [Problem on LeetCode](https://leetcode.com/problems/stream-of-characters/)
+**Difficulty:** Hard · **Tags:** Array, String, Design, Trie, Data Stream, Aho–Corasick Algorithm · [Problem on LeetCode](https://leetcode.com/problems/stream-of-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

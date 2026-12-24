@@ -1,6 +1,6 @@
 # 4081. Prime Subset Selection II
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-subset-selection-ii/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-subset-selection-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 From the distinct primes up to `n`, pick a non-empty set with the largest sum not above `s`; break ties by fewer primes, then by the lexicographically smallest increasing list. Return that list, or an empty list if no prime fits.

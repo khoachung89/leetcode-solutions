@@ -1,6 +1,6 @@
 # 3605. Minimum Stability Factor of Array
 
-**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Greedy, Segment Tree, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-stability-factor-of-array/)
+**Difficulty:** Hard · **Tags:** Array, Math, Binary Search, Greedy, Segment Tree, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-stability-factor-of-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

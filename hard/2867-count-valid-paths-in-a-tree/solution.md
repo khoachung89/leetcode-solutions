@@ -1,6 +1,6 @@
 # 2867. Count Valid Paths in a Tree
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Tree, Depth-First Search, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Problem on LeetCode](https://leetcode.com/problems/count-valid-paths-in-a-tree/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Tree, Depth-First Search, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Problem on LeetCode](https://leetcode.com/problems/count-valid-paths-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

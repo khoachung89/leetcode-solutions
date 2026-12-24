@@ -1,6 +1,6 @@
 # 2163. Minimum Difference in Sums After Removal of Elements
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-difference-in-sums-after-removal-of-elements/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-difference-in-sums-after-removal-of-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

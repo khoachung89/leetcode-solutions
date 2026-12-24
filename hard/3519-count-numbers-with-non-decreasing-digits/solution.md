@@ -1,6 +1,6 @@
 # 3519. Count Numbers with Non-Decreasing Digits
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-numbers-with-non-decreasing-digits/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-numbers-with-non-decreasing-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

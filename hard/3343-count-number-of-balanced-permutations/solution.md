@@ -1,6 +1,6 @@
 # 3343. Count Number of Balanced Permutations
 
-**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-balanced-permutations/)
+**Difficulty:** Hard · **Tags:** Math, String, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-balanced-permutations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1751. Maximum Number of Events That Can Be Attended II
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each event has a start day, an end day (both inclusive) and a value. Pick at most `k` events, no two of which share a day, so that the total value is as large as possible.

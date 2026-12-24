@@ -1,6 +1,6 @@
 # 899. Orderly Queue
 
-**Difficulty:** Hard · **Tags:** Math, String, Sorting, Lexicographically Minimal String Rotation · [Problem on LeetCode](https://leetcode.com/problems/orderly-queue/)
+**Difficulty:** Hard · **Tags:** Math, String, Sorting, Lexicographically Minimal String Rotation · [Problem on LeetCode](https://leetcode.com/problems/orderly-queue/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

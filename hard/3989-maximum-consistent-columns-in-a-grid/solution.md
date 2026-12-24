@@ -1,6 +1,6 @@
 # 3989. Maximum Consistent Columns in a Grid
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-consistent-columns-in-a-grid/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-consistent-columns-in-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Delete some columns of a grid (keeping at least one and their order) so that, in every row, each pair of neighbouring kept columns differs by at most `limit`. Return the most columns that can stay.

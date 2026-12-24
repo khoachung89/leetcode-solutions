@@ -1,6 +1,6 @@
 # 1970. Last Day Where You Can Still Cross
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Problem on LeetCode](https://leetcode.com/problems/last-day-where-you-can-still-cross/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Problem on LeetCode](https://leetcode.com/problems/last-day-where-you-can-still-cross/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3123. Find Edges in Shortest Paths
 
-**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/find-edges-in-shortest-paths/)
+**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/find-edges-in-shortest-paths/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

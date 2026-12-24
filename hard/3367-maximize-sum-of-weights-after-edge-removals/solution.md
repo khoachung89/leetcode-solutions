@@ -1,6 +1,6 @@
 # 3367. Maximize Sum of Weights after Edge Removals
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-weights-after-edge-removals/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-weights-after-edge-removals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

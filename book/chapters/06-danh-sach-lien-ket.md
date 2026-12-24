@@ -42,7 +42,7 @@ flowchart TD
 |---:|---|---|---|
 | 2 | [Add Two Numbers](#p0002) | Trung bình | Digit-by-digit addition with a carry, building a new list |
 | 19 | [Remove Nth Node From End of List](#p0019) | Trung bình | Fast and slow pointers n apart, with a dummy head |
-| 21 | [Merge Two Sorted Lists](#p0021) | Dễ | Splice the smaller head onto a dummy-headed tail, then attach the rest |
+| 21 | [Merge Two Sorted Lists](#p0021) · [▶ Hoạt hình](../../easy/0021-merge-two-sorted-lists/animation.html) | Dễ | Splice the smaller head onto a dummy-headed tail, then attach the rest |
 | 23 | [Merge k Sorted Lists](#p0023) · [▶ Hoạt hình](../../hard/0023-merge-k-sorted-lists/animation.html) | Khó | Divide and conquer: merge lists in pairs, doubling the gap each round |
 | 24 | [Swap Nodes in Pairs](#p0024) | Trung bình | Iterative pointer rewiring of each pair behind a dummy head |
 | 25 | [Reverse Nodes in k-Group](#p0025) · [▶ Hoạt hình](../../hard/0025-reverse-nodes-in-k-group/animation.html) | Khó | Check k nodes ahead, reverse that group in place, reconnect, repeat |
@@ -52,14 +52,14 @@ flowchart TD
 | 86 | [Partition List](#p0086) | Trung bình | Split into two dummy-headed lists (< x and >= x), then join them |
 | 92 | [Reverse Linked List II](#p0092) | Trung bình | Dummy head, then repeatedly move the next node to the front of the section |
 | 138 | [Copy List with Random Pointer](#p0138) | Trung bình | Interleave copies with originals, then split (O(1) extra space) |
-| 141 | [Linked List Cycle](#p0141) | Dễ | Floyd's slow and fast pointers |
+| 141 | [Linked List Cycle](#p0141) · [▶ Hoạt hình](../../easy/0141-linked-list-cycle/animation.html) | Dễ | Floyd's slow and fast pointers |
 | 142 | [Linked List Cycle II](#p0142) | Trung bình | Floyd's cycle detection, then a second walk from the head to the entry |
 | 143 | [Reorder List](#p0143) | Trung bình | Find the middle, reverse the second half, merge alternately |
 | 147 | [Insertion Sort List](#p0147) | Trung bình | Insertion sort with a dummy head and a sorted-tail shortcut |
 | 148 | [Sort List](#p0148) | Trung bình | Bottom-up merge sort on the list (O(1) extra space) |
 | 160 | [Intersection of Two Linked Lists](#p0160) | Dễ | Two pointers that switch lists to cancel the length difference |
 | 203 | [Remove Linked List Elements](#p0203) | Dễ | Dummy head and a trailing pointer |
-| 206 | [Reverse Linked List](#p0206) | Dễ | Iterative pointer reversal with prev/cur |
+| 206 | [Reverse Linked List](#p0206) · [▶ Hoạt hình](../../easy/0206-reverse-linked-list/animation.html) | Dễ | Iterative pointer reversal with prev/cur |
 | 234 | [Palindrome Linked List](#p0234) | Dễ | Fast/slow pointers to the middle, reverse the second half, compare |
 | 237 | [Delete Node in a Linked List](#p0237) | Trung bình | Copy the next node's value, then unlink the next node |
 | 328 | [Odd Even Linked List](#p0328) | Trung bình | Two interleaved chains, then link odd tail to even head |
@@ -82,7 +82,7 @@ flowchart TD
 | 2816 | [Double a Number Represented as a Linked List](#p2816) | Trung bình | Look-ahead carry: next digit >= 5 adds one |
 | 3217 | [Delete Nodes From Linked List Present in Array](#p3217) | Trung bình | Hash set lookup with a dummy head |
 | 3507 | [Minimum Pair Removal to Sort Array I](#p3507) | Dễ | Direct simulation |
-| 3510 | [Minimum Pair Removal to Sort Array II](#p3510) | Khó | Doubly linked list + lazy min-heap, counting inverted neighbours |
+| 3510 | [Minimum Pair Removal to Sort Array II](#p3510) · [▶ Hoạt hình](../../hard/3510-minimum-pair-removal-to-sort-array-ii/animation.html) | Khó | Doubly linked list + lazy min-heap, counting inverted neighbours |
 
 ---
 
@@ -310,7 +310,7 @@ flowchart LR
 
 ## <a id="p0021"></a>21. Merge Two Sorted Lists
 
-**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-two-sorted-lists/) · [Lời giải 4 ngôn ngữ](../../easy/0021-merge-two-sorted-lists/)
+**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-two-sorted-lists/) · [Lời giải 4 ngôn ngữ](../../easy/0021-merge-two-sorted-lists/) · **[▶ Xem hoạt hình](../../easy/0021-merge-two-sorted-lists/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1452,7 +1452,7 @@ Thứ tự lượt 2 và 3 không đảo được: nếu tách trước, mối l
 
 ## <a id="p0141"></a>141. Linked List Cycle
 
-**Độ khó:** Dễ · **Tag:** Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-cycle/) · [Lời giải 4 ngôn ngữ](../../easy/0141-linked-list-cycle/)
+**Độ khó:** Dễ · **Tag:** Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-cycle/) · [Lời giải 4 ngôn ngữ](../../easy/0141-linked-list-cycle/) · **[▶ Xem hoạt hình](../../easy/0141-linked-list-cycle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2245,7 +2245,7 @@ Diễn biến: `dummy` bỏ `6` đầu tiên, rồi tiến tới `1`; tại `1` 
 
 ## <a id="p0206"></a>206. Reverse Linked List
 
-**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-linked-list/) · [Lời giải 4 ngôn ngữ](../../easy/0206-reverse-linked-list/)
+**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-linked-list/) · [Lời giải 4 ngôn ngữ](../../easy/0206-reverse-linked-list/) · **[▶ Xem hoạt hình](../../easy/0206-reverse-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4765,7 +4765,7 @@ Chú ý: luật chọn cặp **không** nhắm vào chỗ đang sai thứ tự. 
 
 ## <a id="p3510"></a>3510. Minimum Pair Removal to Sort Array II
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3510-minimum-pair-removal-to-sort-array-ii/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/) · [Lời giải 4 ngôn ngữ](../../hard/3510-minimum-pair-removal-to-sort-array-ii/) · **[▶ Xem hoạt hình](../../hard/3510-minimum-pair-removal-to-sort-array-ii/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 3671. Sum of Beautiful Subsequences
 
-**Difficulty:** Hard · **Tags:** Array, Math, Binary Indexed Tree, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-beautiful-subsequences/)
+**Difficulty:** Hard · **Tags:** Array, Math, Binary Indexed Tree, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-beautiful-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

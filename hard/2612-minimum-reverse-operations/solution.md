@@ -1,6 +1,6 @@
 # 2612. Minimum Reverse Operations
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Breadth-First Search, Union-Find, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-reverse-operations/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Breadth-First Search, Union-Find, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-reverse-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

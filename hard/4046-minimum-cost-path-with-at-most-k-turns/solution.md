@@ -1,6 +1,6 @@
 # 4046. Minimum Cost Path With At Most K Turns
 
-**Difficulty:** Hard · **Tags:** Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-at-most-k-turns/)
+**Difficulty:** Hard · **Tags:** Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-at-most-k-turns/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Walk from the top-left to the bottom-right cell of a grid, moving in four directions and paying each visited cell's value (again on revisits). Changing direction between two moves is a turn; at most `k` turns are allowed. Return the cheapest cost, or `-1`.

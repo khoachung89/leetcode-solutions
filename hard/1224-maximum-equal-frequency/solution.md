@@ -1,6 +1,6 @@
 # 1224. Maximum Equal Frequency
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/maximum-equal-frequency/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/maximum-equal-frequency/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

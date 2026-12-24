@@ -1,6 +1,6 @@
 # 3187. Peaks in Array
 
-**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/peaks-in-array/)
+**Difficulty:** Hard · **Tags:** Array, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/peaks-in-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

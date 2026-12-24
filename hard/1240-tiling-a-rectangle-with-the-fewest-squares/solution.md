@@ -1,6 +1,6 @@
 # 1240. Tiling a Rectangle with the Fewest Squares
 
-**Difficulty:** Hard · **Tags:** Backtracking · [Problem on LeetCode](https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/)
+**Difficulty:** Hard · **Tags:** Backtracking · [Problem on LeetCode](https://leetcode.com/problems/tiling-a-rectangle-with-the-fewest-squares/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4003. Minimum Cost Path with Alternating Directions III
 
-**Difficulty:** Hard · **Tags:** Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/)
+**Difficulty:** Hard · **Tags:** Array, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

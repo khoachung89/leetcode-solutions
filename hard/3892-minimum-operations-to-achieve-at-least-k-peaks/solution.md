@@ -1,6 +1,6 @@
 # 3892. Minimum Operations to Achieve At Least K Peaks
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-achieve-at-least-k-peaks/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-achieve-at-least-k-peaks/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

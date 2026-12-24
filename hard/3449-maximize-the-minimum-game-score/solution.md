@@ -1,6 +1,6 @@
 # 3449. Maximize the Minimum Game Score
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-minimum-game-score/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-minimum-game-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

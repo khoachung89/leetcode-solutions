@@ -1,6 +1,6 @@
 # 4133. Longest Mirror Subsequence
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-mirror-subsequence/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-mirror-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the longest subsequence whose first half and second half have the same sum. For an odd length the middle element belongs to neither half, so any single element qualifies.

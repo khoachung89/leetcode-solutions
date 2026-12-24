@@ -1,6 +1,6 @@
 # 2872. Maximum Number of K-Divisible Components
 
-**Difficulty:** Hard · **Tags:** Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-k-divisible-components/)
+**Difficulty:** Hard · **Tags:** Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-k-divisible-components/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

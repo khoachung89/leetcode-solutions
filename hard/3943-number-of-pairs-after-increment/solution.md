@@ -1,6 +1,6 @@
 # 3943. Number of Pairs After Increment
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Counting · [Problem on LeetCode](https://leetcode.com/problems/number-of-pairs-after-increment/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Counting · [Problem on LeetCode](https://leetcode.com/problems/number-of-pairs-after-increment/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 `nums1` is tiny (at most 5 numbers), `nums2` is long. Process two kinds of queries in order: add a value to every element of a range of `nums2`, or count the index pairs `(j, k)` with `nums1[j] + nums2[k]` equal to a given total. Return the answers of the counting queries.

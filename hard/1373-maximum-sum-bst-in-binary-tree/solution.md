@@ -1,6 +1,6 @@
 # 1373. Maximum Sum BST in Binary Tree
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Binary Search Tree, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Tree, Depth-First Search, Binary Search Tree, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-bst-in-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

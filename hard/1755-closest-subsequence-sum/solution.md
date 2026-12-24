@@ -1,6 +1,6 @@
 # 1755. Closest Subsequence Sum
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/closest-subsequence-sum/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Dynamic Programming, Bit Manipulation, Meet in the Middle, Sorting, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/closest-subsequence-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Choose any subset of the array (possibly empty) so that its sum is as close as possible to `goal`, and return that smallest absolute difference.

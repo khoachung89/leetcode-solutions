@@ -1,6 +1,6 @@
 # 1478. Allocate Mailboxes
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/allocate-mailboxes/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/allocate-mailboxes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

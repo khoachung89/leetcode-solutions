@@ -1,6 +1,6 @@
 # 3049. Earliest Second to Mark Indices II
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/earliest-second-to-mark-indices-ii/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/earliest-second-to-mark-indices-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

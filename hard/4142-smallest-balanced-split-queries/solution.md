@@ -1,6 +1,6 @@
 # 4142. Smallest Balanced Split Queries
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/smallest-balanced-split-queries/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/smallest-balanced-split-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

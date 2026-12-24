@@ -1,6 +1,6 @@
 # 2045. Second Minimum Time to Reach Destination
 
-**Difficulty:** Hard · **Tags:** Breadth-First Search, Graph Theory, Shortest Path, Dijkstra's Algorithm, K Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/second-minimum-time-to-reach-destination/)
+**Difficulty:** Hard · **Tags:** Breadth-First Search, Graph Theory, Shortest Path, Dijkstra's Algorithm, K Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/second-minimum-time-to-reach-destination/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

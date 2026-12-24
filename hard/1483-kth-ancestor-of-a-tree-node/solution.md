@@ -1,6 +1,6 @@
 # 1483. Kth Ancestor of a Tree Node
 
-**Difficulty:** Hard · **Tags:** Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting · [Problem on LeetCode](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/)
+**Difficulty:** Hard · **Tags:** Binary Search, Dynamic Programming, Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Design, Binary Lifting · [Problem on LeetCode](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

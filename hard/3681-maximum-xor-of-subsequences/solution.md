@@ -1,6 +1,6 @@
 # 3681. Maximum XOR of Subsequences
 
-**Difficulty:** Hard · **Tags:** Array, Math, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-of-subsequences/)
+**Difficulty:** Hard · **Tags:** Array, Math, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-of-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

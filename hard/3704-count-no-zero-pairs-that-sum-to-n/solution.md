@@ -1,6 +1,6 @@
 # 3704. Count No-Zero Pairs That Sum to N
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-no-zero-pairs-that-sum-to-n/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-no-zero-pairs-that-sum-to-n/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

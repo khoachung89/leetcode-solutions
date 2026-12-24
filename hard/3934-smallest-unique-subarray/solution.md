@@ -1,6 +1,6 @@
 # 3934. Smallest Unique Subarray
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Rolling Hash, Suffix Array, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/smallest-unique-subarray/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Rolling Hash, Suffix Array, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/smallest-unique-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the shortest length `L` such that some contiguous block of length `L` occurs only once in the array.

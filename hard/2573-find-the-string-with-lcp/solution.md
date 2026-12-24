@@ -1,6 +1,6 @@
 # 2573. Find the String with LCP
 
-**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Greedy, Union-Find, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-string-with-lcp/)
+**Difficulty:** Hard · **Tags:** Array, String, Dynamic Programming, Greedy, Union-Find, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-string-with-lcp/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

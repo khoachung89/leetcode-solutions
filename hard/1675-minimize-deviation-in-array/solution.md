@@ -1,6 +1,6 @@
 # 1675. Minimize Deviation in Array
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimize-deviation-in-array/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimize-deviation-in-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

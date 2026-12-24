@@ -1,6 +1,6 @@
 # 1879. Minimum XOR Sum of Two Arrays
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm · [Problem on LeetCode](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Bitmask, Hungarian Algorithm, Bipartite Graph, Successive Shortest Path Algorithm · [Problem on LeetCode](https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

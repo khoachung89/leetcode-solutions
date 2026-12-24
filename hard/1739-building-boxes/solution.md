@@ -1,6 +1,6 @@
 # 1739. Building Boxes
 
-**Difficulty:** Hard · **Tags:** Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/building-boxes/)
+**Difficulty:** Hard · **Tags:** Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/building-boxes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3444. Minimum Increments for Target Multiples in an Array
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Number Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-increments-for-target-multiples-in-an-array/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Number Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-increments-for-target-multiples-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

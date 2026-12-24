@@ -1,6 +1,6 @@
 # 3782. Last Remaining Integer After Alternating Deletion Operations
 
-**Difficulty:** Hard · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/last-remaining-integer-after-alternating-deletion-operations/)
+**Difficulty:** Hard · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/last-remaining-integer-after-alternating-deletion-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

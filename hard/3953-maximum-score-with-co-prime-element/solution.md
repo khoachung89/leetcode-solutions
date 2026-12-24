@@ -1,6 +1,6 @@
 # 3953. Maximum Score with Co-Prime Element
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Combinatorics, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-with-co-prime-element/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Math, Combinatorics, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-with-co-prime-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each element may be replaced by any value from `1` to `maxVal`, at a cost of 1 per replaced element. Then one element must be picked that shares no common factor with any other element. The score is the picked value minus the number of replacements; maximise it.

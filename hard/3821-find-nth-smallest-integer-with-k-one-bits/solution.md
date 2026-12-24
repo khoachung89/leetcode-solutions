@@ -1,6 +1,6 @@
 # 3821. Find Nth Smallest Integer With K One Bits
 
-**Difficulty:** Hard · **Tags:** Math, Bit Manipulation, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/find-nth-smallest-integer-with-k-one-bits/)
+**Difficulty:** Hard · **Tags:** Math, Bit Manipulation, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/find-nth-smallest-integer-with-k-one-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

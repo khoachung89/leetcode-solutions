@@ -1,6 +1,6 @@
 # 2681. Power of Heroes
 
-**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/power-of-heroes/)
+**Difficulty:** Hard · **Tags:** Array, Math, Dynamic Programming, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/power-of-heroes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

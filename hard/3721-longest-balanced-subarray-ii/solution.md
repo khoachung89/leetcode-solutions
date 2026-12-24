@@ -1,6 +1,6 @@
 # 3721. Longest Balanced Subarray II
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Segment Tree, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-balanced-subarray-ii/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Divide and Conquer, Segment Tree, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-balanced-subarray-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

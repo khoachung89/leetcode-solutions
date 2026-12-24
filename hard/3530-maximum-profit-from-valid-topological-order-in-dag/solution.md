@@ -1,6 +1,6 @@
 # 3530. Maximum Profit from Valid Topological Order in DAG
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Graph Theory, Topological Sort, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Bit Manipulation, Graph Theory, Topological Sort, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

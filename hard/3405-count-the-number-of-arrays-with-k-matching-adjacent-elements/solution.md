@@ -1,6 +1,6 @@
 # 3405. Count the Number of Arrays with K Matching Adjacent Elements
 
-**Difficulty:** Hard · **Tags:** Math, Combinatorics, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-arrays-with-k-matching-adjacent-elements/)
+**Difficulty:** Hard · **Tags:** Math, Combinatorics, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-arrays-with-k-matching-adjacent-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

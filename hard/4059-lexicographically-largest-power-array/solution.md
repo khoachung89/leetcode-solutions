@@ -1,6 +1,6 @@
 # 4059. Lexicographically Largest Power Array
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-largest-power-array/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-largest-power-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Arrange the numbers (all below 2^15) in some order. For each bit from 14 down to 0, record how long the leading run of numbers having that bit is. Choose the order that makes this list of 15 run lengths lexicographically largest, and return the list.

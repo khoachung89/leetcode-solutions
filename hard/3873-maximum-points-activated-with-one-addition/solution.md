@@ -1,6 +1,6 @@
 # 3873. Maximum Points Activated with One Addition
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-activated-with-one-addition/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-activated-with-one-addition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Activation spreads between points that share an x or a y coordinate, as far as it can go. You place one new point on an empty integer position and activate it first. What is the largest number of points (the new one included) that can end up active?

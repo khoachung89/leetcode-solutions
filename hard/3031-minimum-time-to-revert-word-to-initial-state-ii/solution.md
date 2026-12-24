@@ -1,6 +1,6 @@
 # 3031. Minimum Time to Revert Word to Initial State II
 
-**Difficulty:** Hard · **Tags:** String, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/)
+**Difficulty:** Hard · **Tags:** String, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

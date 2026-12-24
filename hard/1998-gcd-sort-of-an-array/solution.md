@@ -1,6 +1,6 @@
 # 1998. GCD Sort of an Array
 
-**Difficulty:** Hard · **Tags:** Array, Math, Union-Find, Sorting, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/gcd-sort-of-an-array/)
+**Difficulty:** Hard · **Tags:** Array, Math, Union-Find, Sorting, Number Theory, Prime Factorization, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/gcd-sort-of-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
