@@ -1,6 +1,6 @@
 # 828. Count Unique Characters of All Substrings of a Given String
 
-**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/)
+**Difficulty:** Hard · **Tags:** Hash Table, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-unique-characters-of-all-substrings-of-a-given-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
