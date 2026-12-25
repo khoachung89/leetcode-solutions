@@ -1,6 +1,6 @@
 # 793. Preimage Size of Factorial Zeroes Function
 
-**Difficulty:** Hard · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/preimage-size-of-factorial-zeroes-function/)
+**Difficulty:** Hard · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/preimage-size-of-factorial-zeroes-function/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
