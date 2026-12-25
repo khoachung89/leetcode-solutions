@@ -38,7 +38,7 @@ const PROBLEM = {
   draw(st, g, { A, out }) {
     const { W } = g, n = A.length, p = Math.min(62, (W - 24) / Math.max(n, 5)), s = p - Math.min(8, p * .16), y = 14 + s / 2, C = ["g0", "g1", "g3", "g4"], X = (i) => W / 2 + (i - (n - 1) / 2) * p + (Math.floor(i / 2) - (n / 2 - 1) / 2) * 6, q = Math.min(48, (W - 12) / Math.min(out.length, 10)), t = q - 6, y2 = y + s / 2 + 76, row = (m) => W / 2 + (m - (Math.min(out.length, 10) - 1) / 2) * q;
     A.forEach((v, i) => { const k = Math.floor(i / 2), now = st.k === i || st.k === i - 1; g.box("a" + i, X(i), y, s, s, { t: String(v) + (st.roles && i % 2 === 0 ? "×" : ""), size: Math.min(24, s * .44), r: i % 2 ? undefined : s / 2, c: C[k % 4], fill: i % 2 ? "tint" : "pane", on: now, dim: st.k !== undefined && !now && .5 }); });
-    if (st.roles) { g.text("r0", Math.max(X(0), 30), y + s / 2 + 15, ["số lần", "how many"], { size: Math.min(14, p * .26), c: "soft" }); g.text("r1", X(1), y + s / 2 + 15, ["giá trị", "value"], { size: Math.min(14, p * .26), c: "soft" }); }
+    if (st.roles) { g.text("r0", Math.max(X(0), 30), y + s / 2 + 15, ["số lần", "times"], { size: Math.min(14, p * .26), c: "soft" }); g.text("r1", X(1), y + s / 2 + 15, ["giá trị", "value"], { size: Math.min(14, p * .26), c: "soft" }); }
     let i = 0;
     A.forEach((f, a) => { if (a % 2) return; for (let j = 0; j < f; j++, i++) if (i < st.len) g.box("o" + i, row(i % 10), y2 + Math.floor(i / 10) * q, t, t, { t: String(A[a + 1]), size: Math.min(21, t * .52), c: C[(a / 2) % 4], fill: "tint", on: st.k === a, from: [X(a + 1), y] }); });
     g.text("floor", 0, y2 + Math.floor((out.length - 1) / 10) * q + t / 2 + 12, "");
