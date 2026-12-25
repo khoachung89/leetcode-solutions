@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 853, Car Fleet. Start from the car nearest the target and compute when each would arrive if the road were empty. Arriving no later than the fleet ahead means catching it; arriving later means a new fleet. Viewers play, pause, step or scrub, switch language, change speed and try random up to seven cars.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [20, [2, 14, 6, 17, 9], [3, 2, 4, 1, 3]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]] },
+    ex1: { name: ["Nhập thành một đoàn", "All in one fleet"], input: [10, [0, 4, 2], [2, 1, 3]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const t = r(8, 24), n = r(1, 7), s = new Set(); while (s.size < n) s.add(r(0, t - 1)); return [t, [...s], arr(n, () => r(1, 6))];
+  },
+  code: [
+    ["xếp xe từ gần đích tới xa đích", "sort cars from nearest to farthest"],
+    ["đoàn trước về lúc 0,     số đoàn = 0", "fleet ahead arrives at 0,     fleets = 0"],
+    ["với từng xe:", "for each car:"],
+    ["    t = (đích − vị trí) / vận tốc", "    t = (target − position) / speed"],
+    ["    t > giờ về của đoàn trước:     dẫn một đoàn mới, nhớ t", "    t > arrival of the fleet ahead:     leads a new fleet, keep t"],
+    ["    ngược lại: đuổi kịp, nhập đoàn", "    otherwise: catches up and joins"],
+    ["trả về số đoàn", "return fleets"],
+  ],
+
+  record([tg, P, V]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = P.length, O = P.map((_, i) => i).sort((a, b) => P[b] - P[a]), C = []; let ld = 0, ls = 1, answer = 0; for (const i of O) { const d = tg - P[i], nw = d * ls > ld * V[i]; const pt = [ld, ls]; if (nw) { answer++; ld = d; ls = V[i]; } C.push({ p: P[i], v: V[i], d, nw, f: answer - 1, pt }); } const sm = n <= 8, f2 = (a, b) => { const q = a / b, s = q % 1 === 0 ? String(q) : q.toFixed(2).replace(/0$/, ""); return s; }, vi = (s) => s.replace(".", ","), eq = (a, b) => (a / b) % 1 === 0 || (a * 100) % b === 0 ? "=" : "≈"; let nv = 0; C.forEach((c, k) => { if (!k || c.v <= C[k - 1].v) nv++; }); const L = []; if (sm) C.forEach((c, k) => { const T = (t) => c.p + c.v * t; if (c.nw) { L.push([[0, c.p], [c.d / c.v, tg]]); return; } const A = L[k - 1]; let o = null; for (let s = 1; s < A.length && !o; s++) { const [t0, x0] = A[s - 1], [t1, x1] = A[s], w = (x1 - x0) / (t1 - t0); if (T(t1) >= x1 - 1e-9) { const t = c.v > w ? (x0 - w * t0 - c.p) / (c.v - w) : t1; const u = Math.min(t1, Math.max(t0, t)); o = [[0, c.p], [u, T(u)], ...(u < t1 - 1e-9 ? [A[s]] : []), ...A.slice(s + 1)]; } } L.push(o || [[0, c.p], [c.d / c.v, tg]]); }); const mt = C.reduce((a, c) => Math.max(a, c.d / c.v), 0);
+    push(0, ["Bao nhiêu đoàn xe về tới đích?", "How many fleets arrive?"], [`${num(n)} xe trên <b>một làn</b>, đích ở ${num(tg)}. Không được vượt: đuổi kịp xe trước thì <b>chạy chậm theo</b> và thành một đoàn, kể cả khi vừa kịp ở đích.`, `${numE(n)} car${es(n)} in <b>one lane</b>, target at ${numE(tg)}. No passing: a car that catches up <b>slows down</b> and joins as one fleet, even right at the target.`], { k: 0 });
+    push(0, [`Có ${num(answer)} đoàn`, `${numE(answer)} fleet${es(answer)}`], ["Trong hình, thời gian chạy từ trên xuống. Các đường nhập vào nhau là các xe gặp nhau.", "In the picture time runs downwards. Lines that merge are cars that meet."], { k: n });
+    push(1, ["Chỉ so vận tốc với xe ngay trước?", "Just compare speed with the car ahead?"], nv !== answer ? [`Coi "nhanh hơn là đuổi kịp" thì ra <b>${num(nv)}</b> đoàn, sai. Nhanh hơn nhưng ở quá xa thì <b>tới đích vẫn chưa kịp</b>, và xe trước có khi đang bị kẹt sau xe khác.`, `"Faster means it catches up" gives <b>${numE(nv)}</b>, wrong. A faster car too far back <b>is still behind at the target</b>, and the car ahead may itself be held up.`] : ["Ở đây trùng kết quả, nhưng nhanh hơn mà ở quá xa thì <b>tới đích vẫn chưa kịp</b>, và xe trước có khi đang bị kẹt sau xe khác.", "It gives the right count here, but a faster car too far back <b>is still behind at the target</b>, and the car ahead may itself be held up."], { k: 0 });
+    push(2, ["So giờ về đích", "Compare arrival times"], ["Tính giờ về của từng xe <b>như thể đường trống</b>, xét từ xe gần đích nhất. Về <b>không muộn hơn</b> đoàn phía trước thì chắc chắn đã đuổi kịp. Đoàn về theo giờ của xe chậm nhất, tức xe dẫn đầu.", "Compute each arrival <b>as if the road were empty</b>, from the car nearest the target. Arriving <b>no later</b> than the fleet ahead means it was caught. A fleet arrives with its slowest car, the leader."], { k: 0, lines: [0, 1] });
+    if (sm) C.forEach((c, k) => { const t = f2(c.d, c.v), q = eq(c.d, c.v), l = f2(...c.pt), s = t === l; push(2, c.nw ? [`Xe ở ${num(c.p)}: dẫn đoàn mới`, `Car at ${numE(c.p)}: leads a new fleet`] : [`Xe ở ${num(c.p)}: nhập đoàn trước`, `Car at ${numE(c.p)}: joins the fleet ahead`], [`t = ${c.d} / ${c.v} ${q} <b>${vi(t)}</b>. ${!k ? "Phía trước không có ai." : c.nw ? `Muộn hơn ${vi(l)} của đoàn trước, không bao giờ đuổi kịp.` : `Không muộn hơn ${vi(l)} của đoàn trước, nên đuổi kịp${s ? " vừa đúng ở đích" : ""}.`}`, `t = ${c.d} / ${c.v} ${q} <b>${t}</b>. ${!k ? "Nobody is ahead." : c.nw ? `Later than ${l} of the fleet ahead, it never catches up.` : `Not later than ${l} of the fleet ahead, so it catches up${s ? " right at the target" : ""}.`}`], { k: k + 1, cur: k, lines: c.nw ? [2, 3, 4] : [2, 3, 5] }); }); else push(2, ["Xét từ xe gần đích nhất", "From the car nearest the target"], [`${num(n)} xe, ${num(answer)} lần có xe về muộn hơn đoàn trước.`, `${numE(n)} cars, ${numE(answer)} times one arrives later than the fleet ahead.`], { k: 0, lines: [2, 3, 4, 5] });
+    end([`Có <b>${num(answer)}</b> đoàn về đích.`, `<b>${numE(answer)}</b> fleet${es(answer)} arrive.`], ["Sắp xếp rồi đi một lượt: <b>O(n log n)</b>. So phân số bằng nhân chéo để khỏi sai số.", "Sort, then one pass: <b>O(n log n)</b>. Compare fractions by cross-multiplying to avoid rounding."], ["Đừng mô phỏng từng giây. Tìm <b>một con số tóm tắt</b> cho mỗi vật (ở đây là giờ về) và xét theo thứ tự hợp lý.", "Don't simulate second by second. Find <b>one summary number</b> per item (here the arrival time) and pick the right order."], { k: n });
+    return { answer, steps, tg, C: sm ? C : [], L, mt, sm, answer };
+  },
+
+  draw(st, g, { tg, C, L, mt, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(quá nhiều xe để vẽ)", "(too many cars to draw)"]); else { const n = C.length, xa = 44, xb = W - 30, lo = Math.min(...C.map((c) => c.p)), X = (p) => xa + ((p - lo) / (tg - lo)) * (xb - xa), y0 = y + 62, HH = 190, Y = (t) => y0 + (t / mt) * HH, LK = ["g0", "g2", "g3", "g1", "g4", "red", "soft"], P = C.map((c) => X(c.p)), row = []; C.forEach((c, k) => { row[k] = 0; while (row[k] < 2 && C.some((_, i) => i < k && P[i] - P[k] < 27 && row[i] === row[k])) row[k]++; }); g.line("ax", xa - 14, y0, xb, y0, { c: "soft", w: 1.4 }); g.line("tg", xb, y0 - 12, xb, y0 + HH + 8, { c: "ink", w: 2.4 }); g.text("tl", xb, y0 + HH + 17, ["đích", "target"], { size: 12.5, bold: true }); g.line("ta", xa - 26, y0 + 4, xa - 26, y0 + HH, { c: "soft", w: 1.4, arrow: true }); g.text("tt", 4, y0 + HH + 17, ["thời gian", "time"], { size: 12, c: "soft", a: "start" }); C.forEach((c, k) => { const on = k < st.k, cur = st.cur === k, col = LK[c.f % 7]; if (on) { const q = L[k]; for (let s = 1; s < q.length; s++) { if (!c.nw && s > 1) break; g.line("l" + k + "_" + s, X(q[s - 1][1]), Y(q[s - 1][0]), X(q[s][1]), Y(q[s][0]), { c: col, w: c.nw ? 3.6 : 2.2, layer: 1 }); } if (!c.nw) g.box("j" + k, X(q[1][1]), Y(q[1][0]), 9, 9, { r: 4.5, c: col, fill: "solid", on: cur, layer: 2 }); else g.box("e" + k, xb, Y(c.d / c.v), 11, 11, { r: 5.5, c: col, fill: "solid", layer: 2 }); if (cur && !c.nw) g.line("fr", X(q[1][1]), Y(q[1][0]), xb, Y(c.d / c.v), { c: col, w: 1.6, dash: true, layer: 1 }); } g.box("c" + k, P[k], y0 - 10 - row[k] * 20, 24, 18, { t: String(c.v), size: 12.5, bold: true, r: 5, c: on ? col : "soft", fill: "tint", on: cur, layer: 2 }); }); y = y0 + HH + 30; note("lg", [`số trong xe: vận tốc. Đoàn: ${C.slice(0, st.k).filter((c) => c.nw).length}`, `number in a car: speed. Fleets: ${C.slice(0, st.k).filter((c) => c.nw).length}`], { size: 12.5, c: "soft" }); }
+    if (st.done) ans([`${answer} đoàn`, `${answer} fleet${answer === 1 ? "" : "s"}`]);
+    g.text("floor", 0, y, "");
+  },
+};
