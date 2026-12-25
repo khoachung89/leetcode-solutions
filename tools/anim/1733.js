@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1733, Minimum Number of People to Teach. Pairs that already share a language need nothing. For the others both people must know the chosen language, so choose the one most of these stuck people already speak. Viewers play, pause, step or scrub, switch language, change speed and try random people, languages and friendships.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [3, [[1], [2], [2, 3], [3], [1, 3]], [[1, 2], [1, 3], [3, 4], [4, 5], [1, 5]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [2, [[1], [2], [1, 2]], [[1, 2], [1, 3], [2, 3]]] },
+    ex1: { name: ["Ai cũng nói chuyện được", "Everyone can already talk"], input: [2, [[1], [1]], [[1, 2]]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const n = r(2, 4), m = r(2, 6), L = arr(m, () => { const s = []; for (let v = 1; v <= n; v++) if (r(0, 2) === 0) s.push(v); return s.length ? s : [r(1, n)]; }), F = []; for (let a = 1; a < m; a++) for (let b = a + 1; b <= m; b++) if (r(0, 1)) F.push([a, b]); return [n, L, F.length ? F : [[1, 2]]];
+  },
+  code: [
+    ["kẹt = tập rỗng", "stuck = empty set"],
+    ["với mỗi cặp bạn (u, v) không có tiếng chung:     thêm u, v vào kẹt", "for each friendship (u, v) with no common language:     add u, v to stuck"],
+    ["với mỗi người trong kẹt, mỗi tiếng họ biết:     đếm[tiếng] + 1", "for each stuck person and each language they know:     count[language] + 1"],
+    ["trả về số người kẹt − đếm lớn nhất", "return number stuck − largest count"],
+  ],
+
+  record([n, L, F]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const m = L.length, K = L.map((q) => new Set(q)), ok = F.map(([a, b]) => L[a - 1].some((v) => K[b - 1].has(v))), S = new Set(); F.forEach(([a, b], j) => { if (!ok[j]) { S.add(a - 1); S.add(b - 1); } }); const C = Array(n + 1).fill(0), CA = Array(n + 1).fill(0); S.forEach((p) => L[p].forEach((v) => C[v]++)); L.forEach((q) => q.forEach((v) => CA[v]++)); let bl = 1, ba = 1; for (let v = 2; v <= n; v++) { if (C[v] > C[bl]) bl = v; if (CA[v] > CA[ba]) ba = v; } const answer = S.size ? S.size - C[bl] : 0, nv = S.size - C[ba], sm = m <= 7 && n <= 6 && F.length <= 15 && L.every((q) => q.length <= 4), T = [...S].sort((a, b) => a - b), bad = ok.filter((v) => !v).length, need = T.filter((p) => !K[p].has(bl)), nm = (q) => q.map((p) => p + 1).join(", ");
+    push(0, ["Dạy một thứ tiếng cho ít người nhất", "Teach one language to the fewest people"], ["Số ngoài vòng là các tiếng mỗi người biết. Chọn <b>đúng một tiếng</b> để dạy, sao cho <b>mọi cặp bạn</b> đều có tiếng chung.", "Outside each circle: the languages that person knows. Pick <b>exactly one language</b> to teach so that <b>every pair of friends</b> shares one."], {});
+    push(0, [`Dạy ${num(answer)} người`, `Teach ${numE(answer)} ${answer === 1 ? "person" : "people"}`], answer ? [sm ? `Dạy tiếng ${bl} cho người ${nm(need)}.` : `Dạy tiếng ${num(bl)}.`, sm ? `Teach language ${bl} to ${need.length === 1 ? "person" : "people"} ${nm(need)}.` : `Teach language ${numE(bl)}.`] : ["Mọi cặp bạn đều đã nói chuyện được.", "All friends can already talk."], { ok: true, need: sm ? need : [], tl: bl });
+    push(1, ["Dạy tiếng phổ biến nhất?", "Teach the most common language?"], nv > answer && S.size ? [`Tiếng ${num(ba)} có nhiều người biết nhất, nhưng phải dạy <b>${num(nv)}</b> người. Người không kẹt thì <b>không nên đếm</b>.`, `Language ${numE(ba)} has the most speakers, yet needs <b>${numE(nv)}</b> people taught. Those not stuck <b>should not be counted</b>.`] : ["Đếm cả những người <b>không kẹt</b> có thể chọn nhầm tiếng.", "Counting people who are <b>not stuck</b> may pick the wrong language."], { all: true });
+    push(2, bad ? [`${num(bad)} cặp chưa nói chuyện được`, `${numE(bad)} pair${es(bad)} cannot talk`] : ["Không cặp nào bị kẹt", "No pair is stuck"], bad ? ["Cặp đã có tiếng chung thì bỏ qua. Cặp đỏ: sau khi dạy, tiếng chung <b>chỉ có thể là tiếng được dạy</b>, nên cả hai phải biết nó.", "Pairs that share a language are done. For a red pair the common language <b>can only be the taught one</b>, so both must know it."] : ["Mọi cặp đều có tiếng chung, <b>không phải dạy ai</b>.", "Every pair shares a language, so <b>nobody needs teaching</b>."], { ok: true, st: true, lines: [0, 1] });
+    if (S.size) { push(2, [`${num(S.size)} người kẹt: tiếng nào họ biết nhiều nhất?`, `${numE(S.size)} stuck: which language do most know?`], sm ? [`Trong nhóm kẹt: ${C.map((v, i) => [v, i]).slice(1).map(([v, i]) => `tiếng ${i} có ${v} người`).join(", ")}.`, `Among them: ${C.map((v, i) => [v, i]).slice(1).map(([v, i]) => `language ${i} has ${v}`).join(", ")}.`] : ["Chỉ đếm trong nhóm bị kẹt.", "Count only within the stuck group."], { ok: true, st: true, cn: true, lines: [2] }); push(2, [`Chọn tiếng ${num(bl)}`, `Choose language ${numE(bl)}`], [`${num(S.size)} người kẹt − ${num(C[bl])} người đã biết = <b>${num(answer)}</b> người phải học.`, `${numE(S.size)} stuck − ${numE(C[bl])} who know it = <b>${numE(answer)}</b> to teach.`], { ok: true, cn: true, need: sm ? need : [], tl: bl, lines: [3] }); }
+    end([`Phải dạy ít nhất <b>${num(answer)}</b> người.`, `At least <b>${numE(answer)}</b> ${answer === 1 ? "person" : "people"} must be taught.`], ["Mỗi cặp và mỗi người xem một lần: <b>O((m + f) · n)</b>.", "Each pair and person once: <b>O((m + f) · n)</b>."], ["Trước hết <b>bỏ đi phần đã ổn</b>, rồi mới đếm trên phần còn lại.", "First <b>set aside what is already fine</b>, then count on the rest."], { ok: true, need: sm ? need : [], tl: bl, lines: [3] });
+    return { answer, steps, L: sm ? L : [], F, okE: ok, T, C, CA, bl, ba, m, n, sm, out: num(answer), outE: numE(answer), answer };
+  },
+
+  draw(st, g, { L, F, okE, T, C, CA, bl, ba, m, n, sm, out, outE, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(quá nhiều người để vẽ)", "(too many people to draw)"]); else { const R = m <= 2 ? 60 : 72, cy = y + (m === 2 ? 52 : R + 36), pt = (i, q) => { const a = m === 2 ? Math.PI * (i ? 0 : 1) : -Math.PI / 2 + (2 * Math.PI * i) / m; return [W / 2 + Math.cos(a) * q * 1.25, cy + Math.sin(a) * q]; }; F.forEach(([a, b], j) => { const [x1, z1] = pt(a - 1, R), [x2, z2] = pt(b - 1, R), nd = st.need && answer && !okE[j]; g.line("e" + j, x1, z1, x2, z2, { c: !st.ok ? "soft" : okE[j] || nd || st.done ? "g2" : "red", w: st.ok && !okE[j] ? 3.6 : 2, dash: st.ok && !okE[j] && !nd }); }); L.forEach((q, i) => { const [x, yy] = pt(i, R), [lx, ly] = pt(i, R + 27), hot = st.st && T.includes(i), nd = st.need && st.need.includes(i) && answer > 0; g.box("p" + i, x, yy, 32, 32, { t: String(i + 1), size: 16, bold: true, r: 16, c: nd ? "g1" : hot ? "red" : "g0", fill: nd ? "solid" : "tint", on: hot }); const s = nd ? `${q.join(", ")} + ${st.tl}` : q.join(", "); const dx = lx - W / 2; g.text("l" + i, Math.abs(dx) < 20 ? lx : lx + Math.sign(dx) * (s.length * 3 + (nd ? 4 : 0)), ly, s, { size: 14, bold: true, c: nd ? "g1" : "ink" }); }); y = cy + (m === 2 ? 40 : R + 40); const cc = st.all ? CA : st.cn ? C : null; if (cc) chips("c", cc.slice(1).map((v, i) => [`tiếng ${i + 1}: ${v}`, `lang ${i + 1}: ${v}`]), (v, i) => (st.all ? (i + 1 === ba ? "red!" : "") : i + 1 === bl ? "g1!" : ""), { size: 14, h: 27 }); }
+    if (st.done) ans([`${out} người`, outE]);
+    g.text("floor", 0, y, "");
+  },
+};
