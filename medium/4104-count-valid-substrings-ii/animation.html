@@ -135,7 +135,7 @@ const PROBLEM = {
   random() {
     const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
     const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-    return arr(r(4, 9), () => "abc"[r(0, 2)]).join("");
+    return [arr(r(4, 9), () => "abc"[r(0, 2)]).join("")];
   },
   code: [
     ["a = ab = abc = −1", "a = ab = abc = −1"],
