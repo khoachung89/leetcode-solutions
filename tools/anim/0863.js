@@ -1,0 +1,48 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 863, All Nodes Distance K in Binary Tree. Give every node a way to its parent and the tree becomes a plain graph. Then spread out from the target one ring at a time and stop after k rings. Viewers play, pause, step or scrub, switch language, change speed and try random small trees, a target and a distance.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[1, 2, 3, 4, 5, 6, 7, null, null, 8, null, null, null, null, 9, 10], 2, 3] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 2] },
+    ex1: { name: ["Xa quá, không có ai", "Too far, nobody there"], input: [[1, 2, 3], 2, 3] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const n = r(1, 10), out = [1]; let open = 1, k = 1; while (k < n) { open--; for (let s = 0; s < 2 && k < n; s++) { if (r(0, 3) === 0 && (open > 0 || s === 0)) out.push(null); else { out.push(++k); open++; } } } return [out, r(1, n), r(0, 4)];
+  },
+  code: [
+    ["đi cả cây một lượt,     ghi cha của từng nút", "walk the tree once,     note each node's parent"],
+    ["vòng 0 = { target },     đã thấy = { target }", "ring 0 = { target },     seen = { target }"],
+    ["lặp k lần:", "repeat k times:"],
+    ["    với mỗi nút ở vòng hiện tại,     nhìn trái, phải và cha", "    for each node on the ring,     look left, right and at the parent"],
+    ["    nút nào chưa thấy thì     vào vòng kế tiếp", "    those not seen yet     form the next ring"],
+    ["trả về vòng thứ k", "return ring k"],
+  ],
+
+  record([L, tg, K]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const N = [{ v: L[0], p: -1, d: 0, l: -1, r: -1 }], q0 = [0]; for (let i = 1, h = 0; i < L.length; h++) for (const s of ["l", "r"]) if (i < L.length) { if (L[i] !== null) { N.push({ v: L[i], p: q0[h], d: N[q0[h]].d + 1, l: -1, r: -1 }); N[q0[h]][s] = N.length - 1; q0.push(N.length - 1); } i++; }
+    const n = N.length, io = [], sk = []; let c = 0; while (sk.length || c >= 0) { while (c >= 0) { sk.push(c); c = N[c].l; } c = sk.pop(); io.push(c); c = N[c].r; } const rk = Array(n); io.forEach((i, k) => { rk[i] = k; }); const D = Math.max(...N.map((t) => t.d)) + 1, T = N.findIndex((t) => t.v === tg), ds = Array(n).fill(-1), R = [[T]], fr = Array(n).fill(-1); ds[T] = 0; for (let k = 0; k < K; k++) { const nx = []; for (const u of R[k]) for (const v of [N[u].l, N[u].r, N[u].p]) if (v >= 0 && ds[v] < 0) { ds[v] = k + 1; fr[v] = u; nx.push(v); } R.push(nx); if (!nx.length) break; } const last = R.length - 1 === K ? R[K] : [], answer = last.map((i) => N[i].v), dn = []; (function f(u, d) { if (u < 0) return; if (d === K) { dn.push(u); return; } f(N[u].l, d + 1); f(N[u].r, d + 1); })(T, 0); const sm = n <= 12 && D <= 6, w = (o) => o.slice(0, 12).map((i) => N[i].v).join(", ") + (o.length > 12 ? ", …" : ""), no = (c) => `${numE(c)} node${es(c)}`;
+    push(0, ["Những nút cách target đúng k bước", "The nodes exactly k steps from the target"], [`Đi theo các cạnh của cây, lên hay xuống đều được. Tìm mọi nút cách nút <b>${tg}</b> đúng <b>${num(K)}</b> cạnh.`, `Walk along the edges, up or down. Find every node exactly <b>${numE(K)}</b> edge${es(K)} from node <b>${tg}</b>.`], { z: -1 });
+    push(0, last.length ? [`Có ${num(last.length)} nút`, `${no(last.length)}`] : ["Không có nút nào", "There are none"], last.length ? [`Đó là <b>${w(last)}</b>.`, `<b>${w(last)}</b>.`] : ["Cây không có nút nào xa đến vậy.", "No node of the tree is that far."], { z: -1, a: last });
+    push(1, ["Chỉ đi xuống từ target?", "Just go down from the target?"], dn.length < last.length ? [`Đi xuống ${num(K)} bước chỉ gặp <b>${dn.length ? w(dn) : "không ai"}</b>, bỏ sót ${num(last.length - dn.length)} nút phải <b>đi lên rồi rẽ sang nhánh khác</b>. Mà nút lại không biết cha mình.`, `Going down ${numE(K)} finds only <b>${dn.length ? w(dn) : "nobody"}</b> and misses ${numE(last.length - dn.length)} reached by <b>going up and into another branch</b>. But a node does not know its parent.`] : ["Ở đây đủ, nhưng thường còn những nút phải <b>đi lên rồi rẽ sang nhánh khác</b>. Mà nút lại không biết cha mình.", "Enough here, but usually some are reached by <b>going up and into another branch</b>. And a node does not know its parent."], { z: -1, a: dn, miss: last.filter((i) => !dn.includes(i)) });
+    push(2, ["Ghi lại cha của từng nút", "Note the parent of every node"], ["Có đường lên cha rồi thì cây chỉ là một <b>đồ thị</b>: mỗi nút có tối đa ba hàng xóm là trái, phải và cha.", "With a way up, the tree is just a <b>graph</b>: each node has at most three neighbours, left, right and parent."], { z: -1, up: 1, lines: [0] });
+    if (sm) R.forEach((o, k) => push(2, k ? (o.length ? [`Vòng ${k}: ${w(o)}`, `Ring ${k}: ${w(o)}`] : [`Vòng ${k}: hết nút`, `Ring ${k}: no nodes left`]) : [`Vòng 0: chính nút ${tg}`, `Ring 0: node ${tg} itself`], k ? (o.length ? [`Hàng xóm chưa thấy của vòng ${k - 1}. ${k === K ? "Đủ k vòng, dừng lại." : "Nút đã thấy thì không quay lại."}`, `The unseen neighbours of ring ${k - 1}. ${k === K ? "That is k rings, stop." : "Seen nodes are never entered again."}`] : ["Cả cây đã được thấy, không ai xa hơn nữa.", "The whole tree has been seen, nobody is farther."]) : [K ? "Lan ra từ đây, mỗi lần thêm một cạnh." : "k = 0 nên dừng ngay.", K ? "Spread out from here, one edge at a time." : "k = 0, so stop at once."], { z: k, lines: k ? [2, 3, 4] : [1] })); else push(2, ["Lan ra từng vòng", "Spread ring by ring"], [`${num(R.length - 1)} vòng.`, `${numE(R.length - 1)} ring${es(R.length - 1)}.`], { z: -1, lines: [1, 2, 3, 4] });
+    end([last.length ? `Kết quả: <b>${w(last)}</b>.` : "Kết quả rỗng.", last.length ? `The result: <b>${w(last)}</b>.` : "The result is empty."], ["Mỗi nút xét một lần ở mỗi pha: <b>O(n)</b>.", "Each node is handled once per phase: <b>O(n)</b>."], ["Cây mà cần đi <b>cả lên lẫn xuống</b> thì thêm cha, rồi coi nó như <b>đồ thị</b> và lan theo vòng.", "When a tree must be walked <b>both up and down</b>, add parents, treat it as a <b>graph</b> and spread in rings."], { z: R.length - 1, a: last });
+    return { answer, steps, N: sm ? N : [], rk, ds, fr, T, K, n, D, sm, cnt: last.length, answer };
+  },
+
+  draw(st, g, { N, rk, ds, fr, T, K, n, D, sm, cnt, answer }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(cây quá lớn để vẽ)", "(tree too large to draw)"]); else { const cw = Math.min(56, (W - 24) / n), X = (k) => W / 2 + (k - (n - 1) / 2) * cw, r = Math.max(12, Math.min(17, cw / 2 - 1)), y0 = y + r + 3, Y = (d) => y0 + d * 60, A = new Set(st.a || []), M = new Set(st.miss || []), LK = ["g1", "g0", "g3", "g4", "g0", "g3", "g4"], see = (i) => st.z >= 0 && ds[i] >= 0 && ds[i] <= st.z; N.forEach((t, i) => { if (t.p >= 0) { const on = see(i) && see(t.p) && (fr[i] === t.p || fr[t.p] === i), nw = on && Math.max(ds[i], ds[t.p]) === st.z && !st.done; g.line("e" + i, X(rk[t.p]), Y(t.d - 1), X(rk[i]), Y(t.d), { c: st.up ? "g3" : nw ? "g1" : on ? "g0" : "soft", w: st.up || nw ? 3.5 : on ? 2.6 : 1.6 }); if (st.up) { const a = X(rk[i]), b = Y(t.d), c = X(rk[t.p]), d = Y(t.d - 1), q = Math.hypot(c - a, d - b); g.line("u" + i, a + ((c - a) * r) / q, b + ((d - b) * r) / q, a + ((c - a) * (r + 13)) / q, b + ((d - b) * (r + 13)) / q, { c: "g3", w: 3, arrow: true, layer: 1 }); } } }); N.forEach((t, i) => { const a = A.has(i), m = M.has(i), s = see(i); g.box("n" + i, X(rk[i]), Y(t.d), 2 * r, 2 * r, { t: String(t.v), size: Math.min(15.5, r + 1), bold: true, r, c: a ? "g2" : m ? "red" : i === T ? "g1" : s ? LK[ds[i] % 7] : "soft", fill: i === T ? "solid" : a || m || s ? "tint" : "pane", on: a || (s && ds[i] === st.z) }); if (s && i !== T) g.box("s" + i, X(rk[i]), Y(t.d) + r + 9, 18, 16, { t: String(ds[i]), size: 11.5, bold: true, r: 5, c: a ? "g2" : "soft", fill: "pane", layer: 2 }); }); y = Y(D - 1) + r + 24; note("cp", st.z >= 0 ? ["nhãn dưới nút: số cạnh tới target", "label below: edges to the target"] : st.miss && st.miss.length ? ["đỏ: bị bỏ sót", "red: missed"] : [`nút đặc: target, k = ${K}`, `solid node: target, k = ${K}`], { size: 12.5, c: "soft" }); }
+    if (st.done) ans(cnt ? (answer.length > 10 ? [`${cnt} nút`, `${cnt} nodes`] : answer.join(", ")) : ["không có nút nào", "no nodes"]);
+    g.text("floor", 0, y, "");
+  },
+};
