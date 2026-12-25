@@ -364,9 +364,9 @@ flowchart TD
 | 3410 | [Maximize Subarray Sum After Removing All Occurrences of One Element](#p3410) · [▶ Hoạt hình](../../hard/3410-maximize-subarray-sum-after-removing-all-occurrences-of-one-element/animation.html) | Khó | Segment tree of max-subarray nodes; zero out each negative value in turn |
 | 3414 | [Maximum Score of Non-overlapping Intervals](#p3414) · [▶ Hoạt hình](../../hard/3414-maximum-score-of-non-overlapping-intervals/animation.html) | Khó | DP over (position in start order, intervals left) carrying weight and index list |
 | 3418 | [Maximum Amount of Money Robot Can Earn](#p3418) | Trung bình | Grid DP with an extra dimension for neutralisations used |
-| 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](#p3428) | Trung bình | Sort and count each element's contribution with binomials |
-| 3429 | [Paint House IV](#p3429) | Trung bình | DP over mirrored pairs from the ends inward |
-| 3434 | [Maximum Frequency After Subarray Operation](#p3434) | Trung bình | Kadane's algorithm per candidate value |
+| 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](#p3428) · [▶ Hoạt hình](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/animation.html) | Trung bình | Sort and count each element's contribution with binomials |
+| 3429 | [Paint House IV](#p3429) · [▶ Hoạt hình](../../medium/3429-paint-house-iv/animation.html) | Trung bình | DP over mirrored pairs from the ends inward |
+| 3434 | [Maximum Frequency After Subarray Operation](#p3434) · [▶ Hoạt hình](../../medium/3434-maximum-frequency-after-subarray-operation/animation.html) | Trung bình | Kadane's algorithm per candidate value |
 | 3441 | [Minimum Cost Good Caption](#p3441) · [▶ Hoạt hình](../../hard/3441-minimum-cost-good-caption/animation.html) | Khó | Suffix DP over runs with greedy rebuild |
 | 3448 | [Count Substrings Divisible By Last Digit](#p3448) · [▶ Hoạt hình](../../hard/3448-count-substrings-divisible-by-last-digit/animation.html) | Khó | DP on remainders for each divisor |
 | 3458 | [Select K Disjoint Special Substrings](#p3458) · [▶ Hoạt hình](../../medium/3458-select-k-disjoint-special-substrings/animation.html) | Trung bình | Closed intervals per character, then greedy interval scheduling |
@@ -35486,7 +35486,7 @@ flowchart LR
 
 ## <a id="p3428"></a>3428. Maximum and Minimum Sums of at Most Size K Subsequences
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming, Sorting, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming, Sorting, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · **[▶ Xem hoạt hình](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -35595,7 +35595,7 @@ flowchart TD
 
 ## <a id="p3429"></a>3429. Paint House IV
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/paint-house-iv/) · [Lời giải 4 ngôn ngữ](../../medium/3429-paint-house-iv/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/paint-house-iv/) · [Lời giải 4 ngôn ngữ](../../medium/3429-paint-house-iv/) · **[▶ Xem hoạt hình](../../medium/3429-paint-house-iv/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -35703,7 +35703,7 @@ Ví dụ `n = 4`, chi phí `[[3,5,7],[6,2,9],[4,8,1],[7,3,5]]`: chọn nhà 0 m�
 
 ## <a id="p3434"></a>3434. Maximum Frequency After Subarray Operation
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-after-subarray-operation/) · [Lời giải 4 ngôn ngữ](../../medium/3434-maximum-frequency-after-subarray-operation/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-after-subarray-operation/) · [Lời giải 4 ngôn ngữ](../../medium/3434-maximum-frequency-after-subarray-operation/) · **[▶ Xem hoạt hình](../../medium/3434-maximum-frequency-after-subarray-operation/animation.html)**
 
 ### Bài toán hỏi gì
 

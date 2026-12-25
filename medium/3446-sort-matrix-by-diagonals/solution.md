@@ -1,6 +1,6 @@
 # 3446. Sort Matrix by Diagonals
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/sort-matrix-by-diagonals/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/sort-matrix-by-diagonals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

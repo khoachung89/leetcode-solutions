@@ -1,6 +1,6 @@
 # 3433. Count Mentions Per User
 
-**Difficulty:** Medium · **Tags:** Array, Math, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-mentions-per-user/)
+**Difficulty:** Medium · **Tags:** Array, Math, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-mentions-per-user/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

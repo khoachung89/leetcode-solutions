@@ -43,7 +43,7 @@ flowchart TD
 | 7 | [Reverse Integer](#p0007) · [▶ Hoạt hình](../../medium/0007-reverse-integer/animation.html) | Trung bình | Pop and push digits with an overflow check before each push |
 | 9 | [Palindrome Number](#p0009) · [▶ Hoạt hình](../../easy/0009-palindrome-number/animation.html) | Dễ | Reverse the second half of the digits and compare |
 | 29 | [Divide Two Integers](#p0029) | Trung bình | Repeated doubling of the divisor, computed in negative numbers to avoid overflow |
-| 50 | [Pow(x, n)](#p0050) | Trung bình | Binary exponentiation (repeated squaring), negative n via 1/x |
+| 50 | [Pow(x, n)](#p0050) · [▶ Hoạt hình](../../medium/0050-powx-n/animation.html) | Trung bình | Binary exponentiation (repeated squaring), negative n via 1/x |
 | 60 | [Permutation Sequence](#p0060) · [▶ Hoạt hình](../../hard/0060-permutation-sequence/animation.html) | Khó | Factorial number system: pick each digit by dividing the rank by (n-1)! |
 | 89 | [Gray Code](#p0089) | Trung bình | Reflected binary code: the i-th value is i XOR (i >> 1) |
 | 136 | [Single Number](#p0136) · [▶ Hoạt hình](../../easy/0136-single-number/animation.html) | Dễ | XOR of all elements |
@@ -92,7 +92,7 @@ flowchart TD
 | 477 | [Total Hamming Distance](#p0477) | Trung bình | Count ones per bit position |
 | 479 | [Largest Palindrome Product](#p0479) · [▶ Hoạt hình](../../hard/0479-largest-palindrome-product/animation.html) | Khó | Enumerate palindromes from the top and solve a quadratic for the factors |
 | 492 | [Construct the Rectangle](#p0492) · [▶ Hoạt hình](../../easy/0492-construct-the-rectangle/animation.html) | Dễ | Scan widths down from the square root |
-| 504 | [Base 7](#p0504) | Dễ | Repeated division by 7 |
+| 504 | [Base 7](#p0504) · [▶ Hoạt hình](../../easy/0504-base-7/animation.html) | Dễ | Repeated division by 7 |
 | 507 | [Perfect Number](#p0507) | Dễ | Sum divisors in pairs up to the square root |
 | 509 | [Fibonacci Number](#p0509) | Dễ | Bottom-up DP with two rolling variables |
 | 539 | [Minimum Time Difference](#p0539) | Trung bình | Bucket the 1440 minutes; compare neighbours and the wrap-around gap |
@@ -418,7 +418,7 @@ flowchart TD
 | 3395 | [Subsequences with a Unique Middle Mode I](#p3395) · [▶ Hoạt hình](../../hard/3395-subsequences-with-a-unique-middle-mode-i/animation.html) | Khó | Fix the middle, count by occurrences of its value with inclusion-exclusion |
 | 3405 | [Count the Number of Arrays with K Matching Adjacent Elements](#p3405) · [▶ Hoạt hình](../../hard/3405-count-the-number-of-arrays-with-k-matching-adjacent-elements/animation.html) | Khó | Closed formula C(n-1, k) · m · (m-1)^(n-1-k) with modular inverses |
 | 3426 | [Manhattan Distances of All Arrangements of Pieces](#p3426) · [▶ Hoạt hình](../../hard/3426-manhattan-distances-of-all-arrangements-of-pieces/animation.html) | Khó | Contribution of each cell pair times a binomial coefficient |
-| 3443 | [Maximum Manhattan Distance After K Changes](#p3443) | Trung bình | Prefix counts with a greedy bound |
+| 3443 | [Maximum Manhattan Distance After K Changes](#p3443) · [▶ Hoạt hình](../../medium/3443-maximum-manhattan-distance-after-k-changes/animation.html) | Trung bình | Prefix counts with a greedy bound |
 | 3444 | [Minimum Increments for Target Multiples in an Array](#p3444) · [▶ Hoạt hình](../../hard/3444-minimum-increments-for-target-multiples-in-an-array/animation.html) | Khó | Bitmask DP over target subsets with LCM |
 | 3461 | [Check If Digits Are Equal in String After Operations I](#p3461) | Dễ | Simulation |
 | 3463 | [Check If Digits Are Equal in String After Operations II](#p3463) · [▶ Hoạt hình](../../hard/3463-check-if-digits-are-equal-in-string-after-operations-ii/animation.html) | Khó | Binomial coefficients mod 10 with Lucas and CRT |
@@ -854,7 +854,7 @@ flowchart TD
 
 ## <a id="p0050"></a>50. Pow(x, n)
 
-**Độ khó:** Trung bình · **Tag:** Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/powx-n/) · [Lời giải 4 ngôn ngữ](../../medium/0050-powx-n/)
+**Độ khó:** Trung bình · **Tag:** Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/powx-n/) · [Lời giải 4 ngôn ngữ](../../medium/0050-powx-n/) · **[▶ Xem hoạt hình](../../medium/0050-powx-n/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6030,7 +6030,7 @@ flowchart TD
 
 ## <a id="p0504"></a>504. Base 7
 
-**Độ khó:** Dễ · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/base-7/) · [Lời giải 4 ngôn ngữ](../../easy/0504-base-7/)
+**Độ khó:** Dễ · **Tag:** Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/base-7/) · [Lời giải 4 ngôn ngữ](../../easy/0504-base-7/) · **[▶ Xem hoạt hình](../../easy/0504-base-7/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -40522,7 +40522,7 @@ flowchart LR
 
 ## <a id="p3443"></a>3443. Maximum Manhattan Distance After K Changes
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-k-changes/) · [Lời giải 4 ngôn ngữ](../../medium/3443-maximum-manhattan-distance-after-k-changes/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-k-changes/) · [Lời giải 4 ngôn ngữ](../../medium/3443-maximum-manhattan-distance-after-k-changes/) · **[▶ Xem hoạt hình](../../medium/3443-maximum-manhattan-distance-after-k-changes/animation.html)**
 
 ### Bài toán hỏi gì
 

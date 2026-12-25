@@ -1,6 +1,6 @@
 # 3440. Reschedule Meetings for Maximum Free Time II
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-ii/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

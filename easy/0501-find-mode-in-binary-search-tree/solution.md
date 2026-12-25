@@ -1,6 +1,6 @@
 # 501. Find Mode in Binary Search Tree
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/find-mode-in-binary-search-tree/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/find-mode-in-binary-search-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

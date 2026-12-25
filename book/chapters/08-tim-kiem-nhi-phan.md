@@ -44,7 +44,7 @@ flowchart TD
 | 34 | [Find First and Last Position of Element in Sorted Array](#p0034) · [▶ Hoạt hình](../../medium/0034-find-first-and-last-position-of-element-in-sorted-array/animation.html) | Trung bình | Two lower-bound binary searches (target and target + 1) |
 | 35 | [Search Insert Position](#p0035) · [▶ Hoạt hình](../../easy/0035-search-insert-position/animation.html) | Dễ | Lower-bound binary search for the first value >= target |
 | 69 | [Sqrt(x)](#p0069) · [▶ Hoạt hình](../../easy/0069-sqrtx/animation.html) | Dễ | Binary search for the largest r with r * r <= x |
-| 74 | [Search a 2D Matrix](#p0074) | Trung bình | Binary search over the matrix read as one flat sorted array |
+| 74 | [Search a 2D Matrix](#p0074) · [▶ Hoạt hình](../../medium/0074-search-a-2d-matrix/animation.html) | Trung bình | Binary search over the matrix read as one flat sorted array |
 | 81 | [Search in Rotated Sorted Array II](#p0081) | Trung bình | Binary search on the sorted half, shrinking both ends when duplicates hide it |
 | 153 | [Find Minimum in Rotated Sorted Array](#p0153) | Trung bình | Binary search comparing the middle with the right end |
 | 154 | [Find Minimum in Rotated Sorted Array II](#p0154) · [▶ Hoạt hình](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/animation.html) | Khó | Binary search against the right end, shrinking by one on ties |
@@ -715,7 +715,7 @@ Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹
 
 ## <a id="p0074"></a>74. Search a 2D Matrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0074-search-a-2d-matrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0074-search-a-2d-matrix/) · **[▶ Xem hoạt hình](../../medium/0074-search-a-2d-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 

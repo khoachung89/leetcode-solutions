@@ -98,9 +98,9 @@
 | 495 | [Teemo Attacking](0495-teemo-attacking/solution.md) · [▶ animation](0495-teemo-attacking/animation.html) | Easy | Array, Simulation | Add the non-overlapping part of each interval |
 | 496 | [Next Greater Element I](0496-next-greater-element-i/solution.md) · [▶ animation](0496-next-greater-element-i/animation.html) | Easy | Array, Hash Table, Stack, Monotonic Stack | Monotonic stack plus hash map |
 | 500 | [Keyboard Row](0500-keyboard-row/solution.md) · [▶ animation](0500-keyboard-row/animation.html) | Easy | Array, Hash Table, String | Map each letter to its keyboard row |
-| 501 | [Find Mode in Binary Search Tree](0501-find-mode-in-binary-search-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal counting runs of equal values |
-| 504 | [Base 7](0504-base-7/solution.md) | Easy | Math, String | Repeated division by 7 |
-| 506 | [Relative Ranks](0506-relative-ranks/solution.md) | Easy | Array, Sorting, Heap (Priority Queue) | Sort indices by score, write each place back |
+| 501 | [Find Mode in Binary Search Tree](0501-find-mode-in-binary-search-tree/solution.md) · [▶ animation](0501-find-mode-in-binary-search-tree/animation.html) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal counting runs of equal values |
+| 504 | [Base 7](0504-base-7/solution.md) · [▶ animation](0504-base-7/animation.html) | Easy | Math, String | Repeated division by 7 |
+| 506 | [Relative Ranks](0506-relative-ranks/solution.md) · [▶ animation](0506-relative-ranks/animation.html) | Easy | Array, Sorting, Heap (Priority Queue) | Sort indices by score, write each place back |
 | 507 | [Perfect Number](0507-perfect-number/solution.md) | Easy | Math | Sum divisors in pairs up to the square root |
 | 509 | [Fibonacci Number](0509-fibonacci-number/solution.md) | Easy | Math, Dynamic Programming, Recursion, Memoization | Bottom-up DP with two rolling variables |
 | 520 | [Detect Capital](0520-detect-capital/solution.md) | Easy | String | Count capitals and check the three allowed patterns |

@@ -33,7 +33,7 @@
 | 47 | [Permutations II](0047-permutations-ii/solution.md) · [▶ animation](0047-permutations-ii/animation.html) | Medium | Array, Backtracking, Sorting | Sort, then backtrack using equal values only in index order |
 | 48 | [Rotate Image](0048-rotate-image/solution.md) · [▶ animation](0048-rotate-image/animation.html) | Medium | Array, Math, Matrix | Transpose, then reverse each row (in place) |
 | 49 | [Group Anagrams](0049-group-anagrams/solution.md) · [▶ animation](0049-group-anagrams/animation.html) | Medium | Array, Hash Table, String, Sorting | Hash map keyed by each word's sorted letters |
-| 50 | [Pow(x, n)](0050-powx-n/solution.md) | Medium | Math, Recursion | Binary exponentiation (repeated squaring), negative n via 1/x |
+| 50 | [Pow(x, n)](0050-powx-n/solution.md) · [▶ animation](0050-powx-n/animation.html) | Medium | Math, Recursion | Binary exponentiation (repeated squaring), negative n via 1/x |
 | 53 | [Maximum Subarray](0053-maximum-subarray/solution.md) | Medium | Array, Divide and Conquer, Dynamic Programming | Kadane's algorithm: best sum of a run ending at each index |
 | 54 | [Spiral Matrix](0054-spiral-matrix/solution.md) | Medium | Array, Matrix, Simulation | Walk the outer ring with four shrinking boundaries |
 | 55 | [Jump Game](0055-jump-game/solution.md) · [▶ animation](0055-jump-game/animation.html) | Medium | Array, Dynamic Programming, Greedy | Greedy scan tracking the farthest reachable index |
@@ -48,7 +48,7 @@
 | 71 | [Simplify Path](0071-simplify-path/solution.md) · [▶ animation](0071-simplify-path/animation.html) | Medium | String, Stack | Split on slashes and keep a stack of directory names |
 | 72 | [Edit Distance](0072-edit-distance/solution.md) · [▶ animation](0072-edit-distance/animation.html) | Medium | String, Dynamic Programming | Levenshtein DP over prefixes, one rolling row |
 | 73 | [Set Matrix Zeroes](0073-set-matrix-zeroes/solution.md) · [▶ animation](0073-set-matrix-zeroes/animation.html) | Medium | Array, Hash Table, Matrix | First row and column as zero markers (O(1) extra space) |
-| 74 | [Search a 2D Matrix](0074-search-a-2d-matrix/solution.md) | Medium | Array, Binary Search, Matrix | Binary search over the matrix read as one flat sorted array |
+| 74 | [Search a 2D Matrix](0074-search-a-2d-matrix/solution.md) · [▶ animation](0074-search-a-2d-matrix/animation.html) | Medium | Array, Binary Search, Matrix | Binary search over the matrix read as one flat sorted array |
 | 75 | [Sort Colors](0075-sort-colors/solution.md) | Medium | Array, Two Pointers, Sorting, Quicksort, Bubble Sort | Dutch national flag: three-way partition in one pass |
 | 77 | [Combinations](0077-combinations/solution.md) | Medium | Backtracking | Backtracking over increasing numbers, pruned when too few remain |
 | 78 | [Subsets](0078-subsets/solution.md) | Medium | Array, Backtracking, Bit Manipulation | Iterative doubling: copy every subset so far and add the next number |
@@ -1335,15 +1335,15 @@
 | 3418 | [Maximum Amount of Money Robot Can Earn](3418-maximum-amount-of-money-robot-can-earn/solution.md) | Medium | Array, Dynamic Programming, Matrix | Grid DP with an extra dimension for neutralisations used |
 | 3419 | [Minimize the Maximum Edge Weight of Graph](3419-minimize-the-maximum-edge-weight-of-graph/solution.md) | Medium | Binary Search, Depth-First Search, Breadth-First Search, Graph Theory, Shortest Path | Binary search on the answer + BFS on reversed edges |
 | 3424 | [Minimum Cost to Make Arrays Identical](3424-minimum-cost-to-make-arrays-identical/solution.md) | Medium | Array, Greedy, Sorting | Compare direct cost with sorted matching plus k |
-| 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/solution.md) | Medium | Array, Math, Dynamic Programming, Sorting, Combinatorics | Sort and count each element's contribution with binomials |
-| 3429 | [Paint House IV](3429-paint-house-iv/solution.md) | Medium | Array, Dynamic Programming | DP over mirrored pairs from the ends inward |
-| 3433 | [Count Mentions Per User](3433-count-mentions-per-user/solution.md) | Medium | Array, Math, Sorting, Simulation | Sort events, then simulate with online-again times |
-| 3434 | [Maximum Frequency After Subarray Operation](3434-maximum-frequency-after-subarray-operation/solution.md) | Medium | Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum | Kadane's algorithm per candidate value |
-| 3439 | [Reschedule Meetings for Maximum Free Time I](3439-reschedule-meetings-for-maximum-free-time-i/solution.md) | Medium | Array, Greedy, Sliding Window | Sliding window over gaps |
-| 3440 | [Reschedule Meetings for Maximum Free Time II](3440-reschedule-meetings-for-maximum-free-time-ii/solution.md) | Medium | Array, Greedy, Enumeration | Prefix and suffix maximum of gaps |
-| 3443 | [Maximum Manhattan Distance After K Changes](3443-maximum-manhattan-distance-after-k-changes/solution.md) | Medium | Hash Table, Math, String, Counting | Prefix counts with a greedy bound |
-| 3446 | [Sort Matrix by Diagonals](3446-sort-matrix-by-diagonals/solution.md) | Medium | Array, Sorting, Matrix | Sort each diagonal |
-| 3447 | [Assign Elements to Groups with Constraints](3447-assign-elements-to-groups-with-constraints/solution.md) | Medium | Array, Hash Table | Sieve over multiples |
+| 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/solution.md) · [▶ animation](3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/animation.html) | Medium | Array, Math, Dynamic Programming, Sorting, Combinatorics | Sort and count each element's contribution with binomials |
+| 3429 | [Paint House IV](3429-paint-house-iv/solution.md) · [▶ animation](3429-paint-house-iv/animation.html) | Medium | Array, Dynamic Programming | DP over mirrored pairs from the ends inward |
+| 3433 | [Count Mentions Per User](3433-count-mentions-per-user/solution.md) · [▶ animation](3433-count-mentions-per-user/animation.html) | Medium | Array, Math, Sorting, Simulation | Sort events, then simulate with online-again times |
+| 3434 | [Maximum Frequency After Subarray Operation](3434-maximum-frequency-after-subarray-operation/solution.md) · [▶ animation](3434-maximum-frequency-after-subarray-operation/animation.html) | Medium | Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum | Kadane's algorithm per candidate value |
+| 3439 | [Reschedule Meetings for Maximum Free Time I](3439-reschedule-meetings-for-maximum-free-time-i/solution.md) · [▶ animation](3439-reschedule-meetings-for-maximum-free-time-i/animation.html) | Medium | Array, Greedy, Sliding Window | Sliding window over gaps |
+| 3440 | [Reschedule Meetings for Maximum Free Time II](3440-reschedule-meetings-for-maximum-free-time-ii/solution.md) · [▶ animation](3440-reschedule-meetings-for-maximum-free-time-ii/animation.html) | Medium | Array, Greedy, Enumeration | Prefix and suffix maximum of gaps |
+| 3443 | [Maximum Manhattan Distance After K Changes](3443-maximum-manhattan-distance-after-k-changes/solution.md) · [▶ animation](3443-maximum-manhattan-distance-after-k-changes/animation.html) | Medium | Hash Table, Math, String, Counting | Prefix counts with a greedy bound |
+| 3446 | [Sort Matrix by Diagonals](3446-sort-matrix-by-diagonals/solution.md) · [▶ animation](3446-sort-matrix-by-diagonals/animation.html) | Medium | Array, Sorting, Matrix | Sort each diagonal |
+| 3447 | [Assign Elements to Groups with Constraints](3447-assign-elements-to-groups-with-constraints/solution.md) · [▶ animation](3447-assign-elements-to-groups-with-constraints/animation.html) | Medium | Array, Hash Table | Sieve over multiples |
 | 3453 | [Separate Squares I](3453-separate-squares-i/solution.md) · [▶ animation](3453-separate-squares-i/animation.html) | Medium | Array, Binary Search | Sweep line over y with exact area |
 | 3457 | [Eat Pizzas!](3457-eat-pizzas/solution.md) · [▶ animation](3457-eat-pizzas/animation.html) | Medium | Array, Greedy, Sorting | Sort, then greedily take the heaviest for odd days |
 | 3458 | [Select K Disjoint Special Substrings](3458-select-k-disjoint-special-substrings/solution.md) · [▶ animation](3458-select-k-disjoint-special-substrings/animation.html) | Medium | Hash Table, String, Dynamic Programming, Greedy, Sorting | Closed intervals per character, then greedy interval scheduling |

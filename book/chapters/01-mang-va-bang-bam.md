@@ -68,7 +68,7 @@ flowchart TD
 | 454 | [4Sum II](#p0454) | Trung bình | Hash map of pair sums (meet in the middle) |
 | 485 | [Max Consecutive Ones](#p0485) · [▶ Hoạt hình](../../easy/0485-max-consecutive-ones/animation.html) | Dễ | Single pass counting the current run |
 | 500 | [Keyboard Row](#p0500) · [▶ Hoạt hình](../../easy/0500-keyboard-row/animation.html) | Dễ | Map each letter to its keyboard row |
-| 506 | [Relative Ranks](#p0506) | Dễ | Sort indices by score, write each place back |
+| 506 | [Relative Ranks](#p0506) · [▶ Hoạt hình](../../easy/0506-relative-ranks/animation.html) | Dễ | Sort indices by score, write each place back |
 | 532 | [K-diff Pairs in an Array](#p0532) | Trung bình | Frequency map; look up x + k for each distinct value |
 | 554 | [Brick Wall](#p0554) | Trung bình | Hash map counting brick-edge positions |
 | 565 | [Array Nesting](#p0565) | Trung bình | Cycle decomposition of a permutation |
@@ -411,7 +411,7 @@ flowchart TD
 | 3404 | [Count Special Subsequences](#p3404) | Trung bình | Count reduced ratios of the left pair, look them up from the right pair |
 | 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](#p3423) | Dễ | Single pass with wrap-around index |
 | 3438 | [Find Valid Pair of Adjacent Digits in String](#p3438) | Dễ | Frequency count, then scan adjacent pairs |
-| 3447 | [Assign Elements to Groups with Constraints](#p3447) | Trung bình | Sieve over multiples |
+| 3447 | [Assign Elements to Groups with Constraints](#p3447) · [▶ Hoạt hình](../../medium/3447-assign-elements-to-groups-with-constraints/animation.html) | Trung bình | Sieve over multiples |
 | 3452 | [Sum of Good Numbers](#p3452) | Dễ | Direct scan |
 | 3467 | [Transform Array by Parity](#p3467) | Dễ | Count the evens |
 | 3471 | [Find the Largest Almost Missing Integer](#p3471) | Dễ | Case analysis on k with counting |
@@ -4428,7 +4428,7 @@ flowchart TD
 
 ## <a id="p0506"></a>506. Relative Ranks
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/relative-ranks/) · [Lời giải 4 ngôn ngữ](../../easy/0506-relative-ranks/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/relative-ranks/) · [Lời giải 4 ngôn ngữ](../../easy/0506-relative-ranks/) · **[▶ Xem hoạt hình](../../easy/0506-relative-ranks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -39911,7 +39911,7 @@ Lưu ý điều kiện "khác nhau" không thừa: với `"22"` chữ số 2 xu�
 
 ## <a id="p3447"></a>3447. Assign Elements to Groups with Constraints
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-elements-to-groups-with-constraints/) · [Lời giải 4 ngôn ngữ](../../medium/3447-assign-elements-to-groups-with-constraints/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-elements-to-groups-with-constraints/) · [Lời giải 4 ngôn ngữ](../../medium/3447-assign-elements-to-groups-with-constraints/) · **[▶ Xem hoạt hình](../../medium/3447-assign-elements-to-groups-with-constraints/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -129,8 +129,8 @@ flowchart TD
 | 2906 | [Construct Product Matrix](#p2906) | Trung bình | Prefix and suffix products over the flattened grid |
 | 3402 | [Minimum Operations to Make Columns Strictly Increasing](#p3402) | Dễ | Greedy: raise each cell to just above the one above it |
 | 3417 | [Zigzag Grid Traversal With Skip](#p3417) | Dễ | Simulate the snake order with one global take/skip flag |
-| 3433 | [Count Mentions Per User](#p3433) | Trung bình | Sort events, then simulate with online-again times |
-| 3446 | [Sort Matrix by Diagonals](#p3446) | Trung bình | Sort each diagonal |
+| 3433 | [Count Mentions Per User](#p3433) · [▶ Hoạt hình](../../medium/3433-count-mentions-per-user/animation.html) | Trung bình | Sort events, then simulate with online-again times |
+| 3446 | [Sort Matrix by Diagonals](#p3446) · [▶ Hoạt hình](../../medium/3446-sort-matrix-by-diagonals/animation.html) | Trung bình | Sort each diagonal |
 | 3494 | [Find the Minimum Amount of Time to Brew Potions](#p3494) · [▶ Hoạt hình](../../medium/3494-find-the-minimum-amount-of-time-to-brew-potions/animation.html) | Trung bình | Greedy earliest start with prefix sums |
 | 3522 | [Calculate Score After Performing Instructions](#p3522) · [▶ Hoạt hình](../../medium/3522-calculate-score-after-performing-instructions/animation.html) | Trung bình | Simulation with a visited array |
 | 3537 | [Fill a Special Grid](#p3537) · [▶ Hoạt hình](../../medium/3537-fill-a-special-grid/animation.html) | Trung bình | Recursive quadrant filling (divide and conquer) |
@@ -9505,7 +9505,7 @@ flowchart TD
 
 ## <a id="p3433"></a>3433. Count Mentions Per User
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-mentions-per-user/) · [Lời giải 4 ngôn ngữ](../../medium/3433-count-mentions-per-user/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-mentions-per-user/) · [Lời giải 4 ngôn ngữ](../../medium/3433-count-mentions-per-user/) · **[▶ Xem hoạt hình](../../medium/3433-count-mentions-per-user/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9615,7 +9615,7 @@ flowchart LR
 
 ## <a id="p3446"></a>3446. Sort Matrix by Diagonals
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-matrix-by-diagonals/) · [Lời giải 4 ngôn ngữ](../../medium/3446-sort-matrix-by-diagonals/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-matrix-by-diagonals/) · [Lời giải 4 ngôn ngữ](../../medium/3446-sort-matrix-by-diagonals/) · **[▶ Xem hoạt hình](../../medium/3446-sort-matrix-by-diagonals/animation.html)**
 
 ### Bài toán hỏi gì
 

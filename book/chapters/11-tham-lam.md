@@ -210,7 +210,7 @@ flowchart TD
 | 3362 | [Zero Array Transformation III](#p3362) | Trung bình | Sweep with a max-heap of right ends, greedily keeping the farthest-reaching queries |
 | 3397 | [Maximum Number of Distinct Elements After Operations](#p3397) | Trung bình | Sort and greedily take the smallest free value |
 | 3424 | [Minimum Cost to Make Arrays Identical](#p3424) | Trung bình | Compare direct cost with sorted matching plus k |
-| 3440 | [Reschedule Meetings for Maximum Free Time II](#p3440) | Trung bình | Prefix and suffix maximum of gaps |
+| 3440 | [Reschedule Meetings for Maximum Free Time II](#p3440) · [▶ Hoạt hình](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/animation.html) | Trung bình | Prefix and suffix maximum of gaps |
 | 3457 | [Eat Pizzas!](#p3457) · [▶ Hoạt hình](../../medium/3457-eat-pizzas/animation.html) | Trung bình | Sort, then greedily take the heaviest for odd days |
 | 3462 | [Maximum Sum With at Most K Elements](#p3462) · [▶ Hoạt hình](../../medium/3462-maximum-sum-with-at-most-k-elements/animation.html) | Trung bình | Take each row's best, then the global top k |
 | 3478 | [Choose K Elements With Maximum Sum](#p3478) · [▶ Hoạt hình](../../medium/3478-choose-k-elements-with-maximum-sum/animation.html) | Trung bình | Sort by key and keep top k in a min-heap |
@@ -19038,7 +19038,7 @@ flowchart LR
 
 ## <a id="p3440"></a>3440. Reschedule Meetings for Maximum Free Time II
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/) · **[▶ Xem hoạt hình](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
