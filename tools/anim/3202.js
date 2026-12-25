@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3202, Find the Maximum Length of Valid Subsequence II. Equal neighbor sums force every second element to share a remainder, so a valid pick just alternates between two remainders. A small table keeps the longest pick for each ordered pair. Viewers play, pause, step or scrub, switch language, change speed and try random short arrays with a small k.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[1, 4, 2, 3, 1, 4, 5, 3], 3] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[1, 4, 2, 3, 1, 5, 4, 2], 3] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[1, 2, 3, 4, 5], 2] },
     ex1: { name: ["Các số cùng số dư", "All with the same remainder"], input: [[5, 1, 9, 13], 4] },
   },
