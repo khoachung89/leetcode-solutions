@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 990, Satisfiability of Equality Equations. Equal signs tie letters into groups. Do all of them first, whatever their order; then a \"not equal\" fails only when both of its letters ended up in one group. Viewers play, pause, step or scrub, switch language, change speed and try random short lists of equations.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["a!=c", "a==b", "d==e", "b==f", "b!=d", "f==c"]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [["a==b", "b!=a"]] },
+    ex1: { name: ["Có nghiệm", "It can be done"], input: [["a==b", "c==d", "a!=d"]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const k = r(2, 6); return [arr(r(1, 7), () => { const a = "abcdef"[r(0, k - 1)], b = "abcdef"[r(0, k - 1)]; return a + (r(0, 1) ? "==" : "!=") + b; })];
+  },
+  code: [
+    ["mỗi chữ là một nhóm riêng", "every letter is its own group"],
+    ["lượt 1, với mỗi x == y:     gộp nhóm của x và nhóm của y", "pass 1, for each x == y:     merge the groups of x and y"],
+    ["lượt 2, với mỗi x != y:     x và y cùng nhóm thì trả về sai", "pass 2, for each x != y:     if x and y share a group, return false"],
+    ["trả về đúng", "return true"],
+  ],
+
+  record([Q]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const E = Q.map((q) => ({ a: q[0], b: q[3], eq: q[1] === "=" })), L = [...new Set(E.flatMap((e) => [e.a, e.b]))].sort(), n = L.length, mk = () => { const p = {}; L.forEach((c) => { p[c] = c; }); const f = (c) => { while (p[c] !== c) c = p[c]; return c; }; return { f, u: (a, b) => { const x = f(a), z = f(b); if (x === z) return false; p[x < z ? z : x] = x < z ? x : z; return true; } }; }, U = mk(), snap = (V) => L.map((c) => V.f(c)), S = [], G0 = snap(U); E.forEach((e, i) => { if (!e.eq) return; const m = U.u(e.a, e.b); S.push({ i, m, g: snap(U) }); }); const G = snap(U); let answer = true, bi = -1; const C = []; E.forEach((e, i) => { if (e.eq || !answer) return; const bad = U.f(e.a) === U.f(e.b); C.push({ i, bad }); if (bad) { answer = false; bi = i; } }); const V = mk(); let io = true; E.forEach((e) => { if (e.eq) V.u(e.a, e.b); else if (V.f(e.a) === V.f(e.b)) io = false; }); const sm = Q.length <= 9 && n <= 10, t = (e) => `${e.a} ${e.eq ? "=" : "≠"} ${e.b}`, grp = (c) => L.filter((x, i) => G[i] === U.f(c)).join(", "), ngr = new Set(G).size;
+    push(0, ["Có gán số được cho mọi chữ không?", "Can every letter get a number?"], ["Mỗi phương trình nói hai chữ <b>bằng nhau</b> hoặc <b>khác nhau</b>. Có cách gán nào thoả tất cả cùng lúc không?", "Each equation says that two letters are <b>equal</b> or <b>different</b>. Can numbers be chosen so that all hold at once?"], { k: -1, g: G0 });
+    push(0, answer ? ["Được", "Yes"] : ["Không được", "No"], answer ? ["Mỗi nhóm chữ nhận một số riêng là xong.", "Give each group of letters its own number."] : [`${t(E[bi])} mâu thuẫn với các phép bằng.`, `${t(E[bi])} contradicts the equalities.`], { k: 99, g: G, bad: bi });
+    push(1, ["Xét lần lượt từng phương trình?", "Go through them in the given order?"], io !== answer ? ["<b>Sai</b>: lúc gặp dấu ≠ thì mọi thứ còn ổn, nhưng các dấu = đến <b>sau đó</b> mới nối hai chữ lại với nhau.", "<b>Wrong</b>: when the ≠ comes up all is still fine, but equalities coming <b>later</b> tie its two letters together."] : ["Lần này không sao. Nhưng nếu một dấu ≠ đến trước các dấu = nối hai chữ của nó, ta sẽ bỏ sót mâu thuẫn.", "No harm this time. But if a ≠ comes before the equalities that tie its letters, the contradiction is missed."], { k: -1, g: G0 });
+    push(2, ["Làm hết dấu = trước", "Do every = first"], ["Bằng nhau thì <b>nối tiếp được</b>, nên các chữ chia thành nhóm. Gộp xong mới biết ai buộc phải bằng ai.", "Equality <b>chains</b>, so the letters fall into groups. Only when all are merged is it clear who must equal whom."], { k: -1, g: G0, lines: [0] });
+    if (sm) { S.forEach((s) => push(2, [`${t(E[s.i])}: ${s.m ? "gộp hai nhóm" : "đã cùng nhóm"}`, `${t(E[s.i])}: ${s.m ? "merge two groups" : "already one group"}`], s.m ? ["Cùng màu nghĩa là buộc phải bằng nhau.", "The same colour means they must be equal."] : ["Không có gì mới.", "Nothing new."], { k: s.i, u: s.i, g: s.g, ph: 1, lines: [1] })); C.forEach((c) => push(2, [`${t(E[c.i])}: ${c.bad ? "mâu thuẫn" : "khác nhóm, ổn"}`, `${t(E[c.i])}: ${c.bad ? "a contradiction" : "different groups, fine"}`], c.bad ? [`Cả hai ở trong nhóm {${grp(E[c.i].a)}}, buộc phải bằng nhau.`, `Both are in the group {${grp(E[c.i].a)}} and must be equal.`] : ["Hai nhóm có thể nhận hai số khác nhau.", "Two groups can take two different numbers."], { k: c.i, u: c.i, g: G, ph: 2, bad: c.bad ? c.i : -1, lines: [2] })); } else push(2, ["Gộp nhóm rồi kiểm tra", "Merge, then check"], [`Còn ${num(ngr)} nhóm.`, `${numE(ngr)} group${es(ngr)} remain.`], { k: -1, g: G, lines: [1, 2] });
+    end([answer ? "<b>true</b>: không có mâu thuẫn." : "<b>false</b>: có mâu thuẫn.", answer ? "<b>true</b>: no contradiction." : "<b>false</b>: there is a contradiction."], ["Hai lượt, mỗi phương trình gần như O(1): <b>O(n)</b>.", "Two passes, almost O(1) per equation: <b>O(n)</b>."], ["Thông tin đến lộn xộn? <b>Gom hết phần cộng dồn được</b> trước, kiểm tra sau.", "Facts in a jumble? <b>First gather all that builds up</b>, check afterwards."], { k: 99, g: G, bad: bi });
+    return { answer, steps, E: sm ? E : [], L, G, n, sm, answer };
+  },
+
+  draw(st, g, { E, L, G, n, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(quá nhiều phương trình để vẽ)", "(too many equations to draw)"]); else { const K = ["g0", "g1", "g3", "g4", "g2"], fin = [...new Set(G)].filter((c) => G.filter((x) => x === c).length > 1), co = (i) => { const f = fin.indexOf(G[i]); return st.g.filter((x) => x === st.g[i]).length > 1 && f >= 0 ? K[f % 5] : "soft"; }; chips("eq", E.map((e) => e.a + (e.eq ? " = " : " ≠ ") + e.b), (v, i) => { const e = E[i]; if (st.bad === i) return "red!"; const cur = st.u === i ? "!" : ""; if (st.ph === 1) return e.eq ? (i <= st.k ? "g2" + cur : "") : "line-"; if (st.ph === 2) return e.eq ? "line-" : i <= st.k ? "g2" + cur : ""; return ""; }, { size: 15, h: 29, min: 62 }); y += 4; const R = n < 2 ? 0 : Math.min(66, 26 + n * 7), cx = W / 2, cy = y + R + 20, P = L.map((_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n + (n === 2 ? Math.PI / 2 : 0); return [cx + Math.cos(a) * R * 1.4, cy + Math.sin(a) * R]; }), at = (c) => P[L.indexOf(c)]; E.forEach((e, i) => { const a = at(e.a), b = at(e.b); if (e.a === e.b) return; const shE = e.eq && (st.ph === 2 || st.k === 99 || (st.ph === 1 && i <= st.k)), shN = !e.eq && (st.k === 99 ? st.bad === i : st.ph === 2 && st.u === i); if (shE) g.line("l" + i, a[0], a[1], b[0], b[1], { c: co(L.indexOf(e.a)), w: st.u === i ? 4.5 : 3 }); if (shN) g.line("l" + i, a[0], a[1], b[0], b[1], { c: st.bad === i ? "red" : "g2", w: 3, dash: true, bend: 16 }); }); L.forEach((c, i) => { const cu = st.u != null && (E[st.u].a === c || E[st.u].b === c); g.box("n" + c, P[i][0], P[i][1], 32, 32, { t: c, size: 16, bold: true, r: 16, c: co(i), fill: co(i) === "soft" ? "pane" : "tint", on: cu }); }); y = cy + R + 26; }
+    if (st.done) ans([String(answer), String(answer)]);
+    g.text("floor", 0, y, "");
+  },
+};
