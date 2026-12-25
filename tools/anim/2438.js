@@ -32,7 +32,7 @@ const PROBLEM = {
     push(2, ["Nhân luỹ thừa là cộng số mũ", "Multiplying powers adds exponents"], ["2^a × 2^b = 2^(a + b). Vậy lập <b>tổng dồn</b> của các số mũ.", "2^a × 2^b = 2^(a + b). So build <b>running sums</b> of the exponents."], { w: true, x: true, p: true, lines: [1] });
     T.forEach((t) => push(2, [`Truy vấn (${t.l}, ${t.z}): 2^${t.e}`, `Query (${t.l}, ${t.z}): 2^${t.e}`], [`Tổng số mũ: ${P[t.z + 1]} − ${P[t.l]} = ${t.e}. Kết quả <b>${num(t.a)}</b>.`, `Exponents: ${P[t.z + 1]} − ${P[t.l]} = ${t.e}. Result <b>${numE(t.a)}</b>.`], { w: true, x: true, p: true, sel: [t.l, t.z], q: t.i + 1, lines: [2, 3, 4] }));
     end([Q.length <= 4 ? `Kết quả: <b>${answer.map(num).join(" | ")}</b>.` : `Đã trả lời ${num(Q.length)} truy vấn.`, Q.length <= 4 ? `Results: <b>${answer.map(numE).join(" | ")}</b>.` : `${numE(Q.length)} queries answered.`], ["Chuẩn bị theo số bit, mỗi truy vấn O(1): <b>O(log n + q)</b>.", "Prepare per bit, then O(1) each: <b>O(log n + q)</b>."], ["Tích của các luỹ thừa cùng cơ số? Đổi thành <b>tổng số mũ</b>.", "A product of powers of one base? Turn it into a <b>sum of exponents</b>."], { w: true, x: true, p: true, q: T.length, lines: [] });
-    return { answer, steps, n, E, W0: W1, P, m, sm, qa: T.map((t) => num(t.a)), nq: Q.length };
+    return { answer, steps, n, E, W0: W1, P, m, sm, qa: T.map((t) => [num(t.a), numE(t.a)]), nq: Q.length };
   },
 
   draw(st, g, { n, E, W0, P, m, sm, qa, nq }) {
