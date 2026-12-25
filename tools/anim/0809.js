@@ -1,0 +1,52 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 809, Expressive Words. Compare run by run, not letter by letter. The letters of the runs must agree, and each run is either the same length or has been stretched to three or more. Viewers play, pause, step or scrub, switch language, change speed and try random a stretched word and up to five candidates.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["heeellooo", ["hello", "heello", "helo", "hallo", "heeeello"]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["heeellooo", ["hello", "hi", "helo"]] },
+    ex1: { name: ["Kéo được hết", "All of them stretch"], input: ["zzzzzyyyyy", ["zzyy", "zy", "zyy"]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const m = r(1, 4), q = []; let l = -1; for (let i = 0; i < m; i++) { let c = r(0, 2); if (c === l) c = (c + 1) % 3; l = c; q.push(["abc"[c], r(1, 5)]); } const s = q.map(([c, k]) => c.repeat(k)).join(""), w = arr(r(1, 5), () => q.map(([c, k]) => (r(0, 9) ? c : "abc"[r(0, 2)]).repeat(r(0, 7) ? r(1, k) : k + 1)).join("")); return [s, w];
+  },
+  code: [
+    ["tách s thành các cụm chữ giống nhau", "split s into runs of equal letters"],
+    ["với mỗi từ, tách thành cụm rồi so     với cụm tương ứng của s:", "for each word, split it into runs     and compare with the matching run of s:"],
+    ["    khác chữ, hoặc khác số cụm: loại", "    another letter, or another number of runs: out"],
+    ["    cùng độ dài: được", "    same length: fine"],
+    ["    s dài hơn và cụm của s ≥ 3: được", "    s is longer and its run is ≥ 3: fine"],
+    ["    còn lại: loại", "    otherwise: out"],
+    ["trả về số từ không bị loại", "return the number of words left"],
+  ],
+
+  record([s, Ws]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const rn = (w) => { const o = []; for (const c of w) { if (o.length && o.at(-1)[0] === c) o.at(-1)[1]++; else o.push([c, 1]); } return o; }, R = rn(s), V = Ws.map((w) => { const q = rn(w), m = Math.max(q.length, R.length), k = []; let bad = -1, why = 0; for (let i = 0; i < m; i++) { const a = R[i], b = q[i]; let t = 0; if (!a || !b || a[0] !== b[0]) t = 1; else if (a[1] === b[1]) t = 0; else if (a[1] < b[1]) t = 2; else if (a[1] < 3) t = 3; else t = -1; k.push(t); if (t > 0 && bad < 0) { bad = i; why = t; } } return { q, k, bad, why, ok: bad < 0, st: k.filter((t) => t < 0).length }; }), answer = V.filter((v) => v.ok).length, mc = Math.max(R.length, ...V.map((v) => v.q.length)), sm = Ws.length <= 6 && mc <= 7 && Math.max(...R.concat(...V.map((v) => v.q)).map((x) => x[1])) <= 6, sub = Ws.filter((w) => { let j = 0; for (const c of s) if (c === w[j]) j++; return j === w.length; }).length, sh = (w) => (w.length > 14 ? w.slice(0, 13) + "…" : w), rp = (x) => x[0].repeat(x[1]), id = Ws.length;
+    push(0, ["Từ nào kéo giãn được thành s?", "Which words stretch into s?"], [`<b>${sh(s)}</b> là cách viết kéo dài. Được lặp thêm chữ trong một cụm giống nhau, nhưng cụm sau khi kéo phải dài <b>ít nhất 3</b>. Bao nhiêu từ kéo thành s được?`, `<b>${sh(s)}</b> is a stretched spelling. You may repeat a letter inside a run, but a stretched run must have <b>at least 3</b>. How many words can become s?`], { k: 0 });
+    push(0, [`Có ${num(answer)} từ`, `${numE(answer)} word${es(answer)}`], answer ? [`${Ws.filter((_, i) => V[i].ok).slice(0, 6).map(sh).join(", ")}.`, `${Ws.filter((_, i) => V[i].ok).slice(0, 6).map(sh).join(", ")}.`] : ["Từ nào cũng có một cụm không hợp.", "Every word has a run that does not fit."], { k: id });
+    push(1, ["Chỉ cần các chữ xuất hiện theo thứ tự?", "Is it enough that the letters appear in order?"], sub !== answer ? [`Theo cách đó thì ${num(sub)} từ được, sai. Nó bỏ qua luật <b>ít nhất 3</b>. Còn sinh mọi cách kéo của từng từ thì quá nhiều.`, `That way ${numE(sub)} word${es(sub)} would pass, wrong. It ignores the rule <b>at least 3</b>. And generating every stretch of every word is far too many.`] : ["Ở đây trùng số lượng, nhưng cách đó bỏ qua luật <b>ít nhất 3</b>. Còn sinh mọi cách kéo của từng từ thì quá nhiều.", "The count agrees here, but it ignores the rule <b>at least 3</b>. And generating every stretch of every word is far too many."], { k: 0 });
+    push(2, ["So từng cụm, không so từng chữ", "Compare runs, not letters"], ["Kéo giãn không đổi chữ và không đổi thứ tự các cụm. Vậy với từng cụm: hoặc <b>dài bằng nhau</b>, hoặc cụm của s <b>dài hơn và có từ 3 chữ</b>.", "Stretching changes neither the letters nor the order of the runs. So each run is either <b>equally long</b>, or the run of s is <b>longer and has 3 or more</b>."], { k: 0, lines: [0] });
+    if (sm) V.forEach((v, i) => { const b = v.bad, a = R[b], q = v.q[b]; push(2, v.ok ? [`${Ws[i]}: được`, `${Ws[i]}: yes`] : [`${Ws[i]}: không được`, `${Ws[i]}: no`], v.ok ? [v.st ? `Mọi cụm đều hợp, ${v.st} cụm được kéo dài.` : "Mọi cụm đều dài bằng nhau.", v.st ? `Every run fits, ${v.st} of them stretched.` : "All runs are equally long."] : v.why === 1 ? [a && q ? `Cụm thứ ${b + 1} là ${rp(q)} nhưng s có ${rp(a)}: khác chữ.` : "Khác số cụm.", a && q ? `Run ${b + 1} is ${rp(q)} but s has ${rp(a)}: another letter.` : "The numbers of runs differ."] : v.why === 2 ? [`${rp(q)} dài hơn ${rp(a)}: cụm không thể co lại.`, `${rp(q)} is longer than ${rp(a)}: a run cannot shrink.`] : [`Kéo ${rp(q)} thành ${rp(a)} thì chỉ dài ${a[1]}, chưa tới 3.`, `Stretching ${rp(q)} to ${rp(a)} gives only ${a[1]}, not 3.`], { k: i + 1, cur: i, lines: v.ok ? [1, 3, ...(v.st ? [4] : [])] : v.why === 1 ? [1, 2] : [1, 5] }); }); else push(2, ["Xét lần lượt từng từ", "Check the words one by one"], [`${num(Ws.length)} từ, s có ${num(R.length)} cụm.`, `${numE(Ws.length)} words, s has ${numE(R.length)} runs.`], { k: 0, lines: [1, 2, 3, 4, 5] });
+    end([`<b>${num(answer)}</b> từ.`, `<b>${numE(answer)}</b> word${es(answer)}.`], ["Đi song song trên s và từng từ: <b>O(số từ × độ dài)</b>.", "Walk s and each word in parallel: <b>O(words × length)</b>."], ["Khi phép biến đổi tác động lên <b>từng cụm</b>, hãy nén chuỗi thành (chữ, độ dài) trước khi so.", "When a change acts on <b>whole runs</b>, squeeze the string into (letter, length) before comparing."], { k: id });
+    return { answer, steps, R: sm ? R.map(rp) : [], V: sm ? V.map((v) => ({ q: v.q.map(rp), k: v.k, ok: v.ok })) : [], mc, sm, answer };
+  },
+
+  draw(st, g, { R, V, mc, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(quá nhiều chữ để vẽ)", "(too many letters to draw)"]); else { const sr = 34, u = Math.min(66, (W - sr - 30) / mc), x0 = (W - sr - mc * u) / 2 + 10, X = (j) => x0 + (j + 0.5) * u, y1 = y + 20, fs = (t) => Math.max(11, Math.min(17, ((u - 10) / Math.max(2, t.length)) * 1.75)), pad = (q) => [...q, ...Array(mc - q.length).fill("")]; g.text("sl", x0 - 8, y1, "s", { size: 15, bold: true, a: "end" }); pad(R).forEach((t, j) => g.box("s" + j, X(j), y1, u - 5, 32, { t, size: fs(t), bold: true, r: 7, c: t ? "g3" : "line", fill: t ? "tint" : "none", dash: !t })); g.line("ln", x0, y1 + 24, x0 + mc * u, y1 + 24, { c: "line", w: 1.4 }); V.forEach((v, i) => { const cy = y1 + 48 + i * 36, on = i < st.k; pad(v.q).forEach((t, j) => { const k = v.k[j], c = !on || k === undefined ? (t ? "soft" : "line") : k > 0 ? "red" : k < 0 ? "g1" : "g2"; g.box("w" + i + "_" + j, X(j), cy, u - 5, 29, { t, size: fs(t), bold: true, r: 7, c, fill: on && t ? "tint" : "pane", on: st.cur === i, dash: !t }); }); if (on) g.text("v" + i, x0 + mc * u + 12, cy, v.ok ? "✓" : "✗", { size: 18, bold: true, c: v.ok ? "g2" : "red" }); }); y = y1 + 48 + (V.length - 1) * 36 + 24; chips("lg", [g.t(["bằng nhau", "equal"]), g.t(["kéo giãn", "stretched"]), g.t(["không hợp", "no fit"])], (v, i) => ["g2", "g1", "red"][i], { size: 12, h: 23 }); }
+    if (st.done) ans([`${answer} từ`, `${answer} word${answer === 1 ? "" : "s"}`]);
+    g.text("floor", 0, y, "");
+  },
+};
