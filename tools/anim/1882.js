@@ -1,0 +1,52 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1882, Process Tasks Using Servers. Two heaps answer the only two questions that come up, which free server is lightest and which busy one finishes first. When none is free, time jumps straight to the next finish. Viewers play, pause, step or scrub, switch language, change speed and try random servers and tasks.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 2, 3], [3, 6, 4, 5, 3, 2, 1, 2]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[3, 3, 2], [1, 2, 3, 2, 1, 2]] },
+    ex1: { name: ["Chỉ có một máy", "A single server"], input: [[7], [3, 1, 2]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    return [arr(r(1, 4), () => r(1, 5)), arr(r(1, 7), () => r(1, 4))];
+  },
+  code: [
+    ["rảnh = các máy, xếp theo (trọng số, số thứ tự),     bận = rỗng", "free = servers by (weight, index),     busy = empty"],
+    ["với việc j = 0, 1, …:     t = lớn hơn giữa t và j", "for task j = 0, 1, …:     t = max(t, j)"],
+    ["    không còn máy rảnh:     t nhảy tới lúc có máy xong sớm nhất", "    none is free:     t jumps to the earliest finish"],
+    ["    mọi máy xong trước hoặc đúng lúc t:     chuyển từ bận về rảnh", "    every server done by t:     move from busy back to free"],
+    ["    giao việc j cho máy đầu tiên trong rảnh,     bận tới t + thời gian", "    give task j to the first in free,     busy until t + duration"],
+    ["trả về các máy đã nhận việc", "return the servers chosen"],
+  ],
+
+  record([S, K]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = S.length, m = K.length, run = (key) => { let fr = S.map((_, i) => i), bz = [], t = 0; const o = [], T = []; const cmp = key ? (a, b) => S[a] - S[b] || a - b : (a, b) => a - b; K.forEach((d, j) => { t = Math.max(t, j); const jump = !fr.length; if (jump) t = Math.max(t, Math.min(...bz.map((b) => b[0]))); const back = bz.filter((b) => b[0] <= t).map((b) => b[1]).sort((a, b) => a - b); bz = bz.filter((b) => b[0] > t); fr.push(...back); fr.sort(cmp); const F = fr.slice(), s = fr.shift(); bz.push([t + d, s]); o.push(s); T.push({ j, t, s, d, jump, back, F, end: t + d }); }); return { o, T }; }; const big = n * m > 200000, slow = big; let R; if (!slow) R = run(true); else { R = run(true); } const answer = R.o, sm = n <= 5 && m <= 9 && Math.max(...R.T.map((x) => x.end)) <= 30, B = sm ? run(false) : null, w = B ? B.o.findIndex((v, i) => v !== answer[i]) : -1;
+    push(0, ["Giao việc cho máy nhẹ nhất đang rảnh", "Give each task to the lightest free server"], ["Việc j đến ở giây j. Lấy máy rảnh có <b>trọng số nhỏ nhất</b>, bằng nhau thì số thứ tự nhỏ hơn. Không máy nào rảnh thì chờ.", "Task j arrives at second j. Take the free server of <b>least weight</b>, ties by index. If none is free, wait."], { k: 0 });
+    push(0, ["Máy nhận từng việc", "The server for each task"], [sm ? `Lần lượt: ${answer.join(", ")}.` : `Có ${num(m)} việc.`, sm ? `In order: ${answer.join(", ")}.` : `There are ${numE(m)} task${es(m)}.`], { k: m });
+    push(1, ["Lấy máy rảnh gặp đầu tiên?", "Take the first free server found?"], w >= 0 ? [`Việc ${w} sẽ vào máy ${B.o[w]}, nhưng máy ${answer[w]} <b>${S[answer[w]] < S[B.o[w]] ? "nhẹ hơn" : "mới đúng"}</b>. Còn quét mọi máy cho mọi việc thì quá chậm.`, `Task ${w} would go to server ${B.o[w]}, but server ${answer[w]} <b>${S[answer[w]] < S[B.o[w]] ? "is lighter" : "is right"}</b>. And scanning every server for every task is too slow.`] : ["Ở đây trùng nhau, nhưng luật là <b>nhẹ nhất</b>. Còn quét mọi máy cho mọi việc thì quá chậm.", "Same here, but the rule is <b>the lightest</b>. And scanning every server for every task is too slow."], w >= 0 ? { k: w + 1, bad: w, B: B.T.map((x) => [x.s, x.t, x.end]) } : { k: 0 });
+    push(2, ["Hai hàng đợi ưu tiên", "Two heaps"], ["“Rảnh” xếp theo trọng số, “bận” xếp theo giờ xong. Không cần chạy từng giây, chỉ <b>nhảy tới lúc có chuyện</b>.", "“Free” is ordered by weight, “busy” by finish time. No second-by-second run: just <b>jump to the next event</b>."], { k: 0, F: S.map((_, i) => i).sort((a, b) => S[a] - S[b] || a - b).slice(0, 5), lines: [0] });
+    if (sm) R.T.forEach((x) => push(2, x.jump ? [`Việc ${x.j} phải chờ tới giây ${x.t}`, `Task ${x.j} waits until second ${x.t}`] : [`Việc ${x.j}, giây ${x.t}`, `Task ${x.j}, second ${x.t}`], [`${x.back.length ? `Máy ${x.back.join(", ")} vừa xong. ` : ""}${x.F.length > 1 ? `Rảnh: ${x.F.map((i) => `${i} (nặng ${S[i]})`).join(", ")}. ` : ""}Chọn <b>máy ${x.s}</b>.`, `${x.back.length ? `Server${es(x.back.length)} ${x.back.join(", ")} just finished. ` : ""}${x.F.length > 1 ? `Free: ${x.F.map((i) => `${i} (weight ${S[i]})`).join(", ")}. ` : ""}Choose <b>server ${x.s}</b>.`], { k: x.j + 1, now: x.t, j: x.j, F: x.F.filter((i) => i !== x.s), lines: x.jump ? [1, 2, 3, 4] : [1, 3, 4] })); else push(2, ["Lần lượt từng việc", "Task by task"], ["Mỗi việc một lần lấy, một lần thêm.", "One pop and one push per task."], { k: m, lines: [1, 2, 3, 4] });
+    end([sm ? `Các máy: <b>${answer.join(", ")}</b>.` : "Đã giao hết việc.", sm ? `The servers: <b>${answer.join(", ")}</b>.` : "Every task is assigned."], ["n máy, m việc: <b>O((n + m) · log n)</b>.", "n servers, m tasks: <b>O((n + m) · log n)</b>."], ["Mô phỏng theo thời gian? <b>Nhảy theo sự kiện</b>, đừng đi từng giây.", "Simulating over time? <b>Jump from event to event</b>, not second by second."], { k: m, lines: [5] });
+    return { answer, steps, S: sm ? S : [], K: sm ? K : [], n, m, sm, X: sm ? R.T.map((x) => [x.s, x.t, x.end]) : [], hi: sm ? Math.max(...R.T.map((x) => x.end), ...B.T.map((x) => x.end)) : 1, sa: sm ? answer.join(", ") : "✓", answer };
+  },
+
+  draw(st, g, { S, K, n, m, sm, X, hi, sa }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const cells = (k, list, f = () => "", o = {}) => { const n = list.length, c = Math.min(o.max || 54, (o.w || W - 14) / Math.max(1, n)), X = (i) => (o.x || W / 2) + (i - (n - 1) / 2) * c, h = o.h || 38, at = y + h / 2 + 2, size = sizeOf(list, c - 7, o.size || 18); list.forEach((v, i) => { g.box(k + i, X(i), at, c - (c > 24 ? 5 : 3), h, { t: v, size, bold: true, r: Math.min(7, c / 4), ...look(f(v, i)) }); if (o.idx !== false) g.text(k + "i" + i, X(i), at + h / 2 + 11, i + (o.base || 0), { size: 12.5 }); }); y += h + (o.idx === false ? 10 : 28); return { X, c, y: at, h }; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(quá nhiều máy để vẽ)", "(too many servers to draw)"]); else { const C = ["g0", "g1", "g3", "g4", "g2"]; cells("k", K, (v, i) => (st.bad === i ? "red!" : st.j === i ? "g1!" : i < st.k ? "g2" : ""), { max: 34, h: 30, size: 15 }); y += 4; const x0 = 76, Q = (t) => x0 + (t / hi) * (W - x0 - 14), rh = 36, y0 = y + 4, L = st.B || X; S.forEach((w, i) => { const Yi = y0 + (i + 0.5) * rh; g.text("m" + i, 34, Yi - 7, [`máy ${i}`, `serv. ${i}`], { size: 13, bold: true, c: "ink" }); g.text("w" + i, 34, Yi + 8, [`nặng ${w}`, `wt ${w}`], { size: 12, c: "soft" }); g.line("h" + i, x0, y0 + (i + 1) * rh, W - 12, y0 + (i + 1) * rh, { c: "line", w: 1 }); }); L.slice(0, st.k).forEach(([s, a, b], j) => { const bad = st.bad === j; g.box("t" + j, (Q(a) + Q(b)) / 2, y0 + (s + 0.5) * rh, Q(b) - Q(a) - 2, rh - 10, { t: String(j), size: 14, bold: true, r: 5, c: bad ? "red" : st.j === j ? "g1" : "g0", fill: "tint", on: bad || st.j === j }); }); const yb = y0 + n * rh, stp = hi > 14 ? (hi > 24 ? 4 : 2) : 1; for (let t = 0; t <= hi; t += stp) g.text("x" + t, Q(t), yb + 11, String(t), { size: 12, c: st.now === t ? "g1" : "soft", bold: st.now === t }); if (st.now != null) g.line("now", Q(st.now), y0 - 4, Q(st.now), yb, { c: "g1", w: 2, dash: true, layer: 0 }); y = yb + 24; if (st.F) chips("f", [st.F.length ? [`rảnh: ${st.F.join(", ")}`, `free: ${st.F.join(", ")}`] : ["rảnh: không", "free: none"]], () => "g2", { size: 14, h: 27 }); }
+    if (st.done) ans(sa);
+    g.text("floor", 0, y, "");
+  },
+};
