@@ -1,6 +1,6 @@
 # 113. Path Sum II
 
-**Difficulty:** Medium · **Tags:** Backtracking, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/path-sum-ii/)
+**Difficulty:** Medium · **Tags:** Backtracking, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/path-sum-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
