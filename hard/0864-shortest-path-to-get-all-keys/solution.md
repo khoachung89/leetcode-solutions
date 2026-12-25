@@ -1,6 +1,6 @@
 # 864. Shortest Path to Get All Keys
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-to-get-all-keys/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-to-get-all-keys/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
