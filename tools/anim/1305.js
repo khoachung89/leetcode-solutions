@@ -1,0 +1,46 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1305, All Elements in Two Binary Search Trees. Read left, root, right and a search tree gives its values already sorted. Then the two lists are merged by always taking the smaller front value. Viewers play, pause, step or scrub, switch language, change speed and try random two small search trees.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[6, 3, 9, 1], [5, 2, 9, null, 4]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[2, 1, 4], [1, 0, 3]] },
+    ex1: { name: ["Một cây rỗng", "One empty tree"], input: [[], [5, 1, 7]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const mk = () => { const k = r(0, 5), S = new Set(); while (S.size < k) S.add(r(-4, 15)); const N = []; for (const v of S) { const z = { v, l: null, r: null }; if (N.length) { let c = N[0]; for (;;) { const s = v < c.v ? "l" : "r"; if (!c[s]) { c[s] = z; break; } c = c[s]; } } N.push(z); } if (!N.length) return []; const out = [], q = [N[0]]; while (q.length) { const z = q.shift(); if (!z) { out.push(null); continue; } out.push(z.v); q.push(z.l, z.r); } while (out[out.length - 1] === null) out.pop(); return out; }; return [mk(), mk()];
+  },
+  code: [
+    ["a = đọc cây 1 theo thứ tự trái, gốc, phải,     b = cây 2 cũng vậy          (tăng dần sẵn)", "a = read tree 1 left, root, right,     b = the same for tree 2          (already increasing)"],
+    ["lặp khi cả hai còn số:", "while both have values left:"],
+    ["    lấy số nhỏ hơn trong hai số đứng đầu,     cho vào kết quả", "    take the smaller of the two front values     into the result"],
+    ["một bên hết     →     chép nốt bên kia", "one side is empty     →     copy the rest of the other"],
+  ],
+
+  record([L1, L2]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const PS = (L) => { if (!L.length) return { io: [], pos: [], D: 0 }; const N = [{ v: L[0], p: -1, d: 0, l: -1, r: -1 }], q0 = [0]; for (let i = 1, h = 0; i < L.length; h++) for (const s of ["l", "r"]) if (i < L.length) { if (L[i] !== null) { N.push({ v: L[i], p: q0[h], d: N[q0[h]].d + 1, l: -1, r: -1 }); N[q0[h]][s] = N.length - 1; q0.push(N.length - 1); } i++; } const io = [], sk = []; let c = 0; while (sk.length || c >= 0) { while (c >= 0) { sk.push(c); c = N[c].l; } c = sk.pop(); io.push(c); c = N[c].r; } const rk = Array(N.length); io.forEach((i, k) => { rk[i] = k; }); return { io: io.map((i) => N[i].v), pos: io.map((i) => [N[i].d, N[i].p < 0 ? -1 : rk[N[i].p]]), D: Math.max(...N.map((t) => t.d)) + 1 }; };
+    const X = PS(L1), Y2 = PS(L2), a = X.io, b = Y2.io, answer = [], T = [], S = (v) => String(v).replace("-", "−"); let i = 0, j = 0; while (i < a.length && j < b.length) { const t1 = a[i] <= b[j]; answer.push(t1 ? a[i] : b[j]); if (T.length < 20) T.push({ x: a[i], z: b[j], t1, i: i + (t1 ? 1 : 0), j: j + (t1 ? 0 : 1), pi: i, pj: j }); if (t1) i++; else j++; } const ri = i, rj = j; while (i < a.length) answer.push(a[i++]); while (j < b.length) answer.push(b[j++]); const m = a.length, n = b.length, sm = m <= 7 && n <= 7 && X.D <= 5 && Y2.D <= 5 && m + n <= 12 && a.concat(b).every((v) => Math.abs(v) < 1000), rest = answer.length - T.length, fro = []; { let p = 0, q = 0; answer.forEach(() => { if (q >= n || (p < m && a[p] <= b[q])) { fro.push(0); p++; } else { fro.push(1); q++; } }); }
+    push(0, ["Gộp hai cây thành một dãy tăng dần", "Merge two trees into one increasing list"], ["Cả hai đều là <b>cây tìm kiếm</b>: bên trái nhỏ hơn, bên phải lớn hơn. Số trùng nhau thì giữ cả hai.", "Both are <b>search trees</b>: smaller on the left, larger on the right. Equal values are both kept."], { k: 0 });
+    push(0, [`${num(m + n)} số`, `${numE(m + n)} value${es(m + n)}`], [sm && answer.length ? `${answer.map(S).join(", ")}.` : answer.length ? "Đã tăng dần." : "Cả hai cây đều rỗng.", sm && answer.length ? `${answer.map(S).join(", ")}.` : answer.length ? "In increasing order." : "Both trees are empty."], { k: m + n, i: m, j: n, ls: 1 });
+    push(1, ["Gom hết các số rồi sắp xếp?", "Collect all values and sort them?"], ["Ra kết quả đúng, nhưng <b>bỏ phí</b> điều đề đã cho: hai cây vốn đã có thứ tự.", "It gives the right result but <b>wastes</b> what we were given: the trees are already ordered."], { k: 0 });
+    push(2, ["Đọc trái, gốc, phải là có dãy đã xếp", "Left, root, right gives a sorted list"], ["Chỉ cần <b>thả thẳng các nút xuống</b> theo thứ tự từ trái sang phải.", "Just <b>drop the nodes straight down</b>, in order from left to right."], { k: 0, i: 0, j: 0, ls: 1, lines: [0] });
+    if (sm) { T.forEach((t, z) => push(2, [`So ${S(t.x)} và ${S(t.z)}: lấy ${S(t.t1 ? t.x : t.z)}`, `${S(t.x)} or ${S(t.z)}: take ${S(t.t1 ? t.x : t.z)}`], t.x === t.z ? ["Bằng nhau thì lấy bên nào trước cũng được.", "Equal, so either side may go first."] : ["Hai số đứng đầu là nhỏ nhất của mỗi bên, nên số nhỏ hơn là <b>nhỏ nhất còn lại</b>.", "The fronts are the smallest of each side, so the smaller is <b>the smallest left</b>."], { k: z + 1, i: t.i, j: t.j, ls: 1, cp: [t.pi, t.pj], lines: [1, 2] })); if (rest) push(2, [`Chép nốt ${rest} số còn lại`, `Copy the remaining ${rest}`], ["Bên kia đã hết, phần còn lại vốn đã tăng dần.", "The other side is empty, and the rest is already in order."], { k: m + n, i: m, j: n, ls: 1, lines: [3] }); } else push(2, ["Trộn hai dãy", "Merge the two lists"], ["Mỗi lần lấy số nhỏ hơn ở đầu.", "Always take the smaller front value."], { k: 0, lines: [1, 2, 3] });
+    end([sm && answer.length ? `<b>${answer.map(S).join(", ")}</b>.` : `${num(answer.length)} số.`, sm && answer.length ? `<b>${answer.map(S).join(", ")}</b>.` : `${numE(answer.length)} values.`], ["Mỗi nút đọc một lần, trộn một lần: <b>O(m + n)</b>.", "Each node read once, merged once: <b>O(m + n)</b>."], ["Cây tìm kiếm + duyệt trung thứ tự = <b>dãy đã sắp xếp miễn phí</b>.", "Search tree + inorder = <b>a sorted list for free</b>."], { k: m + n, i: m, j: n, ls: 1, lines: [] });
+    return { answer, steps, a: sm ? a : [], b: sm ? b : [], pa: sm ? X.pos : [], pb: sm ? Y2.pos : [], D: Math.max(X.D, Y2.D, 1), fro, sm, answer };
+  },
+
+  draw(st, g, { a, b, pa, pb, D, fro, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(cây quá lớn để vẽ)", "(trees too large to draw)"]); else { const m = a.length, n = b.length, S = (v) => String(v).replace("-", "−"), cw = Math.min(40, (W - 28) / Math.max(m + n + 0.6, 4)), r = Math.min(15, cw / 2 - 0.5), xs = W / 2 - ((m + n + 0.6) * cw) / 2, XA = (i) => xs + (i + 0.5) * cw, XB = (j) => xs + (m + 0.6 + j + 0.5) * cw, y0 = y + r + 3, Yd = (d) => y0 + d * 40, sz = (v) => (S(v).length > 2 ? 11.5 : 15), yl = Yd(D - 1) + r + 26; [[a, pa, XA, "a", "g0", st.i], [b, pb, XB, "b", "g1", st.j]].forEach(([L, P, X, k, c, us], s) => { P.forEach(([d, p], i) => { if (p >= 0) g.line("e" + k + i, X(p), Yd(d - 1), X(i), Yd(d), { c: "soft", w: 2 }); }); P.forEach(([d], i) => g.box("t" + k + i, X(i), Yd(d), 2 * r, 2 * r, { t: S(L[i]), size: sz(L[i]), bold: true, r, c, fill: "tint" })); if (st.ls) L.forEach((v, i) => { const u = i < us, cur = st.cp && st.cp[s] === i; g.box("l" + k + i, X(i), yl, cw - 4, 28, { t: S(v), size: sz(v), bold: true, r: 6, c: u && !cur ? "line" : c, fill: u && !cur ? "pane" : "tint", on: !!cur }); }); }); y = yl + 24; if (st.ls) { g.text("lr", W / 2, y + 8, ["kết quả", "result"], { size: 13, c: "soft" }); y += 18; const N = m + n, u = Math.min(40, (W - 12) / Math.max(N, 1)); for (let i = 0; i < N; i++) { const sh = i < st.k; g.box("r" + i, W / 2 + (i - (N - 1) / 2) * u, y + 15, u - 4, 29, { t: sh ? S(answer[i]) : "", size: u < 30 ? Math.min(13, sz(answer[i])) : sz(answer[i]), bold: true, r: 6, c: sh ? (fro[i] ? "g1" : "g0") : "line", fill: sh ? "tint" : "pane", dash: !sh, on: st.cp && i === st.k - 1 }); } y += 38; } }
+    if (st.done) ans(["xong", "done"]);
+    g.text("floor", 0, y, "");
+  },
+};
