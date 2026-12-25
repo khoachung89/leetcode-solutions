@@ -7,7 +7,7 @@ Cuốn sách này đi kèm kho lời giải LeetCode. Mỗi bài trong kho có l
 - Sách chia theo **chủ đề** (mảng và bảng băm, hai con trỏ, quy hoạch động, ...), không theo số thứ tự bài. Mỗi chương mở đầu bằng phần kiến thức nền và các "mẫu tư duy" của chủ đề đó.
 - Mỗi bài gồm: bài toán hỏi gì (viết lại bằng lời của chúng tôi), cách nghĩ từ lời giải ngây thơ tới lời giải tốt, kiến thức cần có trước, sơ đồ minh họa ý tưởng, các bước, độ phức tạp, điều rút ra sau bài, và gợi ý bài nâng cao.
 - Cuối mỗi bài có danh sách **bài liên quan cùng tag**, để bạn luyện tiếp cùng một kỹ thuật.
-- Đề bài gốc thuộc bản quyền của LeetCode, nên sách chỉ tóm tắt yêu cầu và luôn có đường dẫn tới đề gốc.
+- Đề bài gốc thuộc bản quyền của LeetCode, nên sách chỉ tóm tắt yêu cầu và luôn có đường dẫn tới đề gốc. Sách tự viết, không liên kết với LeetCode. © 2026 Chung Nguyen, giữ mọi quyền.
 
 ## Gợi ý lộ trình
 
