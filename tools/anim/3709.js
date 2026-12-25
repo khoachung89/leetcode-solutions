@@ -1,0 +1,45 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3709, Design Exam Scores Tracker. Exams arrive in time order, so the list of times sorts itself and running totals can simply be appended. A query finds its two ends by binary search and subtracts two totals. Viewers play, pause, step or scrub, switch language, change speed and try random calls.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["ExamTracker", "record", "record", "totalScore", "record", "record", "totalScore", "totalScore", "totalScore"], [[], [2, 50], [5, 30], [1, 4], [6, 80], [9, 40], [3, 6], [7, 8], [1, 9]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [["ExamTracker", "record", "totalScore", "record", "totalScore", "totalScore", "totalScore", "totalScore"], [[], [1, 98], [1, 1], [5, 99], [1, 3], [1, 5], [3, 4], [2, 5]]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const o = ["ExamTracker", "record"], a = [[], [r(1, 4), r(1, 99)]]; let t = a[1][0], k = 1; for (let q = r(4, 8); q--;) { if (r(0, 1) && k < 7) { t += r(1, 5); k++; o.push("record"); a.push([t, r(1, 99)]); } else { const x = r(1, t); o.push("totalScore"); a.push([x, r(x, t)]); } } o.push("totalScore"); a.push([1, t]); return [o, a];
+  },
+  code: [
+    ["giờ = [ ],   cộng = [0]", "times = [ ],   prefix = [0]"],
+  ],
+
+  record([ops, args]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const T = [], S = [], P = [0], answer = [], log = []; const sn = (x) => ({ T: T.slice(0, 8), S: S.slice(0, 8), P: P.slice(0, 9), ...x }); ops.forEach((op, q) => { const [u, v] = args[q]; if (!q) { answer.push(null); return; } if (op === "record") { T.push(u); S.push(v); P.push(P.at(-1) + v); answer.push(null); if (q < 12) log.push(sn({ q, op, u, v })); } else { let lo = T.findIndex((t) => t >= u), hi = T.findIndex((t) => t > v); if (lo < 0) lo = T.length; if (hi < 0) hi = T.length; const o = Math.max(0, P[Math.max(lo, hi)] - P[lo]); answer.push(o); if (q < 12) { log.push(sn({ q, op, u, v, lo, hi, find: true })); log.push(sn({ q, op, u, v, lo, hi, out: o })); } } });
+    push(0, ["Ghi điểm theo thời gian", "Record scores over time"], ["<b>record</b> ghi một bài thi ở một thời điểm, <b>luôn muộn hơn</b> bài trước.", "<b>record</b> stores an exam at some time, <b>always later</b> than the one before."], { q: 0, T: [], S: [], P: [0] });
+    push(0, ["Hỏi tổng điểm trong một khoảng", "Ask for the total in a time range"], ["<b>totalScore(a, b)</b> cộng điểm các bài có thời điểm từ a đến b, tính cả hai đầu.", "<b>totalScore(a, b)</b> adds the scores of exams from time a to b, both included."], { q: 0, T: [], S: [], P: [0] });
+    push(1, ["Mỗi câu hỏi cộng lại từ đầu?", "Add everything up for each question?"], ["100.000 lệnh có thể thành <b>hàng tỉ</b> phép cộng.", "100,000 calls may turn into <b>billions</b> of additions."], { q: 0, T: [], S: [], P: [0] });
+    push(1, ["Dùng thời điểm làm chỉ số?", "Use the time as an index?"], ["Thời điểm tới <b>1 tỉ</b>, mảng như vậy quá lớn. Chỉ lưu các bài thật sự có.", "Times go up to <b>1 billion</b>; such an array is too large. Store only real exams."], { q: 0, T: [], S: [], P: [0] });
+    push(2, ["Hai danh sách chỉ thêm vào cuối", "Two lists that only grow at the end"], ["<b>giờ</b> tự được sắp tăng dần. <b>cộng</b> là tổng điểm từ đầu, bắt đầu bằng 0.", "<b>times</b> is sorted by itself. <b>prefix</b> holds running totals and starts with 0."], { q: 0, T: [], S: [], P: [0], lines: [0] });
+    log.slice(0, 18).forEach((l) => { const k = l.T.length; push(2, l.op === "record" ? [`Ghi ${num(l.v)} điểm lúc ${num(l.u)}`, `Record ${numE(l.v)} at time ${numE(l.u)}`] : l.find ? [`Hỏi khoảng [${num(l.u)}, ${num(l.v)}]`, `Ask for [${numE(l.u)}, ${numE(l.v)}]`] : [`Tổng điểm → ${num(l.out)}`, `totalScore → ${numE(l.out)}`], l.op === "record" ? [`Tổng mới: ${num(l.P[k] - l.v)} + ${num(l.v)} = <b>${num(l.P[k])}</b>.`, `New running total: ${numE(l.P[k] - l.v)} + ${numE(l.v)} = <b>${numE(l.P[k])}</b>.`] : l.find ? (l.lo < l.hi ? [`Tìm nhị phân: các bài từ vị trí <b>${l.lo}</b> đến <b>${l.hi - 1}</b> nằm trong khoảng.`, `Binary search: exams <b>${l.lo}</b> to <b>${l.hi - 1}</b> fall in the range.`] : ["Không có bài nào trong khoảng: <b>hai đầu trùng nhau</b>.", "No exam falls in it: <b>both ends coincide</b>."]) : [`cộng[${l.hi}] − cộng[${l.lo}] = ${num(l.P[l.hi])} − ${num(l.P[l.lo])} = <b>${num(l.out)}</b>.`, `prefix[${l.hi}] − prefix[${l.lo}] = ${numE(l.P[l.hi])} − ${numE(l.P[l.lo])} = <b>${numE(l.out)}</b>.`], { ...l, lines: l.op === "record" ? [1] : l.find ? [2, 3] : [4] }); });
+    end(["Mọi lệnh đã có câu trả lời.", "Every call is answered."], ["Ghi: <b>O(1)</b>. Hỏi: hai lần tìm nhị phân, <b>O(log m)</b>.", "Record: <b>O(1)</b>. Query: two binary searches, <b>O(log m)</b>."], ["Dữ liệu tới theo thứ tự? Cứ <b>thêm vào cuối</b>, mảng tự sắp và tổng cộng dồn vẫn đúng.", "Data arriving in order? Just <b>append</b>: the list stays sorted and running totals stay valid."], sn({ q: 99 }));
+    return { answer, steps, ops, args };
+  },
+
+  draw(st, g, { ops, args, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const k = st.T.length, n = Math.max(k, 3), sw = 50, c = Math.min(46, (W - sw - 4) / (n + 1)), x0 = (W - sw - c * (n + 1)) / 2 + sw, B = (i) => x0 + (i + 0.5) * c, X = (i) => (B(i) + B(i + 1)) / 2, fz = (v) => Math.max(11, Math.min(15, (c - 8) / String(v).length * 1.8)), inn = (i) => st.lo != null && i >= st.lo && i < st.hi, nw = (i) => st.op === "record" && i === k - 1;
+    [[st.T, ["giờ", "times"], "g3"], [st.S, ["điểm", "score"], "g1"]].forEach(([R, t, l], r) => { const yy = y + 18 + r * 34; g.text("hh" + r, x0 - 24, yy, t, { size: 13 }); for (let i = 0; i < n; i++) g.box(`v${r}_${i}`, X(i), yy, c - 5, 30, { t: i < k ? R[i] : "", size: i < k ? fz(R[i]) : 13, bold: true, r: 6, ...look(i >= k ? "~" : st.lo != null ? (inn(i) ? "g2!" : "-") : l + (nw(i) ? "!" : "")) }); }); y += 72;
+    { const yy = y + 16; g.text("hp", x0 - 24, yy, ["cộng", "prefix"], { size: 13 }); for (let i = 0; i <= n; i++) g.box("p" + i, B(i), yy, c - 5, 28, { t: i <= k ? st.P[i] : "", size: i <= k ? fz(st.P[i]) : 13, bold: true, r: 5, ...look(i > k ? "~" : st.lo != null && (i === st.lo || i === st.hi) ? "g0!" : st.op === "record" && i === k ? "g4!" : "g4") }); y += 34; }
+    note("cn", ["các lệnh", "the calls"], { size: 13 }); chips("c", ops.slice(1).map((o, i) => { const [u, v] = args[i + 1], dn = st.q > i + 1 || (st.out != null && st.q === i + 1); return o === "record" ? [`ghi (${u}, ${v})`, `record (${u}, ${v})`] : [`tổng [${u}, ${v}]${dn ? " → " + answer[i + 1] : ""}`, `total [${u}, ${v}]${dn ? " → " + answer[i + 1] : ""}`]; }), (v, i) => (i + 1 === st.q ? "g2!" : st.q > i + 1 ? (ops[i + 1] === "totalScore" ? "g2" : "") : "-"), { size: 13, h: 26 });
+    g.text("floor", 0, y, "");
+  },
+};
