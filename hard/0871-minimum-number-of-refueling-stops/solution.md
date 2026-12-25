@@ -1,6 +1,6 @@
 # 871. Minimum Number of Refueling Stops
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-refueling-stops/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-refueling-stops/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
