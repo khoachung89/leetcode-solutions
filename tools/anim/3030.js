@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3030, Find the Grid of Region Average. Instead of asking which regions hold a pixel, let every valid 3 by 3 window hand its average to its nine cells. Each cell then only divides its total by its count. Viewers play, pause, step or scrub, switch language, change speed and try random small grids of gray levels.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[[5, 6, 7, 10], [8, 9, 10, 10], [11, 12, 13, 10], [12, 12, 20, 11]], 3] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[1, 3, 5, 8], [2, 4, 6, 8], [3, 5, 7, 9], [4, 6, 15, 9]], 3] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[[10, 20, 30], [15, 25, 35], [20, 30, 40], [25, 35, 45]], 12] },
     ex1: { name: ["Không vùng nào hợp lệ", "No valid region"], input: [[[5, 6, 7], [8, 9, 10], [11, 12, 13]], 1] },
   },
