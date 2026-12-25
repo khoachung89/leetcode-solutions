@@ -1,0 +1,52 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2492, Minimum Score of a Path Between Two Cities. The score is the shortest road on the way, and roads may be repeated. So any road reachable from city 1 can be visited as a detour, and the answer is simply the shortest road in that connected part. Viewers play, pause, step or scrub, switch language, change speed and try random small road maps.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [7, [[1, 7, 9], [1, 2, 8], [2, 3, 5], [6, 7, 7], [4, 5, 1]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [4, [[1, 2, 9], [2, 3, 6], [2, 4, 5], [1, 4, 7]]] },
+    ex1: { name: ["Đường ngắn nhưng ở nơi khác", "A short road out of reach"], input: [5, [[1, 2, 8], [2, 5, 9], [3, 4, 1]]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const n = r(3, 7), s = new Set(), e = [], add = (a, b) => { const k = Math.min(a, b) + "-" + Math.max(a, b); if (a !== b && !s.has(k)) { s.add(k); e.push([a, b, r(1, 20)]); } }; const m = r(1, n); if (m === 1 || m === n) add(1, n); else { add(1, m); add(m, n); } for (let i = 1; i < n; i++) if (r(0, 9) < 5) add(i, i + 1); return [n, e];
+  },
+  code: [
+    ["tới được = {1},     hàng đợi = [1]", "reached = {1},     queue = [1]"],
+    ["còn hàng đợi:   lấy thành phố u ra", "while the queue is not empty:   take out city u"],
+    ["    với mỗi đường (u, v, d):", "    for each road (u, v, d):"],
+    ["        đáp án = min(đáp án,   d)          (đường nào ở đây cũng đi qua được)", "        answer = min(answer,   d)          (every road here can be visited)"],
+    ["        v chưa tới:   thêm v vào tới được và hàng đợi", "        v not reached:   add v to reached and to the queue"],
+    ["trả về đáp án", "return answer"],
+  ],
+
+  record([n, R]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const adj = Array.from({ length: n + 1 }, () => []); R.forEach(([a, b, d], j) => { adj[a].push([b, j]); adj[b].push([a, j]); }); const par = Array(n + 1).fill(-1), seen = [1], T = []; par[1] = 0; let answer = Infinity, ej = -1; const used = new Set(); for (let h = 0; h < seen.length; h++) { const u = seen[h], nw = [], b0 = answer; for (const [v, j] of adj[u]) { used.add(j); if (R[j][2] < answer) { answer = R[j][2]; ej = j; } if (par[v] < 0) { par[v] = u; seen.push(v); nw.push(v); } } if (n <= 8) T.push({ u, nw, S: [...seen], U: [...used], a: answer, up: answer < b0, e: ej }); }
+    const up = (x) => { const L = [x]; while (par[x] > 0) { x = par[x]; L.push(x); } return L.reverse(); }, sm = n <= 8 && R.length <= 12; let walk = []; if (sm) { const [a, b] = R[ej], pa = up(a), pb = up(b), [f, t] = pa.length <= pb.length ? [pa, b] : [pb, a]; const back = up(t), nn = up(n); let c = 0; while (c < back.length && c < nn.length && back[c] === nn[c]) c++; walk = [...f, t, ...back.slice(c - 1, -1).reverse(), ...nn.slice(c)]; }
+    const dir = R.find(([a, b]) => (a === 1 && b === n) || (a === n && b === 1)), out0 = R.map((q, j) => j).filter((j) => !used.has(j)), mo = out0.length ? Math.min(...out0.map((j) => R[j][2])) : Infinity;
+    push(0, ["Điểm là con đường ngắn nhất đã đi", "The score is the shortest road used"], [`Đi từ thành phố 1 tới ${num(n)}, <b>được đi lại</b> đường và thành phố cũ. Điểm nhỏ nhất là bao nhiêu?`, `Travel from city 1 to ${numE(n)}; roads and cities <b>may be repeated</b>. What is the smallest score?`], {});
+    push(0, [`Nhỏ nhất là ${num(answer)}`, `The smallest is ${numE(answer)}`], sm ? [`Ví dụ đi <b>${walk.join(" → ")}</b>.`, `For example <b>${walk.join(" → ")}</b>.`] : ["Không cần đi thẳng tới đích.", "There is no need to go straight there."], { e: ej, W0: walk });
+    push(1, ["Tìm đường ngắn như mọi khi?", "Use a shortest path as usual?"], dir && dir[2] > answer ? [`Đi thẳng 1 → ${n} thì điểm là <b>${num(dir[2])}</b>. Ở đây không cộng độ dài, nên Dijkstra không hợp.`, `Going straight 1 → ${n} scores <b>${numE(dir[2])}</b>. Lengths are not added here, so Dijkstra does not fit.`] : ["Điểm không phải tổng độ dài mà là <b>đường ngắn nhất từng đi qua</b>, nên Dijkstra không hợp.", "The score is not a sum but the <b>shortest road touched</b>, so Dijkstra does not fit."], dir ? { W0: [1, n], bad: true } : {});
+    push(2, ["Đi vòng thoải mái rồi quay lại", "Detours are free"], ["Tới được đường nào thì có thể <b>ghé qua nó rồi quay lại</b>. Vậy chỉ cần biết đường nào tới được từ 1.", "Any reachable road can be <b>visited and left again</b>. So just find the roads reachable from 1."], { S: [1], U: [], lines: [0] });
+    if (sm) T.forEach((t) => push(2, t.nw.length ? [`Từ ${t.u} tới được ${t.nw.join(", ")}`, `From ${t.u} reach ${t.nw.join(", ")}`] : [`Từ ${t.u}: không có nơi mới`, `From ${t.u}: nowhere new`], [`Đường ngắn nhất tới được: <b>${num(t.a)}</b>.`, `Shortest reachable road: <b>${numE(t.a)}</b>.`], { S: t.S, U: t.U, u: t.u, e: t.e, a: t.a, up: t.up, lines: [1, 2, 3, 4] })); else push(2, ["Lan dần ra từ thành phố 1", "Spread out from city 1"], ["Ghi lại đường ngắn nhất gặp được.", "Keep the shortest road met."], { lines: [1, 2, 3, 4] });
+    end([`Điểm nhỏ nhất: <b>${num(answer)}</b>.${mo < answer ? ` Đường dài ${num(mo)} không tới được.` : ""}`, `Smallest score: <b>${numE(answer)}</b>.${mo < answer ? ` The road of length ${numE(mo)} is out of reach.` : ""}`], ["Mỗi thành phố và con đường xét một lần: <b>O(n + m)</b>.", "Each city and road is seen once: <b>O(n + m)</b>."], ["Được đi lại tuỳ ý? Bài \"đường đi\" thành bài <b>liên thông</b>.", "Free to repeat? A \"path\" problem becomes a <b>connectivity</b> problem."], { S: seen.length <= 8 ? seen : [], U: sm ? [...used] : [], e: ej, a: answer, lines: [5] });
+    return { answer, steps, n, R: sm ? R : [], sm, out: num(answer), outE: numE(answer) };
+  },
+
+  draw(st, g, { n, R, sm, out, outE }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const graph = (k, P, E, f = () => "", e = () => "", o = {}) => { const r = o.r || 16, ww = o.w || Math.min(W - 16, 420), x0 = (o.x || W / 2) - ww / 2 + r, w = ww - 2 * r, y0 = y + r + 3, h = (o.h || 170) - 2 * r, X = (i) => x0 + P[i][0] * w, Y = (i) => y0 + P[i][1] * h; E.forEach(([a, b, t], j) => { const s = look(e(j)), dx = X(b) - X(a), dy = Y(b) - Y(a), d = Math.hypot(dx, dy) || 1, q = r + 2; g.line(k + "e" + j, X(a) + dx / d * q, Y(a) + dy / d * q, X(b) - dx / d * q, Y(b) - dy / d * q, { c: s.c === "line" ? "soft" : s.c, w: s.on ? 4 : 2, arrow: o.arrow, dim: s.dim, dash: s.dash }); if (t !== undefined) g.text(k + "w" + j, (X(a) + X(b)) / 2 - dy / d * 11, (Y(a) + Y(b)) / 2 + dx / d * 11, t, { size: 13.5, bold: true, c: s.c === "line" ? "soft" : s.c, dim: s.dim }); }); P.forEach((p, i) => g.box(k + i, X(i), Y(i), 2 * r, 2 * r, { t: p[2] ?? i, size: 15, bold: true, r, ...look(f(i)) })); y = y0 + h + r + 8; return { X, Y }; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(bản đồ quá lớn để vẽ)", "(map too large to draw)"]); else { const P = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / n; return n === 2 ? [i, 0.5, String(i + 1)] : [0.5 + 0.48 * Math.cos(a), 0.5 + 0.48 * Math.sin(a), String(i + 1)]; }), w = st.W0 || [], onW = (a, b) => w.some((v, i) => i && ((v === a && w[i - 1] === b) || (v === b && w[i - 1] === a))); graph("g", P, R.map(([a, b, d]) => [a - 1, b - 1, String(d)]), (i) => { const c = i + 1; if (w.length) return w.includes(c) ? (st.bad ? "red" : "g0") + (c === 1 || c === n ? "!" : "") : "-"; if (st.S) return c === st.u ? "g1!" : st.S.includes(c) ? "g0" : ""; return c === 1 || c === n ? "g0!" : ""; }, (j) => { const [a, b] = R[j]; if (w.length) return j === st.e ? "g2!" : onW(a, b) ? (st.bad ? "red!" : "g0") : "-"; if (st.S) return j === st.e ? "g2!" : st.U.includes(j) ? "g0" : ""; return ""; }, { h: 178, r: 16, w: Math.min(W - 10, 290) }); if (st.a != null && !st.done) chips("z", [[`ngắn nhất: ${st.a}`, `shortest: ${st.a}`]], () => "g2" + (st.up ? "!" : ""), { size: 13.5 }); }
+    if (st.done) ans([out, outE]);
+    g.text("floor", 0, y, "");
+  },
+};
