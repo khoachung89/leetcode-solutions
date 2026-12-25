@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2865, Beautiful Towers I. Fix the peak. Walking away from it, each tower may be no taller than its own limit and no taller than the one just before, so a running minimum gives the best heights. Try every peak. Viewers play, pause, step or scrub, switch language, change speed and try random short arrays of tower limits.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 6, 2, 5, 3, 7]] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 6, 5, 2, 8, 3]] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[5, 3, 4, 1, 1]] },
     ex1: { name: ["Đỉnh ở đầu dãy", "The peak comes first"], input: [[5, 4, 3, 2, 1]] },
   },
