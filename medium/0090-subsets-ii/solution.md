@@ -1,6 +1,6 @@
 # 90. Subsets II
 
-**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/subsets-ii/)
+**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/subsets-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
