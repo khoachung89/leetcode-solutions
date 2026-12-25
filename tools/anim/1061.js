@@ -1,0 +1,50 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1061, Lexicographically Smallest Equivalent String. Every pair of letters merges two groups. Once the groups are known, each letter of the base string just becomes the smallest letter of its group. Viewers play, pause, step or scrub, switch language, change speed and try random short strings from a few letters.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["dfhka", "bdfem", "hkmf"] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["parker", "morris", "parser"] },
+    ex1: { name: ["Một chuỗi dài", "One long chain"], input: ["abcd", "bcde", "edcz"] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const n = r(1, 6), f = (k) => arr(k, () => "abcdefgh"[r(0, 7)]).join(""); return [f(n), f(n), f(r(1, 7))];
+  },
+  code: [
+    ["mỗi chữ là một nhóm riêng", "every letter is its own group"],
+    ["với mỗi vị trí i:     gộp nhóm của s1[i] và nhóm của s2[i],", "for each position i:     merge the groups of s1[i] and s2[i],"],
+    ["    chữ nhỏ hơn làm trưởng nhóm", "    the smaller letter leads the group"],
+    ["thay mỗi chữ của chuỗi thứ ba     bằng trưởng nhóm của nó", "replace each letter of the third string     by the leader of its group"],
+  ],
+
+  record([s1, s2, bs]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const P = {}, us = [...new Set(s1 + s2 + bs)].sort(); us.forEach((c) => { P[c] = c; }); const fi = (c) => { while (P[c] !== c) c = P[c]; return c; }, grp = () => { const g0 = {}; us.forEach((c) => { (g0[fi(c)] ||= []).push(c); }); return Object.values(g0); }, G = [grp()], T = []; [...s1].forEach((a, i) => { const b = s2[i], x = fi(a), z = fi(b), was = x !== z, lo = x < z ? x : z; if (was) P[x < z ? z : x] = lo; G.push(grp()); T.push({ a, b, was, lo, g: grp().find((q) => q[0] === lo) }); }); const answer = [...bs].map(fi).join(""), dr = {}; us.forEach((c) => { dr[c] = c; }); [...s1].forEach((a, i) => { const b = s2[i]; if (b < dr[a]) dr[a] = b; if (a < dr[b]) dr[b] = a; }); const dt = [...bs].map((c) => dr[c]).join(""), n = s1.length, sm = n <= 8 && us.length <= 14 && bs.length <= 12, ng = G.at(-1).length;
+    push(0, ["Thay chữ bằng chữ tương đương nhỏ nhất", "Swap letters for the smallest equal one"], ["Hai chữ cùng cột được coi là <b>tương đương</b>, và tương đương thì <b>nối tiếp nhau được</b>. Đổi các chữ của chuỗi thứ ba để nó nhỏ nhất theo từ điển.", "Letters in the same column count as <b>equal</b>, and equality <b>can be chained</b>. Change the third string to come first in a dictionary."], { k: 0 });
+    push(0, sm ? [`${bs} thành ${answer}`, `${bs} becomes ${answer}`] : ["Kết quả dài bằng chuỗi thứ ba", "As long as the third string"], ["Mỗi chữ được đổi độc lập với các chữ khác.", "Each letter is changed independently of the others."], { k: 0, rs: [...answer] });
+    push(1, ["Chỉ đổi theo cặp ghép trực tiếp?", "Use only the direct pairs?"], sm && dt !== answer ? [`Được ${dt}, <b>chưa nhỏ nhất</b>. Chữ ${[...bs].find((c) => dr[c] !== fi(c))} còn đi tiếp được qua chữ khác tới ${fi([...bs].find((c) => dr[c] !== fi(c)))}.`, `That gives ${dt}, <b>not the smallest</b>. The letter ${[...bs].find((c) => dr[c] !== fi(c))} can go on through others to ${fi([...bs].find((c) => dr[c] !== fi(c)))}.`] : ["Lần này vẫn đúng, nhưng tương đương nối tiếp nhau: a ~ b, b ~ c thì a ~ c. Bỏ qua các chuỗi nối là sai.", "It happens to work here, but equality chains: a ~ b and b ~ c give a ~ c. Ignoring chains goes wrong."], { k: 0, rs: [...dt], bad: dt !== answer });
+    push(2, ["Các chữ chia thành nhóm", "The letters fall into groups"], ["Ban đầu mỗi chữ một nhóm. Mỗi cột <b>gộp hai nhóm</b>. Chữ nhỏ nhất làm <b>trưởng nhóm</b> (tô đậm).", "At first each letter is alone. Every column <b>merges two groups</b>. The smallest letter is the <b>leader</b> (solid)."], { k: 0, gr: G[0], lines: [0] });
+    if (sm) T.forEach((t, i) => push(2, t.was ? [`${t.a} ~ ${t.b}: gộp thành {${t.g.join(", ")}}`, `${t.a} ~ ${t.b}: merge into {${t.g.join(", ")}}`] : [`${t.a} ~ ${t.b}: không có gì mới`, `${t.a} ~ ${t.b}: nothing new`], t.was ? [`Trưởng nhóm là <b>${t.lo}</b>.`, `The leader is <b>${t.lo}</b>.`] : [t.a === t.b ? "Hai chữ giống nhau." : "Hai chữ đã ở chung một nhóm.", t.a === t.b ? "The two letters are the same." : "Both are already in one group."], { k: i + 1, u: i, gr: G[i + 1], hi: t.lo, lines: [1, 2] })); else push(2, ["Gộp theo từng cột", "Merge column by column"], [`Còn ${num(ng)} nhóm.`, `${numE(ng)} group${es(ng)} left.`], { k: 0, lines: [1, 2] });
+    push(2, ["Thay mỗi chữ bằng trưởng nhóm", "Replace each letter by its leader"], [sm && bs.length <= 7 ? [...bs].map((c) => `${c} → ${fi(c)}`).join(", ") + "." : "Tra một lần cho mỗi chữ.", sm && bs.length <= 7 ? [...bs].map((c) => `${c} → ${fi(c)}`).join(", ") + "." : "One look-up per letter."], { k: n, gr: G.at(-1), rs: [...answer], lines: [3] });
+    end([sm ? `<b>${answer}</b>` : `Đã đổi xong ${num(bs.length)} chữ.`, sm ? `<b>${answer}</b>` : `All ${numE(bs.length)} letters are replaced.`], ["Mỗi cặp và mỗi chữ tốn gần như O(1): <b>O(n + m)</b>.", "Almost O(1) per pair and per letter: <b>O(n + m)</b>."], ["Quan hệ <b>nối tiếp được</b> thì chia mọi thứ thành nhóm: dùng <b>gộp nhóm (union-find)</b>.", "A relation that <b>chains</b> splits things into groups: use <b>union-find</b>."], { k: n, gr: G.at(-1), rs: [...answer] });
+    return { answer, steps, a1: sm ? [...s1] : [], a2: sm ? [...s2] : [], b3: sm ? [...bs] : [], n, sm, fg: G.at(-1), us, answer };
+  },
+
+  draw(st, g, { a1, a2, b3, n, sm, fg, us, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const table = (k, rows, f = () => "", o = {}) => { const m = Math.max(1, ...rows.map((r) => r.length)), sw = o.side ? o.sw || 34 : 0, h = o.h || 34, c = Math.min(o.max || 46, ((o.w || W - 8) - sw) / m), x0 = (o.x || W / 2) - (m * c + sw) / 2 + sw, X = (j) => x0 + (j + .5) * c, y0 = y + (o.top ? 19 : 2) + h / 2, Y = (i) => y0 + i * h, size = sizeOf(rows.flat().map((v) => v ?? ""), c - 6, o.size || 17); (o.top || []).forEach((v, j) => g.text(k + "t" + j, X(j), y + 8, v, { size: Math.min(13, Math.max(11, c * .5)) })); (o.side || []).slice(0, rows.length).forEach((v, i) => g.text(k + "s" + i, x0 - 6, Y(i), v, { size: 13, a: "end" })); rows.forEach((r, i) => r.forEach((v, j) => { if (v !== null) g.box(k + i + "_" + j, X(j), Y(i), c - 3, h - 3, { t: v, size, bold: true, r: 5, ...look(f(v, i, j)) }); })); y = y0 + (rows.length - .5) * h + 6; return { X, Y, c, h }; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(chuỗi quá dài để vẽ)", "(strings too long to draw)"]); else { const C = ["g0", "g1", "g3", "g4", "g2"], own = {}; let q = 0; fg.forEach((f) => { const c = f.length > 1 ? C[q++ % 5] : "soft"; f.forEach((x) => { own[x] = c; }); }); const lk = (v, i, j) => (st.u === j ? own[v] + "!" : j < st.k || st.rs ? own[v] + (j < st.k ? "" : "-") : ""); table("tp", [a1, a2], (v, i, j) => (st.rs && !st.k ? "" : lk(v, i, j)), { side: [["chuỗi 1", "string 1"], ["chuỗi 2", "string 2"]], sw: 72, max: 40, h: 32, size: 17 }); y += 4; if (st.gr) { note("gl", ["các nhóm", "groups"], { size: 13, bold: true, c: "soft" }); const cw = 27, rows = [[]]; let x = 0; st.gr.forEach((f) => { const w = f.length * cw + 16; if (x && x + w > W - 8) { rows.push([]); x = 0; } rows.at(-1).push(f); x += w; }); for (const rw of rows) { let a = W / 2 - (rw.reduce((s, f) => s + f.length * cw + 16, 0) - 8) / 2; for (const f of rw) { const w = f.length * cw + 8; g.box("G" + f[0], a + w / 2, y + 19, w, 36, { r: 9, c: own[f[0]], fill: "pane", on: st.hi === f[0], layer: 0 }); f.forEach((c, i) => g.box("L" + c, a + 4 + (i + 0.5) * cw, y + 19, cw - 4, 27, { t: c, size: 15, bold: true, r: 6, c: own[c], fill: i || f.length < 2 ? "tint" : "solid" })); a += w + 8; } y += 43; } y += 2; } if (st.rs) table("rs", [b3, st.rs], (v, i, j) => (i === 0 ? own[v] : st.bad ? (v !== answer[j] ? "red" : "g2") : "g2"), { side: [["chuỗi 3", "string 3"], ["đổi thành", "becomes"]], sw: 72, max: 40, h: 32, size: 17 }); else table("rs", [b3], () => "", { side: [["chuỗi 3", "string 3"]], sw: 72, max: 40, h: 32, size: 17 }); }
+    if (st.done && answer.length <= 20) ans([answer, answer]);
+    g.text("floor", 0, y, "");
+  },
+};
