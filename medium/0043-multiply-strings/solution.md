@@ -1,6 +1,6 @@
 # 43. Multiply Strings
 
-**Difficulty:** Medium · **Tags:** Math, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/multiply-strings/)
+**Difficulty:** Medium · **Tags:** Math, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/multiply-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
