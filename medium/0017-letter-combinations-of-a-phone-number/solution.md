@@ -1,6 +1,6 @@
 # 17. Letter Combinations of a Phone Number
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/letter-combinations-of-a-phone-number/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
