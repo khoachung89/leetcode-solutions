@@ -1,0 +1,53 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3568, Minimum Moves to Clean the Classroom. A state is the cell plus the set of litter already picked. Search by steps, and for each state keep only the most energy seen, since arriving later with no more energy can never help. Viewers play, pause, step or scrub, switch language, change speed and try random classrooms.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["S.L.", ".X.R", "L..."], 4] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [["LS", "RL"], 4] },
+    ex1: { name: ["Không đủ năng lượng", "Not enough energy"], input: [["L.S", "RXL"], 3] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const m = r(2, 3), n = r(3, 4), g = arr(m, () => arr(n, () => (r(0, 5) ? "." : "X"))), P = []; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) P.push([i, j]); for (let i = P.length - 1; i > 0; i--) { const j = r(0, i), t = P[i]; P[i] = P[j]; P[j] = t; } g[P[0][0]][P[0][1]] = "S"; const q = r(1, 2); for (let i = 1; i <= q; i++) g[P[i][0]][P[i][1]] = "L"; if (r(0, 2)) g[P[3][0]][P[3][1]] = "R"; return [g.map((x) => x.join("")), r(2, 6)];
+  },
+  code: [
+    ["trạng thái = (ô, tập rác đã nhặt),   nhớ năng lượng nhiều nhất của mỗi trạng thái", "state = (cell, set of litter picked),   keep the most energy per state"],
+    ["đi theo từng lớp số bước từ ô S:", "go layer by layer, by number of steps, from S:"],
+    ["    bỏ qua nếu hết năng lượng", "    skip if the energy is 0"],
+    ["    sang ô kề không phải X:   năng lượng − 1,   gặp R thì đầy lại,   gặp L thì nhặt", "    step to a neighbor that is not X:   energy − 1,   full again at R,   pick up at L"],
+    ["    nhặt đủ hết:   return số bước", "    everything picked:   return the steps"],
+    ["    chỉ giữ nếu năng lượng nhiều hơn lần trước ở trạng thái đó", "    keep it only if it has more energy than that state had before"],
+    ["return −1", "return −1"],
+  ],
+
+  record([G, E]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const m = G.length, n = G[0].length, lt = []; let s0 = 0; for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { if (G[i][j] === "L") lt.push(i * n + j); if (G[i][j] === "S") s0 = i * n + j; } const K = lt.length, full = (1 << K) - 1, sz = 1 << K, sm = m * n <= 20 && K <= 2, B = new Map(), T = [], idl = new Map(lt.map((c, i) => [c, i])); let answer = K ? -1 : 0, way = null; const Q = [[s0, 0, E, null]]; B.set(s0 * sz, E); let fr = Q.slice(), st = 0; const sn = (nw) => { const o = Array.from({ length: Math.min(3, full) }, () => Array(m * n).fill(null)); B.forEach((e, key) => { const mk = key % sz; if (mk < 3 && o[mk]) o[mk][(key - mk) / sz] = e; }); return { b: o, nw: nw.map((q) => q[1] * m * n + q[0]) }; }; if (sm && K) T.push({ st: 0, ...sn(fr) }); while (K && fr.length && answer < 0) { st++; const nx = []; for (const q of fr) { const [c, mk, e] = q; if (!e || answer >= 0) continue; const a = Math.floor(c / n), b = c % n; for (const [x, z] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) { if (x < 0 || z < 0 || x >= m || z >= n || G[x][z] === "X") continue; const d = x * n + z, ne = G[x][z] === "R" ? E : e - 1; let nm = mk; if (idl.has(d)) nm |= 1 << idl.get(d); if (nm === full) { answer = st; way = [d]; for (let p = q; p; p = p[3]) way.unshift(p[0]); break; } const key = d * sz + nm, o = B.get(key); if (o === undefined || ne > o) { B.set(key, ne); nx.push([d, nm, ne, sm ? q : null]); } } if (answer >= 0) break; } fr = nx; if (sm && T.length < 16) T.push({ st, ...sn(answer >= 0 ? [] : fr), dn: answer >= 0 }); } if (!sm) way = null;
+    push(0, ["Nhặt hết rác với ít bước nhất", "Pick up all the litter in few steps"], [`Mỗi bước tốn 1 năng lượng, có tối đa <b>${E}</b>. Ô R nạp đầy lại, ô X không vào được.`, `Each step costs 1 energy, at most <b>${E}</b>. R refills it, and X cannot be entered.`], {});
+    push(0, answer < 0 ? ["Ở đây không nhặt hết được", "Here it cannot be done"] : [`Ít nhất ${num(answer)} bước`, `At least ${numE(answer)} step${es(answer)}`], answer < 0 ? ["Trả về <b>−1</b>.", "Return <b>−1</b>."] : ["Đường đi được vẽ bằng mũi tên.", "The arrows show the route."], way ? { way } : {});
+    push(1, ["Chỉ nhớ đã tới ô nào?", "Remember only the visited cells?"], ["Không đủ. Quay lại một ô cũ có khi <b>cần thiết</b>, sau khi nhặt rác hoặc nạp năng lượng.", "Not enough. Returning to a cell may be <b>necessary</b> after picking litter or refilling."], {});
+    push(1, ["Nhớ cả ô, rác và mọi mức năng lượng?", "Remember cell, litter and every energy?"], ["Tới <b>20 triệu</b> trạng thái. Có thể bỏ bớt rất nhiều.", "Up to <b>20 million</b> states. Most can be dropped."], {});
+    push(2, ["Mỗi trạng thái giữ năng lượng nhiều nhất", "Each state keeps its most energy"], ["Tới sau mà năng lượng <b>không nhiều hơn</b> thì vô ích, vì cái tới trước làm được mọi thứ nó làm.", "Arriving later with <b>no more energy</b> is useless: the earlier one can do all the same."], sm && K ? { ...T[0], lines: [0, 1] } : { lines: [0, 1] });
+    T.slice(1).forEach((t) => push(2, t.dn ? [`Bước ${t.st}: nhặt đủ`, `Step ${t.st}: all picked`] : t.nw.length ? [`Bước ${t.st}: ${t.nw.length} trạng thái mới`, `Step ${t.st}: ${t.nw.length} new state${es(t.nw.length)}`] : [`Bước ${t.st}: không còn gì mới`, `Step ${t.st}: nothing new`], t.dn ? ["Tìm theo lớp nên lần đầu đủ rác là <b>ít bước nhất</b>.", "Going layer by layer, the first time is <b>the fewest steps</b>."] : t.nw.length ? ["Số trong ô là <b>năng lượng còn lại</b>. Viền đậm: vừa tới.", "The number is <b>the energy left</b>. Thick edge: just reached."] : ["Mọi nhánh đã hết năng lượng hoặc bị trùng.", "Every branch is out of energy or repeated."], { ...t, lines: t.dn ? [3, 4] : t.nw.length ? [2, 3, 5] : [6] }));
+    end(answer < 0 ? ["Không thể: <b>−1</b>.", "Impossible: <b>−1</b>."] : [`Ít nhất <b>${num(answer)}</b> bước.`, `At least <b>${numE(answer)}</b> step${es(answer)}.`], ["Số trạng thái: số ô × 2 mũ số rác.", "States: cells × 2 to the number of litter items."], ["Tới muộn hơn mà không khá hơn thì <b>bỏ</b>. Cắt tỉa kiểu này rất mạnh.", "Later and no better? <b>Drop it</b>. This kind of pruning is powerful."], { ...(way ? { way } : {}), lines: [answer < 0 ? 6 : 4] });
+    return { answer, steps, G, E, m, n, lt };
+  },
+
+  draw(st, g, { G, E, m, n, lt, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (m * n > 20) note("b", ["(lưới quá lớn để vẽ)", "(grid too large to draw)"]); else { const nm = (c) => "AB"[lt.indexOf(c)] || "L", pan = (key, cx, y0, c, f) => { for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const d = i * n + j, ch = G[i][j], q = f(d), x = cx + (j - (n - 1) / 2) * c, yy = y0 + (i + .5) * c; g.box(`${key}g${d}`, x, yy, c - 4, c - 4, { r: 5, t: q.t != null ? q.t : ch === "X" ? "X" : ch === "L" ? nm(d) : ch === "." ? "" : ch, size: c > 40 ? 18 : 15, bold: true, ...look(q.k ?? (ch === "X" ? "soft" : ch === "L" ? "g1" : ch === "R" ? "g3" : ch === "S" ? "g0" : "")) }); if (q.t != null && "LRS".includes(ch)) g.text(`${key}t${d}`, x - c / 2 + (c > 40 ? 12 : 9), yy - c / 2 + (c > 40 ? 11 : 10), ch === "L" ? nm(d) : ch, { size: c > 40 ? 14 : 11.5, bold: true }); } };
+    if (st.b) { const np = st.b.length, c = Math.min(38, ((np > 1 ? W / 2 : W) - 14) / n), ph = m * c + 30, ti = [["chưa nhặt gì", "nothing picked"], ["đã nhặt A", "picked A"], ["đã nhặt B", "picked B"]]; st.b.forEach((L, k) => { const cx = np === 1 ? W / 2 : k ? W * (k === 1 ? .25 : .75) : W / 2, yy = y + (k ? ph : 0); g.text("pt" + k, cx, yy + 9, ti[k], { size: 13, bold: true, c: "ink" }); pan("p" + k, cx, yy + 19, c, (d) => (L[d] == null ? { k: G[Math.floor(d / n)][d % n] === "X" ? "soft" : "" } : { t: L[d], k: L[d] ? "g2" + (st.nw.includes(k * m * n + d) ? "!" : "") : "red" + (st.nw.includes(k * m * n + d) ? "!" : "") })); }); y += (np > 1 ? 2 : 1) * ph; note("n", ["xanh: còn năng lượng; đỏ: đã hết", "green: energy left; red: empty"], { size: 13 }); }
+    else { const c = Math.min(56, (W - 10) / n), y0 = y; pan("m", W / 2, y0, c, (d) => (st.way ? { t: G[Math.floor(d / n)][d % n] === "X" ? "X" : "" } : {})); const P = (d) => [W / 2 + (d % n - (n - 1) / 2) * c, y0 + (Math.floor(d / n) + .5) * c]; if (st.way) st.way.slice(1).forEach((d, i) => { const [a, b] = P(st.way[i]), [e, f] = P(d), back = st.way.some((q, h) => h < i && q === d && st.way[h + 1] === st.way[i]), o = back ? 7 : 0; g.line("w" + i, a + (b === f ? 0 : o), b + (b === f ? o : 0), e + (b === f ? 0 : o), f + (b === f ? o : 0), { c: "g2", w: 3, arrow: true, layer: 2 }); }); y = y0 + m * c + 8; note("n", ["A, B: rác; R: nạp; X: vật cản", "A, B: litter; R: refill; X: blocked"], { size: 13 }); note("e", [`năng lượng tối đa: ${E}`, `most energy: ${E}`], { size: 14, bold: true }); } }
+    if (st.done) ans(answer < 0 ? "−1" : [`${answer} bước`, `${answer} step${answer === 1 ? "" : "s"}`]);
+    g.text("floor", 0, y, "");
+  },
+};
