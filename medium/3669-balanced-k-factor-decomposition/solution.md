@@ -1,6 +1,6 @@
 # 3669. Balanced K-Factor Decomposition
 
-**Difficulty:** Medium · **Tags:** Math, Backtracking, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/balanced-k-factor-decomposition/)
+**Difficulty:** Medium · **Tags:** Math, Backtracking, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/balanced-k-factor-decomposition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

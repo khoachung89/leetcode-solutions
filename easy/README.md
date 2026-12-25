@@ -58,43 +58,43 @@
 | 257 | [Binary Tree Paths](0257-binary-tree-paths/solution.md) · [▶ animation](0257-binary-tree-paths/animation.html) | Easy | String, Backtracking, Tree, Depth-First Search, Binary Tree | DFS carrying the path text, record it at each leaf |
 | 258 | [Add Digits](0258-add-digits/solution.md) · [▶ animation](0258-add-digits/animation.html) | Easy | Math, Simulation, Number Theory | Digital root formula (mod 9) |
 | 263 | [Ugly Number](0263-ugly-number/solution.md) · [▶ animation](0263-ugly-number/animation.html) | Easy | Math | Divide out the factors 2, 3 and 5 |
-| 268 | [Missing Number](0268-missing-number/solution.md) | Easy | Array, Hash Table, Math, Binary Search, Bit Manipulation, Sorting | XOR of indices and values |
-| 278 | [First Bad Version](0278-first-bad-version/solution.md) | Easy | Binary Search, Interactive | Binary search for the first true of a monotone predicate |
+| 268 | [Missing Number](0268-missing-number/solution.md) · [▶ animation](0268-missing-number/animation.html) | Easy | Array, Hash Table, Math, Binary Search, Bit Manipulation, Sorting | XOR of indices and values |
+| 278 | [First Bad Version](0278-first-bad-version/solution.md) · [▶ animation](0278-first-bad-version/animation.html) | Easy | Binary Search, Interactive | Binary search for the first true of a monotone predicate |
 | 283 | [Move Zeroes](0283-move-zeroes/solution.md) · [▶ animation](0283-move-zeroes/animation.html) | Easy | Array, Two Pointers | Read/write pointers, swapping non-zeros forward |
-| 290 | [Word Pattern](0290-word-pattern/solution.md) | Easy | Hash Table, String | Two hash maps enforcing a one-to-one mapping |
-| 292 | [Nim Game](0292-nim-game/solution.md) | Easy | Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game | Game theory: losing positions are multiples of 4 |
-| 303 | [Range Sum Query - Immutable](0303-range-sum-query-immutable/solution.md) | Easy | Array, Design, Prefix Sum | Prefix sums; a range is a difference of two prefixes |
-| 326 | [Power of Three](0326-power-of-three/solution.md) | Easy | Math, Recursion | Divisor of the largest 32-bit power of three |
-| 338 | [Counting Bits](0338-counting-bits/solution.md) | Easy | Dynamic Programming, Bit Manipulation | DP on bits: bits(i) = bits(i >> 1) + (i & 1) |
-| 342 | [Power of Four](0342-power-of-four/solution.md) | Easy | Math, Bit Manipulation, Recursion | Single set bit at an even position (bit mask 0x55555555) |
-| 344 | [Reverse String](0344-reverse-string/solution.md) | Easy | Two Pointers, String | Two pointers swapping from both ends |
-| 345 | [Reverse Vowels of a String](0345-reverse-vowels-of-a-string/solution.md) | Easy | Two Pointers, String | Two pointers that skip non-vowels and swap vowels |
-| 349 | [Intersection of Two Arrays](0349-intersection-of-two-arrays/solution.md) | Easy | Array, Hash Table, Two Pointers, Binary Search, Sorting | Hash set of one array, remove on first match |
-| 350 | [Intersection of Two Arrays II](0350-intersection-of-two-arrays-ii/solution.md) | Easy | Array, Hash Table, Two Pointers, Binary Search, Sorting | Count the shorter array, consume counts while scanning the other |
-| 367 | [Valid Perfect Square](0367-valid-perfect-square/solution.md) | Easy | Math, Binary Search | Binary search on the root |
-| 374 | [Guess Number Higher or Lower](0374-guess-number-higher-or-lower/solution.md) | Easy | Binary Search, Interactive | Binary search on a three-way answer |
-| 383 | [Ransom Note](0383-ransom-note/solution.md) | Easy | Hash Table, String, Counting | Letter counting with a 26-slot array |
-| 387 | [First Unique Character in a String](0387-first-unique-character-in-a-string/solution.md) | Easy | Hash Table, String, Queue, Counting | Two passes with a letter count |
-| 389 | [Find the Difference](0389-find-the-difference/solution.md) | Easy | Hash Table, String, Bit Manipulation, Sorting | XOR of all character codes |
-| 392 | [Is Subsequence](0392-is-subsequence/solution.md) | Easy | Two Pointers, String, Dynamic Programming | Greedy two pointers |
-| 401 | [Binary Watch](0401-binary-watch/solution.md) | Easy | Backtracking, Bit Manipulation | Enumerate all times and count set bits |
-| 404 | [Sum of Left Leaves](0404-sum-of-left-leaves/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying an is-left-child flag |
-| 405 | [Convert a Number to Hexadecimal](0405-convert-a-number-to-hexadecimal/solution.md) | Easy | Math, String, Bit Manipulation | Read 4 bits at a time from the unsigned 32-bit value |
-| 409 | [Longest Palindrome](0409-longest-palindrome/solution.md) | Easy | Hash Table, String, Greedy | Count letters, use all pairs plus one center |
-| 412 | [Fizz Buzz](0412-fizz-buzz/solution.md) | Easy | Math, String, Simulation | Simulation by concatenating labels |
-| 414 | [Third Maximum Number](0414-third-maximum-number/solution.md) | Easy | Array, Sorting | One pass keeping the top three distinct values |
-| 415 | [Add Strings](0415-add-strings/solution.md) | Easy | Math, String, Simulation | Digit-by-digit addition with carry |
-| 434 | [Number of Segments in a String](0434-number-of-segments-in-a-string/solution.md) | Easy | String | Count positions where a segment starts |
-| 441 | [Arranging Coins](0441-arranging-coins/solution.md) | Easy | Math, Binary Search | Binary search on the number of full rows |
-| 448 | [Find All Numbers Disappeared in an Array](0448-find-all-numbers-disappeared-in-an-array/solution.md) | Easy | Array, Hash Table | In-place sign marking |
-| 455 | [Assign Cookies](0455-assign-cookies/solution.md) | Easy | Array, Two Pointers, Greedy, Sorting, Quicksort | Greedy two pointers after sorting |
-| 459 | [Repeated Substring Pattern](0459-repeated-substring-pattern/solution.md) | Easy | String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP prefix function |
-| 461 | [Hamming Distance](0461-hamming-distance/solution.md) | Easy | Bit Manipulation | XOR and bit count |
-| 463 | [Island Perimeter](0463-island-perimeter/solution.md) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Count land cells and shared edges |
-| 476 | [Number Complement](0476-number-complement/solution.md) | Easy | Bit Manipulation | XOR with an all-ones mask of the same width |
+| 290 | [Word Pattern](0290-word-pattern/solution.md) · [▶ animation](0290-word-pattern/animation.html) | Easy | Hash Table, String | Two hash maps enforcing a one-to-one mapping |
+| 292 | [Nim Game](0292-nim-game/solution.md) · [▶ animation](0292-nim-game/animation.html) | Easy | Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game | Game theory: losing positions are multiples of 4 |
+| 303 | [Range Sum Query - Immutable](0303-range-sum-query-immutable/solution.md) · [▶ animation](0303-range-sum-query-immutable/animation.html) | Easy | Array, Design, Prefix Sum | Prefix sums; a range is a difference of two prefixes |
+| 326 | [Power of Three](0326-power-of-three/solution.md) · [▶ animation](0326-power-of-three/animation.html) | Easy | Math, Recursion | Divisor of the largest 32-bit power of three |
+| 338 | [Counting Bits](0338-counting-bits/solution.md) · [▶ animation](0338-counting-bits/animation.html) | Easy | Dynamic Programming, Bit Manipulation | DP on bits: bits(i) = bits(i >> 1) + (i & 1) |
+| 342 | [Power of Four](0342-power-of-four/solution.md) · [▶ animation](0342-power-of-four/animation.html) | Easy | Math, Bit Manipulation, Recursion | Single set bit at an even position (bit mask 0x55555555) |
+| 344 | [Reverse String](0344-reverse-string/solution.md) · [▶ animation](0344-reverse-string/animation.html) | Easy | Two Pointers, String | Two pointers swapping from both ends |
+| 345 | [Reverse Vowels of a String](0345-reverse-vowels-of-a-string/solution.md) · [▶ animation](0345-reverse-vowels-of-a-string/animation.html) | Easy | Two Pointers, String | Two pointers that skip non-vowels and swap vowels |
+| 349 | [Intersection of Two Arrays](0349-intersection-of-two-arrays/solution.md) · [▶ animation](0349-intersection-of-two-arrays/animation.html) | Easy | Array, Hash Table, Two Pointers, Binary Search, Sorting | Hash set of one array, remove on first match |
+| 350 | [Intersection of Two Arrays II](0350-intersection-of-two-arrays-ii/solution.md) · [▶ animation](0350-intersection-of-two-arrays-ii/animation.html) | Easy | Array, Hash Table, Two Pointers, Binary Search, Sorting | Count the shorter array, consume counts while scanning the other |
+| 367 | [Valid Perfect Square](0367-valid-perfect-square/solution.md) · [▶ animation](0367-valid-perfect-square/animation.html) | Easy | Math, Binary Search | Binary search on the root |
+| 374 | [Guess Number Higher or Lower](0374-guess-number-higher-or-lower/solution.md) · [▶ animation](0374-guess-number-higher-or-lower/animation.html) | Easy | Binary Search, Interactive | Binary search on a three-way answer |
+| 383 | [Ransom Note](0383-ransom-note/solution.md) · [▶ animation](0383-ransom-note/animation.html) | Easy | Hash Table, String, Counting | Letter counting with a 26-slot array |
+| 387 | [First Unique Character in a String](0387-first-unique-character-in-a-string/solution.md) · [▶ animation](0387-first-unique-character-in-a-string/animation.html) | Easy | Hash Table, String, Queue, Counting | Two passes with a letter count |
+| 389 | [Find the Difference](0389-find-the-difference/solution.md) · [▶ animation](0389-find-the-difference/animation.html) | Easy | Hash Table, String, Bit Manipulation, Sorting | XOR of all character codes |
+| 392 | [Is Subsequence](0392-is-subsequence/solution.md) · [▶ animation](0392-is-subsequence/animation.html) | Easy | Two Pointers, String, Dynamic Programming | Greedy two pointers |
+| 401 | [Binary Watch](0401-binary-watch/solution.md) · [▶ animation](0401-binary-watch/animation.html) | Easy | Backtracking, Bit Manipulation | Enumerate all times and count set bits |
+| 404 | [Sum of Left Leaves](0404-sum-of-left-leaves/solution.md) · [▶ animation](0404-sum-of-left-leaves/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | DFS carrying an is-left-child flag |
+| 405 | [Convert a Number to Hexadecimal](0405-convert-a-number-to-hexadecimal/solution.md) · [▶ animation](0405-convert-a-number-to-hexadecimal/animation.html) | Easy | Math, String, Bit Manipulation | Read 4 bits at a time from the unsigned 32-bit value |
+| 409 | [Longest Palindrome](0409-longest-palindrome/solution.md) · [▶ animation](0409-longest-palindrome/animation.html) | Easy | Hash Table, String, Greedy | Count letters, use all pairs plus one center |
+| 412 | [Fizz Buzz](0412-fizz-buzz/solution.md) · [▶ animation](0412-fizz-buzz/animation.html) | Easy | Math, String, Simulation | Simulation by concatenating labels |
+| 414 | [Third Maximum Number](0414-third-maximum-number/solution.md) · [▶ animation](0414-third-maximum-number/animation.html) | Easy | Array, Sorting | One pass keeping the top three distinct values |
+| 415 | [Add Strings](0415-add-strings/solution.md) · [▶ animation](0415-add-strings/animation.html) | Easy | Math, String, Simulation | Digit-by-digit addition with carry |
+| 434 | [Number of Segments in a String](0434-number-of-segments-in-a-string/solution.md) · [▶ animation](0434-number-of-segments-in-a-string/animation.html) | Easy | String | Count positions where a segment starts |
+| 441 | [Arranging Coins](0441-arranging-coins/solution.md) · [▶ animation](0441-arranging-coins/animation.html) | Easy | Math, Binary Search | Binary search on the number of full rows |
+| 448 | [Find All Numbers Disappeared in an Array](0448-find-all-numbers-disappeared-in-an-array/solution.md) · [▶ animation](0448-find-all-numbers-disappeared-in-an-array/animation.html) | Easy | Array, Hash Table | In-place sign marking |
+| 455 | [Assign Cookies](0455-assign-cookies/solution.md) · [▶ animation](0455-assign-cookies/animation.html) | Easy | Array, Two Pointers, Greedy, Sorting, Quicksort | Greedy two pointers after sorting |
+| 459 | [Repeated Substring Pattern](0459-repeated-substring-pattern/solution.md) · [▶ animation](0459-repeated-substring-pattern/animation.html) | Easy | String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm | KMP prefix function |
+| 461 | [Hamming Distance](0461-hamming-distance/solution.md) · [▶ animation](0461-hamming-distance/animation.html) | Easy | Bit Manipulation | XOR and bit count |
+| 463 | [Island Perimeter](0463-island-perimeter/solution.md) · [▶ animation](0463-island-perimeter/animation.html) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Count land cells and shared edges |
+| 476 | [Number Complement](0476-number-complement/solution.md) · [▶ animation](0476-number-complement/animation.html) | Easy | Bit Manipulation | XOR with an all-ones mask of the same width |
 | 482 | [License Key Formatting](0482-license-key-formatting/solution.md) | Easy | String | Strip dashes, then group from the right |
-| 485 | [Max Consecutive Ones](0485-max-consecutive-ones/solution.md) | Easy | Array | Single pass counting the current run |
-| 492 | [Construct the Rectangle](0492-construct-the-rectangle/solution.md) | Easy | Math | Scan widths down from the square root |
+| 485 | [Max Consecutive Ones](0485-max-consecutive-ones/solution.md) · [▶ animation](0485-max-consecutive-ones/animation.html) | Easy | Array | Single pass counting the current run |
+| 492 | [Construct the Rectangle](0492-construct-the-rectangle/solution.md) · [▶ animation](0492-construct-the-rectangle/animation.html) | Easy | Math | Scan widths down from the square root |
 | 495 | [Teemo Attacking](0495-teemo-attacking/solution.md) | Easy | Array, Simulation | Add the non-overlapping part of each interval |
 | 496 | [Next Greater Element I](0496-next-greater-element-i/solution.md) | Easy | Array, Hash Table, Stack, Monotonic Stack | Monotonic stack plus hash map |
 | 500 | [Keyboard Row](0500-keyboard-row/solution.md) | Easy | Array, Hash Table, String | Map each letter to its keyboard row |

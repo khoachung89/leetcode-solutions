@@ -1,6 +1,6 @@
 # 485. Max Consecutive Ones
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/max-consecutive-ones/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/max-consecutive-ones/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

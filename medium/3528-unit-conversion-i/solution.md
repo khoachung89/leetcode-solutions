@@ -1,6 +1,6 @@
 # 3528. Unit Conversion I
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/unit-conversion-i/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/unit-conversion-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

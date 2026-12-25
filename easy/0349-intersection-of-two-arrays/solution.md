@@ -1,6 +1,6 @@
 # 349. Intersection of Two Arrays
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/intersection-of-two-arrays/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/intersection-of-two-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

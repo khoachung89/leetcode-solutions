@@ -1,6 +1,6 @@
 # 3650. Minimum Cost Path with Edge Reversals
 
-**Difficulty:** Medium · **Tags:** Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/)
+**Difficulty:** Medium · **Tags:** Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

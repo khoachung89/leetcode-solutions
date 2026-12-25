@@ -1,6 +1,6 @@
 # 401. Binary Watch
 
-**Difficulty:** Easy · **Tags:** Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/binary-watch/)
+**Difficulty:** Easy · **Tags:** Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/binary-watch/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

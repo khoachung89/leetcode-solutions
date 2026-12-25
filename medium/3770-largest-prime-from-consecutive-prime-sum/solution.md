@@ -1,6 +1,6 @@
 # 3770. Largest Prime from Consecutive Prime Sum
 
-**Difficulty:** Medium · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/largest-prime-from-consecutive-prime-sum/)
+**Difficulty:** Medium · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/largest-prime-from-consecutive-prime-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

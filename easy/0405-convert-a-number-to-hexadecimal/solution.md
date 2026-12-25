@@ -1,6 +1,6 @@
 # 405. Convert a Number to Hexadecimal
 
-**Difficulty:** Easy · **Tags:** Math, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/convert-a-number-to-hexadecimal/)
+**Difficulty:** Easy · **Tags:** Math, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/convert-a-number-to-hexadecimal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

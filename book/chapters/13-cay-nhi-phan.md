@@ -77,7 +77,7 @@ flowchart TD
 | 236 | [Lowest Common Ancestor of a Binary Tree](#p0236) | Trung bình | Parent map from an iterative DFS, then intersect the ancestor chains |
 | 257 | [Binary Tree Paths](#p0257) · [▶ Hoạt hình](../../easy/0257-binary-tree-paths/animation.html) | Dễ | DFS carrying the path text, record it at each leaf |
 | 337 | [House Robber III](#p0337) | Trung bình | Post-order tree DP returning (take, skip) per node |
-| 404 | [Sum of Left Leaves](#p0404) | Dễ | DFS carrying an is-left-child flag |
+| 404 | [Sum of Left Leaves](#p0404) · [▶ Hoạt hình](../../easy/0404-sum-of-left-leaves/animation.html) | Dễ | DFS carrying an is-left-child flag |
 | 427 | [Construct Quad Tree](#p0427) | Trung bình | Divide and conquer, merging four equal leaves bottom-up |
 | 429 | [N-ary Tree Level Order Traversal](#p0429) | Trung bình | BFS one level at a time |
 | 437 | [Path Sum III](#p0437) | Trung bình | DFS with a hash map of prefix sums on the current path |
@@ -178,17 +178,17 @@ flowchart TD
 | 3486 | [Longest Special Path II](#p3486) · [▶ Hoạt hình](../../hard/3486-longest-special-path-ii/animation.html) | Khó | DFS with a two-largest-repeat sliding window |
 | 3544 | [Subtree Inversion Sum](#p3544) · [▶ Hoạt hình](../../hard/3544-subtree-inversion-sum/animation.html) | Khó | Tree DP on sign and distance to last inversion |
 | 3553 | [Minimum Weighted Subgraph With the Required Paths II](#p3553) · [▶ Hoạt hình](../../hard/3553-minimum-weighted-subgraph-with-the-required-paths-ii/animation.html) | Khó | LCA distances, half the sum of the three pairwise paths |
-| 3558 | [Number of Ways to Assign Edge Weights I](#p3558) | Trung bình | BFS depth, answer 2^(depth-1) |
+| 3558 | [Number of Ways to Assign Edge Weights I](#p3558) · [▶ Hoạt hình](../../medium/3558-number-of-ways-to-assign-edge-weights-i/animation.html) | Trung bình | BFS depth, answer 2^(depth-1) |
 | 3562 | [Maximum Profit from Trading Stocks with Discounts](#p3562) · [▶ Hoạt hình](../../hard/3562-maximum-profit-from-trading-stocks-with-discounts/animation.html) | Khó | Tree knapsack DP with parent-bought state |
 | 3575 | [Maximum Good Subtree Score](#p3575) · [▶ Hoạt hình](../../hard/3575-maximum-good-subtree-score/animation.html) | Khó | Tree DP over digit bitmasks with submask merging |
 | 3585 | [Find Weighted Median Node in Tree](#p3585) · [▶ Hoạt hình](../../hard/3585-find-weighted-median-node-in-tree/animation.html) | Khó | Binary lifting with LCA and weighted depths |
 | 3590 | [Kth Smallest Path XOR Sum](#p3590) · [▶ Hoạt hình](../../hard/3590-kth-smallest-path-xor-sum/animation.html) | Khó | Small-to-large (sack) with a Fenwick tree for k-th order |
-| 3593 | [Minimum Increments to Equalize Leaf Paths](#p3593) | Trung bình | Post-order tree DP on the heaviest root-to-leaf sum |
+| 3593 | [Minimum Increments to Equalize Leaf Paths](#p3593) · [▶ Hoạt hình](../../medium/3593-minimum-increments-to-equalize-leaf-paths/animation.html) | Trung bình | Post-order tree DP on the heaviest root-to-leaf sum |
 | 3715 | [Sum of Perfect Square Ancestors](#p3715) · [▶ Hoạt hình](../../hard/3715-sum-of-perfect-square-ancestors/animation.html) | Khó | Square-free kernel counting during DFS |
 | 3772 | [Maximum Subgraph Score in a Tree](#p3772) · [▶ Hoạt hình](../../hard/3772-maximum-subgraph-score-in-a-tree/animation.html) | Khó | Tree DP with rerooting |
 | 3786 | [Total Sum of Interaction Cost in Tree Groups](#p3786) · [▶ Hoạt hình](../../hard/3786-total-sum-of-interaction-cost-in-tree-groups/animation.html) | Khó | Edge contribution with per-group subtree counts |
 | 3812 | [Minimum Edge Toggles on a Tree](#p3812) · [▶ Hoạt hình](../../hard/3812-minimum-edge-toggles-on-a-tree/animation.html) | Khó | Leaves-up parity: a node with odd need takes its parent edge |
-| 3820 | [Pythagorean Distance Nodes in a Tree](#p3820) | Trung bình | Three BFS runs, then check each node |
+| 3820 | [Pythagorean Distance Nodes in a Tree](#p3820) · [▶ Hoạt hình](../../medium/3820-pythagorean-distance-nodes-in-a-tree/animation.html) | Trung bình | Three BFS runs, then check each node |
 | 3841 | [Palindromic Path Queries in a Tree](#p3841) · [▶ Hoạt hình](../../hard/3841-palindromic-path-queries-in-a-tree/animation.html) | Khó | Euler tour + XOR Fenwick tree + binary-lifting LCA |
 | 3939 | [Count Non Adjacent Subsets in a Rooted Tree](#p3939) · [▶ Hoạt hình](../../hard/3939-count-non-adjacent-subsets-in-a-rooted-tree/animation.html) | Khó | Tree DP (take / skip) over sums modulo k |
 | 3965 | [Finish Time of Tasks I](#p3965) · [▶ Hoạt hình](../../medium/3965-finish-time-of-tasks-i/animation.html) | Trung bình | Post-order tree DP |
@@ -3994,7 +3994,7 @@ Nút rỗng trả `(0, 0)`, nhờ vậy lá không cần xử lý riêng.
 
 ## <a id="p0404"></a>404. Sum of Left Leaves
 
-**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-left-leaves/) · [Lời giải 4 ngôn ngữ](../../easy/0404-sum-of-left-leaves/)
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-left-leaves/) · [Lời giải 4 ngôn ngữ](../../easy/0404-sum-of-left-leaves/) · **[▶ Xem hoạt hình](../../easy/0404-sum-of-left-leaves/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15372,7 +15372,7 @@ flowchart LR
 
 ## <a id="p3558"></a>3558. Number of Ways to Assign Edge Weights I
 
-**Độ khó:** Trung bình · **Tag:** Math, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-i/) · [Lời giải 4 ngôn ngữ](../../medium/3558-number-of-ways-to-assign-edge-weights-i/)
+**Độ khó:** Trung bình · **Tag:** Math, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-i/) · [Lời giải 4 ngôn ngữ](../../medium/3558-number-of-ways-to-assign-edge-weights-i/) · **[▶ Xem hoạt hình](../../medium/3558-number-of-ways-to-assign-edge-weights-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15958,7 +15958,7 @@ flowchart LR
 
 ## <a id="p3593"></a>3593. Minimum Increments to Equalize Leaf Paths
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-increments-to-equalize-leaf-paths/) · [Lời giải 4 ngôn ngữ](../../medium/3593-minimum-increments-to-equalize-leaf-paths/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-increments-to-equalize-leaf-paths/) · [Lời giải 4 ngôn ngữ](../../medium/3593-minimum-increments-to-equalize-leaf-paths/) · **[▶ Xem hoạt hình](../../medium/3593-minimum-increments-to-equalize-leaf-paths/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16529,7 +16529,7 @@ Tại gốc, phần nhu cầu còn lại bằng tính chẵn lẻ của tổng b
 
 ## <a id="p3820"></a>3820. Pythagorean Distance Nodes in a Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/pythagorean-distance-nodes-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/3820-pythagorean-distance-nodes-in-a-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/pythagorean-distance-nodes-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/3820-pythagorean-distance-nodes-in-a-tree/) · **[▶ Xem hoạt hình](../../medium/3820-pythagorean-distance-nodes-in-a-tree/animation.html)**
 
 ### Bài toán hỏi gì
 

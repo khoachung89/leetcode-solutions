@@ -1,6 +1,6 @@
 # 3815. Design Auction System
 
-**Difficulty:** Medium · **Tags:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/design-auction-system/)
+**Difficulty:** Medium · **Tags:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/design-auction-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

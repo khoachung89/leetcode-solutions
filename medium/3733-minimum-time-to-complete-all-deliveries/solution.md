@@ -1,6 +1,6 @@
 # 3733. Minimum Time to Complete All Deliveries
 
-**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-deliveries/)
+**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-deliveries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

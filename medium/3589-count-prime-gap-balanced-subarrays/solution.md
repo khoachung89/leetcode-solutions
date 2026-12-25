@@ -1,6 +1,6 @@
 # 3589. Count Prime-Gap Balanced Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Math, Queue, Sliding Window, Number Theory, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Math, Queue, Sliding Window, Number Theory, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

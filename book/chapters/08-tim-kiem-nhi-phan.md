@@ -51,12 +51,12 @@ flowchart TD
 | 162 | [Find Peak Element](#p0162) | Trung bình | Binary search on the slope (compare mid with mid + 1) |
 | 240 | [Search a 2D Matrix II](#p0240) | Trung bình | Staircase search from the top-right corner |
 | 275 | [H-Index II](#p0275) | Trung bình | Binary search for the first i with citations[i] >= n - i |
-| 278 | [First Bad Version](#p0278) | Dễ | Binary search for the first true of a monotone predicate |
-| 374 | [Guess Number Higher or Lower](#p0374) | Dễ | Binary search on a three-way answer |
+| 278 | [First Bad Version](#p0278) · [▶ Hoạt hình](../../easy/0278-first-bad-version/animation.html) | Dễ | Binary search for the first true of a monotone predicate |
+| 374 | [Guess Number Higher or Lower](#p0374) · [▶ Hoạt hình](../../easy/0374-guess-number-higher-or-lower/animation.html) | Dễ | Binary search on a three-way answer |
 | 378 | [Kth Smallest Element in a Sorted Matrix](#p0378) | Trung bình | Binary search on the value + staircase count |
 | 410 | [Split Array Largest Sum](#p0410) · [▶ Hoạt hình](../../hard/0410-split-array-largest-sum/animation.html) | Khó | Binary search on the answer with a greedy check |
 | 436 | [Find Right Interval](#p0436) | Trung bình | Sort starts with indices, binary search each end |
-| 441 | [Arranging Coins](#p0441) | Dễ | Binary search on the number of full rows |
+| 441 | [Arranging Coins](#p0441) · [▶ Hoạt hình](../../easy/0441-arranging-coins/animation.html) | Dễ | Binary search on the number of full rows |
 | 483 | [Smallest Good Base](#p0483) · [▶ Hoạt hình](../../hard/0483-smallest-good-base/animation.html) | Khó | Try each digit count, binary search the base |
 | 540 | [Single Element in a Sorted Array](#p0540) | Trung bình | Binary search on even indices by pair alignment |
 | 668 | [Kth Smallest Number in Multiplication Table](#p0668) · [▶ Hoạt hình](../../hard/0668-kth-smallest-number-in-multiplication-table/animation.html) | Khó | Binary search on the answer, counting entries <= mid row by row |
@@ -128,19 +128,19 @@ flowchart TD
 | 3453 | [Separate Squares I](#p3453) | Trung bình | Sweep line over y with exact area |
 | 3464 | [Maximize the Distance Between Points on a Square](#p3464) · [▶ Hoạt hình](../../hard/3464-maximize-the-distance-between-points-on-a-square/animation.html) | Khó | Binary search on the answer with a greedy walk around the perimeter |
 | 3488 | [Closest Equal Element Queries](#p3488) | Trung bình | Group indices by value, circular neighbours |
-| 3508 | [Implement Router](#p3508) | Trung bình | Queue + per-destination timestamp lists with binary search |
-| 3532 | [Path Existence Queries in a Graph I](#p3532) | Trung bình | Component labels from gaps in a sorted array |
+| 3508 | [Implement Router](#p3508) · [▶ Hoạt hình](../../medium/3508-implement-router/animation.html) | Trung bình | Queue + per-destination timestamp lists with binary search |
+| 3532 | [Path Existence Queries in a Graph I](#p3532) · [▶ Hoạt hình](../../medium/3532-path-existence-queries-in-a-graph-i/animation.html) | Trung bình | Component labels from gaps in a sorted array |
 | 3534 | [Path Existence Queries in a Graph II](#p3534) · [▶ Hoạt hình](../../hard/3534-path-existence-queries-in-a-graph-ii/animation.html) | Khó | Sort, two-pointer reach, binary lifting over greedy jumps |
 | 3605 | [Minimum Stability Factor of Array](#p3605) · [▶ Hoạt hình](../../hard/3605-minimum-stability-factor-of-array/animation.html) | Khó | Binary search on answer + greedy interval stabbing with GCD sparse table |
-| 3639 | [Minimum Time to Activate String](#p3639) | Trung bình | Binary search on time |
+| 3639 | [Minimum Time to Activate String](#p3639) · [▶ Hoạt hình](../../medium/3639-minimum-time-to-activate-string/animation.html) | Trung bình | Binary search on time |
 | 3661 | [Maximum Walls Destroyed by Robots](#p3661) · [▶ Hoạt hình](../../hard/3661-maximum-walls-destroyed-by-robots/animation.html) | Khó | DP over sorted robots with binary search |
 | 3710 | [Maximum Partition Factor](#p3710) · [▶ Hoạt hình](../../hard/3710-maximum-partition-factor/animation.html) | Khó | Binary search on the answer with a bipartite check |
 | 3748 | [Count Stable Subarrays](#p3748) · [▶ Hoạt hình](../../hard/3748-count-stable-subarrays/animation.html) | Khó | Non-decreasing runs + prefix sums |
-| 3759 | [Count Elements With at Least K Greater Values](#p3759) | Trung bình | Sorting and the k-th largest value |
-| 3766 | [Minimum Operations to Make Binary Palindrome](#p3766) | Trung bình | Precomputed binary palindromes and binary search |
-| 3771 | [Total Score of Dungeon Runs](#p3771) | Trung bình | Prefix sums and binary search per room |
-| 3824 | [Minimum K to Reduce Array Within Limit](#p3824) | Trung bình | Binary search on the answer |
-| 3825 | [Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND](#p3825) | Trung bình | Per-bit filter plus patience-sorting LIS |
+| 3759 | [Count Elements With at Least K Greater Values](#p3759) · [▶ Hoạt hình](../../medium/3759-count-elements-with-at-least-k-greater-values/animation.html) | Trung bình | Sorting and the k-th largest value |
+| 3766 | [Minimum Operations to Make Binary Palindrome](#p3766) · [▶ Hoạt hình](../../medium/3766-minimum-operations-to-make-binary-palindrome/animation.html) | Trung bình | Precomputed binary palindromes and binary search |
+| 3771 | [Total Score of Dungeon Runs](#p3771) · [▶ Hoạt hình](../../medium/3771-total-score-of-dungeon-runs/animation.html) | Trung bình | Prefix sums and binary search per room |
+| 3824 | [Minimum K to Reduce Array Within Limit](#p3824) · [▶ Hoạt hình](../../medium/3824-minimum-k-to-reduce-array-within-limit/animation.html) | Trung bình | Binary search on the answer |
+| 3825 | [Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND](#p3825) · [▶ Hoạt hình](../../medium/3825-longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/animation.html) | Trung bình | Per-bit filter plus patience-sorting LIS |
 | 3911 | [K-th Smallest Remaining Even Integer in Subarray Queries](#p3911) · [▶ Hoạt hình](../../hard/3911-k-th-smallest-remaining-even-integer-in-subarray-queries/animation.html) | Khó | Prefix counts and binary search on missing count |
 | 3920 | [Maximize Fixed Points After Deletions](#p3920) · [▶ Hoạt hình](../../hard/3920-maximize-fixed-points-after-deletions/animation.html) | Khó | Sort by (index - value) then strictly increasing LIS |
 | 3924 | [Minimum Threshold Path With Limited Heavy Edges](#p3924) · [▶ Hoạt hình](../../hard/3924-minimum-threshold-path-with-limited-heavy-edges/animation.html) | Khó | Binary search on threshold with 0-1 BFS |
@@ -1504,7 +1504,7 @@ flowchart TD
 
 ## <a id="p0278"></a>278. First Bad Version
 
-**Độ khó:** Dễ · **Tag:** Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/first-bad-version/) · [Lời giải 4 ngôn ngữ](../../easy/0278-first-bad-version/)
+**Độ khó:** Dễ · **Tag:** Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/first-bad-version/) · [Lời giải 4 ngôn ngữ](../../easy/0278-first-bad-version/) · **[▶ Xem hoạt hình](../../easy/0278-first-bad-version/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1616,7 +1616,7 @@ Mỗi ngôn ngữ nhận `isBadVersion` theo cách của LeetCode: biến toàn 
 
 ## <a id="p0374"></a>374. Guess Number Higher or Lower
 
-**Độ khó:** Dễ · **Tag:** Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower/) · [Lời giải 4 ngôn ngữ](../../easy/0374-guess-number-higher-or-lower/)
+**Độ khó:** Dễ · **Tag:** Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower/) · [Lời giải 4 ngôn ngữ](../../easy/0374-guess-number-higher-or-lower/) · **[▶ Xem hoạt hình](../../easy/0374-guess-number-higher-or-lower/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2046,7 +2046,7 @@ flowchart TD
 
 ## <a id="p0441"></a>441. Arranging Coins
 
-**Độ khó:** Dễ · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/arranging-coins/) · [Lời giải 4 ngôn ngữ](../../easy/0441-arranging-coins/)
+**Độ khó:** Dễ · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/arranging-coins/) · [Lời giải 4 ngôn ngữ](../../easy/0441-arranging-coins/) · **[▶ Xem hoạt hình](../../easy/0441-arranging-coins/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9958,7 +9958,7 @@ flowchart TD
 
 ## <a id="p3508"></a>3508. Implement Router
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Queue, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-router/) · [Lời giải 4 ngôn ngữ](../../medium/3508-implement-router/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Queue, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-router/) · [Lời giải 4 ngôn ngữ](../../medium/3508-implement-router/) · **[▶ Xem hoạt hình](../../medium/3508-implement-router/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10082,7 +10082,7 @@ Ví dụ: bộ nhớ 3, thêm `(1,4,90)`, `(2,5,90)`, lại `(1,4,90)` (trùng, 
 
 ## <a id="p3532"></a>3532. Path Existence Queries in a Graph I
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/path-existence-queries-in-a-graph-i/) · [Lời giải 4 ngôn ngữ](../../medium/3532-path-existence-queries-in-a-graph-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/path-existence-queries-in-a-graph-i/) · [Lời giải 4 ngôn ngữ](../../medium/3532-path-existence-queries-in-a-graph-i/) · **[▶ Xem hoạt hình](../../medium/3532-path-existence-queries-in-a-graph-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10425,7 +10425,7 @@ flowchart LR
 
 ## <a id="p3639"></a>3639. Minimum Time to Activate String
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-activate-string/) · [Lời giải 4 ngôn ngữ](../../medium/3639-minimum-time-to-activate-string/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-activate-string/) · [Lời giải 4 ngôn ngữ](../../medium/3639-minimum-time-to-activate-string/) · **[▶ Xem hoạt hình](../../medium/3639-minimum-time-to-activate-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10872,7 +10872,7 @@ flowchart TD
 
 ## <a id="p3759"></a>3759. Count Elements With at Least K Greater Values
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Divide and Conquer, Sorting, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/count-elements-with-at-least-k-greater-values/) · [Lời giải 4 ngôn ngữ](../../medium/3759-count-elements-with-at-least-k-greater-values/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Divide and Conquer, Sorting, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/count-elements-with-at-least-k-greater-values/) · [Lời giải 4 ngôn ngữ](../../medium/3759-count-elements-with-at-least-k-greater-values/) · **[▶ Xem hoạt hình](../../medium/3759-count-elements-with-at-least-k-greater-values/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10974,7 +10974,7 @@ Nếu `k = 3` thì `p = 2`, chỉ hai số `1` đủ điều kiện: mỗi số 
 
 ## <a id="p3766"></a>3766. Minimum Operations to Make Binary Palindrome
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-palindrome/) · [Lời giải 4 ngôn ngữ](../../medium/3766-minimum-operations-to-make-binary-palindrome/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-palindrome/) · [Lời giải 4 ngôn ngữ](../../medium/3766-minimum-operations-to-make-binary-palindrome/) · **[▶ Xem hoạt hình](../../medium/3766-minimum-operations-to-make-binary-palindrome/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11076,7 +11076,7 @@ flowchart TD
 
 ## <a id="p3771"></a>3771. Total Score of Dungeon Runs
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/total-score-of-dungeon-runs/) · [Lời giải 4 ngôn ngữ](../../medium/3771-total-score-of-dungeon-runs/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/total-score-of-dungeon-runs/) · [Lời giải 4 ngôn ngữ](../../medium/3771-total-score-of-dungeon-runs/) · **[▶ Xem hoạt hình](../../medium/3771-total-score-of-dungeon-runs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11179,7 +11179,7 @@ flowchart LR
 
 ## <a id="p3824"></a>3824. Minimum K to Reduce Array Within Limit
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-k-to-reduce-array-within-limit/) · [Lời giải 4 ngôn ngữ](../../medium/3824-minimum-k-to-reduce-array-within-limit/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-k-to-reduce-array-within-limit/) · [Lời giải 4 ngôn ngữ](../../medium/3824-minimum-k-to-reduce-array-within-limit/) · **[▶ Xem hoạt hình](../../medium/3824-minimum-k-to-reduce-array-within-limit/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11287,7 +11287,7 @@ flowchart TD
 
 ## <a id="p3825"></a>3825. Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/) · [Lời giải 4 ngôn ngữ](../../medium/3825-longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/) · [Lời giải 4 ngôn ngữ](../../medium/3825-longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/) · **[▶ Xem hoạt hình](../../medium/3825-longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/animation.html)**
 
 ### Bài toán hỏi gì
 

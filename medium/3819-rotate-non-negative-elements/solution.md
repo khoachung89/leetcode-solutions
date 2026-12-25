@@ -1,6 +1,6 @@
 # 3819. Rotate Non Negative Elements
 
-**Difficulty:** Medium · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/rotate-non-negative-elements/)
+**Difficulty:** Medium · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/rotate-non-negative-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

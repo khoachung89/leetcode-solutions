@@ -1,6 +1,6 @@
 # 3598. Longest Common Prefix Between Adjacent Strings After Removals
 
-**Difficulty:** Medium · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/longest-common-prefix-between-adjacent-strings-after-removals/)
+**Difficulty:** Medium · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/longest-common-prefix-between-adjacent-strings-after-removals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3722. Lexicographically Smallest String After Reverse
 
-**Difficulty:** Medium · **Tags:** Two Pointers, Binary Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-reverse/)
+**Difficulty:** Medium · **Tags:** Two Pointers, Binary Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-reverse/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3578. Count Partitions With Max-Min Difference at Most K
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3751. Total Waviness of Numbers in Range I
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/total-waviness-of-numbers-in-range-i/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/total-waviness-of-numbers-in-range-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

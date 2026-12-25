@@ -1,6 +1,6 @@
 # 389. Find the Difference
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-difference/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

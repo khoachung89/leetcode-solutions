@@ -1,6 +1,6 @@
 # 268. Missing Number
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Binary Search, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/missing-number/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Binary Search, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/missing-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

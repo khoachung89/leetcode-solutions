@@ -1,6 +1,6 @@
 # 3556. Sum of Largest Prime Substrings
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-largest-prime-substrings/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-largest-prime-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

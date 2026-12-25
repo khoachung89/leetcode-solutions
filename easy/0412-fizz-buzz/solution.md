@@ -1,6 +1,6 @@
 # 412. Fizz Buzz
 
-**Difficulty:** Easy · **Tags:** Math, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/fizz-buzz/)
+**Difficulty:** Easy · **Tags:** Math, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/fizz-buzz/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

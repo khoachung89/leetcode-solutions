@@ -1,6 +1,6 @@
 # 3795. Minimum Subarray Length With Distinct Sum At Least K
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-subarray-length-with-distinct-sum-at-least-k/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-subarray-length-with-distinct-sum-at-least-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For a contiguous piece of the array, add up its values but count each different value only once. Find the shortest piece whose total reaches `k`, or `-1` if no piece does.

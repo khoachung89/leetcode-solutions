@@ -1,6 +1,6 @@
 # 3784. Minimum Deletion Cost to Make All Characters Equal
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletion-cost-to-make-all-characters-equal/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletion-cost-to-make-all-characters-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Every character of a string has a price for removing it. Remove characters so that what is left is non-empty and made of a single repeated letter, paying as little as possible.

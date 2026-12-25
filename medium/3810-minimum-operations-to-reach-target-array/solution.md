@@ -1,6 +1,6 @@
 # 3810. Minimum Operations to Reach Target Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-reach-target-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-reach-target-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

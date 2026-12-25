@@ -1,6 +1,6 @@
 # 3508. Implement Router
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design, Queue, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/implement-router/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design, Queue, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/implement-router/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

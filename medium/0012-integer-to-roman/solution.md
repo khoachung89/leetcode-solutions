@@ -1,6 +1,6 @@
 # 12. Integer to Roman
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, String · [Problem on LeetCode](https://leetcode.com/problems/integer-to-roman/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, String · [Problem on LeetCode](https://leetcode.com/problems/integer-to-roman/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

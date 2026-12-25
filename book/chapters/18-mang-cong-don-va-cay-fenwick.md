@@ -37,7 +37,7 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 303 | [Range Sum Query - Immutable](#p0303) | Dễ | Prefix sums; a range is a difference of two prefixes |
+| 303 | [Range Sum Query - Immutable](#p0303) · [▶ Hoạt hình](../../easy/0303-range-sum-query-immutable/animation.html) | Dễ | Prefix sums; a range is a difference of two prefixes |
 | 304 | [Range Sum Query 2D - Immutable](#p0304) | Trung bình | 2D prefix sums with inclusion-exclusion |
 | 307 | [Range Sum Query - Mutable](#p0307) | Trung bình | Fenwick tree (binary indexed tree) for point update and prefix sum |
 | 315 | [Count of Smaller Numbers After Self](#p0315) · [▶ Hoạt hình](../../hard/0315-count-of-smaller-numbers-after-self/animation.html) | Khó | Right-to-left scan with a Fenwick tree over compressed values |
@@ -147,20 +147,20 @@ flowchart TD
 | 3525 | [Find X Value of Array II](#p3525) · [▶ Hoạt hình](../../hard/3525-find-x-value-of-array-ii/animation.html) | Khó | Segment tree storing prefix-product remainder counts |
 | 3569 | [Maximize Count of Distinct Primes After Split](#p3569) · [▶ Hoạt hình](../../hard/3569-maximize-count-of-distinct-primes-after-split/animation.html) | Khó | Segment tree with range add over split points, lazy heaps per prime |
 | 3624 | [Number of Integers With Popcount-Depth Equal to K II](#p3624) · [▶ Hoạt hình](../../hard/3624-number-of-integers-with-popcount-depth-equal-to-k-ii/animation.html) | Khó | Precomputed depths + one Fenwick tree per depth |
-| 3653 | [XOR After Range Multiplication Queries I](#p3653) | Trung bình | Direct simulation |
+| 3653 | [XOR After Range Multiplication Queries I](#p3653) · [▶ Hoạt hình](../../medium/3653-xor-after-range-multiplication-queries-i/animation.html) | Trung bình | Direct simulation |
 | 3655 | [XOR After Range Multiplication Queries II](#p3655) · [▶ Hoạt hình](../../hard/3655-xor-after-range-multiplication-queries-ii/animation.html) | Khó | Square-root decomposition with multiplicative difference arrays |
 | 3671 | [Sum of Beautiful Subsequences](#p3671) · [▶ Hoạt hình](../../hard/3671-sum-of-beautiful-subsequences/animation.html) | Khó | Count per divisor with a Fenwick tree, then inclusion-exclusion over multiples |
 | 3691 | [Maximum Total Subarray Value II](#p3691) · [▶ Hoạt hình](../../hard/3691-maximum-total-subarray-value-ii/animation.html) | Khó | Max-heap over sorted lists per left end with sparse tables |
-| 3719 | [Longest Balanced Subarray I](#p3719) | Trung bình | Enumerate start with distinct-value sets |
+| 3719 | [Longest Balanced Subarray I](#p3719) · [▶ Hoạt hình](../../medium/3719-longest-balanced-subarray-i/animation.html) | Trung bình | Enumerate start with distinct-value sets |
 | 3721 | [Longest Balanced Subarray II](#p3721) · [▶ Hoạt hình](../../hard/3721-longest-balanced-subarray-ii/animation.html) | Khó | Segment tree over left ends with range add and leftmost-zero search |
-| 3728 | [Stable Subarrays With Equal Boundary and Interior Sum](#p3728) | Trung bình | Prefix sums with a hash map keyed by (value, needed prefix) |
+| 3728 | [Stable Subarrays With Equal Boundary and Interior Sum](#p3728) · [▶ Hoạt hình](../../medium/3728-stable-subarrays-with-equal-boundary-and-interior-sum/animation.html) | Trung bình | Prefix sums with a hash map keyed by (value, needed prefix) |
 | 3729 | [Count Distinct Subarrays Divisible by K in Sorted Array](#p3729) · [▶ Hoạt hình](../../hard/3729-count-distinct-subarrays-divisible-by-k-in-sorted-array/animation.html) | Khó | Prefix-sum remainders minus duplicates from equal-value runs |
-| 3737 | [Count Subarrays With Majority Element I](#p3737) | Trung bình | Enumerate subarrays with a running count |
+| 3737 | [Count Subarrays With Majority Element I](#p3737) · [▶ Hoạt hình](../../medium/3737-count-subarrays-with-majority-element-i/animation.html) | Trung bình | Enumerate subarrays with a running count |
 | 3739 | [Count Subarrays With Majority Element II](#p3739) · [▶ Hoạt hình](../../hard/3739-count-subarrays-with-majority-element-ii/animation.html) | Khó | Prefix balance with incremental counting |
 | 3762 | [Minimum Operations to Equalize Subarrays](#p3762) · [▶ Hoạt hình](../../hard/3762-minimum-operations-to-equalize-subarrays/animation.html) | Khó | Persistent segment tree for range median |
 | 3768 | [Minimum Inversion Count in Subarrays of Fixed Length](#p3768) · [▶ Hoạt hình](../../hard/3768-minimum-inversion-count-in-subarrays-of-fixed-length/animation.html) | Khó | Sliding window with a Fenwick tree over value ranks |
 | 3777 | [Minimum Deletions to Make Alternating Substring](#p3777) · [▶ Hoạt hình](../../hard/3777-minimum-deletions-to-make-alternating-substring/animation.html) | Khó | Fenwick tree over equal adjacent pairs |
-| 3862 | [Find the Smallest Balanced Index](#p3862) | Trung bình | Prefix sum against a clamped suffix product |
+| 3862 | [Find the Smallest Balanced Index](#p3862) · [▶ Hoạt hình](../../medium/3862-find-the-smallest-balanced-index/animation.html) | Trung bình | Prefix sum against a clamped suffix product |
 | 3903 | [Smallest Stable Index I](#p3903) | Dễ | Prefix maximum and suffix minimum |
 | 3904 | [Smallest Stable Index II](#p3904) · [▶ Hoạt hình](../../medium/3904-smallest-stable-index-ii/animation.html) | Trung bình | Prefix maximum and suffix minimum |
 | 3943 | [Number of Pairs After Increment](#p3943) · [▶ Hoạt hình](../../hard/3943-number-of-pairs-after-increment/animation.html) | Khó | Sqrt decomposition with per-block hash counts and lazy add |
@@ -177,7 +177,7 @@ flowchart TD
 
 ## <a id="p0303"></a>303. Range Sum Query - Immutable
 
-**Độ khó:** Dễ · **Tag:** Array, Design, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-sum-query-immutable/) · [Lời giải 4 ngôn ngữ](../../easy/0303-range-sum-query-immutable/)
+**Độ khó:** Dễ · **Tag:** Array, Design, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-sum-query-immutable/) · [Lời giải 4 ngôn ngữ](../../easy/0303-range-sum-query-immutable/) · **[▶ Xem hoạt hình](../../easy/0303-range-sum-query-immutable/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12180,7 +12180,7 @@ flowchart LR
 
 ## <a id="p3653"></a>3653. XOR After Range Multiplication Queries I
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/xor-after-range-multiplication-queries-i/) · [Lời giải 4 ngôn ngữ](../../medium/3653-xor-after-range-multiplication-queries-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/xor-after-range-multiplication-queries-i/) · [Lời giải 4 ngôn ngữ](../../medium/3653-xor-after-range-multiplication-queries-i/) · **[▶ Xem hoạt hình](../../medium/3653-xor-after-range-multiplication-queries-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12621,7 +12621,7 @@ Bảng thưa: `hi[j][i]` là max của đoạn dài `2^j` bắt đầu tại `i`
 
 ## <a id="p3719"></a>3719. Longest Balanced Subarray I
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-subarray-i/) · [Lời giải 4 ngôn ngữ](../../medium/3719-longest-balanced-subarray-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-subarray-i/) · [Lời giải 4 ngôn ngữ](../../medium/3719-longest-balanced-subarray-i/) · **[▶ Xem hoạt hình](../../medium/3719-longest-balanced-subarray-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12835,7 +12835,7 @@ Những nút vắt qua `r` không cắt tỉa được (phần sau `r` toàn s�
 
 ## <a id="p3728"></a>3728. Stable Subarrays With Equal Boundary and Interior Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/stable-subarrays-with-equal-boundary-and-interior-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3728-stable-subarrays-with-equal-boundary-and-interior-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/stable-subarrays-with-equal-boundary-and-interior-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3728-stable-subarrays-with-equal-boundary-and-interior-sum/) · **[▶ Xem hoạt hình](../../medium/3728-stable-subarrays-with-equal-boundary-and-interior-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13041,7 +13041,7 @@ flowchart LR
 
 ## <a id="p3737"></a>3737. Count Subarrays With Majority Element I
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Merge Sort, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-majority-element-i/) · [Lời giải 4 ngôn ngữ](../../medium/3737-count-subarrays-with-majority-element-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Segment Tree, Merge Sort, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-majority-element-i/) · [Lời giải 4 ngôn ngữ](../../medium/3737-count-subarrays-with-majority-element-i/) · **[▶ Xem hoạt hình](../../medium/3737-count-subarrays-with-majority-element-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13585,7 +13585,7 @@ flowchart TD
 
 ## <a id="p3862"></a>3862. Find the Smallest Balanced Index
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-smallest-balanced-index/) · [Lời giải 4 ngôn ngữ](../../medium/3862-find-the-smallest-balanced-index/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-smallest-balanced-index/) · [Lời giải 4 ngôn ngữ](../../medium/3862-find-the-smallest-balanced-index/) · **[▶ Xem hoạt hình](../../medium/3862-find-the-smallest-balanced-index/animation.html)**
 
 ### Bài toán hỏi gì
 

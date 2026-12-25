@@ -1,6 +1,6 @@
 # 3876. Construct Uniform Parity Array II
 
-**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/construct-uniform-parity-array-ii/)
+**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/construct-uniform-parity-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 As in 3875, each value of an array of distinct positive integers is either kept or replaced by itself minus another value of the array, but now the difference must be at least 1, so you may only subtract a **smaller** value. Can the result be all even or all odd?

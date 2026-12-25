@@ -1,6 +1,6 @@
 # 3714. Longest Balanced Substring II
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-balanced-substring-ii/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-balanced-substring-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

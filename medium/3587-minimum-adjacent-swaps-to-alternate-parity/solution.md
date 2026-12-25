@@ -1,6 +1,6 @@
 # 3587. Minimum Adjacent Swaps to Alternate Parity
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-to-alternate-parity/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-to-alternate-parity/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

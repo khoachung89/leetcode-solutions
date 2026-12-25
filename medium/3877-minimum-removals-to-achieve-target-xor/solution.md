@@ -1,6 +1,6 @@
 # 3877. Minimum Removals to Achieve Target XOR
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-removals-to-achieve-target-xor/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-removals-to-achieve-target-xor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Delete as few elements as possible so that the XOR of what remains equals `target` (an empty array has XOR 0). Return that number, or `-1` if no choice works. There are at most 40 elements, each below 10^4.

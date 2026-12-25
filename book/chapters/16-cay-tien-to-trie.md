@@ -61,7 +61,7 @@ flowchart TD
 | 3045 | [Count Prefix and Suffix Pairs II](#p3045) · [▶ Hoạt hình](../../hard/3045-count-prefix-and-suffix-pairs-ii/animation.html) | Khó | Trie over (prefix char, suffix char) pairs |
 | 3093 | [Longest Common Suffix Queries](#p3093) · [▶ Hoạt hình](../../hard/3093-longest-common-suffix-queries/animation.html) | Khó | Trie of reversed words storing the best index per node |
 | 3485 | [Longest Common Prefix of K Strings After Removal](#p3485) · [▶ Hoạt hình](../../hard/3485-longest-common-prefix-of-k-strings-after-removal/animation.html) | Khó | Trie with prefix counts per depth |
-| 3597 | [Partition String](#p3597) | Trung bình | Trie walk, cut when a new node is created |
+| 3597 | [Partition String](#p3597) · [▶ Hoạt hình](../../medium/3597-partition-string/animation.html) | Trung bình | Trie walk, cut when a new node is created |
 | 3845 | [Maximum Subarray XOR with Bounded Range](#p3845) · [▶ Hoạt hình](../../hard/3845-maximum-subarray-xor-with-bounded-range/animation.html) | Khó | Sliding window with monotonic deques and a counted binary trie |
 | 4077 | [Minimize Inversions in a Prefix Tree](#p4077) · [▶ Hoạt hình](../../hard/4077-minimize-inversions-in-a-prefix-tree/animation.html) | Khó | Trie + bitmask DP over child orders |
 
@@ -3158,7 +3158,7 @@ flowchart TD
 
 ## <a id="p3597"></a>3597. Partition String
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Trie, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-string/) · [Lời giải 4 ngôn ngữ](../../medium/3597-partition-string/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Trie, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-string/) · [Lời giải 4 ngôn ngữ](../../medium/3597-partition-string/) · **[▶ Xem hoạt hình](../../medium/3597-partition-string/animation.html)**
 
 ### Bài toán hỏi gì
 

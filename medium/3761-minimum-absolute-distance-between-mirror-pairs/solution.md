@@ -1,6 +1,6 @@
 # 3761. Minimum Absolute Distance Between Mirror Pairs
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-distance-between-mirror-pairs/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-distance-between-mirror-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

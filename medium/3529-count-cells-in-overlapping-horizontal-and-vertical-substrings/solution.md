@@ -1,6 +1,6 @@
 # 3529. Count Cells in Overlapping Horizontal and Vertical Substrings
 
-**Difficulty:** Medium · **Tags:** Array, String, Rolling Hash, String Matching, Matrix, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/count-cells-in-overlapping-horizontal-and-vertical-substrings/)
+**Difficulty:** Medium · **Tags:** Array, String, Rolling Hash, String Matching, Matrix, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/count-cells-in-overlapping-horizontal-and-vertical-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

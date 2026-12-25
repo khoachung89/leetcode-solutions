@@ -1,6 +1,6 @@
 # 3779. Minimum Number of Operations to Have Distinct Elements
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-have-distinct-elements/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-have-distinct-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

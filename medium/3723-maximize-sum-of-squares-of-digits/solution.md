@@ -1,6 +1,6 @@
 # 3723. Maximize Sum of Squares of Digits
 
-**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-squares-of-digits/)
+**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-squares-of-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

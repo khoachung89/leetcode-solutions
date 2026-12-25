@@ -1,6 +1,6 @@
 # 3493. Properties Graph
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/properties-graph/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/properties-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

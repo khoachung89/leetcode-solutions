@@ -1,6 +1,6 @@
 # 3829. Design Ride Sharing System
 
-**Difficulty:** Medium · **Tags:** Hash Table, Design, Queue, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-ride-sharing-system/)
+**Difficulty:** Medium · **Tags:** Hash Table, Design, Queue, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-ride-sharing-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

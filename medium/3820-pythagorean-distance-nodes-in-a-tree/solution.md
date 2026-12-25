@@ -1,6 +1,6 @@
 # 3820. Pythagorean Distance Nodes in a Tree
 
-**Difficulty:** Medium · **Tags:** Tree, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/pythagorean-distance-nodes-in-a-tree/)
+**Difficulty:** Medium · **Tags:** Tree, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/pythagorean-distance-nodes-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

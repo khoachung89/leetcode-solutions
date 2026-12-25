@@ -1,6 +1,6 @@
 # 3849. Maximum Bitwise XOR After Rearrangement
 
-**Difficulty:** Medium · **Tags:** String, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-bitwise-xor-after-rearrangement/)
+**Difficulty:** Medium · **Tags:** String, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-bitwise-xor-after-rearrangement/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 `s` is fixed and `t` may be shuffled freely. Return, as a binary string, the largest value of `s XOR t` you can get.

@@ -1,6 +1,6 @@
 # 3523. Make Array Non-decreasing
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/make-array-non-decreasing/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/make-array-non-decreasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

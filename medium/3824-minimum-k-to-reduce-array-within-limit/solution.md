@@ -1,6 +1,6 @@
 # 3824. Minimum K to Reduce Array Within Limit
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-k-to-reduce-array-within-limit/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-k-to-reduce-array-within-limit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

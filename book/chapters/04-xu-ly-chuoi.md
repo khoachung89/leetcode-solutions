@@ -41,13 +41,13 @@ flowchart TD
 |---:|---|---|---|
 | 5 | [Longest Palindromic Substring](#p0005) · [▶ Hoạt hình](../../medium/0005-longest-palindromic-substring/animation.html) | Trung bình | Expand around every centre (odd and even) |
 | 6 | [Zigzag Conversion](#p0006) · [▶ Hoạt hình](../../medium/0006-zigzag-conversion/animation.html) | Trung bình | Simulate the row index bouncing between top and bottom |
-| 8 | [String to Integer (atoi)](#p0008) | Trung bình | Single left-to-right scan with an overflow clamp |
+| 8 | [String to Integer (atoi)](#p0008) · [▶ Hoạt hình](../../medium/0008-string-to-integer-atoi/animation.html) | Trung bình | Single left-to-right scan with an overflow clamp |
 | 28 | [Find the Index of the First Occurrence in a String](#p0028) · [▶ Hoạt hình](../../easy/0028-find-the-index-of-the-first-occurrence-in-a-string/animation.html) | Dễ | Knuth–Morris–Pratt with a prefix-function (LPS) table |
 | 38 | [Count and Say](#p0038) · [▶ Hoạt hình](../../medium/0038-count-and-say/animation.html) | Trung bình | Iterative run-length encoding of the previous term |
 | 43 | [Multiply Strings](#p0043) | Trung bình | Grade-school multiplication into an array of m + n digit positions |
 | 58 | [Length of Last Word](#p0058) · [▶ Hoạt hình](../../easy/0058-length-of-last-word/animation.html) | Dễ | Scan from the end: skip trailing spaces, then count letters |
 | 65 | [Valid Number](#p0065) · [▶ Hoạt hình](../../hard/0065-valid-number/animation.html) | Khó | Single scan with flags for digit, dot and exponent |
-| 67 | [Add Binary](#p0067) | Trung bình | Column addition from the right with a carry bit |
+| 67 | [Add Binary](#p0067) · [▶ Hoạt hình](../../medium/0067-add-binary/animation.html) | Trung bình | Column addition from the right with a carry bit |
 | 68 | [Text Justification](#p0068) · [▶ Hoạt hình](../../hard/0068-text-justification/animation.html) | Khó | Greedy line packing, then spread spaces with divmod (extra to the left) |
 | 214 | [Shortest Palindrome](#p0214) · [▶ Hoạt hình](../../hard/0214-shortest-palindrome/animation.html) | Khó | KMP failure function on s + '#' + reverse(s) |
 | 273 | [Integer to English Words](#p0273) · [▶ Hoạt hình](../../hard/0273-integer-to-english-words/animation.html) | Khó | Split into 3-digit groups with scale words |
@@ -55,10 +55,10 @@ flowchart TD
 | 331 | [Verify Preorder Serialization of a Binary Tree](#p0331) | Trung bình | Count open child slots |
 | 336 | [Palindrome Pairs](#p0336) · [▶ Hoạt hình](../../hard/0336-palindrome-pairs/animation.html) | Khó | Hash map of reversed words, split each word at every cut |
 | 393 | [UTF-8 Validation](#p0393) | Trung bình | Count pending continuation bytes with bit masks |
-| 415 | [Add Strings](#p0415) | Dễ | Digit-by-digit addition with carry |
+| 415 | [Add Strings](#p0415) · [▶ Hoạt hình](../../easy/0415-add-strings/animation.html) | Dễ | Digit-by-digit addition with carry |
 | 420 | [Strong Password Checker](#p0420) · [▶ Hoạt hình](../../hard/0420-strong-password-checker/animation.html) | Khó | Case analysis on length with greedy deletions on runs by length mod 3 |
-| 434 | [Number of Segments in a String](#p0434) | Dễ | Count positions where a segment starts |
-| 459 | [Repeated Substring Pattern](#p0459) | Dễ | KMP prefix function |
+| 434 | [Number of Segments in a String](#p0434) · [▶ Hoạt hình](../../easy/0434-number-of-segments-in-a-string/animation.html) | Dễ | Count positions where a segment starts |
+| 459 | [Repeated Substring Pattern](#p0459) · [▶ Hoạt hình](../../easy/0459-repeated-substring-pattern/animation.html) | Dễ | KMP prefix function |
 | 468 | [Validate IP Address](#p0468) | Trung bình | Split on the separator and check each part |
 | 482 | [License Key Formatting](#p0482) | Dễ | Strip dashes, then group from the right |
 | 520 | [Detect Capital](#p0520) | Dễ | Count capitals and check the three allowed patterns |
@@ -247,38 +247,38 @@ flowchart TD
 | 3456 | [Find Special Substring of Length K](#p3456) | Dễ | Scan maximal runs |
 | 3474 | [Lexicographically Smallest Generated String](#p3474) · [▶ Hoạt hình](../../hard/3474-lexicographically-smallest-generated-string/animation.html) | Khó | Greedy fill then break windows from the right |
 | 3498 | [Reverse Degree of a String](#p3498) | Dễ | Single pass with weighted sum |
-| 3499 | [Maximize Active Section with Trade I](#p3499) | Trung bình | Run-length encoding, best adjacent pair of zero runs |
-| 3503 | [Longest Palindrome After Substring Concatenation I](#p3503) | Trung bình | Mirror-match DP + longest palindrome at each boundary |
-| 3517 | [Smallest Palindromic Rearrangement I](#p3517) | Trung bình | Counting sort of the first half |
-| 3529 | [Count Cells in Overlapping Horizontal and Vertical Substrings](#p3529) | Trung bình | KMP on row-major and column-major strings, difference array coverage |
+| 3499 | [Maximize Active Section with Trade I](#p3499) · [▶ Hoạt hình](../../medium/3499-maximize-active-section-with-trade-i/animation.html) | Trung bình | Run-length encoding, best adjacent pair of zero runs |
+| 3503 | [Longest Palindrome After Substring Concatenation I](#p3503) · [▶ Hoạt hình](../../medium/3503-longest-palindrome-after-substring-concatenation-i/animation.html) | Trung bình | Mirror-match DP + longest palindrome at each boundary |
+| 3517 | [Smallest Palindromic Rearrangement I](#p3517) · [▶ Hoạt hình](../../medium/3517-smallest-palindromic-rearrangement-i/animation.html) | Trung bình | Counting sort of the first half |
+| 3529 | [Count Cells in Overlapping Horizontal and Vertical Substrings](#p3529) · [▶ Hoạt hình](../../medium/3529-count-cells-in-overlapping-horizontal-and-vertical-substrings/animation.html) | Trung bình | KMP on row-major and column-major strings, difference array coverage |
 | 3541 | [Find Most Frequent Vowel and Consonant](#p3541) | Dễ | Letter counting |
 | 3545 | [Minimum Deletions for At Most K Distinct Characters](#p3545) | Dễ | Greedy: delete the rarest letters |
-| 3556 | [Sum of Largest Prime Substrings](#p3556) | Trung bình | Enumerate substrings, trial-division primality |
+| 3556 | [Sum of Largest Prime Substrings](#p3556) · [▶ Hoạt hình](../../medium/3556-sum-of-largest-prime-substrings/animation.html) | Trung bình | Enumerate substrings, trial-division primality |
 | 3582 | [Generate Tag for Video Caption](#p3582) | Dễ | String building and filtering |
-| 3598 | [Longest Common Prefix Between Adjacent Strings After Removals](#p3598) | Trung bình | Prefix and suffix maxima of adjacent LCPs |
+| 3598 | [Longest Common Prefix Between Adjacent Strings After Removals](#p3598) · [▶ Hoạt hình](../../medium/3598-longest-common-prefix-between-adjacent-strings-after-removals/animation.html) | Trung bình | Prefix and suffix maxima of adjacent LCPs |
 | 3602 | [Hexadecimal and Hexatrigesimal Conversion](#p3602) | Dễ | Base conversion by repeated division |
-| 3612 | [Process String with Special Operations I](#p3612) | Trung bình | Direct simulation |
+| 3612 | [Process String with Special Operations I](#p3612) · [▶ Hoạt hình](../../medium/3612-process-string-with-special-operations-i/animation.html) | Trung bình | Direct simulation |
 | 3614 | [Process String with Special Operations II](#p3614) · [▶ Hoạt hình](../../hard/3614-process-string-with-special-operations-ii/animation.html) | Khó | Track lengths forward, map the index backward |
-| 3675 | [Minimum Operations to Transform String](#p3675) | Trung bình | Greedy: distance of the smallest non-'a' letter |
+| 3675 | [Minimum Operations to Transform String](#p3675) · [▶ Hoạt hình](../../medium/3675-minimum-operations-to-transform-string/animation.html) | Trung bình | Greedy: distance of the smallest non-'a' letter |
 | 3692 | [Majority Frequency Characters](#p3692) | Dễ | Count letters, then group letters by count |
 | 3707 | [Equal Score Substrings](#p3707) | Dễ | Prefix sum split |
-| 3713 | [Longest Balanced Substring I](#p3713) | Trung bình | Enumerate start, extend end with counts |
-| 3714 | [Longest Balanced Substring II](#p3714) | Trung bình | Prefix count differences in a hash map |
-| 3720 | [Lexicographically Smallest Permutation Greater Than Target](#p3720) | Trung bình | Greedy longest matching prefix with counts |
+| 3713 | [Longest Balanced Substring I](#p3713) · [▶ Hoạt hình](../../medium/3713-longest-balanced-substring-i/animation.html) | Trung bình | Enumerate start, extend end with counts |
+| 3714 | [Longest Balanced Substring II](#p3714) · [▶ Hoạt hình](../../medium/3714-longest-balanced-substring-ii/animation.html) | Trung bình | Prefix count differences in a hash map |
+| 3720 | [Lexicographically Smallest Permutation Greater Than Target](#p3720) · [▶ Hoạt hình](../../medium/3720-lexicographically-smallest-permutation-greater-than-target/animation.html) | Trung bình | Greedy longest matching prefix with counts |
 | 3734 | [Lexicographically Smallest Palindromic Permutation Greater Than Target](#p3734) · [▶ Hoạt hình](../../hard/3734-lexicographically-smallest-palindromic-permutation-greater-than-target/animation.html) | Khó | Enumerate the first position that exceeds target in the first half |
 | 3750 | [Minimum Number of Flips to Reverse Binary String](#p3750) | Dễ | Compare mirrored bits |
-| 3760 | [Maximum Substrings With Distinct Start](#p3760) | Trung bình | Count distinct characters |
-| 3784 | [Minimum Deletion Cost to Make All Characters Equal](#p3784) | Trung bình | Total cost minus the largest per-character cost sum |
+| 3760 | [Maximum Substrings With Distinct Start](#p3760) · [▶ Hoạt hình](../../medium/3760-maximum-substrings-with-distinct-start/animation.html) | Trung bình | Count distinct characters |
+| 3784 | [Minimum Deletion Cost to Make All Characters Equal](#p3784) · [▶ Hoạt hình](../../medium/3784-minimum-deletion-cost-to-make-all-characters-equal/animation.html) | Trung bình | Total cost minus the largest per-character cost sum |
 | 3798 | [Largest Even Number](#p3798) | Dễ | Cut after the last even digit |
-| 3800 | [Minimum Cost to Make Two Binary Strings Equal](#p3800) | Trung bình | Greedy pairing of mismatch types |
+| 3800 | [Minimum Cost to Make Two Binary Strings Equal](#p3800) · [▶ Hoạt hình](../../medium/3800-minimum-cost-to-make-two-binary-strings-equal/animation.html) | Trung bình | Greedy pairing of mismatch types |
 | 3813 | [Vowel-Consonant Score](#p3813) | Dễ | Count vowels and consonants, skipping digits and spaces |
 | 3816 | [Lexicographically Smallest String After Deleting Duplicate Characters](#p3816) · [▶ Hoạt hình](../../hard/3816-lexicographically-smallest-string-after-deleting-duplicate-characters/animation.html) | Khó | Monotonic stack that keeps one copy of each letter, then trims the tail |
 | 3838 | [Weighted Word Mapping](#p3838) | Dễ | Direct simulation with modular mapping |
-| 3844 | [Longest Almost-Palindromic Substring](#p3844) | Trung bình | Center expansion with one skip |
-| 3849 | [Maximum Bitwise XOR After Rearrangement](#p3849) | Trung bình | Greedy from the most significant bit |
-| 3853 | [Merge Close Characters](#p3853) | Trung bình | Direct simulation of the merge rule |
+| 3844 | [Longest Almost-Palindromic Substring](#p3844) · [▶ Hoạt hình](../../medium/3844-longest-almost-palindromic-substring/animation.html) | Trung bình | Center expansion with one skip |
+| 3849 | [Maximum Bitwise XOR After Rearrangement](#p3849) · [▶ Hoạt hình](../../medium/3849-maximum-bitwise-xor-after-rearrangement/animation.html) | Trung bình | Greedy from the most significant bit |
+| 3853 | [Merge Close Characters](#p3853) · [▶ Hoạt hình](../../medium/3853-merge-close-characters/animation.html) | Trung bình | Direct simulation of the merge rule |
 | 3856 | [Trim Trailing Vowels](#p3856) | Dễ | Scan back from the end |
-| 3863 | [Minimum Operations to Sort a String](#p3863) | Trung bình | Case analysis on where the minimum and maximum characters sit |
+| 3863 | [Minimum Operations to Sort a String](#p3863) · [▶ Hoạt hình](../../medium/3863-minimum-operations-to-sort-a-string/animation.html) | Trung bình | Case analysis on where the minimum and maximum characters sit |
 | 3864 | [Minimum Cost to Partition a Binary String](#p3864) · [▶ Hoạt hình](../../hard/3864-minimum-cost-to-partition-a-binary-string/animation.html) | Khó | Divide and conquer over halves with prefix counts |
 | 3894 | [Traffic Signal Color](#p3894) | Dễ | Simple conditionals |
 | 3900 | [Longest Balanced Substring After One Swap](#p3900) · [▶ Hoạt hình](../../medium/3900-longest-balanced-substring-after-one-swap/animation.html) | Trung bình | Prefix balance with position lists and binary search |
@@ -521,7 +521,7 @@ Ghép các hàng: hàng 0 `PAHN`, hàng 1 `APLSIIG`, hàng 2 `YIR`, kết quả 
 
 ## <a id="p0008"></a>8. String to Integer (atoi)
 
-**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/string-to-integer-atoi/) · [Lời giải 4 ngôn ngữ](../../medium/0008-string-to-integer-atoi/)
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/string-to-integer-atoi/) · [Lời giải 4 ngôn ngữ](../../medium/0008-string-to-integer-atoi/) · **[▶ Xem hoạt hình](../../medium/0008-string-to-integer-atoi/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1175,7 +1175,7 @@ Máy trạng thái "đầy đủ" có các trạng thái rõ ràng (dấu, phầ
 
 ## <a id="p0067"></a>67. Add Binary
 
-**Độ khó:** Trung bình · **Tag:** Math, String, Bit Manipulation, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/add-binary/) · [Lời giải 4 ngôn ngữ](../../medium/0067-add-binary/)
+**Độ khó:** Trung bình · **Tag:** Math, String, Bit Manipulation, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/add-binary/) · [Lời giải 4 ngôn ngữ](../../medium/0067-add-binary/) · **[▶ Xem hoạt hình](../../medium/0067-add-binary/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2058,7 +2058,7 @@ flowchart LR
 
 ## <a id="p0415"></a>415. Add Strings
 
-**Độ khó:** Dễ · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/add-strings/) · [Lời giải 4 ngôn ngữ](../../easy/0415-add-strings/)
+**Độ khó:** Dễ · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/add-strings/) · [Lời giải 4 ngôn ngữ](../../easy/0415-add-strings/) · **[▶ Xem hoạt hình](../../easy/0415-add-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2274,7 +2274,7 @@ Chỉ những bước đi qua một bội của 3 mới có lời. Dãy đang �
 
 ## <a id="p0434"></a>434. Number of Segments in a String
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-segments-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0434-number-of-segments-in-a-string/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-segments-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0434-number-of-segments-in-a-string/) · **[▶ Xem hoạt hình](../../easy/0434-number-of-segments-in-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2372,7 +2372,7 @@ flowchart TD
 
 ## <a id="p0459"></a>459. Repeated Substring Pattern
 
-**Độ khó:** Dễ · **Tag:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/repeated-substring-pattern/) · [Lời giải 4 ngôn ngữ](../../easy/0459-repeated-substring-pattern/)
+**Độ khó:** Dễ · **Tag:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/repeated-substring-pattern/) · [Lời giải 4 ngôn ngữ](../../easy/0459-repeated-substring-pattern/) · **[▶ Xem hoạt hình](../../easy/0459-repeated-substring-pattern/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22627,7 +22627,7 @@ Với `"zaza"`: `1×1 + 26×2 + 1×3 + 26×4 = 160`.
 
 ## <a id="p3499"></a>3499. Maximize Active Section with Trade I
 
-**Độ khó:** Trung bình · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-active-section-with-trade-i/) · [Lời giải 4 ngôn ngữ](../../medium/3499-maximize-active-section-with-trade-i/)
+**Độ khó:** Trung bình · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-active-section-with-trade-i/) · [Lời giải 4 ngôn ngữ](../../medium/3499-maximize-active-section-with-trade-i/) · **[▶ Xem hoạt hình](../../medium/3499-maximize-active-section-with-trade-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22733,7 +22733,7 @@ flowchart TD
 
 ## <a id="p3503"></a>3503. Longest Palindrome After Substring Concatenation I
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindrome-after-substring-concatenation-i/) · [Lời giải 4 ngôn ngữ](../../medium/3503-longest-palindrome-after-substring-concatenation-i/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindrome-after-substring-concatenation-i/) · [Lời giải 4 ngôn ngữ](../../medium/3503-longest-palindrome-after-substring-concatenation-i/) · **[▶ Xem hoạt hình](../../medium/3503-longest-palindrome-after-substring-concatenation-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22848,7 +22848,7 @@ flowchart TD
 
 ## <a id="p3517"></a>3517. Smallest Palindromic Rearrangement I
 
-**Độ khó:** Trung bình · **Tag:** String, Sorting, Counting Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-palindromic-rearrangement-i/) · [Lời giải 4 ngôn ngữ](../../medium/3517-smallest-palindromic-rearrangement-i/)
+**Độ khó:** Trung bình · **Tag:** String, Sorting, Counting Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-palindromic-rearrangement-i/) · [Lời giải 4 ngôn ngữ](../../medium/3517-smallest-palindromic-rearrangement-i/) · **[▶ Xem hoạt hình](../../medium/3517-smallest-palindromic-rearrangement-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22949,7 +22949,7 @@ flowchart TD
 
 ## <a id="p3529"></a>3529. Count Cells in Overlapping Horizontal and Vertical Substrings
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Rolling Hash, String Matching, Matrix, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/count-cells-in-overlapping-horizontal-and-vertical-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3529-count-cells-in-overlapping-horizontal-and-vertical-substrings/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Rolling Hash, String Matching, Matrix, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/count-cells-in-overlapping-horizontal-and-vertical-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3529-count-cells-in-overlapping-horizontal-and-vertical-substrings/) · **[▶ Xem hoạt hình](../../medium/3529-count-cells-in-overlapping-horizontal-and-vertical-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23244,7 +23244,7 @@ flowchart LR
 
 ## <a id="p3556"></a>3556. Sum of Largest Prime Substrings
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String, Sorting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-largest-prime-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3556-sum-of-largest-prime-substrings/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String, Sorting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-largest-prime-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3556-sum-of-largest-prime-substrings/) · **[▶ Xem hoạt hình](../../medium/3556-sum-of-largest-prime-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23453,7 +23453,7 @@ flowchart TD
 
 ## <a id="p3598"></a>3598. Longest Common Prefix Between Adjacent Strings After Removals
 
-**Độ khó:** Trung bình · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-prefix-between-adjacent-strings-after-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3598-longest-common-prefix-between-adjacent-strings-after-removals/)
+**Độ khó:** Trung bình · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-prefix-between-adjacent-strings-after-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3598-longest-common-prefix-between-adjacent-strings-after-removals/) · **[▶ Xem hoạt hình](../../medium/3598-longest-common-prefix-between-adjacent-strings-after-removals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23660,7 +23660,7 @@ flowchart LR
 
 ## <a id="p3612"></a>3612. Process String with Special Operations I
 
-**Độ khó:** Trung bình · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/process-string-with-special-operations-i/) · [Lời giải 4 ngôn ngữ](../../medium/3612-process-string-with-special-operations-i/)
+**Độ khó:** Trung bình · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/process-string-with-special-operations-i/) · [Lời giải 4 ngôn ngữ](../../medium/3612-process-string-with-special-operations-i/) · **[▶ Xem hoạt hình](../../medium/3612-process-string-with-special-operations-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23875,7 +23875,7 @@ flowchart LR
 
 ## <a id="p3675"></a>3675. Minimum Operations to Transform String
 
-**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-string/) · [Lời giải 4 ngôn ngữ](../../medium/3675-minimum-operations-to-transform-string/)
+**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-string/) · [Lời giải 4 ngôn ngữ](../../medium/3675-minimum-operations-to-transform-string/) · **[▶ Xem hoạt hình](../../medium/3675-minimum-operations-to-transform-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24184,7 +24184,7 @@ flowchart TD
 
 ## <a id="p3713"></a>3713. Longest Balanced Substring I
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Counting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-substring-i/) · [Lời giải 4 ngôn ngữ](../../medium/3713-longest-balanced-substring-i/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Counting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-substring-i/) · [Lời giải 4 ngôn ngữ](../../medium/3713-longest-balanced-substring-i/) · **[▶ Xem hoạt hình](../../medium/3713-longest-balanced-substring-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24289,7 +24289,7 @@ flowchart TD
 
 ## <a id="p3714"></a>3714. Longest Balanced Substring II
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-substring-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3714-longest-balanced-substring-ii/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-substring-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3714-longest-balanced-substring-ii/) · **[▶ Xem hoạt hình](../../medium/3714-longest-balanced-substring-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24401,7 +24401,7 @@ Trong JS/TS/C#, khóa hai thành phần được mã hóa thành một số (d�
 
 ## <a id="p3720"></a>3720. Lexicographically Smallest Permutation Greater Than Target
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Greedy, Counting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-permutation-greater-than-target/) · [Lời giải 4 ngôn ngữ](../../medium/3720-lexicographically-smallest-permutation-greater-than-target/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Greedy, Counting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-permutation-greater-than-target/) · [Lời giải 4 ngôn ngữ](../../medium/3720-lexicographically-smallest-permutation-greater-than-target/) · **[▶ Xem hoạt hình](../../medium/3720-lexicographically-smallest-permutation-greater-than-target/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24715,7 +24715,7 @@ flowchart TD
 
 ## <a id="p3760"></a>3760. Maximum Substrings With Distinct Start
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-substrings-with-distinct-start/) · [Lời giải 4 ngôn ngữ](../../medium/3760-maximum-substrings-with-distinct-start/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-substrings-with-distinct-start/) · [Lời giải 4 ngôn ngữ](../../medium/3760-maximum-substrings-with-distinct-start/) · **[▶ Xem hoạt hình](../../medium/3760-maximum-substrings-with-distinct-start/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24811,7 +24811,7 @@ flowchart TD
 
 ## <a id="p3784"></a>3784. Minimum Deletion Cost to Make All Characters Equal
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-deletion-cost-to-make-all-characters-equal/) · [Lời giải 4 ngôn ngữ](../../medium/3784-minimum-deletion-cost-to-make-all-characters-equal/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-deletion-cost-to-make-all-characters-equal/) · [Lời giải 4 ngôn ngữ](../../medium/3784-minimum-deletion-cost-to-make-all-characters-equal/) · **[▶ Xem hoạt hình](../../medium/3784-minimum-deletion-cost-to-make-all-characters-equal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25010,7 +25010,7 @@ flowchart LR
 
 ## <a id="p3800"></a>3800. Minimum Cost to Make Two Binary Strings Equal
 
-**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-two-binary-strings-equal/) · [Lời giải 4 ngôn ngữ](../../medium/3800-minimum-cost-to-make-two-binary-strings-equal/)
+**Độ khó:** Trung bình · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-two-binary-strings-equal/) · [Lời giải 4 ngôn ngữ](../../medium/3800-minimum-cost-to-make-two-binary-strings-equal/) · **[▶ Xem hoạt hình](../../medium/3800-minimum-cost-to-make-two-binary-strings-equal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25431,7 +25431,7 @@ flowchart LR
 
 ## <a id="p3844"></a>3844. Longest Almost-Palindromic Substring
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-almost-palindromic-substring/) · [Lời giải 4 ngôn ngữ](../../medium/3844-longest-almost-palindromic-substring/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-almost-palindromic-substring/) · [Lời giải 4 ngôn ngữ](../../medium/3844-longest-almost-palindromic-substring/) · **[▶ Xem hoạt hình](../../medium/3844-longest-almost-palindromic-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25541,7 +25541,7 @@ flowchart TD
 
 ## <a id="p3849"></a>3849. Maximum Bitwise XOR After Rearrangement
 
-**Độ khó:** Trung bình · **Tag:** String, Greedy, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-bitwise-xor-after-rearrangement/) · [Lời giải 4 ngôn ngữ](../../medium/3849-maximum-bitwise-xor-after-rearrangement/)
+**Độ khó:** Trung bình · **Tag:** String, Greedy, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-bitwise-xor-after-rearrangement/) · [Lời giải 4 ngôn ngữ](../../medium/3849-maximum-bitwise-xor-after-rearrangement/) · **[▶ Xem hoạt hình](../../medium/3849-maximum-bitwise-xor-after-rearrangement/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25644,7 +25644,7 @@ flowchart LR
 
 ## <a id="p3853"></a>3853. Merge Close Characters
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-close-characters/) · [Lời giải 4 ngôn ngữ](../../medium/3853-merge-close-characters/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-close-characters/) · [Lời giải 4 ngôn ngữ](../../medium/3853-merge-close-characters/) · **[▶ Xem hoạt hình](../../medium/3853-merge-close-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25846,7 +25846,7 @@ flowchart TD
 
 ## <a id="p3863"></a>3863. Minimum Operations to Sort a String
 
-**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/3863-minimum-operations-to-sort-a-string/)
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/3863-minimum-operations-to-sort-a-string/) · **[▶ Xem hoạt hình](../../medium/3863-minimum-operations-to-sort-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 

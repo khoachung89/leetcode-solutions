@@ -1,6 +1,6 @@
 # 3659. Partition Array Into K-Distinct Groups
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/partition-array-into-k-distinct-groups/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/partition-array-into-k-distinct-groups/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

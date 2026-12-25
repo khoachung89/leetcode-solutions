@@ -1,6 +1,6 @@
 # 3604. Minimum Time to Reach Destination in Directed Graph
 
-**Difficulty:** Medium · **Tags:** Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/)
+**Difficulty:** Medium · **Tags:** Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

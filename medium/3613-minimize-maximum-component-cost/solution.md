@@ -1,6 +1,6 @@
 # 3613. Minimize Maximum Component Cost
 
-**Difficulty:** Medium · **Tags:** Binary Search, Union-Find, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-maximum-component-cost/)
+**Difficulty:** Medium · **Tags:** Binary Search, Union-Find, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-maximum-component-cost/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

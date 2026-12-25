@@ -1,6 +1,6 @@
 # 387. First Unique Character in a String
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Queue, Counting · [Problem on LeetCode](https://leetcode.com/problems/first-unique-character-in-a-string/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Queue, Counting · [Problem on LeetCode](https://leetcode.com/problems/first-unique-character-in-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

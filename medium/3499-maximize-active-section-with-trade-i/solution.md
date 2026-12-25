@@ -1,6 +1,6 @@
 # 3499. Maximize Active Section with Trade I
 
-**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximize-active-section-with-trade-i/)
+**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximize-active-section-with-trade-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

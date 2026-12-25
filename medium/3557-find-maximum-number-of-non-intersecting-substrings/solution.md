@@ -1,6 +1,6 @@
 # 3557. Find Maximum Number of Non Intersecting Substrings
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-number-of-non-intersecting-substrings/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-number-of-non-intersecting-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

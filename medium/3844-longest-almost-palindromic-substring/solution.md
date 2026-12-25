@@ -1,6 +1,6 @@
 # 3844. Longest Almost-Palindromic Substring
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-almost-palindromic-substring/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-almost-palindromic-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the longest substring that turns into a palindrome once exactly one of its characters is deleted.

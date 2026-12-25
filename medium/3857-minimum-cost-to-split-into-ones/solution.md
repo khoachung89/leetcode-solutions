@@ -1,6 +1,6 @@
 # 3857. Minimum Cost to Split into Ones
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-split-into-ones/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-split-into-ones/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

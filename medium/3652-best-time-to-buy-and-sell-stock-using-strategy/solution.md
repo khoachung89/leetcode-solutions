@@ -1,6 +1,6 @@
 # 3652. Best Time to Buy and Sell Stock using Strategy
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3805. Count Caesar Cipher Pairs
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-caesar-cipher-pairs/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-caesar-cipher-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3517. Smallest Palindromic Rearrangement I
 
-**Difficulty:** Medium · **Tags:** String, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/smallest-palindromic-rearrangement-i/)
+**Difficulty:** Medium · **Tags:** String, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/smallest-palindromic-rearrangement-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

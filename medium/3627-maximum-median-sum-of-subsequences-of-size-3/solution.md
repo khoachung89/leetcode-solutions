@@ -1,6 +1,6 @@
 # 3627. Maximum Median Sum of Subsequences of Size 3
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-median-sum-of-subsequences-of-size-3/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-median-sum-of-subsequences-of-size-3/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

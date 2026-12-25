@@ -1,6 +1,6 @@
 # 3649. Number of Perfect Pairs
 
-**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-perfect-pairs/)
+**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-perfect-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

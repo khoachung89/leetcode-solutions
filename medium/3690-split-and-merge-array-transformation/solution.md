@@ -1,6 +1,6 @@
 # 3690. Split and Merge Array Transformation
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/split-and-merge-array-transformation/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/split-and-merge-array-transformation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

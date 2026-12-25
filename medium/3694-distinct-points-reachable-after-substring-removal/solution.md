@@ -1,6 +1,6 @@
 # 3694. Distinct Points Reachable After Substring Removal
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/distinct-points-reachable-after-substring-removal/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/distinct-points-reachable-after-substring-removal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

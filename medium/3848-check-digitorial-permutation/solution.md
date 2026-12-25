@@ -1,6 +1,6 @@
 # 3848. Check Digitorial Permutation
 
-**Difficulty:** Medium · **Tags:** Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-digitorial-permutation/)
+**Difficulty:** Medium · **Tags:** Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-digitorial-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Decide whether the digits of `n` can be arranged (with no leading zero) into a number that equals the sum of the factorials of its own digits.

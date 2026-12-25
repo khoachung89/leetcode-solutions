@@ -1,6 +1,6 @@
 # 3664. Two-Letter Card Game
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/two-letter-card-game/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/two-letter-card-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3577. Count the Number of Computer Unlocking Permutations
 
-**Difficulty:** Medium · **Tags:** Array, Math, Brainteaser, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-computer-unlocking-permutations/)
+**Difficulty:** Medium · **Tags:** Array, Math, Brainteaser, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-computer-unlocking-permutations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

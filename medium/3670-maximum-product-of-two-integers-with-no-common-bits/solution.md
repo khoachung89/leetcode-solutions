@@ -1,6 +1,6 @@
 # 3670. Maximum Product of Two Integers With No Common Bits
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-two-integers-with-no-common-bits/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-two-integers-with-no-common-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

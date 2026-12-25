@@ -1,6 +1,6 @@
 # 459. Repeated Substring Pattern
 
-**Difficulty:** Easy · **Tags:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/repeated-substring-pattern/)
+**Difficulty:** Easy · **Tags:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/repeated-substring-pattern/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

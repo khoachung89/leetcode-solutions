@@ -1,6 +1,6 @@
 # 24. Swap Nodes in Pairs
 
-**Difficulty:** Medium · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/swap-nodes-in-pairs/)
+**Difficulty:** Medium · **Tags:** Linked List, Recursion · [Problem on LeetCode](https://leetcode.com/problems/swap-nodes-in-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

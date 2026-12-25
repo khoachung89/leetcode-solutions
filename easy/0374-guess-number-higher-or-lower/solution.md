@@ -1,6 +1,6 @@
 # 374. Guess Number Higher or Lower
 
-**Difficulty:** Easy · **Tags:** Binary Search, Interactive · [Problem on LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower/)
+**Difficulty:** Easy · **Tags:** Binary Search, Interactive · [Problem on LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

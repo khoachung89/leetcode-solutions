@@ -1,6 +1,6 @@
 # 3558. Number of Ways to Assign Edge Weights I
 
-**Difficulty:** Medium · **Tags:** Math, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-i/)
+**Difficulty:** Medium · **Tags:** Math, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

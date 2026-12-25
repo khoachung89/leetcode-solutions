@@ -1,6 +1,6 @@
 # 3790. Smallest All-Ones Multiple
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/smallest-all-ones-multiple/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/smallest-all-ones-multiple/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For a positive integer `k`, find the shortest number written only with the digit 1 (1, 11, 111, ...) that `k` divides, and return how many digits it has, or `-1` if there is none.

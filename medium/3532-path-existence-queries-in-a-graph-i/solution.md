@@ -1,6 +1,6 @@
 # 3532. Path Existence Queries in a Graph I
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/path-existence-queries-in-a-graph-i/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/path-existence-queries-in-a-graph-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3543. Maximum Weighted K-Edge Path
 
-**Difficulty:** Medium · **Tags:** Hash Table, Dynamic Programming, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-weighted-k-edge-path/)
+**Difficulty:** Medium · **Tags:** Hash Table, Dynamic Programming, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-weighted-k-edge-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

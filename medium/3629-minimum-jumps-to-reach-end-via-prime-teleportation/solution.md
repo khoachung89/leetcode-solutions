@@ -1,6 +1,6 @@
 # 3629. Minimum Jumps to Reach End via Prime Teleportation
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Breadth-First Search, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Breadth-First Search, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

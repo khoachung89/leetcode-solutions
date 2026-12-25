@@ -1,6 +1,6 @@
 # 3599. Partition Array to Minimize XOR
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/partition-array-to-minimize-xor/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/partition-array-to-minimize-xor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

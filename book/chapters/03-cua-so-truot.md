@@ -144,14 +144,14 @@ flowchart TD
 | 3413 | [Maximum Coins From K Consecutive Bags](#p3413) | Trung bình | Sliding window anchored at segment ends, run on the line and its mirror |
 | 3439 | [Reschedule Meetings for Maximum Free Time I](#p3439) | Trung bình | Sliding window over gaps |
 | 3445 | [Maximum Difference Between Even and Odd Frequency II](#p3445) · [▶ Hoạt hình](../../hard/3445-maximum-difference-between-even-and-odd-frequency-ii/animation.html) | Khó | Prefix sums with parity states and two pointers |
-| 3578 | [Count Partitions With Max-Min Difference at Most K](#p3578) | Trung bình | Prefix-sum DP with monotonic deques |
-| 3589 | [Count Prime-Gap Balanced Subarrays](#p3589) | Trung bình | Sieve plus sliding window with monotonic deques |
-| 3634 | [Minimum Removals to Balance Array](#p3634) | Trung bình | Sort + sliding window |
-| 3652 | [Best Time to Buy and Sell Stock using Strategy](#p3652) | Trung bình | Prefix sums over every fixed-size window |
-| 3679 | [Minimum Discards to Balance Inventory](#p3679) | Trung bình | Greedy sliding window over kept items |
-| 3694 | [Distinct Points Reachable After Substring Removal](#p3694) | Trung bình | Fixed-size sliding window with a set of displacements |
-| 3795 | [Minimum Subarray Length With Distinct Sum At Least K](#p3795) | Trung bình | Sliding window with value counts |
-| 3835 | [Count Subarrays With Cost Less Than or Equal to K](#p3835) | Trung bình | Sliding window with monotonic max and min deques |
+| 3578 | [Count Partitions With Max-Min Difference at Most K](#p3578) · [▶ Hoạt hình](../../medium/3578-count-partitions-with-max-min-difference-at-most-k/animation.html) | Trung bình | Prefix-sum DP with monotonic deques |
+| 3589 | [Count Prime-Gap Balanced Subarrays](#p3589) · [▶ Hoạt hình](../../medium/3589-count-prime-gap-balanced-subarrays/animation.html) | Trung bình | Sieve plus sliding window with monotonic deques |
+| 3634 | [Minimum Removals to Balance Array](#p3634) · [▶ Hoạt hình](../../medium/3634-minimum-removals-to-balance-array/animation.html) | Trung bình | Sort + sliding window |
+| 3652 | [Best Time to Buy and Sell Stock using Strategy](#p3652) · [▶ Hoạt hình](../../medium/3652-best-time-to-buy-and-sell-stock-using-strategy/animation.html) | Trung bình | Prefix sums over every fixed-size window |
+| 3679 | [Minimum Discards to Balance Inventory](#p3679) · [▶ Hoạt hình](../../medium/3679-minimum-discards-to-balance-inventory/animation.html) | Trung bình | Greedy sliding window over kept items |
+| 3694 | [Distinct Points Reachable After Substring Removal](#p3694) · [▶ Hoạt hình](../../medium/3694-distinct-points-reachable-after-substring-removal/animation.html) | Trung bình | Fixed-size sliding window with a set of displacements |
+| 3795 | [Minimum Subarray Length With Distinct Sum At Least K](#p3795) · [▶ Hoạt hình](../../medium/3795-minimum-subarray-length-with-distinct-sum-at-least-k/animation.html) | Trung bình | Sliding window with value counts |
+| 3835 | [Count Subarrays With Cost Less Than or Equal to K](#p3835) · [▶ Hoạt hình](../../medium/3835-count-subarrays-with-cost-less-than-or-equal-to-k/animation.html) | Trung bình | Sliding window with monotonic max and min deques |
 | 3859 | [Count Subarrays With K Distinct Integers](#p3859) · [▶ Hoạt hình](../../hard/3859-count-subarrays-with-k-distinct-integers/animation.html) | Khó | Two sliding windows for exactly k distinct plus a lazy min-heap of m-th-last positions |
 | 3969 | [Valid Subarrays With Matching Sum Digits I](#p3969) · [▶ Hoạt hình](../../medium/3969-valid-subarrays-with-matching-sum-digits-i/animation.html) | Trung bình | Enumerate all subarrays with running sums |
 | 4032 | [Longest Subarray With at Most K Distinct Prime Factors](#p4032) · [▶ Hoạt hình](../../medium/4032-longest-subarray-with-at-most-k-distinct-prime-factors/animation.html) | Trung bình | Sliding window + SPF sieve |
@@ -11846,7 +11846,7 @@ Vì sao chỉ cần min trong từng ngăn? Các `l` trong cùng ngăn đều th
 
 ## <a id="p3578"></a>3578. Count Partitions With Max-Min Difference at Most K
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [Lời giải 4 ngôn ngữ](../../medium/3578-count-partitions-with-max-min-difference-at-most-k/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Queue, Sliding Window, Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/) · [Lời giải 4 ngôn ngữ](../../medium/3578-count-partitions-with-max-min-difference-at-most-k/) · **[▶ Xem hoạt hình](../../medium/3578-count-partitions-with-max-min-difference-at-most-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11956,7 +11956,7 @@ flowchart TD
 
 ## <a id="p3589"></a>3589. Count Prime-Gap Balanced Subarrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Queue, Sliding Window, Number Theory, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/3589-count-prime-gap-balanced-subarrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Queue, Sliding Window, Number Theory, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prime-gap-balanced-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/3589-count-prime-gap-balanced-subarrays/) · **[▶ Xem hoạt hình](../../medium/3589-count-prime-gap-balanced-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12063,7 +12063,7 @@ flowchart TD
 
 ## <a id="p3634"></a>3634. Minimum Removals to Balance Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-removals-to-balance-array/) · [Lời giải 4 ngôn ngữ](../../medium/3634-minimum-removals-to-balance-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-removals-to-balance-array/) · [Lời giải 4 ngôn ngữ](../../medium/3634-minimum-removals-to-balance-array/) · **[▶ Xem hoạt hình](../../medium/3634-minimum-removals-to-balance-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12163,7 +12163,7 @@ flowchart TD
 
 ## <a id="p3652"></a>3652. Best Time to Buy and Sell Stock using Strategy
 
-**Độ khó:** Trung bình · **Tag:** Array, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/) · [Lời giải 4 ngôn ngữ](../../medium/3652-best-time-to-buy-and-sell-stock-using-strategy/)
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/) · [Lời giải 4 ngôn ngữ](../../medium/3652-best-time-to-buy-and-sell-stock-using-strategy/) · **[▶ Xem hoạt hình](../../medium/3652-best-time-to-buy-and-sell-stock-using-strategy/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12273,7 +12273,7 @@ flowchart TD
 
 ## <a id="p3679"></a>3679. Minimum Discards to Balance Inventory
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Simulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-discards-to-balance-inventory/) · [Lời giải 4 ngôn ngữ](../../medium/3679-minimum-discards-to-balance-inventory/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Simulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-discards-to-balance-inventory/) · [Lời giải 4 ngôn ngữ](../../medium/3679-minimum-discards-to-balance-inventory/) · **[▶ Xem hoạt hình](../../medium/3679-minimum-discards-to-balance-inventory/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12378,7 +12378,7 @@ flowchart LR
 
 ## <a id="p3694"></a>3694. Distinct Points Reachable After Substring Removal
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-points-reachable-after-substring-removal/) · [Lời giải 4 ngôn ngữ](../../medium/3694-distinct-points-reachable-after-substring-removal/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/distinct-points-reachable-after-substring-removal/) · [Lời giải 4 ngôn ngữ](../../medium/3694-distinct-points-reachable-after-substring-removal/) · **[▶ Xem hoạt hình](../../medium/3694-distinct-points-reachable-after-substring-removal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12481,7 +12481,7 @@ Trong JS/TS/C#, cặp `(dx, dy)` được gói thành một số: `(dx + k) · (
 
 ## <a id="p3795"></a>3795. Minimum Subarray Length With Distinct Sum At Least K
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-subarray-length-with-distinct-sum-at-least-k/) · [Lời giải 4 ngôn ngữ](../../medium/3795-minimum-subarray-length-with-distinct-sum-at-least-k/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-subarray-length-with-distinct-sum-at-least-k/) · [Lời giải 4 ngôn ngữ](../../medium/3795-minimum-subarray-length-with-distinct-sum-at-least-k/) · **[▶ Xem hoạt hình](../../medium/3795-minimum-subarray-length-with-distinct-sum-at-least-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12585,7 +12585,7 @@ flowchart TD
 
 ## <a id="p3835"></a>3835. Count Subarrays With Cost Less Than or Equal to K
 
-**Độ khó:** Trung bình · **Tag:** Array, Queue, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-cost-less-than-or-equal-to-k/) · [Lời giải 4 ngôn ngữ](../../medium/3835-count-subarrays-with-cost-less-than-or-equal-to-k/)
+**Độ khó:** Trung bình · **Tag:** Array, Queue, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-cost-less-than-or-equal-to-k/) · [Lời giải 4 ngôn ngữ](../../medium/3835-count-subarrays-with-cost-less-than-or-equal-to-k/) · **[▶ Xem hoạt hình](../../medium/3835-count-subarrays-with-cost-less-than-or-equal-to-k/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 326. Power of Three
 
-**Difficulty:** Easy · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/power-of-three/)
+**Difficulty:** Easy · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/power-of-three/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

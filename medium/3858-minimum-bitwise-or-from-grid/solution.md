@@ -1,6 +1,6 @@
 # 3858. Minimum Bitwise OR From Grid
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-bitwise-or-from-grid/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-bitwise-or-from-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

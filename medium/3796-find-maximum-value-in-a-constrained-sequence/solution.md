@@ -1,6 +1,6 @@
 # 3796. Find Maximum Value in a Constrained Sequence
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-value-in-a-constrained-sequence/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-value-in-a-constrained-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Build a sequence of `n` non-negative integers that starts at 0, where neighbours `i` and `i + 1` differ by at most `diff[i]` and some positions have an upper limit. Make the largest element as large as possible and return it.

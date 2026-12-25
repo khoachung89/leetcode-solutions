@@ -1,6 +1,6 @@
 # 3513. Number of Unique XOR Triplets I
 
-**Difficulty:** Medium · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-i/)
+**Difficulty:** Medium · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
