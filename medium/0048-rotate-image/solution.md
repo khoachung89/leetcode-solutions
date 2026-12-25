@@ -1,6 +1,6 @@
 # 48. Rotate Image
 
-**Difficulty:** Medium · **Tags:** Array, Math, Matrix · [Problem on LeetCode](https://leetcode.com/problems/rotate-image/)
+**Difficulty:** Medium · **Tags:** Array, Math, Matrix · [Problem on LeetCode](https://leetcode.com/problems/rotate-image/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
