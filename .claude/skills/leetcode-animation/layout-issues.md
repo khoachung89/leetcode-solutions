@@ -1,0 +1,170 @@
+# Trang còn lỗi bố cục nhỏ
+
+Kết quả `check.js --audit` ngày 2026-12-26 trên 2.133 trang: 1.975 trang sạch, 157 trang dưới đây còn lỗi (bài 1313 đã sửa xong). Mỗi dòng chỉ ghi lỗi đầu tiên của mỗi cỡ màn hình. Phần lớn là nhãn lấn mép hoặc chạm nhau vài điểm ảnh, nên xem ảnh trước khi sửa:
+
+    node .claude/skills/leetcode-animation/scripts/check.js --phone NNNN
+
+Sửa `tools/anim/NNNN.js`, chạy lại check.js cho sạch, đưa lên bằng `ship.sh --fix`, rồi xóa dòng tương ứng ở đây.
+
+## Lỗi ngay trong ví dụ có sẵn (nên sửa trước)
+
+- 0008: 360px step 4 [vi main] out: 91283472332
+- 0016: 360px step 6 [vi main] out: gần nhất −14, lệch 17
+- 0046: 360px step 5 [vi main] wider than box: bắt đầu
+- 0047: 360px step 3 [vi main] wider than box: bắt đầu
+- 0048: 360px step 1 [vi main] out: 0
+- 0052: 360px step 1 [en eight] out: count
+- 0054: 360px step 5 [vi main] out: bottom = 2
+- 0057: 360px step 1 [vi main] out: kết quả
+- 0060: 360px step 5 [vi big] out: kết quả
+- 0061: 360px step 14 [vi main] out: new_head
+- 0062: 360px step 1 [vi main] out: xuất phát
+- 0063: 360px step 1 [vi main] out: xuất phát
+- 0064: 360px step 1 [vi wide] out: xuất phát
+- 0065: 360px step 8 [vi main] overlap: seen_digit / ✓
+- 0073: 360px step 7 [vi main] overlap: hàng 0 vốn có 0? / không
+- 0074: 360px step 4 [vi main] out: từng hàng
+- 0075: 360px step 7 [vi long] wider than box: số 2
+- 0077: 360px step 5 [vi main] wider than box: bắt đầu
+- 0087: 360px step 8 [vi main] out: ✗ có phần không khớp
+- 0096: 360px step 17 [vi seven] overlap: 132 / = 132
+- 0113: 360px step 4 [vi main] out: result: lối dẫn tới path
+- 0117: 360px step 20 [vi main] box out
+- 0128: 360px step 9 [vi main] out: không có
+- 0137: 360px step 5 [vi main] out: đếm số 1
+- 0174: 360px step 1 [vi row] out: công chúa
+- 0233: 360px step 7 [en big] out: 82,488,329 full cycles, each cell is 1 number; 1120px step 10 [vi big] overlap: 82.488.330 / 82.488.330
+- 0273: 360px step 2 [vi main] out: (không tên)
+- 0282: 360px step 5 [vi main] out: đã chắc chắn
+- 0315: 360px step 6 [vi main] out: đã thấy
+- 0321: 360px step 7 [vi main] out: ngăn xếp
+- 0335: 360px step 1 [vi free] out: xuống
+- 0336: 360px step 7 [vi main] out: đảo ngược
+- 0352: 360px step 6 [vi main] out: v nằm trong L
+- 0440: 360px step 1 [vi big] wider than box: 1000
+- 0460: 360px step 3 [vi main] out: thao tác 5  LRU
+- 0466: 360px step 13 [vi main] out: chu kỳ
+- 0483: 360px step 1 [vi big] out: n = 1000000000000000000; 1120px step 1 [vi big] overlap: k = 999999999999999999: 1 + … + 999999999999999999 = 100000000000
+- 0488: 360px step 8 [vi split] wider than box: W
+- 0600: 360px step 8 [vi main] out: đang đếm
+- 0639: 360px step 4 [vi main] wider than box: 23 W
+- 0689: 360px step 6 [vi main] out: tốt nhất bên phải?
+- 0719: 360px step 12 [vi main] out: right
+- 0765: 360px step 13 [vi ring] out: 6, 7
+- 0793: 360px step 1 [vi main] box out
+- 0798: 360px step 6 [en main] out: number 2
+- 0810: 360px step 7 [en zero] out: XOR left if you erase the number above
+- 0843: 360px step 2 [vi main] out: Từ đoán; 1120px step 14 [vi four] overlap: m / a
+- 0857: 360px step 1 [vi main] out: chất lượng
+- 0879: 360px step 3 [vi four] out: 1 + 2 + 3 + 4
+- 0882: 360px step 4 [vi main] overlap: 1 nút mới / 2 nút mới
+- 0887: 360px step 4 [vi main] out: không vỡ: 2 trứng, 5 tầng trên
+- 0891: 360px step 7 [vi main] out: lớn nhất
+- 0899: 1120px step 1 [vi main] out: được chọn: 2 chữ
+- 0964: 360px step 3 [vi main] out: chữ số
+- 0987: 360px step 2 [vi main] out: cột; 1120px step 2 [vi main] out: cột
+- 1125: 360px step 4 [vi main] overlap: trống / 0
+- 1354: 360px step 1 [en big] wider than box: 900,000,001; 1120px step 1 [en big] wider than box: 900,000,001
+- 1558: 360px step 4 [vi main] out: đích; 1120px step 4 [vi main] out: đích
+- 1589: 360px step 4 [vi main] out: số lần; 1120px step 4 [vi main] out: số lần
+- 1671: 360px step 12 [vi main] out: xuống
+- 1691: 360px step 5 [vi lc] wider than box: 20·45·50
+- 1807: 360px step 1 [vi leet] wider than box: m
+- 1857: 360px step 3 [vi main] out: màu a
+- 1921: 360px step 1 [vi main] out: thành phố; 1120px step 1 [vi main] out: thành phố
+- 1981: 360px step 6 [vi main] out: hàng 2; 1120px step 6 [vi main] out: hàng 2
+- 1982: 360px step 1 [vi main] out: số tìm được
+- 1987: 360px step 4 [en main] out: ending in 1
+- 2070: 360px step 1 [vi main] out: lớn nhất
+- 2188: 360px step 1 [vi main] out: tốt nhất
+- 2234: 360px step 3 [vi main] out: số vườn đầy
+- 2242: 360px step 3 [vi main] out: cao nhất
+- 2449: 360px step 5 [en main] out: bottom
+- 2456: 360px step 1 [vi main] out: tổng; 1120px step 1 [vi main] out: tổng
+- 2458: 360px step 5 [vi leet] out: 3
+- 2493: 360px step 1 [vi main] out: số nhóm; 1120px step 1 [vi main] out: số nhóm
+- 2499: 360px step 1 [en main] out: bottom
+- 2606: 360px step 2 [vi leet] wider than box: −1000; 1120px step 2 [vi leet] wider than box: −1000
+- 2616: 360px step 2 [vi main] out: 2; 1120px step 2 [vi main] out: 2
+- 2681: 360px step 5 [vi same] out: mạnh nhất
+- 2827: 360px step 1 [vi big] wider than box: đến 1.000.000.000; 1120px step 1 [vi big] wider than box: đến 1.000.000.000
+- 2896: 360px step 6 [vi main] out: 3; 1120px step 6 [vi main] out: 3
+- 2976: 360px step 4 [vi ex1] wider than box: 10000; 1120px step 4 [vi ex1] wider than box: 10000
+- 3130: 360px step 5 [vi wide] out: mấy số 0
+- 3272: 360px step 3 [vi main] wider than box: 3663
+- 3332: 360px step 5 [vi main] out: đầu; 1120px step 5 [vi main] out: đầu
+- 3348: 360px step 6 [vi main] out: còn thiếu
+- 3403: 360px step 13 [vi main] out: b; 1120px step 13 [vi main] out: b
+- 3426: 360px step 8 [vi main] overlap: hàng 2 / 2×1×16 = 32; 1120px step 8 [vi main] overlap: hàng 2 / 2×1×16 = 32
+- 3449: 360px step 3 [vi main] wider than box: 4×5=20
+- 3463: 360px step 5 [vi main] box out
+- 3504: 360px step 6 [vi tmid] out: bắt đầu
+- 3528: 360px step 1 [vi ex1] wider than box: ×1000000000; 1120px step 1 [vi ex1] wider than box: ×1000000000
+- 3532: 360px step 2 [vi main] overlap: nhóm 0 / nhóm 0
+- 3624: 360px step 6 [vi main] out: cây của nhãn 2: số trong khối là số lần xuất hiện
+- 3640: 360px step 5 [vi main] out: xuống
+- 3743: 360px step 7 [vi main] out: chờ thấp hơn
+- 3756: 360px step 13 [vi leet] wider than box: 1234
+- 3797: 360px step 6 [vi main] out: hàng 1
+- 3800: 360px step 2 [en main] out: kind
+- 3826: 360px step 7 [vi main] out: 2 đoạn
+- 3848: 360px step 7 [vi main] wider than box: 40320; 1120px step 7 [vi main] wider than box: 40320
+- 3855: 360px step 7 [vi main] wider than box: 1 : 9 lần
+- 3906: 360px step 13 [vi large] wider than box: 200000; 1120px step 11 [vi large] wider than box: 8000
+- 3915: 360px step 5 [vi main] out: xuống
+- 4022: 360px step 1 [vi ex1] wider than box: k = 1000000000000000; 1120px step 1 [vi ex1] wider than box: k = 1000000000000000
+- 4059: 360px step 1 [en two] out: length
+- 4064: 360px step 4 [vi main] out: số dư
+- 4095: 360px step 9 [en main] overlap: copy 2 / copy 3
+- 4105: 360px step 5 [en huge] out: one common period
+- 4123: 360px step 8 [vi main] overlap: gần 0 / nhỏ nhất
+- 4131: 360px step 1 [vi ex1] wider than box: xyz#1000000000; 1120px step 1 [vi ex1] wider than box: xyz#1000000000
+
+## Chỉ gặp ở dữ liệu ngẫu nhiên
+
+- 0036: 360px step 7 [en random] overlap: 9 / 4
+- 0053: 360px step 5 [vi random] wider than box: + (−6)
+- 0071: 360px step 1 [en random] out: /tmp/tmp/tmp/a/b
+- 0080: 360px step 15 [vi random] out: cách hai ô
+- 0124: 360px step 6 [vi random] out: điểm cao nhất
+- 0139: 360px step 10 [vi random] wider than box: ab: mốc 2 sáng
+- 0147: 360px step 6 [en random] out: dummy
+- 0212: 360px step 35 [en random] out: ✓ scoe
+- 0220: 360px step 11 [vi random] out: cách 2 ✓
+- 0381: 360px step 12 [vi random] out: xoá, cũng là ô cuối
+- 0564: 360px step 10 [vi random] overlap: ngắn hơn / 99999
+- 0753: 360px step 1 [vi random] wider than box: 0000
+- 0768: 360px step 5 [vi random] out: lớn nhất: 1
+- 0847: 360px step 13 [vi random] overlap: 2 / 3
+- 1206: 360px step 1 [en random] wider than box: head
+- 1220: 360px step 16 [vi random] wider than box: a: 282
+- 1425: 360px step 1 [vi random] wider than box: −10
+- 1542: 360px step 8 [en random] wider than box: 12345
+- 1567: 360px step 4 [vi random] wider than box: −7
+- 1611: 1120px step 3 [vi random] overlap: → 10 / về phía 0
+- 1622: 360px step 9 [en random] wider than box: −17/3
+- 1655: 360px step 4 [en random] out: value 1
+- 1749: 360px step 10 [en random] out: −10
+- 1801: 360px step 10 [en random] overlap: 1 / −2; 1120px step 6 [vi random] overlap: 2 / −4
+- 1947: 1120px step 8 [vi random] wider than box: ABC: 10
+- 2065: 360px step 1 [vi random] overlap: 19 / 15
+- 2104: 360px step 4 [vi random] out: làm lớn nhất
+- 2130: 360px step 5 [vi random] out: nhanh
+- 2320: 360px step 14 [vi random] wider than box: 144
+- 2322: 360px step 3 [vi random] overlap: ⊕13 / 3
+- 2858: 360px step 2 [vi random] box out
+- 2902: 360px step 9 [vi random] out: thêm 2
+- 2999: 360px step 7 [vi random] out: = 6.000
+- 3017: 360px step 16 [vi random] wider than box: −10
+- 3154: 360px step 14 [en random] wider than box: +16
+- 3352: 360px step 8 [vi random] wider than box: +20
+- 3453: 360px step 2 [en random] out: 3.65
+- 3556: 360px step 2 [vi random] wider than box: 839688
+- 3681: 360px step 21 [vi random] out: tốt nhất
+- 3702: 360px step 5 [vi random] out: = 11; 1120px step 2 [vi random] out: = 14
+- 3862: 360px step 5 [vi random] wider than box: 200
+- 3867: 360px step 1 [vi random] out: lớn nhất
+- 3975: 360px step 1 [vi random] wider than box: 15–16
+- 3995: 360px step 10 [en random] out: +10
+- 4119: 360px step 9 [vi random] wider than box: 0100
+- 4141: 360px step 3 [vi random] out: 5
