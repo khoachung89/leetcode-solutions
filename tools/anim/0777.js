@@ -1,0 +1,47 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 777, Swap Adjacent in LR String. Read X as an empty place. L slides left, R slides right and nobody can jump over another. So match the first piece with the first, the second with the second, and check directions. Viewers play, pause, step or scrub, switch language, change speed and try random pairs of short strings, many of them reachable.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["RXLXXRXL", "XRLXRXLX"] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["RXXLRXRXL", "XRLXXRRLX"] },
+    ex1: { name: ["Khác thứ tự", "A different order"], input: ["XRLX", "XLRX"] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const n = r(1, 10), s = arr(n, () => "LRXXX"[r(0, 4)]), t = [...s]; if (r(0, 4)) { for (let q = 0; q < 14 && n > 1; q++) { const i = r(0, n - 2); if (t[i] === "X" && t[i + 1] === "L") { t[i] = "L"; t[i + 1] = "X"; } else if (t[i] === "R" && t[i + 1] === "X") { t[i] = "X"; t[i + 1] = "R"; } } if (!r(0, 3) && n > 1) { const i = r(0, n - 2); [t[i], t[i + 1]] = [t[i + 1], t[i]]; } } else for (let i = 0; i < n; i++) t[i] = "LRX"[r(0, 2)]; return [s.join(""), t.join("")];
+  },
+  code: [
+    ["ghép quân thứ nhất với thứ nhất, thứ hai với thứ hai…     (bỏ qua X)", "pair the first piece with the first, the second with the second…     (skip X)"],
+    ["với mỗi cặp, ở vị trí i bên trên và j bên dưới:", "for each pair, at index i above and j below:"],
+    ["    khác chữ:     trả về sai", "    different letters:     return false"],
+    ["    L mà j > i:     trả về sai", "    L with j > i:     return false"],
+    ["    R mà j < i:     trả về sai", "    R with j < i:     return false"],
+    ["thừa quân ở một bên:     trả về sai,     không thì đúng", "a piece is left over:     return false,     otherwise true"],
+  ],
+
+  record([s, t]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = s.length, sm = n <= 14 && t.length <= 14, a = [...s].map((c, i) => (c === "X" ? -1 : i)).filter((i) => i >= 0), b = [...t].map((c, i) => (c === "X" ? -1 : i)).filter((i) => i >= 0), S = []; let answer = s.length === t.length, why = 0; if (answer) for (let q = 0; q < Math.max(a.length, b.length); q++) { const i = a[q], j = b[q]; if (i == null || j == null) { answer = false; why = 5; if (sm) S.push({ q, i, j, w: 5 }); break; } const c = s[i], w = c !== t[j] ? 2 : c === "L" && j > i ? 3 : c === "R" && j < i ? 4 : 0; if (sm) S.push({ q, i, j, c, d: t[j], w }); if (w) { answer = false; why = w; break; } } const sa = a.map((i) => s[i]).join(""), sb = b.map((i) => t[i]).join(""), same = sa === sb;
+    push(0, ["Biến chuỗi trên thành chuỗi dưới", "Turn the top row into the bottom row"], ["Mỗi bước được đổi <b>XL thành LX</b>, hoặc <b>RX thành XR</b>. Đi bao nhiêu bước cũng được. Có tới được chuỗi dưới không?", "A step may change <b>XL to LX</b> or <b>RX to XR</b>. Take as many steps as you like. Can you reach the bottom row?"], { q: -1 });
+    push(0, answer ? ["Tới được", "Yes"] : ["Không tới được", "No"], [answer ? "Mọi quân đều trượt tới đúng chỗ." : "Có một quân không thể tới chỗ của nó.", answer ? "Every piece can slide to its place." : "Some piece cannot get to its place."], { q: -1 });
+    push(1, ["Bỏ hết X rồi so hai chuỗi?", "Drop all X and compare?"], same && !answer ? [`Cả hai đều còn "<b>${sm ? sa : ""}</b>", trông như được. Nhưng <b>hướng đi</b> cũng quan trọng. Còn thử mọi dãy bước thì có quá nhiều chuỗi.`, `Both leave "<b>${sm ? sa : ""}</b>", which looks fine. But <b>the direction</b> matters too. And trying all sequences of steps meets far too many strings.`] : ["Đó mới là một nửa: <b>hướng đi</b> cũng quan trọng. Còn thử mọi dãy bước thì có quá nhiều chuỗi.", "That is only half: <b>the direction</b> matters too. And trying all sequences of steps meets far too many strings."], { q: -1, tr: 1 });
+    push(2, ["X là chỗ trống, L và R là quân trượt", "X is empty, L and R are sliding pieces"], ["XL → LX: <b>L trượt sang trái</b>. RX → XR: <b>R trượt sang phải</b>. Không quân nào nhảy qua quân khác, nên quân thứ nhất phải về chỗ thứ nhất, quân thứ hai về chỗ thứ hai…", "XL → LX: <b>L slides left</b>. RX → XR: <b>R slides right</b>. No piece can jump another, so the first piece goes to the first place, the second to the second…"], { q: -1, ar: 1, lines: [0] });
+    if (sm) S.forEach((x) => push(2, x.w === 5 ? ["Số quân không bằng nhau", "Not the same number of pieces"] : x.w === 2 ? [`Cặp ${x.q + 1}: ${x.c} với ${x.d}`, `Pair ${x.q + 1}: ${x.c} with ${x.d}`] : [`Cặp ${x.q + 1}: ${x.c} từ ${x.i} tới ${x.j}`, `Pair ${x.q + 1}: ${x.c} from ${x.i} to ${x.j}`], x.w === 5 ? ["Có một quân không có chỗ ghép: <b>không được</b>.", "One piece has no partner: <b>impossible</b>."] : x.w === 2 ? ["Khác chữ, mà không quân nào vượt qua nhau được: <b>không được</b>.", "Different letters, and pieces cannot pass each other: <b>impossible</b>."] : x.w ? [`${x.c} chỉ trượt sang <b>${x.c === "L" ? "trái" : "phải"}</b>, mà chỗ cần tới lại ở bên ${x.c === "L" ? "phải" : "trái"}: <b>không được</b>.`, `${x.c} only slides <b>${x.c === "L" ? "left" : "right"}</b>, but its place is to the ${x.c === "L" ? "right" : "left"}: <b>impossible</b>.`] : [x.i === x.j ? "Đứng yên, ổn." : `Trượt sang ${x.c === "L" ? "trái" : "phải"}, đúng hướng.`, x.i === x.j ? "It stays, fine." : `It slides ${x.c === "L" ? "left" : "right"}, the right way.`], { q: x.q, bad: x.w ? 1 : 0, lines: x.w ? [1, x.w] : [1] })); else push(2, ["Xét từng cặp quân", "Check pair by pair"], [`${num(Math.min(a.length, b.length))} cặp.`, `${numE(Math.min(a.length, b.length))} pairs.`], { q: -1, lines: [1, 2, 3, 4] });
+    end([answer ? "<b>true</b>: tới được." : "<b>false</b>: không tới được.", answer ? "<b>true</b>: it can be reached." : "<b>false</b>: it cannot be reached."], ["Hai con trỏ chỉ đi tới: <b>O(n)</b>.", "Two pointers that only move on: <b>O(n)</b>."], ["Dịch luật đổi chữ thành <b>chuyển động</b>, rồi tìm điều không bao giờ đổi: ở đây là <b>thứ tự</b> các quân.", "Turn a rewriting rule into <b>movement</b> and look for what never changes: here the <b>order</b> of the pieces."], { q: S.length, bad: answer ? 0 : 1 });
+    return { answer, steps, s: sm ? s : "", t: sm ? t : "", a: sm ? a : [], b: sm ? b : [], ns: S.length, sm, answer };
+  },
+
+  draw(st, g, { s, t, a, b, ns, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(quá dài để vẽ)", "(too long to draw)"]); else { const n = Math.max(s.length, t.length), u = Math.min(40, (W - 12) / n), x0 = (W - n * u) / 2, X = (i) => x0 + (i + 0.5) * u, y1 = y + 34, y2 = y1 + 116, cl = (c) => (c === "L" ? "g0" : c === "R" ? "g1" : "line"), lim = st.done ? ns - 1 : st.q; for (let i = 0; i < n; i++) g.text("i" + i, X(i), y1 - 28, String(i), { size: 12, c: "soft" }); for (let q = 0; q <= lim && q < Math.max(a.length, b.length); q++) { const last = q === lim, bd = last && st.bad, c = bd ? "red" : "g2"; if (a[q] != null && b[q] != null) g.line("l" + q, X(a[q]), y1 + 17, X(b[q]), y2 - 19, { c, w: last && !st.done ? 4 : bd ? 4 : 2.4, arrow: true, layer: 0 }); } const row = (k, str, cy, P) => [...str].forEach((c, i) => { const q = P.indexOf(i), hot = q >= 0 && q === lim && (st.q >= 0 || st.done), bd = hot && st.bad; g.box(k + i, X(i), cy, u - 4, 34, { t: c === "X" ? "" : c, size: 17, bold: true, r: 7, c: bd ? "red" : cl(c), fill: c === "X" ? "pane" : "tint", on: hot && !st.done }); if (c === "X" && !st.ar && st.q < 0 && !st.done) g.text(k + "x" + i, X(i), cy, "X", { size: 14, c: "soft" }); }); row("s", s, y1, a); row("t", t, y2, b); if (st.ar) { a.forEach((i) => { const L = s[i] === "L", z = Math.min(26, u * 0.8); g.line("d" + i, X(i) + (L ? z / 2 : -z / 2), y1 + 30, X(i) - (L ? z / 2 : -z / 2), y1 + 30, { c: cl(s[i]), w: 3, arrow: true }); }); } y = y2 + 24; note("lg", ["L chỉ sang trái, R chỉ sang phải", "L only goes left, R only goes right"], { size: 12.5, c: "soft" }); }
+    if (st.done) ans(answer ? ["true: tới được", "true: reachable"] : ["false: không tới được", "false: not reachable"]);
+    g.text("floor", 0, y, "");
+  },
+};
