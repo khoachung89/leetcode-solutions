@@ -1,0 +1,50 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 842, Split Array into Fibonacci Sequence. Only the first two numbers are a free choice. After them every next number must be the sum of the last two, so each choice is simply followed until it fits to the end or breaks. Viewers play, pause, step or scrub, switch language, change speed and try random strings of up to twelve digits.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["12122436"] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["1101111"] },
+    ex1: { name: ["Số 0 đứng đầu", "A leading zero"], input: ["0123"] },
+  },
+  expected: (c) => (c.output && c.output["$check"] ? undefined : c.output),
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    if (r(0, 3)) { let a = r(0, 30), b = r(0, 30), s = `${a}${b}`; do { [a, b] = [b, a + b]; s += b; } while (s.length < 7 || (s.length < 10 && r(0, 1))); return [s.slice(0, 12)]; } return [arr(r(3, 8), () => r(0, 9)).join("")];
+  },
+  code: [
+    ["với mỗi cách chọn hai số đầu a, b:", "for each choice of the first two numbers a, b:"],
+    ["    (không quá 10 chữ số,     không có số 0 ở đầu)", "    (at most 10 digits,     no leading 0)"],
+    ["    lặp: cần = tổng hai số cuối", "    repeat: need = sum of the last two"],
+    ["        phần còn lại bắt đầu bằng cần:     nhận nó, đi tiếp", "        the rest starts with need:     take it, go on"],
+    ["        không thì bỏ cách chọn này", "        otherwise drop this choice"],
+    ["    hết chuỗi và có ít nhất ba số:     trả về dãy", "    string used up, at least three numbers:     return them"],
+    ["trả về rỗng", "return empty"],
+  ],
+
+  record([s]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = s.length, LM = 2 ** 31 - 1, T = []; let answer = [], tries = 0; out: for (let i = 1; i <= Math.min(10, n); i++) { const a = +s.slice(0, i); if ((i > 1 && s[0] === "0") || a > LM) break; for (let j = 1; j <= 10 && i + j <= n; j++) { const b = +s.slice(i, i + j); if ((j > 1 && s[i] === "0") || b > LM) break; tries++; const q = [a, b]; let p = i + j, need = 0; while (p < n) { need = q.at(-1) + q.at(-2); if (need > LM || !s.startsWith(String(need), p)) break; q.push(need); p += String(need).length; } const ok = p === n && q.length >= 3; T.push({ q, p, need: p < n ? need : null, ok }); if (ok) { answer = q; break out; } } } for (let i = 2; i < answer.length; i++) if (answer[i] !== answer[i - 1] + answer[i - 2]) throw new Error("sum"); if (answer.length && answer.join("") !== s) throw new Error("join"); const sm = n <= 14, G = []; if (sm) for (const t of T) { const e = !t.ok && t.q.length === 2, L = G.at(-1); if (e && L && L.g && L.g[0].q[0] === t.q[0]) L.g.push(t); else G.push(e ? { g: [t] } : { t }); } const show = G.length > 9 ? [...G.slice(0, 5), null, ...(answer.length ? [G.at(-1)] : [])] : G;
+    push(0, ["Cắt chuỗi thành dãy Fibonacci", "Cut the string into a Fibonacci run"], [`Cắt <b>${n > 14 ? s.slice(0, 13) + "…" : s}</b> thành ít nhất ba số, sao cho <b>từ số thứ ba, mỗi số bằng tổng hai số trước</b>. Không số nào có số 0 thừa ở đầu, và mỗi số vừa trong 32 bit.`, `Cut <b>${n > 14 ? s.slice(0, 13) + "…" : s}</b> into at least three numbers so that <b>from the third on, each is the sum of the two before</b>. No extra leading zeros, and each fits in 32 bits.`], { q: null });
+    push(0, answer.length ? ["Cắt được", "It can be cut"] : ["Không cắt được", "It cannot be cut"], answer.length ? [sm ? `<b>${answer.join(" | ")}</b>.` : `Thành ${num(answer.length)} số.`, sm ? `<b>${answer.join(" | ")}</b>.` : `Into ${numE(answer.length)} numbers.`] : ["Trả về danh sách rỗng.", "Return an empty list."], { q: answer.length ? answer : null, ok: 1 });
+    push(1, ["Thử mọi chỗ cắt?", "Try every set of cuts?"], [`Giữa hai chữ số nào cũng có thể cắt hoặc không: <b>2<sup>${n - 1}</sup></b> cách. Chuỗi 200 chữ số thì không bao giờ xong.`, `Between any two digits you may cut or not: <b>2<sup>${n - 1}</sup></b> ways. With 200 digits that never ends.`], { q: null });
+    push(2, ["Chỉ hai số đầu là tự do", "Only the first two are free"], ["Chọn xong hai số đầu thì số thứ ba <b>phải</b> là tổng của chúng, rồi số thứ tư cũng vậy… Mỗi số tối đa 10 chữ số, nên chỉ có khoảng <b>10 × 10</b> cách chọn.", "Once two numbers are chosen, the third <b>must</b> be their sum, and so must the fourth… A number has at most 10 digits, so there are only about <b>10 × 10</b> choices."], { q: null, lines: [0, 1] });
+    if (sm) show.forEach((x) => { if (!x) return push(2, [`Thêm ${G.length - 5 - (answer.length ? 1 : 0)} nhóm cách chọn nữa`, `${G.length - 5 - (answer.length ? 1 : 0)} more groups of choices`], ["Đều hỏng.", "All of them break."], { q: null, lines: [0, 2, 4] }); const t = x.t || x.g[0], [a, b] = t.q, ls = t.q.length > 2 ? [2, 3] : []; if (x.g && x.g.length > 1) { const z = x.g.at(-1); return push(2, [`${a} rồi ${x.g.length} số từ ${b} tới ${z.q[1]}: hỏng`, `${a}, then ${x.g.length} numbers ${b} to ${z.q[1]}: broken`], [`Chẳng hạn ${a} + ${b} = <b>${t.need ?? a + b}</b>, nhưng phần còn lại không bắt đầu như thế.`, `For example ${a} + ${b} = <b>${t.need ?? a + b}</b>, but the rest does not start with it.`], { q: t.q, need: t.need ?? a + b, lines: [0, 2, 4] }); } push(2, t.ok ? [`Bắt đầu bằng ${a}, ${b}: khớp tới hết`, `Start with ${a}, ${b}: fits to the end`] : [`Bắt đầu bằng ${a}, ${b}: hỏng`, `Start with ${a}, ${b}: broken`], t.ok ? [`${t.q.length - 2} lần cộng đều khớp, và chuỗi vừa hết.`, `${t.q.length - 2} sum${es(t.q.length - 2)} matched and the string is used up.`] : t.need === null ? ["Hết chữ số mà mới có hai số.", "The digits are used up with only two numbers."] : [`${t.q.length > 2 ? `Khớp được ${t.q.length - 2} lần. ` : ""}Tiếp theo cần <b>${t.need}</b> nhưng chuỗi không có.`, `${t.q.length > 2 ? `${t.q.length - 2} sum${es(t.q.length - 2)} matched. ` : ""}Next must be <b>${t.need}</b>, but it is not there.`], { q: t.q, need: t.ok ? null : t.need, ok: t.ok ? 1 : 0, lines: t.ok ? [0, 2, 3, 5] : t.need === null ? [0] : [0, 2, ...(t.q.length > 2 ? [3] : []), 4] }); }); else push(2, ["Thử từng cặp đầu tiên", "Try each first pair"], [`Đã thử ${num(tries)} cặp.`, `${numE(tries)} pairs tried.`], { q: null, lines: [2, 3, 4, 5] });
+    end(answer.length ? [sm ? `<b>${answer.join(", ")}</b>.` : `Dãy có <b>${num(answer.length)}</b> số.`, sm ? `<b>${answer.join(", ")}</b>.` : `A run of <b>${numE(answer.length)}</b> numbers.`] : ["Không có cách nào, trả về <b>[]</b>.", "There is no way, return <b>[]</b>."], [`Thử ${num(tries)} cặp đầu, tối đa khoảng 100, mỗi cặp đi một lượt: <b>O(100 · n)</b>.`, `${numE(tries)} first pair${es(tries)} tried, about 100 at most, one pass each: <b>O(100 · n)</b>.`], ["Trước khi quay lui, hỏi <b>có bao nhiêu thứ thật sự được chọn</b>. Phần còn lại có khi bị ép hết.", "Before backtracking, ask <b>how much is really free to choose</b>. The rest may be forced."], { q: answer.length ? answer : null, ok: 1 });
+    return { answer, steps, s: sm ? s : "", sm, out: answer.length ? (sm ? answer.join(", ") : `${answer.length}`) : "[]", answer };
+  },
+
+  draw(st, g, { s, sm, out }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(chuỗi quá dài để vẽ)", "(string too long to draw)"]); else { const n = s.length, u = Math.min(38, (W - 12) / n), X = (i) => W / 2 + (i - (n - 1) / 2) * u, y1 = y + 22, q = st.q || [], K = ["g0", "g1", "g3", "g4"], own = Array(n).fill(-1); let p = 0; q.forEach((v, i) => { for (let k = 0; k < String(v).length; k++) own[p++] = i; }); const nl = st.need != null ? String(st.need) : ""; [...s].forEach((c, i) => { const o = own[i], bad = nl && o < 0 && i < p + nl.length; g.box("c" + i, X(i), y1, u - 3, 36, { t: c, size: 17, bold: true, r: 6, c: o >= 0 ? (st.ok ? "g2" : K[o % 4]) : bad ? "red" : "soft", fill: o >= 0 || bad ? "tint" : "pane" }); }); let a = 0; q.forEach((v, i) => { const b = a + String(v).length - 1; g.line("u" + i, X(a) - u / 2 + 4, y1 + 26, X(b) + u / 2 - 4, y1 + 26, { c: st.ok ? "g2" : K[i % 4], w: 3.5 }); a = b + 1; }); if (nl) [...nl].forEach((c, k) => { if (p + k < n) g.text("nd" + k, X(p + k), y1 + 36, c, { size: 14, bold: true, c: "red" }); }); y = y1 + 56; const rows = q.length > 2 ? q.slice(2).map((v, i) => `${q[i]} + ${q[i + 1]} = ${v} ✓`) : []; if (nl) rows.push(`${q.at(-2)} + ${q.at(-1)} = ${nl} ✗`); const sh = rows.slice(-5); if (sh.length) sh.forEach((t, i) => g.text("r" + i, W / 2, y + i * 22, t, { size: 14.5, bold: true, c: t.endsWith("✗") ? "red" : "g2" })); y += Math.max(1, Math.min(5, sh.length)) * 22 + 2; }
+    if (st.done) ans(out);
+    g.text("floor", 0, y, "");
+  },
+};
