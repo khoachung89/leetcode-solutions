@@ -1,6 +1,6 @@
 # 509. Fibonacci Number
 
-**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Recursion, Memoization · [Problem on LeetCode](https://leetcode.com/problems/fibonacci-number/)
+**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Recursion, Memoization · [Problem on LeetCode](https://leetcode.com/problems/fibonacci-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

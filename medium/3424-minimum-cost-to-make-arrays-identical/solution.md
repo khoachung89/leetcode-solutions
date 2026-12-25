@@ -1,6 +1,6 @@
 # 3424. Minimum Cost to Make Arrays Identical
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-arrays-identical/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-arrays-identical/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

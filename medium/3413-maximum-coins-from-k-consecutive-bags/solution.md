@@ -1,6 +1,6 @@
 # 3413. Maximum Coins From K Consecutive Bags
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-coins-from-k-consecutive-bags/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-coins-from-k-consecutive-bags/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

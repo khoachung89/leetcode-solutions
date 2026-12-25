@@ -1,6 +1,6 @@
 # 3419. Minimize the Maximum Edge Weight of Graph
 
-**Difficulty:** Medium · **Tags:** Binary Search, Depth-First Search, Breadth-First Search, Graph Theory, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-edge-weight-of-graph/)
+**Difficulty:** Medium · **Tags:** Binary Search, Depth-First Search, Breadth-First Search, Graph Theory, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-edge-weight-of-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

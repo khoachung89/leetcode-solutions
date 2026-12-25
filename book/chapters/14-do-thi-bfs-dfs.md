@@ -238,7 +238,7 @@ flowchart TD
 | 3373 | [Maximize the Number of Target Nodes After Connecting Trees II](#p3373) · [▶ Hoạt hình](../../hard/3373-maximize-the-number-of-target-nodes-after-connecting-trees-ii/animation.html) | Khó | Two-coloring of both trees by depth parity |
 | 3377 | [Digit Operations to Make Two Integers Equal](#p3377) | Trung bình | Dijkstra over non-prime numbers with node-weighted costs |
 | 3387 | [Maximize Amount After Two Days of Conversions](#p3387) | Trung bình | DFS conversion rates per day, combine through a shared currency |
-| 3419 | [Minimize the Maximum Edge Weight of Graph](#p3419) | Trung bình | Binary search on the answer + BFS on reversed edges |
+| 3419 | [Minimize the Maximum Edge Weight of Graph](#p3419) · [▶ Hoạt hình](../../medium/3419-minimize-the-maximum-edge-weight-of-graph/animation.html) | Trung bình | Binary search on the answer + BFS on reversed edges |
 | 3435 | [Frequencies of Shortest Supersequences](#p3435) · [▶ Hoạt hình](../../hard/3435-frequencies-of-shortest-supersequences/animation.html) | Khó | Bitmask DP for largest acyclic letter sets |
 | 3493 | [Properties Graph](#p3493) · [▶ Hoạt hình](../../medium/3493-properties-graph/animation.html) | Trung bình | Distinct-value sets + union-find |
 | 3528 | [Unit Conversion I](#p3528) · [▶ Hoạt hình](../../medium/3528-unit-conversion-i/animation.html) | Trung bình | BFS from unit 0 multiplying factors along tree edges |
@@ -23504,7 +23504,7 @@ flowchart TD
 
 ## <a id="p3419"></a>3419. Minimize the Maximum Edge Weight of Graph
 
-**Độ khó:** Trung bình · **Tag:** Binary Search, Depth-First Search, Breadth-First Search, Graph Theory, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-the-maximum-edge-weight-of-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3419-minimize-the-maximum-edge-weight-of-graph/)
+**Độ khó:** Trung bình · **Tag:** Binary Search, Depth-First Search, Breadth-First Search, Graph Theory, Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-the-maximum-edge-weight-of-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3419-minimize-the-maximum-edge-weight-of-graph/) · **[▶ Xem hoạt hình](../../medium/3419-minimize-the-maximum-edge-weight-of-graph/animation.html)**
 
 ### Bài toán hỏi gì
 

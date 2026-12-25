@@ -141,7 +141,7 @@ flowchart TD
 | 3347 | [Maximum Frequency of an Element After Performing Operations II](#p3347) · [▶ Hoạt hình](../../hard/3347-maximum-frequency-of-an-element-after-performing-operations-ii/animation.html) | Khó | Sorting, binary search and sliding window |
 | 3364 | [Minimum Positive Sum Subarray](#p3364) | Dễ | Enumerate all subarrays with running sums |
 | 3411 | [Maximum Subarray With Equal Products](#p3411) | Dễ | Enumerate subarrays with running gcd, lcm and product, stop when the product is too big |
-| 3413 | [Maximum Coins From K Consecutive Bags](#p3413) | Trung bình | Sliding window anchored at segment ends, run on the line and its mirror |
+| 3413 | [Maximum Coins From K Consecutive Bags](#p3413) · [▶ Hoạt hình](../../medium/3413-maximum-coins-from-k-consecutive-bags/animation.html) | Trung bình | Sliding window anchored at segment ends, run on the line and its mirror |
 | 3439 | [Reschedule Meetings for Maximum Free Time I](#p3439) · [▶ Hoạt hình](../../medium/3439-reschedule-meetings-for-maximum-free-time-i/animation.html) | Trung bình | Sliding window over gaps |
 | 3445 | [Maximum Difference Between Even and Odd Frequency II](#p3445) · [▶ Hoạt hình](../../hard/3445-maximum-difference-between-even-and-odd-frequency-ii/animation.html) | Khó | Prefix sums with parity states and two pointers |
 | 3578 | [Count Partitions With Max-Min Difference at Most K](#p3578) · [▶ Hoạt hình](../../medium/3578-count-partitions-with-max-min-difference-at-most-k/animation.html) | Trung bình | Prefix-sum DP with monotonic deques |
@@ -11517,7 +11517,7 @@ flowchart TD
 
 ## <a id="p3413"></a>3413. Maximum Coins From K Consecutive Bags
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-coins-from-k-consecutive-bags/) · [Lời giải 4 ngôn ngữ](../../medium/3413-maximum-coins-from-k-consecutive-bags/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-coins-from-k-consecutive-bags/) · [Lời giải 4 ngôn ngữ](../../medium/3413-maximum-coins-from-k-consecutive-bags/) · **[▶ Xem hoạt hình](../../medium/3413-maximum-coins-from-k-consecutive-bags/animation.html)**
 
 ### Bài toán hỏi gì
 

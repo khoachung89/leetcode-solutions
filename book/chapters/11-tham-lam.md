@@ -209,7 +209,7 @@ flowchart TD
 | 3301 | [Maximize the Total Height of Unique Towers](#p3301) | Trung bình | Sort descending and cap each height |
 | 3362 | [Zero Array Transformation III](#p3362) | Trung bình | Sweep with a max-heap of right ends, greedily keeping the farthest-reaching queries |
 | 3397 | [Maximum Number of Distinct Elements After Operations](#p3397) | Trung bình | Sort and greedily take the smallest free value |
-| 3424 | [Minimum Cost to Make Arrays Identical](#p3424) | Trung bình | Compare direct cost with sorted matching plus k |
+| 3424 | [Minimum Cost to Make Arrays Identical](#p3424) · [▶ Hoạt hình](../../medium/3424-minimum-cost-to-make-arrays-identical/animation.html) | Trung bình | Compare direct cost with sorted matching plus k |
 | 3440 | [Reschedule Meetings for Maximum Free Time II](#p3440) · [▶ Hoạt hình](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/animation.html) | Trung bình | Prefix and suffix maximum of gaps |
 | 3457 | [Eat Pizzas!](#p3457) · [▶ Hoạt hình](../../medium/3457-eat-pizzas/animation.html) | Trung bình | Sort, then greedily take the heaviest for odd days |
 | 3462 | [Maximum Sum With at Most K Elements](#p3462) · [▶ Hoạt hình](../../medium/3462-maximum-sum-with-at-most-k-elements/animation.html) | Trung bình | Take each row's best, then the global top k |
@@ -18934,7 +18934,7 @@ flowchart TD
 
 ## <a id="p3424"></a>3424. Minimum Cost to Make Arrays Identical
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-arrays-identical/) · [Lời giải 4 ngôn ngữ](../../medium/3424-minimum-cost-to-make-arrays-identical/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-arrays-identical/) · [Lời giải 4 ngôn ngữ](../../medium/3424-minimum-cost-to-make-arrays-identical/) · **[▶ Xem hoạt hình](../../medium/3424-minimum-cost-to-make-arrays-identical/animation.html)**
 
 ### Bài toán hỏi gì
 

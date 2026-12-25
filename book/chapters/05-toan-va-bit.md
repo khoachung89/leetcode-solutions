@@ -42,7 +42,7 @@ flowchart TD
 |---:|---|---|---|
 | 7 | [Reverse Integer](#p0007) · [▶ Hoạt hình](../../medium/0007-reverse-integer/animation.html) | Trung bình | Pop and push digits with an overflow check before each push |
 | 9 | [Palindrome Number](#p0009) · [▶ Hoạt hình](../../easy/0009-palindrome-number/animation.html) | Dễ | Reverse the second half of the digits and compare |
-| 29 | [Divide Two Integers](#p0029) | Trung bình | Repeated doubling of the divisor, computed in negative numbers to avoid overflow |
+| 29 | [Divide Two Integers](#p0029) · [▶ Hoạt hình](../../medium/0029-divide-two-integers/animation.html) | Trung bình | Repeated doubling of the divisor, computed in negative numbers to avoid overflow |
 | 50 | [Pow(x, n)](#p0050) · [▶ Hoạt hình](../../medium/0050-powx-n/animation.html) | Trung bình | Binary exponentiation (repeated squaring), negative n via 1/x |
 | 60 | [Permutation Sequence](#p0060) · [▶ Hoạt hình](../../hard/0060-permutation-sequence/animation.html) | Khó | Factorial number system: pick each digit by dividing the rank by (n-1)! |
 | 89 | [Gray Code](#p0089) | Trung bình | Reflected binary code: the i-th value is i XOR (i >> 1) |
@@ -93,8 +93,8 @@ flowchart TD
 | 479 | [Largest Palindrome Product](#p0479) · [▶ Hoạt hình](../../hard/0479-largest-palindrome-product/animation.html) | Khó | Enumerate palindromes from the top and solve a quadratic for the factors |
 | 492 | [Construct the Rectangle](#p0492) · [▶ Hoạt hình](../../easy/0492-construct-the-rectangle/animation.html) | Dễ | Scan widths down from the square root |
 | 504 | [Base 7](#p0504) · [▶ Hoạt hình](../../easy/0504-base-7/animation.html) | Dễ | Repeated division by 7 |
-| 507 | [Perfect Number](#p0507) | Dễ | Sum divisors in pairs up to the square root |
-| 509 | [Fibonacci Number](#p0509) | Dễ | Bottom-up DP with two rolling variables |
+| 507 | [Perfect Number](#p0507) · [▶ Hoạt hình](../../easy/0507-perfect-number/animation.html) | Dễ | Sum divisors in pairs up to the square root |
+| 509 | [Fibonacci Number](#p0509) · [▶ Hoạt hình](../../easy/0509-fibonacci-number/animation.html) | Dễ | Bottom-up DP with two rolling variables |
 | 539 | [Minimum Time Difference](#p0539) | Trung bình | Bucket the 1440 minutes; compare neighbours and the wrap-around gap |
 | 553 | [Optimal Division](#p0553) | Trung bình | Math observation: divide by the smallest denominator |
 | 556 | [Next Greater Element III](#p0556) | Trung bình | Next permutation of the digits |
@@ -743,7 +743,7 @@ flowchart TD
 
 ## <a id="p0029"></a>29. Divide Two Integers
 
-**Độ khó:** Trung bình · **Tag:** Math, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-two-integers/) · [Lời giải 4 ngôn ngữ](../../medium/0029-divide-two-integers/)
+**Độ khó:** Trung bình · **Tag:** Math, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-two-integers/) · [Lời giải 4 ngôn ngữ](../../medium/0029-divide-two-integers/) · **[▶ Xem hoạt hình](../../medium/0029-divide-two-integers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6133,7 +6133,7 @@ flowchart TD
 
 ## <a id="p0507"></a>507. Perfect Number
 
-**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/perfect-number/) · [Lời giải 4 ngôn ngữ](../../easy/0507-perfect-number/)
+**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/perfect-number/) · [Lời giải 4 ngôn ngữ](../../easy/0507-perfect-number/) · **[▶ Xem hoạt hình](../../easy/0507-perfect-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6237,7 +6237,7 @@ flowchart TD
 
 ## <a id="p0509"></a>509. Fibonacci Number
 
-**Độ khó:** Dễ · **Tag:** Math, Dynamic Programming, Recursion, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/fibonacci-number/) · [Lời giải 4 ngôn ngữ](../../easy/0509-fibonacci-number/)
+**Độ khó:** Dễ · **Tag:** Math, Dynamic Programming, Recursion, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/fibonacci-number/) · [Lời giải 4 ngôn ngữ](../../easy/0509-fibonacci-number/) · **[▶ Xem hoạt hình](../../easy/0509-fibonacci-number/animation.html)**
 
 ### Bài toán hỏi gì
 

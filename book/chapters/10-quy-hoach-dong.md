@@ -363,7 +363,7 @@ flowchart TD
 | 3409 | [Longest Subsequence With Decreasing Adjacent Difference](#p3409) | Trung bình | DP over (last value, last difference) with suffix maxima |
 | 3410 | [Maximize Subarray Sum After Removing All Occurrences of One Element](#p3410) · [▶ Hoạt hình](../../hard/3410-maximize-subarray-sum-after-removing-all-occurrences-of-one-element/animation.html) | Khó | Segment tree of max-subarray nodes; zero out each negative value in turn |
 | 3414 | [Maximum Score of Non-overlapping Intervals](#p3414) · [▶ Hoạt hình](../../hard/3414-maximum-score-of-non-overlapping-intervals/animation.html) | Khó | DP over (position in start order, intervals left) carrying weight and index list |
-| 3418 | [Maximum Amount of Money Robot Can Earn](#p3418) | Trung bình | Grid DP with an extra dimension for neutralisations used |
+| 3418 | [Maximum Amount of Money Robot Can Earn](#p3418) · [▶ Hoạt hình](../../medium/3418-maximum-amount-of-money-robot-can-earn/animation.html) | Trung bình | Grid DP with an extra dimension for neutralisations used |
 | 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](#p3428) · [▶ Hoạt hình](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/animation.html) | Trung bình | Sort and count each element's contribution with binomials |
 | 3429 | [Paint House IV](#p3429) · [▶ Hoạt hình](../../medium/3429-paint-house-iv/animation.html) | Trung bình | DP over mirrored pairs from the ends inward |
 | 3434 | [Maximum Frequency After Subarray Operation](#p3434) · [▶ Hoạt hình](../../medium/3434-maximum-frequency-after-subarray-operation/animation.html) | Trung bình | Kadane's algorithm per candidate value |
@@ -35375,7 +35375,7 @@ Lưu ý: ít khoảng hơn **không** tự động thắng; chỉ thứ tự t�
 
 ## <a id="p3418"></a>3418. Maximum Amount of Money Robot Can Earn
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-amount-of-money-robot-can-earn/) · [Lời giải 4 ngôn ngữ](../../medium/3418-maximum-amount-of-money-robot-can-earn/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-amount-of-money-robot-can-earn/) · [Lời giải 4 ngôn ngữ](../../medium/3418-maximum-amount-of-money-robot-can-earn/) · **[▶ Xem hoạt hình](../../medium/3418-maximum-amount-of-money-robot-can-earn/animation.html)**
 
 ### Bài toán hỏi gì
 

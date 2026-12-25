@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29. Divide Two Integers: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 29, Divide Two Integers. The dividend is a long bar, and the divisor is doubled again and again until the biggest copy that still fits is cut off the bar. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a bit manipulation division visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../05-toan-va-bit.html#p0029">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/divide-two-integers/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">29. Divide Two Integers</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 29, Divide Two Integers. The dividend is a long bar, and the divisor is doubled again and again until the biggest copy that still fits is cut off the bar. Viewers play, pause, step or scrub, switch language, change speed and try random numbers. It reads like a bit manipulation division visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính: 100 và 7", "Main example: 100 by 7"], input: [100, 7] },
+    minus: { name: ["Khác dấu: −45 và 4", "Mixed signs: −45 by 4"], input: [-45, 4] },
+    over: { name: ["Tràn 32 bit", "32-bit overflow"], input: [-2147483648, -1] },
+  },
+  random() {
+    const sign = () => Math.random() < .35 ? -1 : 1;
+    return [sign() * (10 + Math.floor(Math.random() * 111)), sign() * (2 + Math.floor(Math.random() * 8))];
+  },
+  code: [
+    "if dividend == INT_MIN and divisor == -1: return INT_MAX",
+    "negative = (dividend < 0) != (divisor < 0)",
+    "a, b, q = -abs(dividend), -abs(divisor), 0",
+    "while a <= b:",
+    "    d, m = b, -1",
+    "    while d >= HALF_MIN and d + d >= a:",
+    "        d += d; m += m",
+    "    a -= d; q += m",
+    "return q if negative else -q",
+  ],
+
+  record([dividend, divisor]) {
+    const MIN = -(2 ** 31), MAX = 2 ** 31 - 1, HALF = MIN / 2, steps = [], cuts = [];
+    // Numbers are grouped the way each language writes them.
+    const N = (v) => [".", ","].map((dot) => (v < 0 ? "−" : "") + String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g, dot));
+    const A = Math.abs(dividend), B = Math.abs(divisor), exact = Math.trunc(dividend / divisor) + 0, over = dividend === MIN && divisor === -1, count = Math.trunc(A / B), left = A % B;
+    const [av, ae] = N(dividend), [bv, be] = N(divisor), [Av, Ae] = N(A), [Bv, Be] = N(B), [cv, ce] = N(count), times = (k) => k === 1 ? "copy" : "copies";
+    let a = -A, q = 0;
+    const b = -B;
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, rest: -a, cuts: cuts.map((x) => ({ ...x })), range: over, ...extra });
+    const chips = () => [{ c: "g0", t: [`a = <strong>${N(a)[0]}</strong>`, `a = <strong>${N(a)[1]}</strong>`] }, { c: "g2", t: [`q = <strong>${N(q)[0]}</strong>`, `q = <strong>${N(q)[1]}</strong>`] }];
+
+    push(0, ["Chia mà không được chia", "Divide without dividing"], [`Tính <b>${av} chia ${bv}</b>, lấy phần nguyên, nhưng <b>không được dùng</b> phép nhân, chia và chia lấy dư.`, `Compute <b>${ae} divided by ${be}</b>, whole part only, <b>without</b> multiplication, division or remainder.`]);
+    push(0, over ? ["Kết quả vượt quá 32 bit", "The result does not fit in 32 bits"] : [`Ở đây đáp án là ${N(exact)[0]}`, `Here the answer is ${N(exact)[1]}`], over
+      ? [`Đáng lẽ là ${N(count)[0]}, nhưng số 32 bit lớn nhất chỉ là <b>${N(MAX)[0]}</b>. Đề bảo khi đó trả về số lớn nhất này.`, `It should be ${N(count)[1]}, but the largest 32-bit number is only <b>${N(MAX)[1]}</b>. The task says to return that instead.`]
+      : [`${Av} chứa được <b>${cv}</b> lần ${Bv}${left ? `, còn dư ${N(left)[0]} thì bỏ` : ", vừa khít"}.${exact < 0 ? " Hai số khác dấu nên kết quả <b>âm</b>." : " Làm tròn luôn về phía 0."}`, `${Ae} holds <b>${ce}</b> ${times(count)} of ${Be}${left ? `, and the ${N(left)[1]} left over is dropped` : ", with nothing left over"}.${exact < 0 ? " The signs differ, so the result is <b>negative</b>." : " We always round towards 0."}`], { goal: true });
+
+    push(1, ["Trừ từng lần một?", "Subtract one copy at a time?"], over
+      ? [`Trừ 1 mỗi lần thì phải trừ <b>hơn 2 tỉ lần</b>. Quá chậm.`, "Taking away 1 at a time means <b>over 2 billion</b> subtractions. Far too slow."]
+      : [`${count ? `Phải trừ ${Bv} đúng <b>${cv}</b> lần.` : `Ở đây chưa trừ được lần nào.`} Nhưng với 2.147.483.647 chia 1 thì là <b>hơn 2 tỉ lần</b> trừ. Quá chậm.`, `${count ? `That takes <b>${ce}</b> subtraction${count === 1 ? "" : "s"} of ${Be}.` : "Here not even one is possible."} But 2,147,483,647 divided by 1 takes <b>over 2 billion</b>. Far too slow.`], { slices: count });
+    push(1, ["Đổi sang số dương cũng nguy hiểm", "Going positive is risky too"], ["Trong 32 bit, <b>−2.147.483.648</b> không có số dương đối ứng, vì bên dương ít hơn một số. Vậy ta đổi cả hai số sang <b>âm</b>, luôn an toàn.", "In 32 bits <b>−2,147,483,648</b> has no positive twin, because the positive side is one shorter. So we turn both numbers <b>negative</b>, which is always safe."], { range: true, twin: true });
+
+    if (over) {
+      push(2, ["Trường hợp duy nhất bị tràn", "The only case that overflows"], ["Kết quả chỉ vượt giới hạn khi lấy <b>số nhỏ nhất chia cho −1</b>. Kiểm tra riêng ngay từ đầu.", "The result leaves the range only when the <b>smallest number is divided by −1</b>. Check for it first."], { lines: [0] });
+      push(2, ["Trả về số lớn nhất", "Return the largest number"], [`Đúng là trường hợp này, nên trả về <b>${N(MAX)[0]}</b>, không cần chạy vòng lặp.`, `This is that case, so return <b>${N(MAX)[1]}</b> without running the loop.`], { clamp: true, lines: [0] });
+      q = -MAX;
+    } else {
+      push(2, ["Nhân đôi để trừ thật nhiều một lúc", "Double up to subtract a lot at once"], [`${Bv} + ${Bv} được hai lần, cộng tiếp được bốn, tám lần… chỉ bằng phép <b>cộng</b>. Mỗi lượt, cắt khỏi thanh dài <b>bản lớn nhất còn vừa</b>.`, `${Be} + ${Be} makes two copies, doubling again makes four, then eight… using only <b>addition</b>. Each round, cut the <b>biggest one that still fits</b> off the long bar.`], { ladder: [{ m: 1, d: B }] });
+      push(2, ["Làm việc với số âm", "Work with negative numbers"], [`a = ${N(a)[0]}, b = ${N(b)[0]}, thương q = 0. Hình vẽ theo <b>độ lớn</b>, còn trong code các số đều mang dấu trừ.`, `a = ${N(a)[1]}, b = ${N(b)[1]}, quotient q = 0. The picture shows <b>sizes</b>; in the code the numbers all carry a minus sign.`], { calc: chips(), lines: [1, 2] });
+      let round = 0;
+      while (a <= b) {
+        let d = b, m = -1;
+        const ladder = [{ m: 1, d: B }], first = !round++, slow = first && A / B < 64;
+        const show = (title, text, lines) => push(2, title, text, { ladder: ladder.map((x) => ({ ...x })), calc: chips(), lines });
+        if (slow) show([`Bắt đầu với một lần ${Bv}`, `Start with one copy of ${Be}`], [`${Bv} nằm vừa trong ${Av}. Thử nhân đôi xem còn vừa không.`, `${Be} fits into ${Ae}. Let us double it and see whether it still fits.`], [3, 4]);
+        while (d >= HALF && d + d >= a) {
+          d += d; m += m;
+          ladder.push({ m: -m, d: -d });
+          if (slow) show([`Nhân đôi: ${N(-m)[0]} lần là ${N(-d)[0]}`, `Double: ${N(-m)[1]} copies make ${N(-d)[1]}`], [`${N(-d / 2)[0]} + ${N(-d / 2)[0]} = <b>${N(-d)[0]}</b>, vẫn vừa trong ${N(-a)[0]}.`, `${N(-d / 2)[1]} + ${N(-d / 2)[1]} = <b>${N(-d)[1]}</b>, still within ${N(-a)[1]}.`], [5, 6]);
+        }
+        const D = N(-d), M = N(-m), next = N(-2 * d), room = d >= HALF, was = N(-a);
+        ladder.push({ m: -2 * m, d: -2 * d, bad: true });
+        const why = room ? [`Nhân đôi nữa là ${next[0]}, <b>quá dài</b> so với ${was[0]}.`, `Doubling again gives ${next[1]}, <b>too long</b> for ${was[1]}.`] : [`Nhân đôi nữa sẽ <b>tràn 32 bit</b>.`, "Doubling again would <b>overflow 32 bits</b>."];
+        show([`Bản lớn nhất còn vừa: ${D[0]}`, `The biggest that fits: ${D[1]}`], slow
+          ? [`${why[0]} Vậy bản lớn nhất là <b>${D[0]}</b>, tức ${M[0]} lần.`, `${why[1]} So the biggest is <b>${D[1]}</b>, that is ${M[1]} ${times(-m)}.`]
+          : [`Lại nhân đôi từ đầu, lần này gộp vào một bước. ${why[0]}`, `Double up from the start again, shown in one step. ${why[1]}`], slow ? [5] : [3, 4, 5, 6]);
+        cuts.push({ m: -m, d: -d });
+        a -= d; q += m;
+        push(2, [`Cắt đi ${D[0]}, cộng thêm ${M[0]} lần`, `Cut off ${D[1]}, count ${M[1]} more`], first
+          ? [`Còn ${was[0]} − ${D[0]} = <b>${N(-a)[0]}</b>. Phần cắt đi luôn <b>hơn một nửa</b> số đang có, nên thanh ngắn lại rất nhanh.`, `${was[1]} − ${D[1]} = <b>${N(-a)[1]}</b> is left. Each cut takes <b>more than half</b> of what was there, so the bar shrinks fast.`]
+          : [`Còn ${was[0]} − ${D[0]} = <b>${N(-a)[0]}</b>. Tổng cộng đã lấy <b>${N(-q)[0]}</b> lần.`, `${was[1]} − ${D[1]} = <b>${N(-a)[1]}</b> is left. We have taken <b>${N(-q)[1]}</b> ${times(-q)} so far.`], { fresh: true, calc: chips(), lines: [7] });
+      }
+      push(2, a ? [`Còn ${N(-a)[0]}, không đủ ${Bv}: dừng`, `${N(-a)[1]} left, less than ${Be}: stop`] : ["Không còn gì: dừng", "Nothing left: stop"], [`${a ? "Phần dư này bỏ đi. " : ""}Số lần đã lấy là <b>${cuts.length > 1 ? cuts.map((x) => N(x.m)[0]).join(" + ") + " = " : ""}${cv}</b>.`, `${a ? "This remainder is dropped. " : ""}The number of copies taken is <b>${cuts.length > 1 ? cuts.map((x) => N(x.m)[1]).join(" + ") + " = " : ""}${ce}</b>.`], { sum: true, calc: chips(), lines: [3] });
+      const negative = (dividend < 0) !== (divisor < 0);
+      push(2, ["Gắn lại dấu", "Put the sign back"], negative
+        ? [`Hai số <b>khác dấu</b> nên kết quả âm. q vốn đang âm, trả về luôn: <b>${N(exact)[0]}</b>.`, `The signs <b>differ</b>, so the result is negative${exact ? "" : " or zero"}. q is kept negative already: return <b>${N(exact)[1]}</b>.`]
+        : [`Hai số <b>cùng dấu</b> nên kết quả không âm. q đang giữ dạng âm, nên đổi dấu: <b>${N(exact)[0]}</b>.`, `The signs <b>match</b>, so the result is not negative. q is kept negative, so flip it: <b>${N(exact)[1]}</b>.`], { sum: true, calc: chips(), lines: [8] });
+      q = negative ? q : -q;
+    }
+    const answer = over ? MAX : q + 0;
+    if (answer !== (over ? MAX : exact)) throw new Error("recorded run differs from real division");
+
+    const end = over ? { clamp: true } : { sum: true };
+    push(3, ["Xong", "Done"], over ? [`Trả về <b>${N(answer)[0]}</b>.`, `Return <b>${N(answer)[1]}</b>.`] : [`${av} chia ${bv} là <b>${N(answer)[0]}</b>, chỉ với ${cuts.length} lần cắt thay vì ${cv} lần trừ.`, `${ae} divided by ${be} is <b>${N(answer)[1]}</b>, with ${cuts.length} cut${cuts.length === 1 ? "" : "s"} instead of ${ce} subtraction${count === 1 ? "" : "s"}.`], { ...end, lines: [over ? 0 : 8] });
+    push(3, ["Chi phí", "Cost"], ["Nhiều nhất cỡ 31 lần cắt, mỗi lần nhân đôi nhiều nhất cỡ 31 bước: thời gian <b>O(log² n)</b> với n là độ lớn số bị chia. Bộ nhớ <b>O(1)</b>.", "At most about 31 cuts with about 31 doublings each: <b>O(log² n)</b> time, where n is the size of the dividend. Memory is <b>O(1)</b>."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["<b>Nhân đôi</b> biến việc lặp hàng tỉ lần thành vài chục lần. Với số 32 bit, hãy làm việc ở <b>phía âm</b> để không bị tràn.", "<b>Doubling</b> turns billions of steps into a few dozen. With 32-bit numbers, work on the <b>negative side</b> to avoid overflow."], end);
+    return { A, B, answer, steps };
+  },
+
+  draw(st, g, { A, B, answer }) {
+    const { W } = g, phone = W < 500, dot = (v) => [".", ","].map((s) => (v < 0 ? "−" : "") + String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g, s)), mid = W / 2;
+    if (st.range) {
+      // The 32-bit numbers from end to end; the positive side is one number shorter.
+      const half = Math.min(400, mid - 34), y = 96, l = mid - half, r = mid + half;
+      g.box("neg", (l + mid) / 2, y, half, 40, { c: "g0", fill: "tint", t: ["số âm", "negative"], size: 16, r: 4 });
+      g.box("pos", (r + mid) / 2, y, half, 40, { c: "g1", fill: "tint", t: ["số dương", "positive"], size: 16, r: 4 });
+      g.text("zero", mid, y + 36, "0", { size: 16, bold: true, c: "ink" });
+      g.line("zl", mid, y - 24, mid, y + 24, { c: "ink", w: 2, layer: 1 });
+      g.text("lo", l, y + 36, dot(-(2 ** 31)), { a: "start", size: phone ? 14 : 16, bold: true, c: "g0" });
+      g.text("hi", r, y + 36, dot(2 ** 31 - 1), { a: "end", size: phone ? 14 : 16, bold: true, c: st.clamp ? "g2" : "g1" });
+      g.box("out", r + 16, y, 20, 40, { c: "red", fill: "tint", dash: true, on: true, t: "✗", size: 14, r: 4 });
+      g.text("outt", r + 28, y - (st.twin ? phone ? 62 : 74 : 42), dot(2 ** 31).map((x, k) => x + [": không có chỗ", ": no room"][k]), { a: "end", size: 15, bold: true, c: "red" });
+      if (st.clamp) {
+        g.line("cl", r - 4, y + 66, r - 4, y + 48, { arrow: true, c: "g2", w: 3 });
+        g.text("clt", r, y + 80, ["trả về số này", "return this one"], { a: "end", size: 15, bold: true, c: "g2" });
+      } else if (st.twin) {
+        g.line("tw", l + 6, y - 24, r + 14, y - 24, { bend: phone ? 14 : 26, arrow: true, dash: true, c: "red", w: 2 });
+      }
+      g.text("floor", 0, y + 90, "");
+      return;
+    }
+    // The dividend as a bar. What was cut off is on the left, what remains on the right.
+    const full = Math.min(940, W - 46), x0 = mid - full / 2 - (phone ? 13 : 0), u = full / A, y = 48, h = 36, end = x0 + full, clamp = (x, m) => Math.max(m, Math.min(W - m, x));
+    g.text("cap", x0, 14, dot(A).map((x, k) => [`số bị chia, độ lớn ${x}`, `dividend, size ${x}`][k]), { a: "start", size: 15, c: "g0", bold: true });
+    let x = x0;
+    st.cuts.forEach(({ m, d }, k) => {
+      const w = d * u, last = st.fresh && k === st.cuts.length - 1;
+      g.box("cut" + k, x + w / 2, y, w, h, { c: "g2", fill: "tint", on: last, r: 3, t: w > 74 ? [`${m} lần`, `${m} ${m === 1 ? "copy" : "copies"}`] : w > 20 ? String(m) : "", size: 16, bold: true, layer: last ? 2 : 1 });
+      x += w;
+    });
+    const rw = st.rest * u, off = x;
+    if (st.rest) {
+      g.box("rest", x + rw / 2, y, rw, h, { c: "g0", fill: "tint", r: 3, layer: 1 });
+      if (!st.slices && !st.goal) g.text("restt", clamp(x + rw / 2, 40), y + h / 2 + 15, dot(st.rest).map((s, k) => [`còn ${s}`, `${s} left`][k]), { size: 15, bold: true, c: "g0" });
+    }
+    if (st.goal || st.slices) {
+      const n = Math.floor(A / B);
+      for (let k = 1; k <= Math.min(n, 64); k++) g.line("sl" + k, x0 + k * B * u, y - h / 2, x0 + k * B * u, y + h / 2, { c: st.slices ? "red" : "g2", w: 2, layer: 2 });
+      g.text("slt", mid, y + 62, st.slices ? [`mỗi vạch là một lần trừ ${B}: ${n} lần`, `each mark is one subtraction of ${B}: ${n} in all`] : [`mỗi đoạn dài ${B}: có ${n} đoạn đủ`, `each piece is ${B} long: ${n} full ${n === 1 ? "piece" : "pieces"}`], { size: 15, bold: true, c: st.slices ? "red" : "g2" });
+    }
+    if (st.ladder) {
+      const top = y + 72, step = 29, rows = st.ladder.slice(-8);
+      g.line("limit", end, y + h / 2 + 26, end, top + rows.length * step - 10, { dash: true, c: "g0", w: 2 });
+      rows.forEach(({ m, d, bad }, k) => {
+        const best = !bad && st.ladder[st.ladder.length - 1].bad && k === rows.length - 2, now = k === rows.length - 1 && !bad, yy = top + k * step;
+        // A copy that is too long is drawn past the end of the bar, then cut short by the page.
+        const w = Math.min(d * u, W - 4 - off), c = bad ? "red" : best ? "g2" : "g1", V = dot(d), words = [`${m} lần: ${V[0]}${bad ? ", quá dài" : ""}`, `${m} ${m === 1 ? "copy" : "copies"}: ${V[1]}${bad ? ", too long" : ""}`];
+        const need = bad ? 168 : 100, inside = w > need, right = !inside && off + w + need < end;
+        g.box("d" + m, off + w / 2, yy, w, 23, { c, fill: bad ? "none" : "tint", dash: bad, on: best || now, r: 3, t: inside ? words : "", size: 15, bold: best });
+        if (!inside) g.text("dt" + m, right ? off + w + 9 : off - 9, yy, words, { a: right ? "start" : "end", size: 15, bold: best, c });
+      });
+    }
+    if (st.sum) {
+      const yy = y + 84;
+      g.text("sum", mid, yy, st.cuts.length ? [`${st.cuts.map((x) => x.m).join(" + ")}${st.cuts.length > 1 ? " = " + Math.floor(A / B) : ""} lần`, `${st.cuts.map((x) => x.m).join(" + ")}${st.cuts.length > 1 ? " = " + Math.floor(A / B) : ""} ${Math.floor(A / B) === 1 ? "copy" : "copies"}`] : ["0 lần", "0 copies"], { size: 22, bold: true, c: "g2" });
+      if (st.part === 3) g.box("ans", mid, yy + 48, 150, 42, { c: "g2", fill: "solid", t: [`đáp án ${dot(answer)[0]}`, `answer ${dot(answer)[1]}`], size: 19 });
+    }
+    g.text("floor", 0, y + 160, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

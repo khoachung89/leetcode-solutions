@@ -101,8 +101,8 @@
 | 501 | [Find Mode in Binary Search Tree](0501-find-mode-in-binary-search-tree/solution.md) · [▶ animation](0501-find-mode-in-binary-search-tree/animation.html) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal counting runs of equal values |
 | 504 | [Base 7](0504-base-7/solution.md) · [▶ animation](0504-base-7/animation.html) | Easy | Math, String | Repeated division by 7 |
 | 506 | [Relative Ranks](0506-relative-ranks/solution.md) · [▶ animation](0506-relative-ranks/animation.html) | Easy | Array, Sorting, Heap (Priority Queue) | Sort indices by score, write each place back |
-| 507 | [Perfect Number](0507-perfect-number/solution.md) | Easy | Math | Sum divisors in pairs up to the square root |
-| 509 | [Fibonacci Number](0509-fibonacci-number/solution.md) | Easy | Math, Dynamic Programming, Recursion, Memoization | Bottom-up DP with two rolling variables |
+| 507 | [Perfect Number](0507-perfect-number/solution.md) · [▶ animation](0507-perfect-number/animation.html) | Easy | Math | Sum divisors in pairs up to the square root |
+| 509 | [Fibonacci Number](0509-fibonacci-number/solution.md) · [▶ animation](0509-fibonacci-number/animation.html) | Easy | Math, Dynamic Programming, Recursion, Memoization | Bottom-up DP with two rolling variables |
 | 520 | [Detect Capital](0520-detect-capital/solution.md) | Easy | String | Count capitals and check the three allowed patterns |
 | 521 | [Longest Uncommon Subsequence I](0521-longest-uncommon-subsequence-i/solution.md) | Easy | String | Case analysis: equal strings or the longer string |
 | 530 | [Minimum Absolute Difference in BST](0530-minimum-absolute-difference-in-bst/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal comparing consecutive values |
