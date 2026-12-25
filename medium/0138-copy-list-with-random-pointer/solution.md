@@ -1,6 +1,6 @@
 # 138. Copy List with Random Pointer
 
-**Difficulty:** Medium · **Tags:** Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/copy-list-with-random-pointer/)
+**Difficulty:** Medium · **Tags:** Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/copy-list-with-random-pointer/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
