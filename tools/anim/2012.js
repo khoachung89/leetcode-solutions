@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2012, Sum of Beauty in the Array. Being larger than everything on the left means being larger than the left maximum, and smaller than everything on the right means smaller than the right minimum. Both are known beforehand, so each number takes two comparisons. Viewers play, pause, step or scrub, switch language, change speed and try random short arrays.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[2, 1, 4, 5, 6, 9, 7, 8]] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[3, 1, 2, 4, 6, 9, 7, 8]] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[2, 4, 6, 4]] },
     ex1: { name: ["Tăng đều", "Always rising"], input: [[1, 2, 3, 4, 5]] },
   },
