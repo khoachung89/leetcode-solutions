@@ -8,7 +8,7 @@ Let `z(x)` be the number of trailing zeroes of `x!`. For a given `k`, count the 
 
 ## Idea
 
-`z(x) = x/5 + x/25 + x/125 + ...` (integer division) never decreases as `x` grows, so the `x` with `z(x) = k` form one contiguous range: from the first `x` with `z(x) >= k` up to, but not including, the first `x` with `z(x) >= k + 1`. Both bounds come from a binary search. Since `z` only changes at multiples of 5, the range has length 5, or 0 when `z` jumps over `k` (for example from 5 at x = 24 straight to 6 at x = 25, so no x has exactly 5 zeroes).
+`z(x) = x/5 + x/25 + x/125 + ...` (integer division) never decreases as `x` grows, so the `x` with `z(x) = k` form one contiguous range: from the first `x` with `z(x) >= k` up to, but not including, the first `x` with `z(x) >= k + 1`. Both bounds come from a binary search. Since `z` only changes at multiples of 5, the range has length 5, or 0 when `z` jumps over `k` (for example from 4 at x = 24 straight to 6 at x = 25, so no x has exactly 5 zeroes).
 
 ## Steps
 
