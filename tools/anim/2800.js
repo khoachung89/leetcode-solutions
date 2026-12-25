@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2800, Shortest String That Contains Three Strings. Three strings can start in only six orders. For a fixed order, glue each next string on with the longest possible overlap, or skip it when it is already inside. The rows show where each string lies over the result. Viewers play, pause, step or scrub, switch language, change speed and try random three short strings over a, b, c.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: ["cab", "abba", "bac"] },
+    main: { name: ["Ví dụ chính", "Main example"], input: ["bac", "cab", "abba"] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["abc", "bca", "aaa"] },
     ex1: { name: ["Có chuỗi nằm trong chuỗi khác", "One string inside another"], input: ["ca", "a", "b"] },
   },
@@ -44,7 +44,7 @@ const PROBLEM = {
     const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
     const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
     if (!sm) note("b", ["(chuỗi quá dài để vẽ)", "(strings too long to draw)"]); else { const h = 32, y0 = y; if (!st.o) { Q.forEach((s, i) => { const u = 32; [...s].forEach((c, j) => g.box(`s${i}_${j}`, W / 2 + (j + 0.5 - s.length / 2) * u, y0 + i * (h + 6) + 16, u - 4, h - 4, { t: c, size: 15, bold: true, ...look("g" + [0, 1, 3][i]) })); }); y = y0 + 3 * (h + 6) + 4; } else { const n = st.s.length, u = Math.min(34, (W - 16) / n), X = (j) => W / 2 + (j + 0.5 - n / 2) * u; st.o.forEach((q, r0) => [...Q[q]].forEach((c, j) => g.box(`s${q}_${j}`, X(st.off[r0] + j), y0 + r0 * (h + 4) + 16, u - 4, h - 4, { t: c, size: 15, bold: true, ...look("g" + [0, 1, 3][q]) }))); y = y0 + 3 * (h + 4) + 4; [...st.s].forEach((c, j) => g.box("r" + j, X(j), y + 17, u - 4, h, { t: c, size: 16, bold: true, ...look(st.bad ? "red!" : st.on ? (st.up ? "g2!" : "") : "g2!") })); y += 42; } }
-    if (st.b) chips("z", [[`tốt nhất: ${st.b}`, `best: ${st.b}`]], () => "g2", { size: 14 });
+    if (st.on) chips("z", [[`tốt nhất: ${st.b}`, `best: ${st.b}`]], () => "g2", { size: 14 });
     if (st.done) ans(out);
     g.text("floor", 0, y, "");
   },
