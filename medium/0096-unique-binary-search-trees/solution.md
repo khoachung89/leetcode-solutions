@@ -1,6 +1,6 @@
 # 96. Unique Binary Search Trees
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/unique-binary-search-trees/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/unique-binary-search-trees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
