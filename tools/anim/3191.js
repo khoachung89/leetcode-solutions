@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3191, Minimum Operations to Make Binary Array Elements Equal to One I. Only the window that starts at the first number can change it, so that choice is forced, and then the next one is forced too. Flip whenever a zero is met and check the last two numbers at the end. Viewers play, pause, step or scrub, switch language, change speed and try random short arrays, mostly solvable.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[0, 1, 1, 0, 1, 0, 0, 1]] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[0, 1, 1, 0, 1, 0, 0, 0]] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[0, 1, 1, 1, 0, 0]] },
     ex1: { name: ["Không làm được", "Impossible"], input: [[0, 1, 1, 1]] },
   },
