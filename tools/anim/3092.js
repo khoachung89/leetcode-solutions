@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3092, Most Frequent IDs. Never repair an entry inside the heap. Push the new count next to the old one and throw an entry away only when it reaches the top and no longer agrees with the table. Viewers play, pause, step or scrub, switch language, change speed and try random a few IDs growing and shrinking.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[2, 3, 2, 1, 3, 2, 1], [5, 3, -4, 2, -2, 3, 1]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[2, 3, 2, 1], [3, 2, -3, 1]] },
+    ex1: { name: ["Tập có lúc rỗng", "The collection becomes empty"], input: [[5, 5, 3], [2, -2, 1]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const C = {}, a = [], f = []; const n = r(4, 8); for (let i = 0; i < n; i++) { const x = r(1, 4), c = C[x] || 0; const d = c && r(0, 1) ? -r(1, c) : r(1, 5); C[x] = c + d; a.push(x); f.push(d); } return [a, f];
+  },
+  code: [
+    ["đếm = bảng băm rỗng,     heap lớn nhất ở đỉnh = rỗng", "count = empty map,     max-heap = empty"],
+    ["với mỗi bước (id, thay đổi):", "for each step (id, change):"],
+    ["    đếm[id] += thay đổi,     đẩy (đếm[id], id) vào heap", "    count[id] += change,     push (count[id], id)"],
+    ["    khi đỉnh heap không khớp với đếm:   bỏ đỉnh", "    while the top disagrees with count:   drop the top"],
+    ["    ghi lại số ở đỉnh", "    output the number on top"],
+  ],
+
+  record([A, Fq]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = A.length, C = new Map(), H = [], up = (i) => { while (i) { const p = (i - 1) >> 1; if (H[p][0] >= H[i][0]) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } }, pop = () => { const t = H[0], z = H.pop(); if (H.length) { H[0] = z; let i = 0; for (;;) { let c = 2 * i + 1; if (c >= H.length) break; if (c + 1 < H.length && H[c + 1][0] > H[c][0]) c++; if (H[i][0] >= H[c][0]) break; [H[c], H[i]] = [H[i], H[c]]; i = c; } } return t; }, U = [...new Set(A)].sort((a, b) => a - b), sm = n <= 9 && U.length <= 5 && Fq.every((v) => Math.abs(v) < 100), T = [], answer = []; for (let i = 0; i < n; i++) { const x = A[i], c = (C.get(x) || 0) + Fq[i]; C.set(x, c); H.push([c, x]); up(H.length - 1); const rm = []; while (H.length && H[0][0] !== C.get(H[0][1])) rm.push(pop()); answer.push(H.length ? H[0][0] : 0); if (sm) T.push({ i, x, d: Fq[i], c, rm, C: U.map((u) => C.get(u) || 0), H: [...H].sort((p, q) => q[0] - p[0] || (C.get(q[1]) === q[0]) - (C.get(p[1]) === p[0])).map(([a, b]) => [a, b, C.get(b) === a]), out: [...answer] }); } const last = answer[n - 1], lt = T[T.length - 1], f = (v) => (v < 0 ? "−" + -v : "+" + v);
+    push(0, ["Mỗi bước thêm hoặc bớt một ID", "Each step adds or removes one ID"], ["Sau mỗi bước, ID <b>nhiều nhất</b> đang có bao nhiêu bản?", "After each step, how many copies does the <b>most frequent</b> ID have?"], {});
+    push(0, [`Sau bước cuối là ${num(last)}`, `After the last step it is ${numE(last)}`], ["Đáp án có một số cho mỗi bước.", "The answer has one number per step."], sm ? { C: lt.C, out: answer } : {});
+    push(1, ["Mỗi bước tìm lại số lớn nhất?", "Search for the maximum each time?"], ["Duyệt cả bảng mỗi bước: <b>O(n²)</b>.", "Scanning the table every step: <b>O(n²)</b>."], {});
+    push(2, ["Heap, nhưng không sửa bên trong", "A heap, but never edited inside"], ["Số đếm đổi thì <b>đẩy thêm mục mới</b>. Mục cũ thành rác, chỉ dọn khi nó <b>nổi lên đỉnh</b>.", "When a count changes, <b>push a new entry</b>. The old one is trash, removed only when it <b>reaches the top</b>."], { C: U.map(() => 0), H: [], out: [], lines: [0] });
+    T.forEach((t) => push(2, [`Bước ${t.i + 1}: ID ${t.x} ${f(t.d)}, còn ${t.c}`, `Step ${t.i + 1}: ID ${t.x} ${f(t.d)}, now ${t.c}`], t.rm.length ? [`Dọn khỏi đỉnh: ${t.rm.map(([a, b]) => `${a} của ID ${b}`).join(", ")}, đã cũ. Nhiều nhất: <b>${num(t.out[t.i])}</b>.`, `Dropped from the top: ${t.rm.map(([a, b]) => `${a} for ID ${b}`).join(", ")}, out of date. Most: <b>${numE(t.out[t.i])}</b>.`] : [`Đỉnh heap khớp với bảng. Nhiều nhất: <b>${num(t.out[t.i])}</b>.`, `The top agrees with the table. Most: <b>${numE(t.out[t.i])}</b>.`], { ...t, lines: t.rm.length ? [1, 2, 3, 4] : [1, 2, 4] })); if (!sm) push(2, ["Mỗi bước đẩy một mục", "One push per step"], ["Mỗi mục bị bỏ nhiều nhất một lần.", "Each entry is dropped at most once."], { lines: [1, 2, 3, 4] });
+    end(sm ? [`Đáp án: <b>${answer.join(", ")}</b>.`, `The answer: <b>${answer.join(", ")}</b>.`] : [`Có <b>${num(n)}</b> câu trả lời.`, `There are <b>${numE(n)}</b> answers.`], ["Mỗi mục vào ra heap một lần: <b>O(n log n)</b>.", "Each entry enters and leaves once: <b>O(n log n)</b>."], ["Heap không cho sửa giữa chừng? <b>Xoá lười</b>: đợi rác nổi lên đỉnh.", "A heap cannot be edited inside? <b>Delete lazily</b>: wait until trash is on top."], sm ? { C: lt.C, H: lt.H, out: answer, lines: [4] } : { lines: [4] });
+    return { answer, steps, A, FQ: sm ? Fq.map(f) : [], U, n, sm, mx: sm ? Math.max(1, ...T.flatMap((t) => t.C)) : 1, last: num(last), lastE: numE(last) };
+  },
+
+  draw(st, g, { A, FQ, U, n, sm, mx, last, lastE, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const cells = (k, list, f = () => "", o = {}) => { const n = list.length, c = Math.min(o.max || 54, (o.w || W - 14) / Math.max(1, n)), X = (i) => (o.x || W / 2) + (i - (n - 1) / 2) * c, h = o.h || 38, at = y + h / 2 + 2, size = sizeOf(list, c - 7, o.size || 18); list.forEach((v, i) => { g.box(k + i, X(i), at, c - (c > 24 ? 5 : 3), h, { t: v, size, bold: true, r: Math.min(7, c / 4), ...look(f(v, i)) }); if (o.idx !== false) g.text(k + "i" + i, X(i), at + h / 2 + 11, i + (o.base || 0), { size: 12.5 }); }); y += h + (o.idx === false ? 10 : 28); return { X, c, y: at, h }; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(dữ liệu quá lớn để vẽ)", "(input too large to draw)"]); else { const co = ["g0", "g1", "g3", "g4", "soft"], cl = (x) => co[U.indexOf(x) % 5]; note("qn", ["các bước (ID: thay đổi):", "the steps (ID: change):"], { size: 13 }); chips("q", A.map((x, i) => `${x}: ${FQ[i]}`), (_, i) => cl(A[i]) + (st.i == null ? "" : i === st.i ? "!" : i < st.i ? "-" : ""), { size: 13, h: 24, min: 44 }); if (st.C) { const H = 74, u = Math.min(50, (W - 20) / U.length), X = (i) => W / 2 + (i - (U.length - 1) / 2) * u, yb = y + H + 18; U.forEach((x, i) => { const v = st.C[i], h = (v / mx) * H; if (v) g.box("b" + i, X(i), yb - h / 2, 30, h, { t: "", r: 4, ...look(cl(x) + (x === st.x ? "!" : "")) }); g.text("v" + i, X(i), yb - h - 9, v, { size: 14, bold: true, c: "ink" }); g.text("u" + i, X(i), yb + 11, [`ID ${x}`, `ID ${x}`], { size: 12, c: "soft" }); }); y = yb + 24; if (st.H) { note("hn", ["trong heap (nét đứt là mục đã cũ):", "in the heap (dashed means out of date):"], { size: 13 }); if (st.H.length) chips("h", st.H.map(([c, x]) => `${c} · ID ${x}`), (_, i) => { const [, x, ok] = st.H[i]; return ok ? cl(x) + (i === 0 ? "!" : "") : "~"; }, { size: 12.5, h: 24 }); else y += 26; } note("on", ["nhiều nhất sau mỗi bước:", "the most after each step:"], { size: 13 }); cells("o", A.map((_, i) => (i < st.out.length ? st.out[i] : "")), (v, i) => (v === "" ? "-" : i === st.i ? "g2!" : "g2"), { max: 34, h: 26, idx: false, size: 15 }); } }
+    if (st.done) ans(sm ? [`[${answer.join(", ")}]`, `[${answer.join(", ")}]`] : [`lần cuối: ${last}`, `last: ${lastE}`]);
+    g.text("floor", 0, y, "");
+  },
+};
