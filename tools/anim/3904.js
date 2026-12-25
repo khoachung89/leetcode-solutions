@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3904, Smallest Stable Index II. Fill the smallest-from-here row right to left once, then walk left to right carrying the largest so far; the first place where they differ by at most k is the answer. Viewers play, pause, step or scrub, switch language, change speed and try random arrays.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[6, 2, 8, 3, 7, 9], 4] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[6, 2, 8, 3, 7, 9], 3] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[5, 0, 1, 4], 3] },
     ex1: { name: ["Không có chỉ số nào", "No index works"], input: [[3, 2, 1], 1] },
   },
