@@ -1,6 +1,6 @@
 # 148. Sort List
 
-**Difficulty:** Medium · **Tags:** Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort · [Problem on LeetCode](https://leetcode.com/problems/sort-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort · [Problem on LeetCode](https://leetcode.com/problems/sort-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
