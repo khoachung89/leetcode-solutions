@@ -1,6 +1,6 @@
 # 133. Clone Graph
 
-**Difficulty:** Medium · **Tags:** Hash Table, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/clone-graph/)
+**Difficulty:** Medium · **Tags:** Hash Table, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/clone-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

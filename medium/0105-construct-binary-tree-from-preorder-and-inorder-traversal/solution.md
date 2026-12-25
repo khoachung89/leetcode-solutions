@@ -1,6 +1,6 @@
 # 105. Construct Binary Tree from Preorder and Inorder Traversal
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Divide and Conquer, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Divide and Conquer, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

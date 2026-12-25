@@ -1,6 +1,6 @@
 # 82. Remove Duplicates from Sorted List II
 
-**Difficulty:** Medium · **Tags:** Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/)
+**Difficulty:** Medium · **Tags:** Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
