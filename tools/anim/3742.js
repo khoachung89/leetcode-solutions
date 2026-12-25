@@ -1,0 +1,53 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3742, Maximum Path Score in a Grid. One best score per cell is not enough, because the richest path may have spent the budget. Keep the best score for every cost spent, and build each row of a cell from the cells above and to the left. Viewers play, pause, step or scrub, switch language, change speed and try random grids and budgets.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[0, 2, 2, 0], [1, 0, 2, 1], [0, 1, 0, 2]], 3] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[[0, 1], [2, 0]], 1] },
+    ex1: { name: ["Đường nào cũng quá đắt", "Every path is too dear"], input: [[[0, 1], [1, 2]], 1] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const m = r(1, 3), n = r(1, 4), G = arr(m, () => arr(n, () => r(0, 2))); G[0][0] = 0; return [G, r(0, 5)];
+  },
+  code: [
+    ["k = min(k, m + n − 1)", "k = min(k, m + n − 1)"],
+    ["dp[0][0][0] = 0,   mọi ô khác = không thể", "dp[0][0][0] = 0,   everything else = impossible"],
+    ["với mỗi ô (i, j),  giá w = 0 nếu ô là 0,  ngược lại w = 1:", "for each cell (i, j),  cost w = 0 if it holds 0,  else w = 1:"],
+    ["    với mỗi mức chi c = w → k:", "    for each cost c = w → k:"],
+    ["        dp[i][j][c] = max(dp[trên][c − w],  dp[trái][c − w]) + grid[i][j]", "        dp[i][j][c] = max(dp[above][c − w],  dp[left][c − w]) + grid[i][j]"],
+    ["return max(dp[ô cuối]),  hoặc −1", "return max(dp[last cell]),  or −1"],
+  ],
+
+  record([G, K]) {
+    const steps = [],
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const m = G.length, n = G[0].length, k = Math.min(K, m + n - 1), D = [], L = []; for (let i = 0; i < m; i++) { D.push([]); for (let j = 0; j < n; j++) { const v = G[i][j], w = v ? 1 : 0, cur = Array(k + 1).fill(-1); if (!i && !j) { if (w <= k) cur[w] = v; } else for (let c = w; c <= k; c++) { const b = Math.max(i ? D[i - 1][j][c - w] : -1, j ? D[i][j - 1][c - w] : -1); if (b >= 0) cur[c] = b + v; } D[i].push(cur); if (L.length < 20) L.push([i, j]); } } const E = D[m - 1][n - 1], answer = Math.max(...E), path = []; if (answer >= 0) { let i = m - 1, j = n - 1, c = E.indexOf(answer); while (true) { path.push(i + "," + j); if (!i && !j) break; const v = G[i][j], w = v ? 1 : 0, p = D[i][j][c] - v; c -= w; if (i && D[i - 1][j][c] === p) i--; else j--; } } const pc = answer >= 0 ? E.indexOf(answer) : 0; let R = Array(m).fill(0).map(() => Array(n).fill(0)); for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) R[i][j] = G[i][j] + Math.max(i ? R[i - 1][j] : 0, j ? R[i][j - 1] : 0); const rich = R[m - 1][n - 1];
+    push(0, ["Điểm cao nhưng không vượt ngân sách", "High score within a budget"], [`Đi sang phải hoặc xuống. Ô 1 và ô 2 cho 1 hoặc 2 điểm, nhưng <b>đều tốn 1</b>. Được tiêu nhiều nhất ${K}.`, `Move right or down. A 1 or a 2 gives that many points, but <b>each costs 1</b>. Spend at most ${K}.`], {});
+    push(0, answer < 0 ? ["Không có đường nào đủ rẻ: −1", "No path is cheap enough: −1"] : [`Điểm lớn nhất: ${answer}`, `The best score: ${answer}`], answer < 0 ? ["Mọi đường đều tốn hơn ngân sách.", "Every path costs more than the budget."] : [`Đường này tốn <b>${pc}</b>.`, `This path costs <b>${pc}</b>.`], { P: path });
+    push(1, ["Mỗi ô chỉ nhớ điểm cao nhất?", "Keep just the best score per cell?"], rich > answer ? [`Không kể ngân sách thì được ${rich} điểm, nhưng <b>tốn quá ${K}</b>. Đường ít điểm hơn có thể còn dư tiền.`, `Ignoring the budget gives ${rich}, but it <b>costs more than ${K}</b>. A poorer path may have budget left.`] : ["Đường nhiều điểm có thể đã <b>tiêu hết ngân sách</b>, còn đường ít điểm hơn vẫn dư.", "The rich path may have <b>spent the budget</b>, while a poorer one still has some."], {});
+    push(1, ["Thử mọi đường đi?", "Try every path?"], ["Lưới 200 × 200 có số đường đi <b>dài hơn 100 chữ số</b>.", "A 200 × 200 grid has a number of paths <b>over 100 digits long</b>."], {});
+    push(2, ["Nhớ theo từng mức chi", "Remember one score per cost"], ["Mỗi ô giữ một hàng: <b>điểm cao nhất</b> khi đã tiêu đúng 0, 1, 2, …", "Each cell keeps a row: <b>the best score</b> having spent exactly 0, 1, 2, …"], { t: 0, lines: [0, 1] });
+    L.forEach(([i, j], q) => { const v = G[i][j], w = v ? 1 : 0, cur = D[i][j], sm = cur.some((x) => x >= 0); push(2, !i && !j ? ["Ô xuất phát", "The start cell"] : [`Ô (${i}, ${j}) có ${v}: ${w ? "tốn 1" : "không tốn"}`, `Cell (${i}, ${j}) holds ${v}: ${w ? "costs 1" : "free"}`], !i && !j ? ["Chưa tiêu gì, được <b>0</b> điểm.", "Nothing spent, <b>0</b> points."] : !sm ? ["Không cách nào tới đây trong ngân sách.", "It cannot be reached within the budget."] : w ? [`Lấy số lớn hơn từ trên và trái, <b>dời sang phải một cột</b>, cộng ${v}.`, `Take the larger of above and left, <b>shift one column right</b>, add ${v}.`] : ["Lấy số lớn hơn từ trên và trái, <b>giữ nguyên cột</b>.", "Take the larger of above and left, <b>in the same column</b>."], { t: q + 1, at: [i, j], lines: !i && !j ? [1] : [2, 3, 4] }); });
+    if (m * n > L.length) push(2, ["Làm tiếp các ô còn lại", "Do the same for the rest"], ["Tới ô cuối cùng.", "Up to the last cell."], { t: m * n, at: [m - 1, n - 1], lines: [2, 3, 4] });
+    end(answer < 0 ? ["Hàng của ô cuối trống hết: <b>−1</b>.", "The last cell's row is empty: <b>−1</b>."] : [`Lớn nhất trong hàng của ô cuối: <b>${answer}</b>.`, `The largest in the last cell's row: <b>${answer}</b>.`], ["Số ô nhân số mức chi: <b>O(m · n · min(k, m + n))</b>.", "Cells times costs: <b>O(m · n · min(k, m + n))</b>."], ["Hai đại lượng kéo ngược nhau? <b>Thêm một chiều</b> vào trạng thái.", "Two quantities pulling apart? <b>Add a dimension</b> to the state."], { t: m * n, at: [m - 1, n - 1], P: path, lines: [5] });
+    return { answer, steps, G, K, D, m, n, k };
+  },
+
+  draw(st, g, { G, K, D, m, n, k, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const table = (k, rows, f = () => "", o = {}) => { const m = Math.max(1, ...rows.map((r) => r.length)), sw = o.side ? o.sw || 34 : 0, h = o.h || 34, c = Math.min(o.max || 46, ((o.w || W - 8) - sw) / m), x0 = (o.x || W / 2) - (m * c + sw) / 2 + sw, X = (j) => x0 + (j + .5) * c, y0 = y + (o.top ? 19 : 2) + h / 2, Y = (i) => y0 + i * h, size = sizeOf(rows.flat().map((v) => v ?? ""), c - 6, o.size || 17); (o.top || []).forEach((v, j) => g.text(k + "t" + j, X(j), y + 8, v, { size: Math.min(13, Math.max(11, c * .5)) })); (o.side || []).slice(0, rows.length).forEach((v, i) => g.text(k + "s" + i, x0 - 6, Y(i), v, { size: 13, a: "end" })); rows.forEach((r, i) => r.forEach((v, j) => { if (v !== null) g.box(k + i + "_" + j, X(j), Y(i), c - 3, h - 3, { t: v, size, bold: true, r: 5, ...look(f(v, i, j)) }); })); y = y0 + (rows.length - .5) * h + 6; return { X, Y, c, h }; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    chips("k", [[`ngân sách k = ${K}`, `budget k = ${K}`]], () => "g3", { size: 14 }); const P = new Set(st.P || []), a = st.at, up = a && a[0] ? [a[0] - 1, a[1]] : null, lf = a && a[1] ? [a[0], a[1] - 1] : null, eq = (p, i, j) => p && p[0] === i && p[1] === j;
+    const c = Math.min(48, (W - 20) / n), y0 = y + 2; G.forEach((R, i) => R.forEach((v, j) => g.box(`g${i}_${j}`, W / 2 + (j - (n - 1) / 2) * c, y0 + (i + 0.5) * 38, c - 5, 33, { t: v, size: 17, bold: true, r: 6, ...look(P.has(i + "," + j) ? "g2!" : st.done ? "" : eq(a, i, j) ? "g2!" : eq(up, i, j) ? "g0!" : eq(lf, i, j) ? "g1!" : st.t != null && i * n + j >= st.t ? "-" : "") }))); y = y0 + m * 38 + 8;
+    if (a) { note("tn", ["điểm cao nhất theo số tiền đã tiêu", "best score by cost spent"], { size: 13 }); const row = (p) => (p ? D[p[0]][p[1]].map((v) => (v < 0 ? "·" : v)) : null), rs = [], sd = [], cl = []; if (!st.done) { if (up) { rs.push(row(up)); sd.push(["từ trên", "above"]); cl.push("g0"); } if (lf) { rs.push(row(lf)); sd.push(["từ trái", "left"]); cl.push("g1"); } } rs.push(row(a)); sd.push(st.done ? ["ô cuối", "last cell"] : ["ô này", "this cell"]); cl.push("g2"); table("d", rs, (v, r, j) => (v === "·" ? "~" : st.done ? (v === answer ? "g2#" : "g2") : cl[r] + (r === rs.length - 1 ? "!" : "")), { top: Array.from({ length: k + 1 }, (_, i) => i), side: sd, sw: 62, max: 44, h: 32 }); }
+    if (st.done) ans([`điểm ${String(answer).replace("-", "−")}`, `score ${String(answer).replace("-", "−")}`]);
+    g.text("floor", 0, y, "");
+  },
+};
