@@ -1,0 +1,48 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1227, Airplane Seat Assignment Probability. Seat 1 and the last seat look the same to every random choice. The first of the two to be taken decides everything, and each is equally likely. Viewers play, pause, step or scrub, switch language, change speed and try random numbers of passengers.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [5] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [2] },
+    ex1: { name: ["Chỉ một người", "A single passenger"], input: [1] },
+    ex2: { name: ["Đông hơn", "A fuller plane"], input: [8] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    return [r(1, 12)];
+  },
+  code: [
+    ["n = 1:     trả về 1          (chỉ có một ghế, chắc chắn đúng)", "n = 1:     return 1          (one seat, surely the right one)"],
+    ["n > 1:     trả về 1/2", "n > 1:     return 1/2"],
+  ],
+
+  record([n]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const answer = n === 1 ? 1 : 0.5, sm = n <= 9, E = () => Array(n + 1).fill(0);
+    push(0, [`${num(n)} khách, ${num(n)} ghế, người đầu mất vé`, `${numE(n)} passenger${es(n)}, ${numE(n)} seat${es(n)}, first ticket lost`], ["Người 1 ngồi <b>ngẫu nhiên</b>. Ai tới sau ngồi ghế mình nếu còn trống, không thì cũng chọn ngẫu nhiên. Xác suất người cuối ngồi đúng ghế?", "Person 1 sits <b>at random</b>. Later ones take their own seat if free, otherwise a random one. How likely is the last to get their own?"], { o: E() });
+    push(0, n === 1 ? ["Chắc chắn: 1", "Certain: 1"] : ["Đúng một nửa", "Exactly one half"], n === 1 ? ["Chỉ có một ghế.", "There is just one seat."] : [n > 2 ? "Với bao nhiêu ghế cũng vậy." : "2 ghế, người 1 ngồi đúng hoặc sai.", n > 2 ? "No matter how many seats there are." : "2 seats: person 1 is right or wrong."], { o: E() });
+    push(1, ["Liệt kê mọi cách ngồi?", "List every way to sit?"], n > 2 ? ["Mỗi người mất ghế lại có nhiều lựa chọn, nên số kịch bản <b>nhân đôi</b> với mỗi ghế thêm vào. 100.000 ghế thì không thể.", "Everyone who lost a seat chooses again, so the number of stories <b>doubles</b> with every extra seat. Hopeless for 100,000."] : ["Ở đây thì ít, nhưng cứ thêm một ghế là số kịch bản <b>nhân đôi</b>.", "Few here, but each extra seat <b>doubles</b> the number of stories."], { o: E() });
+    if (n === 1) push(2, ["Một ghế, một người", "One seat, one person"], ["Trường hợp riêng: xác suất là 1.", "The special case: the chance is 1."], { o: [0, 1], lines: [0] });
+    else { push(2, ["Chỉ có hai ghế quan trọng", `Only two seats matter`], [`<b>Ghế 1</b> bị chiếm: ai cũng về đúng chỗ. <b>Ghế ${num(n)}</b> bị chiếm: người cuối mất ghế. Ghế khác: chuyện chưa ngã ngũ.`, `<b>Seat 1</b> taken: everyone else is fine. <b>Seat ${numE(n)}</b> taken: the last one loses. Any other seat: not settled yet.`], { o: E(), h: 1, lines: [1] });
+    if (sm) { const o = E(); let who = 1, a = n >= 4 ? 3 : n === 3 ? 2 : 0; push(2, ["Người 1 chọn ngẫu nhiên", "Person 1 picks at random"], [`Mỗi ghế 1/${n}. Ghế 1 và ghế ${n} có <b>cơ hội bằng nhau</b>.`, `1/${n} for each seat. Seats 1 and ${n} have <b>equal chances</b>.`], { o: [...o], h: 1, w: 1, ch: Array.from({ length: n }, (_, i) => i + 1), lines: [1] }); const seat = (p, s) => { o[s] = p; }; while (a) { seat(who, a); const m = a - who - 1, from = who + 1, prev = who; for (let p = from; p < a; p++) seat(p, p); push(2, [`Giả sử người ${prev} ngồi ghế ${a}`, `Suppose person ${prev} takes seat ${a}`], m > 0 ? [`Người ${from}${m > 1 ? ` tới ${a - 1}` : ""} vẫn ngồi đúng ghế. Tới lượt người ${a} thì ghế đã mất.`, `Person ${from}${m > 1 ? ` to ${a - 1}` : ""} still get${m > 1 ? "" : "s"} the right seat. Then person ${a} finds theirs taken.`] : [`Tới lượt người ${a} thì ghế đã mất.`, `Then person ${a} finds their seat taken.`], { o: [...o], h: 1, lines: [1] }); who = a; const fr = [1]; for (let q = a + 1; q <= n; q++) fr.push(q); push(2, [`Người ${a} chọn trong ${fr.length} ghế trống`, `Person ${a} picks from ${fr.length} free seats`], [`Mỗi ghế 1/${fr.length}. Ghế 1 và ghế ${n} <b>lại bằng nhau</b>.`, `1/${fr.length} each. Seats 1 and ${n} are <b>equal again</b>.`], { o: [...o], h: 1, w: a, ch: fr, lines: [1] }); a = a < n - 1 ? n - 1 : 0; } const A = [...o], B = [...o]; A[1] = who; for (let q = who + 1; q <= n; q++) A[q] = q; push(2, ["Trúng ghế 1: người cuối được đúng ghế", "Seat 1 comes first: the last one wins"], [`Người ${who} ngồi ghế 1, ghế ${n} còn trống cho người ${n}.`, `Person ${who} takes seat 1, and seat ${n} stays free for person ${n}.`], { o: A, h: 1, hit: 1, lines: [1] }); B[n] = who; for (let q = who + 1; q < n; q++) B[q] = q; B[1] = n; push(2, [`Trúng ghế ${n}: người cuối mất ghế`, `Seat ${n} comes first: the last one loses`], [`Người ${n} chỉ còn ghế 1. Hai kết cục <b>luôn ngang cơ hội</b> ở mọi lượt chọn.`, `Person ${n} is left with seat 1. The two endings are <b>equally likely</b> at every pick.`], { o: B, h: 1, hit: 2, lines: [1] }); } else push(2, ["Mỗi lượt chọn, hai ghế ấy ngang nhau", "At every pick those two are equal"], ["Nên ghế nào bị chiếm trước cũng có cơ hội 1/2.", "So each has chance 1/2 of being taken first."], { o: E(), lines: [1] }); }
+    end(n === 1 ? ["Xác suất <b>1</b>.", "The chance is <b>1</b>."] : ["Xác suất <b>1/2</b> = 0,5.", "The chance is <b>1/2</b> = 0.5."], ["Không cần tính gì: <b>O(1)</b>.", "Nothing to compute: <b>O(1)</b>."], ["Hai kết cục được <b>đối xử như nhau</b> ở mọi bước thì cơ hội của chúng bằng nhau.", "If two endings are <b>treated alike</b> at every step, their chances are equal."], { o: E(), h: 1 });
+    return { answer, steps, n, sm, answer };
+  },
+
+  draw(st, g, { n, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", [`(${n} ghế: quá nhiều để vẽ)`, `(${n} seats: too many to draw)`]); else { const u = Math.min(52, (W - 12) / n), X = (i) => W / 2 + (i - (n + 1) / 2) * u, y0 = y + 62; for (let i = 1; i <= n; i++) { const p = st.o[i], sp = st.h && n > 1 && (i === 1 || i === n), c = sp ? (i === 1 ? "g2" : "red") : "g0", pk = (st.ch || []).includes(i); g.box("s" + i, X(i), y0, u - 5, 44, { t: "", r: 9, c, fill: sp ? "tint" : "pane", on: pk || (st.hit === 1 && i === 1) || (st.hit === 2 && i === n) }); g.text("l" + i, X(i), y0 + 34, [`ghế ${i}`, u < 44 ? `s${i}` : `seat ${i}`], { size: u < 40 ? 11 : 12.5, c: sp ? c : "soft", bold: !!sp }); if (pk) g.text("q" + i, X(i), y0, `1/${st.ch.length}`, { size: 13.5, bold: true, c: sp ? c : "soft" }); } for (let p = 1; p <= n; p++) { const at = st.o.indexOf(p); if (at < 1) continue; g.box("p" + p, X(at), y0, Math.min(30, u - 12), Math.min(30, u - 12), { t: String(p), size: 14.5, bold: true, r: 15, c: at === p ? "g2" : "g1", fill: "solid", layer: 2 }); } const nx = st.w; if (nx) { g.box("p" + nx, W / 2, y + 18, 30, 30, { t: String(nx), size: 14.5, bold: true, r: 15, c: "g1", fill: "solid", layer: 2 }); } y = y0 + 48; if (st.hit) chips("ht", [st.hit === 1 ? g.t([`người ${n} đúng ghế ✓`, `person ${n} in seat ${n} ✓`]) : g.t([`người ${n} sai ghế ✗`, `person ${n} in seat 1 ✗`])], () => (st.hit === 1 ? "g2" : "red"), { size: 14, h: 28 }); }
+    if (st.done) ans(answer === 1 ? "1" : "1/2");
+    g.text("floor", 0, y, "");
+  },
+};
