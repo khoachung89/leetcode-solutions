@@ -1,6 +1,6 @@
 # 89. Gray Code
 
-**Difficulty:** Medium · **Tags:** Math, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/gray-code/)
+**Difficulty:** Medium · **Tags:** Math, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/gray-code/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
