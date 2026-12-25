@@ -1,6 +1,6 @@
 # 3765. Complete Prime Number
 
-**Difficulty:** Medium · **Tags:** Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/complete-prime-number/)
+**Difficulty:** Medium · **Tags:** Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/complete-prime-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

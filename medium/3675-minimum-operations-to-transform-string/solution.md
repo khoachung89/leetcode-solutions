@@ -1,6 +1,6 @@
 # 3675. Minimum Operations to Transform String
 
-**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-string/)
+**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

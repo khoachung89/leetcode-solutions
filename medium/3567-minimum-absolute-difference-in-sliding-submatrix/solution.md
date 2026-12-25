@@ -1,6 +1,6 @@
 # 3567. Minimum Absolute Difference in Sliding Submatrix
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-in-sliding-submatrix/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-in-sliding-submatrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

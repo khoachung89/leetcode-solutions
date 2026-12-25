@@ -1,6 +1,6 @@
 # 3680. Generate Schedule
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/generate-schedule/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/generate-schedule/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

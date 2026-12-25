@@ -1,6 +1,6 @@
 # 455. Assign Cookies
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Greedy, Sorting, Quicksort · [Problem on LeetCode](https://leetcode.com/problems/assign-cookies/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Greedy, Sorting, Quicksort · [Problem on LeetCode](https://leetcode.com/problems/assign-cookies/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

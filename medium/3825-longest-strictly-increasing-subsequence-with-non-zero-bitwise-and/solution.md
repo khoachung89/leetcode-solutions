@@ -1,6 +1,6 @@
 # 3825. Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

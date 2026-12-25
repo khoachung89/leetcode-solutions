@@ -1,6 +1,6 @@
 # 3634. Minimum Removals to Balance Array
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-removals-to-balance-array/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-removals-to-balance-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

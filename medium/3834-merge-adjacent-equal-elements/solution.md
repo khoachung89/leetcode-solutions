@@ -1,6 +1,6 @@
 # 3834. Merge Adjacent Equal Elements
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/merge-adjacent-equal-elements/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/merge-adjacent-equal-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3890. Integers With Multiple Sum of Two Cubes
 
-**Difficulty:** Medium · **Tags:** Hash Table, Sorting, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/integers-with-multiple-sum-of-two-cubes/)
+**Difficulty:** Medium · **Tags:** Hash Table, Sorting, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/integers-with-multiple-sum-of-two-cubes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

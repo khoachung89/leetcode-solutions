@@ -1,6 +1,6 @@
 # 3703. Remove K-Balanced Substrings
 
-**Difficulty:** Medium · **Tags:** String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/remove-k-balanced-substrings/)
+**Difficulty:** Medium · **Tags:** String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/remove-k-balanced-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

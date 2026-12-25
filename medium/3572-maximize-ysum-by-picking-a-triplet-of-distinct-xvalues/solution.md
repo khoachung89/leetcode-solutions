@@ -1,6 +1,6 @@
 # 3572. Maximize Y‑Sum by Picking a Triplet of Distinct X‑Values
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximize-ysum-by-picking-a-triplet-of-distinct-xvalues/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximize-ysum-by-picking-a-triplet-of-distinct-xvalues/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

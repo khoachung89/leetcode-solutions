@@ -1,6 +1,6 @@
 # 3588. Find Maximum Area of a Triangle
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy, Geometry, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-area-of-a-triangle/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy, Geometry, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-area-of-a-triangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

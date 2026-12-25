@@ -1,6 +1,6 @@
 # 3872. Longest Arithmetic Sequence After Changing At Most One Element
 
-**Difficulty:** Medium · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/)
+**Difficulty:** Medium · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 You may overwrite at most one element of the array with any integer. Afterwards, take the longest contiguous piece whose consecutive differences are all equal. How long can that piece be?

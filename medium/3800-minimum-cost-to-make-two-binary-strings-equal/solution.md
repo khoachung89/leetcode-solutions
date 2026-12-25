@@ -1,6 +1,6 @@
 # 3800. Minimum Cost to Make Two Binary Strings Equal
 
-**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-two-binary-strings-equal/)
+**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-two-binary-strings-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two binary strings of equal length must become identical. Three priced operations are allowed: flip one bit of either string, swap two positions inside one string, or exchange the characters of the two strings at one position. Find the cheapest total.

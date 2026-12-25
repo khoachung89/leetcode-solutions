@@ -215,24 +215,24 @@ flowchart TD
 | 3462 | [Maximum Sum With at Most K Elements](#p3462) | Trung bình | Take each row's best, then the global top k |
 | 3478 | [Choose K Elements With Maximum Sum](#p3478) | Trung bình | Sort by key and keep top k in a min-heap |
 | 3547 | [Maximum Sum of Edge Values in a Graph](#p3547) · [▶ Hoạt hình](../../hard/3547-maximum-sum-of-edge-values-in-a-graph/animation.html) | Khó | Greedy zigzag placement around the largest value |
-| 3576 | [Transform Array to All Equal Elements](#p3576) | Trung bình | Greedy left-to-right pair flips for each target |
-| 3587 | [Minimum Adjacent Swaps to Alternate Parity](#p3587) | Trung bình | Greedy matching of evens to target slots |
-| 3627 | [Maximum Median Sum of Subsequences of Size 3](#p3627) | Trung bình | Sort + greedy pick of every second largest |
-| 3638 | [Maximum Balanced Shipments](#p3638) | Trung bình | Greedy: close at first drop |
-| 3689 | [Maximum Total Subarray Value I](#p3689) | Trung bình | Greedy: reuse the whole array k times |
+| 3576 | [Transform Array to All Equal Elements](#p3576) · [▶ Hoạt hình](../../medium/3576-transform-array-to-all-equal-elements/animation.html) | Trung bình | Greedy left-to-right pair flips for each target |
+| 3587 | [Minimum Adjacent Swaps to Alternate Parity](#p3587) · [▶ Hoạt hình](../../medium/3587-minimum-adjacent-swaps-to-alternate-parity/animation.html) | Trung bình | Greedy matching of evens to target slots |
+| 3627 | [Maximum Median Sum of Subsequences of Size 3](#p3627) · [▶ Hoạt hình](../../medium/3627-maximum-median-sum-of-subsequences-of-size-3/animation.html) | Trung bình | Sort + greedy pick of every second largest |
+| 3638 | [Maximum Balanced Shipments](#p3638) · [▶ Hoạt hình](../../medium/3638-maximum-balanced-shipments/animation.html) | Trung bình | Greedy: close at first drop |
+| 3689 | [Maximum Total Subarray Value I](#p3689) · [▶ Hoạt hình](../../medium/3689-maximum-total-subarray-value-i/animation.html) | Trung bình | Greedy: reuse the whole array k times |
 | 3695 | [Maximize Alternating Sum Using Swaps](#p3695) · [▶ Hoạt hình](../../hard/3695-maximize-alternating-sum-using-swaps/animation.html) | Khó | Union-Find components, largest values to even slots |
-| 3698 | [Split Array With Minimum Difference](#p3698) | Trung bình | Prefix/suffix monotonic flags with prefix sums |
-| 3724 | [Minimum Operations to Transform Array](#p3724) | Trung bình | Sum of distances plus the cheapest moment to copy |
-| 3727 | [Maximum Alternating Sum of Squares](#p3727) | Trung bình | Sort squares, largest half gets the plus signs |
-| 3767 | [Maximize Points After Choosing K Tasks](#p3767) | Trung bình | Greedy on sorted gains |
-| 3776 | [Minimum Moves to Balance Circular Array](#p3776) | Trung bình | Greedy: pull from nearest neighbours outward |
-| 3780 | [Maximum Sum of Three Numbers Divisible by Three](#p3780) | Trung bình | Group by remainder, keep top three of each |
-| 3781 | [Maximum Score After Binary Swaps](#p3781) | Trung bình | Greedy with a max-heap over the prefix |
-| 3788 | [Maximum Score of a Split](#p3788) | Trung bình | Prefix sums with a suffix minimum |
-| 3789 | [Minimum Cost to Acquire Required Items](#p3789) | Trung bình | Try the breakpoints of a piecewise-linear cost |
-| 3854 | [Minimum Operations to Make Array Parity Alternating](#p3854) | Trung bình | Count mismatches per pattern, then smallest window covering every element's candidates |
-| 3868 | [Minimum Cost to Equalize Arrays Using Swaps](#p3868) | Trung bình | Counting surplus copies per value |
-| 3872 | [Longest Arithmetic Sequence After Changing At Most One Element](#p3872) | Trung bình | Prefix and suffix runs, enumerate the changed element |
+| 3698 | [Split Array With Minimum Difference](#p3698) · [▶ Hoạt hình](../../medium/3698-split-array-with-minimum-difference/animation.html) | Trung bình | Prefix/suffix monotonic flags with prefix sums |
+| 3724 | [Minimum Operations to Transform Array](#p3724) · [▶ Hoạt hình](../../medium/3724-minimum-operations-to-transform-array/animation.html) | Trung bình | Sum of distances plus the cheapest moment to copy |
+| 3727 | [Maximum Alternating Sum of Squares](#p3727) · [▶ Hoạt hình](../../medium/3727-maximum-alternating-sum-of-squares/animation.html) | Trung bình | Sort squares, largest half gets the plus signs |
+| 3767 | [Maximize Points After Choosing K Tasks](#p3767) · [▶ Hoạt hình](../../medium/3767-maximize-points-after-choosing-k-tasks/animation.html) | Trung bình | Greedy on sorted gains |
+| 3776 | [Minimum Moves to Balance Circular Array](#p3776) · [▶ Hoạt hình](../../medium/3776-minimum-moves-to-balance-circular-array/animation.html) | Trung bình | Greedy: pull from nearest neighbours outward |
+| 3780 | [Maximum Sum of Three Numbers Divisible by Three](#p3780) · [▶ Hoạt hình](../../medium/3780-maximum-sum-of-three-numbers-divisible-by-three/animation.html) | Trung bình | Group by remainder, keep top three of each |
+| 3781 | [Maximum Score After Binary Swaps](#p3781) · [▶ Hoạt hình](../../medium/3781-maximum-score-after-binary-swaps/animation.html) | Trung bình | Greedy with a max-heap over the prefix |
+| 3788 | [Maximum Score of a Split](#p3788) · [▶ Hoạt hình](../../medium/3788-maximum-score-of-a-split/animation.html) | Trung bình | Prefix sums with a suffix minimum |
+| 3789 | [Minimum Cost to Acquire Required Items](#p3789) · [▶ Hoạt hình](../../medium/3789-minimum-cost-to-acquire-required-items/animation.html) | Trung bình | Try the breakpoints of a piecewise-linear cost |
+| 3854 | [Minimum Operations to Make Array Parity Alternating](#p3854) · [▶ Hoạt hình](../../medium/3854-minimum-operations-to-make-array-parity-alternating/animation.html) | Trung bình | Count mismatches per pattern, then smallest window covering every element's candidates |
+| 3868 | [Minimum Cost to Equalize Arrays Using Swaps](#p3868) · [▶ Hoạt hình](../../medium/3868-minimum-cost-to-equalize-arrays-using-swaps/animation.html) | Trung bình | Counting surplus copies per value |
+| 3872 | [Longest Arithmetic Sequence After Changing At Most One Element](#p3872) · [▶ Hoạt hình](../../medium/3872-longest-arithmetic-sequence-after-changing-at-most-one-element/animation.html) | Trung bình | Prefix and suffix runs, enumerate the changed element |
 | 3897 | [Maximum Value of Concatenated Binary Segments](#p3897) · [▶ Hoạt hình](../../hard/3897-maximum-value-of-concatenated-binary-segments/animation.html) | Khó | Greedy ordering of segments |
 | 3914 | [Minimum Operations to Make Array Non Decreasing](#p3914) · [▶ Hoạt hình](../../medium/3914-minimum-operations-to-make-array-non-decreasing/animation.html) | Trung bình | Sum of drops in the difference array |
 | 3919 | [Minimum Cost to Move Between Indices](#p3919) · [▶ Hoạt hình](../../medium/3919-minimum-cost-to-move-between-indices/animation.html) | Trung bình | Per-gap cheapest crossing cost with directional prefix sums |
@@ -19571,7 +19571,7 @@ flowchart TD
 
 ## <a id="p3576"></a>3576. Transform Array to All Equal Elements
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/transform-array-to-all-equal-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3576-transform-array-to-all-equal-elements/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/transform-array-to-all-equal-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3576-transform-array-to-all-equal-elements/) · **[▶ Xem hoạt hình](../../medium/3576-transform-array-to-all-equal-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19676,7 +19676,7 @@ flowchart TD
 
 ## <a id="p3587"></a>3587. Minimum Adjacent Swaps to Alternate Parity
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-to-alternate-parity/) · [Lời giải 4 ngôn ngữ](../../medium/3587-minimum-adjacent-swaps-to-alternate-parity/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-to-alternate-parity/) · [Lời giải 4 ngôn ngữ](../../medium/3587-minimum-adjacent-swaps-to-alternate-parity/) · **[▶ Xem hoạt hình](../../medium/3587-minimum-adjacent-swaps-to-alternate-parity/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19785,7 +19785,7 @@ Khi n chẵn, cả hai đích đều hợp lệ và ta lấy chi phí nhỏ hơn
 
 ## <a id="p3627"></a>3627. Maximum Median Sum of Subsequences of Size 3
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy, Sorting, Game Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-median-sum-of-subsequences-of-size-3/) · [Lời giải 4 ngôn ngữ](../../medium/3627-maximum-median-sum-of-subsequences-of-size-3/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy, Sorting, Game Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-median-sum-of-subsequences-of-size-3/) · [Lời giải 4 ngôn ngữ](../../medium/3627-maximum-median-sum-of-subsequences-of-size-3/) · **[▶ Xem hoạt hình](../../medium/3627-maximum-median-sum-of-subsequences-of-size-3/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19885,7 +19885,7 @@ flowchart TD
 
 ## <a id="p3638"></a>3638. Maximum Balanced Shipments
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-balanced-shipments/) · [Lời giải 4 ngôn ngữ](../../medium/3638-maximum-balanced-shipments/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-balanced-shipments/) · [Lời giải 4 ngôn ngữ](../../medium/3638-maximum-balanced-shipments/) · **[▶ Xem hoạt hình](../../medium/3638-maximum-balanced-shipments/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19987,7 +19987,7 @@ Với `[4, 4]` không có bước rơi nghiêm ngặt nào, đáp án là 0.
 
 ## <a id="p3689"></a>3689. Maximum Total Subarray Value I
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-subarray-value-i/) · [Lời giải 4 ngôn ngữ](../../medium/3689-maximum-total-subarray-value-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-subarray-value-i/) · [Lời giải 4 ngôn ngữ](../../medium/3689-maximum-total-subarray-value-i/) · **[▶ Xem hoạt hình](../../medium/3689-maximum-total-subarray-value-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20202,7 +20202,7 @@ Với `swaps` rỗng, mỗi chỉ số là một thành phần riêng và đáp 
 
 ## <a id="p3698"></a>3698. Split Array With Minimum Difference
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-with-minimum-difference/) · [Lời giải 4 ngôn ngữ](../../medium/3698-split-array-with-minimum-difference/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-with-minimum-difference/) · [Lời giải 4 ngôn ngữ](../../medium/3698-split-array-with-minimum-difference/) · **[▶ Xem hoạt hình](../../medium/3698-split-array-with-minimum-difference/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20312,7 +20312,7 @@ flowchart TD
 
 ## <a id="p3724"></a>3724. Minimum Operations to Transform Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-array/) · [Lời giải 4 ngôn ngữ](../../medium/3724-minimum-operations-to-transform-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-array/) · [Lời giải 4 ngôn ngữ](../../medium/3724-minimum-operations-to-transform-array/) · **[▶ Xem hoạt hình](../../medium/3724-minimum-operations-to-transform-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20414,7 +20414,7 @@ flowchart LR
 
 ## <a id="p3727"></a>3727. Maximum Alternating Sum of Squares
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-alternating-sum-of-squares/) · [Lời giải 4 ngôn ngữ](../../medium/3727-maximum-alternating-sum-of-squares/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-alternating-sum-of-squares/) · [Lời giải 4 ngôn ngữ](../../medium/3727-maximum-alternating-sum-of-squares/) · **[▶ Xem hoạt hình](../../medium/3727-maximum-alternating-sum-of-squares/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20514,7 +20514,7 @@ flowchart TD
 
 ## <a id="p3767"></a>3767. Maximize Points After Choosing K Tasks
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-points-after-choosing-k-tasks/) · [Lời giải 4 ngôn ngữ](../../medium/3767-maximize-points-after-choosing-k-tasks/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-points-after-choosing-k-tasks/) · [Lời giải 4 ngôn ngữ](../../medium/3767-maximize-points-after-choosing-k-tasks/) · **[▶ Xem hoạt hình](../../medium/3767-maximize-points-after-choosing-k-tasks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20620,7 +20620,7 @@ flowchart TD
 
 ## <a id="p3776"></a>3776. Minimum Moves to Balance Circular Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-balance-circular-array/) · [Lời giải 4 ngôn ngữ](../../medium/3776-minimum-moves-to-balance-circular-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-balance-circular-array/) · [Lời giải 4 ngôn ngữ](../../medium/3776-minimum-moves-to-balance-circular-array/) · **[▶ Xem hoạt hình](../../medium/3776-minimum-moves-to-balance-circular-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20724,7 +20724,7 @@ flowchart TD
 
 ## <a id="p3780"></a>3780. Maximum Sum of Three Numbers Divisible by Three
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-three-numbers-divisible-by-three/) · [Lời giải 4 ngôn ngữ](../../medium/3780-maximum-sum-of-three-numbers-divisible-by-three/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-three-numbers-divisible-by-three/) · [Lời giải 4 ngôn ngữ](../../medium/3780-maximum-sum-of-three-numbers-divisible-by-three/) · **[▶ Xem hoạt hình](../../medium/3780-maximum-sum-of-three-numbers-divisible-by-three/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20826,7 +20826,7 @@ flowchart TD
 
 ## <a id="p3781"></a>3781. Maximum Score After Binary Swaps
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-after-binary-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/3781-maximum-score-after-binary-swaps/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-after-binary-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/3781-maximum-score-after-binary-swaps/) · **[▶ Xem hoạt hình](../../medium/3781-maximum-score-after-binary-swaps/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20932,7 +20932,7 @@ flowchart TD
 
 ## <a id="p3788"></a>3788. Maximum Score of a Split
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-of-a-split/) · [Lời giải 4 ngôn ngữ](../../medium/3788-maximum-score-of-a-split/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-of-a-split/) · [Lời giải 4 ngôn ngữ](../../medium/3788-maximum-score-of-a-split/) · **[▶ Xem hoạt hình](../../medium/3788-maximum-score-of-a-split/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21034,7 +21034,7 @@ flowchart TD
 
 ## <a id="p3789"></a>3789. Minimum Cost to Acquire Required Items
 
-**Độ khó:** Trung bình · **Tag:** Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-acquire-required-items/) · [Lời giải 4 ngôn ngữ](../../medium/3789-minimum-cost-to-acquire-required-items/)
+**Độ khó:** Trung bình · **Tag:** Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-acquire-required-items/) · [Lời giải 4 ngôn ngữ](../../medium/3789-minimum-cost-to-acquire-required-items/) · **[▶ Xem hoạt hình](../../medium/3789-minimum-cost-to-acquire-required-items/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21136,7 +21136,7 @@ Món đôi rẻ hơn cả hai món lẻ, nên mua toàn món đôi là tối ưu
 
 ## <a id="p3854"></a>3854. Minimum Operations to Make Array Parity Alternating
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-parity-alternating/) · [Lời giải 4 ngôn ngữ](../../medium/3854-minimum-operations-to-make-array-parity-alternating/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-parity-alternating/) · [Lời giải 4 ngôn ngữ](../../medium/3854-minimum-operations-to-make-array-parity-alternating/) · **[▶ Xem hoạt hình](../../medium/3854-minimum-operations-to-make-array-parity-alternating/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21243,7 +21243,7 @@ flowchart LR
 
 ## <a id="p3868"></a>3868. Minimum Cost to Equalize Arrays Using Swaps
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-equalize-arrays-using-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/3868-minimum-cost-to-equalize-arrays-using-swaps/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-equalize-arrays-using-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/3868-minimum-cost-to-equalize-arrays-using-swaps/) · **[▶ Xem hoạt hình](../../medium/3868-minimum-cost-to-equalize-arrays-using-swaps/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21345,7 +21345,7 @@ flowchart LR
 
 ## <a id="p3872"></a>3872. Longest Arithmetic Sequence After Changing At Most One Element
 
-**Độ khó:** Trung bình · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) · [Lời giải 4 ngôn ngữ](../../medium/3872-longest-arithmetic-sequence-after-changing-at-most-one-element/)
+**Độ khó:** Trung bình · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/) · [Lời giải 4 ngôn ngữ](../../medium/3872-longest-arithmetic-sequence-after-changing-at-most-one-element/) · **[▶ Xem hoạt hình](../../medium/3872-longest-arithmetic-sequence-after-changing-at-most-one-element/animation.html)**
 
 ### Bài toán hỏi gì
 

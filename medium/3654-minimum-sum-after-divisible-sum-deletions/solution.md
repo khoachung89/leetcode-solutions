@@ -1,6 +1,6 @@
 # 3654. Minimum Sum After Divisible Sum Deletions
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-after-divisible-sum-deletions/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-after-divisible-sum-deletions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

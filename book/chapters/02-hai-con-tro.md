@@ -58,11 +58,11 @@ flowchart TD
 | 189 | [Rotate Array](#p0189) | Trung bình | Three reversals in place |
 | 283 | [Move Zeroes](#p0283) · [▶ Hoạt hình](../../easy/0283-move-zeroes/animation.html) | Dễ | Read/write pointers, swapping non-zeros forward |
 | 287 | [Find the Duplicate Number](#p0287) | Trung bình | Floyd's cycle detection on index -> value links |
-| 344 | [Reverse String](#p0344) | Dễ | Two pointers swapping from both ends |
-| 345 | [Reverse Vowels of a String](#p0345) | Dễ | Two pointers that skip non-vowels and swap vowels |
-| 392 | [Is Subsequence](#p0392) | Dễ | Greedy two pointers |
+| 344 | [Reverse String](#p0344) · [▶ Hoạt hình](../../easy/0344-reverse-string/animation.html) | Dễ | Two pointers swapping from both ends |
+| 345 | [Reverse Vowels of a String](#p0345) · [▶ Hoạt hình](../../easy/0345-reverse-vowels-of-a-string/animation.html) | Dễ | Two pointers that skip non-vowels and swap vowels |
+| 392 | [Is Subsequence](#p0392) · [▶ Hoạt hình](../../easy/0392-is-subsequence/animation.html) | Dễ | Greedy two pointers |
 | 443 | [String Compression](#p0443) | Trung bình | Read and write pointers over runs, in place |
-| 455 | [Assign Cookies](#p0455) | Dễ | Greedy two pointers after sorting |
+| 455 | [Assign Cookies](#p0455) · [▶ Hoạt hình](../../easy/0455-assign-cookies/animation.html) | Dễ | Greedy two pointers after sorting |
 | 457 | [Circular Array Loop](#p0457) | Trung bình | Floyd cycle detection with direction check |
 | 466 | [Count The Repetitions](#p0466) · [▶ Hoạt hình](../../hard/0466-count-the-repetitions/animation.html) | Khó | Greedy matching with cycle detection on the position in s2 |
 | 475 | [Heaters](#p0475) | Trung bình | Sort both lists, two pointers to the nearest heater |
@@ -146,19 +146,19 @@ flowchart TD
 | 3316 | [Find Maximum Removals From Source String](#p3316) | Trung bình | Subsequence DP over source with removal counts |
 | 3403 | [Find the Lexicographically Largest String From the Box I](#p3403) | Trung bình | Longest allowed piece from every start, keep the maximum |
 | 3455 | [Shortest Matching Substring](#p3455) · [▶ Hoạt hình](../../hard/3455-shortest-matching-substring/animation.html) | Khó | KMP occurrence lists and two pointers around the middle part |
-| 3584 | [Maximum Product of First and Last Elements of a Subsequence](#p3584) | Trung bình | Prefix min and max at distance m - 1 |
+| 3584 | [Maximum Product of First and Last Elements of a Subsequence](#p3584) · [▶ Hoạt hình](../../medium/3584-maximum-product-of-first-and-last-elements-of-a-subsequence/animation.html) | Trung bình | Prefix min and max at distance m - 1 |
 | 3633 | [Earliest Finish Time for Land and Water Rides I](#p3633) | Dễ | Greedy: earliest finish of the first kind, then scan the second |
-| 3635 | [Earliest Finish Time for Land and Water Rides II](#p3635) | Trung bình | Greedy: earliest finish of the first kind, then scan the second |
-| 3645 | [Maximum Total from Optimal Activation Order](#p3645) | Trung bình | Group by limit, take top values |
-| 3649 | [Number of Perfect Pairs](#p3649) | Trung bình | Sort absolute values + two pointers |
-| 3722 | [Lexicographically Smallest String After Reverse](#p3722) | Trung bình | Enumerate every prefix and suffix reversal |
-| 3752 | [Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) | Trung bình | Greedy: negate the largest values first |
-| 3775 | [Reverse Words With Same Vowel Count](#p3775) | Trung bình | Count vowels and reverse matching words |
+| 3635 | [Earliest Finish Time for Land and Water Rides II](#p3635) · [▶ Hoạt hình](../../medium/3635-earliest-finish-time-for-land-and-water-rides-ii/animation.html) | Trung bình | Greedy: earliest finish of the first kind, then scan the second |
+| 3645 | [Maximum Total from Optimal Activation Order](#p3645) · [▶ Hoạt hình](../../medium/3645-maximum-total-from-optimal-activation-order/animation.html) | Trung bình | Group by limit, take top values |
+| 3649 | [Number of Perfect Pairs](#p3649) · [▶ Hoạt hình](../../medium/3649-number-of-perfect-pairs/animation.html) | Trung bình | Sort absolute values + two pointers |
+| 3722 | [Lexicographically Smallest String After Reverse](#p3722) · [▶ Hoạt hình](../../medium/3722-lexicographically-smallest-string-after-reverse/animation.html) | Trung bình | Enumerate every prefix and suffix reversal |
+| 3752 | [Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) · [▶ Hoạt hình](../../medium/3752-lexicographically-smallest-negated-permutation-that-sums-to-target/animation.html) | Trung bình | Greedy: negate the largest values first |
+| 3775 | [Reverse Words With Same Vowel Count](#p3775) · [▶ Hoạt hình](../../medium/3775-reverse-words-with-same-vowel-count/animation.html) | Trung bình | Count vowels and reverse matching words |
 | 3794 | [Reverse String Prefix](#p3794) | Dễ | Two-pointer reversal of a prefix |
-| 3814 | [Maximum Capacity Within Budget](#p3814) | Trung bình | Sort by cost, binary search the partner range, prefix maximum |
+| 3814 | [Maximum Capacity Within Budget](#p3814) · [▶ Hoạt hình](../../medium/3814-maximum-capacity-within-budget/animation.html) | Trung bình | Sort by cost, binary search the partner range, prefix maximum |
 | 3823 | [Reverse Letters Then Special Characters in a String](#p3823) | Dễ | Split by type, refill each slot from the end of its group |
 | 3884 | [First Matching Character From Both Ends](#p3884) | Dễ | Two pointers from both ends |
-| 3896 | [Minimum Operations to Transform Array into Alternating Prime](#p3896) | Trung bình | Sieve with next-prime table |
+| 3896 | [Minimum Operations to Transform Array into Alternating Prime](#p3896) · [▶ Hoạt hình](../../medium/3896-minimum-operations-to-transform-array-into-alternating-prime/animation.html) | Trung bình | Sieve with next-prime table |
 | 3936 | [Minimum Swaps to Move Zeros to End](#p3936) | Dễ | Count zeros in the target prefix |
 | 3940 | [Limit Occurrences in Sorted Array](#p3940) | Dễ | Read/write pointers, compare with k-th kept item |
 | 3983 | [Subsequence After One Replacement](#p3983) · [▶ Hoạt hình](../../medium/3983-subsequence-after-one-replacement/animation.html) | Trung bình | Greedy prefix and suffix matching, then try each replaced position |
@@ -2148,7 +2148,7 @@ Vì sao pha 2 đúng: gọi `a` là khoảng cách từ điểm xuất phát t�
 
 ## <a id="p0344"></a>344. Reverse String
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-string/) · [Lời giải 4 ngôn ngữ](../../easy/0344-reverse-string/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-string/) · [Lời giải 4 ngôn ngữ](../../easy/0344-reverse-string/) · **[▶ Xem hoạt hình](../../easy/0344-reverse-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2248,7 +2248,7 @@ flowchart TD
 
 ## <a id="p0345"></a>345. Reverse Vowels of a String
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-vowels-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0345-reverse-vowels-of-a-string/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-vowels-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0345-reverse-vowels-of-a-string/) · **[▶ Xem hoạt hình](../../easy/0345-reverse-vowels-of-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2349,7 +2349,7 @@ flowchart LR
 
 ## <a id="p0392"></a>392. Is Subsequence
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/is-subsequence/) · [Lời giải 4 ngôn ngữ](../../easy/0392-is-subsequence/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/is-subsequence/) · [Lời giải 4 ngôn ngữ](../../easy/0392-is-subsequence/) · **[▶ Xem hoạt hình](../../easy/0392-is-subsequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2561,7 +2561,7 @@ flowchart TD
 
 ## <a id="p0455"></a>455. Assign Cookies
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Greedy, Sorting, Quicksort · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-cookies/) · [Lời giải 4 ngôn ngữ](../../easy/0455-assign-cookies/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Greedy, Sorting, Quicksort · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-cookies/) · [Lời giải 4 ngôn ngữ](../../easy/0455-assign-cookies/) · **[▶ Xem hoạt hình](../../easy/0455-assign-cookies/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11502,7 +11502,7 @@ flowchart TD
 
 ## <a id="p3584"></a>3584. Maximum Product of First and Last Elements of a Subsequence
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/3584-maximum-product-of-first-and-last-elements-of-a-subsequence/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/3584-maximum-product-of-first-and-last-elements-of-a-subsequence/) · **[▶ Xem hoạt hình](../../medium/3584-maximum-product-of-first-and-last-elements-of-a-subsequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11721,7 +11721,7 @@ Thứ tự ngược lại thắng vì trò nước mở sớm, còn trò cạn p
 
 ## <a id="p3635"></a>3635. Earliest Finish Time for Land and Water Rides II
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3635-earliest-finish-time-for-land-and-water-rides-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3635-earliest-finish-time-for-land-and-water-rides-ii/) · **[▶ Xem hoạt hình](../../medium/3635-earliest-finish-time-for-land-and-water-rides-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11835,7 +11835,7 @@ Thứ tự ngược lại thắng vì trò nước mở sớm, còn trò cạn p
 
 ## <a id="p3645"></a>3645. Maximum Total from Optimal Activation Order
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-from-optimal-activation-order/) · [Lời giải 4 ngôn ngữ](../../medium/3645-maximum-total-from-optimal-activation-order/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-from-optimal-activation-order/) · [Lời giải 4 ngôn ngữ](../../medium/3645-maximum-total-from-optimal-activation-order/) · **[▶ Xem hoạt hình](../../medium/3645-maximum-total-from-optimal-activation-order/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11937,7 +11937,7 @@ flowchart TD
 
 ## <a id="p3649"></a>3649. Number of Perfect Pairs
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-perfect-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/3649-number-of-perfect-pairs/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-perfect-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/3649-number-of-perfect-pairs/) · **[▶ Xem hoạt hình](../../medium/3649-number-of-perfect-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12040,7 +12040,7 @@ flowchart LR
 
 ## <a id="p3722"></a>3722. Lexicographically Smallest String After Reverse
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, Binary Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-reverse/) · [Lời giải 4 ngôn ngữ](../../medium/3722-lexicographically-smallest-string-after-reverse/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, Binary Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-reverse/) · [Lời giải 4 ngôn ngữ](../../medium/3722-lexicographically-smallest-string-after-reverse/) · **[▶ Xem hoạt hình](../../medium/3722-lexicographically-smallest-string-after-reverse/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12148,7 +12148,7 @@ flowchart LR
 
 ## <a id="p3752"></a>3752. Lexicographically Smallest Negated Permutation that Sums to Target
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-negated-permutation-that-sums-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/3752-lexicographically-smallest-negated-permutation-that-sums-to-target/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-negated-permutation-that-sums-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/3752-lexicographically-smallest-negated-permutation-that-sums-to-target/) · **[▶ Xem hoạt hình](../../medium/3752-lexicographically-smallest-negated-permutation-that-sums-to-target/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12256,7 +12256,7 @@ So với lựa chọn khác như `N = {4, 2}` cho `[-4, -2, 1, 3, 5]`, mảng c�
 
 ## <a id="p3775"></a>3775. Reverse Words With Same Vowel Count
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-words-with-same-vowel-count/) · [Lời giải 4 ngôn ngữ](../../medium/3775-reverse-words-with-same-vowel-count/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-words-with-same-vowel-count/) · [Lời giải 4 ngôn ngữ](../../medium/3775-reverse-words-with-same-vowel-count/) · **[▶ Xem hoạt hình](../../medium/3775-reverse-words-with-same-vowel-count/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12452,7 +12452,7 @@ flowchart TD
 
 ## <a id="p3814"></a>3814. Maximum Capacity Within Budget
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-capacity-within-budget/) · [Lời giải 4 ngôn ngữ](../../medium/3814-maximum-capacity-within-budget/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-capacity-within-budget/) · [Lời giải 4 ngôn ngữ](../../medium/3814-maximum-capacity-within-budget/) · **[▶ Xem hoạt hình](../../medium/3814-maximum-capacity-within-budget/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12752,7 +12752,7 @@ flowchart TD
 
 ## <a id="p3896"></a>3896. Minimum Operations to Transform Array into Alternating Prime
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Binary Search, Sorting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-array-into-alternating-prime/) · [Lời giải 4 ngôn ngữ](../../medium/3896-minimum-operations-to-transform-array-into-alternating-prime/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Binary Search, Sorting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-array-into-alternating-prime/) · [Lời giải 4 ngôn ngữ](../../medium/3896-minimum-operations-to-transform-array-into-alternating-prime/) · **[▶ Xem hoạt hình](../../medium/3896-minimum-operations-to-transform-array-into-alternating-prime/animation.html)**
 
 ### Bài toán hỏi gì
 

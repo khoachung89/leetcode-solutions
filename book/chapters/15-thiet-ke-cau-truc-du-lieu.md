@@ -102,10 +102,10 @@ flowchart TD
 | 3408 | [Design Task Manager](#p3408) | Trung bình | Max-heap with lazy deletion checked against a hash map |
 | 3484 | [Design Spreadsheet](#p3484) | Trung bình | Hash map of set cells and formula parsing |
 | 3636 | [Threshold Majority Queries](#p3636) · [▶ Hoạt hình](../../hard/3636-threshold-majority-queries/animation.html) | Khó | Rollback Mo's algorithm |
-| 3709 | [Design Exam Scores Tracker](#p3709) | Trung bình | Prefix sums with binary search |
-| 3815 | [Design Auction System](#p3815) | Trung bình | Per-item max-heap with lazy deletion, checked against a bid map |
-| 3829 | [Design Ride Sharing System](#p3829) | Trung bình | Two FIFO queues with lazy deletion of cancelled riders |
-| 3885 | [Design Event Manager](#p3885) | Trung bình | Max-heap with lazy deletion |
+| 3709 | [Design Exam Scores Tracker](#p3709) · [▶ Hoạt hình](../../medium/3709-design-exam-scores-tracker/animation.html) | Trung bình | Prefix sums with binary search |
+| 3815 | [Design Auction System](#p3815) · [▶ Hoạt hình](../../medium/3815-design-auction-system/animation.html) | Trung bình | Per-item max-heap with lazy deletion, checked against a bid map |
+| 3829 | [Design Ride Sharing System](#p3829) · [▶ Hoạt hình](../../medium/3829-design-ride-sharing-system/animation.html) | Trung bình | Two FIFO queues with lazy deletion of cancelled riders |
+| 3885 | [Design Event Manager](#p3885) · [▶ Hoạt hình](../../medium/3885-design-event-manager/animation.html) | Trung bình | Max-heap with lazy deletion |
 | 4080 | [Design Bus Seat Booking System](#p4080) · [▶ Hoạt hình](../../medium/4080-design-bus-seat-booking-system/animation.html) | Trung bình | Per-seat cost bookkeeping |
 
 ---
@@ -8080,7 +8080,7 @@ Ví dụ `nums = [1,1,2,2,1,1]`, truy vấn `[0,5,4]`: yếu vị là 1 với 4 
 
 ## <a id="p3709"></a>3709. Design Exam Scores Tracker
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Design, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/design-exam-scores-tracker/) · [Lời giải 4 ngôn ngữ](../../medium/3709-design-exam-scores-tracker/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Design, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/design-exam-scores-tracker/) · [Lời giải 4 ngôn ngữ](../../medium/3709-design-exam-scores-tracker/) · **[▶ Xem hoạt hình](../../medium/3709-design-exam-scores-tracker/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8198,7 +8198,7 @@ Truy vấn `[3, 4]` cho `lo = hi = 1`: không có bài thi nào, kết quả 0.
 
 ## <a id="p3815"></a>3815. Design Auction System
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-auction-system/) · [Lời giải 4 ngôn ngữ](../../medium/3815-design-auction-system/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-auction-system/) · [Lời giải 4 ngôn ngữ](../../medium/3815-design-auction-system/) · **[▶ Xem hoạt hình](../../medium/3815-design-auction-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8319,7 +8319,7 @@ Bản ghi `(5, 1)` và `(6, 2)` chỉ bị dọn khi chúng nổi lên đỉnh.
 
 ## <a id="p3829"></a>3829. Design Ride Sharing System
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Queue, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-ride-sharing-system/) · [Lời giải 4 ngôn ngữ](../../medium/3829-design-ride-sharing-system/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Queue, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-ride-sharing-system/) · [Lời giải 4 ngôn ngữ](../../medium/3829-design-ride-sharing-system/) · **[▶ Xem hoạt hình](../../medium/3829-design-ride-sharing-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8442,7 +8442,7 @@ Ví dụ: thêm hành khách 3, tài xế 2, hành khách 1, ghép → `[2, 3]`;
 
 ## <a id="p3885"></a>3885. Design Event Manager
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-event-manager/) · [Lời giải 4 ngôn ngữ](../../medium/3885-design-event-manager/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-event-manager/) · [Lời giải 4 ngôn ngữ](../../medium/3885-design-event-manager/) · **[▶ Xem hoạt hình](../../medium/3885-design-event-manager/animation.html)**
 
 ### Bài toán hỏi gì
 

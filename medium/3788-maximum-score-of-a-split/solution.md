@@ -1,6 +1,6 @@
 # 3788. Maximum Score of a Split
 
-**Difficulty:** Medium · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-of-a-split/)
+**Difficulty:** Medium · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-of-a-split/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Cut the array into a non-empty left part and a non-empty right part. The score of a cut is the sum of the left part minus the smallest value of the right part. Return the best score over all cuts.

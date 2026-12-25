@@ -1,6 +1,6 @@
 # 3752. Lexicographically Smallest Negated Permutation that Sums to Target
 
-**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-negated-permutation-that-sums-to-target/)
+**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-negated-permutation-that-sums-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

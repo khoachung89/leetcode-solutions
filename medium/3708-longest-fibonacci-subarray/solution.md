@@ -1,6 +1,6 @@
 # 3708. Longest Fibonacci Subarray
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/longest-fibonacci-subarray/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/longest-fibonacci-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

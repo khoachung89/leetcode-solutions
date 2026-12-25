@@ -1,6 +1,6 @@
 # 3568. Minimum Moves to Clean the Classroom
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-clean-the-classroom/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-clean-the-classroom/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

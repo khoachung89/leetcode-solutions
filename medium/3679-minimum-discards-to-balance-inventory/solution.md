@@ -1,6 +1,6 @@
 # 3679. Minimum Discards to Balance Inventory
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window, Simulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-discards-to-balance-inventory/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window, Simulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-discards-to-balance-inventory/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

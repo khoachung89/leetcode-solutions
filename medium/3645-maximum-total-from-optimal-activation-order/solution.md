@@ -1,6 +1,6 @@
 # 3645. Maximum Total from Optimal Activation Order
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-from-optimal-activation-order/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-from-optimal-activation-order/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3644. Maximum K to Sort a Permutation
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-k-to-sort-a-permutation/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-k-to-sort-a-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3551. Minimum Swaps to Sort by Digit Sum
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-sort-by-digit-sum/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-sort-by-digit-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

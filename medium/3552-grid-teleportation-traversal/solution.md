@@ -1,6 +1,6 @@
 # 3552. Grid Teleportation Traversal
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/grid-teleportation-traversal/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/grid-teleportation-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

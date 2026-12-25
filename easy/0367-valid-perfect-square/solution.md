@@ -1,6 +1,6 @@
 # 367. Valid Perfect Square
 
-**Difficulty:** Easy · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/valid-perfect-square/)
+**Difficulty:** Easy · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/valid-perfect-square/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3584. Maximum Product of First and Last Elements of a Subsequence
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-first-and-last-elements-of-a-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

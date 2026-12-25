@@ -1,6 +1,6 @@
 # 3653. XOR After Range Multiplication Queries I
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/xor-after-range-multiplication-queries-i/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/xor-after-range-multiplication-queries-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

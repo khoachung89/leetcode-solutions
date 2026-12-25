@@ -1,6 +1,6 @@
 # 3607. Power Grid Maintenance
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/power-grid-maintenance/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/power-grid-maintenance/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

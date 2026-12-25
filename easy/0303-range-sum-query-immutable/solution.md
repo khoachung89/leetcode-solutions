@@ -1,6 +1,6 @@
 # 303. Range Sum Query - Immutable
 
-**Difficulty:** Easy · **Tags:** Array, Design, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-sum-query-immutable/)
+**Difficulty:** Easy · **Tags:** Array, Design, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-sum-query-immutable/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

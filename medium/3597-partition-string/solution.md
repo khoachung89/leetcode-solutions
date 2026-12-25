@@ -1,6 +1,6 @@
 # 3597. Partition String
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Trie, Simulation · [Problem on LeetCode](https://leetcode.com/problems/partition-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Trie, Simulation · [Problem on LeetCode](https://leetcode.com/problems/partition-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

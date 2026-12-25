@@ -39,7 +39,7 @@ flowchart TD
 |---:|---|---|---|
 | 20 | [Valid Parentheses](#p0020) · [▶ Hoạt hình](../../easy/0020-valid-parentheses/animation.html) | Dễ | Stack of open brackets, matched against each closer |
 | 32 | [Longest Valid Parentheses](#p0032) · [▶ Hoạt hình](../../hard/0032-longest-valid-parentheses/animation.html) | Khó | Stack of indices with a sentinel marking the last unmatched position |
-| 71 | [Simplify Path](#p0071) | Trung bình | Split on slashes and keep a stack of directory names |
+| 71 | [Simplify Path](#p0071) · [▶ Hoạt hình](../../medium/0071-simplify-path/animation.html) | Trung bình | Split on slashes and keep a stack of directory names |
 | 84 | [Largest Rectangle in Histogram](#p0084) · [▶ Hoạt hình](../../hard/0084-largest-rectangle-in-histogram/animation.html) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
 | 85 | [Maximal Rectangle](#p0085) · [▶ Hoạt hình](../../hard/0085-maximal-rectangle/animation.html) | Khó | Row-by-row column heights, then largest rectangle in a histogram per row |
 | 150 | [Evaluate Reverse Polish Notation](#p0150) | Trung bình | Operand stack: pop two on each operator |
@@ -113,13 +113,13 @@ flowchart TD
 | 3412 | [Find Mirror Score of a String](#p3412) | Trung bình | One stack of unmarked indexes per letter |
 | 3420 | [Count Non-Decreasing Subarrays After K Operations](#p3420) · [▶ Hoạt hình](../../hard/3420-count-non-decreasing-subarrays-after-k-operations/animation.html) | Khó | Two pointers with a deque of prefix-maximum blocks |
 | 3430 | [Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) · [▶ Hoạt hình](../../hard/3430-maximum-and-minimum-sums-of-at-most-size-k-subarrays/animation.html) | Khó | Monotonic stack contribution with a length cap |
-| 3523 | [Make Array Non-decreasing](#p3523) | Trung bình | Greedy: count prefix-maximum elements |
-| 3542 | [Minimum Operations to Convert All Elements to Zero](#p3542) | Trung bình | Monotonic stack |
-| 3561 | [Resulting String After Adjacent Removals](#p3561) | Trung bình | Stack cancellation |
-| 3676 | [Count Bowl Subarrays](#p3676) | Trung bình | Monotonic decreasing stack (pairs that see each other) |
-| 3703 | [Remove K-Balanced Substrings](#p3703) | Trung bình | Stack of character runs |
-| 3746 | [Minimum String Length After Balanced Removals](#p3746) | Trung bình | Counting: balanced removals cancel a/b pairs |
-| 3834 | [Merge Adjacent Equal Elements](#p3834) | Trung bình | Stack that merges the top pair while equal |
+| 3523 | [Make Array Non-decreasing](#p3523) · [▶ Hoạt hình](../../medium/3523-make-array-non-decreasing/animation.html) | Trung bình | Greedy: count prefix-maximum elements |
+| 3542 | [Minimum Operations to Convert All Elements to Zero](#p3542) · [▶ Hoạt hình](../../medium/3542-minimum-operations-to-convert-all-elements-to-zero/animation.html) | Trung bình | Monotonic stack |
+| 3561 | [Resulting String After Adjacent Removals](#p3561) · [▶ Hoạt hình](../../medium/3561-resulting-string-after-adjacent-removals/animation.html) | Trung bình | Stack cancellation |
+| 3676 | [Count Bowl Subarrays](#p3676) · [▶ Hoạt hình](../../medium/3676-count-bowl-subarrays/animation.html) | Trung bình | Monotonic decreasing stack (pairs that see each other) |
+| 3703 | [Remove K-Balanced Substrings](#p3703) · [▶ Hoạt hình](../../medium/3703-remove-k-balanced-substrings/animation.html) | Trung bình | Stack of character runs |
+| 3746 | [Minimum String Length After Balanced Removals](#p3746) · [▶ Hoạt hình](../../medium/3746-minimum-string-length-after-balanced-removals/animation.html) | Trung bình | Counting: balanced removals cancel a/b pairs |
+| 3834 | [Merge Adjacent Equal Elements](#p3834) · [▶ Hoạt hình](../../medium/3834-merge-adjacent-equal-elements/animation.html) | Trung bình | Stack that merges the top pair while equal |
 | 3878 | [Count Good Subarrays](#p3878) · [▶ Hoạt hình](../../hard/3878-count-good-subarrays/animation.html) | Khó | Contribution counting with per-bit nearest blockers |
 | 4045 | [Count Robot Groups](#p4045) · [▶ Hoạt hình](../../medium/4045-count-robot-groups/animation.html) | Trung bình | Right-to-left monotonic stack with exact catch-up times |
 | 4054 | [Count Shadow Pairs I](#p4054) · [▶ Hoạt hình](../../medium/4054-count-shadow-pairs-i/animation.html) | Trung bình | Next smaller element with a monotonic stack |
@@ -354,7 +354,7 @@ Chú ý bước `i=4`: đoạn `()()` được đo trọn vẹn vì rào chắn 
 
 ## <a id="p0071"></a>71. Simplify Path
 
-**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/simplify-path/) · [Lời giải 4 ngôn ngữ](../../medium/0071-simplify-path/)
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/simplify-path/) · [Lời giải 4 ngôn ngữ](../../medium/0071-simplify-path/) · **[▶ Xem hoạt hình](../../medium/0071-simplify-path/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8517,7 +8517,7 @@ Với `3` làm max: `a = 3` (bắt đầu ở 0, 1, 2), `b = 1`; nhưng chỉ `x
 
 ## <a id="p3523"></a>3523. Make Array Non-decreasing
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/make-array-non-decreasing/) · [Lời giải 4 ngôn ngữ](../../medium/3523-make-array-non-decreasing/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/make-array-non-decreasing/) · [Lời giải 4 ngôn ngữ](../../medium/3523-make-array-non-decreasing/) · **[▶ Xem hoạt hình](../../medium/3523-make-array-non-decreasing/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8618,7 +8618,7 @@ flowchart TD
 
 ## <a id="p3542"></a>3542. Minimum Operations to Convert All Elements to Zero
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-convert-all-elements-to-zero/) · [Lời giải 4 ngôn ngữ](../../medium/3542-minimum-operations-to-convert-all-elements-to-zero/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-convert-all-elements-to-zero/) · [Lời giải 4 ngôn ngữ](../../medium/3542-minimum-operations-to-convert-all-elements-to-zero/) · **[▶ Xem hoạt hình](../../medium/3542-minimum-operations-to-convert-all-elements-to-zero/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8721,7 +8721,7 @@ flowchart TD
 
 ## <a id="p3561"></a>3561. Resulting String After Adjacent Removals
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3561-resulting-string-after-adjacent-removals/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3561-resulting-string-after-adjacent-removals/) · **[▶ Xem hoạt hình](../../medium/3561-resulting-string-after-adjacent-removals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8821,7 +8821,7 @@ flowchart TD
 
 ## <a id="p3676"></a>3676. Count Bowl Subarrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-bowl-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/3676-count-bowl-subarrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-bowl-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/3676-count-bowl-subarrays/) · **[▶ Xem hoạt hình](../../medium/3676-count-bowl-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8928,7 +8928,7 @@ flowchart TD
 
 ## <a id="p3703"></a>3703. Remove K-Balanced Substrings
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-k-balanced-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3703-remove-k-balanced-substrings/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-k-balanced-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3703-remove-k-balanced-substrings/) · **[▶ Xem hoạt hình](../../medium/3703-remove-k-balanced-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9037,7 +9037,7 @@ Ví dụ `"(()(", k = 1`: đọc `((` rồi `)` tạo khối `()` (run dưới c
 
 ## <a id="p3746"></a>3746. Minimum String Length After Balanced Removals
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-string-length-after-balanced-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3746-minimum-string-length-after-balanced-removals/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-string-length-after-balanced-removals/) · [Lời giải 4 ngôn ngữ](../../medium/3746-minimum-string-length-after-balanced-removals/) · **[▶ Xem hoạt hình](../../medium/3746-minimum-string-length-after-balanced-removals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9136,7 +9136,7 @@ flowchart TD
 
 ## <a id="p3834"></a>3834. Merge Adjacent Equal Elements
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-adjacent-equal-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3834-merge-adjacent-equal-elements/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-adjacent-equal-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3834-merge-adjacent-equal-elements/) · **[▶ Xem hoạt hình](../../medium/3834-merge-adjacent-equal-elements/animation.html)**
 
 ### Bài toán hỏi gì
 

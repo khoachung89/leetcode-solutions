@@ -1,6 +1,6 @@
 # 3881. Direction Assignments with Exactly K Visible People
 
-**Difficulty:** Medium · **Tags:** Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/direction-assignments-with-exactly-k-visible-people/)
+**Difficulty:** Medium · **Tags:** Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/direction-assignments-with-exactly-k-visible-people/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 `n` people in a row each face left or right. The person at index `pos` sees someone on their left only if that person faces left, and someone on their right only if that person faces right. Count the direction assignments (all `n` people included) in which the person at `pos` sees exactly `k` people, modulo 10^9 + 7.

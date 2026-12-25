@@ -1,6 +1,6 @@
 # 342. Power of Four
 
-**Difficulty:** Easy · **Tags:** Math, Bit Manipulation, Recursion · [Problem on LeetCode](https://leetcode.com/problems/power-of-four/)
+**Difficulty:** Easy · **Tags:** Math, Bit Manipulation, Recursion · [Problem on LeetCode](https://leetcode.com/problems/power-of-four/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

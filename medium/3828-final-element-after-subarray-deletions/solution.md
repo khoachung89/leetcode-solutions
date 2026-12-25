@@ -1,6 +1,6 @@
 # 3828. Final Element After Subarray Deletions
 
-**Difficulty:** Medium · **Tags:** Array, Math, Brainteaser, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/final-element-after-subarray-deletions/)
+**Difficulty:** Medium · **Tags:** Array, Math, Brainteaser, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/final-element-after-subarray-deletions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

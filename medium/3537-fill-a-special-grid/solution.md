@@ -1,6 +1,6 @@
 # 3537. Fill a Special Grid
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Matrix · [Problem on LeetCode](https://leetcode.com/problems/fill-a-special-grid/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Matrix · [Problem on LeetCode](https://leetcode.com/problems/fill-a-special-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

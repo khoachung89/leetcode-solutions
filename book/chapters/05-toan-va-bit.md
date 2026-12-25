@@ -40,7 +40,7 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 7 | [Reverse Integer](#p0007) | Trung bình | Pop and push digits with an overflow check before each push |
+| 7 | [Reverse Integer](#p0007) · [▶ Hoạt hình](../../medium/0007-reverse-integer/animation.html) | Trung bình | Pop and push digits with an overflow check before each push |
 | 9 | [Palindrome Number](#p0009) · [▶ Hoạt hình](../../easy/0009-palindrome-number/animation.html) | Dễ | Reverse the second half of the digits and compare |
 | 29 | [Divide Two Integers](#p0029) | Trung bình | Repeated doubling of the divisor, computed in negative numbers to avoid overflow |
 | 50 | [Pow(x, n)](#p0050) | Trung bình | Binary exponentiation (repeated squaring), negative n via 1/x |
@@ -64,34 +64,34 @@ flowchart TD
 | 258 | [Add Digits](#p0258) · [▶ Hoạt hình](../../easy/0258-add-digits/animation.html) | Dễ | Digital root formula (mod 9) |
 | 260 | [Single Number III](#p0260) | Trung bình | XOR, then split by the lowest differing bit |
 | 263 | [Ugly Number](#p0263) · [▶ Hoạt hình](../../easy/0263-ugly-number/animation.html) | Dễ | Divide out the factors 2, 3 and 5 |
-| 292 | [Nim Game](#p0292) | Dễ | Game theory: losing positions are multiples of 4 |
+| 292 | [Nim Game](#p0292) · [▶ Hoạt hình](../../easy/0292-nim-game/animation.html) | Dễ | Game theory: losing positions are multiples of 4 |
 | 318 | [Maximum Product of Word Lengths](#p0318) | Trung bình | 26-bit letter masks; disjoint words have AND equal to 0 |
 | 319 | [Bulb Switcher](#p0319) | Trung bình | Count perfect squares: answer is the integer square root of n |
-| 326 | [Power of Three](#p0326) | Dễ | Divisor of the largest 32-bit power of three |
+| 326 | [Power of Three](#p0326) · [▶ Hoạt hình](../../easy/0326-power-of-three/animation.html) | Dễ | Divisor of the largest 32-bit power of three |
 | 335 | [Self Crossing](#p0335) · [▶ Hoạt hình](../../hard/0335-self-crossing/animation.html) | Khó | Check the three local crossing patterns |
-| 338 | [Counting Bits](#p0338) | Dễ | DP on bits: bits(i) = bits(i >> 1) + (i & 1) |
-| 342 | [Power of Four](#p0342) | Dễ | Single set bit at an even position (bit mask 0x55555555) |
+| 338 | [Counting Bits](#p0338) · [▶ Hoạt hình](../../easy/0338-counting-bits/animation.html) | Dễ | DP on bits: bits(i) = bits(i >> 1) + (i & 1) |
+| 342 | [Power of Four](#p0342) · [▶ Hoạt hình](../../easy/0342-power-of-four/animation.html) | Dễ | Single set bit at an even position (bit mask 0x55555555) |
 | 343 | [Integer Break](#p0343) | Trung bình | Greedy split into as many 3s as possible (derived from the DP) |
 | 357 | [Count Numbers with Unique Digits](#p0357) | Trung bình | Counting by length: 9 * 9 * 8 * ... per number of digits |
 | 365 | [Water and Jug Problem](#p0365) | Trung bình | Bézout's lemma: target must be a multiple of gcd and fit in both jugs |
-| 367 | [Valid Perfect Square](#p0367) | Dễ | Binary search on the root |
+| 367 | [Valid Perfect Square](#p0367) · [▶ Hoạt hình](../../easy/0367-valid-perfect-square/animation.html) | Dễ | Binary search on the root |
 | 371 | [Sum of Two Integers](#p0371) | Trung bình | XOR for the sum, AND-shift for the carry |
 | 372 | [Super Pow](#p0372) | Trung bình | Modular exponentiation digit by digit (Horner on the exponent) |
-| 389 | [Find the Difference](#p0389) | Dễ | XOR of all character codes |
+| 389 | [Find the Difference](#p0389) · [▶ Hoạt hình](../../easy/0389-find-the-difference/animation.html) | Dễ | XOR of all character codes |
 | 390 | [Elimination Game](#p0390) | Trung bình | Track the head of an arithmetic sequence |
 | 396 | [Rotate Function](#p0396) | Trung bình | Recurrence between consecutive rotations |
 | 397 | [Integer Replacement](#p0397) | Trung bình | Greedy on the last two bits |
 | 400 | [Nth Digit](#p0400) | Trung bình | Skip blocks of equal-length numbers |
-| 401 | [Binary Watch](#p0401) | Dễ | Enumerate all times and count set bits |
-| 405 | [Convert a Number to Hexadecimal](#p0405) | Dễ | Read 4 bits at a time from the unsigned 32-bit value |
+| 401 | [Binary Watch](#p0401) · [▶ Hoạt hình](../../easy/0401-binary-watch/animation.html) | Dễ | Enumerate all times and count set bits |
+| 405 | [Convert a Number to Hexadecimal](#p0405) · [▶ Hoạt hình](../../easy/0405-convert-a-number-to-hexadecimal/animation.html) | Dễ | Read 4 bits at a time from the unsigned 32-bit value |
 | 453 | [Minimum Moves to Equal Array Elements](#p0453) | Trung bình | Math: raise n-1 equals lower one |
 | 458 | [Poor Pigs](#p0458) · [▶ Hoạt hình](../../hard/0458-poor-pigs/animation.html) | Khó | Math: each pig is a base-(T+1) digit |
-| 461 | [Hamming Distance](#p0461) | Dễ | XOR and bit count |
+| 461 | [Hamming Distance](#p0461) · [▶ Hoạt hình](../../easy/0461-hamming-distance/animation.html) | Dễ | XOR and bit count |
 | 462 | [Minimum Moves to Equal Array Elements II](#p0462) | Trung bình | Sort and move everything to the median |
-| 476 | [Number Complement](#p0476) | Dễ | XOR with an all-ones mask of the same width |
+| 476 | [Number Complement](#p0476) · [▶ Hoạt hình](../../easy/0476-number-complement/animation.html) | Dễ | XOR with an all-ones mask of the same width |
 | 477 | [Total Hamming Distance](#p0477) | Trung bình | Count ones per bit position |
 | 479 | [Largest Palindrome Product](#p0479) · [▶ Hoạt hình](../../hard/0479-largest-palindrome-product/animation.html) | Khó | Enumerate palindromes from the top and solve a quadratic for the factors |
-| 492 | [Construct the Rectangle](#p0492) | Dễ | Scan widths down from the square root |
+| 492 | [Construct the Rectangle](#p0492) · [▶ Hoạt hình](../../easy/0492-construct-the-rectangle/animation.html) | Dễ | Scan widths down from the square root |
 | 504 | [Base 7](#p0504) | Dễ | Repeated division by 7 |
 | 507 | [Perfect Number](#p0507) | Dễ | Sum divisors in pairs up to the square root |
 | 509 | [Fibonacci Number](#p0509) | Dễ | Bottom-up DP with two rolling variables |
@@ -427,58 +427,58 @@ flowchart TD
 | 3492 | [Maximum Containers on a Ship](#p3492) | Dễ | Minimum of two limits |
 | 3495 | [Minimum Operations to Make Array Elements Zero](#p3495) · [▶ Hoạt hình](../../hard/3495-minimum-operations-to-make-array-elements-zero/animation.html) | Khó | Count steps per power-of-4 band, pair them up |
 | 3512 | [Minimum Operations to Make Array Sum Divisible by K](#p3512) | Dễ | Remainder of the sum |
-| 3513 | [Number of Unique XOR Triplets I](#p3513) | Trung bình | Power-of-two closure |
-| 3514 | [Number of Unique XOR Triplets II](#p3514) | Trung bình | Pair XOR set, then XOR with each value |
+| 3513 | [Number of Unique XOR Triplets I](#p3513) · [▶ Hoạt hình](../../medium/3513-number-of-unique-xor-triplets-i/animation.html) | Trung bình | Power-of-two closure |
+| 3514 | [Number of Unique XOR Triplets II](#p3514) · [▶ Hoạt hình](../../medium/3514-number-of-unique-xor-triplets-ii/animation.html) | Trung bình | Pair XOR set, then XOR with each value |
 | 3516 | [Find Closest Person](#p3516) | Dễ | Compare absolute distances |
 | 3518 | [Smallest Palindromic Rearrangement II](#p3518) · [▶ Hoạt hình](../../hard/3518-smallest-palindromic-rearrangement-ii/animation.html) | Khó | Rank unranking with capped multinomial counts |
 | 3536 | [Maximum Product of Two Digits](#p3536) | Dễ | Track the two largest digits |
 | 3560 | [Find Minimum Log Transportation Cost](#p3560) | Dễ | Case analysis: cut the long log into k and the rest |
-| 3566 | [Partition Array into Two Equal Product Subsets](#p3566) | Trung bình | Bitmask enumeration with early product cut-off |
+| 3566 | [Partition Array into Two Equal Product Subsets](#p3566) · [▶ Hoạt hình](../../medium/3566-partition-array-into-two-equal-product-subsets/animation.html) | Trung bình | Bitmask enumeration with early product cut-off |
 | 3574 | [Maximize Subarray GCD Score](#p3574) · [▶ Hoạt hình](../../hard/3574-maximize-subarray-gcd-score/animation.html) | Khó | Enumerate subarrays, track gcd and lowest power of two |
-| 3577 | [Count the Number of Computer Unlocking Permutations](#p3577) | Trung bình | Brainteaser: every computer must beat computer 0, answer (n-1)! |
+| 3577 | [Count the Number of Computer Unlocking Permutations](#p3577) · [▶ Hoạt hình](../../medium/3577-count-the-number-of-computer-unlocking-permutations/animation.html) | Trung bình | Brainteaser: every computer must beat computer 0, answer (n-1)! |
 | 3609 | [Minimum Moves to Reach Target in Grid](#p3609) · [▶ Hoạt hình](../../hard/3609-minimum-moves-to-reach-target-in-grid/animation.html) | Khó | Work backwards from the target (forced reverse moves) |
-| 3618 | [Split Array by Prime Indices](#p3618) | Trung bình | Sieve of Eratosthenes on indexes + signed sum |
+| 3618 | [Split Array by Prime Indices](#p3618) · [▶ Hoạt hình](../../medium/3618-split-array-by-prime-indices/animation.html) | Trung bình | Sieve of Eratosthenes on indexes + signed sum |
 | 3621 | [Number of Integers With Popcount-Depth Equal to K I](#p3621) · [▶ Hoạt hình](../../hard/3621-number-of-integers-with-popcount-depth-equal-to-k-i/animation.html) | Khó | Popcount of the popcount + combinatorial bit counting |
 | 3622 | [Check Divisibility by Digit Sum and Product](#p3622) | Dễ | Digit extraction |
-| 3623 | [Count Number of Trapezoids I](#p3623) | Trung bình | Group by row + running prefix of pair counts |
+| 3623 | [Count Number of Trapezoids I](#p3623) · [▶ Hoạt hình](../../medium/3623-count-number-of-trapezoids-i/animation.html) | Trung bình | Group by row + running prefix of pair counts |
 | 3625 | [Count Number of Trapezoids II](#p3625) · [▶ Hoạt hình](../../hard/3625-count-number-of-trapezoids-ii/animation.html) | Khó | Count parallel segment pairs by slope, subtract parallelograms by midpoint |
 | 3630 | [Partition Array for Maximum XOR and AND](#p3630) · [▶ Hoạt hình](../../hard/3630-partition-array-for-maximum-xor-and-and/animation.html) | Khó | Enumerate the AND group + XOR linear basis on the free bits |
-| 3644 | [Maximum K to Sort a Permutation](#p3644) | Trung bình | AND of misplaced values |
-| 3648 | [Minimum Sensors to Cover Grid](#p3648) | Trung bình | Ceiling division |
+| 3644 | [Maximum K to Sort a Permutation](#p3644) · [▶ Hoạt hình](../../medium/3644-maximum-k-to-sort-a-permutation/animation.html) | Trung bình | AND of misplaced values |
+| 3648 | [Minimum Sensors to Cover Grid](#p3648) · [▶ Hoạt hình](../../medium/3648-minimum-sensors-to-cover-grid/animation.html) | Trung bình | Ceiling division |
 | 3658 | [GCD of Odd and Even Sums](#p3658) | Dễ | Closed-form sums |
 | 3674 | [Minimum Operations to Equalize Array](#p3674) | Dễ | Observation: one whole-array AND suffices |
 | 3677 | [Count Binary Palindromic Numbers](#p3677) · [▶ Hoạt hình](../../hard/3677-count-binary-palindromic-numbers/animation.html) | Khó | Count by length, then mirror the first half of n |
 | 3681 | [Maximum XOR of Subsequences](#p3681) · [▶ Hoạt hình](../../hard/3681-maximum-xor-of-subsequences/animation.html) | Khó | XOR linear basis (Gaussian elimination over GF(2)) |
 | 3688 | [Bitwise OR of Even Numbers in an Array](#p3688) | Dễ | Single pass with a running OR |
 | 3697 | [Compute Decimal Representation](#p3697) | Dễ | Digit extraction with a place value |
-| 3702 | [Longest Subsequence With Non-Zero Bitwise XOR](#p3702) | Trung bình | Total XOR case analysis |
-| 3723 | [Maximize Sum of Squares of Digits](#p3723) | Trung bình | Greedy: as many 9s as possible, digits in descending order |
+| 3702 | [Longest Subsequence With Non-Zero Bitwise XOR](#p3702) · [▶ Hoạt hình](../../medium/3702-longest-subsequence-with-non-zero-bitwise-xor/animation.html) | Trung bình | Total XOR case analysis |
+| 3723 | [Maximize Sum of Squares of Digits](#p3723) · [▶ Hoạt hình](../../medium/3723-maximize-sum-of-squares-of-digits/animation.html) | Trung bình | Greedy: as many 9s as possible, digits in descending order |
 | 3726 | [Remove Zeros in Decimal Representation](#p3726) | Dễ | Digit-by-digit rebuild |
-| 3732 | [Maximum Product of Three Elements After One Replacement](#p3732) | Trung bình | Two largest absolute values times the replacement 10^5 |
-| 3733 | [Minimum Time to Complete All Deliveries](#p3733) | Trung bình | Binary search on time with inclusion-exclusion counts |
+| 3732 | [Maximum Product of Three Elements After One Replacement](#p3732) · [▶ Hoạt hình](../../medium/3732-maximum-product-of-three-elements-after-one-replacement/animation.html) | Trung bình | Two largest absolute values times the replacement 10^5 |
+| 3733 | [Minimum Time to Complete All Deliveries](#p3733) · [▶ Hoạt hình](../../medium/3733-minimum-time-to-complete-all-deliveries/animation.html) | Trung bình | Binary search on time with inclusion-exclusion counts |
 | 3754 | [Concatenate Non-Zero Digits and Multiply by Sum I](#p3754) | Dễ | Digit scan |
-| 3755 | [Find Maximum Balanced XOR Subarray Length](#p3755) | Trung bình | Prefix XOR and parity balance in a hash map |
-| 3756 | [Concatenate Non-Zero Digits and Multiply by Sum II](#p3756) | Trung bình | Prefix sums of digits and concatenated values |
-| 3765 | [Complete Prime Number](#p3765) | Trung bình | Prefix and suffix primality checks |
-| 3770 | [Largest Prime from Consecutive Prime Sum](#p3770) | Trung bình | Sieve of Eratosthenes plus running prime sum |
+| 3755 | [Find Maximum Balanced XOR Subarray Length](#p3755) · [▶ Hoạt hình](../../medium/3755-find-maximum-balanced-xor-subarray-length/animation.html) | Trung bình | Prefix XOR and parity balance in a hash map |
+| 3756 | [Concatenate Non-Zero Digits and Multiply by Sum II](#p3756) · [▶ Hoạt hình](../../medium/3756-concatenate-non-zero-digits-and-multiply-by-sum-ii/animation.html) | Trung bình | Prefix sums of digits and concatenated values |
+| 3765 | [Complete Prime Number](#p3765) · [▶ Hoạt hình](../../medium/3765-complete-prime-number/animation.html) | Trung bình | Prefix and suffix primality checks |
+| 3770 | [Largest Prime from Consecutive Prime Sum](#p3770) · [▶ Hoạt hình](../../medium/3770-largest-prime-from-consecutive-prime-sum/animation.html) | Trung bình | Sieve of Eratosthenes plus running prime sum |
 | 3782 | [Last Remaining Integer After Alternating Deletion Operations](#p3782) · [▶ Hoạt hình](../../hard/3782-last-remaining-integer-after-alternating-deletion-operations/animation.html) | Khó | Track the survivors as an arithmetic progression |
 | 3783 | [Mirror Distance of an Integer](#p3783) | Dễ | Reverse the digits |
-| 3790 | [Smallest All-Ones Multiple](#p3790) | Trung bình | Remainder iteration with pigeonhole bound |
+| 3790 | [Smallest All-Ones Multiple](#p3790) · [▶ Hoạt hình](../../medium/3790-smallest-all-ones-multiple/animation.html) | Trung bình | Remainder iteration with pigeonhole bound |
 | 3806 | [Maximum Bitwise AND After Increment Operations](#p3806) · [▶ Hoạt hình](../../hard/3806-maximum-bitwise-and-after-increment-operations/animation.html) | Khó | Greedy bit by bit from the top, cheapest raise per number, m smallest costs |
-| 3811 | [Number of Alternating XOR Partitions](#p3811) | Trung bình | Prefix XOR DP with two hash maps (last block target1 or target2) |
+| 3811 | [Number of Alternating XOR Partitions](#p3811) · [▶ Hoạt hình](../../medium/3811-number-of-alternating-xor-partitions/animation.html) | Trung bình | Prefix XOR DP with two hash maps (last block target1 or target2) |
 | 3821 | [Find Nth Smallest Integer With K One Bits](#p3821) · [▶ Hoạt hình](../../hard/3821-find-nth-smallest-integer-with-k-one-bits/animation.html) | Khó | Build bits from the top by counting with binomials |
 | 3827 | [Count Monobit Integers](#p3827) | Dễ | Enumerate the all-ones numbers 2^b - 1 |
-| 3828 | [Final Element After Subarray Deletions](#p3828) | Trung bình | Game reasoning: the answer is the larger end |
+| 3828 | [Final Element After Subarray Deletions](#p3828) · [▶ Hoạt hình](../../medium/3828-final-element-after-subarray-deletions/animation.html) | Trung bình | Game reasoning: the answer is the larger end |
 | 3855 | [Sum of K-Digit Numbers in a Range](#p3855) · [▶ Hoạt hình](../../hard/3855-sum-of-k-digit-numbers-in-a-range/animation.html) | Khó | Contribution counting with a modular repunit |
-| 3857 | [Minimum Cost to Split into Ones](#p3857) | Trung bình | Pair-counting invariant: the total is always C(n, 2) |
-| 3867 | [Sum of GCD of Formed Pairs](#p3867) | Trung bình | Running maximum, sort, then two pointers from both ends |
+| 3857 | [Minimum Cost to Split into Ones](#p3857) · [▶ Hoạt hình](../../medium/3857-minimum-cost-to-split-into-ones/animation.html) | Trung bình | Pair-counting invariant: the total is always C(n, 2) |
+| 3867 | [Sum of GCD of Formed Pairs](#p3867) · [▶ Hoạt hình](../../medium/3867-sum-of-gcd-of-formed-pairs/animation.html) | Trung bình | Running maximum, sort, then two pointers from both ends |
 | 3869 | [Count Fancy Numbers in a Range](#p3869) · [▶ Hoạt hình](../../hard/3869-count-fancy-numbers-in-a-range/animation.html) | Khó | Digit DP on digit sum plus enumeration of monotone numbers |
 | 3870 | [Count Commas in Range](#p3870) | Dễ | Count per comma position |
-| 3871 | [Count Commas in Range II](#p3871) | Trung bình | Count per comma position |
-| 3877 | [Minimum Removals to Achieve Target XOR](#p3877) | Trung bình | Knapsack DP over XOR values |
-| 3881 | [Direction Assignments with Exactly K Visible People](#p3881) | Trung bình | Binomial coefficient with modular inverse |
+| 3871 | [Count Commas in Range II](#p3871) · [▶ Hoạt hình](../../medium/3871-count-commas-in-range-ii/animation.html) | Trung bình | Count per comma position |
+| 3877 | [Minimum Removals to Achieve Target XOR](#p3877) · [▶ Hoạt hình](../../medium/3877-minimum-removals-to-achieve-target-xor/animation.html) | Trung bình | Knapsack DP over XOR values |
+| 3881 | [Direction Assignments with Exactly K Visible People](#p3881) · [▶ Hoạt hình](../../medium/3881-direction-assignments-with-exactly-k-visible-people/animation.html) | Trung bình | Binomial coefficient with modular inverse |
 | 3886 | [Sum of Sortable Integers](#p3886) · [▶ Hoạt hình](../../hard/3886-sum-of-sortable-integers/animation.html) | Khó | Divisor enumeration with block rotation check |
-| 3899 | [Angles of a Triangle](#p3899) | Trung bình | Law of cosines |
+| 3899 | [Angles of a Triangle](#p3899) · [▶ Hoạt hình](../../medium/3899-angles-of-a-triangle/animation.html) | Trung bình | Law of cosines |
 | 3901 | [Good Subsequence Queries](#p3901) · [▶ Hoạt hình](../../hard/3901-good-subsequence-queries/animation.html) | Khó | GCD segment tree with a small-n brute force |
 | 3906 | [Count Good Integers on a Grid Path](#p3906) · [▶ Hoạt hình](../../hard/3906-count-good-integers-on-a-grid-path/animation.html) | Khó | Digit DP on the last path digit |
 | 3908 | [Valid Digit Number](#p3908) | Dễ | Check the decimal string |
@@ -525,7 +525,7 @@ flowchart TD
 
 ## <a id="p0007"></a>7. Reverse Integer
 
-**Độ khó:** Trung bình · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-integer/) · [Lời giải 4 ngôn ngữ](../../medium/0007-reverse-integer/)
+**Độ khó:** Trung bình · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-integer/) · [Lời giải 4 ngôn ngữ](../../medium/0007-reverse-integer/) · **[▶ Xem hoạt hình](../../medium/0007-reverse-integer/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3112,7 +3112,7 @@ Thứ tự chia 2, 3, 5 không quan trọng; mỗi thừa số được "rút" h
 
 ## <a id="p0292"></a>292. Nim Game
 
-**Độ khó:** Dễ · **Tag:** Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game · [Đề bài trên LeetCode](https://leetcode.com/problems/nim-game/) · [Lời giải 4 ngôn ngữ](../../easy/0292-nim-game/)
+**Độ khó:** Dễ · **Tag:** Math, Brainteaser, Minimax, Game Theory, Nim Game, Impartial Game · [Đề bài trên LeetCode](https://leetcode.com/problems/nim-game/) · [Lời giải 4 ngôn ngữ](../../easy/0292-nim-game/) · **[▶ Xem hoạt hình](../../easy/0292-nim-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3427,7 +3427,7 @@ flowchart LR
 
 ## <a id="p0326"></a>326. Power of Three
 
-**Độ khó:** Dễ · **Tag:** Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/power-of-three/) · [Lời giải 4 ngôn ngữ](../../easy/0326-power-of-three/)
+**Độ khó:** Dễ · **Tag:** Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/power-of-three/) · [Lời giải 4 ngôn ngữ](../../easy/0326-power-of-three/) · **[▶ Xem hoạt hình](../../easy/0326-power-of-three/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3638,7 +3638,7 @@ Kiểu 2, ví dụ `[1, 1, 2, 1, 1]`: đoạn 1 (sang tây) và đoạn 3 (sang 
 
 ## <a id="p0338"></a>338. Counting Bits
 
-**Độ khó:** Dễ · **Tag:** Dynamic Programming, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/counting-bits/) · [Lời giải 4 ngôn ngữ](../../easy/0338-counting-bits/)
+**Độ khó:** Dễ · **Tag:** Dynamic Programming, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/counting-bits/) · [Lời giải 4 ngôn ngữ](../../easy/0338-counting-bits/) · **[▶ Xem hoạt hình](../../easy/0338-counting-bits/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3733,7 +3733,7 @@ Mũi tên đi từ `i >> 1` tới `i`. Mỗi số chẵn có cùng số bit vớ
 
 ## <a id="p0342"></a>342. Power of Four
 
-**Độ khó:** Dễ · **Tag:** Math, Bit Manipulation, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/power-of-four/) · [Lời giải 4 ngôn ngữ](../../easy/0342-power-of-four/)
+**Độ khó:** Dễ · **Tag:** Math, Bit Manipulation, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/power-of-four/) · [Lời giải 4 ngôn ngữ](../../easy/0342-power-of-four/) · **[▶ Xem hoạt hình](../../easy/0342-power-of-four/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4143,7 +4143,7 @@ flowchart TD
 
 ## <a id="p0367"></a>367. Valid Perfect Square
 
-**Độ khó:** Dễ · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-perfect-square/) · [Lời giải 4 ngôn ngữ](../../easy/0367-valid-perfect-square/)
+**Độ khó:** Dễ · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-perfect-square/) · [Lời giải 4 ngôn ngữ](../../easy/0367-valid-perfect-square/) · **[▶ Xem hoạt hình](../../easy/0367-valid-perfect-square/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4458,7 +4458,7 @@ flowchart TD
 
 ## <a id="p0389"></a>389. Find the Difference
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Bit Manipulation, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-difference/) · [Lời giải 4 ngôn ngữ](../../easy/0389-find-the-difference/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Bit Manipulation, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-difference/) · [Lời giải 4 ngôn ngữ](../../easy/0389-find-the-difference/) · **[▶ Xem hoạt hình](../../easy/0389-find-the-difference/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4998,7 +4998,7 @@ flowchart LR
 
 ## <a id="p0401"></a>401. Binary Watch
 
-**Độ khó:** Dễ · **Tag:** Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-watch/) · [Lời giải 4 ngôn ngữ](../../easy/0401-binary-watch/)
+**Độ khó:** Dễ · **Tag:** Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-watch/) · [Lời giải 4 ngôn ngữ](../../easy/0401-binary-watch/) · **[▶ Xem hoạt hình](../../easy/0401-binary-watch/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5103,7 +5103,7 @@ Nếu `turnedOn` từ 9 trở lên thì không có đáp án: giờ tối đa 3 
 
 ## <a id="p0405"></a>405. Convert a Number to Hexadecimal
 
-**Độ khó:** Dễ · **Tag:** Math, String, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-a-number-to-hexadecimal/) · [Lời giải 4 ngôn ngữ](../../easy/0405-convert-a-number-to-hexadecimal/)
+**Độ khó:** Dễ · **Tag:** Math, String, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-a-number-to-hexadecimal/) · [Lời giải 4 ngôn ngữ](../../easy/0405-convert-a-number-to-hexadecimal/) · **[▶ Xem hoạt hình](../../easy/0405-convert-a-number-to-hexadecimal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5418,7 +5418,7 @@ flowchart LR
 
 ## <a id="p0461"></a>461. Hamming Distance
 
-**Độ khó:** Dễ · **Tag:** Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/hamming-distance/) · [Lời giải 4 ngôn ngữ](../../easy/0461-hamming-distance/)
+**Độ khó:** Dễ · **Tag:** Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/hamming-distance/) · [Lời giải 4 ngôn ngữ](../../easy/0461-hamming-distance/) · **[▶ Xem hoạt hình](../../easy/0461-hamming-distance/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5627,7 +5627,7 @@ Nếu chọn 2 (phần tử giữa còn lại) thì tổng là `1 + 0 + 7 + 8 = 
 
 ## <a id="p0476"></a>476. Number Complement
 
-**Độ khó:** Dễ · **Tag:** Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-complement/) · [Lời giải 4 ngôn ngữ](../../easy/0476-number-complement/)
+**Độ khó:** Dễ · **Tag:** Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-complement/) · [Lời giải 4 ngôn ngữ](../../easy/0476-number-complement/) · **[▶ Xem hoạt hình](../../easy/0476-number-complement/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5943,7 +5943,7 @@ flowchart LR
 
 ## <a id="p0492"></a>492. Construct the Rectangle
 
-**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-the-rectangle/) · [Lời giải 4 ngôn ngữ](../../easy/0492-construct-the-rectangle/)
+**Độ khó:** Dễ · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-the-rectangle/) · [Lời giải 4 ngôn ngữ](../../easy/0492-construct-the-rectangle/) · **[▶ Xem hoạt hình](../../easy/0492-construct-the-rectangle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -41432,7 +41432,7 @@ flowchart TD
 
 ## <a id="p3513"></a>3513. Number of Unique XOR Triplets I
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-i/) · [Lời giải 4 ngôn ngữ](../../medium/3513-number-of-unique-xor-triplets-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-i/) · [Lời giải 4 ngôn ngữ](../../medium/3513-number-of-unique-xor-triplets-i/) · **[▶ Xem hoạt hình](../../medium/3513-number-of-unique-xor-triplets-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -41536,7 +41536,7 @@ flowchart LR
 
 ## <a id="p3514"></a>3514. Number of Unique XOR Triplets II
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3514-number-of-unique-xor-triplets-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unique-xor-triplets-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3514-number-of-unique-xor-triplets-ii/) · **[▶ Xem hoạt hình](../../medium/3514-number-of-unique-xor-triplets-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -42048,7 +42048,7 @@ flowchart LR
 
 ## <a id="p3566"></a>3566. Partition Array into Two Equal Product Subsets
 
-**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Recursion, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/) · [Lời giải 4 ngôn ngữ](../../medium/3566-partition-array-into-two-equal-product-subsets/)
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Recursion, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/) · [Lời giải 4 ngôn ngữ](../../medium/3566-partition-array-into-two-equal-product-subsets/) · **[▶ Xem hoạt hình](../../medium/3566-partition-array-into-two-equal-product-subsets/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -42265,7 +42265,7 @@ flowchart LR
 
 ## <a id="p3577"></a>3577. Count the Number of Computer Unlocking Permutations
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Brainteaser, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-computer-unlocking-permutations/) · [Lời giải 4 ngôn ngữ](../../medium/3577-count-the-number-of-computer-unlocking-permutations/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Brainteaser, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-computer-unlocking-permutations/) · [Lời giải 4 ngôn ngữ](../../medium/3577-count-the-number-of-computer-unlocking-permutations/) · **[▶ Xem hoạt hình](../../medium/3577-count-the-number-of-computer-unlocking-permutations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -42478,7 +42478,7 @@ flowchart TD
 
 ## <a id="p3618"></a>3618. Split Array by Prime Indices
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-by-prime-indices/) · [Lời giải 4 ngôn ngữ](../../medium/3618-split-array-by-prime-indices/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/split-array-by-prime-indices/) · [Lời giải 4 ngôn ngữ](../../medium/3618-split-array-by-prime-indices/) · **[▶ Xem hoạt hình](../../medium/3618-split-array-by-prime-indices/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -42780,7 +42780,7 @@ Với `n = 23`: tổng 5, tích 6, số chia 11, mà 23 không chia hết cho 11
 
 ## <a id="p3623"></a>3623. Count Number of Trapezoids I
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-trapezoids-i/) · [Lời giải 4 ngôn ngữ](../../medium/3623-count-number-of-trapezoids-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-trapezoids-i/) · [Lời giải 4 ngôn ngữ](../../medium/3623-count-number-of-trapezoids-i/) · **[▶ Xem hoạt hình](../../medium/3623-count-number-of-trapezoids-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -43110,7 +43110,7 @@ Ví dụ `[2, 3]`: chọn B rỗng, R = {2, 3}, `t = 1`; các số sau khi che `
 
 ## <a id="p3644"></a>3644. Maximum K to Sort a Permutation
 
-**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-k-to-sort-a-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/3644-maximum-k-to-sort-a-permutation/)
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-k-to-sort-a-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/3644-maximum-k-to-sort-a-permutation/) · **[▶ Xem hoạt hình](../../medium/3644-maximum-k-to-sort-a-permutation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -43212,7 +43212,7 @@ flowchart TD
 
 ## <a id="p3648"></a>3648. Minimum Sensors to Cover Grid
 
-**Độ khó:** Trung bình · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-sensors-to-cover-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3648-minimum-sensors-to-cover-grid/)
+**Độ khó:** Trung bình · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-sensors-to-cover-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3648-minimum-sensors-to-cover-grid/) · **[▶ Xem hoạt hình](../../medium/3648-minimum-sensors-to-cover-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -43922,7 +43922,7 @@ flowchart TD
 
 ## <a id="p3702"></a>3702. Longest Subsequence With Non-Zero Bitwise XOR
 
-**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-with-non-zero-bitwise-xor/) · [Lời giải 4 ngôn ngữ](../../medium/3702-longest-subsequence-with-non-zero-bitwise-xor/)
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-with-non-zero-bitwise-xor/) · [Lời giải 4 ngôn ngữ](../../medium/3702-longest-subsequence-with-non-zero-bitwise-xor/) · **[▶ Xem hoạt hình](../../medium/3702-longest-subsequence-with-non-zero-bitwise-xor/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44027,7 +44027,7 @@ Với `[2, 3, 4]`: `2 ^ 3 ^ 4 = 5 ≠ 0`, lấy cả ba, đáp án 3.
 
 ## <a id="p3723"></a>3723. Maximize Sum of Squares of Digits
 
-**Độ khó:** Trung bình · **Tag:** Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-sum-of-squares-of-digits/) · [Lời giải 4 ngôn ngữ](../../medium/3723-maximize-sum-of-squares-of-digits/)
+**Độ khó:** Trung bình · **Tag:** Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-sum-of-squares-of-digits/) · [Lời giải 4 ngôn ngữ](../../medium/3723-maximize-sum-of-squares-of-digits/) · **[▶ Xem hoạt hình](../../medium/3723-maximize-sum-of-squares-of-digits/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44221,7 +44221,7 @@ flowchart LR
 
 ## <a id="p3732"></a>3732. Maximum Product of Three Elements After One Replacement
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/3732-maximum-product-of-three-elements-after-one-replacement/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/3732-maximum-product-of-three-elements-after-one-replacement/) · **[▶ Xem hoạt hình](../../medium/3732-maximum-product-of-three-elements-after-one-replacement/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44321,7 +44321,7 @@ flowchart TD
 
 ## <a id="p3733"></a>3733. Minimum Time to Complete All Deliveries
 
-**Độ khó:** Trung bình · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-deliveries/) · [Lời giải 4 ngôn ngữ](../../medium/3733-minimum-time-to-complete-all-deliveries/)
+**Độ khó:** Trung bình · **Tag:** Math, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-complete-all-deliveries/) · [Lời giải 4 ngôn ngữ](../../medium/3733-minimum-time-to-complete-all-deliveries/) · **[▶ Xem hoạt hình](../../medium/3733-minimum-time-to-complete-all-deliveries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44533,7 +44533,7 @@ Trường hợp `n = 0`: không có chữ số khác 0, `x = 0`, kết quả 0.
 
 ## <a id="p3755"></a>3755. Find Maximum Balanced XOR Subarray Length
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-balanced-xor-subarray-length/) · [Lời giải 4 ngôn ngữ](../../medium/3755-find-maximum-balanced-xor-subarray-length/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-balanced-xor-subarray-length/) · [Lời giải 4 ngôn ngữ](../../medium/3755-find-maximum-balanced-xor-subarray-length/) · **[▶ Xem hoạt hình](../../medium/3755-find-maximum-balanced-xor-subarray-length/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44639,7 +44639,7 @@ flowchart TD
 
 ## <a id="p3756"></a>3756. Concatenate Non-Zero Digits and Multiply by Sum II
 
-**Độ khó:** Trung bình · **Tag:** Math, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/concatenate-non-zero-digits-and-multiply-by-sum-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3756-concatenate-non-zero-digits-and-multiply-by-sum-ii/)
+**Độ khó:** Trung bình · **Tag:** Math, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/concatenate-non-zero-digits-and-multiply-by-sum-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3756-concatenate-non-zero-digits-and-multiply-by-sum-ii/) · **[▶ Xem hoạt hình](../../medium/3756-concatenate-non-zero-digits-and-multiply-by-sum-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44750,7 +44750,7 @@ flowchart LR
 
 ## <a id="p3765"></a>3765. Complete Prime Number
 
-**Độ khó:** Trung bình · **Tag:** Math, Enumeration, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/complete-prime-number/) · [Lời giải 4 ngôn ngữ](../../medium/3765-complete-prime-number/)
+**Độ khó:** Trung bình · **Tag:** Math, Enumeration, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/complete-prime-number/) · [Lời giải 4 ngôn ngữ](../../medium/3765-complete-prime-number/) · **[▶ Xem hoạt hình](../../medium/3765-complete-prime-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44852,7 +44852,7 @@ flowchart TD
 
 ## <a id="p3770"></a>3770. Largest Prime from Consecutive Prime Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-prime-from-consecutive-prime-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3770-largest-prime-from-consecutive-prime-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-prime-from-consecutive-prime-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3770-largest-prime-from-consecutive-prime-sum/) · **[▶ Xem hoạt hình](../../medium/3770-largest-prime-from-consecutive-prime-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45148,7 +45148,7 @@ flowchart LR
 
 ## <a id="p3790"></a>3790. Smallest All-Ones Multiple
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-all-ones-multiple/) · [Lời giải 4 ngôn ngữ](../../medium/3790-smallest-all-ones-multiple/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-all-ones-multiple/) · [Lời giải 4 ngôn ngữ](../../medium/3790-smallest-all-ones-multiple/) · **[▶ Xem hoạt hình](../../medium/3790-smallest-all-ones-multiple/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45361,7 +45361,7 @@ Với ví dụ `nums = [3, 1, 2]`, `k = 8`, `m = 2`: thử `want = 4` (chi phí 
 
 ## <a id="p3811"></a>3811. Number of Alternating XOR Partitions
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Dynamic Programming, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-alternating-xor-partitions/) · [Lời giải 4 ngôn ngữ](../../medium/3811-number-of-alternating-xor-partitions/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Dynamic Programming, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-alternating-xor-partitions/) · [Lời giải 4 ngôn ngữ](../../medium/3811-number-of-alternating-xor-partitions/) · **[▶ Xem hoạt hình](../../medium/3811-number-of-alternating-xor-partitions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45677,7 +45677,7 @@ flowchart TD
 
 ## <a id="p3828"></a>3828. Final Element After Subarray Deletions
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Brainteaser, Game Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/final-element-after-subarray-deletions/) · [Lời giải 4 ngôn ngữ](../../medium/3828-final-element-after-subarray-deletions/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Brainteaser, Game Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/final-element-after-subarray-deletions/) · [Lời giải 4 ngôn ngữ](../../medium/3828-final-element-after-subarray-deletions/) · **[▶ Xem hoạt hình](../../medium/3828-final-element-after-subarray-deletions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45882,7 +45882,7 @@ flowchart TD
 
 ## <a id="p3857"></a>3857. Minimum Cost to Split into Ones
 
-**Độ khó:** Trung bình · **Tag:** Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-split-into-ones/) · [Lời giải 4 ngôn ngữ](../../medium/3857-minimum-cost-to-split-into-ones/)
+**Độ khó:** Trung bình · **Tag:** Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-split-into-ones/) · [Lời giải 4 ngôn ngữ](../../medium/3857-minimum-cost-to-split-into-ones/) · **[▶ Xem hoạt hình](../../medium/3857-minimum-cost-to-split-into-ones/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45983,7 +45983,7 @@ flowchart LR
 
 ## <a id="p3867"></a>3867. Sum of GCD of Formed Pairs
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Sorting, Simulation, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-gcd-of-formed-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/3867-sum-of-gcd-of-formed-pairs/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers, Sorting, Simulation, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-gcd-of-formed-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/3867-sum-of-gcd-of-formed-pairs/) · **[▶ Xem hoạt hình](../../medium/3867-sum-of-gcd-of-formed-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46286,7 +46286,7 @@ Ba số 1,000; 1,001; 1,002 mỗi số có một dấu phẩy, khớp với kế
 
 ## <a id="p3871"></a>3871. Count Commas in Range II
 
-**Độ khó:** Trung bình · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/count-commas-in-range-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3871-count-commas-in-range-ii/)
+**Độ khó:** Trung bình · **Tag:** Math · [Đề bài trên LeetCode](https://leetcode.com/problems/count-commas-in-range-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3871-count-commas-in-range-ii/) · **[▶ Xem hoạt hình](../../medium/3871-count-commas-in-range-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46388,7 +46388,7 @@ flowchart LR
 
 ## <a id="p3877"></a>3877. Minimum Removals to Achieve Target XOR
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-removals-to-achieve-target-xor/) · [Lời giải 4 ngôn ngữ](../../medium/3877-minimum-removals-to-achieve-target-xor/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-removals-to-achieve-target-xor/) · [Lời giải 4 ngôn ngữ](../../medium/3877-minimum-removals-to-achieve-target-xor/) · **[▶ Xem hoạt hình](../../medium/3877-minimum-removals-to-achieve-target-xor/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46489,7 +46489,7 @@ flowchart TD
 
 ## <a id="p3881"></a>3881. Direction Assignments with Exactly K Visible People
 
-**Độ khó:** Trung bình · **Tag:** Math, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/direction-assignments-with-exactly-k-visible-people/) · [Lời giải 4 ngôn ngữ](../../medium/3881-direction-assignments-with-exactly-k-visible-people/)
+**Độ khó:** Trung bình · **Tag:** Math, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/direction-assignments-with-exactly-k-visible-people/) · [Lời giải 4 ngôn ngữ](../../medium/3881-direction-assignments-with-exactly-k-visible-people/) · **[▶ Xem hoạt hình](../../medium/3881-direction-assignments-with-exactly-k-visible-people/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46696,7 +46696,7 @@ flowchart TD
 
 ## <a id="p3899"></a>3899. Angles of a Triangle
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/angles-of-a-triangle/) · [Lời giải 4 ngôn ngữ](../../medium/3899-angles-of-a-triangle/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/angles-of-a-triangle/) · [Lời giải 4 ngôn ngữ](../../medium/3899-angles-of-a-triangle/) · **[▶ Xem hoạt hình](../../medium/3899-angles-of-a-triangle/animation.html)**
 
 ### Bài toán hỏi gì
 

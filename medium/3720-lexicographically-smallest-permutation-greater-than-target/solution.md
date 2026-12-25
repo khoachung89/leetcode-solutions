@@ -1,6 +1,6 @@
 # 3720. Lexicographically Smallest Permutation Greater Than Target
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-permutation-greater-than-target/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-permutation-greater-than-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3811. Number of Alternating XOR Partitions
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-alternating-xor-partitions/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-alternating-xor-partitions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3709. Design Exam Scores Tracker
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Design, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/design-exam-scores-tracker/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Design, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/design-exam-scores-tracker/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

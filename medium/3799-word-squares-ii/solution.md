@@ -1,6 +1,6 @@
 # 3799. Word Squares II
 
-**Difficulty:** Medium · **Tags:** Array, String, Backtracking, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/word-squares-ii/)
+**Difficulty:** Medium · **Tags:** Array, String, Backtracking, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/word-squares-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 From a list of distinct four-letter words, pick four different words to frame a 4 x 4 square: one along the top, one down the left side, one down the right side and one along the bottom, so that the four corners agree. Return every such frame as `[top, left, right, bottom]`, sorted lexicographically.

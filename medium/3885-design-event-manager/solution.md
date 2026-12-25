@@ -1,6 +1,6 @@
 # 3885. Design Event Manager
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/design-event-manager/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/design-event-manager/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

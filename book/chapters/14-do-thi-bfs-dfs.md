@@ -53,7 +53,7 @@ flowchart TD
 | 407 | [Trapping Rain Water II](#p0407) · [▶ Hoạt hình](../../hard/0407-trapping-rain-water-ii/animation.html) | Khó | Min-heap flood fill from the border inward |
 | 417 | [Pacific Atlantic Water Flow](#p0417) | Trung bình | Reverse DFS uphill from each ocean, then intersect |
 | 433 | [Minimum Genetic Mutation](#p0433) | Trung bình | Level-by-level BFS over one-letter changes |
-| 463 | [Island Perimeter](#p0463) | Dễ | Count land cells and shared edges |
+| 463 | [Island Perimeter](#p0463) · [▶ Hoạt hình](../../easy/0463-island-perimeter/animation.html) | Dễ | Count land cells and shared edges |
 | 488 | [Zuma Game](#p0488) · [▶ Hoạt hình](../../hard/0488-zuma-game/animation.html) | Khó | BFS over board states with pruned insertions |
 | 542 | [01 Matrix](#p0542) | Trung bình | Multi-source BFS starting from every 0 |
 | 547 | [Number of Provinces](#p0547) | Trung bình | Union-Find; count successful unions |
@@ -240,21 +240,21 @@ flowchart TD
 | 3387 | [Maximize Amount After Two Days of Conversions](#p3387) | Trung bình | DFS conversion rates per day, combine through a shared currency |
 | 3419 | [Minimize the Maximum Edge Weight of Graph](#p3419) | Trung bình | Binary search on the answer + BFS on reversed edges |
 | 3435 | [Frequencies of Shortest Supersequences](#p3435) · [▶ Hoạt hình](../../hard/3435-frequencies-of-shortest-supersequences/animation.html) | Khó | Bitmask DP for largest acyclic letter sets |
-| 3493 | [Properties Graph](#p3493) | Trung bình | Distinct-value sets + union-find |
-| 3528 | [Unit Conversion I](#p3528) | Trung bình | BFS from unit 0 multiplying factors along tree edges |
-| 3552 | [Grid Teleportation Traversal](#p3552) | Trung bình | 0-1 BFS with one-time portals |
-| 3568 | [Minimum Moves to Clean the Classroom](#p3568) | Trung bình | BFS over (cell, litter mask) keeping the best energy |
+| 3493 | [Properties Graph](#p3493) · [▶ Hoạt hình](../../medium/3493-properties-graph/animation.html) | Trung bình | Distinct-value sets + union-find |
+| 3528 | [Unit Conversion I](#p3528) · [▶ Hoạt hình](../../medium/3528-unit-conversion-i/animation.html) | Trung bình | BFS from unit 0 multiplying factors along tree edges |
+| 3552 | [Grid Teleportation Traversal](#p3552) · [▶ Hoạt hình](../../medium/3552-grid-teleportation-traversal/animation.html) | Trung bình | 0-1 BFS with one-time portals |
+| 3568 | [Minimum Moves to Clean the Classroom](#p3568) · [▶ Hoạt hình](../../medium/3568-minimum-moves-to-clean-the-classroom/animation.html) | Trung bình | BFS over (cell, litter mask) keeping the best energy |
 | 3594 | [Minimum Time to Transport All Individuals](#p3594) · [▶ Hoạt hình](../../hard/3594-minimum-time-to-transport-all-individuals/animation.html) | Khó | Dijkstra over (bitmask, stage, boat side) states |
 | 3600 | [Maximize Spanning Tree Stability with Upgrades](#p3600) · [▶ Hoạt hình](../../hard/3600-maximize-spanning-tree-stability-with-upgrades/animation.html) | Khó | Binary search on the answer with a greedy union-find check |
-| 3604 | [Minimum Time to Reach Destination in Directed Graph](#p3604) | Trung bình | Dijkstra on earliest arrival time with edge time windows |
-| 3607 | [Power Grid Maintenance](#p3607) | Trung bình | Union-Find + per-component sorted list with a lazy forward pointer |
-| 3608 | [Minimum Time for K Connected Components](#p3608) | Trung bình | Reverse time: add edges by decreasing time with Union-Find |
-| 3613 | [Minimize Maximum Component Cost](#p3613) | Trung bình | Kruskal stopped at k components |
-| 3619 | [Count Islands With Total Value Divisible by K](#p3619) | Trung bình | Flood fill (DFS) with sum modulo k |
-| 3629 | [Minimum Jumps to Reach End via Prime Teleportation](#p3629) | Trung bình | BFS with prime-to-indices teleport lists used once |
-| 3650 | [Minimum Cost Path with Edge Reversals](#p3650) | Trung bình | Dijkstra with doubled reverse edges |
+| 3604 | [Minimum Time to Reach Destination in Directed Graph](#p3604) · [▶ Hoạt hình](../../medium/3604-minimum-time-to-reach-destination-in-directed-graph/animation.html) | Trung bình | Dijkstra on earliest arrival time with edge time windows |
+| 3607 | [Power Grid Maintenance](#p3607) · [▶ Hoạt hình](../../medium/3607-power-grid-maintenance/animation.html) | Trung bình | Union-Find + per-component sorted list with a lazy forward pointer |
+| 3608 | [Minimum Time for K Connected Components](#p3608) · [▶ Hoạt hình](../../medium/3608-minimum-time-for-k-connected-components/animation.html) | Trung bình | Reverse time: add edges by decreasing time with Union-Find |
+| 3613 | [Minimize Maximum Component Cost](#p3613) · [▶ Hoạt hình](../../medium/3613-minimize-maximum-component-cost/animation.html) | Trung bình | Kruskal stopped at k components |
+| 3619 | [Count Islands With Total Value Divisible by K](#p3619) · [▶ Hoạt hình](../../medium/3619-count-islands-with-total-value-divisible-by-k/animation.html) | Trung bình | Flood fill (DFS) with sum modulo k |
+| 3629 | [Minimum Jumps to Reach End via Prime Teleportation](#p3629) · [▶ Hoạt hình](../../medium/3629-minimum-jumps-to-reach-end-via-prime-teleportation/animation.html) | Trung bình | BFS with prime-to-indices teleport lists used once |
+| 3650 | [Minimum Cost Path with Edge Reversals](#p3650) · [▶ Hoạt hình](../../medium/3650-minimum-cost-path-with-edge-reversals/animation.html) | Trung bình | Dijkstra with doubled reverse edges |
 | 3666 | [Minimum Operations to Equalize Binary String](#p3666) · [▶ Hoạt hình](../../hard/3666-minimum-operations-to-equalize-binary-string/animation.html) | Khó | Counting argument on flip totals |
-| 3690 | [Split and Merge Array Transformation](#p3690) | Trung bình | BFS over arrangements |
+| 3690 | [Split and Merge Array Transformation](#p3690) · [▶ Hoạt hình](../../medium/3690-split-and-merge-array-transformation/animation.html) | Trung bình | BFS over arrangements |
 | 3873 | [Maximum Points Activated with One Addition](#p3873) · [▶ Hoạt hình](../../hard/3873-maximum-points-activated-with-one-addition/animation.html) | Khó | Union-find on rows and columns, join the two largest components |
 | 3887 | [Incremental Even-Weighted Cycle Queries](#p3887) · [▶ Hoạt hình](../../hard/3887-incremental-even-weighted-cycle-queries/animation.html) | Khó | Union-Find with parity |
 | 3898 | [Find the Degree of Each Vertex](#p3898) | Dễ | Row sums of the adjacency matrix |
@@ -1930,7 +1930,7 @@ flowchart TD
 
 ## <a id="p0463"></a>463. Island Perimeter
 
-**Độ khó:** Dễ · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/island-perimeter/) · [Lời giải 4 ngôn ngữ](../../easy/0463-island-perimeter/)
+**Độ khó:** Dễ · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/island-perimeter/) · [Lời giải 4 ngôn ngữ](../../easy/0463-island-perimeter/) · **[▶ Xem hoạt hình](../../easy/0463-island-perimeter/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23741,7 +23741,7 @@ flowchart TD
 
 ## <a id="p3493"></a>3493. Properties Graph
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/properties-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3493-properties-graph/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/properties-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3493-properties-graph/) · **[▶ Xem hoạt hình](../../medium/3493-properties-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23852,7 +23852,7 @@ flowchart TD
 
 ## <a id="p3528"></a>3528. Unit Conversion I
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/unit-conversion-i/) · [Lời giải 4 ngôn ngữ](../../medium/3528-unit-conversion-i/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/unit-conversion-i/) · [Lời giải 4 ngôn ngữ](../../medium/3528-unit-conversion-i/) · **[▶ Xem hoạt hình](../../medium/3528-unit-conversion-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23957,7 +23957,7 @@ flowchart LR
 
 ## <a id="p3552"></a>3552. Grid Teleportation Traversal
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/grid-teleportation-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/3552-grid-teleportation-traversal/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/grid-teleportation-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/3552-grid-teleportation-traversal/) · **[▶ Xem hoạt hình](../../medium/3552-grid-teleportation-traversal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24066,7 +24066,7 @@ flowchart TD
 
 ## <a id="p3568"></a>3568. Minimum Moves to Clean the Classroom
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-clean-the-classroom/) · [Lời giải 4 ngôn ngữ](../../medium/3568-minimum-moves-to-clean-the-classroom/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-clean-the-classroom/) · [Lời giải 4 ngôn ngữ](../../medium/3568-minimum-moves-to-clean-the-classroom/) · **[▶ Xem hoạt hình](../../medium/3568-minimum-moves-to-clean-the-classroom/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24420,7 +24420,7 @@ flowchart TD
 
 ## <a id="p3604"></a>3604. Minimum Time to Reach Destination in Directed Graph
 
-**Độ khó:** Trung bình · **Tag:** Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3604-minimum-time-to-reach-destination-in-directed-graph/)
+**Độ khó:** Trung bình · **Tag:** Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-reach-destination-in-directed-graph/) · [Lời giải 4 ngôn ngữ](../../medium/3604-minimum-time-to-reach-destination-in-directed-graph/) · **[▶ Xem hoạt hình](../../medium/3604-minimum-time-to-reach-destination-in-directed-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24535,7 +24535,7 @@ flowchart TD
 
 ## <a id="p3607"></a>3607. Power Grid Maintenance
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/power-grid-maintenance/) · [Lời giải 4 ngôn ngữ](../../medium/3607-power-grid-maintenance/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/power-grid-maintenance/) · [Lời giải 4 ngôn ngữ](../../medium/3607-power-grid-maintenance/) · **[▶ Xem hoạt hình](../../medium/3607-power-grid-maintenance/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24651,7 +24651,7 @@ flowchart LR
 
 ## <a id="p3608"></a>3608. Minimum Time for K Connected Components
 
-**Độ khó:** Trung bình · **Tag:** Binary Search, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-for-k-connected-components/) · [Lời giải 4 ngôn ngữ](../../medium/3608-minimum-time-for-k-connected-components/)
+**Độ khó:** Trung bình · **Tag:** Binary Search, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-for-k-connected-components/) · [Lời giải 4 ngôn ngữ](../../medium/3608-minimum-time-for-k-connected-components/) · **[▶ Xem hoạt hình](../../medium/3608-minimum-time-for-k-connected-components/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24758,7 +24758,7 @@ flowchart TD
 
 ## <a id="p3613"></a>3613. Minimize Maximum Component Cost
 
-**Độ khó:** Trung bình · **Tag:** Binary Search, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-maximum-component-cost/) · [Lời giải 4 ngôn ngữ](../../medium/3613-minimize-maximum-component-cost/)
+**Độ khó:** Trung bình · **Tag:** Binary Search, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-maximum-component-cost/) · [Lời giải 4 ngôn ngữ](../../medium/3613-minimize-maximum-component-cost/) · **[▶ Xem hoạt hình](../../medium/3613-minimize-maximum-component-cost/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24866,7 +24866,7 @@ flowchart LR
 
 ## <a id="p3619"></a>3619. Count Islands With Total Value Divisible by K
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../medium/3619-count-islands-with-total-value-divisible-by-k/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../medium/3619-count-islands-with-total-value-divisible-by-k/) · **[▶ Xem hoạt hình](../../medium/3619-count-islands-with-total-value-divisible-by-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24989,7 +24989,7 @@ flowchart LR
 
 ## <a id="p3629"></a>3629. Minimum Jumps to Reach End via Prime Teleportation
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Breadth-First Search, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/) · [Lời giải 4 ngôn ngữ](../../medium/3629-minimum-jumps-to-reach-end-via-prime-teleportation/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Breadth-First Search, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-end-via-prime-teleportation/) · [Lời giải 4 ngôn ngữ](../../medium/3629-minimum-jumps-to-reach-end-via-prime-teleportation/) · **[▶ Xem hoạt hình](../../medium/3629-minimum-jumps-to-reach-end-via-prime-teleportation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25095,7 +25095,7 @@ flowchart LR
 
 ## <a id="p3650"></a>3650. Minimum Cost Path with Edge Reversals
 
-**Độ khó:** Trung bình · **Tag:** Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/) · [Lời giải 4 ngôn ngữ](../../medium/3650-minimum-cost-path-with-edge-reversals/)
+**Độ khó:** Trung bình · **Tag:** Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/) · [Lời giải 4 ngôn ngữ](../../medium/3650-minimum-cost-path-with-edge-reversals/) · **[▶ Xem hoạt hình](../../medium/3650-minimum-cost-path-with-edge-reversals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25313,7 +25313,7 @@ Kiểm chứng: lật vị trí 0, 1, 3 được `"1000"`, rồi lật 1, 2, 3 �
 
 ## <a id="p3690"></a>3690. Split and Merge Array Transformation
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/split-and-merge-array-transformation/) · [Lời giải 4 ngôn ngữ](../../medium/3690-split-and-merge-array-transformation/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/split-and-merge-array-transformation/) · [Lời giải 4 ngôn ngữ](../../medium/3690-split-and-merge-array-transformation/) · **[▶ Xem hoạt hình](../../medium/3690-split-and-merge-array-transformation/animation.html)**
 
 ### Bài toán hỏi gì
 

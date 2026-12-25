@@ -1,6 +1,6 @@
 # 3882. Minimum XOR Path in a Grid
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-xor-path-in-a-grid/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-xor-path-in-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Walk from the top-left to the bottom-right cell of a grid moving only right or down. A path's cost is the XOR of all values on it. Return the smallest cost over all paths. The grid has at most 1000 cells and values below 1024.

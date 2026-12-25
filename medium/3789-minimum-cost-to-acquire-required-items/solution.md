@@ -1,6 +1,6 @@
 # 3789. Minimum Cost to Acquire Required Items
 
-**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-acquire-required-items/)
+**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-acquire-required-items/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Three kinds of items can be bought: one that counts toward requirement 1, one that counts toward requirement 2, and one that counts toward both. Each has its own price. Reach at least `need1` units of the first requirement and `need2` of the second at the lowest total price.

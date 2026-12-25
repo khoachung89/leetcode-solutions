@@ -1,6 +1,6 @@
 # 3746. Minimum String Length After Balanced Removals
 
-**Difficulty:** Medium · **Tags:** String, Stack, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-string-length-after-balanced-removals/)
+**Difficulty:** Medium · **Tags:** String, Stack, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-string-length-after-balanced-removals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

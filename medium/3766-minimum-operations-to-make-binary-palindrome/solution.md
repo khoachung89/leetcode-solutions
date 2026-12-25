@@ -1,6 +1,6 @@
 # 3766. Minimum Operations to Make Binary Palindrome
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-palindrome/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-palindrome/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

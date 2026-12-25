@@ -1,6 +1,6 @@
 # 3685. Subsequence Sum After Capping Elements
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/subsequence-sum-after-capping-elements/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/subsequence-sum-after-capping-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3840. House Robber V
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/house-robber-v/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/house-robber-v/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Houses stand in a row, each with money and a color. Two neighbouring houses may both be robbed only if their colors differ. Find the most money you can take.

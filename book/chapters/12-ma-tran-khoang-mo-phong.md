@@ -43,16 +43,16 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 48 | [Rotate Image](#p0048) | Trung bình | Transpose, then reverse each row (in place) |
+| 48 | [Rotate Image](#p0048) · [▶ Hoạt hình](../../medium/0048-rotate-image/animation.html) | Trung bình | Transpose, then reverse each row (in place) |
 | 54 | [Spiral Matrix](#p0054) | Trung bình | Walk the outer ring with four shrinking boundaries |
 | 56 | [Merge Intervals](#p0056) · [▶ Hoạt hình](../../medium/0056-merge-intervals/animation.html) | Trung bình | Sort by start, then extend or open a new interval in one sweep |
 | 57 | [Insert Interval](#p0057) · [▶ Hoạt hình](../../medium/0057-insert-interval/animation.html) | Trung bình | Three-phase linear scan: copy before, absorb overlaps, copy after |
-| 59 | [Spiral Matrix II](#p0059) | Trung bình | Fill ring by ring with four shrinking boundaries |
+| 59 | [Spiral Matrix II](#p0059) · [▶ Hoạt hình](../../medium/0059-spiral-matrix-ii/animation.html) | Trung bình | Fill ring by ring with four shrinking boundaries |
 | 289 | [Game of Life](#p0289) | Trung bình | In-place simulation storing the next state in a second bit |
 | 352 | [Data Stream as Disjoint Intervals](#p0352) · [▶ Hoạt hình](../../hard/0352-data-stream-as-disjoint-intervals/animation.html) | Khó | Sorted list of disjoint intervals, binary search and merge with neighbours |
 | 363 | [Max Sum of Rectangle No Larger Than K](#p0363) · [▶ Hoạt hình](../../hard/0363-max-sum-of-rectangle-no-larger-than-k/animation.html) | Khó | Row band compression + sorted prefix sums with binary search |
 | 391 | [Perfect Rectangle](#p0391) · [▶ Hoạt hình](../../hard/0391-perfect-rectangle/animation.html) | Khó | Area sum plus odd-corner set |
-| 412 | [Fizz Buzz](#p0412) | Dễ | Simulation by concatenating labels |
+| 412 | [Fizz Buzz](#p0412) · [▶ Hoạt hình](../../easy/0412-fizz-buzz/animation.html) | Dễ | Simulation by concatenating labels |
 | 419 | [Battleships in a Board](#p0419) | Trung bình | Count ship heads in one pass |
 | 495 | [Teemo Attacking](#p0495) | Dễ | Add the non-overlapping part of each interval |
 | 498 | [Diagonal Traverse](#p0498) | Trung bình | Walk diagonals by r + c, alternating direction |
@@ -131,12 +131,12 @@ flowchart TD
 | 3417 | [Zigzag Grid Traversal With Skip](#p3417) | Dễ | Simulate the snake order with one global take/skip flag |
 | 3433 | [Count Mentions Per User](#p3433) | Trung bình | Sort events, then simulate with online-again times |
 | 3446 | [Sort Matrix by Diagonals](#p3446) | Trung bình | Sort each diagonal |
-| 3494 | [Find the Minimum Amount of Time to Brew Potions](#p3494) | Trung bình | Greedy earliest start with prefix sums |
-| 3522 | [Calculate Score After Performing Instructions](#p3522) | Trung bình | Simulation with a visited array |
-| 3537 | [Fill a Special Grid](#p3537) | Trung bình | Recursive quadrant filling (divide and conquer) |
-| 3546 | [Equal Sum Grid Partition I](#p3546) | Trung bình | Prefix sums over rows and columns |
+| 3494 | [Find the Minimum Amount of Time to Brew Potions](#p3494) · [▶ Hoạt hình](../../medium/3494-find-the-minimum-amount-of-time-to-brew-potions/animation.html) | Trung bình | Greedy earliest start with prefix sums |
+| 3522 | [Calculate Score After Performing Instructions](#p3522) · [▶ Hoạt hình](../../medium/3522-calculate-score-after-performing-instructions/animation.html) | Trung bình | Simulation with a visited array |
+| 3537 | [Fill a Special Grid](#p3537) · [▶ Hoạt hình](../../medium/3537-fill-a-special-grid/animation.html) | Trung bình | Recursive quadrant filling (divide and conquer) |
+| 3546 | [Equal Sum Grid Partition I](#p3546) · [▶ Hoạt hình](../../medium/3546-equal-sum-grid-partition-i/animation.html) | Trung bình | Prefix sums over rows and columns |
 | 3548 | [Equal Sum Grid Partition II](#p3548) · [▶ Hoạt hình](../../hard/3548-equal-sum-grid-partition-ii/animation.html) | Khó | Prefix sums with value counts and connectivity cases |
-| 3567 | [Minimum Absolute Difference in Sliding Submatrix](#p3567) | Trung bình | Brute force each window, sort and compare neighbours |
+| 3567 | [Minimum Absolute Difference in Sliding Submatrix](#p3567) · [▶ Hoạt hình](../../medium/3567-minimum-absolute-difference-in-sliding-submatrix/animation.html) | Trung bình | Brute force each window, sort and compare neighbours |
 | 3643 | [Flip Square Submatrix Vertically](#p3643) | Dễ | Two pointers on rows |
 | 3701 | [Compute Alternating Sum](#p3701) | Dễ | Single pass with a sign by index parity |
 | 3933 | [Largest Local Values in a Matrix II](#p3933) · [▶ Hoạt hình](../../medium/3933-largest-local-values-in-a-matrix-ii/animation.html) | Trung bình | Per-value 2D prefix sums of larger cells |
@@ -152,7 +152,7 @@ flowchart TD
 
 ## <a id="p0048"></a>48. Rotate Image
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rotate-image/) · [Lời giải 4 ngôn ngữ](../../medium/0048-rotate-image/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rotate-image/) · [Lời giải 4 ngôn ngữ](../../medium/0048-rotate-image/) · **[▶ Xem hoạt hình](../../medium/0048-rotate-image/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -611,7 +611,7 @@ stateDiagram-v2
 
 ## <a id="p0059"></a>59. Spiral Matrix II
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/spiral-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0059-spiral-matrix-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/spiral-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0059-spiral-matrix-ii/) · **[▶ Xem hoạt hình](../../medium/0059-spiral-matrix-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1180,7 +1180,7 @@ flowchart TD
 
 ## <a id="p0412"></a>412. Fizz Buzz
 
-**Độ khó:** Dễ · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/fizz-buzz/) · [Lời giải 4 ngôn ngữ](../../easy/0412-fizz-buzz/)
+**Độ khó:** Dễ · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/fizz-buzz/) · [Lời giải 4 ngôn ngữ](../../easy/0412-fizz-buzz/) · **[▶ Xem hoạt hình](../../easy/0412-fizz-buzz/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9728,7 +9728,7 @@ flowchart LR
 
 ## <a id="p3494"></a>3494. Find the Minimum Amount of Time to Brew Potions
 
-**Độ khó:** Trung bình · **Tag:** Array, Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-amount-of-time-to-brew-potions/) · [Lời giải 4 ngôn ngữ](../../medium/3494-find-the-minimum-amount-of-time-to-brew-potions/)
+**Độ khó:** Trung bình · **Tag:** Array, Simulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-amount-of-time-to-brew-potions/) · [Lời giải 4 ngôn ngữ](../../medium/3494-find-the-minimum-amount-of-time-to-brew-potions/) · **[▶ Xem hoạt hình](../../medium/3494-find-the-minimum-amount-of-time-to-brew-potions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9839,7 +9839,7 @@ sequenceDiagram
 
 ## <a id="p3522"></a>3522. Calculate Score After Performing Instructions
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-score-after-performing-instructions/) · [Lời giải 4 ngôn ngữ](../../medium/3522-calculate-score-after-performing-instructions/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-score-after-performing-instructions/) · [Lời giải 4 ngôn ngữ](../../medium/3522-calculate-score-after-performing-instructions/) · **[▶ Xem hoạt hình](../../medium/3522-calculate-score-after-performing-instructions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9949,7 +9949,7 @@ flowchart LR
 
 ## <a id="p3537"></a>3537. Fill a Special Grid
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/fill-a-special-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3537-fill-a-special-grid/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/fill-a-special-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3537-fill-a-special-grid/) · **[▶ Xem hoạt hình](../../medium/3537-fill-a-special-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10055,7 +10055,7 @@ Ghép lại được lưới: hàng đầu `15 12 3 0`, hàng hai `14 13 2 1`, h
 
 ## <a id="p3546"></a>3546. Equal Sum Grid Partition I
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-i/) · [Lời giải 4 ngôn ngữ](../../medium/3546-equal-sum-grid-partition-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/equal-sum-grid-partition-i/) · [Lời giải 4 ngôn ngữ](../../medium/3546-equal-sum-grid-partition-i/) · **[▶ Xem hoạt hình](../../medium/3546-equal-sum-grid-partition-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10262,7 +10262,7 @@ Bỏ ô `1` làm phần phải đứt thành `[4]` và `[2]`, nên đáp án là
 
 ## <a id="p3567"></a>3567. Minimum Absolute Difference in Sliding Submatrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference-in-sliding-submatrix/) · [Lời giải 4 ngôn ngữ](../../medium/3567-minimum-absolute-difference-in-sliding-submatrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference-in-sliding-submatrix/) · [Lời giải 4 ngôn ngữ](../../medium/3567-minimum-absolute-difference-in-sliding-submatrix/) · **[▶ Xem hoạt hình](../../medium/3567-minimum-absolute-difference-in-sliding-submatrix/animation.html)**
 
 ### Bài toán hỏi gì
 

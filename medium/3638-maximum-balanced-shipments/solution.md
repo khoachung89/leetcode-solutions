@@ -1,6 +1,6 @@
 # 3638. Maximum Balanced Shipments
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/maximum-balanced-shipments/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/maximum-balanced-shipments/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

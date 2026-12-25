@@ -1,6 +1,6 @@
 # 3818. Minimum Prefix Removal to Make Array Strictly Increasing
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-prefix-removal-to-make-array-strictly-increasing/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-prefix-removal-to-make-array-strictly-increasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3854. Minimum Operations to Make Array Parity Alternating
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-parity-alternating/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-parity-alternating/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

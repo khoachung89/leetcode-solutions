@@ -1,6 +1,6 @@
 # 3871. Count Commas in Range II
 
-**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/count-commas-in-range-ii/)
+**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/count-commas-in-range-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Same as 3870: count all thousands-separator commas written when listing the integers 1 to `n`, but now `n` can be as large as 10^15, so the numbers cannot be visited one by one.

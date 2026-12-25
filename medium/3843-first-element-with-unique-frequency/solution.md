@@ -1,6 +1,6 @@
 # 3843. First Element with Unique Frequency
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/first-element-with-unique-frequency/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/first-element-with-unique-frequency/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Scanning from the left, return the first value whose number of occurrences is shared by no other distinct value; return -1 if there is none.

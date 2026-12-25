@@ -1,6 +1,6 @@
 # 3775. Reverse Words With Same Vowel Count
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-words-with-same-vowel-count/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-words-with-same-vowel-count/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

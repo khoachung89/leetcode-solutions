@@ -1,6 +1,6 @@
 # 3741. Minimum Distance Between Three Equal Elements II
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/minimum-distance-between-three-equal-elements-ii/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/minimum-distance-between-three-equal-elements-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

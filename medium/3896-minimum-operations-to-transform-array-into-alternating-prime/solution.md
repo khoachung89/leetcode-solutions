@@ -1,6 +1,6 @@
 # 3896. Minimum Operations to Transform Array into Alternating Prime
 
-**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Binary Search, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-array-into-alternating-prime/)
+**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Binary Search, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-array-into-alternating-prime/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

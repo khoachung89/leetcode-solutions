@@ -1,6 +1,6 @@
 # 409. Longest Palindrome
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/longest-palindrome/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/longest-palindrome/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

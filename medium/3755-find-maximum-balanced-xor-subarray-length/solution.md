@@ -1,6 +1,6 @@
 # 3755. Find Maximum Balanced XOR Subarray Length
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-balanced-xor-subarray-length/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-balanced-xor-subarray-length/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

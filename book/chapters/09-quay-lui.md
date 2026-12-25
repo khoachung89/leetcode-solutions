@@ -45,12 +45,12 @@ flowchart TD
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
 | 17 | [Letter Combinations of a Phone Number](#p0017) · [▶ Hoạt hình](../../medium/0017-letter-combinations-of-a-phone-number/animation.html) | Trung bình | Backtracking: pick one letter per digit, recurse, undo |
-| 22 | [Generate Parentheses](#p0022) | Trung bình | Backtracking with open/close counters that only build valid prefixes |
+| 22 | [Generate Parentheses](#p0022) · [▶ Hoạt hình](../../medium/0022-generate-parentheses/animation.html) | Trung bình | Backtracking with open/close counters that only build valid prefixes |
 | 37 | [Sudoku Solver](#p0037) · [▶ Hoạt hình](../../hard/0037-sudoku-solver/animation.html) | Khó | Backtracking with bitmask candidates, filling the most constrained cell first |
-| 39 | [Combination Sum](#p0039) | Trung bình | Backtracking over sorted candidates, reusing the current index |
+| 39 | [Combination Sum](#p0039) · [▶ Hoạt hình](../../medium/0039-combination-sum/animation.html) | Trung bình | Backtracking over sorted candidates, reusing the current index |
 | 40 | [Combination Sum II](#p0040) | Trung bình | Backtracking over sorted input, skipping equal values at the same depth |
 | 46 | [Permutations](#p0046) · [▶ Hoạt hình](../../medium/0046-permutations/animation.html) | Trung bình | Backtracking with a used[] flag per position |
-| 47 | [Permutations II](#p0047) | Trung bình | Sort, then backtrack using equal values only in index order |
+| 47 | [Permutations II](#p0047) · [▶ Hoạt hình](../../medium/0047-permutations-ii/animation.html) | Trung bình | Sort, then backtrack using equal values only in index order |
 | 51 | [N-Queens](#p0051) · [▶ Hoạt hình](../../hard/0051-n-queens/animation.html) | Khó | Row-by-row backtracking with column and diagonal occupancy sets |
 | 52 | [N-Queens II](#p0052) · [▶ Hoạt hình](../../hard/0052-n-queens-ii/animation.html) | Khó | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
 | 77 | [Combinations](#p0077) | Trung bình | Backtracking over increasing numbers, pruned when too few remain |
@@ -98,9 +98,9 @@ flowchart TD
 | 3211 | [Generate Binary Strings Without Adjacent Zeros](#p3211) | Trung bình | Backtracking that never places two zeros in a row |
 | 3483 | [Unique 3-Digit Even Numbers](#p3483) | Dễ | Enumerate candidates against digit counts |
 | 3646 | [Next Special Palindrome Number](#p3646) · [▶ Hoạt hình](../../hard/3646-next-special-palindrome-number/animation.html) | Khó | Precompute all candidates + binary search |
-| 3669 | [Balanced K-Factor Decomposition](#p3669) | Trung bình | Backtracking over divisors |
-| 3680 | [Generate Schedule](#p3680) | Trung bình | Construction by circular gap, with the gap-1 pairs reordered |
-| 3799 | [Word Squares II](#p3799) | Trung bình | Enumerate ordered quadruples of distinct words |
+| 3669 | [Balanced K-Factor Decomposition](#p3669) · [▶ Hoạt hình](../../medium/3669-balanced-k-factor-decomposition/animation.html) | Trung bình | Backtracking over divisors |
+| 3680 | [Generate Schedule](#p3680) · [▶ Hoạt hình](../../medium/3680-generate-schedule/animation.html) | Trung bình | Construction by circular gap, with the gap-1 pairs reordered |
+| 3799 | [Word Squares II](#p3799) · [▶ Hoạt hình](../../medium/3799-word-squares-ii/animation.html) | Trung bình | Enumerate ordered quadruples of distinct words |
 
 ---
 
@@ -218,7 +218,7 @@ flowchart LR
 
 ## <a id="p0022"></a>22. Generate Parentheses
 
-**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Backtracking, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/0022-generate-parentheses/)
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Backtracking, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/0022-generate-parentheses/) · **[▶ Xem hoạt hình](../../medium/0022-generate-parentheses/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -462,7 +462,7 @@ So với điền theo thứ tự đọc, MRV làm cây tìm kiếm hẹp lại �
 
 ## <a id="p0039"></a>39. Combination Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combination-sum/) · [Lời giải 4 ngôn ngữ](../../medium/0039-combination-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combination-sum/) · [Lời giải 4 ngôn ngữ](../../medium/0039-combination-sum/) · **[▶ Xem hoạt hình](../../medium/0039-combination-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -806,7 +806,7 @@ sequenceDiagram
 
 ## <a id="p0047"></a>47. Permutations II
 
-**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/permutations-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0047-permutations-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/permutations-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0047-permutations-ii/) · **[▶ Xem hoạt hình](../../medium/0047-permutations-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6251,7 +6251,7 @@ flowchart LR
 
 ## <a id="p3669"></a>3669. Balanced K-Factor Decomposition
 
-**Độ khó:** Trung bình · **Tag:** Math, Backtracking, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/balanced-k-factor-decomposition/) · [Lời giải 4 ngôn ngữ](../../medium/3669-balanced-k-factor-decomposition/)
+**Độ khó:** Trung bình · **Tag:** Math, Backtracking, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/balanced-k-factor-decomposition/) · [Lời giải 4 ngôn ngữ](../../medium/3669-balanced-k-factor-decomposition/) · **[▶ Xem hoạt hình](../../medium/3669-balanced-k-factor-decomposition/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6363,7 +6363,7 @@ flowchart LR
 
 ## <a id="p3680"></a>3680. Generate Schedule
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-schedule/) · [Lời giải 4 ngôn ngữ](../../medium/3680-generate-schedule/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-schedule/) · [Lời giải 4 ngôn ngữ](../../medium/3680-generate-schedule/) · **[▶ Xem hoạt hình](../../medium/3680-generate-schedule/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6467,7 +6467,7 @@ Repo kiểm tra lịch bằng một bộ kiểm định chạy lại toàn bộ 
 
 ## <a id="p3799"></a>3799. Word Squares II
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/word-squares-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3799-word-squares-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/word-squares-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3799-word-squares-ii/) · **[▶ Xem hoạt hình](../../medium/3799-word-squares-ii/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 3522. Calculate Score After Performing Instructions
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/calculate-score-after-performing-instructions/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/calculate-score-after-performing-instructions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

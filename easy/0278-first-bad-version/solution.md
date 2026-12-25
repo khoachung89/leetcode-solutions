@@ -1,6 +1,6 @@
 # 278. First Bad Version
 
-**Difficulty:** Easy · **Tags:** Binary Search, Interactive · [Problem on LeetCode](https://leetcode.com/problems/first-bad-version/)
+**Difficulty:** Easy · **Tags:** Binary Search, Interactive · [Problem on LeetCode](https://leetcode.com/problems/first-bad-version/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

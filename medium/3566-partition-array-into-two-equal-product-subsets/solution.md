@@ -1,6 +1,6 @@
 # 3566. Partition Array into Two Equal Product Subsets
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Recursion, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Recursion, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

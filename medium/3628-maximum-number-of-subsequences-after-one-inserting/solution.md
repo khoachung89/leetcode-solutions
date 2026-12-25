@@ -1,6 +1,6 @@
 # 3628. Maximum Number of Subsequences After One Inserting
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-subsequences-after-one-inserting/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-subsequences-after-one-inserting/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
