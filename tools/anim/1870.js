@@ -1,0 +1,52 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1870, Minimum Speed to Arrive on Time. If one speed is fast enough, every higher speed is too, so halve the range of speeds. Every leg but the last is rounded up to whole hours. Viewers play, pause, step or scrub, switch language, change speed and try random leg lengths and time limits.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[5, 8, 3, 6], 5.5] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[1, 3, 2], 2.7] },
+    ex1: { name: ["Không bao giờ kịp", "Never in time"], input: [[1, 3, 2], 1.9] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    return [arr(r(1, 5), () => r(1, 12)), r(100, 1200) / 100];
+  },
+  code: [
+    ["kịp(v):     giờ = tổng ⌈chặng / v⌉ của mọi chặng trừ chặng cuối", "onTime(v):     hours = sum of ⌈leg / v⌉ for every leg but the last"],
+    ["    trả về giờ + chặng cuối / v ≤ hạn", "    return hours + last leg / v ≤ limit"],
+    ["kịp(10⁷) sai:     trả về −1", "onTime(10⁷) is false:     return −1"],
+    ["chia đôi v trong 1 … 10⁷:", "halve v within 1 … 10⁷:"],
+    ["    kịp(giữa):     cao = giữa,     còn không:     thấp = giữa + 1", "    onTime(mid):     high = mid,     else:     low = mid + 1"],
+    ["trả về thấp", "return low"],
+  ],
+
+  record([D, H]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = D.length, lim = Math.round(H * 100), last = D[n - 1], on = (v) => { let w = 0; for (let i = 0; i < n - 1; i++) { w += Math.ceil(D[i] / v); if (w * 100 >= lim) return false; } return last * 100 <= (lim - w * 100) * v; }, M = 10000000; let answer = -1; const T = []; if (on(M)) { let lo = 1, hi = M; while (lo < hi) { const c = Math.floor((lo + hi) / 2), ok = on(c); if (ok) hi = c; else lo = c + 1; T.push({ c, ok, lo, hi }); } answer = lo; }
+    const f2 = (x) => String(Math.round(x * 100) / 100), vi = (x) => f2(x).replace(".", ","), sm = n <= 6 && H <= 14, tot = (v) => D.slice(0, -1).reduce((a, d) => a + Math.ceil(d / v), 0) + last / v, sum = D.reduce((a, b) => a + b, 0), nv = Math.ceil(sum / H - 1e-9), lw = (v) => D.map((d) => d / v);
+    push(0, ["Chậm nhất mà vẫn kịp giờ", "The slowest speed that is still on time"], [`Đi lần lượt ${num(n)} chặng cùng một vận tốc nguyên. Mỗi chuyến chỉ chạy vào <b>giờ tròn</b>, nên tới sớm phải chờ. Hạn: <b>${vi(H)}</b> giờ.`, `Travel ${numE(n)} leg${es(n)} at one whole-number speed. Trains leave only <b>on the hour</b>, so arriving early means waiting. Limit: <b>${f2(H)}</b> hour${es(H)}.`], {});
+    push(0, answer < 0 ? ["Không vận tốc nào kịp: −1", "No speed is enough: −1"] : [`Vận tốc nhỏ nhất: ${num(answer)}`, `The lowest speed: ${numE(answer)}`], answer < 0 ? [`${num(n - 1)} chặng đầu, mỗi chặng tốn ít nhất 1 giờ.`, `The first ${numE(n - 1)} leg${es(n - 1)} take at least 1 hour each.`] : [`Tổng cộng ${vi(tot(answer))} giờ.`, `It takes ${f2(tot(answer))} hour${es(tot(answer))} in all.`], { v: answer < 0 ? M : answer });
+    push(1, ["Lấy tổng đường chia cho thời gian?", "Total distance over total time?"], answer < 0 ? [`Được ${num(nv)}, nhưng quên mất <b>thời gian chờ</b> tới giờ tròn.`, `That gives ${numE(nv)}, but it forgets <b>the waiting</b> until the next hour.`] : nv < answer ? [`${num(sum)} / ${vi(H)} cho vận tốc <b>${num(nv)}</b>, nhưng thật ra mất ${vi(tot(nv))} giờ vì phải <b>chờ tới giờ tròn</b>.`, `${numE(sum)} / ${f2(H)} suggests speed <b>${numE(nv)}</b>, but it really takes ${f2(tot(nv))} hours because of <b>waiting for the hour</b>.`] : ["Ở đây may mà đúng, nhưng cách này quên mất <b>thời gian chờ</b> tới giờ tròn.", "Lucky here, but it forgets <b>the waiting</b> until the next hour."], { v: Math.min(M, nv), bad: answer < 0 || nv < answer });
+    push(2, ["Chạy nhanh hơn thì không bao giờ trễ hơn", "Going faster is never later"], ["Kết quả theo v luôn là <b>trễ, trễ, …, kịp, kịp</b>. Vậy chia đôi khoảng 1 … 10⁷ để tìm chỗ chuyển.", "By speed, the results read <b>late, late, …, on time, on time</b>. So halve the range 1 … 10⁷ to find the switch."], { lines: [3] });
+    if (answer < 0) push(2, ["Thử vận tốc lớn nhất trước", "Test the top speed first"], ["Chạy nhanh mấy cũng phải chờ tới giờ tròn, nên vẫn trễ. Trả về −1.", "However fast, we still wait for the hour, so it is late. Return −1."], { v: M, bad: true, lines: [0, 1, 2] }); else { const Q = T.slice(-Math.min(6, T.length)), sk = T.length - Q.length; if (sk) push(2, [`${sk} lần thử đầu đều kịp`, `The first ${sk} tries are on time`].map((t) => (T.slice(0, sk).every((x) => x.ok) ? t : t.replace("đều kịp", "").replace(" are on time", "").trim())), [`Khoảng còn lại chỉ là ${num(T[sk - 1].lo)} … ${num(T[sk - 1].hi)}.`, `Only ${numE(T[sk - 1].lo)} … ${numE(T[sk - 1].hi)} is left.`], { rg: [T[sk - 1].lo, T[sk - 1].hi], lines: [3, 4] }); Q.forEach((t) => push(2, t.ok ? [`v = ${num(t.c)}: kịp`, `v = ${numE(t.c)}: on time`] : [`v = ${num(t.c)}: trễ`, `v = ${numE(t.c)}: late`], [`Mất ${vi(tot(t.c))} giờ, hạn ${vi(H)}. ${t.ok ? "Thử chậm hơn." : "Phải nhanh hơn."}`, `It takes ${f2(tot(t.c))} hour${es(+f2(tot(t.c)))}, limit ${f2(H)}. ${t.ok ? "Try slower." : "Must go faster."}`], { v: t.c, bad: !t.ok, rg: [t.lo, t.hi], lines: [0, 1, 4] })); }
+    end(answer < 0 ? ["Không thể kịp: <b>−1</b>.", "It can’t be done: <b>−1</b>."] : [`Vận tốc nhỏ nhất là <b>${num(answer)}</b>.`, `The lowest speed is <b>${numE(answer)}</b>.`], ["Khoảng 24 lần thử, mỗi lần xem hết các chặng: <b>O(24 · n)</b>.", "About 24 tries over all legs: <b>O(24 · n)</b>."], ["Đáp án đơn điệu? <b>Chia đôi trên đáp án</b>. Số thập phân thì đổi sang <b>phần trăm giờ</b> để khỏi sai số.", "A monotone answer? <b>Binary search on it</b>. Turn decimals into <b>hundredths</b> to avoid rounding errors."], { v: answer < 0 ? M : answer, bad: answer < 0, lines: [answer < 0 ? 2 : 5] });
+    return { answer, steps, D: sm ? D : [], H, n, sm, hv: vi(H), he: f2(H), out: answer < 0 ? "−1" : num(answer), outE: answer < 0 ? "−1" : numE(answer), answer };
+  },
+
+  draw(st, g, { D, H, n, sm, hv, he, out, outE }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(hành trình quá dài để vẽ)", "(journey too long to draw)"]); else { const C = ["g0", "g1", "g3", "g4", "g2", "g0"]; chips("d", D, (v, i) => C[i], { size: 15, h: 28 }); const cap = Math.max(4, Math.ceil(H) + 2), x0 = 22, x1 = W - 22, Q = (t) => x0 + (Math.min(t, cap) / cap) * (x1 - x0), y0 = y + 46, h = 38; for (let t = 0; t <= cap; t++) { g.line("t" + t, Q(t), y0 - 6, Q(t), y0 + h + 6, { c: "line", w: 1.2, layer: 0 }); g.text("n" + t, Q(t), y0 + h + 17, String(t), { size: 13, c: "soft" }); } g.line("ax", x0, y0 + h + 6, x1, y0 + h + 6, { c: "soft", w: 1.6 }); g.line("lim", Q(H), y0 - 14, Q(H), y0 + h + 6, { c: st.bad ? "red" : "g2", w: 3, layer: 2 }); g.text("lt", Math.max(46, Math.min(W - 46, Q(H))), y0 - 25, [`hạn ${hv}`, `limit ${he}`], { size: 14, bold: true, c: st.bad ? "red" : "g2" }); if (st.v) { let t = 0; D.forEach((d, i) => { const e = t + d / st.v, w = i < n - 1 ? t + Math.ceil(d / st.v) : e; if (t < cap) { const a = Q(t), b = Math.max(Q(e), a + 3); g.box("s" + i, (a + b) / 2, y0 + h / 2, b - a, h - 8, { t: "", r: 3, c: C[i], fill: "tint" }); if (Q(w) - b > 3) g.box("w" + i, (b + Q(w)) / 2, y0 + h / 2, Q(w) - b - 1, h - 16, { t: "", r: 3, c: "soft", fill: "none", dash: true }); if (b - a > 8 + 9 * String(d).length) g.text("l" + i, (a + b) / 2, y0 + h / 2, String(d), { size: 14, bold: true, c: C[i] }); } t = w; }); } y = y0 + h + 32; const F = (v, E) => String(v).replace(/\B(?=(\d{3})+$)/g, E ? "," : "."), L = []; if (st.v) L.push([`v = ${F(st.v)}`, `v = ${F(st.v, 1)}`]); if (st.rg) L.push([`còn ${F(st.rg[0])} … ${F(st.rg[1])}`, `left: ${F(st.rg[0], 1)} … ${F(st.rg[1], 1)}`]); if (L.length && !st.done) chips("v", L, (v, i) => (st.v && i === 0 ? (st.bad ? "red" : "g2") : "g3"), { size: 14, h: 27 }); }
+    if (st.done) ans([out, outE]);
+    g.text("floor", 0, y, "");
+  },
+};
