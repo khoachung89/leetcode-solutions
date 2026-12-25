@@ -1,6 +1,6 @@
 # 50. Pow(x, n)
 
-**Difficulty:** Medium · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/powx-n/)
+**Difficulty:** Medium · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/powx-n/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
