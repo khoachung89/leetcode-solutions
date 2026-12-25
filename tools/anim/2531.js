@@ -1,0 +1,51 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2531, Make Number of Distinct Characters Equal. Positions do not matter, only letters, so there are at most 26 × 26 swaps. The grid shows, for each swap, how many different letters both words would have; green means equal. Viewers play, pause, step or scrub, switch language, change speed and try random two short words.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["abbc", "dda"] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["ac", "b"] },
+    ex1: { name: ["Đổi hai chữ giống nhau", "Swapping equal letters"], input: ["a", "a"] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    return [arr(r(1, 6), () => "abcd"[r(0, 3)]).join(""), arr(r(1, 6), () => "abcde"[r(0, 4)]).join("")];
+  },
+  code: [
+    ["đếm chữ của hai từ,     d1, d2 = số chữ khác nhau", "count letters of both words,     d1, d2 = numbers of different letters"],
+    ["với mỗi chữ a của từ 1,   mỗi chữ b của từ 2:", "for each letter a of word 1,   each letter b of word 2:"],
+    ["    a = b:   đổi không làm gì,   chỉ cần d1 = d2", "    a = b:   the swap changes nothing,   just need d1 = d2"],
+    ["    mới 1 = d1 − (a chỉ có 1 bản) + (từ 1 chưa có b)", "    new 1 = d1 − (a occurs once) + (word 1 lacks b)"],
+    ["    mới 2 = d2 − (b chỉ có 1 bản) + (từ 2 chưa có a)", "    new 2 = d2 − (b occurs once) + (word 2 lacks a)"],
+    ["    bằng nhau:   trả về đúng", "equal:   return true"],
+    ["trả về sai", "return false"],
+  ],
+
+  record([s, t]) {
+    const steps = [],
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const cn = (w) => { const C = new Map(); for (const c of w) C.set(c, (C.get(c) || 0) + 1); return C; }, C1 = cn(s), C2 = cn(t), d1 = C1.size, d2 = C2.size, L1 = [...C1.keys()].sort(), L2 = [...C2.keys()].sort(), M0 = L1.map((a) => L2.map((b) => (a === b ? [d1, d2] : [d1 - (C1.get(a) === 1 ? 1 : 0) + (C1.has(b) ? 0 : 1), d2 - (C2.get(b) === 1 ? 1 : 0) + (C2.has(a) ? 0 : 1)]))), answer = M0.some((q) => q.some((v) => v[0] === v[1])), sm = d1 <= 6 && d2 <= 6 && s.length <= 10 && t.length <= 10; let hit = null; M0.forEach((q, i) => q.forEach((v, j) => { if (!hit && v[0] === v[1]) hit = [i, j]; }));
+    push(0, ["Đổi đúng một chữ cho nhau", "Swap exactly one letter"], ["Lấy một chữ ở từ 1 đổi với một chữ ở từ 2. Sau đó hai từ có thể có <b>số chữ khác nhau bằng nhau</b> không?", "Trade one letter of word 1 for one of word 2. Can both words then have <b>equally many different letters</b>?"], {});
+    push(0, answer ? ["Có thể", "Yes, it is possible"] : ["Không thể", "No, it is not"], answer ? [`Ví dụ đổi <b>${L1[hit[0]]}</b> với <b>${L2[hit[1]]}</b>: cả hai đều có ${M0[hit[0]][hit[1]][0]} chữ khác nhau.`, `For example trade <b>${L1[hit[0]]}</b> for <b>${L2[hit[1]]}</b>: both then have ${M0[hit[0]][hit[1]][0]} different letter${es(M0[hit[0]][hit[1]][0])}.`] : [`Lúc đầu là ${d1} và ${d2}, đổi cách nào cũng không bằng.`, `They start with ${d1} and ${d2}; no swap makes them equal.`], { sw: hit });
+    push(1, ["Đổi thử từng cặp vị trí?", "Try every pair of positions?"], ["Từ dài 100.000 chữ thì có <b>10¹⁰</b> cặp, mỗi cặp lại phải đếm lại.", "With 100,000 letters there are <b>10¹⁰</b> pairs, each needing a recount."], {});
+    push(2, ["Chỉ chữ nào là quan trọng", "Only the letter matters"], ["Đổi chữ a ở chỗ nào cũng như nhau. Nên chỉ có nhiều nhất <b>26 × 26</b> cách đổi.", "Any copy of a letter gives the same result. So there are at most <b>26 × 26</b> swaps."], { cnt: true, lines: [0, 1] });
+    if (sm) for (let i = 0; i < d1; i++) { const h = M0[i].findIndex((v) => v[0] === v[1]), j = h >= 0 ? h : 0, a = L1[i], b = L2[j], v = M0[i][j]; const w1 = a === b ? null : [C1.get(a) === 1, !C1.has(b)], tx = (g1) => (a === b ? (g1 ? `a = b: the words do not change, still ${d1} and ${d2}.` : `Hai chữ giống nhau: không đổi gì, vẫn ${d1} và ${d2}.`) : g1 ? `Word 1 ${w1[0] ? `loses ${a}` : `still has ${a}`} and ${w1[1] ? `gains ${b}` : `already had ${b}`}.` : `Từ 1 ${w1[0] ? `mất hẳn chữ ${a}` : `vẫn còn chữ ${a}`} và ${w1[1] ? `có thêm chữ ${b}` : `đã có sẵn chữ ${b}`}.`); push(2, [`Cho đi ${a}, nhận ${b}: ${v[0]} và ${v[1]}`, `Give ${a}, get ${b}: ${v[0]} and ${v[1]}`], [`${tx(0)}${h >= 0 ? " <b>Bằng nhau!</b>" : " Cả hàng này không có cách nào."}`, `${tx(1)}${h >= 0 ? " <b>Equal!</b>" : " Nothing in this row works."}`], { r0: i, cur: [i, j], ok: h >= 0, lines: a === b ? [1, 2, ...(h >= 0 ? [5] : [])] : [1, 3, 4, ...(h >= 0 ? [5] : [])] }); if (h >= 0) break; } else push(2, ["Tính cho từng cặp chữ", "Compute each pair of letters"], ["Chỉ cộng trừ vài đơn vị, không phải đếm lại.", "Just add or subtract a few; no recounting."], { lines: [1, 2, 3, 4] });
+    end(answer ? ["Đáp án: <b>có thể</b>.", "The answer: <b>yes</b>."] : ["Đáp án: <b>không thể</b>.", "The answer: <b>no</b>."], ["Đếm chữ rồi xét 26² cặp: <b>O(n + m)</b>.", "Count letters, then 26² pairs: <b>O(n + m)</b>."], ["Chuỗi dài nhưng bảng chữ nhỏ? <b>Duyệt theo chữ</b>, không theo vị trí.", "Long strings, small alphabet? <b>Loop over letters</b>, not positions."], { r0: sm ? (hit ? hit[0] : d1 - 1) : null, cur: hit, ok: answer, lines: answer ? [5] : [6] });
+    return { answer, steps, s, t, L1, L2, c1: L1.map((c) => C1.get(c)), c2: L2.map((c) => C2.get(c)), M0: sm ? M0 : [], sm, answer };
+  },
+
+  draw(st, g, { s, t, L1, L2, c1, c2, M0, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const table = (k, rows, f = () => "", o = {}) => { const m = Math.max(1, ...rows.map((r) => r.length)), sw = o.side ? o.sw || 34 : 0, h = o.h || 34, c = Math.min(o.max || 46, ((o.w || W - 8) - sw) / m), x0 = (o.x || W / 2) - (m * c + sw) / 2 + sw, X = (j) => x0 + (j + .5) * c, y0 = y + (o.top ? 19 : 2) + h / 2, Y = (i) => y0 + i * h, size = sizeOf(rows.flat().map((v) => v ?? ""), c - 6, o.size || 17); (o.top || []).forEach((v, j) => g.text(k + "t" + j, X(j), y + 8, v, { size: Math.min(13, Math.max(11, c * .5)) })); (o.side || []).slice(0, rows.length).forEach((v, i) => g.text(k + "s" + i, x0 - 6, Y(i), v, { size: 13, a: "end" })); rows.forEach((r, i) => r.forEach((v, j) => { if (v !== null) g.box(k + i + "_" + j, X(j), Y(i), c - 3, h - 3, { t: v, size, bold: true, r: 5, ...look(f(v, i, j)) }); })); y = y0 + (rows.length - .5) * h + 6; return { X, Y, c, h }; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(hai từ quá dài để vẽ)", "(words too long to draw)"]); else { const a0 = st.cur ? L1[st.cur[0]] : st.sw ? L1[st.sw[0]] : null, b0 = st.cur ? L2[st.cur[1]] : st.sw ? L2[st.sw[1]] : null; if (st.r0 == null) { [[s, L1, a0, "g0", "1"], [t, L2, b0, "g3", "2"]].forEach(([w, L, x, c, k]) => { let one = false; note("n" + k, [`từ ${k}: ${L.length} chữ khác nhau`, `word ${k}: ${L.length} different`], { size: 12.5 }); chips("w" + k, [...w], (ch) => { if (x && ch === x && !one) { one = true; return "g1!"; } return c; }, { size: 15, h: 28, min: 30 }); }); if (st.cnt) note("cn", [[...L1.map((c, i) => `${c}: ${c1[i]}`)].join(", ") + "  |  " + L2.map((c, i) => `${c}: ${c2[i]}`).join(", "), [...L1.map((c, i) => `${c}: ${c1[i]}`)].join(", ") + "  |  " + L2.map((c, i) => `${c}: ${c2[i]}`).join(", ")], { size: 13.5, bold: true }); } else { note("h", ["cột: chữ nhận từ từ 2, hàng: chữ cho đi", "columns: letter from word 2, rows: given away"], { size: 12.5 }); table("t", M0.map((q, i) => q.map((v) => (i <= st.r0 ? `${v[0]}, ${v[1]}` : ""))), (v, i, j) => { if (v === "") return "~"; const eq = M0[i][j][0] === M0[i][j][1], cu = st.cur && st.cur[0] === i && st.cur[1] === j; return (eq ? "g2" : cu ? "g1" : "") + (cu ? "!" : ""); }, { top: L2.map((c, j) => `${c} (${c2[j]})`), side: L1.map((c, i) => `${c} (${c1[i]})`), sw: 40, max: 54, h: 31, size: 14 }); note("k", ["trong ô: số chữ khác nhau của từ 1, từ 2", "in a cell: different letters of word 1, word 2"], { size: 12.5 }); } }
+    if (st.done) ans(answer ? ["có thể", "yes"] : ["không thể", "no"]);
+    g.text("floor", 0, y, "");
+  },
+};
