@@ -10,15 +10,15 @@
 | 6 | [Zigzag Conversion](0006-zigzag-conversion/solution.md) · [▶ animation](0006-zigzag-conversion/animation.html) | Medium | String | Simulate the row index bouncing between top and bottom |
 | 7 | [Reverse Integer](0007-reverse-integer/solution.md) · [▶ animation](0007-reverse-integer/animation.html) | Medium | Math | Pop and push digits with an overflow check before each push |
 | 8 | [String to Integer (atoi)](0008-string-to-integer-atoi/solution.md) · [▶ animation](0008-string-to-integer-atoi/animation.html) | Medium | String | Single left-to-right scan with an overflow clamp |
-| 11 | [Container With Most Water](0011-container-with-most-water/solution.md) | Medium | Array, Two Pointers, Greedy | Two pointers from both ends, always moving the shorter wall |
-| 12 | [Integer to Roman](0012-integer-to-roman/solution.md) | Medium | Hash Table, Math, String | Greedy over a value table that includes the subtractive pairs |
+| 11 | [Container With Most Water](0011-container-with-most-water/solution.md) · [▶ animation](0011-container-with-most-water/animation.html) | Medium | Array, Two Pointers, Greedy | Two pointers from both ends, always moving the shorter wall |
+| 12 | [Integer to Roman](0012-integer-to-roman/solution.md) · [▶ animation](0012-integer-to-roman/animation.html) | Medium | Hash Table, Math, String | Greedy over a value table that includes the subtractive pairs |
 | 15 | [3Sum](0015-3sum/solution.md) · [▶ animation](0015-3sum/animation.html) | Medium | Array, Two Pointers, Sorting | Sort, then two pointers around each anchor, skipping duplicates |
 | 16 | [3Sum Closest](0016-3sum-closest/solution.md) · [▶ animation](0016-3sum-closest/animation.html) | Medium | Array, Two Pointers, Sorting | Sort, then two pointers per anchor while tracking the nearest sum |
 | 17 | [Letter Combinations of a Phone Number](0017-letter-combinations-of-a-phone-number/solution.md) · [▶ animation](0017-letter-combinations-of-a-phone-number/animation.html) | Medium | Hash Table, String, Backtracking | Backtracking: pick one letter per digit, recurse, undo |
 | 18 | [4Sum](0018-4sum/solution.md) · [▶ animation](0018-4sum/animation.html) | Medium | Array, Two Pointers, Sorting | Sort, fix two values, two pointers for the rest, skipping duplicates |
 | 19 | [Remove Nth Node From End of List](0019-remove-nth-node-from-end-of-list/solution.md) · [▶ animation](0019-remove-nth-node-from-end-of-list/animation.html) | Medium | Linked List, Two Pointers | Fast and slow pointers n apart, with a dummy head |
 | 22 | [Generate Parentheses](0022-generate-parentheses/solution.md) · [▶ animation](0022-generate-parentheses/animation.html) | Medium | String, Dynamic Programming, Backtracking, Bracket Sequences | Backtracking with open/close counters that only build valid prefixes |
-| 24 | [Swap Nodes in Pairs](0024-swap-nodes-in-pairs/solution.md) | Medium | Linked List, Recursion | Iterative pointer rewiring of each pair behind a dummy head |
+| 24 | [Swap Nodes in Pairs](0024-swap-nodes-in-pairs/solution.md) · [▶ animation](0024-swap-nodes-in-pairs/animation.html) | Medium | Linked List, Recursion | Iterative pointer rewiring of each pair behind a dummy head |
 | 29 | [Divide Two Integers](0029-divide-two-integers/solution.md) | Medium | Math, Bit Manipulation | Repeated doubling of the divisor, computed in negative numbers to avoid overflow |
 | 31 | [Next Permutation](0031-next-permutation/solution.md) · [▶ animation](0031-next-permutation/animation.html) | Medium | Array, Two Pointers | Find the rightmost ascent, swap with its successor, reverse the suffix |
 | 33 | [Search in Rotated Sorted Array](0033-search-in-rotated-sorted-array/solution.md) · [▶ animation](0033-search-in-rotated-sorted-array/animation.html) | Medium | Array, Binary Search | Binary search that keeps the half which is still sorted |
@@ -26,13 +26,13 @@
 | 36 | [Valid Sudoku](0036-valid-sudoku/solution.md) · [▶ animation](0036-valid-sudoku/animation.html) | Medium | Array, Hash Table, Matrix | One pass with seen-sets (bitmasks) per row, column and box |
 | 38 | [Count and Say](0038-count-and-say/solution.md) · [▶ animation](0038-count-and-say/animation.html) | Medium | String | Iterative run-length encoding of the previous term |
 | 39 | [Combination Sum](0039-combination-sum/solution.md) · [▶ animation](0039-combination-sum/animation.html) | Medium | Array, Backtracking | Backtracking over sorted candidates, reusing the current index |
-| 40 | [Combination Sum II](0040-combination-sum-ii/solution.md) | Medium | Array, Backtracking | Backtracking over sorted input, skipping equal values at the same depth |
-| 43 | [Multiply Strings](0043-multiply-strings/solution.md) | Medium | Math, String, Simulation | Grade-school multiplication into an array of m + n digit positions |
+| 40 | [Combination Sum II](0040-combination-sum-ii/solution.md) · [▶ animation](0040-combination-sum-ii/animation.html) | Medium | Array, Backtracking | Backtracking over sorted input, skipping equal values at the same depth |
+| 43 | [Multiply Strings](0043-multiply-strings/solution.md) · [▶ animation](0043-multiply-strings/animation.html) | Medium | Math, String, Simulation | Grade-school multiplication into an array of m + n digit positions |
 | 45 | [Jump Game II](0045-jump-game-ii/solution.md) · [▶ animation](0045-jump-game-ii/animation.html) | Medium | Array, Dynamic Programming, Greedy | Greedy level-by-level BFS over reachable index windows |
 | 46 | [Permutations](0046-permutations/solution.md) · [▶ animation](0046-permutations/animation.html) | Medium | Array, Backtracking | Backtracking with a used[] flag per position |
 | 47 | [Permutations II](0047-permutations-ii/solution.md) · [▶ animation](0047-permutations-ii/animation.html) | Medium | Array, Backtracking, Sorting | Sort, then backtrack using equal values only in index order |
 | 48 | [Rotate Image](0048-rotate-image/solution.md) · [▶ animation](0048-rotate-image/animation.html) | Medium | Array, Math, Matrix | Transpose, then reverse each row (in place) |
-| 49 | [Group Anagrams](0049-group-anagrams/solution.md) | Medium | Array, Hash Table, String, Sorting | Hash map keyed by each word's sorted letters |
+| 49 | [Group Anagrams](0049-group-anagrams/solution.md) · [▶ animation](0049-group-anagrams/animation.html) | Medium | Array, Hash Table, String, Sorting | Hash map keyed by each word's sorted letters |
 | 50 | [Pow(x, n)](0050-powx-n/solution.md) | Medium | Math, Recursion | Binary exponentiation (repeated squaring), negative n via 1/x |
 | 53 | [Maximum Subarray](0053-maximum-subarray/solution.md) | Medium | Array, Divide and Conquer, Dynamic Programming | Kadane's algorithm: best sum of a run ending at each index |
 | 54 | [Spiral Matrix](0054-spiral-matrix/solution.md) | Medium | Array, Matrix, Simulation | Walk the outer ring with four shrinking boundaries |
@@ -47,7 +47,7 @@
 | 67 | [Add Binary](0067-add-binary/solution.md) · [▶ animation](0067-add-binary/animation.html) | Medium | Math, String, Bit Manipulation, Simulation | Column addition from the right with a carry bit |
 | 71 | [Simplify Path](0071-simplify-path/solution.md) · [▶ animation](0071-simplify-path/animation.html) | Medium | String, Stack | Split on slashes and keep a stack of directory names |
 | 72 | [Edit Distance](0072-edit-distance/solution.md) · [▶ animation](0072-edit-distance/animation.html) | Medium | String, Dynamic Programming | Levenshtein DP over prefixes, one rolling row |
-| 73 | [Set Matrix Zeroes](0073-set-matrix-zeroes/solution.md) | Medium | Array, Hash Table, Matrix | First row and column as zero markers (O(1) extra space) |
+| 73 | [Set Matrix Zeroes](0073-set-matrix-zeroes/solution.md) · [▶ animation](0073-set-matrix-zeroes/animation.html) | Medium | Array, Hash Table, Matrix | First row and column as zero markers (O(1) extra space) |
 | 74 | [Search a 2D Matrix](0074-search-a-2d-matrix/solution.md) | Medium | Array, Binary Search, Matrix | Binary search over the matrix read as one flat sorted array |
 | 75 | [Sort Colors](0075-sort-colors/solution.md) | Medium | Array, Two Pointers, Sorting, Quicksort, Bubble Sort | Dutch national flag: three-way partition in one pass |
 | 77 | [Combinations](0077-combinations/solution.md) | Medium | Backtracking | Backtracking over increasing numbers, pruned when too few remain |
@@ -1344,19 +1344,19 @@
 | 3443 | [Maximum Manhattan Distance After K Changes](3443-maximum-manhattan-distance-after-k-changes/solution.md) | Medium | Hash Table, Math, String, Counting | Prefix counts with a greedy bound |
 | 3446 | [Sort Matrix by Diagonals](3446-sort-matrix-by-diagonals/solution.md) | Medium | Array, Sorting, Matrix | Sort each diagonal |
 | 3447 | [Assign Elements to Groups with Constraints](3447-assign-elements-to-groups-with-constraints/solution.md) | Medium | Array, Hash Table | Sieve over multiples |
-| 3453 | [Separate Squares I](3453-separate-squares-i/solution.md) | Medium | Array, Binary Search | Sweep line over y with exact area |
-| 3457 | [Eat Pizzas!](3457-eat-pizzas/solution.md) | Medium | Array, Greedy, Sorting | Sort, then greedily take the heaviest for odd days |
-| 3458 | [Select K Disjoint Special Substrings](3458-select-k-disjoint-special-substrings/solution.md) | Medium | Hash Table, String, Dynamic Programming, Greedy, Sorting | Closed intervals per character, then greedy interval scheduling |
-| 3462 | [Maximum Sum With at Most K Elements](3462-maximum-sum-with-at-most-k-elements/solution.md) | Medium | Array, Greedy, Sorting, Heap (Priority Queue), Matrix | Take each row's best, then the global top k |
-| 3468 | [Find the Number of Copy Arrays](3468-find-the-number-of-copy-arrays/solution.md) | Medium | Array, Math | Intersect the ranges allowed for the first element |
-| 3469 | [Find Minimum Cost to Remove Array Elements](3469-find-minimum-cost-to-remove-array-elements/solution.md) | Medium | Array, Dynamic Programming | DP over (carried element, position) |
-| 3472 | [Longest Palindromic Subsequence After at Most K Operations](3472-longest-palindromic-subsequence-after-at-most-k-operations/solution.md) | Medium | String, Dynamic Programming | Interval DP with an operation budget |
-| 3473 | [Sum of K Subarrays With Length at Least M](3473-sum-of-k-subarrays-with-length-at-least-m/solution.md) | Medium | Array, Dynamic Programming, Prefix Sum | Layered DP with running prefix-sum maximum |
-| 3478 | [Choose K Elements With Maximum Sum](3478-choose-k-elements-with-maximum-sum/solution.md) | Medium | Array, Sorting, Heap (Priority Queue) | Sort by key and keep top k in a min-heap |
-| 3479 | [Fruits Into Baskets III](3479-fruits-into-baskets-iii/solution.md) | Medium | Array, Binary Search, Segment Tree, Ordered Set | Max segment tree descent for leftmost fit |
-| 3484 | [Design Spreadsheet](3484-design-spreadsheet/solution.md) | Medium | Array, Hash Table, String, Design, Matrix | Hash map of set cells and formula parsing |
-| 3488 | [Closest Equal Element Queries](3488-closest-equal-element-queries/solution.md) | Medium | Array, Hash Table, Binary Search | Group indices by value, circular neighbours |
-| 3489 | [Zero Array Transformation IV](3489-zero-array-transformation-iv/solution.md) | Medium | Array, Dynamic Programming | Per-index subset-sum DP over the queries |
+| 3453 | [Separate Squares I](3453-separate-squares-i/solution.md) · [▶ animation](3453-separate-squares-i/animation.html) | Medium | Array, Binary Search | Sweep line over y with exact area |
+| 3457 | [Eat Pizzas!](3457-eat-pizzas/solution.md) · [▶ animation](3457-eat-pizzas/animation.html) | Medium | Array, Greedy, Sorting | Sort, then greedily take the heaviest for odd days |
+| 3458 | [Select K Disjoint Special Substrings](3458-select-k-disjoint-special-substrings/solution.md) · [▶ animation](3458-select-k-disjoint-special-substrings/animation.html) | Medium | Hash Table, String, Dynamic Programming, Greedy, Sorting | Closed intervals per character, then greedy interval scheduling |
+| 3462 | [Maximum Sum With at Most K Elements](3462-maximum-sum-with-at-most-k-elements/solution.md) · [▶ animation](3462-maximum-sum-with-at-most-k-elements/animation.html) | Medium | Array, Greedy, Sorting, Heap (Priority Queue), Matrix | Take each row's best, then the global top k |
+| 3468 | [Find the Number of Copy Arrays](3468-find-the-number-of-copy-arrays/solution.md) · [▶ animation](3468-find-the-number-of-copy-arrays/animation.html) | Medium | Array, Math | Intersect the ranges allowed for the first element |
+| 3469 | [Find Minimum Cost to Remove Array Elements](3469-find-minimum-cost-to-remove-array-elements/solution.md) · [▶ animation](3469-find-minimum-cost-to-remove-array-elements/animation.html) | Medium | Array, Dynamic Programming | DP over (carried element, position) |
+| 3472 | [Longest Palindromic Subsequence After at Most K Operations](3472-longest-palindromic-subsequence-after-at-most-k-operations/solution.md) · [▶ animation](3472-longest-palindromic-subsequence-after-at-most-k-operations/animation.html) | Medium | String, Dynamic Programming | Interval DP with an operation budget |
+| 3473 | [Sum of K Subarrays With Length at Least M](3473-sum-of-k-subarrays-with-length-at-least-m/solution.md) · [▶ animation](3473-sum-of-k-subarrays-with-length-at-least-m/animation.html) | Medium | Array, Dynamic Programming, Prefix Sum | Layered DP with running prefix-sum maximum |
+| 3478 | [Choose K Elements With Maximum Sum](3478-choose-k-elements-with-maximum-sum/solution.md) · [▶ animation](3478-choose-k-elements-with-maximum-sum/animation.html) | Medium | Array, Sorting, Heap (Priority Queue) | Sort by key and keep top k in a min-heap |
+| 3479 | [Fruits Into Baskets III](3479-fruits-into-baskets-iii/solution.md) · [▶ animation](3479-fruits-into-baskets-iii/animation.html) | Medium | Array, Binary Search, Segment Tree, Ordered Set | Max segment tree descent for leftmost fit |
+| 3484 | [Design Spreadsheet](3484-design-spreadsheet/solution.md) · [▶ animation](3484-design-spreadsheet/animation.html) | Medium | Array, Hash Table, String, Design, Matrix | Hash map of set cells and formula parsing |
+| 3488 | [Closest Equal Element Queries](3488-closest-equal-element-queries/solution.md) · [▶ animation](3488-closest-equal-element-queries/animation.html) | Medium | Array, Hash Table, Binary Search | Group indices by value, circular neighbours |
+| 3489 | [Zero Array Transformation IV](3489-zero-array-transformation-iv/solution.md) · [▶ animation](3489-zero-array-transformation-iv/animation.html) | Medium | Array, Dynamic Programming | Per-index subset-sum DP over the queries |
 | 3493 | [Properties Graph](3493-properties-graph/solution.md) · [▶ animation](3493-properties-graph/animation.html) | Medium | Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory | Distinct-value sets + union-find |
 | 3494 | [Find the Minimum Amount of Time to Brew Potions](3494-find-the-minimum-amount-of-time-to-brew-potions/solution.md) · [▶ animation](3494-find-the-minimum-amount-of-time-to-brew-potions/animation.html) | Medium | Array, Simulation, Prefix Sum | Greedy earliest start with prefix sums |
 | 3499 | [Maximize Active Section with Trade I](3499-maximize-active-section-with-trade-i/solution.md) · [▶ animation](3499-maximize-active-section-with-trade-i/animation.html) | Medium | String, Enumeration | Run-length encoding, best adjacent pair of zero runs |

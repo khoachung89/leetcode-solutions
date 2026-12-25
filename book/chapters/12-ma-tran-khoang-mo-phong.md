@@ -54,7 +54,7 @@ flowchart TD
 | 391 | [Perfect Rectangle](#p0391) · [▶ Hoạt hình](../../hard/0391-perfect-rectangle/animation.html) | Khó | Area sum plus odd-corner set |
 | 412 | [Fizz Buzz](#p0412) · [▶ Hoạt hình](../../easy/0412-fizz-buzz/animation.html) | Dễ | Simulation by concatenating labels |
 | 419 | [Battleships in a Board](#p0419) | Trung bình | Count ship heads in one pass |
-| 495 | [Teemo Attacking](#p0495) | Dễ | Add the non-overlapping part of each interval |
+| 495 | [Teemo Attacking](#p0495) · [▶ Hoạt hình](../../easy/0495-teemo-attacking/animation.html) | Dễ | Add the non-overlapping part of each interval |
 | 498 | [Diagonal Traverse](#p0498) | Trung bình | Walk diagonals by r + c, alternating direction |
 | 529 | [Minesweeper](#p0529) | Trung bình | BFS flood fill that stops at numbered squares |
 | 566 | [Reshape the Matrix](#p0566) | Dễ | Row-major index mapping |
@@ -1389,7 +1389,7 @@ flowchart LR
 
 ## <a id="p0495"></a>495. Teemo Attacking
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/teemo-attacking/) · [Lời giải 4 ngôn ngữ](../../easy/0495-teemo-attacking/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/teemo-attacking/) · [Lời giải 4 ngôn ngữ](../../easy/0495-teemo-attacking/) · **[▶ Xem hoạt hình](../../easy/0495-teemo-attacking/animation.html)**
 
 ### Bài toán hỏi gì
 

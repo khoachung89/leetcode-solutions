@@ -1,6 +1,6 @@
 # 3478. Choose K Elements With Maximum Sum
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/choose-k-elements-with-maximum-sum/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/choose-k-elements-with-maximum-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -125,9 +125,9 @@ flowchart TD
 | 3398 | [Smallest Substring With Identical Characters I](#p3398) · [▶ Hoạt hình](../../hard/3398-smallest-substring-with-identical-characters-i/animation.html) | Khó | Binary search on the answer, run splitting |
 | 3399 | [Smallest Substring With Identical Characters II](#p3399) · [▶ Hoạt hình](../../hard/3399-smallest-substring-with-identical-characters-ii/animation.html) | Khó | Binary search on the answer, run splitting |
 | 3449 | [Maximize the Minimum Game Score](#p3449) · [▶ Hoạt hình](../../hard/3449-maximize-the-minimum-game-score/animation.html) | Khó | Binary search on the answer with greedy check |
-| 3453 | [Separate Squares I](#p3453) | Trung bình | Sweep line over y with exact area |
+| 3453 | [Separate Squares I](#p3453) · [▶ Hoạt hình](../../medium/3453-separate-squares-i/animation.html) | Trung bình | Sweep line over y with exact area |
 | 3464 | [Maximize the Distance Between Points on a Square](#p3464) · [▶ Hoạt hình](../../hard/3464-maximize-the-distance-between-points-on-a-square/animation.html) | Khó | Binary search on the answer with a greedy walk around the perimeter |
-| 3488 | [Closest Equal Element Queries](#p3488) | Trung bình | Group indices by value, circular neighbours |
+| 3488 | [Closest Equal Element Queries](#p3488) · [▶ Hoạt hình](../../medium/3488-closest-equal-element-queries/animation.html) | Trung bình | Group indices by value, circular neighbours |
 | 3508 | [Implement Router](#p3508) · [▶ Hoạt hình](../../medium/3508-implement-router/animation.html) | Trung bình | Queue + per-destination timestamp lists with binary search |
 | 3532 | [Path Existence Queries in a Graph I](#p3532) · [▶ Hoạt hình](../../medium/3532-path-existence-queries-in-a-graph-i/animation.html) | Trung bình | Component labels from gaps in a sorted array |
 | 3534 | [Path Existence Queries in a Graph II](#p3534) · [▶ Hoạt hình](../../hard/3534-path-existence-queries-in-a-graph-ii/animation.html) | Khó | Sort, two-pointer reach, binary lifting over greedy jumps |
@@ -9627,7 +9627,7 @@ flowchart LR
 
 ## <a id="p3453"></a>3453. Separate Squares I
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/separate-squares-i/) · [Lời giải 4 ngôn ngữ](../../medium/3453-separate-squares-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/separate-squares-i/) · [Lời giải 4 ngôn ngữ](../../medium/3453-separate-squares-i/) · **[▶ Xem hoạt hình](../../medium/3453-separate-squares-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9850,7 +9850,7 @@ Ví dụ `side = 2`, bốn góc: tọa độ chu vi là 0, 2, 4, 6. Với `d = 2
 
 ## <a id="p3488"></a>3488. Closest Equal Element Queries
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-equal-element-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3488-closest-equal-element-queries/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-equal-element-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3488-closest-equal-element-queries/) · **[▶ Xem hoạt hình](../../medium/3488-closest-equal-element-queries/animation.html)**
 
 ### Bài toán hỏi gì
 

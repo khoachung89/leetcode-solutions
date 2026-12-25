@@ -92,12 +92,12 @@
 | 461 | [Hamming Distance](0461-hamming-distance/solution.md) · [▶ animation](0461-hamming-distance/animation.html) | Easy | Bit Manipulation | XOR and bit count |
 | 463 | [Island Perimeter](0463-island-perimeter/solution.md) · [▶ animation](0463-island-perimeter/animation.html) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Count land cells and shared edges |
 | 476 | [Number Complement](0476-number-complement/solution.md) · [▶ animation](0476-number-complement/animation.html) | Easy | Bit Manipulation | XOR with an all-ones mask of the same width |
-| 482 | [License Key Formatting](0482-license-key-formatting/solution.md) | Easy | String | Strip dashes, then group from the right |
+| 482 | [License Key Formatting](0482-license-key-formatting/solution.md) · [▶ animation](0482-license-key-formatting/animation.html) | Easy | String | Strip dashes, then group from the right |
 | 485 | [Max Consecutive Ones](0485-max-consecutive-ones/solution.md) · [▶ animation](0485-max-consecutive-ones/animation.html) | Easy | Array | Single pass counting the current run |
 | 492 | [Construct the Rectangle](0492-construct-the-rectangle/solution.md) · [▶ animation](0492-construct-the-rectangle/animation.html) | Easy | Math | Scan widths down from the square root |
-| 495 | [Teemo Attacking](0495-teemo-attacking/solution.md) | Easy | Array, Simulation | Add the non-overlapping part of each interval |
-| 496 | [Next Greater Element I](0496-next-greater-element-i/solution.md) | Easy | Array, Hash Table, Stack, Monotonic Stack | Monotonic stack plus hash map |
-| 500 | [Keyboard Row](0500-keyboard-row/solution.md) | Easy | Array, Hash Table, String | Map each letter to its keyboard row |
+| 495 | [Teemo Attacking](0495-teemo-attacking/solution.md) · [▶ animation](0495-teemo-attacking/animation.html) | Easy | Array, Simulation | Add the non-overlapping part of each interval |
+| 496 | [Next Greater Element I](0496-next-greater-element-i/solution.md) · [▶ animation](0496-next-greater-element-i/animation.html) | Easy | Array, Hash Table, Stack, Monotonic Stack | Monotonic stack plus hash map |
+| 500 | [Keyboard Row](0500-keyboard-row/solution.md) · [▶ animation](0500-keyboard-row/animation.html) | Easy | Array, Hash Table, String | Map each letter to its keyboard row |
 | 501 | [Find Mode in Binary Search Tree](0501-find-mode-in-binary-search-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal counting runs of equal values |
 | 504 | [Base 7](0504-base-7/solution.md) | Easy | Math, String | Repeated division by 7 |
 | 506 | [Relative Ranks](0506-relative-ranks/solution.md) | Easy | Array, Sorting, Heap (Priority Queue) | Sort indices by score, write each place back |

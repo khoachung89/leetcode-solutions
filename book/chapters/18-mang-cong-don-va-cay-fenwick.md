@@ -140,7 +140,7 @@ flowchart TD
 | 3432 | [Count Partitions with Even Sum Difference](#p3432) | Dễ | Parity of the total sum |
 | 3454 | [Separate Squares II](#p3454) · [▶ Hoạt hình](../../hard/3454-separate-squares-ii/animation.html) | Khó | Sweep line with a segment tree over x, then interpolate inside one strip |
 | 3477 | [Fruits Into Baskets II](#p3477) | Dễ | Simulation with a used-basket scan |
-| 3479 | [Fruits Into Baskets III](#p3479) | Trung bình | Max segment tree descent for leftmost fit |
+| 3479 | [Fruits Into Baskets III](#p3479) · [▶ Hoạt hình](../../medium/3479-fruits-into-baskets-iii/animation.html) | Trung bình | Max segment tree descent for leftmost fit |
 | 3480 | [Maximize Subarrays After Removing One Conflicting Pair](#p3480) · [▶ Hoạt hình](../../hard/3480-maximize-subarrays-after-removing-one-conflicting-pair/animation.html) | Khó | Sweep right ends tracking two largest left bounds |
 | 3501 | [Maximize Active Section with Trade II](#p3501) · [▶ Hoạt hình](../../hard/3501-maximize-active-section-with-trade-ii/animation.html) | Khó | Zero runs + binary search + sparse table on adjacent pair sums |
 | 3515 | [Shortest Path in a Weighted Tree](#p3515) · [▶ Hoạt hình](../../hard/3515-shortest-path-in-a-weighted-tree/animation.html) | Khó | Euler tour + Fenwick tree (range add, point query) |
@@ -11369,7 +11369,7 @@ flowchart LR
 
 ## <a id="p3479"></a>3479. Fruits Into Baskets III
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/fruits-into-baskets-iii/) · [Lời giải 4 ngôn ngữ](../../medium/3479-fruits-into-baskets-iii/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/fruits-into-baskets-iii/) · [Lời giải 4 ngôn ngữ](../../medium/3479-fruits-into-baskets-iii/) · **[▶ Xem hoạt hình](../../medium/3479-fruits-into-baskets-iii/animation.html)**
 
 ### Bài toán hỏi gì
 

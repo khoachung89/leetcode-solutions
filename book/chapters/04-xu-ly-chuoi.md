@@ -44,7 +44,7 @@ flowchart TD
 | 8 | [String to Integer (atoi)](#p0008) · [▶ Hoạt hình](../../medium/0008-string-to-integer-atoi/animation.html) | Trung bình | Single left-to-right scan with an overflow clamp |
 | 28 | [Find the Index of the First Occurrence in a String](#p0028) · [▶ Hoạt hình](../../easy/0028-find-the-index-of-the-first-occurrence-in-a-string/animation.html) | Dễ | Knuth–Morris–Pratt with a prefix-function (LPS) table |
 | 38 | [Count and Say](#p0038) · [▶ Hoạt hình](../../medium/0038-count-and-say/animation.html) | Trung bình | Iterative run-length encoding of the previous term |
-| 43 | [Multiply Strings](#p0043) | Trung bình | Grade-school multiplication into an array of m + n digit positions |
+| 43 | [Multiply Strings](#p0043) · [▶ Hoạt hình](../../medium/0043-multiply-strings/animation.html) | Trung bình | Grade-school multiplication into an array of m + n digit positions |
 | 58 | [Length of Last Word](#p0058) · [▶ Hoạt hình](../../easy/0058-length-of-last-word/animation.html) | Dễ | Scan from the end: skip trailing spaces, then count letters |
 | 65 | [Valid Number](#p0065) · [▶ Hoạt hình](../../hard/0065-valid-number/animation.html) | Khó | Single scan with flags for digit, dot and exponent |
 | 67 | [Add Binary](#p0067) · [▶ Hoạt hình](../../medium/0067-add-binary/animation.html) | Trung bình | Column addition from the right with a carry bit |
@@ -60,7 +60,7 @@ flowchart TD
 | 434 | [Number of Segments in a String](#p0434) · [▶ Hoạt hình](../../easy/0434-number-of-segments-in-a-string/animation.html) | Dễ | Count positions where a segment starts |
 | 459 | [Repeated Substring Pattern](#p0459) · [▶ Hoạt hình](../../easy/0459-repeated-substring-pattern/animation.html) | Dễ | KMP prefix function |
 | 468 | [Validate IP Address](#p0468) | Trung bình | Split on the separator and check each part |
-| 482 | [License Key Formatting](#p0482) | Dễ | Strip dashes, then group from the right |
+| 482 | [License Key Formatting](#p0482) · [▶ Hoạt hình](../../easy/0482-license-key-formatting/animation.html) | Dễ | Strip dashes, then group from the right |
 | 520 | [Detect Capital](#p0520) | Dễ | Count capitals and check the three allowed patterns |
 | 521 | [Longest Uncommon Subsequence I](#p0521) | Dễ | Case analysis: equal strings or the longer string |
 | 537 | [Complex Number Multiplication](#p0537) | Trung bình | Parse both parts, apply (ac - bd) + (ad + bc)i |
@@ -844,7 +844,7 @@ flowchart TD
 
 ## <a id="p0043"></a>43. Multiply Strings
 
-**Độ khó:** Trung bình · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/multiply-strings/) · [Lời giải 4 ngôn ngữ](../../medium/0043-multiply-strings/)
+**Độ khó:** Trung bình · **Tag:** Math, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/multiply-strings/) · [Lời giải 4 ngôn ngữ](../../medium/0043-multiply-strings/) · **[▶ Xem hoạt hình](../../medium/0043-multiply-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2594,7 +2594,7 @@ Ví dụ: `"192.168.01.1"` trượt vì phần `"01"` có số 0 đứng đầu;
 
 ## <a id="p0482"></a>482. License Key Formatting
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/license-key-formatting/) · [Lời giải 4 ngôn ngữ](../../easy/0482-license-key-formatting/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/license-key-formatting/) · [Lời giải 4 ngôn ngữ](../../easy/0482-license-key-formatting/) · **[▶ Xem hoạt hình](../../easy/0482-license-key-formatting/animation.html)**
 
 ### Bài toán hỏi gì
 

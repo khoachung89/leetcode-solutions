@@ -422,7 +422,7 @@ flowchart TD
 | 3444 | [Minimum Increments for Target Multiples in an Array](#p3444) · [▶ Hoạt hình](../../hard/3444-minimum-increments-for-target-multiples-in-an-array/animation.html) | Khó | Bitmask DP over target subsets with LCM |
 | 3461 | [Check If Digits Are Equal in String After Operations I](#p3461) | Dễ | Simulation |
 | 3463 | [Check If Digits Are Equal in String After Operations II](#p3463) · [▶ Hoạt hình](../../hard/3463-check-if-digits-are-equal-in-string-after-operations-ii/animation.html) | Khó | Binomial coefficients mod 10 with Lucas and CRT |
-| 3468 | [Find the Number of Copy Arrays](#p3468) | Trung bình | Intersect the ranges allowed for the first element |
+| 3468 | [Find the Number of Copy Arrays](#p3468) · [▶ Hoạt hình](../../medium/3468-find-the-number-of-copy-arrays/animation.html) | Trung bình | Intersect the ranges allowed for the first element |
 | 3470 | [Permutations IV](#p3470) · [▶ Hoạt hình](../../hard/3470-permutations-iv/animation.html) | Khó | Count completions with factorials and build greedily |
 | 3492 | [Maximum Containers on a Ship](#p3492) | Dễ | Minimum of two limits |
 | 3495 | [Minimum Operations to Make Array Elements Zero](#p3495) · [▶ Hoạt hình](../../hard/3495-minimum-operations-to-make-array-elements-zero/animation.html) | Khó | Count steps per power-of-4 band, pair them up |
@@ -40936,7 +40936,7 @@ Ví dụ `C(4, 2) = 6`: mod 2 thì `4 & 2 = 0 ≠ 2` nên r2 = 0; mod 5 thì ch�
 
 ## <a id="p3468"></a>3468. Find the Number of Copy Arrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-number-of-copy-arrays/) · [Lời giải 4 ngôn ngữ](../../medium/3468-find-the-number-of-copy-arrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-number-of-copy-arrays/) · [Lời giải 4 ngôn ngữ](../../medium/3468-find-the-number-of-copy-arrays/) · **[▶ Xem hoạt hình](../../medium/3468-find-the-number-of-copy-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -40,7 +40,7 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 11 | [Container With Most Water](#p0011) | Trung bình | Two pointers from both ends, always moving the shorter wall |
+| 11 | [Container With Most Water](#p0011) · [▶ Hoạt hình](../../medium/0011-container-with-most-water/animation.html) | Trung bình | Two pointers from both ends, always moving the shorter wall |
 | 15 | [3Sum](#p0015) · [▶ Hoạt hình](../../medium/0015-3sum/animation.html) | Trung bình | Sort, then two pointers around each anchor, skipping duplicates |
 | 16 | [3Sum Closest](#p0016) · [▶ Hoạt hình](../../medium/0016-3sum-closest/animation.html) | Trung bình | Sort, then two pointers per anchor while tracking the nearest sum |
 | 18 | [4Sum](#p0018) · [▶ Hoạt hình](../../medium/0018-4sum/animation.html) | Trung bình | Sort, fix two values, two pointers for the rest, skipping duplicates |
@@ -174,7 +174,7 @@ flowchart TD
 
 ## <a id="p0011"></a>11. Container With Most Water
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/container-with-most-water/) · [Lời giải 4 ngôn ngữ](../../medium/0011-container-with-most-water/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/container-with-most-water/) · [Lời giải 4 ngôn ngữ](../../medium/0011-container-with-most-water/) · **[▶ Xem hoạt hình](../../medium/0011-container-with-most-water/animation.html)**
 
 ### Bài toán hỏi gì
 
