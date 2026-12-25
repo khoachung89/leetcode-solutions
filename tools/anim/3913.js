@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3913, Sort Vowels by Frequency. Copies of one vowel end up together, so sort only the five vowels by (count, first place), write each one out count times, and pour that into the vowel slots. Viewers play, pause, step or scrub, switch language, change speed and try random words.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: ["banoeoae"] },
+    main: { name: ["Ví dụ chính", "Main example"], input: ["banoeoe"] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["leetcode"] },
     ex1: { name: ["Chỉ có phụ âm", "Consonants only"], input: ["xyz"] },
   },
