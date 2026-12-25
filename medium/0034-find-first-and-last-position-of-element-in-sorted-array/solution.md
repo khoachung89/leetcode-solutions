@@ -1,6 +1,6 @@
 # 34. Find First and Last Position of Element in Sorted Array
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
