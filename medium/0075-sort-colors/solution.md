@@ -1,6 +1,6 @@
 # 75. Sort Colors
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sorting, Quicksort, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/sort-colors/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sorting, Quicksort, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/sort-colors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
