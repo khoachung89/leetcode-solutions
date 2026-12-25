@@ -1,6 +1,6 @@
 # 2944. Minimum Number of Coins for Fruits
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-coins-for-fruits/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-coins-for-fruits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 563. Binary Tree Tilt
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-tilt/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-tilt/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

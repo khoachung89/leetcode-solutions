@@ -1,6 +1,6 @@
 # 2718. Sum of Matrix After Queries
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/sum-of-matrix-after-queries/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/sum-of-matrix-after-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 An `n x n` matrix starts at zero. Each query overwrites a whole row or a whole column with a value. Return the sum of the matrix after all queries.

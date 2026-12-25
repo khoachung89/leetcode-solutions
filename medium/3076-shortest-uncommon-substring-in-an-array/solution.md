@@ -1,6 +1,6 @@
 # 3076. Shortest Uncommon Substring in an Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/shortest-uncommon-substring-in-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/shortest-uncommon-substring-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

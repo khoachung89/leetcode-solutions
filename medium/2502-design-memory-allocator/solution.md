@@ -1,6 +1,6 @@
 # 2502. Design Memory Allocator
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Simulation · [Problem on LeetCode](https://leetcode.com/problems/design-memory-allocator/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Simulation · [Problem on LeetCode](https://leetcode.com/problems/design-memory-allocator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

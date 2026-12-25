@@ -1,6 +1,6 @@
 # 2513. Minimize the Maximum of Two Arrays
 
-**Difficulty:** Medium · **Tags:** Math, Binary Search, Number Theory, Least Common Multiple, Inclusion-Exclusion Principle · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/)
+**Difficulty:** Medium · **Tags:** Math, Binary Search, Number Theory, Least Common Multiple, Inclusion-Exclusion Principle · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-of-two-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

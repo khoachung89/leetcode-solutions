@@ -1,6 +1,6 @@
 # 2405. Optimal Partition of String
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/optimal-partition-of-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/optimal-partition-of-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

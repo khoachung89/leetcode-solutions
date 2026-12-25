@@ -1,6 +1,6 @@
 # 3259. Maximum Energy Boost From Two Drinks
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-energy-boost-from-two-drinks/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-energy-boost-from-two-drinks/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

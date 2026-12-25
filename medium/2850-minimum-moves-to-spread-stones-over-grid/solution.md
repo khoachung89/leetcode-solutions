@@ -1,6 +1,6 @@
 # 2850. Minimum Moves to Spread Stones Over Grid
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Matrix, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Matrix, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -103,124 +103,124 @@
 | 506 | [Relative Ranks](0506-relative-ranks/solution.md) · [▶ animation](0506-relative-ranks/animation.html) | Easy | Array, Sorting, Heap (Priority Queue) | Sort indices by score, write each place back |
 | 507 | [Perfect Number](0507-perfect-number/solution.md) · [▶ animation](0507-perfect-number/animation.html) | Easy | Math | Sum divisors in pairs up to the square root |
 | 509 | [Fibonacci Number](0509-fibonacci-number/solution.md) · [▶ animation](0509-fibonacci-number/animation.html) | Easy | Math, Dynamic Programming, Recursion, Memoization | Bottom-up DP with two rolling variables |
-| 520 | [Detect Capital](0520-detect-capital/solution.md) | Easy | String | Count capitals and check the three allowed patterns |
-| 521 | [Longest Uncommon Subsequence I](0521-longest-uncommon-subsequence-i/solution.md) | Easy | String | Case analysis: equal strings or the longer string |
-| 530 | [Minimum Absolute Difference in BST](0530-minimum-absolute-difference-in-bst/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal comparing consecutive values |
-| 541 | [Reverse String II](0541-reverse-string-ii/solution.md) | Easy | Two Pointers, String | Step by 2k; reverse the first k of each block with two pointers |
-| 543 | [Diameter of Binary Tree](0543-diameter-of-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order depths; best left + right depth at any node |
-| 551 | [Student Attendance Record I](0551-student-attendance-record-i/solution.md) | Easy | String | One pass counting absences and the current late streak |
-| 557 | [Reverse Words in a String III](0557-reverse-words-in-a-string-iii/solution.md) | Easy | Two Pointers, String | Two pointers reversing each word |
-| 559 | [Maximum Depth of N-ary Tree](0559-maximum-depth-of-n-ary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search | BFS counting levels |
-| 561 | [Array Partition](0561-array-partition/solution.md) | Easy | Array, Greedy, Sorting, Counting Sort | Sort and sum every other element |
-| 563 | [Binary Tree Tilt](0563-binary-tree-tilt/solution.md) | Easy | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order DFS returning subtree sums |
-| 566 | [Reshape the Matrix](0566-reshape-the-matrix/solution.md) | Easy | Array, Matrix, Simulation | Row-major index mapping |
-| 572 | [Subtree of Another Tree](0572-subtree-of-another-tree/solution.md) | Easy | Tree, Depth-First Search, String Matching, Binary Tree, Hash Function | DFS over every node plus a same-tree check |
-| 575 | [Distribute Candies](0575-distribute-candies/solution.md) | Easy | Array, Hash Table | Count distinct values with a hash set |
-| 589 | [N-ary Tree Preorder Traversal](0589-n-ary-tree-preorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search | Iterative DFS with an explicit stack |
-| 590 | [N-ary Tree Postorder Traversal](0590-n-ary-tree-postorder-traversal/solution.md) | Easy | Stack, Tree, Depth-First Search | Iterative DFS: mirrored preorder, then reverse |
-| 594 | [Longest Harmonious Subsequence](0594-longest-harmonious-subsequence/solution.md) | Easy | Array, Hash Table, Sliding Window, Sorting, Counting | Count values, then pair each x with x + 1 |
-| 598 | [Range Addition II](0598-range-addition-ii/solution.md) | Easy | Array, Math | Intersect the rectangles: min rows times min columns |
-| 599 | [Minimum Index Sum of Two Lists](0599-minimum-index-sum-of-two-lists/solution.md) | Easy | Array, Hash Table, String | Hash map of first-list indices, track the minimum sum |
-| 605 | [Can Place Flowers](0605-can-place-flowers/solution.md) | Easy | Array, Greedy | Greedy left-to-right planting at every legal empty plot |
-| 617 | [Merge Two Binary Trees](0617-merge-two-binary-trees/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Simultaneous DFS over both trees, reusing a subtree when the other side is empty |
-| 628 | [Maximum Product of Three Numbers](0628-maximum-product-of-three-numbers/solution.md) | Easy | Array, Math, Sorting | One pass tracking the three largest and two smallest values |
-| 637 | [Average of Levels in Binary Tree](0637-average-of-levels-in-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order traversal (BFS by levels) |
-| 643 | [Maximum Average Subarray I](0643-maximum-average-subarray-i/solution.md) | Easy | Array, Sliding Window | Fixed-size sliding window sum |
-| 645 | [Set Mismatch](0645-set-mismatch/solution.md) | Easy | Array, Hash Table, Bit Manipulation, Sorting | Counting array over values 1..n |
-| 653 | [Two Sum IV - Input is a BST](0653-two-sum-iv-input-is-a-bst/solution.md) | Easy | Hash Table, Two Pointers, Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | Tree traversal with a hash set of seen values |
-| 657 | [Robot Return to Origin](0657-robot-return-to-origin/solution.md) | Easy | String, Simulation | Track the net displacement on both axes |
-| 661 | [Image Smoother](0661-image-smoother/solution.md) | Easy | Array, Matrix | Clamp the 3x3 neighbourhood to the grid and average it |
-| 671 | [Second Minimum Node In a Binary Tree](0671-second-minimum-node-in-a-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | DFS that stops at the first value above the root's minimum on each path |
-| 674 | [Longest Continuous Increasing Subsequence](0674-longest-continuous-increasing-subsequence/solution.md) | Easy | Array | One pass tracking the length of the current rising run |
-| 680 | [Valid Palindrome II](0680-valid-palindrome-ii/solution.md) | Easy | Two Pointers, String, Greedy | Two pointers; at the first mismatch try skipping either side once |
-| 682 | [Baseball Game](0682-baseball-game/solution.md) | Easy | Array, Stack, Simulation | Simulate the record with a stack of scores |
-| 693 | [Binary Number with Alternating Bits](0693-binary-number-with-alternating-bits/solution.md) | Easy | Bit Manipulation | XOR with a shifted copy, then all-ones test |
-| 696 | [Count Binary Substrings](0696-count-binary-substrings/solution.md) | Easy | Two Pointers, String | Run-length groups, add min of neighbouring runs |
-| 697 | [Degree of an Array](0697-degree-of-an-array/solution.md) | Easy | Array, Hash Table | One pass tracking first index and count per value |
-| 700 | [Search in a Binary Search Tree](0700-search-in-a-binary-search-tree/solution.md) | Easy | Tree, Binary Search Tree, Binary Tree | Walk down the BST, one side per step |
-| 703 | [Kth Largest Element in a Stream](0703-kth-largest-element-in-a-stream/solution.md) | Easy | Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream | Min-heap of size k |
-| 704 | [Binary Search](0704-binary-search/solution.md) | Easy | Array, Binary Search | Classic binary search on a closed interval |
-| 705 | [Design HashSet](0705-design-hashset/solution.md) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining |
-| 706 | [Design HashMap](0706-design-hashmap/solution.md) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining of key-value pairs |
-| 709 | [To Lower Case](0709-to-lower-case/solution.md) | Easy | String | ASCII offset for 'A'..'Z' |
-| 717 | [1-bit and 2-bit Characters](0717-1-bit-and-2-bit-characters/solution.md) | Easy | Array | Linear decode, jump 1 or 2 bits |
-| 724 | [Find Pivot Index](0724-find-pivot-index/solution.md) | Easy | Array, Prefix Sum | Prefix sum against the total |
-| 728 | [Self Dividing Numbers](0728-self-dividing-numbers/solution.md) | Easy | Math | Digit check by brute force |
-| 733 | [Flood Fill](0733-flood-fill/solution.md) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Iterative DFS on the grid |
-| 744 | [Find Smallest Letter Greater Than Target](0744-find-smallest-letter-greater-than-target/solution.md) | Easy | Array, Binary Search | Binary search for the first greater letter with wrap-around |
-| 746 | [Min Cost Climbing Stairs](0746-min-cost-climbing-stairs/solution.md) | Easy | Array, Dynamic Programming | Bottom-up DP with two rolling values |
-| 747 | [Largest Number At Least Twice of Others](0747-largest-number-at-least-twice-of-others/solution.md) | Easy | Array, Sorting | One pass tracking the largest and second largest |
-| 748 | [Shortest Completing Word](0748-shortest-completing-word/solution.md) | Easy | Array, Hash Table, String | Letter count comparison |
-| 762 | [Prime Number of Set Bits in Binary Representation](0762-prime-number-of-set-bits-in-binary-representation/solution.md) | Easy | Math, Bit Manipulation, Primality Test | Popcount checked against a bitmask of small primes |
-| 766 | [Toeplitz Matrix](0766-toeplitz-matrix/solution.md) | Easy | Array, Matrix | Compare each cell with its upper-left neighbour |
-| 771 | [Jewels and Stones](0771-jewels-and-stones/solution.md) | Easy | Hash Table, String | Hash set membership count |
-| 783 | [Minimum Distance Between BST Nodes](0783-minimum-distance-between-bst-nodes/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal, compare neighbours |
-| 796 | [Rotate String](0796-rotate-string/solution.md) | Easy | String, String Matching | Search goal inside s + s |
-| 804 | [Unique Morse Code Words](0804-unique-morse-code-words/solution.md) | Easy | Array, Hash Table, String | Hash set of encoded strings |
-| 806 | [Number of Lines To Write String](0806-number-of-lines-to-write-string/solution.md) | Easy | Array, String | Greedy line filling simulation |
-| 812 | [Largest Triangle Area](0812-largest-triangle-area/solution.md) | Easy | Array, Math, Geometry, Polygons | Brute force over triples with the shoelace formula |
-| 819 | [Most Common Word](0819-most-common-word/solution.md) | Easy | Array, Hash Table, String, Counting | Normalize, split on non-letters, count with a hash map |
-| 821 | [Shortest Distance to a Character](0821-shortest-distance-to-a-character/solution.md) | Easy | Array, Two Pointers, String | Two passes: nearest occurrence on the left, then on the right |
-| 824 | [Goat Latin](0824-goat-latin/solution.md) | Easy | String | String simulation word by word |
-| 830 | [Positions of Large Groups](0830-positions-of-large-groups/solution.md) | Easy | String | Single scan over runs of equal letters |
-| 832 | [Flipping an Image](0832-flipping-an-image/solution.md) | Easy | Array, Two Pointers, Bit Manipulation, Matrix, Simulation | Two pointers per row with XOR inversion |
-| 836 | [Rectangle Overlap](0836-rectangle-overlap/solution.md) | Easy | Math, Geometry | Intersect the x and y intervals separately |
-| 844 | [Backspace String Compare](0844-backspace-string-compare/solution.md) | Easy | Two Pointers, String, Stack, Simulation | Two pointers from the end, skipping deleted characters |
-| 859 | [Buddy Strings](0859-buddy-strings/solution.md) | Easy | Hash Table, String | Count mismatched positions; equal strings need a repeated letter |
-| 860 | [Lemonade Change](0860-lemonade-change/solution.md) | Easy | Array, Greedy | Greedy change-making, paying back a 10 before two 5s |
-| 867 | [Transpose Matrix](0867-transpose-matrix/solution.md) | Easy | Array, Matrix, Simulation | Build the n x m result with result[j][i] = matrix[i][j] |
-| 868 | [Binary Gap](0868-binary-gap/solution.md) | Easy | Bit Manipulation | Scan the bits, tracking the position of the previous 1 |
-| 872 | [Leaf-Similar Trees](0872-leaf-similar-trees/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | DFS leaf sequence comparison |
-| 876 | [Middle of the Linked List](0876-middle-of-the-linked-list/solution.md) | Easy | Linked List, Two Pointers | Slow and fast pointers |
-| 883 | [Projection Area of 3D Shapes](0883-projection-area-of-3d-shapes/solution.md) | Easy | Array, Math, Geometry, Matrix | Count cells and row/column maxima |
-| 884 | [Uncommon Words from Two Sentences](0884-uncommon-words-from-two-sentences/solution.md) | Easy | Hash Table, String, Counting | Word counting across both sentences |
-| 888 | [Fair Candy Swap](0888-fair-candy-swap/solution.md) | Easy | Array, Hash Table, Binary Search, Sorting | Fixed difference y - x from the sums, then a hash-set lookup |
-| 892 | [Surface Area of 3D Shapes](0892-surface-area-of-3d-shapes/solution.md) | Easy | Array, Math, Geometry, Matrix | Add each tower's area, subtract faces shared with right and lower neighbours |
-| 896 | [Monotonic Array](0896-monotonic-array/solution.md) | Easy | Array | One pass with two flags (can still be non-decreasing / non-increasing) |
-| 897 | [Increasing Order Search Tree](0897-increasing-order-search-tree/solution.md) | Easy | Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal relinking nodes onto a tail pointer |
-| 905 | [Sort Array By Parity](0905-sort-array-by-parity/solution.md) | Easy | Array, Two Pointers, Sorting | Two pointers swapping evens to the front in place |
-| 908 | [Smallest Range I](0908-smallest-range-i/solution.md) | Easy | Array, Math | Math: shrink the gap between max and min by 2k |
-| 914 | [X of a Kind in a Deck of Cards](0914-x-of-a-kind-in-a-deck-of-cards/solution.md) | Easy | Array, Hash Table, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor | GCD of the card counts |
-| 917 | [Reverse Only Letters](0917-reverse-only-letters/solution.md) | Easy | Two Pointers, String | Two pointers skipping non-letters |
-| 922 | [Sort Array By Parity II](0922-sort-array-by-parity-ii/solution.md) | Easy | Array, Two Pointers, Sorting | Two pointers over even and odd indexes, swapping misplaced pairs |
-| 925 | [Long Pressed Name](0925-long-pressed-name/solution.md) | Easy | Two Pointers, String | Two pointers, extra chars must repeat the previous one |
-| 929 | [Unique Email Addresses](0929-unique-email-addresses/solution.md) | Easy | Array, Hash Table, String | Normalize local part, count with a hash set |
-| 933 | [Number of Recent Calls](0933-number-of-recent-calls/solution.md) | Easy | Design, Queue, Data Stream | Queue as a sliding time window |
-| 938 | [Range Sum of BST](0938-range-sum-of-bst/solution.md) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | DFS that prunes subtrees outside the range |
-| 941 | [Valid Mountain Array](0941-valid-mountain-array/solution.md) | Easy | Array | Walk up, then walk down |
-| 942 | [DI String Match](0942-di-string-match/solution.md) | Easy | Array, Two Pointers, String, Greedy | Greedy with the lowest and highest unused numbers |
-| 944 | [Delete Columns to Make Sorted](0944-delete-columns-to-make-sorted/solution.md) | Easy | Array, String, Longest Increasing Subsequence | Check each column independently |
-| 953 | [Verifying an Alien Dictionary](0953-verifying-an-alien-dictionary/solution.md) | Easy | Array, Hash Table, String | Rank map and adjacent-pair comparison |
-| 961 | [N-Repeated Element in Size 2N Array](0961-n-repeated-element-in-size-2n-array/solution.md) | Easy | Array, Hash Table, Pigeonhole Principle | Hash set: first value seen twice |
-| 965 | [Univalued Binary Tree](0965-univalued-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Iterative DFS comparing with the root value |
-| 976 | [Largest Perimeter Triangle](0976-largest-perimeter-triangle/solution.md) | Easy | Array, Math, Greedy, Sorting, Quicksort, Polygons | Sort descending and test consecutive triples |
-| 977 | [Squares of a Sorted Array](0977-squares-of-a-sorted-array/solution.md) | Easy | Array, Two Pointers, Sorting | Two pointers from both ends, filling the result from the back |
-| 989 | [Add to Array-Form of Integer](0989-add-to-array-form-of-integer/solution.md) | Easy | Array, Math | Digit-by-digit addition using k as the carry |
-| 993 | [Cousins in Binary Tree](0993-cousins-in-binary-tree/solution.md) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS tracking each node's parent |
-| 997 | [Find the Town Judge](0997-find-the-town-judge/solution.md) | Easy | Array, Hash Table, Graph Theory | In-degree minus out-degree counting |
-| 999 | [Available Captures for Rook](0999-available-captures-for-rook/solution.md) | Easy | Array, Matrix, Simulation | Scan the four directions from the rook |
-| 1002 | [Find Common Characters](1002-find-common-characters/solution.md) | Easy | Array, Hash Table, String | Minimum of per-word letter counts |
-| 1005 | [Maximize Sum Of Array After K Negations](1005-maximize-sum-of-array-after-k-negations/solution.md) | Easy | Array, Greedy, Sorting | Greedy: sort, flip negatives, spend leftover flips on the smallest value |
-| 1009 | [Complement of Base 10 Integer](1009-complement-of-base-10-integer/solution.md) | Easy | Bit Manipulation | XOR with an all-ones mask of the same width |
-| 1013 | [Partition Array Into Three Parts With Equal Sum](1013-partition-array-into-three-parts-with-equal-sum/solution.md) | Easy | Array, Greedy | Prefix sums with a greedy scan for the two cut points |
-| 1018 | [Binary Prefix Divisible By 5](1018-binary-prefix-divisible-by-5/solution.md) | Easy | Array, Bit Manipulation | Running remainder mod 5 |
-| 1021 | [Remove Outermost Parentheses](1021-remove-outermost-parentheses/solution.md) | Easy | String, Stack, Bracket Sequences | Depth counter instead of a stack |
-| 1022 | [Sum of Root To Leaf Binary Numbers](1022-sum-of-root-to-leaf-binary-numbers/solution.md) | Easy | Tree, Depth-First Search, Binary Tree | DFS carrying the path's value (shift left, add bit) |
-| 1025 | [Divisor Game](1025-divisor-game/solution.md) | Easy | Math, Dynamic Programming, Brainteaser, Game Theory, Impartial Game | Parity argument (checked against a win/lose DP) |
-| 1030 | [Matrix Cells in Distance Order](1030-matrix-cells-in-distance-order/solution.md) | Easy | Array, Math, Geometry, Sorting, Matrix | Bucket sort by distance |
-| 1037 | [Valid Boomerang](1037-valid-boomerang/solution.md) | Easy | Array, Math, Geometry | Cross product is non-zero |
-| 1046 | [Last Stone Weight](1046-last-stone-weight/solution.md) | Easy | Array, Heap (Priority Queue) | Max-heap simulation |
-| 1047 | [Remove All Adjacent Duplicates In String](1047-remove-all-adjacent-duplicates-in-string/solution.md) | Easy | String, Stack | Stack of kept characters |
-| 1051 | [Height Checker](1051-height-checker/solution.md) | Easy | Array, Sorting, Counting Sort, Bubble Sort | Counting sort, then compare position by position |
-| 1071 | [Greatest Common Divisor of Strings](1071-greatest-common-divisor-of-strings/solution.md) | Easy | Math, String, Euclidean Algorithm, Greatest Common Divisor | Concatenation test, then Euclid's gcd on the lengths |
-| 1078 | [Occurrences After Bigram](1078-occurrences-after-bigram/solution.md) | Easy | String | Split into words and slide a window of three |
-| 1089 | [Duplicate Zeros](1089-duplicate-zeros/solution.md) | Easy | Array, Two Pointers | Count the shift, then copy backwards in place |
-| 1103 | [Distribute Candies to People](1103-distribute-candies-to-people/solution.md) | Easy | Math, Simulation | Simulate the growing handouts round by round |
-| 1108 | [Defanging an IP Address](1108-defanging-an-ip-address/solution.md) | Easy | String | Build a new string, replacing each dot |
-| 1122 | [Relative Sort Array](1122-relative-sort-array/solution.md) | Easy | Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort | Counting sort guided by the order of arr2 |
-| 1128 | [Number of Equivalent Domino Pairs](1128-number-of-equivalent-domino-pairs/solution.md) | Easy | Array, Hash Table, Counting | Normalize each domino to a sorted key and count earlier equal keys |
-| 1137 | [N-th Tribonacci Number](1137-n-th-tribonacci-number/solution.md) | Easy | Math, Dynamic Programming, Memoization | Iterative DP with three rolling variables |
-| 1154 | [Day of the Year](1154-day-of-the-year/solution.md) | Easy | Math, String | Sum month lengths with the Gregorian leap-year rule |
+| 520 | [Detect Capital](0520-detect-capital/solution.md) · [▶ animation](0520-detect-capital/animation.html) | Easy | String | Count capitals and check the three allowed patterns |
+| 521 | [Longest Uncommon Subsequence I](0521-longest-uncommon-subsequence-i/solution.md) · [▶ animation](0521-longest-uncommon-subsequence-i/animation.html) | Easy | String | Case analysis: equal strings or the longer string |
+| 530 | [Minimum Absolute Difference in BST](0530-minimum-absolute-difference-in-bst/solution.md) · [▶ animation](0530-minimum-absolute-difference-in-bst/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal comparing consecutive values |
+| 541 | [Reverse String II](0541-reverse-string-ii/solution.md) · [▶ animation](0541-reverse-string-ii/animation.html) | Easy | Two Pointers, String | Step by 2k; reverse the first k of each block with two pointers |
+| 543 | [Diameter of Binary Tree](0543-diameter-of-binary-tree/solution.md) · [▶ animation](0543-diameter-of-binary-tree/animation.html) | Easy | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order depths; best left + right depth at any node |
+| 551 | [Student Attendance Record I](0551-student-attendance-record-i/solution.md) · [▶ animation](0551-student-attendance-record-i/animation.html) | Easy | String | One pass counting absences and the current late streak |
+| 557 | [Reverse Words in a String III](0557-reverse-words-in-a-string-iii/solution.md) · [▶ animation](0557-reverse-words-in-a-string-iii/animation.html) | Easy | Two Pointers, String | Two pointers reversing each word |
+| 559 | [Maximum Depth of N-ary Tree](0559-maximum-depth-of-n-ary-tree/solution.md) · [▶ animation](0559-maximum-depth-of-n-ary-tree/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search | BFS counting levels |
+| 561 | [Array Partition](0561-array-partition/solution.md) · [▶ animation](0561-array-partition/animation.html) | Easy | Array, Greedy, Sorting, Counting Sort | Sort and sum every other element |
+| 563 | [Binary Tree Tilt](0563-binary-tree-tilt/solution.md) · [▶ animation](0563-binary-tree-tilt/animation.html) | Easy | Tree, Depth-First Search, Binary Tree, DP on Trees | Post-order DFS returning subtree sums |
+| 566 | [Reshape the Matrix](0566-reshape-the-matrix/solution.md) · [▶ animation](0566-reshape-the-matrix/animation.html) | Easy | Array, Matrix, Simulation | Row-major index mapping |
+| 572 | [Subtree of Another Tree](0572-subtree-of-another-tree/solution.md) · [▶ animation](0572-subtree-of-another-tree/animation.html) | Easy | Tree, Depth-First Search, String Matching, Binary Tree, Hash Function | DFS over every node plus a same-tree check |
+| 575 | [Distribute Candies](0575-distribute-candies/solution.md) · [▶ animation](0575-distribute-candies/animation.html) | Easy | Array, Hash Table | Count distinct values with a hash set |
+| 589 | [N-ary Tree Preorder Traversal](0589-n-ary-tree-preorder-traversal/solution.md) · [▶ animation](0589-n-ary-tree-preorder-traversal/animation.html) | Easy | Stack, Tree, Depth-First Search | Iterative DFS with an explicit stack |
+| 590 | [N-ary Tree Postorder Traversal](0590-n-ary-tree-postorder-traversal/solution.md) · [▶ animation](0590-n-ary-tree-postorder-traversal/animation.html) | Easy | Stack, Tree, Depth-First Search | Iterative DFS: mirrored preorder, then reverse |
+| 594 | [Longest Harmonious Subsequence](0594-longest-harmonious-subsequence/solution.md) · [▶ animation](0594-longest-harmonious-subsequence/animation.html) | Easy | Array, Hash Table, Sliding Window, Sorting, Counting | Count values, then pair each x with x + 1 |
+| 598 | [Range Addition II](0598-range-addition-ii/solution.md) · [▶ animation](0598-range-addition-ii/animation.html) | Easy | Array, Math | Intersect the rectangles: min rows times min columns |
+| 599 | [Minimum Index Sum of Two Lists](0599-minimum-index-sum-of-two-lists/solution.md) · [▶ animation](0599-minimum-index-sum-of-two-lists/animation.html) | Easy | Array, Hash Table, String | Hash map of first-list indices, track the minimum sum |
+| 605 | [Can Place Flowers](0605-can-place-flowers/solution.md) · [▶ animation](0605-can-place-flowers/animation.html) | Easy | Array, Greedy | Greedy left-to-right planting at every legal empty plot |
+| 617 | [Merge Two Binary Trees](0617-merge-two-binary-trees/solution.md) · [▶ animation](0617-merge-two-binary-trees/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Simultaneous DFS over both trees, reusing a subtree when the other side is empty |
+| 628 | [Maximum Product of Three Numbers](0628-maximum-product-of-three-numbers/solution.md) · [▶ animation](0628-maximum-product-of-three-numbers/animation.html) | Easy | Array, Math, Sorting | One pass tracking the three largest and two smallest values |
+| 637 | [Average of Levels in Binary Tree](0637-average-of-levels-in-binary-tree/solution.md) · [▶ animation](0637-average-of-levels-in-binary-tree/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order traversal (BFS by levels) |
+| 643 | [Maximum Average Subarray I](0643-maximum-average-subarray-i/solution.md) · [▶ animation](0643-maximum-average-subarray-i/animation.html) | Easy | Array, Sliding Window | Fixed-size sliding window sum |
+| 645 | [Set Mismatch](0645-set-mismatch/solution.md) · [▶ animation](0645-set-mismatch/animation.html) | Easy | Array, Hash Table, Bit Manipulation, Sorting | Counting array over values 1..n |
+| 653 | [Two Sum IV - Input is a BST](0653-two-sum-iv-input-is-a-bst/solution.md) · [▶ animation](0653-two-sum-iv-input-is-a-bst/animation.html) | Easy | Hash Table, Two Pointers, Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | Tree traversal with a hash set of seen values |
+| 657 | [Robot Return to Origin](0657-robot-return-to-origin/solution.md) · [▶ animation](0657-robot-return-to-origin/animation.html) | Easy | String, Simulation | Track the net displacement on both axes |
+| 661 | [Image Smoother](0661-image-smoother/solution.md) · [▶ animation](0661-image-smoother/animation.html) | Easy | Array, Matrix | Clamp the 3x3 neighbourhood to the grid and average it |
+| 671 | [Second Minimum Node In a Binary Tree](0671-second-minimum-node-in-a-binary-tree/solution.md) · [▶ animation](0671-second-minimum-node-in-a-binary-tree/animation.html) | Easy | Tree, Depth-First Search, Binary Tree | DFS that stops at the first value above the root's minimum on each path |
+| 674 | [Longest Continuous Increasing Subsequence](0674-longest-continuous-increasing-subsequence/solution.md) · [▶ animation](0674-longest-continuous-increasing-subsequence/animation.html) | Easy | Array | One pass tracking the length of the current rising run |
+| 680 | [Valid Palindrome II](0680-valid-palindrome-ii/solution.md) · [▶ animation](0680-valid-palindrome-ii/animation.html) | Easy | Two Pointers, String, Greedy | Two pointers; at the first mismatch try skipping either side once |
+| 682 | [Baseball Game](0682-baseball-game/solution.md) · [▶ animation](0682-baseball-game/animation.html) | Easy | Array, Stack, Simulation | Simulate the record with a stack of scores |
+| 693 | [Binary Number with Alternating Bits](0693-binary-number-with-alternating-bits/solution.md) · [▶ animation](0693-binary-number-with-alternating-bits/animation.html) | Easy | Bit Manipulation | XOR with a shifted copy, then all-ones test |
+| 696 | [Count Binary Substrings](0696-count-binary-substrings/solution.md) · [▶ animation](0696-count-binary-substrings/animation.html) | Easy | Two Pointers, String | Run-length groups, add min of neighbouring runs |
+| 697 | [Degree of an Array](0697-degree-of-an-array/solution.md) · [▶ animation](0697-degree-of-an-array/animation.html) | Easy | Array, Hash Table | One pass tracking first index and count per value |
+| 700 | [Search in a Binary Search Tree](0700-search-in-a-binary-search-tree/solution.md) · [▶ animation](0700-search-in-a-binary-search-tree/animation.html) | Easy | Tree, Binary Search Tree, Binary Tree | Walk down the BST, one side per step |
+| 703 | [Kth Largest Element in a Stream](0703-kth-largest-element-in-a-stream/solution.md) · [▶ animation](0703-kth-largest-element-in-a-stream/animation.html) | Easy | Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream | Min-heap of size k |
+| 704 | [Binary Search](0704-binary-search/solution.md) · [▶ animation](0704-binary-search/animation.html) | Easy | Array, Binary Search | Classic binary search on a closed interval |
+| 705 | [Design HashSet](0705-design-hashset/solution.md) · [▶ animation](0705-design-hashset/animation.html) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining |
+| 706 | [Design HashMap](0706-design-hashmap/solution.md) · [▶ animation](0706-design-hashmap/animation.html) | Easy | Array, Hash Table, Linked List, Design, Hash Function | Bucket array with separate chaining of key-value pairs |
+| 709 | [To Lower Case](0709-to-lower-case/solution.md) · [▶ animation](0709-to-lower-case/animation.html) | Easy | String | ASCII offset for 'A'..'Z' |
+| 717 | [1-bit and 2-bit Characters](0717-1-bit-and-2-bit-characters/solution.md) · [▶ animation](0717-1-bit-and-2-bit-characters/animation.html) | Easy | Array | Linear decode, jump 1 or 2 bits |
+| 724 | [Find Pivot Index](0724-find-pivot-index/solution.md) · [▶ animation](0724-find-pivot-index/animation.html) | Easy | Array, Prefix Sum | Prefix sum against the total |
+| 728 | [Self Dividing Numbers](0728-self-dividing-numbers/solution.md) · [▶ animation](0728-self-dividing-numbers/animation.html) | Easy | Math | Digit check by brute force |
+| 733 | [Flood Fill](0733-flood-fill/solution.md) · [▶ animation](0733-flood-fill/animation.html) | Easy | Array, Depth-First Search, Breadth-First Search, Matrix | Iterative DFS on the grid |
+| 744 | [Find Smallest Letter Greater Than Target](0744-find-smallest-letter-greater-than-target/solution.md) · [▶ animation](0744-find-smallest-letter-greater-than-target/animation.html) | Easy | Array, Binary Search | Binary search for the first greater letter with wrap-around |
+| 746 | [Min Cost Climbing Stairs](0746-min-cost-climbing-stairs/solution.md) · [▶ animation](0746-min-cost-climbing-stairs/animation.html) | Easy | Array, Dynamic Programming | Bottom-up DP with two rolling values |
+| 747 | [Largest Number At Least Twice of Others](0747-largest-number-at-least-twice-of-others/solution.md) · [▶ animation](0747-largest-number-at-least-twice-of-others/animation.html) | Easy | Array, Sorting | One pass tracking the largest and second largest |
+| 748 | [Shortest Completing Word](0748-shortest-completing-word/solution.md) · [▶ animation](0748-shortest-completing-word/animation.html) | Easy | Array, Hash Table, String | Letter count comparison |
+| 762 | [Prime Number of Set Bits in Binary Representation](0762-prime-number-of-set-bits-in-binary-representation/solution.md) · [▶ animation](0762-prime-number-of-set-bits-in-binary-representation/animation.html) | Easy | Math, Bit Manipulation, Primality Test | Popcount checked against a bitmask of small primes |
+| 766 | [Toeplitz Matrix](0766-toeplitz-matrix/solution.md) · [▶ animation](0766-toeplitz-matrix/animation.html) | Easy | Array, Matrix | Compare each cell with its upper-left neighbour |
+| 771 | [Jewels and Stones](0771-jewels-and-stones/solution.md) · [▶ animation](0771-jewels-and-stones/animation.html) | Easy | Hash Table, String | Hash set membership count |
+| 783 | [Minimum Distance Between BST Nodes](0783-minimum-distance-between-bst-nodes/solution.md) · [▶ animation](0783-minimum-distance-between-bst-nodes/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree | In-order traversal, compare neighbours |
+| 796 | [Rotate String](0796-rotate-string/solution.md) · [▶ animation](0796-rotate-string/animation.html) | Easy | String, String Matching | Search goal inside s + s |
+| 804 | [Unique Morse Code Words](0804-unique-morse-code-words/solution.md) · [▶ animation](0804-unique-morse-code-words/animation.html) | Easy | Array, Hash Table, String | Hash set of encoded strings |
+| 806 | [Number of Lines To Write String](0806-number-of-lines-to-write-string/solution.md) · [▶ animation](0806-number-of-lines-to-write-string/animation.html) | Easy | Array, String | Greedy line filling simulation |
+| 812 | [Largest Triangle Area](0812-largest-triangle-area/solution.md) · [▶ animation](0812-largest-triangle-area/animation.html) | Easy | Array, Math, Geometry, Polygons | Brute force over triples with the shoelace formula |
+| 819 | [Most Common Word](0819-most-common-word/solution.md) · [▶ animation](0819-most-common-word/animation.html) | Easy | Array, Hash Table, String, Counting | Normalize, split on non-letters, count with a hash map |
+| 821 | [Shortest Distance to a Character](0821-shortest-distance-to-a-character/solution.md) · [▶ animation](0821-shortest-distance-to-a-character/animation.html) | Easy | Array, Two Pointers, String | Two passes: nearest occurrence on the left, then on the right |
+| 824 | [Goat Latin](0824-goat-latin/solution.md) · [▶ animation](0824-goat-latin/animation.html) | Easy | String | String simulation word by word |
+| 830 | [Positions of Large Groups](0830-positions-of-large-groups/solution.md) · [▶ animation](0830-positions-of-large-groups/animation.html) | Easy | String | Single scan over runs of equal letters |
+| 832 | [Flipping an Image](0832-flipping-an-image/solution.md) · [▶ animation](0832-flipping-an-image/animation.html) | Easy | Array, Two Pointers, Bit Manipulation, Matrix, Simulation | Two pointers per row with XOR inversion |
+| 836 | [Rectangle Overlap](0836-rectangle-overlap/solution.md) · [▶ animation](0836-rectangle-overlap/animation.html) | Easy | Math, Geometry | Intersect the x and y intervals separately |
+| 844 | [Backspace String Compare](0844-backspace-string-compare/solution.md) · [▶ animation](0844-backspace-string-compare/animation.html) | Easy | Two Pointers, String, Stack, Simulation | Two pointers from the end, skipping deleted characters |
+| 859 | [Buddy Strings](0859-buddy-strings/solution.md) · [▶ animation](0859-buddy-strings/animation.html) | Easy | Hash Table, String | Count mismatched positions; equal strings need a repeated letter |
+| 860 | [Lemonade Change](0860-lemonade-change/solution.md) · [▶ animation](0860-lemonade-change/animation.html) | Easy | Array, Greedy | Greedy change-making, paying back a 10 before two 5s |
+| 867 | [Transpose Matrix](0867-transpose-matrix/solution.md) · [▶ animation](0867-transpose-matrix/animation.html) | Easy | Array, Matrix, Simulation | Build the n x m result with result[j][i] = matrix[i][j] |
+| 868 | [Binary Gap](0868-binary-gap/solution.md) · [▶ animation](0868-binary-gap/animation.html) | Easy | Bit Manipulation | Scan the bits, tracking the position of the previous 1 |
+| 872 | [Leaf-Similar Trees](0872-leaf-similar-trees/solution.md) · [▶ animation](0872-leaf-similar-trees/animation.html) | Easy | Tree, Depth-First Search, Binary Tree | DFS leaf sequence comparison |
+| 876 | [Middle of the Linked List](0876-middle-of-the-linked-list/solution.md) · [▶ animation](0876-middle-of-the-linked-list/animation.html) | Easy | Linked List, Two Pointers | Slow and fast pointers |
+| 883 | [Projection Area of 3D Shapes](0883-projection-area-of-3d-shapes/solution.md) · [▶ animation](0883-projection-area-of-3d-shapes/animation.html) | Easy | Array, Math, Geometry, Matrix | Count cells and row/column maxima |
+| 884 | [Uncommon Words from Two Sentences](0884-uncommon-words-from-two-sentences/solution.md) · [▶ animation](0884-uncommon-words-from-two-sentences/animation.html) | Easy | Hash Table, String, Counting | Word counting across both sentences |
+| 888 | [Fair Candy Swap](0888-fair-candy-swap/solution.md) · [▶ animation](0888-fair-candy-swap/animation.html) | Easy | Array, Hash Table, Binary Search, Sorting | Fixed difference y - x from the sums, then a hash-set lookup |
+| 892 | [Surface Area of 3D Shapes](0892-surface-area-of-3d-shapes/solution.md) · [▶ animation](0892-surface-area-of-3d-shapes/animation.html) | Easy | Array, Math, Geometry, Matrix | Add each tower's area, subtract faces shared with right and lower neighbours |
+| 896 | [Monotonic Array](0896-monotonic-array/solution.md) · [▶ animation](0896-monotonic-array/animation.html) | Easy | Array | One pass with two flags (can still be non-decreasing / non-increasing) |
+| 897 | [Increasing Order Search Tree](0897-increasing-order-search-tree/solution.md) · [▶ animation](0897-increasing-order-search-tree/animation.html) | Easy | Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree | In-order traversal relinking nodes onto a tail pointer |
+| 905 | [Sort Array By Parity](0905-sort-array-by-parity/solution.md) · [▶ animation](0905-sort-array-by-parity/animation.html) | Easy | Array, Two Pointers, Sorting | Two pointers swapping evens to the front in place |
+| 908 | [Smallest Range I](0908-smallest-range-i/solution.md) · [▶ animation](0908-smallest-range-i/animation.html) | Easy | Array, Math | Math: shrink the gap between max and min by 2k |
+| 914 | [X of a Kind in a Deck of Cards](0914-x-of-a-kind-in-a-deck-of-cards/solution.md) · [▶ animation](0914-x-of-a-kind-in-a-deck-of-cards/animation.html) | Easy | Array, Hash Table, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor | GCD of the card counts |
+| 917 | [Reverse Only Letters](0917-reverse-only-letters/solution.md) · [▶ animation](0917-reverse-only-letters/animation.html) | Easy | Two Pointers, String | Two pointers skipping non-letters |
+| 922 | [Sort Array By Parity II](0922-sort-array-by-parity-ii/solution.md) · [▶ animation](0922-sort-array-by-parity-ii/animation.html) | Easy | Array, Two Pointers, Sorting | Two pointers over even and odd indexes, swapping misplaced pairs |
+| 925 | [Long Pressed Name](0925-long-pressed-name/solution.md) · [▶ animation](0925-long-pressed-name/animation.html) | Easy | Two Pointers, String | Two pointers, extra chars must repeat the previous one |
+| 929 | [Unique Email Addresses](0929-unique-email-addresses/solution.md) · [▶ animation](0929-unique-email-addresses/animation.html) | Easy | Array, Hash Table, String | Normalize local part, count with a hash set |
+| 933 | [Number of Recent Calls](0933-number-of-recent-calls/solution.md) · [▶ animation](0933-number-of-recent-calls/animation.html) | Easy | Design, Queue, Data Stream | Queue as a sliding time window |
+| 938 | [Range Sum of BST](0938-range-sum-of-bst/solution.md) · [▶ animation](0938-range-sum-of-bst/animation.html) | Easy | Tree, Depth-First Search, Binary Search Tree, Binary Tree | DFS that prunes subtrees outside the range |
+| 941 | [Valid Mountain Array](0941-valid-mountain-array/solution.md) · [▶ animation](0941-valid-mountain-array/animation.html) | Easy | Array | Walk up, then walk down |
+| 942 | [DI String Match](0942-di-string-match/solution.md) · [▶ animation](0942-di-string-match/animation.html) | Easy | Array, Two Pointers, String, Greedy | Greedy with the lowest and highest unused numbers |
+| 944 | [Delete Columns to Make Sorted](0944-delete-columns-to-make-sorted/solution.md) · [▶ animation](0944-delete-columns-to-make-sorted/animation.html) | Easy | Array, String, Longest Increasing Subsequence | Check each column independently |
+| 953 | [Verifying an Alien Dictionary](0953-verifying-an-alien-dictionary/solution.md) · [▶ animation](0953-verifying-an-alien-dictionary/animation.html) | Easy | Array, Hash Table, String | Rank map and adjacent-pair comparison |
+| 961 | [N-Repeated Element in Size 2N Array](0961-n-repeated-element-in-size-2n-array/solution.md) · [▶ animation](0961-n-repeated-element-in-size-2n-array/animation.html) | Easy | Array, Hash Table, Pigeonhole Principle | Hash set: first value seen twice |
+| 965 | [Univalued Binary Tree](0965-univalued-binary-tree/solution.md) · [▶ animation](0965-univalued-binary-tree/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Iterative DFS comparing with the root value |
+| 976 | [Largest Perimeter Triangle](0976-largest-perimeter-triangle/solution.md) · [▶ animation](0976-largest-perimeter-triangle/animation.html) | Easy | Array, Math, Greedy, Sorting, Quicksort, Polygons | Sort descending and test consecutive triples |
+| 977 | [Squares of a Sorted Array](0977-squares-of-a-sorted-array/solution.md) · [▶ animation](0977-squares-of-a-sorted-array/animation.html) | Easy | Array, Two Pointers, Sorting | Two pointers from both ends, filling the result from the back |
+| 989 | [Add to Array-Form of Integer](0989-add-to-array-form-of-integer/solution.md) · [▶ animation](0989-add-to-array-form-of-integer/animation.html) | Easy | Array, Math | Digit-by-digit addition using k as the carry |
+| 993 | [Cousins in Binary Tree](0993-cousins-in-binary-tree/solution.md) · [▶ animation](0993-cousins-in-binary-tree/animation.html) | Easy | Tree, Depth-First Search, Breadth-First Search, Binary Tree | Level-order BFS tracking each node's parent |
+| 997 | [Find the Town Judge](0997-find-the-town-judge/solution.md) · [▶ animation](0997-find-the-town-judge/animation.html) | Easy | Array, Hash Table, Graph Theory | In-degree minus out-degree counting |
+| 999 | [Available Captures for Rook](0999-available-captures-for-rook/solution.md) · [▶ animation](0999-available-captures-for-rook/animation.html) | Easy | Array, Matrix, Simulation | Scan the four directions from the rook |
+| 1002 | [Find Common Characters](1002-find-common-characters/solution.md) · [▶ animation](1002-find-common-characters/animation.html) | Easy | Array, Hash Table, String | Minimum of per-word letter counts |
+| 1005 | [Maximize Sum Of Array After K Negations](1005-maximize-sum-of-array-after-k-negations/solution.md) · [▶ animation](1005-maximize-sum-of-array-after-k-negations/animation.html) | Easy | Array, Greedy, Sorting | Greedy: sort, flip negatives, spend leftover flips on the smallest value |
+| 1009 | [Complement of Base 10 Integer](1009-complement-of-base-10-integer/solution.md) · [▶ animation](1009-complement-of-base-10-integer/animation.html) | Easy | Bit Manipulation | XOR with an all-ones mask of the same width |
+| 1013 | [Partition Array Into Three Parts With Equal Sum](1013-partition-array-into-three-parts-with-equal-sum/solution.md) · [▶ animation](1013-partition-array-into-three-parts-with-equal-sum/animation.html) | Easy | Array, Greedy | Prefix sums with a greedy scan for the two cut points |
+| 1018 | [Binary Prefix Divisible By 5](1018-binary-prefix-divisible-by-5/solution.md) · [▶ animation](1018-binary-prefix-divisible-by-5/animation.html) | Easy | Array, Bit Manipulation | Running remainder mod 5 |
+| 1021 | [Remove Outermost Parentheses](1021-remove-outermost-parentheses/solution.md) · [▶ animation](1021-remove-outermost-parentheses/animation.html) | Easy | String, Stack, Bracket Sequences | Depth counter instead of a stack |
+| 1022 | [Sum of Root To Leaf Binary Numbers](1022-sum-of-root-to-leaf-binary-numbers/solution.md) · [▶ animation](1022-sum-of-root-to-leaf-binary-numbers/animation.html) | Easy | Tree, Depth-First Search, Binary Tree | DFS carrying the path's value (shift left, add bit) |
+| 1025 | [Divisor Game](1025-divisor-game/solution.md) · [▶ animation](1025-divisor-game/animation.html) | Easy | Math, Dynamic Programming, Brainteaser, Game Theory, Impartial Game | Parity argument (checked against a win/lose DP) |
+| 1030 | [Matrix Cells in Distance Order](1030-matrix-cells-in-distance-order/solution.md) · [▶ animation](1030-matrix-cells-in-distance-order/animation.html) | Easy | Array, Math, Geometry, Sorting, Matrix | Bucket sort by distance |
+| 1037 | [Valid Boomerang](1037-valid-boomerang/solution.md) · [▶ animation](1037-valid-boomerang/animation.html) | Easy | Array, Math, Geometry | Cross product is non-zero |
+| 1046 | [Last Stone Weight](1046-last-stone-weight/solution.md) · [▶ animation](1046-last-stone-weight/animation.html) | Easy | Array, Heap (Priority Queue) | Max-heap simulation |
+| 1047 | [Remove All Adjacent Duplicates In String](1047-remove-all-adjacent-duplicates-in-string/solution.md) · [▶ animation](1047-remove-all-adjacent-duplicates-in-string/animation.html) | Easy | String, Stack | Stack of kept characters |
+| 1051 | [Height Checker](1051-height-checker/solution.md) · [▶ animation](1051-height-checker/animation.html) | Easy | Array, Sorting, Counting Sort, Bubble Sort | Counting sort, then compare position by position |
+| 1071 | [Greatest Common Divisor of Strings](1071-greatest-common-divisor-of-strings/solution.md) · [▶ animation](1071-greatest-common-divisor-of-strings/animation.html) | Easy | Math, String, Euclidean Algorithm, Greatest Common Divisor | Concatenation test, then Euclid's gcd on the lengths |
+| 1078 | [Occurrences After Bigram](1078-occurrences-after-bigram/solution.md) · [▶ animation](1078-occurrences-after-bigram/animation.html) | Easy | String | Split into words and slide a window of three |
+| 1089 | [Duplicate Zeros](1089-duplicate-zeros/solution.md) · [▶ animation](1089-duplicate-zeros/animation.html) | Easy | Array, Two Pointers | Count the shift, then copy backwards in place |
+| 1103 | [Distribute Candies to People](1103-distribute-candies-to-people/solution.md) · [▶ animation](1103-distribute-candies-to-people/animation.html) | Easy | Math, Simulation | Simulate the growing handouts round by round |
+| 1108 | [Defanging an IP Address](1108-defanging-an-ip-address/solution.md) · [▶ animation](1108-defanging-an-ip-address/animation.html) | Easy | String | Build a new string, replacing each dot |
+| 1122 | [Relative Sort Array](1122-relative-sort-array/solution.md) · [▶ animation](1122-relative-sort-array/animation.html) | Easy | Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort | Counting sort guided by the order of arr2 |
+| 1128 | [Number of Equivalent Domino Pairs](1128-number-of-equivalent-domino-pairs/solution.md) · [▶ animation](1128-number-of-equivalent-domino-pairs/animation.html) | Easy | Array, Hash Table, Counting | Normalize each domino to a sorted key and count earlier equal keys |
+| 1137 | [N-th Tribonacci Number](1137-n-th-tribonacci-number/solution.md) · [▶ animation](1137-n-th-tribonacci-number/animation.html) | Easy | Math, Dynamic Programming, Memoization | Iterative DP with three rolling variables |
+| 1154 | [Day of the Year](1154-day-of-the-year/solution.md) · [▶ animation](1154-day-of-the-year/animation.html) | Easy | Math, String | Sum month lengths with the Gregorian leap-year rule |
 | 1160 | [Find Words That Can Be Formed by Characters](1160-find-words-that-can-be-formed-by-characters/solution.md) | Easy | Array, Hash Table, String, Counting | Letter count arrays |
 | 1175 | [Prime Arrangements](1175-prime-arrangements/solution.md) | Easy | Math, Primality Test, Sieve Theory, Prime Number Sieve | Sieve to count primes, then p! times (n - p)! modulo 1e9+7 |
 | 1184 | [Distance Between Bus Stops](1184-distance-between-bus-stops/solution.md) | Easy | Array | One direction's sum versus the total minus it |

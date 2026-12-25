@@ -1,6 +1,6 @@
 # 2401. Longest Nice Subarray
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-nice-subarray/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-nice-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

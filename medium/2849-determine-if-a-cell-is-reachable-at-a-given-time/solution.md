@@ -1,6 +1,6 @@
 # 2849. Determine if a Cell Is Reachable at a Given Time
 
-**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/determine-if-a-cell-is-reachable-at-a-given-time/)
+**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/determine-if-a-cell-is-reachable-at-a-given-time/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

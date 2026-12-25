@@ -1,6 +1,6 @@
 # 643. Maximum Average Subarray I
 
-**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-average-subarray-i/)
+**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-average-subarray-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

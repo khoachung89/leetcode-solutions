@@ -1,6 +1,6 @@
 # 3403. Find the Lexicographically Largest String From the Box I
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-lexicographically-largest-string-from-the-box-i/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-lexicographically-largest-string-from-the-box-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

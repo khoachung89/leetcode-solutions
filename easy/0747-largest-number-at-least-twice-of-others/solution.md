@@ -1,6 +1,6 @@
 # 747. Largest Number At Least Twice of Others
 
-**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/largest-number-at-least-twice-of-others/)
+**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/largest-number-at-least-twice-of-others/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

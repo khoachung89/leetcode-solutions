@@ -1,6 +1,6 @@
 # 3100. Water Bottles II
 
-**Difficulty:** Medium · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/water-bottles-ii/)
+**Difficulty:** Medium · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/water-bottles-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

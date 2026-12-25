@@ -1,6 +1,6 @@
 # 3196. Maximize Total Cost of Alternating Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximize-total-cost-of-alternating-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximize-total-cost-of-alternating-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

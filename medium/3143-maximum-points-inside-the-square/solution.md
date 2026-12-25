@@ -1,6 +1,6 @@
 # 3143. Maximum Points Inside the Square
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-inside-the-square/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-inside-the-square/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

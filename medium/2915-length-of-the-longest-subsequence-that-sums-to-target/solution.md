@@ -1,6 +1,6 @@
 # 2915. Length of the Longest Subsequence That Sums to Target
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

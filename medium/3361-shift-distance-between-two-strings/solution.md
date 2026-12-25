@@ -1,6 +1,6 @@
 # 3361. Shift Distance Between Two Strings
 
-**Difficulty:** Medium · **Tags:** Array, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/shift-distance-between-two-strings/)
+**Difficulty:** Medium · **Tags:** Array, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/shift-distance-between-two-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -50,7 +50,7 @@ flowchart TD
 | 82 | [Remove Duplicates from Sorted List II](#p0082) | Trung bình | Dummy head; unlink whole runs of repeated values |
 | 83 | [Remove Duplicates from Sorted List](#p0083) · [▶ Hoạt hình](../../easy/0083-remove-duplicates-from-sorted-list/animation.html) | Dễ | Single pass, unlinking a node when it repeats its predecessor |
 | 86 | [Partition List](#p0086) | Trung bình | Split into two dummy-headed lists (< x and >= x), then join them |
-| 92 | [Reverse Linked List II](#p0092) | Trung bình | Dummy head, then repeatedly move the next node to the front of the section |
+| 92 | [Reverse Linked List II](#p0092) · [▶ Hoạt hình](../../medium/0092-reverse-linked-list-ii/animation.html) | Trung bình | Dummy head, then repeatedly move the next node to the front of the section |
 | 138 | [Copy List with Random Pointer](#p0138) | Trung bình | Interleave copies with originals, then split (O(1) extra space) |
 | 141 | [Linked List Cycle](#p0141) · [▶ Hoạt hình](../../easy/0141-linked-list-cycle/animation.html) | Dễ | Floyd's slow and fast pointers |
 | 142 | [Linked List Cycle II](#p0142) | Trung bình | Floyd's cycle detection, then a second walk from the head to the entry |
@@ -77,10 +77,10 @@ flowchart TD
 | 2095 | [Delete the Middle Node of a Linked List](#p2095) | Trung bình | Slow and fast pointers with a head start |
 | 2130 | [Maximum Twin Sum of a Linked List](#p2130) | Trung bình | Slow/fast pointers, reverse the second half |
 | 2181 | [Merge Nodes in Between Zeros](#p2181) | Trung bình | One pass with a running sum, emit a node at each zero |
-| 2487 | [Remove Nodes From Linked List](#p2487) | Trung bình | Reverse, keep nodes not below the running maximum, reverse back |
-| 2807 | [Insert Greatest Common Divisors in Linked List](#p2807) | Trung bình | Single pass splicing a GCD node between neighbours |
-| 2816 | [Double a Number Represented as a Linked List](#p2816) | Trung bình | Look-ahead carry: next digit >= 5 adds one |
-| 3217 | [Delete Nodes From Linked List Present in Array](#p3217) | Trung bình | Hash set lookup with a dummy head |
+| 2487 | [Remove Nodes From Linked List](#p2487) · [▶ Hoạt hình](../../medium/2487-remove-nodes-from-linked-list/animation.html) | Trung bình | Reverse, keep nodes not below the running maximum, reverse back |
+| 2807 | [Insert Greatest Common Divisors in Linked List](#p2807) · [▶ Hoạt hình](../../medium/2807-insert-greatest-common-divisors-in-linked-list/animation.html) | Trung bình | Single pass splicing a GCD node between neighbours |
+| 2816 | [Double a Number Represented as a Linked List](#p2816) · [▶ Hoạt hình](../../medium/2816-double-a-number-represented-as-a-linked-list/animation.html) | Trung bình | Look-ahead carry: next digit >= 5 adds one |
+| 3217 | [Delete Nodes From Linked List Present in Array](#p3217) · [▶ Hoạt hình](../../medium/3217-delete-nodes-from-linked-list-present-in-array/animation.html) | Trung bình | Hash set lookup with a dummy head |
 | 3507 | [Minimum Pair Removal to Sort Array I](#p3507) | Dễ | Direct simulation |
 | 3510 | [Minimum Pair Removal to Sort Array II](#p3510) · [▶ Hoạt hình](../../hard/3510-minimum-pair-removal-to-sort-array-ii/animation.html) | Khó | Doubly linked list + lazy min-heap, counting inverted neighbours |
 
@@ -1231,7 +1231,7 @@ flowchart LR
 
 ## <a id="p0092"></a>92. Reverse Linked List II
 
-**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-linked-list-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0092-reverse-linked-list-ii/)
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-linked-list-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0092-reverse-linked-list-ii/) · **[▶ Xem hoạt hình](../../medium/0092-reverse-linked-list-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4221,7 +4221,7 @@ flowchart TD
 
 ## <a id="p2487"></a>2487. Remove Nodes From Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Stack, Recursion, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-nodes-from-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2487-remove-nodes-from-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Stack, Recursion, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-nodes-from-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2487-remove-nodes-from-linked-list/) · **[▶ Xem hoạt hình](../../medium/2487-remove-nodes-from-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4336,7 +4336,7 @@ Chú ý dùng `≥` chứ không phải `>`: các giá trị **bằng nhau** đ�
 
 ## <a id="p2807"></a>2807. Insert Greatest Common Divisors in Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Math, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2807-insert-greatest-common-divisors-in-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2807-insert-greatest-common-divisors-in-linked-list/) · **[▶ Xem hoạt hình](../../medium/2807-insert-greatest-common-divisors-in-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4437,7 +4437,7 @@ flowchart TD
 
 ## <a id="p2816"></a>2816. Double a Number Represented as a Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2816-double-a-number-represented-as-a-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2816-double-a-number-represented-as-a-linked-list/) · **[▶ Xem hoạt hình](../../medium/2816-double-a-number-represented-as-a-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4545,7 +4545,7 @@ Lưu ý thứ tự: khi sửa nút hiện tại ta đọc giá trị **gốc** c
 
 ## <a id="p3217"></a>3217. Delete Nodes From Linked List Present in Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/3217-delete-nodes-from-linked-list-present-in-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/3217-delete-nodes-from-linked-list-present-in-array/) · **[▶ Xem hoạt hình](../../medium/3217-delete-nodes-from-linked-list-present-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 

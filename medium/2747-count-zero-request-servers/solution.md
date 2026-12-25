@@ -1,6 +1,6 @@
 # 2747. Count Zero Request Servers
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-zero-request-servers/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-zero-request-servers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

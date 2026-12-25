@@ -1,6 +1,6 @@
 # 2767. Partition String Into Minimum Beautiful Substrings
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/partition-string-into-minimum-beautiful-substrings/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/partition-string-into-minimum-beautiful-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2607. Make K-Subarray Sums Equal
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/make-k-subarray-sums-equal/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/make-k-subarray-sums-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

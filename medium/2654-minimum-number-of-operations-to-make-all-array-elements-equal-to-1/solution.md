@@ -1,6 +1,6 @@
 # 2654. Minimum Number of Operations to Make All Array Elements Equal to 1
 
-**Difficulty:** Medium · **Tags:** Array, Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1/)
+**Difficulty:** Medium · **Tags:** Array, Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-all-array-elements-equal-to-1/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

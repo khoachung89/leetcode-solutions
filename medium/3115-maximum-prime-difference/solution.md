@@ -1,6 +1,6 @@
 # 3115. Maximum Prime Difference
 
-**Difficulty:** Medium · **Tags:** Array, Math, Number Theory, Primality Test · [Problem on LeetCode](https://leetcode.com/problems/maximum-prime-difference/)
+**Difficulty:** Medium · **Tags:** Array, Math, Number Theory, Primality Test · [Problem on LeetCode](https://leetcode.com/problems/maximum-prime-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3170. Lexicographically Minimum String After Removing Stars
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Stack, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-minimum-string-after-removing-stars/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Stack, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-minimum-string-after-removing-stars/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

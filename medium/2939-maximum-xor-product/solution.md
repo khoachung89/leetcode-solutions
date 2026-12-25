@@ -1,6 +1,6 @@
 # 2939. Maximum Xor Product
 
-**Difficulty:** Medium · **Tags:** Math, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-product/)
+**Difficulty:** Medium · **Tags:** Math, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-product/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

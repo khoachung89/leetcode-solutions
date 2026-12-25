@@ -1,6 +1,6 @@
 # 2498. Frog Jump II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/frog-jump-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/frog-jump-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

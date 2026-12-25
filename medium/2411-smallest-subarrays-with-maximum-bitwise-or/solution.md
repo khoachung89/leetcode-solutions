@@ -1,6 +1,6 @@
 # 2411. Smallest Subarrays With Maximum Bitwise OR
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/smallest-subarrays-with-maximum-bitwise-or/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/smallest-subarrays-with-maximum-bitwise-or/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

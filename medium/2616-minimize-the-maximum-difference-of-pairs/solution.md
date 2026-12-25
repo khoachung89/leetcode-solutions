@@ -1,6 +1,6 @@
 # 2616. Minimize the Maximum Difference of Pairs
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-difference-of-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

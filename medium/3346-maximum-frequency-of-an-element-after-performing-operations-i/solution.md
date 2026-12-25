@@ -1,6 +1,6 @@
 # 3346. Maximum Frequency of an Element After Performing Operations I
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -75,18 +75,18 @@ flowchart TD
 | 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) | Trung bình | Sort and take the largest gap |
 | 2386 | [Find the K-Sum of an Array](#p2386) · [▶ Hoạt hình](../../hard/2386-find-the-k-sum-of-an-array/animation.html) | Khó | Max sum minus the k-th smallest loss, found with a min-heap |
 | 2402 | [Meeting Rooms III](#p2402) · [▶ Hoạt hình](../../hard/2402-meeting-rooms-iii/animation.html) | Khó | Two heaps: free rooms by number, busy rooms by end time |
-| 2406 | [Divide Intervals Into Minimum Number of Groups](#p2406) | Trung bình | Sorted starts and ends, sweep for maximum overlap |
+| 2406 | [Divide Intervals Into Minimum Number of Groups](#p2406) · [▶ Hoạt hình](../../medium/2406-divide-intervals-into-minimum-number-of-groups/animation.html) | Trung bình | Sorted starts and ends, sweep for maximum overlap |
 | 2418 | [Sort the People](#p2418) | Dễ | Sort indexes by height in descending order |
-| 2456 | [Most Popular Video Creator](#p2456) | Trung bình | Hash maps of view totals and best video per creator |
-| 2462 | [Total Cost to Hire K Workers](#p2462) | Trung bình | Min-heap over two candidate ends with two pointers |
+| 2456 | [Most Popular Video Creator](#p2456) · [▶ Hoạt hình](../../medium/2456-most-popular-video-creator/animation.html) | Trung bình | Hash maps of view totals and best video per creator |
+| 2462 | [Total Cost to Hire K Workers](#p2462) · [▶ Hoạt hình](../../medium/2462-total-cost-to-hire-k-workers/animation.html) | Trung bình | Min-heap over two candidate ends with two pointers |
 | 2500 | [Delete Greatest Value in Each Row](#p2500) | Dễ | Sort each row, sum column maxima |
-| 2530 | [Maximal Score After Applying K Operations](#p2530) | Trung bình | Greedy with a max-heap |
+| 2530 | [Maximal Score After Applying K Operations](#p2530) · [▶ Hoạt hình](../../medium/2530-maximal-score-after-applying-k-operations/animation.html) | Trung bình | Greedy with a max-heap |
 | 2532 | [Time to Cross a Bridge](#p2532) · [▶ Hoạt hình](../../hard/2532-time-to-cross-a-bridge/animation.html) | Khó | Event simulation with four priority queues |
-| 2542 | [Maximum Subsequence Score](#p2542) | Trung bình | Sort by the minimum factor, min-heap of the k largest sums |
-| 2545 | [Sort the Students by Their Kth Score](#p2545) | Trung bình | Sort rows by a key column |
+| 2542 | [Maximum Subsequence Score](#p2542) · [▶ Hoạt hình](../../medium/2542-maximum-subsequence-score/animation.html) | Trung bình | Sort by the minimum factor, min-heap of the k largest sums |
+| 2545 | [Sort the Students by Their Kth Score](#p2545) · [▶ Hoạt hình](../../medium/2545-sort-the-students-by-their-kth-score/animation.html) | Trung bình | Sort rows by a key column |
 | 2551 | [Put Marbles in Bags](#p2551) · [▶ Hoạt hình](../../hard/2551-put-marbles-in-bags/animation.html) | Khó | Greedy: sort boundary pair sums |
 | 2558 | [Take Gifts From the Richest Pile](#p2558) | Dễ | Max-heap simulation |
-| 2593 | [Find Score of an Array After Marking All Elements](#p2593) | Trung bình | Sort indices by (value, index) and simulate marking |
+| 2593 | [Find Score of an Array After Marking All Elements](#p2593) · [▶ Hoạt hình](../../medium/2593-find-score-of-an-array-after-marking-all-elements/animation.html) | Trung bình | Sort indices by (value, index) and simulate marking |
 | 4055 | [Count Shadow Pairs II](#p4055) · [▶ Hoạt hình](../../hard/4055-count-shadow-pairs-ii/animation.html) | Khó | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
 | 4065 | [Rearrange Array by Removing Distinct Values](#p4065) | Dễ | Counting, then round-by-round output |
 | 4099 | [Minimum Operations to Sort With Locked Indices](#p4099) · [▶ Hoạt hình](../../medium/4099-minimum-operations-to-sort-with-locked-indices/animation.html) | Trung bình | Forced unlocks plus inversion count (Fenwick tree) |
@@ -4623,7 +4623,7 @@ Bước cuối cho thấy vì sao cặp `(giờ kết thúc, số phòng)` quan 
 
 ## <a id="p2406"></a>2406. Divide Intervals Into Minimum Number of Groups
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue), Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/) · [Lời giải 4 ngôn ngữ](../../medium/2406-divide-intervals-into-minimum-number-of-groups/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue), Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/) · [Lời giải 4 ngôn ngữ](../../medium/2406-divide-intervals-into-minimum-number-of-groups/) · **[▶ Xem hoạt hình](../../medium/2406-divide-intervals-into-minimum-number-of-groups/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4831,7 +4831,7 @@ flowchart TD
 
 ## <a id="p2456"></a>2456. Most Popular Video Creator
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/most-popular-video-creator/) · [Lời giải 4 ngôn ngữ](../../medium/2456-most-popular-video-creator/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/most-popular-video-creator/) · [Lời giải 4 ngôn ngữ](../../medium/2456-most-popular-video-creator/) · **[▶ Xem hoạt hình](../../medium/2456-most-popular-video-creator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4952,7 +4952,7 @@ flowchart TD
 
 ## <a id="p2462"></a>2462. Total Cost to Hire K Workers
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/total-cost-to-hire-k-workers/) · [Lời giải 4 ngôn ngữ](../../medium/2462-total-cost-to-hire-k-workers/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/total-cost-to-hire-k-workers/) · [Lời giải 4 ngôn ngữ](../../medium/2462-total-cost-to-hire-k-workers/) · **[▶ Xem hoạt hình](../../medium/2462-total-cost-to-hire-k-workers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5149,7 +5149,7 @@ flowchart LR
 
 ## <a id="p2530"></a>2530. Maximal Score After Applying K Operations
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-score-after-applying-k-operations/) · [Lời giải 4 ngôn ngữ](../../medium/2530-maximal-score-after-applying-k-operations/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-score-after-applying-k-operations/) · [Lời giải 4 ngôn ngữ](../../medium/2530-maximal-score-after-applying-k-operations/) · **[▶ Xem hoạt hình](../../medium/2530-maximal-score-after-applying-k-operations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5370,7 +5370,7 @@ Ví dụ nhỏ: `n = 1`, ba công nhân cùng có `right = 1`, `left` lần lư�
 
 ## <a id="p2542"></a>2542. Maximum Subsequence Score
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subsequence-score/) · [Lời giải 4 ngôn ngữ](../../medium/2542-maximum-subsequence-score/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subsequence-score/) · [Lời giải 4 ngôn ngữ](../../medium/2542-maximum-subsequence-score/) · **[▶ Xem hoạt hình](../../medium/2542-maximum-subsequence-score/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5482,7 +5482,7 @@ flowchart LR
 
 ## <a id="p2545"></a>2545. Sort the Students by Their Kth Score
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-students-by-their-kth-score/) · [Lời giải 4 ngôn ngữ](../../medium/2545-sort-the-students-by-their-kth-score/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-students-by-their-kth-score/) · [Lời giải 4 ngôn ngữ](../../medium/2545-sort-the-students-by-their-kth-score/) · **[▶ Xem hoạt hình](../../medium/2545-sort-the-students-by-their-kth-score/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5798,7 +5798,7 @@ Thao tác "thay đỉnh rồi đẩy xuống" (`heapreplace`) nhanh hơn "lấy 
 
 ## <a id="p2593"></a>2593. Find Score of an Array After Marking All Elements
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-score-of-an-array-after-marking-all-elements/) · [Lời giải 4 ngôn ngữ](../../medium/2593-find-score-of-an-array-after-marking-all-elements/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-score-of-an-array-after-marking-all-elements/) · [Lời giải 4 ngôn ngữ](../../medium/2593-find-score-of-an-array-after-marking-all-elements/) · **[▶ Xem hoạt hình](../../medium/2593-find-score-of-an-array-after-marking-all-elements/animation.html)**
 
 ### Bài toán hỏi gì
 

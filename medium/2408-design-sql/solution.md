@@ -1,6 +1,6 @@
 # 2408. Design SQL
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Design · [Problem on LeetCode](https://leetcode.com/problems/design-sql/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Design · [Problem on LeetCode](https://leetcode.com/problems/design-sql/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

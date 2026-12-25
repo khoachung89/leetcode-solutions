@@ -1,6 +1,6 @@
 # 2976. Minimum Cost to Convert String I
 
-**Difficulty:** Medium · **Tags:** Array, String, Graph Theory, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-i/)
+**Difficulty:** Medium · **Tags:** Array, String, Graph Theory, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2545. Sort the Students by Their Kth Score
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/sort-the-students-by-their-kth-score/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/sort-the-students-by-their-kth-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

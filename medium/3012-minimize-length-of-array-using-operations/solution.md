@@ -1,6 +1,6 @@
 # 3012. Minimize Length of Array Using Operations
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-length-of-array-using-operations/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-length-of-array-using-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

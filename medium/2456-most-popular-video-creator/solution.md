@@ -1,6 +1,6 @@
 # 2456. Most Popular Video Creator
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/most-popular-video-creator/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/most-popular-video-creator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

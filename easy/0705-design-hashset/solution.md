@@ -1,6 +1,6 @@
 # 705. Design HashSet
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Linked List, Design, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/design-hashset/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Linked List, Design, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/design-hashset/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

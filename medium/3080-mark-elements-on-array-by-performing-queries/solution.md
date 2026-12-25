@@ -1,6 +1,6 @@
 # 3080. Mark Elements on Array by Performing Queries
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/mark-elements-on-array-by-performing-queries/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/mark-elements-on-array-by-performing-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

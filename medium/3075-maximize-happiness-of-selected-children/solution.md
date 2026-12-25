@@ -1,6 +1,6 @@
 # 3075. Maximize Happiness of Selected Children
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-happiness-of-selected-children/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-happiness-of-selected-children/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

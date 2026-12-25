@@ -1,6 +1,6 @@
 # 1013. Partition Array Into Three Parts With Equal Sum
 
-**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/)
+**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/partition-array-into-three-parts-with-equal-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

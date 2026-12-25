@@ -1,6 +1,6 @@
 # 3234. Count the Number of Substrings With Dominant Ones
 
-**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-substrings-with-dominant-ones/)
+**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-substrings-with-dominant-ones/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

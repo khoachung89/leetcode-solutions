@@ -1,6 +1,6 @@
 # 2779. Maximum Beauty of an Array After Applying Operation
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-beauty-of-an-array-after-applying-operation/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-beauty-of-an-array-after-applying-operation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

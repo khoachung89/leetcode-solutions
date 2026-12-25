@@ -1,6 +1,6 @@
 # 2537. Count the Number of Good Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-good-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-good-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

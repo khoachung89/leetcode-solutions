@@ -1,6 +1,6 @@
 # 3016. Minimum Number of Pushes to Type Word II
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-pushes-to-type-word-ii/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-pushes-to-type-word-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2546. Apply Bitwise Operations to Make Strings Equal
 
-**Difficulty:** Medium · **Tags:** String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/apply-bitwise-operations-to-make-strings-equal/)
+**Difficulty:** Medium · **Tags:** String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/apply-bitwise-operations-to-make-strings-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

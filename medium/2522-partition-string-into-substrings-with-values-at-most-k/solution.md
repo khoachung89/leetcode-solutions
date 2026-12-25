@@ -1,6 +1,6 @@
 # 2522. Partition String Into Substrings With Values at Most K
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2512. Reward Top K Students
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/reward-top-k-students/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/reward-top-k-students/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

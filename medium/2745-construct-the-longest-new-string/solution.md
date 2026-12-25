@@ -1,6 +1,6 @@
 # 2745. Construct the Longest New String
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Greedy, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/construct-the-longest-new-string/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Greedy, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/construct-the-longest-new-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

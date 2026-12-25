@@ -1,6 +1,6 @@
 # 3163. String Compression III
 
-**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/string-compression-iii/)
+**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/string-compression-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

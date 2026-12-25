@@ -1,6 +1,6 @@
 # 3275. K-th Nearest Obstacle Queries
 
-**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/k-th-nearest-obstacle-queries/)
+**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/k-th-nearest-obstacle-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

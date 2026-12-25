@@ -1,6 +1,6 @@
 # 2981. Find Longest Special Substring That Occurs Thrice I
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Binary Search, Sliding Window, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-i/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Binary Search, Sliding Window, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

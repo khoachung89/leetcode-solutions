@@ -1,6 +1,6 @@
 # 1030. Matrix Cells in Distance Order
 
-**Difficulty:** Easy · **Tags:** Array, Math, Geometry, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/matrix-cells-in-distance-order/)
+**Difficulty:** Easy · **Tags:** Array, Math, Geometry, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/matrix-cells-in-distance-order/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

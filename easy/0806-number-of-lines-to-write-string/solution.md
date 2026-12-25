@@ -1,6 +1,6 @@
 # 806. Number of Lines To Write String
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-lines-to-write-string/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-lines-to-write-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

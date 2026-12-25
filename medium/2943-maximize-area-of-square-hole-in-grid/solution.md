@@ -1,6 +1,6 @@
 # 2943. Maximize Area of Square Hole in Grid
 
-**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-area-of-square-hole-in-grid/)
+**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-area-of-square-hole-in-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

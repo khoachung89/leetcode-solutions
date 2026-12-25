@@ -1,6 +1,6 @@
 # 3265. Count Almost Equal Pairs I
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-almost-equal-pairs-i/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-almost-equal-pairs-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

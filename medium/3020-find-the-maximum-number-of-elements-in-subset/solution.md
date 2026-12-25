@@ -1,6 +1,6 @@
 # 3020. Find the Maximum Number of Elements in Subset
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-number-of-elements-in-subset/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-number-of-elements-in-subset/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

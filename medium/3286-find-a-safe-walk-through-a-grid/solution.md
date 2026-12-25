@@ -1,6 +1,6 @@
 # 3286. Find a Safe Walk Through a Grid
 
-**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/find-a-safe-walk-through-a-grid/)
+**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/find-a-safe-walk-through-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

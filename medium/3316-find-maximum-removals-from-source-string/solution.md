@@ -1,6 +1,6 @@
 # 3316. Find Maximum Removals From Source String
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-removals-from-source-string/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-removals-from-source-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

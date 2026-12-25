@@ -1,6 +1,6 @@
 # 594. Longest Harmonious Subsequence
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sliding Window, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/longest-harmonious-subsequence/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sliding Window, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/longest-harmonious-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

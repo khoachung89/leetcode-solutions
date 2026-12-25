@@ -1,6 +1,6 @@
 # 2476. Closest Nodes Queries in a Binary Search Tree
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For every query value, report the largest tree value not above it and the smallest tree value not below it, using `-1` when no such value exists.

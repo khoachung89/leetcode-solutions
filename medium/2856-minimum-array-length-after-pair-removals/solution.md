@@ -1,6 +1,6 @@
 # 2856. Minimum Array Length After Pair Removals
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-array-length-after-pair-removals/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-array-length-after-pair-removals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

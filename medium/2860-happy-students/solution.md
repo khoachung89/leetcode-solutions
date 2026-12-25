@@ -1,6 +1,6 @@
 # 2860. Happy Students
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/happy-students/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/happy-students/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

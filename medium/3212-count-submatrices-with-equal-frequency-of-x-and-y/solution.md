@@ -1,6 +1,6 @@
 # 3212. Count Submatrices With Equal Frequency of X and Y
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-submatrices-with-equal-frequency-of-x-and-y/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-submatrices-with-equal-frequency-of-x-and-y/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A grid holds `'X'`, `'Y'` and `'.'`. Count the submatrices that contain the top-left cell, hold as many `X` as `Y`, and hold at least one `X`.

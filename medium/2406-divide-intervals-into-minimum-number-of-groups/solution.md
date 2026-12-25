@@ -1,6 +1,6 @@
 # 2406. Divide Intervals Into Minimum Number of Groups
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue), Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue), Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

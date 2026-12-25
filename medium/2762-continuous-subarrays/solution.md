@@ -1,6 +1,6 @@
 # 2762. Continuous Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/continuous-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/continuous-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

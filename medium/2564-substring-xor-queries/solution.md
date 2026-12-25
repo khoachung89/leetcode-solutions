@@ -1,6 +1,6 @@
 # 2564. Substring XOR Queries
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/substring-xor-queries/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/substring-xor-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

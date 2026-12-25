@@ -1,6 +1,6 @@
 # 3043. Find the Length of the Longest Common Prefix
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

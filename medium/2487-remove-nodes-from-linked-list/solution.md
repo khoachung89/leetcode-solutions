@@ -1,6 +1,6 @@
 # 2487. Remove Nodes From Linked List
 
-**Difficulty:** Medium · **Tags:** Linked List, Stack, Recursion, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/remove-nodes-from-linked-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Stack, Recursion, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/remove-nodes-from-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Delete every node of a singly linked list that has some strictly larger value somewhere after it, and return the head of what is left.

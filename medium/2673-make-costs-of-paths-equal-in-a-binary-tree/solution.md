@@ -1,6 +1,6 @@
 # 2673. Make Costs of Paths Equal in a Binary Tree
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/make-costs-of-paths-equal-in-a-binary-tree/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/make-costs-of-paths-equal-in-a-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

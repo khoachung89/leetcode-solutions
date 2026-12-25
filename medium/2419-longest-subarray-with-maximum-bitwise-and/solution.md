@@ -1,6 +1,6 @@
 # 2419. Longest Subarray With Maximum Bitwise AND
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

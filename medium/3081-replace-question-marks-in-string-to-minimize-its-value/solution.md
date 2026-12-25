@@ -1,6 +1,6 @@
 # 3081. Replace Question Marks in String to Minimize Its Value
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting · [Problem on LeetCode](https://leetcode.com/problems/replace-question-marks-in-string-to-minimize-its-value/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting · [Problem on LeetCode](https://leetcode.com/problems/replace-question-marks-in-string-to-minimize-its-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

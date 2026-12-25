@@ -1,6 +1,6 @@
 # 2433. Find The Original Array of Prefix Xor
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-original-array-of-prefix-xor/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-original-array-of-prefix-xor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

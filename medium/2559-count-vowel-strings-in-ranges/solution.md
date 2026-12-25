@@ -1,6 +1,6 @@
 # 2559. Count Vowel Strings in Ranges
 
-**Difficulty:** Medium · **Tags:** Array, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-vowel-strings-in-ranges/)
+**Difficulty:** Medium · **Tags:** Array, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-vowel-strings-in-ranges/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

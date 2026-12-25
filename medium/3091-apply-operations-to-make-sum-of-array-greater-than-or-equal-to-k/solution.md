@@ -1,6 +1,6 @@
 # 3091. Apply Operations to Make Sum of Array Greater Than or Equal to k
 
-**Difficulty:** Medium · **Tags:** Math, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k/)
+**Difficulty:** Medium · **Tags:** Math, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

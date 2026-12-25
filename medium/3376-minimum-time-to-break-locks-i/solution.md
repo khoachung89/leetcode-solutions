@@ -1,6 +1,6 @@
 # 3376. Minimum Time to Break Locks I
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Breadth-First Search, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-break-locks-i/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Breadth-First Search, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-break-locks-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

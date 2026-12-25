@@ -1,6 +1,6 @@
 # 3159. Find Occurrences of an Element in an Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/find-occurrences-of-an-element-in-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/find-occurrences-of-an-element-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

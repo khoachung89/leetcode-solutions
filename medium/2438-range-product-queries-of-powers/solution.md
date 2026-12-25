@@ -1,6 +1,6 @@
 # 2438. Range Product Queries of Powers
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-product-queries-of-powers/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-product-queries-of-powers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

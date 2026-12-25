@@ -1,6 +1,6 @@
 # 884. Uncommon Words from Two Sentences
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/uncommon-words-from-two-sentences/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/uncommon-words-from-two-sentences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

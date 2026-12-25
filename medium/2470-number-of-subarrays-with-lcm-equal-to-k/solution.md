@@ -1,6 +1,6 @@
 # 2470. Number of Subarrays With LCM Equal to K
 
-**Difficulty:** Medium · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/number-of-subarrays-with-lcm-equal-to-k/)
+**Difficulty:** Medium · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/number-of-subarrays-with-lcm-equal-to-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3218. Minimum Cost for Cutting Cake I
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-for-cutting-cake-i/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-for-cutting-cake-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

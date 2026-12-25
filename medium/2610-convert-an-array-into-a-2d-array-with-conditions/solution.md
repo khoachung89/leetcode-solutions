@@ -1,6 +1,6 @@
 # 2610. Convert an Array Into a 2D Array With Conditions
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/convert-an-array-into-a-2d-array-with-conditions/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/convert-an-array-into-a-2d-array-with-conditions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

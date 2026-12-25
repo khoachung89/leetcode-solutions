@@ -1,6 +1,6 @@
 # 2761. Prime Pairs With Target Sum
 
-**Difficulty:** Medium · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-pairs-with-target-sum/)
+**Difficulty:** Medium · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-pairs-with-target-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

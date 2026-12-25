@@ -1,6 +1,6 @@
 # 3133. Minimum Array End
 
-**Difficulty:** Medium · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-array-end/)
+**Difficulty:** Medium · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-array-end/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

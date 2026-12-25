@@ -1,6 +1,6 @@
 # 3224. Minimum Array Changes to Make Differences Equal
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-array-changes-to-make-differences-equal/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-array-changes-to-make-differences-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

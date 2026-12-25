@@ -1,6 +1,6 @@
 # 3015. Count the Number of Houses at a Certain Distance I
 
-**Difficulty:** Medium · **Tags:** Breadth-First Search, Graph Theory, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-i/)
+**Difficulty:** Medium · **Tags:** Breadth-First Search, Graph Theory, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-houses-at-a-certain-distance-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

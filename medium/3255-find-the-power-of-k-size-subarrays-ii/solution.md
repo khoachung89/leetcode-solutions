@@ -1,6 +1,6 @@
 # 3255. Find the Power of K-Size Subarrays II
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-power-of-k-size-subarrays-ii/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-power-of-k-size-subarrays-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

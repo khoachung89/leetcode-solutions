@@ -1,6 +1,6 @@
 # 976. Largest Perimeter Triangle
 
-**Difficulty:** Easy · **Tags:** Array, Math, Greedy, Sorting, Quicksort, Polygons · [Problem on LeetCode](https://leetcode.com/problems/largest-perimeter-triangle/)
+**Difficulty:** Easy · **Tags:** Array, Math, Greedy, Sorting, Quicksort, Polygons · [Problem on LeetCode](https://leetcode.com/problems/largest-perimeter-triangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

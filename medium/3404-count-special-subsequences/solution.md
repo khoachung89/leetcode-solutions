@@ -1,6 +1,6 @@
 # 3404. Count Special Subsequences
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-special-subsequences/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-special-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2526. Find Consecutive Integers from a Data Stream
 
-**Difficulty:** Medium · **Tags:** Hash Table, Design, Queue, Counting, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/find-consecutive-integers-from-a-data-stream/)
+**Difficulty:** Medium · **Tags:** Hash Table, Design, Queue, Counting, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/find-consecutive-integers-from-a-data-stream/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

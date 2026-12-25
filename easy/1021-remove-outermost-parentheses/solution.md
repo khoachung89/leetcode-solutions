@@ -1,6 +1,6 @@
 # 1021. Remove Outermost Parentheses
 
-**Difficulty:** Easy · **Tags:** String, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/remove-outermost-parentheses/)
+**Difficulty:** Easy · **Tags:** String, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/remove-outermost-parentheses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

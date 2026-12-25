@@ -1,6 +1,6 @@
 # 2967. Minimum Cost to Make Array Equalindromic
 
-**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equalindromic/)
+**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equalindromic/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

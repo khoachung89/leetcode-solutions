@@ -1,6 +1,6 @@
 # 2598. Smallest Missing Non-negative Integer After Operations
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/smallest-missing-non-negative-integer-after-operations/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/smallest-missing-non-negative-integer-after-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

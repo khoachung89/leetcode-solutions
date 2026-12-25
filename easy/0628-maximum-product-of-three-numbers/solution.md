@@ -1,6 +1,6 @@
 # 628. Maximum Product of Three Numbers
 
-**Difficulty:** Easy · **Tags:** Array, Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-three-numbers/)
+**Difficulty:** Easy · **Tags:** Array, Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-three-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

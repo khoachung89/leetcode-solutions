@@ -1,6 +1,6 @@
 # 3334. Find the Maximum Factor Score of Array
 
-**Difficulty:** Medium · **Tags:** Array, Math, Number Theory, Least Common Multiple · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-factor-score-of-array/)
+**Difficulty:** Medium · **Tags:** Array, Math, Number Theory, Least Common Multiple · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-factor-score-of-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

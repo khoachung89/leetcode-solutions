@@ -1,6 +1,6 @@
 # 1005. Maximize Sum Of Array After K Negations
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

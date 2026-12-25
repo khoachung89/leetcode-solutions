@@ -1,6 +1,6 @@
 # 2711. Difference of Number of Distinct Values on Diagonals
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/difference-of-number-of-distinct-values-on-diagonals/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/difference-of-number-of-distinct-values-on-diagonals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For each cell of a matrix, count the distinct values on its top-left to bottom-right diagonal strictly before the cell, and strictly after it. Return a matrix holding the absolute difference of the two counts.

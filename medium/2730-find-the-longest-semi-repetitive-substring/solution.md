@@ -1,6 +1,6 @@
 # 2730. Find the Longest Semi-Repetitive Substring
 
-**Difficulty:** Medium · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-longest-semi-repetitive-substring/)
+**Difficulty:** Medium · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-longest-semi-repetitive-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

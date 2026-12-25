@@ -1,6 +1,6 @@
 # 2523. Closest Prime Numbers in Range
 
-**Difficulty:** Medium · **Tags:** Math, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Problem on LeetCode](https://leetcode.com/problems/closest-prime-numbers-in-range/)
+**Difficulty:** Medium · **Tags:** Math, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Problem on LeetCode](https://leetcode.com/problems/closest-prime-numbers-in-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

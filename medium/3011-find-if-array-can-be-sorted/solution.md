@@ -1,6 +1,6 @@
 # 3011. Find if Array Can Be Sorted
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-if-array-can-be-sorted/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-if-array-can-be-sorted/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

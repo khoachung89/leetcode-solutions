@@ -1,6 +1,6 @@
 # 2466. Count Ways To Build Good Strings
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-build-good-strings/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-ways-to-build-good-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

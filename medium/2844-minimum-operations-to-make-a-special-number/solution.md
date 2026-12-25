@@ -1,6 +1,6 @@
 # 2844. Minimum Operations to Make a Special Number
 
-**Difficulty:** Medium · **Tags:** Math, String, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-special-number/)
+**Difficulty:** Medium · **Tags:** Math, String, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-special-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

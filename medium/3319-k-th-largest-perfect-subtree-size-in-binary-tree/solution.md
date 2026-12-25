@@ -1,6 +1,6 @@
 # 3319. K-th Largest Perfect Subtree Size in Binary Tree
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/k-th-largest-perfect-subtree-size-in-binary-tree/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/k-th-largest-perfect-subtree-size-in-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

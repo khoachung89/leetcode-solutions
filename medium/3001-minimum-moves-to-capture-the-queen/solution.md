@@ -1,6 +1,6 @@
 # 3001. Minimum Moves to Capture The Queen
 
-**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-capture-the-queen/)
+**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-capture-the-queen/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3040. Maximum Number of Operations With the Same Score II
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-ii/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3202. Find the Maximum Length of Valid Subsequence II
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-valid-subsequence-ii/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-valid-subsequence-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Given `nums` and `k`, find the longest subsequence in which every pair of neighbours has the same sum modulo `k`.

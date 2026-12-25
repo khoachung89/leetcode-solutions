@@ -1,6 +1,6 @@
 # 783. Minimum Distance Between BST Nodes
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-distance-between-bst-nodes/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-distance-between-bst-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

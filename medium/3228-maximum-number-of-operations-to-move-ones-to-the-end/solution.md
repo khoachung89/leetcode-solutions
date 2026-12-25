@@ -1,6 +1,6 @@
 # 3228. Maximum Number of Operations to Move Ones to the End
 
-**Difficulty:** Medium · **Tags:** String, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-operations-to-move-ones-to-the-end/)
+**Difficulty:** Medium · **Tags:** String, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-operations-to-move-ones-to-the-end/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

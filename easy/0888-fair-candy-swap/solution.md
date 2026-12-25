@@ -1,6 +1,6 @@
 # 888. Fair Candy Swap
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/fair-candy-swap/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/fair-candy-swap/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

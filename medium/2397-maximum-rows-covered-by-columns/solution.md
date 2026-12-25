@@ -1,6 +1,6 @@
 # 2397. Maximum Rows Covered by Columns
 
-**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-rows-covered-by-columns/)
+**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-rows-covered-by-columns/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

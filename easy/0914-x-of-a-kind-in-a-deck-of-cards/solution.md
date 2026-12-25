@@ -1,6 +1,6 @@
 # 914. X of a Kind in a Deck of Cards
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

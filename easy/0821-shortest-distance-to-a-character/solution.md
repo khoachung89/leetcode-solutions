@@ -1,6 +1,6 @@
 # 821. Shortest Distance to a Character
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/shortest-distance-to-a-character/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/shortest-distance-to-a-character/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

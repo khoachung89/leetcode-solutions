@@ -1,6 +1,6 @@
 # 2857. Count Pairs of Points With Distance k
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-points-with-distance-k/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-points-with-distance-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

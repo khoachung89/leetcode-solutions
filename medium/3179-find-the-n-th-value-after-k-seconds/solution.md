@@ -1,6 +1,6 @@
 # 3179. Find the N-th Value After K Seconds
 
-**Difficulty:** Medium · **Tags:** Array, Math, Simulation, Combinatorics, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-n-th-value-after-k-seconds/)
+**Difficulty:** Medium · **Tags:** Array, Math, Simulation, Combinatorics, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-n-th-value-after-k-seconds/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

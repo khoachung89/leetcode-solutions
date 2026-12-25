@@ -1,6 +1,6 @@
 # 3121. Count the Number of Special Characters II
 
-**Difficulty:** Medium · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-special-characters-ii/)
+**Difficulty:** Medium · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-special-characters-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

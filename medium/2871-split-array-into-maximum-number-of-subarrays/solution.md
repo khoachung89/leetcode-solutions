@@ -1,6 +1,6 @@
 # 2871. Split Array Into Maximum Number of Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/split-array-into-maximum-number-of-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/split-array-into-maximum-number-of-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2807. Insert Greatest Common Divisors in Linked List
 
-**Difficulty:** Medium · **Tags:** Linked List, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

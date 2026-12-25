@@ -1,6 +1,6 @@
 # 2971. Find Polygon With the Largest Perimeter
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Prefix Sum, Polygons · [Problem on LeetCode](https://leetcode.com/problems/find-polygon-with-the-largest-perimeter/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Prefix Sum, Polygons · [Problem on LeetCode](https://leetcode.com/problems/find-polygon-with-the-largest-perimeter/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

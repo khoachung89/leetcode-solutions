@@ -1,6 +1,6 @@
 # 2910. Minimum Number of Groups to Create a Valid Assignment
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-groups-to-create-a-valid-assignment/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-groups-to-create-a-valid-assignment/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

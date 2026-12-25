@@ -1,6 +1,6 @@
 # 2497. Maximum Star Sum of a Graph
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Graph Theory, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-star-sum-of-a-graph/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Graph Theory, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-star-sum-of-a-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

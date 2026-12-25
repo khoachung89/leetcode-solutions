@@ -1,6 +1,6 @@
 # 3296. Minimum Number of Seconds to Make Mountain Height Zero
 
-**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-seconds-to-make-mountain-height-zero/)
+**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-seconds-to-make-mountain-height-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

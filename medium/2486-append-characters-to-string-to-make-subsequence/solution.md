@@ -1,6 +1,6 @@
 # 2486. Append Characters to String to Make Subsequence
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/append-characters-to-string-to-make-subsequence/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/append-characters-to-string-to-make-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the fewest characters to add at the end of `s` so that `t` becomes a subsequence of the result.

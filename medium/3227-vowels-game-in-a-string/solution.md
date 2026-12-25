@@ -1,6 +1,6 @@
 # 3227. Vowels Game in a String
 
-**Difficulty:** Medium · **Tags:** Math, String, Brainteaser, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/vowels-game-in-a-string/)
+**Difficulty:** Medium · **Tags:** Math, String, Brainteaser, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/vowels-game-in-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

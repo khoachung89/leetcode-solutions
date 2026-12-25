@@ -1,6 +1,6 @@
 # 2391. Minimum Amount of Time to Collect Garbage
 
-**Difficulty:** Medium · **Tags:** Array, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-amount-of-time-to-collect-garbage/)
+**Difficulty:** Medium · **Tags:** Array, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-amount-of-time-to-collect-garbage/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

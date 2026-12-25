@@ -1,6 +1,6 @@
 # 2556. Disconnect Path in a Binary Matrix by at Most One Flip
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/disconnect-path-in-a-binary-matrix-by-at-most-one-flip/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/disconnect-path-in-a-binary-matrix-by-at-most-one-flip/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

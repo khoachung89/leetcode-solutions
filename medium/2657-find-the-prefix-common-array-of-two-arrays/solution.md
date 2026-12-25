@@ -1,6 +1,6 @@
 # 2657. Find the Prefix Common Array of Two Arrays
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-prefix-common-array-of-two-arrays/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-prefix-common-array-of-two-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

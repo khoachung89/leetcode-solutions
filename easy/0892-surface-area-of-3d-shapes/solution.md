@@ -1,6 +1,6 @@
 # 892. Surface Area of 3D Shapes
 
-**Difficulty:** Easy · **Tags:** Array, Math, Geometry, Matrix · [Problem on LeetCode](https://leetcode.com/problems/surface-area-of-3d-shapes/)
+**Difficulty:** Easy · **Tags:** Array, Math, Geometry, Matrix · [Problem on LeetCode](https://leetcode.com/problems/surface-area-of-3d-shapes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

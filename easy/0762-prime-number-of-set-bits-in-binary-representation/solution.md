@@ -1,6 +1,6 @@
 # 762. Prime Number of Set Bits in Binary Representation
 
-**Difficulty:** Easy · **Tags:** Math, Bit Manipulation, Primality Test · [Problem on LeetCode](https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/)
+**Difficulty:** Easy · **Tags:** Math, Bit Manipulation, Primality Test · [Problem on LeetCode](https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2482. Difference Between Ones and Zeros in Row and Column
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For each cell of a binary `m x n` matrix, compute (ones in its row + ones in its column) minus (zeros in its row + zeros in its column), and return the matrix of these values.

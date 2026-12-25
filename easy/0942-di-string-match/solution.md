@@ -1,6 +1,6 @@
 # 942. DI String Match
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/di-string-match/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/di-string-match/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

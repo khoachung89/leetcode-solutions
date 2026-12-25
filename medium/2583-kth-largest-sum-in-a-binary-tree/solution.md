@@ -1,6 +1,6 @@
 # 2583. Kth Largest Sum in a Binary Tree
 
-**Difficulty:** Medium · **Tags:** Tree, Breadth-First Search, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/kth-largest-sum-in-a-binary-tree/)
+**Difficulty:** Medium · **Tags:** Tree, Breadth-First Search, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/kth-largest-sum-in-a-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3211. Generate Binary Strings Without Adjacent Zeros
 
-**Difficulty:** Medium · **Tags:** String, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/)
+**Difficulty:** Medium · **Tags:** String, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 List every binary string of length `n` in which no two `0`s stand next to each other (equivalently, every length-2 window holds at least one `1`). Any order is fine.

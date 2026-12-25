@@ -1,6 +1,6 @@
 # 953. Verifying an Alien Dictionary
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/verifying-an-alien-dictionary/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/verifying-an-alien-dictionary/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

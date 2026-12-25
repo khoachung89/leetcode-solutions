@@ -1,6 +1,6 @@
 # 2919. Minimum Increment Operations to Make Array Beautiful
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-increment-operations-to-make-array-beautiful/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-increment-operations-to-make-array-beautiful/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

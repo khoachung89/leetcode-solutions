@@ -1,6 +1,6 @@
 # 2575. Find the Divisibility Array of a String
 
-**Difficulty:** Medium · **Tags:** Array, Math, String · [Problem on LeetCode](https://leetcode.com/problems/find-the-divisibility-array-of-a-string/)
+**Difficulty:** Medium · **Tags:** Array, Math, String · [Problem on LeetCode](https://leetcode.com/problems/find-the-divisibility-array-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A string of digits is read left to right. For each prefix, say whether the number it spells is a multiple of `m` (1) or not (0).

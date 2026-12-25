@@ -1,6 +1,6 @@
 # 3084. Count Substrings Starting and Ending with Given Character
 
-**Difficulty:** Medium · **Tags:** Math, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-starting-and-ending-with-given-character/)
+**Difficulty:** Medium · **Tags:** Math, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-starting-and-ending-with-given-character/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2831. Find the Longest Equal Subarray
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-longest-equal-subarray/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-longest-equal-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

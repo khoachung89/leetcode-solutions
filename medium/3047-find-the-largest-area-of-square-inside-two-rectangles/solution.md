@@ -1,6 +1,6 @@
 # 3047. Find the Largest Area of Square Inside Two Rectangles
 
-**Difficulty:** Medium · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/find-the-largest-area-of-square-inside-two-rectangles/)
+**Difficulty:** Medium · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/find-the-largest-area-of-square-inside-two-rectangles/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

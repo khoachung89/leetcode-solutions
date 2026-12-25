@@ -1,6 +1,6 @@
 # 3208. Alternating Groups II
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/alternating-groups-ii/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/alternating-groups-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Tiles colored 0 or 1 stand in a circle. Count the starting positions of `k` consecutive tiles (wrapping around) in which every two neighbours have different colors.

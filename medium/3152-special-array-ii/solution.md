@@ -1,6 +1,6 @@
 # 3152. Special Array II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/special-array-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/special-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

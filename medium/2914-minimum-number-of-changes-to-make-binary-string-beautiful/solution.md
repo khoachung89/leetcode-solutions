@@ -1,6 +1,6 @@
 # 2914. Minimum Number of Changes to Make Binary String Beautiful
 
-**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-changes-to-make-binary-string-beautiful/)
+**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-changes-to-make-binary-string-beautiful/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

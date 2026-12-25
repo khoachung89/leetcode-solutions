@@ -1,6 +1,6 @@
 # 3138. Minimum Length of Anagram Concatenation
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-length-of-anagram-concatenation/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-length-of-anagram-concatenation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

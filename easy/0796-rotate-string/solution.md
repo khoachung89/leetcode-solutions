@@ -1,6 +1,6 @@
 # 796. Rotate String
 
-**Difficulty:** Easy · **Tags:** String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/rotate-string/)
+**Difficulty:** Easy · **Tags:** String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/rotate-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

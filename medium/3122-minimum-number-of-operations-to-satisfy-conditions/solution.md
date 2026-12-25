@@ -1,6 +1,6 @@
 # 3122. Minimum Number of Operations to Satisfy Conditions
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-satisfy-conditions/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-satisfy-conditions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

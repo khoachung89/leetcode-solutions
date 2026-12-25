@@ -1,6 +1,6 @@
 # 3025. Find the Number of Ways to Place People I
 
-**Difficulty:** Medium · **Tags:** Array, Math, Geometry, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-ways-to-place-people-i/)
+**Difficulty:** Medium · **Tags:** Array, Math, Geometry, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-ways-to-place-people-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

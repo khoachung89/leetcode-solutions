@@ -1,6 +1,6 @@
 # 3393. Count Paths With the Given XOR Value
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/count-paths-with-the-given-xor-value/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/count-paths-with-the-given-xor-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

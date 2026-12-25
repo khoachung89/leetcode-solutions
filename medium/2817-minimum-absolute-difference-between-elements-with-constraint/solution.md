@@ -1,6 +1,6 @@
 # 2817. Minimum Absolute Difference Between Elements With Constraint
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3106. Lexicographically Smallest String After Operations With Constraint
 
-**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/)
+**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-operations-with-constraint/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

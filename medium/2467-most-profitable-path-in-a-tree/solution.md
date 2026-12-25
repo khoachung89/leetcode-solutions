@@ -1,6 +1,6 @@
 # 2467. Most Profitable Path in a Tree
 
-**Difficulty:** Medium · **Tags:** Array, Tree, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/most-profitable-path-in-a-tree/)
+**Difficulty:** Medium · **Tags:** Array, Tree, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/most-profitable-path-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

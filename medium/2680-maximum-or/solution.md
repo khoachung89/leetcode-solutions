@@ -1,6 +1,6 @@
 # 2680. Maximum OR
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-or/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-or/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

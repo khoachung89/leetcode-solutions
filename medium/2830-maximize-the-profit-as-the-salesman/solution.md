@@ -1,6 +1,6 @@
 # 2830. Maximize the Profit as the Salesman
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-profit-as-the-salesman/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-profit-as-the-salesman/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

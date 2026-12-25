@@ -1,6 +1,6 @@
 # 961. N-Repeated Element in Size 2N Array
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Pigeonhole Principle · [Problem on LeetCode](https://leetcode.com/problems/n-repeated-element-in-size-2n-array/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Pigeonhole Principle · [Problem on LeetCode](https://leetcode.com/problems/n-repeated-element-in-size-2n-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

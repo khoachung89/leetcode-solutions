@@ -1,6 +1,6 @@
 # 530. Minimum Absolute Difference in BST
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-in-bst/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Breadth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

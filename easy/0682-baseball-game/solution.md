@@ -1,6 +1,6 @@
 # 682. Baseball Game
 
-**Difficulty:** Easy · **Tags:** Array, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/baseball-game/)
+**Difficulty:** Easy · **Tags:** Array, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/baseball-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

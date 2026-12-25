@@ -1,6 +1,6 @@
 # 2870. Minimum Number of Operations to Make Array Empty
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-array-empty/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-array-empty/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

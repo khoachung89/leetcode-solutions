@@ -1,6 +1,6 @@
 # 3302. Find the Lexicographically Smallest Valid Sequence
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-the-lexicographically-smallest-valid-sequence/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-the-lexicographically-smallest-valid-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

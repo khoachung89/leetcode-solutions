@@ -1,6 +1,6 @@
 # 3066. Minimum Operations to Exceed Threshold Value II
 
-**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-exceed-threshold-value-ii/)
+**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-exceed-threshold-value-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

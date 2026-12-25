@@ -1,6 +1,6 @@
 # 561. Array Partition
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/array-partition/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/array-partition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

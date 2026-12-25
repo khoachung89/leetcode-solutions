@@ -1,6 +1,6 @@
 # 2789. Largest Element in an Array after Merge Operations
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-element-in-an-array-after-merge-operations/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-element-in-an-array-after-merge-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

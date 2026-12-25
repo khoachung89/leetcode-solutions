@@ -1,6 +1,6 @@
 # 3191. Minimum Operations to Make Binary Array Elements Equal to One I
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Queue, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Queue, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3325. Count Substrings With K-Frequency Characters I
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-with-k-frequency-characters-i/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-with-k-frequency-characters-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

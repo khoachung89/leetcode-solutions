@@ -1,6 +1,6 @@
 # 2924. Find Champion II
 
-**Difficulty:** Medium · **Tags:** Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-champion-ii/)
+**Difficulty:** Medium · **Tags:** Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-champion-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

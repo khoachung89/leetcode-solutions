@@ -1,6 +1,6 @@
 # 897. Increasing Order Search Tree
 
-**Difficulty:** Easy · **Tags:** Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/increasing-order-search-tree/)
+**Difficulty:** Easy · **Tags:** Stack, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/increasing-order-search-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

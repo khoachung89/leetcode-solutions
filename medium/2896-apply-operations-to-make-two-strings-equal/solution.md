@@ -1,6 +1,6 @@
 # 2896. Apply Operations to Make Two Strings Equal
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-make-two-strings-equal/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-make-two-strings-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

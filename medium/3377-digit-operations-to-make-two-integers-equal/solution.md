@@ -1,6 +1,6 @@
 # 3377. Digit Operations to Make Two Integers Equal
 
-**Difficulty:** Medium · **Tags:** Math, Graph Theory, Heap (Priority Queue), Number Theory, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/digit-operations-to-make-two-integers-equal/)
+**Difficulty:** Medium · **Tags:** Math, Graph Theory, Heap (Priority Queue), Number Theory, Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/digit-operations-to-make-two-integers-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

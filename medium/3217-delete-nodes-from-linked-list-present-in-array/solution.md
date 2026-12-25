@@ -1,6 +1,6 @@
 # 3217. Delete Nodes From Linked List Present in Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Remove from a linked list every node whose value appears in a given array, and return the head of what remains.

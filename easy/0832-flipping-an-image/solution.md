@@ -1,6 +1,6 @@
 # 832. Flipping an Image
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Bit Manipulation, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/flipping-an-image/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Bit Manipulation, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/flipping-an-image/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

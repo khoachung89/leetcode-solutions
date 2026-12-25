@@ -1,6 +1,6 @@
 # 2579. Count Total Number of Colored Cells
 
-**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/count-total-number-of-colored-cells/)
+**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/count-total-number-of-colored-cells/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

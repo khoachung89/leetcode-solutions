@@ -1,6 +1,6 @@
 # 2707. Extra Characters in a String
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Dynamic Programming, Trie · [Problem on LeetCode](https://leetcode.com/problems/extra-characters-in-a-string/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Dynamic Programming, Trie · [Problem on LeetCode](https://leetcode.com/problems/extra-characters-in-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Cut the string into non-overlapping dictionary words, leaving some characters unused. Return the smallest possible number of unused characters.

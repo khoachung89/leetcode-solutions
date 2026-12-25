@@ -1,6 +1,6 @@
 # 2457. Minimum Addition to Make Integer Beautiful
 
-**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-addition-to-make-integer-beautiful/)
+**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-addition-to-make-integer-beautiful/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

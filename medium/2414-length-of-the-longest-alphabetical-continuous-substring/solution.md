@@ -1,6 +1,6 @@
 # 2414. Length of the Longest Alphabetical Continuous Substring
 
-**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-alphabetical-continuous-substring/)
+**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/length-of-the-longest-alphabetical-continuous-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 744. Find Smallest Letter Greater Than Target
 
-**Difficulty:** Easy · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-smallest-letter-greater-than-target/)
+**Difficulty:** Easy · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-smallest-letter-greater-than-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

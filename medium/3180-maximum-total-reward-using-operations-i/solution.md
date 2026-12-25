@@ -1,6 +1,6 @@
 # 3180. Maximum Total Reward Using Operations I
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-reward-using-operations-i/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-reward-using-operations-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

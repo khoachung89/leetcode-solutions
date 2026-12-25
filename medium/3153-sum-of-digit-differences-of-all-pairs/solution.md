@@ -1,6 +1,6 @@
 # 3153. Sum of Digit Differences of All Pairs
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-digit-differences-of-all-pairs/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-digit-differences-of-all-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

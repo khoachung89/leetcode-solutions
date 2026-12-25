@@ -1,6 +1,6 @@
 # 2925. Maximum Score After Applying Operations on a Tree
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-after-applying-operations-on-a-tree/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Tree, Depth-First Search, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-after-applying-operations-on-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

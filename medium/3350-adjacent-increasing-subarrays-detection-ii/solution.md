@@ -1,6 +1,6 @@
 # 3350. Adjacent Increasing Subarrays Detection II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/adjacent-increasing-subarrays-detection-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/adjacent-increasing-subarrays-detection-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

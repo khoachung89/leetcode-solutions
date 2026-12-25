@@ -1,6 +1,6 @@
 # 3035. Maximum Palindromes After Operations
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-palindromes-after-operations/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-palindromes-after-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

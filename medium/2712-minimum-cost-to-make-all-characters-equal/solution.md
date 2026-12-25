@@ -1,6 +1,6 @@
 # 2712. Minimum Cost to Make All Characters Equal
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-all-characters-equal/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-all-characters-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A binary string can be changed by inverting a prefix ending at index `i` (cost `i + 1`) or a suffix starting at index `i` (cost `n - i`). Find the cheapest way to make every character the same.

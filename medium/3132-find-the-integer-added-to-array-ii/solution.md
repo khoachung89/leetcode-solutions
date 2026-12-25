@@ -1,6 +1,6 @@
 # 3132. Find the Integer Added to Array II
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-integer-added-to-array-ii/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/find-the-integer-added-to-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

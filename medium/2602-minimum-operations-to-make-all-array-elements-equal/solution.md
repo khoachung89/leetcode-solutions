@@ -1,6 +1,6 @@
 # 2602. Minimum Operations to Make All Array Elements Equal
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-all-array-elements-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

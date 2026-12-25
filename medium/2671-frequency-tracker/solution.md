@@ -1,6 +1,6 @@
 # 2671. Frequency Tracker
 
-**Difficulty:** Medium · **Tags:** Hash Table, Design · [Problem on LeetCode](https://leetcode.com/problems/frequency-tracker/)
+**Difficulty:** Medium · **Tags:** Hash Table, Design · [Problem on LeetCode](https://leetcode.com/problems/frequency-tracker/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

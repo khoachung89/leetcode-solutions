@@ -1,6 +1,6 @@
 # 2746. Decremental String Concatenation
 
-**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/decremental-string-concatenation/)
+**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/decremental-string-concatenation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

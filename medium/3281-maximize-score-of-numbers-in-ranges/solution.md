@@ -1,6 +1,6 @@
 # 3281. Maximize Score of Numbers in Ranges
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-score-of-numbers-in-ranges/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-score-of-numbers-in-ranges/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

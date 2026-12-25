@@ -1,6 +1,6 @@
 # 2560. House Robber IV
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/house-robber-iv/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/house-robber-iv/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

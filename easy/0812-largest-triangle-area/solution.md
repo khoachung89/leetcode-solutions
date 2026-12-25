@@ -1,6 +1,6 @@
 # 812. Largest Triangle Area
 
-**Difficulty:** Easy · **Tags:** Array, Math, Geometry, Polygons · [Problem on LeetCode](https://leetcode.com/problems/largest-triangle-area/)
+**Difficulty:** Easy · **Tags:** Array, Math, Geometry, Polygons · [Problem on LeetCode](https://leetcode.com/problems/largest-triangle-area/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

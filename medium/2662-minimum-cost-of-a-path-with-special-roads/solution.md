@@ -1,6 +1,6 @@
 # 2662. Minimum Cost of a Path With Special Roads
 
-**Difficulty:** Medium · **Tags:** Array, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-of-a-path-with-special-roads/)
+**Difficulty:** Medium · **Tags:** Array, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-of-a-path-with-special-roads/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

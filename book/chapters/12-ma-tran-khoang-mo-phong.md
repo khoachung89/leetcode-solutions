@@ -44,7 +44,7 @@ flowchart TD
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
 | 48 | [Rotate Image](#p0048) · [▶ Hoạt hình](../../medium/0048-rotate-image/animation.html) | Trung bình | Transpose, then reverse each row (in place) |
-| 54 | [Spiral Matrix](#p0054) | Trung bình | Walk the outer ring with four shrinking boundaries |
+| 54 | [Spiral Matrix](#p0054) · [▶ Hoạt hình](../../medium/0054-spiral-matrix/animation.html) | Trung bình | Walk the outer ring with four shrinking boundaries |
 | 56 | [Merge Intervals](#p0056) · [▶ Hoạt hình](../../medium/0056-merge-intervals/animation.html) | Trung bình | Sort by start, then extend or open a new interval in one sweep |
 | 57 | [Insert Interval](#p0057) · [▶ Hoạt hình](../../medium/0057-insert-interval/animation.html) | Trung bình | Three-phase linear scan: copy before, absorb overlaps, copy after |
 | 59 | [Spiral Matrix II](#p0059) · [▶ Hoạt hình](../../medium/0059-spiral-matrix-ii/animation.html) | Trung bình | Fill ring by ring with four shrinking boundaries |
@@ -57,25 +57,25 @@ flowchart TD
 | 495 | [Teemo Attacking](#p0495) · [▶ Hoạt hình](../../easy/0495-teemo-attacking/animation.html) | Dễ | Add the non-overlapping part of each interval |
 | 498 | [Diagonal Traverse](#p0498) | Trung bình | Walk diagonals by r + c, alternating direction |
 | 529 | [Minesweeper](#p0529) | Trung bình | BFS flood fill that stops at numbered squares |
-| 566 | [Reshape the Matrix](#p0566) | Dễ | Row-major index mapping |
-| 661 | [Image Smoother](#p0661) | Dễ | Clamp the 3x3 neighbourhood to the grid and average it |
-| 674 | [Longest Continuous Increasing Subsequence](#p0674) | Dễ | One pass tracking the length of the current rising run |
+| 566 | [Reshape the Matrix](#p0566) · [▶ Hoạt hình](../../easy/0566-reshape-the-matrix/animation.html) | Dễ | Row-major index mapping |
+| 661 | [Image Smoother](#p0661) · [▶ Hoạt hình](../../easy/0661-image-smoother/animation.html) | Dễ | Clamp the 3x3 neighbourhood to the grid and average it |
+| 674 | [Longest Continuous Increasing Subsequence](#p0674) · [▶ Hoạt hình](../../easy/0674-longest-continuous-increasing-subsequence/animation.html) | Dễ | One pass tracking the length of the current rising run |
 | 715 | [Range Module](#p0715) · [▶ Hoạt hình](../../hard/0715-range-module/animation.html) | Khó | Sorted disjoint intervals, merge on add and split on remove |
 | 729 | [My Calendar I](#p0729) | Trung bình | Sorted disjoint intervals, binary search for the neighbours |
 | 731 | [My Calendar II](#p0731) | Trung bình | Keep bookings and their pairwise overlaps; reject anything touching an overlap |
-| 733 | [Flood Fill](#p0733) | Dễ | Iterative DFS on the grid |
-| 766 | [Toeplitz Matrix](#p0766) | Dễ | Compare each cell with its upper-left neighbour |
+| 733 | [Flood Fill](#p0733) · [▶ Hoạt hình](../../easy/0733-flood-fill/animation.html) | Dễ | Iterative DFS on the grid |
+| 766 | [Toeplitz Matrix](#p0766) · [▶ Hoạt hình](../../easy/0766-toeplitz-matrix/animation.html) | Dễ | Compare each cell with its upper-left neighbour |
 | 794 | [Valid Tic-Tac-Toe State](#p0794) | Trung bình | Check move counts against who has a winning line |
-| 806 | [Number of Lines To Write String](#p0806) | Dễ | Greedy line filling simulation |
+| 806 | [Number of Lines To Write String](#p0806) · [▶ Hoạt hình](../../easy/0806-number-of-lines-to-write-string/animation.html) | Dễ | Greedy line filling simulation |
 | 807 | [Max Increase to Keep City Skyline](#p0807) | Trung bình | Row and column maxima |
 | 835 | [Image Overlap](#p0835) | Trung bình | Count shift vectors between pairs of ones |
-| 867 | [Transpose Matrix](#p0867) | Dễ | Build the n x m result with result[j][i] = matrix[i][j] |
+| 867 | [Transpose Matrix](#p0867) · [▶ Hoạt hình](../../easy/0867-transpose-matrix/animation.html) | Dễ | Build the n x m result with result[j][i] = matrix[i][j] |
 | 874 | [Walking Robot Simulation](#p0874) | Trung bình | Direction-vector simulation with a hash set of obstacles |
 | 885 | [Spiral Matrix III](#p0885) | Trung bình | Simulate the spiral with run lengths 1,1,2,2,3,3,... and keep only in-grid cells |
 | 950 | [Reveal Cards In Increasing Order](#p0950) | Trung bình | Queue simulation of positions |
 | 985 | [Sum of Even Numbers After Queries](#p0985) | Trung bình | Maintain the running even sum, adjusting only the changed element |
-| 999 | [Available Captures for Rook](#p0999) | Dễ | Scan the four directions from the rook |
-| 1030 | [Matrix Cells in Distance Order](#p1030) | Dễ | Bucket sort by distance |
+| 999 | [Available Captures for Rook](#p0999) · [▶ Hoạt hình](../../easy/0999-available-captures-for-rook/animation.html) | Dễ | Scan the four directions from the rook |
+| 1030 | [Matrix Cells in Distance Order](#p1030) · [▶ Hoạt hình](../../easy/1030-matrix-cells-in-distance-order/animation.html) | Dễ | Bucket sort by distance |
 | 1041 | [Robot Bounded In Circle](#p1041) | Trung bình | Simulate one pass, then check position and heading |
 | 1222 | [Queens That Can Attack the King](#p1222) | Trung bình | Walk the 8 rays out from the king |
 | 1260 | [Shift 2D Grid](#p1260) | Dễ | Index arithmetic on the flattened grid |
@@ -117,16 +117,16 @@ flowchart TD
 | 2352 | [Equal Row and Column Pairs](#p2352) | Trung bình | Hash rows, look up each column |
 | 2365 | [Task Scheduler II](#p2365) | Trung bình | Simulation with a map of next allowed day per task type |
 | 2373 | [Largest Local Values in a Matrix](#p2373) | Dễ | Scan every 3x3 window |
-| 2428 | [Maximum Sum of an Hourglass](#p2428) | Trung bình | Enumerate every 3 x 3 window |
+| 2428 | [Maximum Sum of an Hourglass](#p2428) · [▶ Hoạt hình](../../medium/2428-maximum-sum-of-an-hourglass/animation.html) | Trung bình | Enumerate every 3 x 3 window |
 | 2432 | [The Employee That Worked on the Longest Task](#p2432) | Dễ | One pass tracking the previous end time |
 | 2460 | [Apply Operations to an Array](#p2460) | Dễ | Simulation then stable zero compaction |
 | 2465 | [Number of Distinct Averages](#p2465) | Dễ | Sort, pair ends with two pointers, set of sums |
-| 2482 | [Difference Between Ones and Zeros in Row and Column](#p2482) | Trung bình | Precompute row and column counts of ones |
-| 2580 | [Count Ways to Group Overlapping Ranges](#p2580) | Trung bình | Sort and merge intervals, answer 2^blocks |
+| 2482 | [Difference Between Ones and Zeros in Row and Column](#p2482) · [▶ Hoạt hình](../../medium/2482-difference-between-ones-and-zeros-in-row-and-column/animation.html) | Trung bình | Precompute row and column counts of ones |
+| 2580 | [Count Ways to Group Overlapping Ranges](#p2580) · [▶ Hoạt hình](../../medium/2580-count-ways-to-group-overlapping-ranges/animation.html) | Trung bình | Sort and merge intervals, answer 2^blocks |
 | 2660 | [Determine the Winner of a Bowling Game](#p2660) | Dễ | Simulation with a look-back of two turns |
 | 2717 | [Semi-Ordered Permutation](#p2717) | Dễ | Find positions of 1 and n; subtract one swap when they cross |
 | 2739 | [Total Distance Traveled](#p2739) | Dễ | Simulate in steps of five litres |
-| 2906 | [Construct Product Matrix](#p2906) | Trung bình | Prefix and suffix products over the flattened grid |
+| 2906 | [Construct Product Matrix](#p2906) · [▶ Hoạt hình](../../medium/2906-construct-product-matrix/animation.html) | Trung bình | Prefix and suffix products over the flattened grid |
 | 3402 | [Minimum Operations to Make Columns Strictly Increasing](#p3402) | Dễ | Greedy: raise each cell to just above the one above it |
 | 3417 | [Zigzag Grid Traversal With Skip](#p3417) | Dễ | Simulate the snake order with one global take/skip flag |
 | 3433 | [Count Mentions Per User](#p3433) · [▶ Hoạt hình](../../medium/3433-count-mentions-per-user/animation.html) | Trung bình | Sort events, then simulate with online-again times |
@@ -266,7 +266,7 @@ Khi chuyển vị, chỉ duyệt các ô **phía trên đường chéo** (`j > i
 
 ## <a id="p0054"></a>54. Spiral Matrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/spiral-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0054-spiral-matrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/spiral-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0054-spiral-matrix/) · **[▶ Xem hoạt hình](../../medium/0054-spiral-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1718,7 +1718,7 @@ flowchart LR
 
 ## <a id="p0566"></a>566. Reshape the Matrix
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reshape-the-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0566-reshape-the-matrix/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reshape-the-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0566-reshape-the-matrix/) · **[▶ Xem hoạt hình](../../easy/0566-reshape-the-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1819,7 +1819,7 @@ Mỗi ô ghi "vị trí cũ → vị trí mới": vị trí cũ tính với `n =
 
 ## <a id="p0661"></a>661. Image Smoother
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/image-smoother/) · [Lời giải 4 ngôn ngữ](../../easy/0661-image-smoother/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/image-smoother/) · [Lời giải 4 ngôn ngữ](../../easy/0661-image-smoother/) · **[▶ Xem hoạt hình](../../easy/0661-image-smoother/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1922,7 +1922,7 @@ flowchart LR
 
 ## <a id="p0674"></a>674. Longest Continuous Increasing Subsequence
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-continuous-increasing-subsequence/) · [Lời giải 4 ngôn ngữ](../../easy/0674-longest-continuous-increasing-subsequence/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-continuous-increasing-subsequence/) · [Lời giải 4 ngôn ngữ](../../easy/0674-longest-continuous-increasing-subsequence/) · **[▶ Xem hoạt hình](../../easy/0674-longest-continuous-increasing-subsequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2359,7 +2359,7 @@ flowchart LR
 
 ## <a id="p0733"></a>733. Flood Fill
 
-**Độ khó:** Dễ · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/flood-fill/) · [Lời giải 4 ngôn ngữ](../../easy/0733-flood-fill/)
+**Độ khó:** Dễ · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/flood-fill/) · [Lời giải 4 ngôn ngữ](../../easy/0733-flood-fill/) · **[▶ Xem hoạt hình](../../easy/0733-flood-fill/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2473,7 +2473,7 @@ flowchart TD
 
 ## <a id="p0766"></a>766. Toeplitz Matrix
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/toeplitz-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0766-toeplitz-matrix/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/toeplitz-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0766-toeplitz-matrix/) · **[▶ Xem hoạt hình](../../easy/0766-toeplitz-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2683,7 +2683,7 @@ flowchart LR
 
 ## <a id="p0806"></a>806. Number of Lines To Write String
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-lines-to-write-string/) · [Lời giải 4 ngôn ngữ](../../easy/0806-number-of-lines-to-write-string/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-lines-to-write-string/) · [Lời giải 4 ngôn ngữ](../../easy/0806-number-of-lines-to-write-string/) · **[▶ Xem hoạt hình](../../easy/0806-number-of-lines-to-write-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2992,7 +2992,7 @@ flowchart TD
 
 ## <a id="p0867"></a>867. Transpose Matrix
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/transpose-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0867-transpose-matrix/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/transpose-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/0867-transpose-matrix/) · **[▶ Xem hoạt hình](../../easy/0867-transpose-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3522,7 +3522,7 @@ flowchart LR
 
 ## <a id="p0999"></a>999. Available Captures for Rook
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/available-captures-for-rook/) · [Lời giải 4 ngôn ngữ](../../easy/0999-available-captures-for-rook/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/available-captures-for-rook/) · [Lời giải 4 ngôn ngữ](../../easy/0999-available-captures-for-rook/) · **[▶ Xem hoạt hình](../../easy/0999-available-captures-for-rook/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3628,7 +3628,7 @@ flowchart TD
 
 ## <a id="p1030"></a>1030. Matrix Cells in Distance Order
 
-**Độ khó:** Dễ · **Tag:** Array, Math, Geometry, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/matrix-cells-in-distance-order/) · [Lời giải 4 ngôn ngữ](../../easy/1030-matrix-cells-in-distance-order/)
+**Độ khó:** Dễ · **Tag:** Array, Math, Geometry, Sorting, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/matrix-cells-in-distance-order/) · [Lời giải 4 ngôn ngữ](../../easy/1030-matrix-cells-in-distance-order/) · **[▶ Xem hoạt hình](../../easy/1030-matrix-cells-in-distance-order/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8254,7 +8254,7 @@ flowchart LR
 
 ## <a id="p2428"></a>2428. Maximum Sum of an Hourglass
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-an-hourglass/) · [Lời giải 4 ngôn ngữ](../../medium/2428-maximum-sum-of-an-hourglass/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-an-hourglass/) · [Lời giải 4 ngôn ngữ](../../medium/2428-maximum-sum-of-an-hourglass/) · **[▶ Xem hoạt hình](../../medium/2428-maximum-sum-of-an-hourglass/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8681,7 +8681,7 @@ flowchart TD
 
 ## <a id="p2482"></a>2482. Difference Between Ones and Zeros in Row and Column
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/) · [Lời giải 4 ngôn ngữ](../../medium/2482-difference-between-ones-and-zeros-in-row-and-column/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/difference-between-ones-and-zeros-in-row-and-column/) · [Lời giải 4 ngôn ngữ](../../medium/2482-difference-between-ones-and-zeros-in-row-and-column/) · **[▶ Xem hoạt hình](../../medium/2482-difference-between-ones-and-zeros-in-row-and-column/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8784,7 +8784,7 @@ flowchart TD
 
 ## <a id="p2580"></a>2580. Count Ways to Group Overlapping Ranges
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-ways-to-group-overlapping-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2580-count-ways-to-group-overlapping-ranges/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-ways-to-group-overlapping-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2580-count-ways-to-group-overlapping-ranges/) · **[▶ Xem hoạt hình](../../medium/2580-count-ways-to-group-overlapping-ranges/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9186,7 +9186,7 @@ flowchart TD
 
 ## <a id="p2906"></a>2906. Construct Product Matrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-product-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/2906-construct-product-matrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-product-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/2906-construct-product-matrix/) · **[▶ Xem hoạt hình](../../medium/2906-construct-product-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 2816. Double a Number Represented as a Linked List
 
-**Difficulty:** Medium · **Tags:** Linked List, Math, Stack · [Problem on LeetCode](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Math, Stack · [Problem on LeetCode](https://leetcode.com/problems/double-a-number-represented-as-a-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

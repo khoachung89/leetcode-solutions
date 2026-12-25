@@ -1,6 +1,6 @@
 # 3021. Alice and Bob Playing Flower Game
 
-**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/alice-and-bob-playing-flower-game/)
+**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/alice-and-bob-playing-flower-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

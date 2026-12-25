@@ -1,6 +1,6 @@
 # 2517. Maximum Tastiness of Candy Basket
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-tastiness-of-candy-basket/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-tastiness-of-candy-basket/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

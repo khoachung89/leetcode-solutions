@@ -1,6 +1,6 @@
 # 2780. Minimum Index of a Valid Split
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-index-of-a-valid-split/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-index-of-a-valid-split/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

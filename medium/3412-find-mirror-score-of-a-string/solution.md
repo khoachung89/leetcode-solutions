@@ -1,6 +1,6 @@
 # 3412. Find Mirror Score of a String
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-mirror-score-of-a-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-mirror-score-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3207. Maximum Points After Enemy Battles
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-after-enemy-battles/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-after-enemy-battles/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 You start with some energy and zero points. You may repeatedly either fight an enemy you can afford (spend its energy, gain a point, the enemy stays) or, once you own at least one point, absorb an unmarked enemy (gain its energy, the enemy is marked and gone). Return the most points you can collect.

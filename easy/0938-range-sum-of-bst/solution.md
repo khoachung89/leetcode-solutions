@@ -1,6 +1,6 @@
 # 938. Range Sum of BST
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/range-sum-of-bst/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/range-sum-of-bst/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 706. Design HashMap
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Linked List, Design, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/design-hashmap/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Linked List, Design, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/design-hashmap/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

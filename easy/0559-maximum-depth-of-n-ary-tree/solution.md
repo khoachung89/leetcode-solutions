@@ -1,6 +1,6 @@
 # 559. Maximum Depth of N-ary Tree
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 LeetCode calls the node class `Node`; here it is `NaryNode` (`val`, `children`).
 

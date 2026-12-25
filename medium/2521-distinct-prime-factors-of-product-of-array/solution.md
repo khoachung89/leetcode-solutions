@@ -1,6 +1,6 @@
 # 2521. Distinct Prime Factors of Product of Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Number Theory, Prime Factorization · [Problem on LeetCode](https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Number Theory, Prime Factorization · [Problem on LeetCode](https://leetcode.com/problems/distinct-prime-factors-of-product-of-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

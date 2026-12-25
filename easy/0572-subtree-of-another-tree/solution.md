@@ -1,6 +1,6 @@
 # 572. Subtree of Another Tree
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, String Matching, Binary Tree, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/subtree-of-another-tree/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, String Matching, Binary Tree, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/subtree-of-another-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

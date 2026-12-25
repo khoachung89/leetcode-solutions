@@ -1,6 +1,6 @@
 # 3362. Zero Array Transformation III
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue), Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/zero-array-transformation-iii/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting, Heap (Priority Queue), Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/zero-array-transformation-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

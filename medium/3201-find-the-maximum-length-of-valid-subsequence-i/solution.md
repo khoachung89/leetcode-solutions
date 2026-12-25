@@ -1,6 +1,6 @@
 # 3201. Find the Maximum Length of Valid Subsequence I
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-valid-subsequence-i/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-length-of-valid-subsequence-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Pick a subsequence in which every pair of neighbours has a sum of the same parity (all sums even, or all sums odd), and report the greatest length such a subsequence can have.

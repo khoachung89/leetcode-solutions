@@ -1,6 +1,6 @@
 # 2593. Find Score of an Array After Marking All Elements
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-score-of-an-array-after-marking-all-elements/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-score-of-an-array-after-marking-all-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

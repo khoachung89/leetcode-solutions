@@ -1,6 +1,6 @@
 # 2571. Minimum Operations to Reduce an Integer to 0
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-reduce-an-integer-to-0/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-reduce-an-integer-to-0/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In one move you may add or subtract any power of two. Find the fewest moves that turn a positive integer `n` into 0.

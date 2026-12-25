@@ -1,6 +1,6 @@
 # 2424. Longest Uploaded Prefix
 
-**Difficulty:** Medium · **Tags:** Hash Table, Binary Search, Union-Find, Design, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/longest-uploaded-prefix/)
+**Difficulty:** Medium · **Tags:** Hash Table, Binary Search, Union-Find, Design, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/longest-uploaded-prefix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

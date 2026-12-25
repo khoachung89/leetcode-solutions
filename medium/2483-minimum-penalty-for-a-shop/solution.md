@@ -1,6 +1,6 @@
 # 2483. Minimum Penalty for a Shop
 
-**Difficulty:** Medium · **Tags:** String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-penalty-for-a-shop/)
+**Difficulty:** Medium · **Tags:** String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-penalty-for-a-shop/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A string marks, hour by hour, whether customers came (`Y`) or not (`N`). Closing at hour `j` costs one point for every open hour with no customers and one point for every closed hour with customers. Return the earliest closing hour with the smallest cost.

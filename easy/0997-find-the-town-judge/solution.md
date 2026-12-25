@@ -1,6 +1,6 @@
 # 997. Find the Town Judge
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-the-town-judge/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-the-town-judge/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -53,11 +53,11 @@ flowchart TD
 | 47 | [Permutations II](#p0047) · [▶ Hoạt hình](../../medium/0047-permutations-ii/animation.html) | Trung bình | Sort, then backtrack using equal values only in index order |
 | 51 | [N-Queens](#p0051) · [▶ Hoạt hình](../../hard/0051-n-queens/animation.html) | Khó | Row-by-row backtracking with column and diagonal occupancy sets |
 | 52 | [N-Queens II](#p0052) · [▶ Hoạt hình](../../hard/0052-n-queens-ii/animation.html) | Khó | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
-| 77 | [Combinations](#p0077) | Trung bình | Backtracking over increasing numbers, pruned when too few remain |
+| 77 | [Combinations](#p0077) · [▶ Hoạt hình](../../medium/0077-combinations/animation.html) | Trung bình | Backtracking over increasing numbers, pruned when too few remain |
 | 78 | [Subsets](#p0078) | Trung bình | Iterative doubling: copy every subset so far and add the next number |
-| 79 | [Word Search](#p0079) | Trung bình | DFS backtracking from every cell, marking cells on the current path |
+| 79 | [Word Search](#p0079) · [▶ Hoạt hình](../../medium/0079-word-search/animation.html) | Trung bình | DFS backtracking from every cell, marking cells on the current path |
 | 90 | [Subsets II](#p0090) | Trung bình | Sort, then backtrack, skipping a repeated value at the same depth |
-| 93 | [Restore IP Addresses](#p0093) | Trung bình | Backtrack over four 1-3 digit parts, pruning by remaining length |
+| 93 | [Restore IP Addresses](#p0093) · [▶ Hoạt hình](../../medium/0093-restore-ip-addresses/animation.html) | Trung bình | Backtrack over four 1-3 digit parts, pruning by remaining length |
 | 131 | [Palindrome Partitioning](#p0131) | Trung bình | Backtracking over cut points with a precomputed palindrome table |
 | 216 | [Combination Sum III](#p0216) | Trung bình | Backtracking over increasing digits with sum pruning |
 | 282 | [Expression Add Operators](#p0282) · [▶ Hoạt hình](../../hard/0282-expression-add-operators/animation.html) | Khó | Backtracking that tracks the running value and the last term |
@@ -91,11 +91,11 @@ flowchart TD
 | 2065 | [Maximum Path Quality of a Graph](#p2065) · [▶ Hoạt hình](../../hard/2065-maximum-path-quality-of-a-graph/animation.html) | Khó | Backtracking DFS bounded by the time budget, with visit counts |
 | 2212 | [Maximum Points in an Archery Competition](#p2212) | Trung bình | Bitmask enumeration of the sections to win |
 | 2305 | [Fair Distribution of Cookies](#p2305) | Trung bình | Backtracking with branch-and-bound pruning |
-| 2397 | [Maximum Rows Covered by Columns](#p2397) | Trung bình | Enumerate column subsets as bitmasks |
-| 2698 | [Find the Punishment Number of an Integer](#p2698) | Trung bình | Backtracking over digit splits of i squared |
-| 2767 | [Partition String Into Minimum Beautiful Substrings](#p2767) | Trung bình | DP over cut positions with a set of powers |
-| 2850 | [Minimum Moves to Spread Stones Over Grid](#p2850) | Trung bình | Backtracking assignment of surplus stones to empty cells |
-| 3211 | [Generate Binary Strings Without Adjacent Zeros](#p3211) | Trung bình | Backtracking that never places two zeros in a row |
+| 2397 | [Maximum Rows Covered by Columns](#p2397) · [▶ Hoạt hình](../../medium/2397-maximum-rows-covered-by-columns/animation.html) | Trung bình | Enumerate column subsets as bitmasks |
+| 2698 | [Find the Punishment Number of an Integer](#p2698) · [▶ Hoạt hình](../../medium/2698-find-the-punishment-number-of-an-integer/animation.html) | Trung bình | Backtracking over digit splits of i squared |
+| 2767 | [Partition String Into Minimum Beautiful Substrings](#p2767) · [▶ Hoạt hình](../../medium/2767-partition-string-into-minimum-beautiful-substrings/animation.html) | Trung bình | DP over cut positions with a set of powers |
+| 2850 | [Minimum Moves to Spread Stones Over Grid](#p2850) · [▶ Hoạt hình](../../medium/2850-minimum-moves-to-spread-stones-over-grid/animation.html) | Trung bình | Backtracking assignment of surplus stones to empty cells |
+| 3211 | [Generate Binary Strings Without Adjacent Zeros](#p3211) · [▶ Hoạt hình](../../medium/3211-generate-binary-strings-without-adjacent-zeros/animation.html) | Trung bình | Backtracking that never places two zeros in a row |
 | 3483 | [Unique 3-Digit Even Numbers](#p3483) | Dễ | Enumerate candidates against digit counts |
 | 3646 | [Next Special Palindrome Number](#p3646) · [▶ Hoạt hình](../../hard/3646-next-special-palindrome-number/animation.html) | Khó | Precompute all candidates + binary search |
 | 3669 | [Balanced K-Factor Decomposition](#p3669) · [▶ Hoạt hình](../../medium/3669-balanced-k-factor-decomposition/animation.html) | Trung bình | Backtracking over divisors |
@@ -1137,7 +1137,7 @@ Phép `and full` sau khi dịch trái loại bỏ các tấn công đã "trượ
 
 ## <a id="p0077"></a>77. Combinations
 
-**Độ khó:** Trung bình · **Tag:** Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combinations/) · [Lời giải 4 ngôn ngữ](../../medium/0077-combinations/)
+**Độ khó:** Trung bình · **Tag:** Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/combinations/) · [Lời giải 4 ngôn ngữ](../../medium/0077-combinations/) · **[▶ Xem hoạt hình](../../medium/0077-combinations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1365,7 +1365,7 @@ Lưu ý khi tự viết: lấy kích thước `result` **trước** khi thêm (h
 
 ## <a id="p0079"></a>79. Word Search
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Depth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/word-search/) · [Lời giải 4 ngôn ngữ](../../medium/0079-word-search/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Backtracking, Depth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/word-search/) · [Lời giải 4 ngôn ngữ](../../medium/0079-word-search/) · **[▶ Xem hoạt hình](../../medium/0079-word-search/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1595,7 +1595,7 @@ flowchart LR
 
 ## <a id="p0093"></a>93. Restore IP Addresses
 
-**Độ khó:** Trung bình · **Tag:** String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/restore-ip-addresses/) · [Lời giải 4 ngôn ngữ](../../medium/0093-restore-ip-addresses/)
+**Độ khó:** Trung bình · **Tag:** String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/restore-ip-addresses/) · [Lời giải 4 ngôn ngữ](../../medium/0093-restore-ip-addresses/) · **[▶ Xem hoạt hình](../../medium/0093-restore-ip-addresses/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5483,7 +5483,7 @@ flowchart TD
 
 ## <a id="p2397"></a>2397. Maximum Rows Covered by Columns
 
-**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Bit Manipulation, Matrix, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-rows-covered-by-columns/) · [Lời giải 4 ngôn ngữ](../../medium/2397-maximum-rows-covered-by-columns/)
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking, Bit Manipulation, Matrix, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-rows-covered-by-columns/) · [Lời giải 4 ngôn ngữ](../../medium/2397-maximum-rows-covered-by-columns/) · **[▶ Xem hoạt hình](../../medium/2397-maximum-rows-covered-by-columns/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5599,7 +5599,7 @@ flowchart TD
 
 ## <a id="p2698"></a>2698. Find the Punishment Number of an Integer
 
-**Độ khó:** Trung bình · **Tag:** Math, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-punishment-number-of-an-integer/) · [Lời giải 4 ngôn ngữ](../../medium/2698-find-the-punishment-number-of-an-integer/)
+**Độ khó:** Trung bình · **Tag:** Math, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-punishment-number-of-an-integer/) · [Lời giải 4 ngôn ngữ](../../medium/2698-find-the-punishment-number-of-an-integer/) · **[▶ Xem hoạt hình](../../medium/2698-find-the-punishment-number-of-an-integer/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5706,7 +5706,7 @@ flowchart TD
 
 ## <a id="p2767"></a>2767. Partition String Into Minimum Beautiful Substrings
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Dynamic Programming, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-string-into-minimum-beautiful-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/2767-partition-string-into-minimum-beautiful-substrings/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Dynamic Programming, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-string-into-minimum-beautiful-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/2767-partition-string-into-minimum-beautiful-substrings/) · **[▶ Xem hoạt hình](../../medium/2767-partition-string-into-minimum-beautiful-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5815,7 +5815,7 @@ flowchart TD
 
 ## <a id="p2850"></a>2850. Minimum Moves to Spread Stones Over Grid
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Matrix, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2850-minimum-moves-to-spread-stones-over-grid/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Matrix, Bitmask · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-spread-stones-over-grid/) · [Lời giải 4 ngôn ngữ](../../medium/2850-minimum-moves-to-spread-stones-over-grid/) · **[▶ Xem hoạt hình](../../medium/2850-minimum-moves-to-spread-stones-over-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5925,7 +5925,7 @@ flowchart TD
 
 ## <a id="p3211"></a>3211. Generate Binary Strings Without Adjacent Zeros
 
-**Độ khó:** Trung bình · **Tag:** String, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/) · [Lời giải 4 ngôn ngữ](../../medium/3211-generate-binary-strings-without-adjacent-zeros/)
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/) · [Lời giải 4 ngôn ngữ](../../medium/3211-generate-binary-strings-without-adjacent-zeros/) · **[▶ Xem hoạt hình](../../medium/3211-generate-binary-strings-without-adjacent-zeros/animation.html)**
 
 ### Bài toán hỏi gì
 

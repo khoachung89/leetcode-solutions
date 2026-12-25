@@ -1,6 +1,6 @@
 # 2462. Total Cost to Hire K Workers
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/total-cost-to-hire-k-workers/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/total-cost-to-hire-k-workers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

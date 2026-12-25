@@ -1,6 +1,6 @@
 # 2905. Find Indices With Index and Value Difference II
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-ii/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

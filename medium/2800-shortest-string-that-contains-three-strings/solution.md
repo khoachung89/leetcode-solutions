@@ -1,6 +1,6 @@
 # 2800. Shortest String That Contains Three Strings
 
-**Difficulty:** Medium · **Tags:** String, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/shortest-string-that-contains-three-strings/)
+**Difficulty:** Medium · **Tags:** String, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/shortest-string-that-contains-three-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3371. Identify the Largest Outlier in an Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/identify-the-largest-outlier-in-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/identify-the-largest-outlier-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

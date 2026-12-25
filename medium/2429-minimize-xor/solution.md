@@ -1,6 +1,6 @@
 # 2429. Minimize XOR
 
-**Difficulty:** Medium · **Tags:** Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimize-xor/)
+**Difficulty:** Medium · **Tags:** Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimize-xor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2576. Find the Maximum Number of Marked Indices
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-number-of-marked-indices/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-maximum-number-of-marked-indices/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 You may repeatedly pick two unmarked indices `i` and `j` with `2 * nums[i] <= nums[j]` and mark both. Find the largest number of indices that can end up marked.

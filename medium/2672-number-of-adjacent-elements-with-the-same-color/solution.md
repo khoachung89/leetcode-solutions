@@ -1,6 +1,6 @@
 # 2672. Number of Adjacent Elements With the Same Color
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/number-of-adjacent-elements-with-the-same-color/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/number-of-adjacent-elements-with-the-same-color/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

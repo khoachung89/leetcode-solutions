@@ -1,6 +1,6 @@
 # 3335. Total Characters in String After Transformations I
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Dynamic Programming, Counting · [Problem on LeetCode](https://leetcode.com/problems/total-characters-in-string-after-transformations-i/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Dynamic Programming, Counting · [Problem on LeetCode](https://leetcode.com/problems/total-characters-in-string-after-transformations-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

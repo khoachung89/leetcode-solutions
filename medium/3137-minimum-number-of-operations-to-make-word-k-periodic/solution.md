@@ -1,6 +1,6 @@
 # 3137. Minimum Number of Operations to Make Word K-Periodic
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-word-k-periodic/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-word-k-periodic/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

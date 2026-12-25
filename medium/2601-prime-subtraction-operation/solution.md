@@ -1,6 +1,6 @@
 # 2601. Prime Subtraction Operation
 
-**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-subtraction-operation/)
+**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-subtraction-operation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

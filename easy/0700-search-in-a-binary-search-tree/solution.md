@@ -1,6 +1,6 @@
 # 700. Search in a Binary Search Tree
 
-**Difficulty:** Easy · **Tags:** Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/search-in-a-binary-search-tree/)
+**Difficulty:** Easy · **Tags:** Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/search-in-a-binary-search-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

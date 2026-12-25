@@ -1,6 +1,6 @@
 # 3085. Minimum Deletions to Make String K-Special
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-string-k-special/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-string-k-special/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

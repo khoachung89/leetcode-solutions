@@ -1,6 +1,6 @@
 # 2998. Minimum Number of Operations to Make X and Y Equal
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Breadth-First Search, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-x-and-y-equal/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Breadth-First Search, Memoization · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-x-and-y-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

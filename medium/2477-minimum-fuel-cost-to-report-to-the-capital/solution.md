@@ -1,6 +1,6 @@
 # 2477. Minimum Fuel Cost to Report to the Capital
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-fuel-cost-to-report-to-the-capital/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-fuel-cost-to-report-to-the-capital/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A tree of cities has the capital at node 0, and every other city sends one representative there. Cars hold a fixed number of seats, people may switch cars at any city, and each road a car drives costs one litre. Find the least total fuel.

@@ -1,6 +1,6 @@
 # 3409. Longest Subsequence With Decreasing Adjacent Difference
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-with-decreasing-adjacent-difference/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-with-decreasing-adjacent-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

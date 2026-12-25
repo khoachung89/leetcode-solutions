@@ -1,6 +1,6 @@
 # 2834. Find the Minimum Possible Sum of a Beautiful Array
 
-**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-the-minimum-possible-sum-of-a-beautiful-array/)
+**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/find-the-minimum-possible-sum-of-a-beautiful-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2975. Maximum Square Area by Removing Fences From a Field
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-square-area-by-removing-fences-from-a-field/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-square-area-by-removing-fences-from-a-field/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

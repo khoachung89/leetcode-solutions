@@ -1,6 +1,6 @@
 # 2555. Maximize Win From Two Segments
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximize-win-from-two-segments/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximize-win-from-two-segments/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

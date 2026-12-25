@@ -1,6 +1,6 @@
 # 2698. Find the Punishment Number of an Integer
 
-**Difficulty:** Medium · **Tags:** Math, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/find-the-punishment-number-of-an-integer/)
+**Difficulty:** Medium · **Tags:** Math, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/find-the-punishment-number-of-an-integer/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3128. Right Triangles
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Combinatorics, Counting · [Problem on LeetCode](https://leetcode.com/problems/right-triangles/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Combinatorics, Counting · [Problem on LeetCode](https://leetcode.com/problems/right-triangles/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

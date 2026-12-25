@@ -1,6 +1,6 @@
 # 3067. Count Pairs of Connectable Servers in a Weighted Tree Network
 
-**Difficulty:** Medium · **Tags:** Array, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-connectable-servers-in-a-weighted-tree-network/)
+**Difficulty:** Medium · **Tags:** Array, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-connectable-servers-in-a-weighted-tree-network/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

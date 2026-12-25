@@ -1,6 +1,6 @@
 # 2597. The Number of Beautiful Subsets
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Dynamic Programming, Backtracking, Sorting, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-beautiful-subsets/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Dynamic Programming, Backtracking, Sorting, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-beautiful-subsets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

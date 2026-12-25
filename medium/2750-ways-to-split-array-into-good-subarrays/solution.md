@@ -1,6 +1,6 @@
 # 2750. Ways to Split Array Into Good Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/ways-to-split-array-into-good-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/ways-to-split-array-into-good-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

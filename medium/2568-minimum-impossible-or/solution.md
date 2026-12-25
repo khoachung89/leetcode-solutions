@@ -1,6 +1,6 @@
 # 2568. Minimum Impossible OR
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/minimum-impossible-or/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/minimum-impossible-or/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Taking the bitwise OR of any non-empty subsequence of the array gives a set of reachable values. Return the smallest positive integer that is not reachable.

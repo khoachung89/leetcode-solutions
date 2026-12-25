@@ -1,6 +1,6 @@
 # 3394. Check if Grid can be Cut into Sections
 
-**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-grid-can-be-cut-into-sections/)
+**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-grid-can-be-cut-into-sections/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

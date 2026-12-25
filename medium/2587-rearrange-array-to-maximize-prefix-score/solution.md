@@ -1,6 +1,6 @@
 # 2587. Rearrange Array to Maximize Prefix Score
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/rearrange-array-to-maximize-prefix-score/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/rearrange-array-to-maximize-prefix-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

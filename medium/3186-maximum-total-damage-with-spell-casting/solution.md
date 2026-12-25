@@ -1,6 +1,6 @@
 # 3186. Maximum Total Damage With Spell Casting
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Dynamic Programming, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-damage-with-spell-casting/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Dynamic Programming, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-damage-with-spell-casting/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

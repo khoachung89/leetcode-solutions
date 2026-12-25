@@ -1,6 +1,6 @@
 # 2772. Apply Operations to Make All Array Elements Equal to Zero
 
-**Difficulty:** Medium · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-make-all-array-elements-equal-to-zero/)
+**Difficulty:** Medium · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/apply-operations-to-make-all-array-elements-equal-to-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

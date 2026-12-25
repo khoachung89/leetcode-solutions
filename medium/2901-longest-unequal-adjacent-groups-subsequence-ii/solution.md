@@ -1,6 +1,6 @@
 # 2901. Longest Unequal Adjacent Groups Subsequence II
 
-**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-unequal-adjacent-groups-subsequence-ii/)
+**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-unequal-adjacent-groups-subsequence-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

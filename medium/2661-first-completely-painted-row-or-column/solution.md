@@ -1,6 +1,6 @@
 # 2661. First Completely Painted Row or Column
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/first-completely-painted-row-or-column/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/first-completely-painted-row-or-column/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

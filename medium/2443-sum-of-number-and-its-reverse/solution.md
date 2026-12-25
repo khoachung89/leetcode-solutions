@@ -1,6 +1,6 @@
 # 2443. Sum of Number and Its Reverse
 
-**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-number-and-its-reverse/)
+**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-number-and-its-reverse/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -46,7 +46,7 @@ flowchart TD
 | 525 | [Contiguous Array](#p0525) | Trung bình | Map 0 to -1, earliest index of each prefix sum |
 | 560 | [Subarray Sum Equals K](#p0560) | Trung bình | Prefix sum with a hash map of counts |
 | 699 | [Falling Squares](#p0699) · [▶ Hoạt hình](../../hard/0699-falling-squares/animation.html) | Khó | Coordinate compression + segment tree with range assign / range max |
-| 724 | [Find Pivot Index](#p0724) | Dễ | Prefix sum against the total |
+| 724 | [Find Pivot Index](#p0724) · [▶ Hoạt hình](../../easy/0724-find-pivot-index/animation.html) | Dễ | Prefix sum against the total |
 | 732 | [My Calendar III](#p0732) · [▶ Hoạt hình](../../hard/0732-my-calendar-iii/animation.html) | Khó | Sweep line over a sorted map of +1/-1 events |
 | 798 | [Smallest Rotation with Highest Score](#p0798) · [▶ Hoạt hình](../../hard/0798-smallest-rotation-with-highest-score/animation.html) | Khó | Difference array over rotations (each element scores on a cyclic range of k) |
 | 848 | [Shifting Letters](#p0848) | Trung bình | Suffix sum of shifts, kept modulo 26 |
@@ -99,43 +99,43 @@ flowchart TD
 | 2286 | [Booking Concert Tickets in Groups](#p2286) · [▶ Hoạt hình](../../hard/2286-booking-concert-tickets-in-groups/animation.html) | Khó | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
 | 2381 | [Shifting Letters II](#p2381) | Trung bình | Difference array of range shifts, then prefix sum |
 | 2382 | [Maximum Segment Sum After Removals](#p2382) · [▶ Hoạt hình](../../hard/2382-maximum-segment-sum-after-removals/animation.html) | Khó | Reverse the removals and merge segments with union-find |
-| 2391 | [Minimum Amount of Time to Collect Garbage](#p2391) | Trung bình | Count units plus prefix travel to each kind's last house |
+| 2391 | [Minimum Amount of Time to Collect Garbage](#p2391) · [▶ Hoạt hình](../../medium/2391-minimum-amount-of-time-to-collect-garbage/animation.html) | Trung bình | Count units plus prefix travel to each kind's last house |
 | 2407 | [Longest Increasing Subsequence II](#p2407) · [▶ Hoạt hình](../../hard/2407-longest-increasing-subsequence-ii/animation.html) | Khó | DP over values with a max segment tree |
 | 2426 | [Number of Pairs Satisfying Inequality](#p2426) · [▶ Hoạt hình](../../hard/2426-number-of-pairs-satisfying-inequality/animation.html) | Khó | Rewrite as d[i] <= d[j] + diff, count with a Fenwick tree |
-| 2438 | [Range Product Queries of Powers](#p2438) | Trung bình | Prefix sums of exponents of the set bits |
-| 2483 | [Minimum Penalty for a Shop](#p2483) | Trung bình | One-pass running balance (prefix sum of +1/-1) |
-| 2536 | [Increment Submatrices by One](#p2536) | Trung bình | 2D difference array plus 2D prefix sum |
-| 2559 | [Count Vowel Strings in Ranges](#p2559) | Trung bình | Prefix sum over a 0/1 flag |
+| 2438 | [Range Product Queries of Powers](#p2438) · [▶ Hoạt hình](../../medium/2438-range-product-queries-of-powers/animation.html) | Trung bình | Prefix sums of exponents of the set bits |
+| 2483 | [Minimum Penalty for a Shop](#p2483) · [▶ Hoạt hình](../../medium/2483-minimum-penalty-for-a-shop/animation.html) | Trung bình | One-pass running balance (prefix sum of +1/-1) |
+| 2536 | [Increment Submatrices by One](#p2536) · [▶ Hoạt hình](../../medium/2536-increment-submatrices-by-one/animation.html) | Trung bình | 2D difference array plus 2D prefix sum |
+| 2559 | [Count Vowel Strings in Ranges](#p2559) · [▶ Hoạt hình](../../medium/2559-count-vowel-strings-in-ranges/animation.html) | Trung bình | Prefix sum over a 0/1 flag |
 | 2569 | [Handling Sum Queries After Update](#p2569) · [▶ Hoạt hình](../../hard/2569-handling-sum-queries-after-update/animation.html) | Khó | Segment tree with lazy range flip counting ones |
 | 2574 | [Left and Right Sum Differences](#p2574) | Dễ | Running left sum and remaining right sum |
-| 2588 | [Count the Number of Beautiful Subarrays](#p2588) | Trung bình | Prefix XOR with a hash map of counts |
-| 2615 | [Sum of Distances](#p2615) | Trung bình | Group indices by value, prefix sums of indices |
-| 2640 | [Find the Score of All Prefixes of an Array](#p2640) | Trung bình | Running prefix maximum and running sum |
+| 2588 | [Count the Number of Beautiful Subarrays](#p2588) · [▶ Hoạt hình](../../medium/2588-count-the-number-of-beautiful-subarrays/animation.html) | Trung bình | Prefix XOR with a hash map of counts |
+| 2615 | [Sum of Distances](#p2615) · [▶ Hoạt hình](../../medium/2615-sum-of-distances/animation.html) | Trung bình | Group indices by value, prefix sums of indices |
+| 2640 | [Find the Score of All Prefixes of an Array](#p2640) · [▶ Hoạt hình](../../medium/2640-find-the-score-of-all-prefixes-of-an-array/animation.html) | Trung bình | Running prefix maximum and running sum |
 | 2659 | [Make Array Empty](#p2659) · [▶ Hoạt hình](../../hard/2659-make-array-empty/animation.html) | Khó | Sort positions by value; count wrap-arounds |
 | 2681 | [Power of Heroes](#p2681) · [▶ Hoạt hình](../../hard/2681-power-of-heroes/animation.html) | Khó | Sort, fix the maximum, running weighted sum of minima |
-| 2772 | [Apply Operations to Make All Array Elements Equal to Zero](#p2772) | Trung bình | Greedy with a difference array |
-| 2817 | [Minimum Absolute Difference Between Elements With Constraint](#p2817) | Trung bình | Ordered set (Fenwick tree over ranks) with predecessor/successor queries |
-| 2845 | [Count of Interesting Subarrays](#p2845) | Trung bình | Prefix count modulo with a hash map |
+| 2772 | [Apply Operations to Make All Array Elements Equal to Zero](#p2772) · [▶ Hoạt hình](../../medium/2772-apply-operations-to-make-all-array-elements-equal-to-zero/animation.html) | Trung bình | Greedy with a difference array |
+| 2817 | [Minimum Absolute Difference Between Elements With Constraint](#p2817) · [▶ Hoạt hình](../../medium/2817-minimum-absolute-difference-between-elements-with-constraint/animation.html) | Trung bình | Ordered set (Fenwick tree over ranks) with predecessor/successor queries |
+| 2845 | [Count of Interesting Subarrays](#p2845) · [▶ Hoạt hình](../../medium/2845-count-of-interesting-subarrays/animation.html) | Trung bình | Prefix count modulo with a hash map |
 | 2873 | [Maximum Value of an Ordered Triplet I](#p2873) | Dễ | One pass tracking best prefix max and best difference |
-| 2874 | [Maximum Value of an Ordered Triplet II](#p2874) | Trung bình | One pass tracking best prefix max and best difference |
-| 2909 | [Minimum Sum of Mountain Triplets II](#p2909) | Trung bình | Prefix and suffix minimums around each peak |
+| 2874 | [Maximum Value of an Ordered Triplet II](#p2874) · [▶ Hoạt hình](../../medium/2874-maximum-value-of-an-ordered-triplet-ii/animation.html) | Trung bình | One pass tracking best prefix max and best difference |
+| 2909 | [Minimum Sum of Mountain Triplets II](#p2909) · [▶ Hoạt hình](../../medium/2909-minimum-sum-of-mountain-triplets-ii/animation.html) | Trung bình | Prefix and suffix minimums around each peak |
 | 2913 | [Subarrays Distinct Element Sum of Squares I](#p2913) | Dễ | Brute force over all subarrays with a set |
 | 2916 | [Subarrays Distinct Element Sum of Squares II](#p2916) · [▶ Hoạt hình](../../hard/2916-subarrays-distinct-element-sum-of-squares-ii/animation.html) | Khó | Sweep the right end with range-add range-sum Fenwick trees |
 | 2926 | [Maximum Balanced Subsequence Sum](#p2926) · [▶ Hoạt hình](../../hard/2926-maximum-balanced-subsequence-sum/animation.html) | Khó | DP on nums[i] - i with a Fenwick tree of prefix maxima |
-| 3026 | [Maximum Good Subarray Sum](#p3026) | Trung bình | Prefix sums with a hash map of the smallest prefix before each value |
-| 3070 | [Count Submatrices with Top-Left Element and Sum Less Than k](#p3070) | Trung bình | Running column sums over prefix rectangles |
+| 3026 | [Maximum Good Subarray Sum](#p3026) · [▶ Hoạt hình](../../medium/3026-maximum-good-subarray-sum/animation.html) | Trung bình | Prefix sums with a hash map of the smallest prefix before each value |
+| 3070 | [Count Submatrices with Top-Left Element and Sum Less Than k](#p3070) · [▶ Hoạt hình](../../medium/3070-count-submatrices-with-top-left-element-and-sum-less-than-k/animation.html) | Trung bình | Running column sums over prefix rectangles |
 | 3072 | [Distribute Elements Into Two Arrays II](#p3072) · [▶ Hoạt hình](../../hard/3072-distribute-elements-into-two-arrays-ii/animation.html) | Khó | Simulation with Fenwick trees over compressed values |
-| 3096 | [Minimum Levels to Gain More Points](#p3096) | Trung bình | Prefix sum against the total |
-| 3152 | [Special Array II](#p3152) | Trung bình | Prefix count of same-parity neighbours |
+| 3096 | [Minimum Levels to Gain More Points](#p3096) · [▶ Hoạt hình](../../medium/3096-minimum-levels-to-gain-more-points/animation.html) | Trung bình | Prefix sum against the total |
+| 3152 | [Special Array II](#p3152) · [▶ Hoạt hình](../../medium/3152-special-array-ii/animation.html) | Trung bình | Prefix count of same-parity neighbours |
 | 3161 | [Block Placement Queries](#p3161) · [▶ Hoạt hình](../../hard/3161-block-placement-queries/animation.html) | Khó | Offline reverse with max segment tree and union-find |
-| 3169 | [Count Days Without Meetings](#p3169) | Trung bình | Sort and merge intervals |
+| 3169 | [Count Days Without Meetings](#p3169) · [▶ Hoạt hình](../../medium/3169-count-days-without-meetings/animation.html) | Trung bình | Sort and merge intervals |
 | 3187 | [Peaks in Array](#p3187) · [▶ Hoạt hình](../../hard/3187-peaks-in-array/animation.html) | Khó | Fenwick tree over peak flags |
-| 3212 | [Count Submatrices With Equal Frequency of X and Y](#p3212) | Trung bình | 2D prefix sums of X minus Y and of X |
+| 3212 | [Count Submatrices With Equal Frequency of X and Y](#p3212) · [▶ Hoạt hình](../../medium/3212-count-submatrices-with-equal-frequency-of-x-and-y/animation.html) | Trung bình | 2D prefix sums of X minus Y and of X |
 | 3245 | [Alternating Groups III](#p3245) · [▶ Hoạt hình](../../hard/3245-alternating-groups-iii/animation.html) | Khó | Fenwick trees over break positions and over run lengths |
 | 3354 | [Make Array Elements Equal to Zero](#p3354) | Dễ | Prefix sums: compare the totals on both sides of each zero |
-| 3355 | [Zero Array Transformation I](#p3355) | Trung bình | Difference array of query coverage |
-| 3361 | [Shift Distance Between Two Strings](#p3361) | Trung bình | Circular prefix sums of shift costs |
-| 3381 | [Maximum Subarray Sum With Length Divisible by K](#p3381) | Trung bình | Prefix sums with minimum per index remainder |
+| 3355 | [Zero Array Transformation I](#p3355) · [▶ Hoạt hình](../../medium/3355-zero-array-transformation-i/animation.html) | Trung bình | Difference array of query coverage |
+| 3361 | [Shift Distance Between Two Strings](#p3361) · [▶ Hoạt hình](../../medium/3361-shift-distance-between-two-strings/animation.html) | Trung bình | Circular prefix sums of shift costs |
+| 3381 | [Maximum Subarray Sum With Length Divisible by K](#p3381) · [▶ Hoạt hình](../../medium/3381-maximum-subarray-sum-with-length-divisible-by-k/animation.html) | Trung bình | Prefix sums with minimum per index remainder |
 | 3427 | [Sum of Variable Length Subarrays](#p3427) | Dễ | Prefix sums |
 | 3432 | [Count Partitions with Even Sum Difference](#p3432) | Dễ | Parity of the total sum |
 | 3454 | [Separate Squares II](#p3454) · [▶ Hoạt hình](../../hard/3454-separate-squares-ii/animation.html) | Khó | Sweep line with a segment tree over x, then interpolate inside one strip |
@@ -1158,7 +1158,7 @@ Vì sao gán được thay vì "lấy max"? Độ cao mới `h` bằng max trên
 
 ## <a id="p0724"></a>724. Find Pivot Index
 
-**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-pivot-index/) · [Lời giải 4 ngôn ngữ](../../easy/0724-find-pivot-index/)
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-pivot-index/) · [Lời giải 4 ngôn ngữ](../../easy/0724-find-pivot-index/) · **[▶ Xem hoạt hình](../../easy/0724-find-pivot-index/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6981,7 +6981,7 @@ flowchart TD
 
 ## <a id="p2391"></a>2391. Minimum Amount of Time to Collect Garbage
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-amount-of-time-to-collect-garbage/) · [Lời giải 4 ngôn ngữ](../../medium/2391-minimum-amount-of-time-to-collect-garbage/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-amount-of-time-to-collect-garbage/) · [Lời giải 4 ngôn ngữ](../../medium/2391-minimum-amount-of-time-to-collect-garbage/) · **[▶ Xem hoạt hình](../../medium/2391-minimum-amount-of-time-to-collect-garbage/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7316,7 +7316,7 @@ Ngưỡng `d[j] + diff` có thể vượt ra ngoài miền `[-20000, 20000]`: k�
 
 ## <a id="p2438"></a>2438. Range Product Queries of Powers
 
-**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-product-queries-of-powers/) · [Lời giải 4 ngôn ngữ](../../medium/2438-range-product-queries-of-powers/)
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-product-queries-of-powers/) · [Lời giải 4 ngôn ngữ](../../medium/2438-range-product-queries-of-powers/) · **[▶ Xem hoạt hình](../../medium/2438-range-product-queries-of-powers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7423,7 +7423,7 @@ Kiểm tra lại: `1 · 2 · 4 · 8 = 64 = 2⁰⁺¹⁺²⁺³`.
 
 ## <a id="p2483"></a>2483. Minimum Penalty for a Shop
 
-**Độ khó:** Trung bình · **Tag:** String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-penalty-for-a-shop/) · [Lời giải 4 ngôn ngữ](../../medium/2483-minimum-penalty-for-a-shop/)
+**Độ khó:** Trung bình · **Tag:** String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-penalty-for-a-shop/) · [Lời giải 4 ngôn ngữ](../../medium/2483-minimum-penalty-for-a-shop/) · **[▶ Xem hoạt hình](../../medium/2483-minimum-penalty-for-a-shop/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7533,7 +7533,7 @@ flowchart TD
 
 ## <a id="p2536"></a>2536. Increment Submatrices by One
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/increment-submatrices-by-one/) · [Lời giải 4 ngôn ngữ](../../medium/2536-increment-submatrices-by-one/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/increment-submatrices-by-one/) · [Lời giải 4 ngôn ngữ](../../medium/2536-increment-submatrices-by-one/) · **[▶ Xem hoạt hình](../../medium/2536-increment-submatrices-by-one/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7639,7 +7639,7 @@ Ví dụ `n = 3`, truy vấn `[1,1,2,2]` và `[0,0,1,1]`: sau tổng tiền tố
 
 ## <a id="p2559"></a>2559. Count Vowel Strings in Ranges
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-vowel-strings-in-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2559-count-vowel-strings-in-ranges/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-vowel-strings-in-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2559-count-vowel-strings-in-ranges/) · **[▶ Xem hoạt hình](../../medium/2559-count-vowel-strings-in-ranges/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7967,7 +7967,7 @@ flowchart TD
 
 ## <a id="p2588"></a>2588. Count the Number of Beautiful Subarrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-beautiful-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2588-count-the-number-of-beautiful-subarrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-beautiful-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2588-count-the-number-of-beautiful-subarrays/) · **[▶ Xem hoạt hình](../../medium/2588-count-the-number-of-beautiful-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8071,7 +8071,7 @@ Hai mảng con đẹp tương ứng là `[3, 1, 2]` (giữa hai lần prefix = 4
 
 ## <a id="p2615"></a>2615. Sum of Distances
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-distances/) · [Lời giải 4 ngôn ngữ](../../medium/2615-sum-of-distances/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-distances/) · [Lời giải 4 ngôn ngữ](../../medium/2615-sum-of-distances/) · **[▶ Xem hoạt hình](../../medium/2615-sum-of-distances/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8177,7 +8177,7 @@ flowchart TD
 
 ## <a id="p2640"></a>2640. Find the Score of All Prefixes of an Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-score-of-all-prefixes-of-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/2640-find-the-score-of-all-prefixes-of-an-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-score-of-all-prefixes-of-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/2640-find-the-score-of-all-prefixes-of-an-array/) · **[▶ Xem hoạt hình](../../medium/2640-find-the-score-of-all-prefixes-of-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8495,7 +8495,7 @@ flowchart LR
 
 ## <a id="p2772"></a>2772. Apply Operations to Make All Array Elements Equal to Zero
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-make-all-array-elements-equal-to-zero/) · [Lời giải 4 ngôn ngữ](../../medium/2772-apply-operations-to-make-all-array-elements-equal-to-zero/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-make-all-array-elements-equal-to-zero/) · [Lời giải 4 ngôn ngữ](../../medium/2772-apply-operations-to-make-all-array-elements-equal-to-zero/) · **[▶ Xem hoạt hình](../../medium/2772-apply-operations-to-make-all-array-elements-equal-to-zero/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8607,7 +8607,7 @@ flowchart LR
 
 ## <a id="p2817"></a>2817. Minimum Absolute Difference Between Elements With Constraint
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) · [Lời giải 4 ngôn ngữ](../../medium/2817-minimum-absolute-difference-between-elements-with-constraint/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-elements-with-constraint/) · [Lời giải 4 ngôn ngữ](../../medium/2817-minimum-absolute-difference-between-elements-with-constraint/) · **[▶ Xem hoạt hình](../../medium/2817-minimum-absolute-difference-between-elements-with-constraint/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8717,7 +8717,7 @@ flowchart LR
 
 ## <a id="p2845"></a>2845. Count of Interesting Subarrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-interesting-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2845-count-of-interesting-subarrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-interesting-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2845-count-of-interesting-subarrays/) · **[▶ Xem hoạt hình](../../medium/2845-count-of-interesting-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8927,7 +8927,7 @@ flowchart TD
 
 ## <a id="p2874"></a>2874. Maximum Value of an Ordered Triplet II
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2874-maximum-value-of-an-ordered-triplet-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2874-maximum-value-of-an-ordered-triplet-ii/) · **[▶ Xem hoạt hình](../../medium/2874-maximum-value-of-an-ordered-triplet-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9030,7 +9030,7 @@ flowchart LR
 
 ## <a id="p2909"></a>2909. Minimum Sum of Mountain Triplets II
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-sum-of-mountain-triplets-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2909-minimum-sum-of-mountain-triplets-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-sum-of-mountain-triplets-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2909-minimum-sum-of-mountain-triplets-ii/) · **[▶ Xem hoạt hình](../../medium/2909-minimum-sum-of-mountain-triplets-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9451,7 +9451,7 @@ flowchart TD
 
 ## <a id="p3026"></a>3026. Maximum Good Subarray Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-good-subarray-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3026-maximum-good-subarray-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-good-subarray-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3026-maximum-good-subarray-sum/) · **[▶ Xem hoạt hình](../../medium/3026-maximum-good-subarray-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9558,7 +9558,7 @@ Ghi `minBefore[v]` trước khi tra không gây lỗi ghép `i = j` vì `k ≥ 1
 
 ## <a id="p3070"></a>3070. Count Submatrices with Top-Left Element and Sum Less Than k
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-top-left-element-and-sum-less-than-k/) · [Lời giải 4 ngôn ngữ](../../medium/3070-count-submatrices-with-top-left-element-and-sum-less-than-k/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-top-left-element-and-sum-less-than-k/) · [Lời giải 4 ngôn ngữ](../../medium/3070-count-submatrices-with-top-left-element-and-sum-less-than-k/) · **[▶ Xem hoạt hình](../../medium/3070-count-submatrices-with-top-left-element-and-sum-less-than-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9777,7 +9777,7 @@ flowchart LR
 
 ## <a id="p3096"></a>3096. Minimum Levels to Gain More Points
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-levels-to-gain-more-points/) · [Lời giải 4 ngôn ngữ](../../medium/3096-minimum-levels-to-gain-more-points/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-levels-to-gain-more-points/) · [Lời giải 4 ngôn ngữ](../../medium/3096-minimum-levels-to-gain-more-points/) · **[▶ Xem hoạt hình](../../medium/3096-minimum-levels-to-gain-more-points/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9878,7 +9878,7 @@ flowchart TD
 
 ## <a id="p3152"></a>3152. Special Array II
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/special-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3152-special-array-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/special-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3152-special-array-ii/) · **[▶ Xem hoạt hình](../../medium/3152-special-array-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10101,7 +10101,7 @@ Khi xóa vật cản `p` có hàng xóm `a` (trái) và `b` (phải): đặt gi�
 
 ## <a id="p3169"></a>3169. Count Days Without Meetings
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-days-without-meetings/) · [Lời giải 4 ngôn ngữ](../../medium/3169-count-days-without-meetings/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-days-without-meetings/) · [Lời giải 4 ngôn ngữ](../../medium/3169-count-days-without-meetings/) · **[▶ Xem hoạt hình](../../medium/3169-count-days-without-meetings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10318,7 +10318,7 @@ Lưu ý: đoạn có độ dài 1 hoặc 2 (`r - l < 2`) không có chỉ số b
 
 ## <a id="p3212"></a>3212. Count Submatrices With Equal Frequency of X and Y
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-equal-frequency-of-x-and-y/) · [Lời giải 4 ngôn ngữ](../../medium/3212-count-submatrices-with-equal-frequency-of-x-and-y/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-equal-frequency-of-x-and-y/) · [Lời giải 4 ngôn ngữ](../../medium/3212-count-submatrices-with-equal-frequency-of-x-and-y/) · **[▶ Xem hoạt hình](../../medium/3212-count-submatrices-with-equal-frequency-of-x-and-y/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10647,7 +10647,7 @@ flowchart LR
 
 ## <a id="p3355"></a>3355. Zero Array Transformation I
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/zero-array-transformation-i/) · [Lời giải 4 ngôn ngữ](../../medium/3355-zero-array-transformation-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/zero-array-transformation-i/) · [Lời giải 4 ngôn ngữ](../../medium/3355-zero-array-transformation-i/) · **[▶ Xem hoạt hình](../../medium/3355-zero-array-transformation-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10750,7 +10750,7 @@ flowchart TD
 
 ## <a id="p3361"></a>3361. Shift Distance Between Two Strings
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/shift-distance-between-two-strings/) · [Lời giải 4 ngôn ngữ](../../medium/3361-shift-distance-between-two-strings/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/shift-distance-between-two-strings/) · [Lời giải 4 ngôn ngữ](../../medium/3361-shift-distance-between-two-strings/) · **[▶ Xem hoạt hình](../../medium/3361-shift-distance-between-two-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10863,7 +10863,7 @@ Ví dụ: `s = "abab"`, `t = "baba"`, `nextCost[a] = 100`, `previousCost[a] = 1`
 
 ## <a id="p3381"></a>3381. Maximum Subarray Sum With Length Divisible by K
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-with-length-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../medium/3381-maximum-subarray-sum-with-length-divisible-by-k/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-with-length-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../medium/3381-maximum-subarray-sum-with-length-divisible-by-k/) · **[▶ Xem hoạt hình](../../medium/3381-maximum-subarray-sum-with-length-divisible-by-k/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 1025. Divisor Game
 
-**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Brainteaser, Game Theory, Impartial Game · [Problem on LeetCode](https://leetcode.com/problems/divisor-game/)
+**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Brainteaser, Game Theory, Impartial Game · [Problem on LeetCode](https://leetcode.com/problems/divisor-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

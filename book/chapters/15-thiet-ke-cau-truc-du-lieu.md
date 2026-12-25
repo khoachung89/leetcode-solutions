@@ -53,13 +53,13 @@ flowchart TD
 | 535 | [Encode and Decode TinyURL](#p0535) | Trung bình | Counter in base 62 with two hash maps |
 | 622 | [Design Circular Queue](#p0622) | Trung bình | Ring buffer with head index and count |
 | 641 | [Design Circular Deque](#p0641) | Trung bình | Ring buffer with head index and count |
-| 703 | [Kth Largest Element in a Stream](#p0703) | Dễ | Min-heap of size k |
-| 705 | [Design HashSet](#p0705) | Dễ | Bucket array with separate chaining |
-| 706 | [Design HashMap](#p0706) | Dễ | Bucket array with separate chaining of key-value pairs |
+| 703 | [Kth Largest Element in a Stream](#p0703) · [▶ Hoạt hình](../../easy/0703-kth-largest-element-in-a-stream/animation.html) | Dễ | Min-heap of size k |
+| 705 | [Design HashSet](#p0705) · [▶ Hoạt hình](../../easy/0705-design-hashset/animation.html) | Dễ | Bucket array with separate chaining |
+| 706 | [Design HashMap](#p0706) · [▶ Hoạt hình](../../easy/0706-design-hashmap/animation.html) | Dễ | Bucket array with separate chaining of key-value pairs |
 | 855 | [Exam Room](#p0855) | Trung bình | Sorted list of taken seats; scan the gaps and the two ends on each seat |
 | 895 | [Maximum Frequency Stack](#p0895) · [▶ Hoạt hình](../../hard/0895-maximum-frequency-stack/animation.html) | Khó | One stack per frequency level plus a count map |
 | 900 | [RLE Iterator](#p0900) | Trung bình | Pointer into the run-length pairs, consuming counts in place |
-| 933 | [Number of Recent Calls](#p0933) | Dễ | Queue as a sliding time window |
+| 933 | [Number of Recent Calls](#p0933) · [▶ Hoạt hình](../../easy/0933-number-of-recent-calls/animation.html) | Dễ | Queue as a sliding time window |
 | 1146 | [Snapshot Array](#p1146) | Trung bình | Per-index change history with binary search by snap id |
 | 1172 | [Dinner Plate Stacks](#p1172) · [▶ Hoạt hình](../../hard/1172-dinner-plate-stacks/animation.html) | Khó | List of stacks plus a lazy min-heap of indexes with room |
 | 1206 | [Design Skiplist](#p1206) · [▶ Hoạt hình](../../hard/1206-design-skiplist/animation.html) | Khó | Skip list with randomized tower heights |
@@ -92,14 +92,14 @@ flowchart TD
 | 2336 | [Smallest Number in Infinite Set](#p2336) | Trung bình | Counter for the untouched tail plus a min-heap of added-back numbers |
 | 2349 | [Design a Number Container System](#p2349) | Trung bình | Per-number min-heaps of indexes with lazy deletion |
 | 2353 | [Design a Food Rating System](#p2353) | Trung bình | Per-cuisine max-heaps with lazy deletion |
-| 2408 | [Design SQL](#p2408) | Trung bình | Hash map of tables, each an ordered map from row id to row |
-| 2424 | [Longest Uploaded Prefix](#p2424) | Trung bình | Boolean array with a pointer that only moves forward |
-| 2502 | [Design Memory Allocator](#p2502) | Trung bình | Owner array with a leftmost free-run scan |
-| 2526 | [Find Consecutive Integers from a Data Stream](#p2526) | Trung bình | Running streak counter |
-| 2671 | [Frequency Tracker](#p2671) | Trung bình | Two hash maps: value counts and counts of counts |
+| 2408 | [Design SQL](#p2408) · [▶ Hoạt hình](../../medium/2408-design-sql/animation.html) | Trung bình | Hash map of tables, each an ordered map from row id to row |
+| 2424 | [Longest Uploaded Prefix](#p2424) · [▶ Hoạt hình](../../medium/2424-longest-uploaded-prefix/animation.html) | Trung bình | Boolean array with a pointer that only moves forward |
+| 2502 | [Design Memory Allocator](#p2502) · [▶ Hoạt hình](../../medium/2502-design-memory-allocator/animation.html) | Trung bình | Owner array with a leftmost free-run scan |
+| 2526 | [Find Consecutive Integers from a Data Stream](#p2526) · [▶ Hoạt hình](../../medium/2526-find-consecutive-integers-from-a-data-stream/animation.html) | Trung bình | Running streak counter |
+| 2671 | [Frequency Tracker](#p2671) · [▶ Hoạt hình](../../medium/2671-frequency-tracker/animation.html) | Trung bình | Two hash maps: value counts and counts of counts |
 | 3242 | [Design Neighbor Sum Service](#p3242) | Dễ | Map each value to its cell, then sum the in-grid neighbours |
-| 3275 | [K-th Nearest Obstacle Queries](#p3275) | Trung bình | Max-heap of the k smallest distances |
-| 3408 | [Design Task Manager](#p3408) | Trung bình | Max-heap with lazy deletion checked against a hash map |
+| 3275 | [K-th Nearest Obstacle Queries](#p3275) · [▶ Hoạt hình](../../medium/3275-k-th-nearest-obstacle-queries/animation.html) | Trung bình | Max-heap of the k smallest distances |
+| 3408 | [Design Task Manager](#p3408) · [▶ Hoạt hình](../../medium/3408-design-task-manager/animation.html) | Trung bình | Max-heap with lazy deletion checked against a hash map |
 | 3484 | [Design Spreadsheet](#p3484) · [▶ Hoạt hình](../../medium/3484-design-spreadsheet/animation.html) | Trung bình | Hash map of set cells and formula parsing |
 | 3636 | [Threshold Majority Queries](#p3636) · [▶ Hoạt hình](../../hard/3636-threshold-majority-queries/animation.html) | Khó | Rollback Mo's algorithm |
 | 3709 | [Design Exam Scores Tracker](#p3709) · [▶ Hoạt hình](../../medium/3709-design-exam-scores-tracker/animation.html) | Trung bình | Prefix sums with binary search |
@@ -2185,7 +2185,7 @@ Trước mỗi thao tác thêm phải kiểm tra `count == k` (đầy), trước
 
 ## <a id="p0703"></a>703. Kth Largest Element in a Stream
 
-**Độ khó:** Dễ · **Tag:** Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-largest-element-in-a-stream/) · [Lời giải 4 ngôn ngữ](../../easy/0703-kth-largest-element-in-a-stream/)
+**Độ khó:** Dễ · **Tag:** Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-largest-element-in-a-stream/) · [Lời giải 4 ngôn ngữ](../../easy/0703-kth-largest-element-in-a-stream/) · **[▶ Xem hoạt hình](../../easy/0703-kth-largest-element-in-a-stream/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2300,7 +2300,7 @@ Nhánh "ít hơn k phần tử" cần thiết vì danh sách ban đầu có th�
 
 ## <a id="p0705"></a>705. Design HashSet
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/design-hashset/) · [Lời giải 4 ngôn ngữ](../../easy/0705-design-hashset/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/design-hashset/) · [Lời giải 4 ngôn ngữ](../../easy/0705-design-hashset/) · **[▶ Xem hoạt hình](../../easy/0705-design-hashset/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2415,7 +2415,7 @@ flowchart TD
 
 ## <a id="p0706"></a>706. Design HashMap
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/design-hashmap/) · [Lời giải 4 ngôn ngữ](../../easy/0706-design-hashmap/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/design-hashmap/) · [Lời giải 4 ngôn ngữ](../../easy/0706-design-hashmap/) · **[▶ Xem hoạt hình](../../easy/0706-design-hashmap/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2886,7 +2886,7 @@ flowchart TD
 
 ## <a id="p0933"></a>933. Number of Recent Calls
 
-**Độ khó:** Dễ · **Tag:** Design, Queue, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-recent-calls/) · [Lời giải 4 ngôn ngữ](../../easy/0933-number-of-recent-calls/)
+**Độ khó:** Dễ · **Tag:** Design, Queue, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-recent-calls/) · [Lời giải 4 ngôn ngữ](../../easy/0933-number-of-recent-calls/) · **[▶ Xem hoạt hình](../../easy/0933-number-of-recent-calls/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6911,7 +6911,7 @@ flowchart TD
 
 ## <a id="p2408"></a>2408. Design SQL
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-sql/) · [Lời giải 4 ngôn ngữ](../../medium/2408-design-sql/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-sql/) · [Lời giải 4 ngôn ngữ](../../medium/2408-design-sql/) · **[▶ Xem hoạt hình](../../medium/2408-design-sql/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7042,7 +7042,7 @@ flowchart TD
 
 ## <a id="p2424"></a>2424. Longest Uploaded Prefix
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Binary Search, Union-Find, Design, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-uploaded-prefix/) · [Lời giải 4 ngôn ngữ](../../medium/2424-longest-uploaded-prefix/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Binary Search, Union-Find, Design, Binary Indexed Tree, Segment Tree, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-uploaded-prefix/) · [Lời giải 4 ngôn ngữ](../../medium/2424-longest-uploaded-prefix/) · **[▶ Xem hoạt hình](../../medium/2424-longest-uploaded-prefix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7156,7 +7156,7 @@ stateDiagram-v2
 
 ## <a id="p2502"></a>2502. Design Memory Allocator
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/design-memory-allocator/) · [Lời giải 4 ngôn ngữ](../../medium/2502-design-memory-allocator/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/design-memory-allocator/) · [Lời giải 4 ngôn ngữ](../../medium/2502-design-memory-allocator/) · **[▶ Xem hoạt hình](../../medium/2502-design-memory-allocator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7279,7 +7279,7 @@ Chú ý bước `allocate(1, 1)` thứ hai: ô 1 vừa bị chiếm nên chuỗi
 
 ## <a id="p2526"></a>2526. Find Consecutive Integers from a Data Stream
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Queue, Counting, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/find-consecutive-integers-from-a-data-stream/) · [Lời giải 4 ngôn ngữ](../../medium/2526-find-consecutive-integers-from-a-data-stream/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Queue, Counting, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/find-consecutive-integers-from-a-data-stream/) · [Lời giải 4 ngôn ngữ](../../medium/2526-find-consecutive-integers-from-a-data-stream/) · **[▶ Xem hoạt hình](../../medium/2526-find-consecutive-integers-from-a-data-stream/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7386,7 +7386,7 @@ flowchart LR
 
 ## <a id="p2671"></a>2671. Frequency Tracker
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/frequency-tracker/) · [Lời giải 4 ngôn ngữ](../../medium/2671-frequency-tracker/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/frequency-tracker/) · [Lời giải 4 ngôn ngữ](../../medium/2671-frequency-tracker/) · **[▶ Xem hoạt hình](../../medium/2671-frequency-tracker/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7603,7 +7603,7 @@ flowchart TD
 
 ## <a id="p3275"></a>3275. K-th Nearest Obstacle Queries
 
-**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-nearest-obstacle-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3275-k-th-nearest-obstacle-queries/)
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-nearest-obstacle-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3275-k-th-nearest-obstacle-queries/) · **[▶ Xem hoạt hình](../../medium/3275-k-th-nearest-obstacle-queries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7714,7 +7714,7 @@ flowchart TD
 
 ## <a id="p3408"></a>3408. Design Task Manager
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-task-manager/) · [Lời giải 4 ngôn ngữ](../../medium/3408-design-task-manager/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-task-manager/) · [Lời giải 4 ngôn ngữ](../../medium/3408-design-task-manager/) · **[▶ Xem hoạt hình](../../medium/3408-design-task-manager/animation.html)**
 
 ### Bài toán hỏi gì
 

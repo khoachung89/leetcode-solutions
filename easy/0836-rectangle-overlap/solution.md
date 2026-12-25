@@ -1,6 +1,6 @@
 # 836. Rectangle Overlap
 
-**Difficulty:** Easy · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/rectangle-overlap/)
+**Difficulty:** Easy · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/rectangle-overlap/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

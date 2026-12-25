@@ -1,6 +1,6 @@
 # 3326. Minimum Division Operations to Make Array Non Decreasing
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-division-operations-to-make-array-non-decreasing/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-division-operations-to-make-array-non-decreasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

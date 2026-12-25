@@ -1,6 +1,6 @@
 # 2442. Count Number of Distinct Integers After Reverse Operations
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-distinct-integers-after-reverse-operations/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-distinct-integers-after-reverse-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

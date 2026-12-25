@@ -1,6 +1,6 @@
 # 2554. Maximum Number of Integers to Choose From a Range I
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-integers-to-choose-from-a-range-i/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-integers-to-choose-from-a-range-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

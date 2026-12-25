@@ -1,6 +1,6 @@
 # 2531. Make Number of Distinct Characters Equal
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/make-number-of-distinct-characters-equal/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/make-number-of-distinct-characters-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

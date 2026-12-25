@@ -1,6 +1,6 @@
 # 2434. Using a Robot to Print the Lexicographically Smallest String
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Stack, Greedy · [Problem on LeetCode](https://leetcode.com/problems/using-a-robot-to-print-the-lexicographically-smallest-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Stack, Greedy · [Problem on LeetCode](https://leetcode.com/problems/using-a-robot-to-print-the-lexicographically-smallest-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

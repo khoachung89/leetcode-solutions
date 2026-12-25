@@ -55,7 +55,7 @@ flowchart TD
 | 503 | [Next Greater Element II](#p0503) | Trung bình | Monotonic stack over two passes of the circular array |
 | 636 | [Exclusive Time of Functions](#p0636) | Trung bình | Call stack simulation with a running timestamp |
 | 678 | [Valid Parenthesis String](#p0678) | Trung bình | Greedy: track the range [lo, hi] of possible open-bracket counts |
-| 682 | [Baseball Game](#p0682) | Dễ | Simulate the record with a stack of scores |
+| 682 | [Baseball Game](#p0682) · [▶ Hoạt hình](../../easy/0682-baseball-game/animation.html) | Dễ | Simulate the record with a stack of scores |
 | 735 | [Asteroid Collision](#p0735) | Trung bình | Stack simulation |
 | 739 | [Daily Temperatures](#p0739) | Trung bình | Monotonic decreasing stack of indices |
 | 768 | [Max Chunks To Make Sorted II](#p0768) · [▶ Hoạt hình](../../hard/0768-max-chunks-to-make-sorted-ii/animation.html) | Khó | Monotonic stack of chunk maxima |
@@ -68,7 +68,7 @@ flowchart TD
 | 962 | [Maximum Width Ramp](#p0962) | Trung bình | Decreasing stack of start candidates, scan ends from the right |
 | 1003 | [Check If Word Is Valid After Substitutions](#p1003) | Trung bình | Stack that removes each completed "abc" |
 | 1019 | [Next Greater Node In Linked List](#p1019) | Trung bình | Copy to array, then a decreasing monotonic stack of indices |
-| 1021 | [Remove Outermost Parentheses](#p1021) | Dễ | Depth counter instead of a stack |
+| 1021 | [Remove Outermost Parentheses](#p1021) · [▶ Hoạt hình](../../easy/1021-remove-outermost-parentheses/animation.html) | Dễ | Depth counter instead of a stack |
 | 1047 | [Remove All Adjacent Duplicates In String](#p1047) | Dễ | Stack of kept characters |
 | 1081 | [Smallest Subsequence of Distinct Characters](#p1081) | Trung bình | Greedy monotonic stack with last-occurrence indexes |
 | 1106 | [Parsing A Boolean Expression](#p1106) · [▶ Hoạt hình](../../hard/1106-parsing-a-boolean-expression/animation.html) | Khó | Stack: reduce each group when its ')' arrives |
@@ -97,20 +97,20 @@ flowchart TD
 | 2289 | [Steps to Make Array Non-decreasing](#p2289) | Trung bình | Monotonic stack storing the step each value is removed |
 | 2334 | [Subarray With Elements Greater Than Varying Threshold](#p2334) · [▶ Hoạt hình](../../hard/2334-subarray-with-elements-greater-than-varying-threshold/animation.html) | Khó | Monotonic stack: widest window per minimum |
 | 2375 | [Construct Smallest Number From DI String](#p2375) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
-| 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) | Trung bình | Greedy stack with suffix minimums |
+| 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) · [▶ Hoạt hình](../../medium/2434-using-a-robot-to-print-the-lexicographically-smallest-string/animation.html) | Trung bình | Greedy stack with suffix minimums |
 | 2454 | [Next Greater Element IV](#p2454) · [▶ Hoạt hình](../../hard/2454-next-greater-element-iv/animation.html) | Khó | Two monotonic stacks (waiting for first and second greater) |
 | 2696 | [Minimum String Length After Removing Substrings](#p2696) | Dễ | Stack cancels matching pairs |
 | 2736 | [Maximum Sum Queries](#p2736) · [▶ Hoạt hình](../../hard/2736-maximum-sum-queries/animation.html) | Khó | Offline queries sorted by x with a monotonic stack and binary search |
 | 2751 | [Robot Collisions](#p2751) · [▶ Hoạt hình](../../hard/2751-robot-collisions/animation.html) | Khó | Sort by position, stack of right-moving robots |
 | 2818 | [Apply Operations to Maximize Score](#p2818) · [▶ Hoạt hình](../../hard/2818-apply-operations-to-maximize-score/animation.html) | Khó | Prime-factor sieve, monotonic stack for subarray counts, greedy by value with fast power |
-| 2865 | [Beautiful Towers I](#p2865) | Trung bình | Try every peak, spread running minimums outward |
-| 2866 | [Beautiful Towers II](#p2866) | Trung bình | Monotonic stack for prefix and suffix mountain sums |
+| 2865 | [Beautiful Towers I](#p2865) · [▶ Hoạt hình](../../medium/2865-beautiful-towers-i/animation.html) | Trung bình | Try every peak, spread running minimums outward |
+| 2866 | [Beautiful Towers II](#p2866) · [▶ Hoạt hình](../../medium/2866-beautiful-towers-ii/animation.html) | Trung bình | Monotonic stack for prefix and suffix mountain sums |
 | 2940 | [Find Building Where Alice and Bob Can Meet](#p2940) · [▶ Hoạt hình](../../hard/2940-find-building-where-alice-and-bob-can-meet/animation.html) | Khó | Offline queries, right-to-left monotonic stack with binary search |
 | 2945 | [Find Maximum Non-decreasing Array Length](#p2945) · [▶ Hoạt hình](../../hard/2945-find-maximum-non-decreasing-array-length/animation.html) | Khó | Prefix-sum DP with a monotonic queue of split points |
 | 3113 | [Find the Number of Subarrays Where Boundary Elements Are Maximum](#p3113) · [▶ Hoạt hình](../../hard/3113-find-the-number-of-subarrays-where-boundary-elements-are-maximum/animation.html) | Khó | Monotonic decreasing stack with counts of equal values |
-| 3170 | [Lexicographically Minimum String After Removing Stars](#p3170) | Trung bình | Greedy with one stack of positions per letter |
+| 3170 | [Lexicographically Minimum String After Removing Stars](#p3170) · [▶ Hoạt hình](../../medium/3170-lexicographically-minimum-string-after-removing-stars/animation.html) | Trung bình | Greedy with one stack of positions per letter |
 | 3229 | [Minimum Operations to Make Array Equal to Target](#p3229) · [▶ Hoạt hình](../../hard/3229-minimum-operations-to-make-array-equal-to-target/animation.html) | Khó | Greedy on the difference array (rising edges) |
-| 3412 | [Find Mirror Score of a String](#p3412) | Trung bình | One stack of unmarked indexes per letter |
+| 3412 | [Find Mirror Score of a String](#p3412) · [▶ Hoạt hình](../../medium/3412-find-mirror-score-of-a-string/animation.html) | Trung bình | One stack of unmarked indexes per letter |
 | 3420 | [Count Non-Decreasing Subarrays After K Operations](#p3420) · [▶ Hoạt hình](../../hard/3420-count-non-decreasing-subarrays-after-k-operations/animation.html) | Khó | Two pointers with a deque of prefix-maximum blocks |
 | 3430 | [Maximum and Minimum Sums of at Most Size K Subarrays](#p3430) · [▶ Hoạt hình](../../hard/3430-maximum-and-minimum-sums-of-at-most-size-k-subarrays/animation.html) | Khó | Monotonic stack contribution with a length cap |
 | 3523 | [Make Array Non-decreasing](#p3523) · [▶ Hoạt hình](../../medium/3523-make-array-non-decreasing/animation.html) | Trung bình | Greedy: count prefix-maximum elements |
@@ -2164,7 +2164,7 @@ flowchart TD
 
 ## <a id="p0682"></a>682. Baseball Game
 
-**Độ khó:** Dễ · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/baseball-game/) · [Lời giải 4 ngôn ngữ](../../easy/0682-baseball-game/)
+**Độ khó:** Dễ · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/baseball-game/) · [Lời giải 4 ngôn ngữ](../../easy/0682-baseball-game/) · **[▶ Xem hoạt hình](../../easy/0682-baseball-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3559,7 +3559,7 @@ Chú ý dấu so sánh **ngặt** `<`: hai giá trị bằng nhau không trả l
 
 ## <a id="p1021"></a>1021. Remove Outermost Parentheses
 
-**Độ khó:** Dễ · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-outermost-parentheses/) · [Lời giải 4 ngôn ngữ](../../easy/1021-remove-outermost-parentheses/)
+**Độ khó:** Dễ · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-outermost-parentheses/) · [Lời giải 4 ngôn ngữ](../../easy/1021-remove-outermost-parentheses/) · **[▶ Xem hoạt hình](../../easy/1021-remove-outermost-parentheses/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6774,7 +6774,7 @@ Với `"DDD"`: đẩy 1, 2, 3, 4 rồi mới lấy ra một lần, được `432
 
 ## <a id="p2434"></a>2434. Using a Robot to Print the Lexicographically Smallest String
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/using-a-robot-to-print-the-lexicographically-smallest-string/) · [Lời giải 4 ngôn ngữ](../../medium/2434-using-a-robot-to-print-the-lexicographically-smallest-string/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/using-a-robot-to-print-the-lexicographically-smallest-string/) · [Lời giải 4 ngôn ngữ](../../medium/2434-using-a-robot-to-print-the-lexicographically-smallest-string/) · **[▶ Xem hoạt hình](../../medium/2434-using-a-robot-to-print-the-lexicographically-smallest-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7436,7 +7436,7 @@ flowchart LR
 
 ## <a id="p2865"></a>2865. Beautiful Towers I
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-towers-i/) · [Lời giải 4 ngôn ngữ](../../medium/2865-beautiful-towers-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-towers-i/) · [Lời giải 4 ngôn ngữ](../../medium/2865-beautiful-towers-i/) · **[▶ Xem hoạt hình](../../medium/2865-beautiful-towers-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7543,7 +7543,7 @@ So sánh các đỉnh trong ví dụ trên: đỉnh 0 cho 13, đỉnh 2 cho `3 +
 
 ## <a id="p2866"></a>2866. Beautiful Towers II
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-towers-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2866-beautiful-towers-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/beautiful-towers-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2866-beautiful-towers-ii/) · **[▶ Xem hoạt hình](../../medium/2866-beautiful-towers-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7982,7 +7982,7 @@ flowchart TD
 
 ## <a id="p3170"></a>3170. Lexicographically Minimum String After Removing Stars
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-minimum-string-after-removing-stars/) · [Lời giải 4 ngôn ngữ](../../medium/3170-lexicographically-minimum-string-after-removing-stars/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-minimum-string-after-removing-stars/) · [Lời giải 4 ngôn ngữ](../../medium/3170-lexicographically-minimum-string-after-removing-stars/) · **[▶ Xem hoạt hình](../../medium/3170-lexicographically-minimum-string-after-removing-stars/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8201,7 +8201,7 @@ flowchart TD
 
 ## <a id="p3412"></a>3412. Find Mirror Score of a String
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-mirror-score-of-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/3412-find-mirror-score-of-a-string/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-mirror-score-of-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/3412-find-mirror-score-of-a-string/) · **[▶ Xem hoạt hình](../../medium/3412-find-mirror-score-of-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 

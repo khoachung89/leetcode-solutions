@@ -1,6 +1,6 @@
 # 589. N-ary Tree Preorder Traversal
 
-**Difficulty:** Easy · **Tags:** Stack, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/n-ary-tree-preorder-traversal/)
+**Difficulty:** Easy · **Tags:** Stack, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/n-ary-tree-preorder-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 LeetCode calls the node class `Node`; here it is `NaryNode` (`val`, `children`).
 

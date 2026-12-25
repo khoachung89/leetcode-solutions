@@ -1,6 +1,6 @@
 # 2957. Remove Adjacent Almost-Equal Characters
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/remove-adjacent-almost-equal-characters/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/remove-adjacent-almost-equal-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

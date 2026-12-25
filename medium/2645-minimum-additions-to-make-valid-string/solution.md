@@ -1,6 +1,6 @@
 # 2645. Minimum Additions to Make Valid String
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Stack, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-additions-to-make-valid-string/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Stack, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-additions-to-make-valid-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1022. Sum of Root To Leaf Binary Numbers
 
-**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/)
+**Difficulty:** Easy · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

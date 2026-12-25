@@ -1,6 +1,6 @@
 # 2731. Movement of Robots
 
-**Difficulty:** Medium · **Tags:** Array, Brainteaser, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/movement-of-robots/)
+**Difficulty:** Medium · **Tags:** Array, Brainteaser, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/movement-of-robots/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2452. Words Within Two Edits of Dictionary
 
-**Difficulty:** Medium · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/words-within-two-edits-of-dictionary/)
+**Difficulty:** Medium · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/words-within-two-edits-of-dictionary/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

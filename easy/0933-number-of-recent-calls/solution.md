@@ -1,6 +1,6 @@
 # 933. Number of Recent Calls
 
-**Difficulty:** Easy · **Tags:** Design, Queue, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/number-of-recent-calls/)
+**Difficulty:** Easy · **Tags:** Design, Queue, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/number-of-recent-calls/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2425. Bitwise XOR of All Pairings
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/bitwise-xor-of-all-pairings/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/bitwise-xor-of-all-pairings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

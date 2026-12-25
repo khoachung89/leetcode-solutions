@@ -1,6 +1,6 @@
 # 2572. Count the Number of Square-Free Subsets
 
-**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Number Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-square-free-subsets/)
+**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Bit Manipulation, Number Theory, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-square-free-subsets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Every value is between 1 and 30. Count the non-empty groups of positions whose values multiply to a number with no repeated prime factor, modulo 10^9 + 7.

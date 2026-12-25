@@ -1,6 +1,6 @@
 # 3071. Minimum Operations to Write the Letter Y on a Grid
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-write-the-letter-y-on-a-grid/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-write-the-letter-y-on-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

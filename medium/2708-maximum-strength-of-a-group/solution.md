@@ -1,6 +1,6 @@
 # 2708. Maximum Strength of a Group
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Greedy, Bit Manipulation, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-strength-of-a-group/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Greedy, Bit Manipulation, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-strength-of-a-group/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Pick a non-empty subset of the numbers so that their product is as large as possible, and return that product.

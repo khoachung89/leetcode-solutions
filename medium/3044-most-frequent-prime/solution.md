@@ -1,6 +1,6 @@
 # 3044. Most Frequent Prime
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Matrix, Counting, Enumeration, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Problem on LeetCode](https://leetcode.com/problems/most-frequent-prime/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Matrix, Counting, Enumeration, Number Theory, Primality Test, Sieve Theory, Prime Number Sieve · [Problem on LeetCode](https://leetcode.com/problems/most-frequent-prime/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3002. Maximum Size of a Set After Removals
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-size-of-a-set-after-removals/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-size-of-a-set-after-removals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

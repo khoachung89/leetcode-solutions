@@ -1,6 +1,6 @@
 # 3160. Find the Number of Distinct Colors Among the Balls
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-distinct-colors-among-the-balls/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-number-of-distinct-colors-among-the-balls/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

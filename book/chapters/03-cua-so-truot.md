@@ -47,7 +47,7 @@ flowchart TD
 | 480 | [Sliding Window Median](#p0480) · [▶ Hoạt hình](../../hard/0480-sliding-window-median/animation.html) | Khó | Two heaps with lazy deletion |
 | 567 | [Permutation in String](#p0567) | Trung bình | Fixed-size sliding window with letter counts |
 | 632 | [Smallest Range Covering Elements from K Lists](#p0632) · [▶ Hoạt hình](../../hard/0632-smallest-range-covering-elements-from-k-lists/animation.html) | Khó | K-way merge with a min-heap and a running maximum |
-| 643 | [Maximum Average Subarray I](#p0643) | Dễ | Fixed-size sliding window sum |
+| 643 | [Maximum Average Subarray I](#p0643) · [▶ Hoạt hình](../../easy/0643-maximum-average-subarray-i/animation.html) | Dễ | Fixed-size sliding window sum |
 | 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](#p0689) · [▶ Hoạt hình](../../hard/0689-maximum-sum-of-3-non-overlapping-subarrays/animation.html) | Khó | Window sums with best-left and best-right arrays |
 | 713 | [Subarray Product Less Than K](#p0713) | Trung bình | Variable-size sliding window on the product |
 | 718 | [Maximum Length of Repeated Subarray](#p0718) | Trung bình | Longest common substring DP, one row filled right to left |
@@ -94,50 +94,50 @@ flowchart TD
 | 2302 | [Count Subarrays With Score Less Than K](#p2302) · [▶ Hoạt hình](../../hard/2302-count-subarrays-with-score-less-than-k/animation.html) | Khó | Variable-size sliding window counting subarrays per right end |
 | 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](#p2379) | Dễ | Fixed-size sliding window counting white blocks |
 | 2398 | [Maximum Number of Robots Within Budget](#p2398) · [▶ Hoạt hình](../../hard/2398-maximum-number-of-robots-within-budget/animation.html) | Khó | Sliding window with a monotonic deque for the maximum |
-| 2401 | [Longest Nice Subarray](#p2401) | Trung bình | Sliding window with an OR mask of used bits |
+| 2401 | [Longest Nice Subarray](#p2401) · [▶ Hoạt hình](../../medium/2401-longest-nice-subarray/animation.html) | Trung bình | Sliding window with an OR mask of used bits |
 | 2444 | [Count Subarrays With Fixed Bounds](#p2444) · [▶ Hoạt hình](../../hard/2444-count-subarrays-with-fixed-bounds/animation.html) | Khó | Last-seen positions |
-| 2461 | [Maximum Sum of Distinct Subarrays With Length K](#p2461) | Trung bình | Fixed-size sliding window with a count map |
-| 2516 | [Take K of Each Character From Left and Right](#p2516) | Trung bình | Complement: longest middle window to leave untaken |
-| 2537 | [Count the Number of Good Subarrays](#p2537) | Trung bình | Sliding window counting equal pairs |
-| 2555 | [Maximize Win From Two Segments](#p2555) | Trung bình | Sliding window + prefix best |
-| 2653 | [Sliding Subarray Beauty](#p2653) | Trung bình | Sliding window with a counting array over the small value range |
-| 2730 | [Find the Longest Semi-Repetitive Substring](#p2730) | Trung bình | Sliding window allowing one equal adjacent pair |
-| 2747 | [Count Zero Request Servers](#p2747) | Trung bình | Offline queries with a sliding time window |
+| 2461 | [Maximum Sum of Distinct Subarrays With Length K](#p2461) · [▶ Hoạt hình](../../medium/2461-maximum-sum-of-distinct-subarrays-with-length-k/animation.html) | Trung bình | Fixed-size sliding window with a count map |
+| 2516 | [Take K of Each Character From Left and Right](#p2516) · [▶ Hoạt hình](../../medium/2516-take-k-of-each-character-from-left-and-right/animation.html) | Trung bình | Complement: longest middle window to leave untaken |
+| 2537 | [Count the Number of Good Subarrays](#p2537) · [▶ Hoạt hình](../../medium/2537-count-the-number-of-good-subarrays/animation.html) | Trung bình | Sliding window counting equal pairs |
+| 2555 | [Maximize Win From Two Segments](#p2555) · [▶ Hoạt hình](../../medium/2555-maximize-win-from-two-segments/animation.html) | Trung bình | Sliding window + prefix best |
+| 2653 | [Sliding Subarray Beauty](#p2653) · [▶ Hoạt hình](../../medium/2653-sliding-subarray-beauty/animation.html) | Trung bình | Sliding window with a counting array over the small value range |
+| 2730 | [Find the Longest Semi-Repetitive Substring](#p2730) · [▶ Hoạt hình](../../medium/2730-find-the-longest-semi-repetitive-substring/animation.html) | Trung bình | Sliding window allowing one equal adjacent pair |
+| 2747 | [Count Zero Request Servers](#p2747) · [▶ Hoạt hình](../../medium/2747-count-zero-request-servers/animation.html) | Trung bình | Offline queries with a sliding time window |
 | 2760 | [Longest Even Odd Subarray With Threshold](#p2760) | Dễ | One pass tracking the valid run ending here |
-| 2762 | [Continuous Subarrays](#p2762) | Trung bình | Sliding window with monotonic max and min deques |
-| 2779 | [Maximum Beauty of an Array After Applying Operation](#p2779) | Trung bình | Sort and sliding window of width 2k |
+| 2762 | [Continuous Subarrays](#p2762) · [▶ Hoạt hình](../../medium/2762-continuous-subarrays/animation.html) | Trung bình | Sliding window with monotonic max and min deques |
+| 2779 | [Maximum Beauty of an Array After Applying Operation](#p2779) · [▶ Hoạt hình](../../medium/2779-maximum-beauty-of-an-array-after-applying-operation/animation.html) | Trung bình | Sort and sliding window of width 2k |
 | 2781 | [Length of the Longest Valid Substring](#p2781) · [▶ Hoạt hình](../../hard/2781-length-of-the-longest-valid-substring/animation.html) | Khó | Sliding window with a hash set of short suffixes |
-| 2799 | [Count Complete Subarrays in an Array](#p2799) | Trung bình | Sliding window counting valid start positions |
-| 2831 | [Find the Longest Equal Subarray](#p2831) | Trung bình | Sliding window over each value's index list |
-| 2841 | [Maximum Sum of Almost Unique Subarray](#p2841) | Trung bình | Fixed-size sliding window with a count map |
-| 2875 | [Minimum Size Subarray in Infinite Array](#p2875) | Trung bình | Whole copies plus a sliding window over the doubled array |
-| 2904 | [Shortest and Lexicographically Smallest Beautiful String](#p2904) | Trung bình | Sliding window trimmed to start at a one |
+| 2799 | [Count Complete Subarrays in an Array](#p2799) · [▶ Hoạt hình](../../medium/2799-count-complete-subarrays-in-an-array/animation.html) | Trung bình | Sliding window counting valid start positions |
+| 2831 | [Find the Longest Equal Subarray](#p2831) · [▶ Hoạt hình](../../medium/2831-find-the-longest-equal-subarray/animation.html) | Trung bình | Sliding window over each value's index list |
+| 2841 | [Maximum Sum of Almost Unique Subarray](#p2841) · [▶ Hoạt hình](../../medium/2841-maximum-sum-of-almost-unique-subarray/animation.html) | Trung bình | Fixed-size sliding window with a count map |
+| 2875 | [Minimum Size Subarray in Infinite Array](#p2875) · [▶ Hoạt hình](../../medium/2875-minimum-size-subarray-in-infinite-array/animation.html) | Trung bình | Whole copies plus a sliding window over the doubled array |
+| 2904 | [Shortest and Lexicographically Smallest Beautiful String](#p2904) · [▶ Hoạt hình](../../medium/2904-shortest-and-lexicographically-smallest-beautiful-string/animation.html) | Trung bình | Sliding window trimmed to start at a one |
 | 2953 | [Count Complete Substrings](#p2953) · [▶ Hoạt hình](../../hard/2953-count-complete-substrings/animation.html) | Khó | Split on big jumps, sliding window for each count of distinct letters |
-| 2958 | [Length of Longest Subarray With at Most K Frequency](#p2958) | Trung bình | Sliding window with a frequency map |
-| 2962 | [Count Subarrays Where Max Element Appears at Least K Times](#p2962) | Trung bình | Sliding window counting valid start positions |
+| 2958 | [Length of Longest Subarray With at Most K Frequency](#p2958) · [▶ Hoạt hình](../../medium/2958-length-of-longest-subarray-with-at-most-k-frequency/animation.html) | Trung bình | Sliding window with a frequency map |
+| 2962 | [Count Subarrays Where Max Element Appears at Least K Times](#p2962) · [▶ Hoạt hình](../../medium/2962-count-subarrays-where-max-element-appears-at-least-k-times/animation.html) | Trung bình | Sliding window counting valid start positions |
 | 2968 | [Apply Operations to Maximize Frequency Score](#p2968) · [▶ Hoạt hình](../../hard/2968-apply-operations-to-maximize-frequency-score/animation.html) | Khó | Sort, then sliding window with median cost from prefix sums |
-| 2981 | [Find Longest Special Substring That Occurs Thrice I](#p2981) | Trung bình | Three longest runs per letter |
-| 2982 | [Find Longest Special Substring That Occurs Thrice II](#p2982) | Trung bình | Three longest runs per letter |
+| 2981 | [Find Longest Special Substring That Occurs Thrice I](#p2981) · [▶ Hoạt hình](../../medium/2981-find-longest-special-substring-that-occurs-thrice-i/animation.html) | Trung bình | Three longest runs per letter |
+| 2982 | [Find Longest Special Substring That Occurs Thrice II](#p2982) · [▶ Hoạt hình](../../medium/2982-find-longest-special-substring-that-occurs-thrice-ii/animation.html) | Trung bình | Three longest runs per letter |
 | 3013 | [Divide an Array Into Subarrays With Minimum Cost II](#p3013) · [▶ Hoạt hình](../../hard/3013-divide-an-array-into-subarrays-with-minimum-cost-ii/animation.html) | Khó | Sliding window with Fenwick-tree order statistics |
 | 3086 | [Minimum Moves to Pick K Ones](#p3086) · [▶ Hoạt hình](../../hard/3086-minimum-moves-to-pick-k-ones/animation.html) | Khó | Greedy cases plus sliding median window |
 | 3095 | [Shortest Subarray With OR at Least K I](#p3095) | Dễ | Extend each start until the OR reaches k |
-| 3097 | [Shortest Subarray With OR at Least K II](#p3097) | Trung bình | Sliding window with per-bit counts |
+| 3097 | [Shortest Subarray With OR at Least K II](#p3097) · [▶ Hoạt hình](../../medium/3097-shortest-subarray-with-or-at-least-k-ii/animation.html) | Trung bình | Sliding window with per-bit counts |
 | 3134 | [Find the Median of the Uniqueness Array](#p3134) · [▶ Hoạt hình](../../hard/3134-find-the-median-of-the-uniqueness-array/animation.html) | Khó | Binary search on the answer with a sliding-window count |
 | 3171 | [Find Subarray With Bitwise OR Closest to K](#p3171) · [▶ Hoạt hình](../../hard/3171-find-subarray-with-bitwise-or-closest-to-k/animation.html) | Khó | Distinct OR values of subarrays ending at each index |
 | 3206 | [Alternating Groups I](#p3206) | Dễ | Check each tile against its circular neighbours |
-| 3208 | [Alternating Groups II](#p3208) | Trung bình | Alternating run length over the doubled circle |
-| 3254 | [Find the Power of K-Size Subarrays I](#p3254) | Trung bình | Track the length of the current run of +1 steps |
-| 3255 | [Find the Power of K-Size Subarrays II](#p3255) | Trung bình | Track the length of the current run of +1 steps |
+| 3208 | [Alternating Groups II](#p3208) · [▶ Hoạt hình](../../medium/3208-alternating-groups-ii/animation.html) | Trung bình | Alternating run length over the doubled circle |
+| 3254 | [Find the Power of K-Size Subarrays I](#p3254) · [▶ Hoạt hình](../../medium/3254-find-the-power-of-k-size-subarrays-i/animation.html) | Trung bình | Track the length of the current run of +1 steps |
+| 3255 | [Find the Power of K-Size Subarrays II](#p3255) · [▶ Hoạt hình](../../medium/3255-find-the-power-of-k-size-subarrays-ii/animation.html) | Trung bình | Track the length of the current run of +1 steps |
 | 3258 | [Count Substrings That Satisfy K-Constraint I](#p3258) | Dễ | Sliding window counting valid starts per end |
 | 3261 | [Count Substrings That Satisfy K-Constraint II](#p3261) · [▶ Hoạt hình](../../hard/3261-count-substrings-that-satisfy-k-constraint-ii/animation.html) | Khó | Sliding window bounds plus prefix sums per query |
-| 3297 | [Count Substrings That Can Be Rearranged to Contain a String I](#p3297) | Trung bình | Sliding window with a missing-letter counter |
+| 3297 | [Count Substrings That Can Be Rearranged to Contain a String I](#p3297) · [▶ Hoạt hình](../../medium/3297-count-substrings-that-can-be-rearranged-to-contain-a-string-i/animation.html) | Trung bình | Sliding window with a missing-letter counter |
 | 3298 | [Count Substrings That Can Be Rearranged to Contain a String II](#p3298) · [▶ Hoạt hình](../../hard/3298-count-substrings-that-can-be-rearranged-to-contain-a-string-ii/animation.html) | Khó | Sliding window with a missing-letter counter |
-| 3305 | [Count of Substrings Containing Every Vowel and K Consonants I](#p3305) | Trung bình | Sliding window: at least k minus at least k + 1 |
-| 3306 | [Count of Substrings Containing Every Vowel and K Consonants II](#p3306) | Trung bình | Sliding window: at least k minus at least k + 1 |
+| 3305 | [Count of Substrings Containing Every Vowel and K Consonants I](#p3305) · [▶ Hoạt hình](../../medium/3305-count-of-substrings-containing-every-vowel-and-k-consonants-i/animation.html) | Trung bình | Sliding window: at least k minus at least k + 1 |
+| 3306 | [Count of Substrings Containing Every Vowel and K Consonants II](#p3306) · [▶ Hoạt hình](../../medium/3306-count-of-substrings-containing-every-vowel-and-k-consonants-ii/animation.html) | Trung bình | Sliding window: at least k minus at least k + 1 |
 | 3318 | [Find X-Sum of All K-Long Subarrays I](#p3318) | Dễ | Brute-force frequency count per window |
 | 3321 | [Find X-Sum of All K-Long Subarrays II](#p3321) · [▶ Hoạt hình](../../hard/3321-find-x-sum-of-all-k-long-subarrays-ii/animation.html) | Khó | Sliding window with an offline-compressed Fenwick tree |
-| 3325 | [Count Substrings With K-Frequency Characters I](#p3325) | Trung bình | Sliding window |
-| 3346 | [Maximum Frequency of an Element After Performing Operations I](#p3346) | Trung bình | Sorting, binary search and sliding window |
+| 3325 | [Count Substrings With K-Frequency Characters I](#p3325) · [▶ Hoạt hình](../../medium/3325-count-substrings-with-k-frequency-characters-i/animation.html) | Trung bình | Sliding window |
+| 3346 | [Maximum Frequency of an Element After Performing Operations I](#p3346) · [▶ Hoạt hình](../../medium/3346-maximum-frequency-of-an-element-after-performing-operations-i/animation.html) | Trung bình | Sorting, binary search and sliding window |
 | 3347 | [Maximum Frequency of an Element After Performing Operations II](#p3347) · [▶ Hoạt hình](../../hard/3347-maximum-frequency-of-an-element-after-performing-operations-ii/animation.html) | Khó | Sorting, binary search and sliding window |
 | 3364 | [Minimum Positive Sum Subarray](#p3364) | Dễ | Enumerate all subarrays with running sums |
 | 3411 | [Maximum Subarray With Equal Products](#p3411) | Dễ | Enumerate subarrays with running gcd, lcm and product, stop when the product is too big |
@@ -1402,7 +1402,7 @@ flowchart LR
 
 ## <a id="p0643"></a>643. Maximum Average Subarray I
 
-**Độ khó:** Dễ · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-average-subarray-i/) · [Lời giải 4 ngôn ngữ](../../easy/0643-maximum-average-subarray-i/)
+**Độ khó:** Dễ · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-average-subarray-i/) · [Lời giải 4 ngôn ngữ](../../easy/0643-maximum-average-subarray-i/) · **[▶ Xem hoạt hình](../../easy/0643-maximum-average-subarray-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6482,7 +6482,7 @@ flowchart TD
 
 ## <a id="p2401"></a>2401. Longest Nice Subarray
 
-**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-nice-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/2401-longest-nice-subarray/)
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-nice-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/2401-longest-nice-subarray/) · **[▶ Xem hoạt hình](../../medium/2401-longest-nice-subarray/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6697,7 +6697,7 @@ flowchart LR
 
 ## <a id="p2461"></a>2461. Maximum Sum of Distinct Subarrays With Length K
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/) · [Lời giải 4 ngôn ngữ](../../medium/2461-maximum-sum-of-distinct-subarrays-with-length-k/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/) · [Lời giải 4 ngôn ngữ](../../medium/2461-maximum-sum-of-distinct-subarrays-with-length-k/) · **[▶ Xem hoạt hình](../../medium/2461-maximum-sum-of-distinct-subarrays-with-length-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6805,7 +6805,7 @@ flowchart TD
 
 ## <a id="p2516"></a>2516. Take K of Each Character From Left and Right
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/take-k-of-each-character-from-left-and-right/) · [Lời giải 4 ngôn ngữ](../../medium/2516-take-k-of-each-character-from-left-and-right/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/take-k-of-each-character-from-left-and-right/) · [Lời giải 4 ngôn ngữ](../../medium/2516-take-k-of-each-character-from-left-and-right/) · **[▶ Xem hoạt hình](../../medium/2516-take-k-of-each-character-from-left-and-right/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6911,7 +6911,7 @@ Ví dụ `s = "ccbaab"`, `k = 1`: mỗi chữ xuất hiện 2 lần, nên đoạ
 
 ## <a id="p2537"></a>2537. Count the Number of Good Subarrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-good-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2537-count-the-number-of-good-subarrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-good-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2537-count-the-number-of-good-subarrays/) · **[▶ Xem hoạt hình](../../medium/2537-count-the-number-of-good-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7019,7 +7019,7 @@ flowchart LR
 
 ## <a id="p2555"></a>2555. Maximize Win From Two Segments
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-win-from-two-segments/) · [Lời giải 4 ngôn ngữ](../../medium/2555-maximize-win-from-two-segments/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-win-from-two-segments/) · [Lời giải 4 ngôn ngữ](../../medium/2555-maximize-win-from-two-segments/) · **[▶ Xem hoạt hình](../../medium/2555-maximize-win-from-two-segments/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7127,7 +7127,7 @@ flowchart LR
 
 ## <a id="p2653"></a>2653. Sliding Subarray Beauty
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-subarray-beauty/) · [Lời giải 4 ngôn ngữ](../../medium/2653-sliding-subarray-beauty/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/sliding-subarray-beauty/) · [Lời giải 4 ngôn ngữ](../../medium/2653-sliding-subarray-beauty/) · **[▶ Xem hoạt hình](../../medium/2653-sliding-subarray-beauty/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7237,7 +7237,7 @@ flowchart TD
 
 ## <a id="p2730"></a>2730. Find the Longest Semi-Repetitive Substring
 
-**Độ khó:** Trung bình · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-semi-repetitive-substring/) · [Lời giải 4 ngôn ngữ](../../medium/2730-find-the-longest-semi-repetitive-substring/)
+**Độ khó:** Trung bình · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-semi-repetitive-substring/) · [Lời giải 4 ngôn ngữ](../../medium/2730-find-the-longest-semi-repetitive-substring/) · **[▶ Xem hoạt hình](../../medium/2730-find-the-longest-semi-repetitive-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7341,7 +7341,7 @@ flowchart TD
 
 ## <a id="p2747"></a>2747. Count Zero Request Servers
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-zero-request-servers/) · [Lời giải 4 ngôn ngữ](../../medium/2747-count-zero-request-servers/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-zero-request-servers/) · [Lời giải 4 ngôn ngữ](../../medium/2747-count-zero-request-servers/) · **[▶ Xem hoạt hình](../../medium/2747-count-zero-request-servers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7562,7 +7562,7 @@ Lưu ý trường hợp hai số chẵn liền nhau như `[2, 4, 5]`: tại `4`,
 
 ## <a id="p2762"></a>2762. Continuous Subarrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/continuous-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2762-continuous-subarrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Queue, Sliding Window, Heap (Priority Queue), Ordered Set, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/continuous-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2762-continuous-subarrays/) · **[▶ Xem hoạt hình](../../medium/2762-continuous-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7669,7 +7669,7 @@ flowchart TD
 
 ## <a id="p2779"></a>2779. Maximum Beauty of an Array After Applying Operation
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-beauty-of-an-array-after-applying-operation/) · [Lời giải 4 ngôn ngữ](../../medium/2779-maximum-beauty-of-an-array-after-applying-operation/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-beauty-of-an-array-after-applying-operation/) · [Lời giải 4 ngôn ngữ](../../medium/2779-maximum-beauty-of-an-array-after-applying-operation/) · **[▶ Xem hoạt hình](../../medium/2779-maximum-beauty-of-an-array-after-applying-operation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7882,7 +7882,7 @@ flowchart LR
 
 ## <a id="p2799"></a>2799. Count Complete Subarrays in an Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-complete-subarrays-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/2799-count-complete-subarrays-in-an-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-complete-subarrays-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/2799-count-complete-subarrays-in-an-array/) · **[▶ Xem hoạt hình](../../medium/2799-count-complete-subarrays-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7988,7 +7988,7 @@ flowchart LR
 
 ## <a id="p2831"></a>2831. Find the Longest Equal Subarray
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-equal-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/2831-find-the-longest-equal-subarray/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-equal-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/2831-find-the-longest-equal-subarray/) · **[▶ Xem hoạt hình](../../medium/2831-find-the-longest-equal-subarray/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8094,7 +8094,7 @@ Xóa hai phần tử (số 2 và số 1 ở giữa) là được ba số 3 liề
 
 ## <a id="p2841"></a>2841. Maximum Sum of Almost Unique Subarray
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-almost-unique-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/2841-maximum-sum-of-almost-unique-subarray/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-of-almost-unique-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/2841-maximum-sum-of-almost-unique-subarray/) · **[▶ Xem hoạt hình](../../medium/2841-maximum-sum-of-almost-unique-subarray/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8202,7 +8202,7 @@ flowchart LR
 
 ## <a id="p2875"></a>2875. Minimum Size Subarray in Infinite Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-size-subarray-in-infinite-array/) · [Lời giải 4 ngôn ngữ](../../medium/2875-minimum-size-subarray-in-infinite-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-size-subarray-in-infinite-array/) · [Lời giải 4 ngôn ngữ](../../medium/2875-minimum-size-subarray-in-infinite-array/) · **[▶ Xem hoạt hình](../../medium/2875-minimum-size-subarray-in-infinite-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8313,7 +8313,7 @@ flowchart LR
 
 ## <a id="p2904"></a>2904. Shortest and Lexicographically Smallest Beautiful String
 
-**Độ khó:** Trung bình · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-and-lexicographically-smallest-beautiful-string/) · [Lời giải 4 ngôn ngữ](../../medium/2904-shortest-and-lexicographically-smallest-beautiful-string/)
+**Độ khó:** Trung bình · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-and-lexicographically-smallest-beautiful-string/) · [Lời giải 4 ngôn ngữ](../../medium/2904-shortest-and-lexicographically-smallest-beautiful-string/) · **[▶ Xem hoạt hình](../../medium/2904-shortest-and-lexicographically-smallest-beautiful-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8528,7 +8528,7 @@ Cập nhật `exact` khi một ký tự vào hoặc ra: nếu tần suất vừa
 
 ## <a id="p2958"></a>2958. Length of Longest Subarray With at Most K Frequency
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/length-of-longest-subarray-with-at-most-k-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/2958-length-of-longest-subarray-with-at-most-k-frequency/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/length-of-longest-subarray-with-at-most-k-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/2958-length-of-longest-subarray-with-at-most-k-frequency/) · **[▶ Xem hoạt hình](../../medium/2958-length-of-longest-subarray-with-at-most-k-frequency/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8630,7 +8630,7 @@ flowchart LR
 
 ## <a id="p2962"></a>2962. Count Subarrays Where Max Element Appears at Least K Times
 
-**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/) · [Lời giải 4 ngôn ngữ](../../medium/2962-count-subarrays-where-max-element-appears-at-least-k-times/)
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/) · [Lời giải 4 ngôn ngữ](../../medium/2962-count-subarrays-where-max-element-appears-at-least-k-times/) · **[▶ Xem hoạt hình](../../medium/2962-count-subarrays-where-max-element-appears-at-least-k-times/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8839,7 +8839,7 @@ flowchart TD
 
 ## <a id="p2981"></a>2981. Find Longest Special Substring That Occurs Thrice I
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Sliding Window, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-i/) · [Lời giải 4 ngôn ngữ](../../medium/2981-find-longest-special-substring-that-occurs-thrice-i/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Sliding Window, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-i/) · [Lời giải 4 ngôn ngữ](../../medium/2981-find-longest-special-substring-that-occurs-thrice-i/) · **[▶ Xem hoạt hình](../../medium/2981-find-longest-special-substring-that-occurs-thrice-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8949,7 +8949,7 @@ flowchart TD
 
 ## <a id="p2982"></a>2982. Find Longest Special Substring That Occurs Thrice II
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Sliding Window, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2982-find-longest-special-substring-that-occurs-thrice-ii/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Sliding Window, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2982-find-longest-special-substring-that-occurs-thrice-ii/) · **[▶ Xem hoạt hình](../../medium/2982-find-longest-special-substring-that-occurs-thrice-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9370,7 +9370,7 @@ flowchart LR
 
 ## <a id="p3097"></a>3097. Shortest Subarray With OR at Least K II
 
-**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3097-shortest-subarray-with-or-at-least-k-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3097-shortest-subarray-with-or-at-least-k-ii/) · **[▶ Xem hoạt hình](../../medium/3097-shortest-subarray-with-or-at-least-k-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9795,7 +9795,7 @@ Bộ ba đếm được ở `i = 0` là `(4, 0, 1)`, chính là bộ ba vòng qu
 
 ## <a id="p3208"></a>3208. Alternating Groups II
 
-**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/alternating-groups-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3208-alternating-groups-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/alternating-groups-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3208-alternating-groups-ii/) · **[▶ Xem hoạt hình](../../medium/3208-alternating-groups-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9910,7 +9910,7 @@ Chỗ nối vòng (viên 4 màu 0 kề viên 0 màu 0) cắt đứt đoạn xen 
 
 ## <a id="p3254"></a>3254. Find the Power of K-Size Subarrays I
 
-**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-power-of-k-size-subarrays-i/) · [Lời giải 4 ngôn ngữ](../../medium/3254-find-the-power-of-k-size-subarrays-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-power-of-k-size-subarrays-i/) · [Lời giải 4 ngôn ngữ](../../medium/3254-find-the-power-of-k-size-subarrays-i/) · **[▶ Xem hoạt hình](../../medium/3254-find-the-power-of-k-size-subarrays-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10020,7 +10020,7 @@ flowchart TD
 
 ## <a id="p3255"></a>3255. Find the Power of K-Size Subarrays II
 
-**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-power-of-k-size-subarrays-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3255-find-the-power-of-k-size-subarrays-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-power-of-k-size-subarrays-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3255-find-the-power-of-k-size-subarrays-ii/) · **[▶ Xem hoạt hình](../../medium/3255-find-the-power-of-k-size-subarrays-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10341,7 +10341,7 @@ flowchart LR
 
 ## <a id="p3297"></a>3297. Count Substrings That Can Be Rearranged to Contain a String I
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-substrings-that-can-be-rearranged-to-contain-a-string-i/) · [Lời giải 4 ngôn ngữ](../../medium/3297-count-substrings-that-can-be-rearranged-to-contain-a-string-i/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-substrings-that-can-be-rearranged-to-contain-a-string-i/) · [Lời giải 4 ngôn ngữ](../../medium/3297-count-substrings-that-can-be-rearranged-to-contain-a-string-i/) · **[▶ Xem hoạt hình](../../medium/3297-count-substrings-that-can-be-rearranged-to-contain-a-string-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10563,7 +10563,7 @@ Ví dụ `word1 = "bcca"`, `word2 = "abc"`: chỉ khi cửa sổ là toàn bộ 
 
 ## <a id="p3305"></a>3305. Count of Substrings Containing Every Vowel and K Consonants I
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-substrings-containing-every-vowel-and-k-consonants-i/) · [Lời giải 4 ngôn ngữ](../../medium/3305-count-of-substrings-containing-every-vowel-and-k-consonants-i/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-substrings-containing-every-vowel-and-k-consonants-i/) · [Lời giải 4 ngôn ngữ](../../medium/3305-count-of-substrings-containing-every-vowel-and-k-consonants-i/) · **[▶ Xem hoạt hình](../../medium/3305-count-of-substrings-containing-every-vowel-and-k-consonants-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10667,7 +10667,7 @@ flowchart LR
 
 ## <a id="p3306"></a>3306. Count of Substrings Containing Every Vowel and K Consonants II
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-substrings-containing-every-vowel-and-k-consonants-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3306-count-of-substrings-containing-every-vowel-and-k-consonants-ii/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-substrings-containing-every-vowel-and-k-consonants-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3306-count-of-substrings-containing-every-vowel-and-k-consonants-ii/) · **[▶ Xem hoạt hình](../../medium/3306-count-of-substrings-containing-every-vowel-and-k-consonants-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10991,7 +10991,7 @@ Khi cửa sổ có ít hơn `x` giá trị, phép hạ bậc đi hết cây và 
 
 ## <a id="p3325"></a>3325. Count Substrings With K-Frequency Characters I
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-substrings-with-k-frequency-characters-i/) · [Lời giải 4 ngôn ngữ](../../medium/3325-count-substrings-with-k-frequency-characters-i/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/count-substrings-with-k-frequency-characters-i/) · [Lời giải 4 ngôn ngữ](../../medium/3325-count-substrings-with-k-frequency-characters-i/) · **[▶ Xem hoạt hình](../../medium/3325-count-substrings-with-k-frequency-characters-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11094,7 +11094,7 @@ flowchart TD
 
 ## <a id="p3346"></a>3346. Maximum Frequency of an Element After Performing Operations I
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i/) · [Lời giải 4 ngôn ngữ](../../medium/3346-maximum-frequency-of-an-element-after-performing-operations-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sliding Window, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i/) · [Lời giải 4 ngôn ngữ](../../medium/3346-maximum-frequency-of-an-element-after-performing-operations-i/) · **[▶ Xem hoạt hình](../../medium/3346-maximum-frequency-of-an-element-after-performing-operations-i/animation.html)**
 
 ### Bài toán hỏi gì
 

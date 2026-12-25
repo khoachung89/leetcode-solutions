@@ -1,6 +1,6 @@
 # 703. Kth Largest Element in a Stream
 
-**Difficulty:** Easy · **Tags:** Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/kth-largest-element-in-a-stream/)
+**Difficulty:** Easy · **Tags:** Tree, Design, Binary Search Tree, Heap (Priority Queue), Binary Tree, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/kth-largest-element-in-a-stream/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
