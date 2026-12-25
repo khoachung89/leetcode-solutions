@@ -1,6 +1,6 @@
 # 77. Combinations
 
-**Difficulty:** Medium · **Tags:** Backtracking · [Problem on LeetCode](https://leetcode.com/problems/combinations/)
+**Difficulty:** Medium · **Tags:** Backtracking · [Problem on LeetCode](https://leetcode.com/problems/combinations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
