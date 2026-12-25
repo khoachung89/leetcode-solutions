@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2442, Count Number of Distinct Integers After Reverse Operations. Put all numbers into a set, then add the reverse of each one. Only values the set has not seen make it grow, and its final size is the answer. Viewers play, pause, step or scrub, switch language, change speed and try random short arrays of numbers.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[13, 40, 25, 31, 7, 4, 52]] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[13, 40, 25, 31, 7, 6]] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[1, 13, 10, 12, 31]] },
     ex1: { name: ["Số 0 ở cuối biến mất", "Trailing zeros vanish"], input: [[90, 9, 900]] },
   },
