@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2353, Design a Food Rating System. One heap per cuisine answers fast but cannot edit in the middle. So a new rating is just added, the table keeps the truth, and an outdated record is thrown away only when it reaches the top. Viewers play, pause, step or scrub, switch language, change speed and try random calls.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["FoodRatings", "highestRated", "changeRating", "highestRated", "changeRating", "highestRated", "highestRated"], [[["pho", "sushi", "bun", "ramen", "nem"], ["viet", "nhat", "viet", "nhat", "viet"], [9, 6, 7, 8, 5]], ["viet"], ["pho", 4], ["viet"], ["sushi", 8], ["nhat"], ["viet"]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [["FoodRatings", "highestRated", "highestRated", "changeRating", "highestRated", "changeRating", "highestRated"], [[["kimchi", "miso", "sushi", "moussaka", "ramen", "bulgogi"], ["korean", "japanese", "japanese", "greek", "japanese", "korean"], [9, 12, 8, 15, 14, 7]], ["korean"], ["japanese"], ["sushi", 16], ["japanese"], ["ramen", 16], ["japanese"]]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const F = ["pho", "bun", "nem", "xoi", "che"].slice(0, r(2, 5)), Z = F.map(() => ["bac", "nam"][r(0, 1)]), o = ["FoodRatings"], a = [[F, Z, F.map(() => r(1, 9))]]; for (let q = r(3, 7); q--;) { if (r(0, 1)) { o.push("changeRating"); a.push([F[r(0, F.length - 1)], r(1, 9)]); } else { o.push("highestRated"); a.push([Z[r(0, Z.length - 1)]]); } } return [o, a];
+  },
+  code: [
+    ["bảng[món] = (ẩm thực, điểm hiện tại),     mỗi ẩm thực một heap (điểm cao trước, rồi tên nhỏ)", "table[food] = (cuisine, current rating),     one heap per cuisine (high rating first, then smaller name)"],
+    ["changeRating:   sửa bảng,   đẩy (điểm mới, món) vào heap          (bản cũ cứ để đó)", "changeRating:   edit the table,   push (new rating, food) on the heap          (leave the old record)"],
+    ["highestRated:   nhìn bản ghi ở đỉnh heap của ẩm thực đó", "highestRated:   look at the top of that cuisine's heap"],
+    ["    điểm khác với bảng:   vứt đi,   nhìn bản kế tiếp", "    rating differs from the table:   throw it away,   look at the next"],
+    ["    khớp với bảng:   trả về món đó", "    matches the table:   return that food"],
+  ],
+
+  record([ops, args]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const R = new Map(), Cz = new Map(), H = new Map(), answer = [], log = [], bf = (x, z) => z[0] - x[0] || (x[1] < z[1] ? -1 : x[1] > z[1] ? 1 : 0), sn = (x) => ({ R: [...R].slice(0, 8).map(([f, p]) => [f, num(p), numE(p)]), H: [...H].slice(0, 4).map(([c, h]) => [c, h.slice(0, 6).map(([p, f]) => [f, num(p), numE(p), R.get(f) === p])]), ...x });
+    ops.forEach((op, q) => { const v = args[q], put = (x) => log.length < 18 && log.push(sn({ q, op, v, ...x })); if (!q) { v[0].forEach((f, i) => { R.set(f, v[2][i]); Cz.set(f, v[1][i]); if (!H.has(v[1][i])) H.set(v[1][i], []); H.get(v[1][i]).push([v[2][i], f]); }); H.forEach((h) => h.sort(bf)); answer.push(null); put({}); } else if (op === "changeRating") { const o = R.get(v[0]), h = H.get(Cz.get(v[0])); R.set(v[0], v[1]); h.push([v[1], v[0]]); h.sort(bf); answer.push(null); put({ f: v[0], old: o, cu: Cz.get(v[0]) }); } else { const h = H.get(v[0]); while (h[0][0] !== R.get(h[0][1])) { put({ skip: true, cu: v[0], tp: h[0][1], old: h[0][0], now: R.get(h[0][1]) }); h.shift(); } answer.push(h[0][1]); put({ hit: true, cu: v[0], f: h[0][1], old: h[0][0] }); } });
+    const e0 = { q: -1, R: [], H: [] };
+    push(0, ["Món nào ngon nhất của mỗi ẩm thực?", "The best food of each cuisine"], ["Điểm có thể đổi bất cứ lúc nào. Bằng điểm thì lấy <b>tên nhỏ hơn</b> theo thứ tự từ điển.", "Ratings may change at any time. On a tie take the <b>alphabetically smaller</b> name."], e0);
+    push(1, ["Mỗi lần hỏi lại xem hết các món?", "Look at every food each time?"], ["Có 20.000 món và 20.000 lệnh thì tới <b>400 triệu</b> lượt xem.", "With 20,000 foods and 20,000 calls that is <b>400 million</b> looks."], e0);
+    push(2, ["Mỗi ẩm thực một heap, xoá lười", "One heap per cuisine, lazy removal"], ["<b>Bảng</b> luôn đúng. Heap được giữ bản ghi cũ, khi lên tới đỉnh mới vứt.", "The <b>table</b> is always right. The heap may hold old records, dropped only at the top."], { ...e0, lines: [0] });
+    log.forEach((l) => { const z = !l.q; push(2, z ? [`Nạp ${num(l.v[0].length)} món`, `Load ${numE(l.v[0].length)} food${es(l.v[0].length)}`] : l.op === "changeRating" ? [`${l.f}: đổi thành ${num(l.v[1])}`, `${l.f}: change to ${numE(l.v[1])}`] : l.skip ? [`${l.tp} ${num(l.old)}: bản ghi cũ`, `${l.tp} ${numE(l.old)}: an old record`] : [`${l.cu}: ngon nhất là ${l.f}`, `${l.cu}: the best is ${l.f}`], z ? ["Mỗi món một dòng trong bảng và một bản ghi trong heap của ẩm thực đó.", "Each has a line in the table and a record in its cuisine's heap."] : l.op === "changeRating" ? (l.old === l.v[1] ? ["Điểm vẫn vậy, thêm một bản ghi giống hệt cũng không sao.", "The same rating again; one more equal record does no harm."] : [`Đẩy bản ghi mới. Bản ghi điểm ${num(l.old)} <b>cứ để đó</b>.`, `Push a new record. The one with ${numE(l.old)} <b>stays put</b>.`]) : l.skip ? [`Bảng ghi ${l.tp} đang là ${num(l.now)}, nên <b>vứt đi</b>.`, `The table says ${l.tp} is ${numE(l.now)} now, so <b>throw it away</b>.`] : [`Đỉnh heap <b>khớp với bảng</b> (${num(l.old)}): trả lời ngay.`, `The top <b>matches the table</b> (${numE(l.old)}): answer.`], { ...l, lines: z ? [0] : l.op === "changeRating" ? [1] : l.skip ? [2, 3] : [2, 4] }); });
+    end(["Mọi lệnh đã có câu trả lời.", "Every call is answered."], ["Mỗi bản ghi vào và ra heap một lần: <b>O(log n)</b> mỗi lệnh.", "Each record enters and leaves once: <b>O(log n)</b> per call."], ["Heap không sửa được ở giữa? <b>Thêm bản mới</b>, kiểm tra ở đỉnh.", "A heap cannot be edited inside? <b>Add a new record</b>, check at the top."], sn({ q: 99 }));
+    return { answer, steps, ops, args };
+  },
+
+  draw(st, g, { ops, args, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const E = [["trống", "empty"]]; note("in", ["bảng (món: điểm hiện tại)", "the table (food: current rating)"], { size: 13 }); chips("i", st.R.length ? st.R.map(([f, p, q]) => [`${f}: ${p}`, `${f}: ${q}`]) : E, (_, i) => (!st.R.length ? "-" : st.f === st.R[i][0] || st.tp === st.R[i][0] ? "g2!" : "g2"), { size: 13, h: 25 });
+    if (!st.H.length) { note("h0", ["heap: trống", "heaps: empty"], { size: 13 }); } st.H.forEach(([c, h], z) => { note("hn" + z, [`heap ${c}, đỉnh bên trái`, `heap ${c}, top on the left`], { size: 13, c: st.cu === c ? "g1" : "soft", bold: st.cu === c }); chips("h" + z, h.length ? h.map(([f, p, q]) => [`${p} · ${f}`, `${q} · ${f}`]) : E, (_, i) => (!h.length ? "-" : h[i][3] ? "g0" + ((st.cu === c && st.hit && !i) || (st.op === "changeRating" && h[i][0] === st.f) ? "!" : "") : "red~" + (st.skip && st.cu === c && !i ? "!" : "")), { size: 13, h: 25 }); }); if (st.H.length) note("hx", ["nét đứt đỏ: bản ghi cũ", "dashed red: outdated record"], { size: 12.5, c: "red" });
+    note("cn", ["các lệnh", "the calls"], { size: 13 }); chips("c", ops.slice(1, 11).map((o, i) => { const v = args[i + 1], dn = st.q > i + 1 || (st.q === i + 1 && !st.skip); return o === "changeRating" ? [`đổi ${v[0]}`, `change ${v[0]}`] : [`${v[0]}?${dn ? " " + answer[i + 1] : ""}`, `${v[0]}?${dn ? " " + answer[i + 1] : ""}`]; }), (_, i) => (i + 1 === st.q ? "g3!" : st.q > i + 1 ? "g3" : "-"), { size: 13, h: 25 });
+    g.text("floor", 0, y, "");
+  },
+};
