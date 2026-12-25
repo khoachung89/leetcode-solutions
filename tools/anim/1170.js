@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1170, Compare Strings by Frequency of the Smallest Character. After counting how often the smallest letter occurs, the strings no longer matter. The counts are only 1 to 10, so a small table of \"how many words have more\" answers every question at once. Viewers play, pause, step or scrub, switch language, change speed and try random short words.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [["cbd", "bab"], ["zaaaz", "dd", "e", "bcbb"]] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [["cbd", "abba"], ["zaaaz", "dd", "e", "bcbb"]] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [["bbb", "cc"], ["a", "aa", "aaa", "aaaa"]] },
     ex1: { name: ["Không từ nào hơn", "No word beats it"], input: [["a"], ["b"]] },
   },
