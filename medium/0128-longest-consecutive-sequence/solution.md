@@ -1,6 +1,6 @@
 # 128. Longest Consecutive Sequence
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/longest-consecutive-sequence/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/longest-consecutive-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
