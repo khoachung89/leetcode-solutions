@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 4085, Find Root of a Colored Tree. Levels must cycle red, blue, white, so the colours of an edge already say which end is the parent. Turn every edge into an arrow, and the only possible root is the node no arrow enters. Viewers play, pause, step or scrub, switch language, change speed and try random coloured trees.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[[0, 2], [2, 3], [3, 1], [3, 5], [1, 4]], "BBRWWB"] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[0, 2], [2, 3], [3, 1], [3, 5], [1, 4]], "RRWBBW"] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[[3, 1], [3, 2], [1, 4], [2, 0]], "BRRWB"] },
     ex1: { name: ["Hai gốc", "Two roots"], input: [[[0, 1], [1, 2]], "RBR"] },
     ex2: { name: ["Cùng màu", "Same colour"], input: [[[0, 1], [1, 2]], "RBB"] },
