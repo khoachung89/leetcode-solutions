@@ -1,6 +1,6 @@
 # 4079. Prime Subset Selection I
 
-**Difficulty:** Medium · **Tags:** Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-subset-selection-i/)
+**Difficulty:** Medium · **Tags:** Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-subset-selection-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Among the primes not above `n`, choose as many distinct ones as possible whose total stays within `s`, and return them in increasing order (any optimal choice is accepted).

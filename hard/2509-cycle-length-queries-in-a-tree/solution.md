@@ -1,6 +1,6 @@
 # 2509. Cycle Length Queries in a Tree
 
-**Difficulty:** Hard · **Tags:** Array, Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Problem on LeetCode](https://leetcode.com/problems/cycle-length-queries-in-a-tree/)
+**Difficulty:** Hard · **Tags:** Array, Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Problem on LeetCode](https://leetcode.com/problems/cycle-length-queries-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

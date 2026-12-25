@@ -1,6 +1,6 @@
 # 3909. Compare Sums of Bitonic Parts
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/compare-sums-of-bitonic-parts/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/compare-sums-of-bitonic-parts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The array rises strictly to one peak and then falls strictly. Compare the sum of the rising part (start to peak) with the sum of the falling part (peak to end), the peak counting in both: return 0 if the rising part is larger, 1 if the falling part is larger, -1 on a tie.

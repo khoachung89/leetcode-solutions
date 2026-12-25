@@ -1,6 +1,6 @@
 # 4021. Minimum Operations to Make a Rotated Palindrome I
 
-**Difficulty:** Medium · **Tags:** Math, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-i/)
+**Difficulty:** Medium · **Tags:** Math, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Using left rotations and cyclic letter increments, make a lowercase string a palindrome with the fewest operations.

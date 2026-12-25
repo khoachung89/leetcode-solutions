@@ -1,6 +1,6 @@
 # 4076. Longest Resilient Subarray II
 
-**Difficulty:** Medium · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/longest-resilient-subarray-ii/)
+**Difficulty:** Medium · **Tags:** Array, Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/longest-resilient-subarray-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the longest contiguous piece of `nums` such that, whichever single element you drop from it, the rest adds up to a multiple of `k`.

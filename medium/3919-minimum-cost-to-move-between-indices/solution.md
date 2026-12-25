@@ -1,6 +1,6 @@
 # 3919. Minimum Cost to Move Between Indices
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-move-between-indices/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-move-between-indices/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A sorted array of distinct integers is given. From any index you may jump anywhere, paying the difference of the two values, or step to your "closest" neighbour (the adjacent index whose value is nearer, the left one on a tie) for a flat cost of 1. Answer many queries: the cheapest way to get from one index to another.

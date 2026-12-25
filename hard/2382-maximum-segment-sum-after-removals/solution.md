@@ -1,6 +1,6 @@
 # 2382. Maximum Segment Sum After Removals
 
-**Difficulty:** Hard · **Tags:** Array, Union-Find, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-segment-sum-after-removals/)
+**Difficulty:** Hard · **Tags:** Array, Union-Find, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/maximum-segment-sum-after-removals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

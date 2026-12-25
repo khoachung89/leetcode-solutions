@@ -83,7 +83,7 @@ flowchart TD
 | 847 | [Shortest Path Visiting All Nodes](#p0847) · [▶ Hoạt hình](../../hard/0847-shortest-path-visiting-all-nodes/animation.html) | Khó | Multi-source BFS over (node, visited bitmask) states |
 | 851 | [Loud and Rich](#p0851) | Trung bình | Topological order (Kahn) from richest down, propagating the quietest candidate |
 | 854 | [K-Similar Strings](#p0854) · [▶ Hoạt hình](../../hard/0854-k-similar-strings/animation.html) | Khó | BFS over strings, only swapping to fix the first wrong position |
-| 864 | [Shortest Path to Get All Keys](#p0864) | Khó | BFS over (cell, collected-keys bitmask) states |
+| 864 | [Shortest Path to Get All Keys](#p0864) · [▶ Hoạt hình](../../hard/0864-shortest-path-to-get-all-keys/animation.html) | Khó | BFS over (cell, collected-keys bitmask) states |
 | 882 | [Reachable Nodes In Subdivided Graph](#p0882) · [▶ Hoạt hình](../../hard/0882-reachable-nodes-in-subdivided-graph/animation.html) | Khó | Dijkstra, then count partial walks along each edge |
 | 886 | [Possible Bipartition](#p0886) | Trung bình | BFS two-coloring of the dislike graph |
 | 909 | [Snakes and Ladders](#p0909) | Trung bình | BFS over squares with boustrophedon index mapping |
@@ -172,22 +172,22 @@ flowchart TD
 | 2203 | [Minimum Weighted Subgraph With the Required Paths](#p2203) · [▶ Hoạt hình](../../hard/2203-minimum-weighted-subgraph-with-the-required-paths/animation.html) | Khó | Three Dijkstra runs (one on the reversed graph), meet at a node |
 | 2242 | [Maximum Score of a Node Sequence](#p2242) · [▶ Hoạt hình](../../hard/2242-maximum-score-of-a-node-sequence/animation.html) | Khó | Enumerate the middle edge; keep the top 3 neighbours of each node |
 | 2258 | [Escape the Spreading Fire](#p2258) · [▶ Hoạt hình](../../hard/2258-escape-the-spreading-fire/animation.html) | Khó | Two BFS passes (fire, person) and the slack at the safehouse |
-| 2290 | [Minimum Obstacle Removal to Reach Corner](#p2290) | Khó | 0-1 BFS with a deque on a grid |
+| 2290 | [Minimum Obstacle Removal to Reach Corner](#p2290) · [▶ Hoạt hình](../../hard/2290-minimum-obstacle-removal-to-reach-corner/animation.html) | Khó | 0-1 BFS with a deque on a grid |
 | 2316 | [Count Unreachable Pairs of Nodes in an Undirected Graph](#p2316) | Trung bình | Union-Find component sizes |
-| 2322 | [Minimum Score After Removals on a Tree](#p2322) | Khó | Subtree XOR with DFS entry/exit times |
+| 2322 | [Minimum Score After Removals on a Tree](#p2322) · [▶ Hoạt hình](../../hard/2322-minimum-score-after-removals-on-a-tree/animation.html) | Khó | Subtree XOR with DFS entry/exit times |
 | 2359 | [Find Closest Node to Given Two Nodes](#p2359) | Trung bình | Walk both functional-graph paths, minimise the larger distance |
-| 2360 | [Longest Cycle in a Graph](#p2360) | Khó | Walk each functional-graph path once with global timestamps |
+| 2360 | [Longest Cycle in a Graph](#p2360) · [▶ Hoạt hình](../../hard/2360-longest-cycle-in-a-graph/animation.html) | Khó | Walk each functional-graph path once with global timestamps |
 | 2368 | [Reachable Nodes With Restrictions](#p2368) | Trung bình | BFS from node 0 with restricted nodes pre-marked as visited |
 | 2374 | [Node With Highest Edge Score](#p2374) | Trung bình | Accumulate scores in an array, then argmax with ties to the smaller index |
-| 2392 | [Build a Matrix With Conditions](#p2392) | Khó | Two independent topological sorts (rows and columns) |
-| 2421 | [Number of Good Paths](#p2421) | Khó | Union-Find adding nodes in increasing value order |
-| 2440 | [Create Components With Same Value](#p2440) | Khó | Divisor enumeration + subtree sums |
+| 2392 | [Build a Matrix With Conditions](#p2392) · [▶ Hoạt hình](../../hard/2392-build-a-matrix-with-conditions/animation.html) | Khó | Two independent topological sorts (rows and columns) |
+| 2421 | [Number of Good Paths](#p2421) · [▶ Hoạt hình](../../hard/2421-number-of-good-paths/animation.html) | Khó | Union-Find adding nodes in increasing value order |
+| 2440 | [Create Components With Same Value](#p2440) · [▶ Hoạt hình](../../hard/2440-create-components-with-same-value/animation.html) | Khó | Divisor enumeration + subtree sums |
 | 2467 | [Most Profitable Path in a Tree](#p2467) | Trung bình | BFS for parents and depths, Bob's arrival times on his path, then root-to-leaf sums |
 | 2477 | [Minimum Fuel Cost to Report to the Capital](#p2477) | Trung bình | Subtree sizes by DFS; each edge costs ceil(size / seats) |
 | 2492 | [Minimum Score of a Path Between Two Cities](#p2492) | Trung bình | Union-Find, then minimum edge in city 1's component |
-| 2493 | [Divide Nodes Into the Maximum Number of Groups](#p2493) | Khó | BFS from every node, best depth per component |
-| 2503 | [Maximum Number of Points From Grid Queries](#p2503) | Khó | Offline sorted queries + min-heap flood fill |
-| 2508 | [Add Edges to Make Degrees of All Nodes Even](#p2508) | Khó | Case analysis on the number of odd-degree nodes |
+| 2493 | [Divide Nodes Into the Maximum Number of Groups](#p2493) · [▶ Hoạt hình](../../hard/2493-divide-nodes-into-the-maximum-number-of-groups/animation.html) | Khó | BFS from every node, best depth per component |
+| 2503 | [Maximum Number of Points From Grid Queries](#p2503) · [▶ Hoạt hình](../../hard/2503-maximum-number-of-points-from-grid-queries/animation.html) | Khó | Offline sorted queries + min-heap flood fill |
+| 2508 | [Add Edges to Make Degrees of All Nodes Even](#p2508) · [▶ Hoạt hình](../../hard/2508-add-edges-to-make-degrees-of-all-nodes-even/animation.html) | Khó | Case analysis on the number of odd-degree nodes |
 | 2577 | [Minimum Time to Visit a Cell In a Grid](#p2577) · [▶ Hoạt hình](../../hard/2577-minimum-time-to-visit-a-cell-in-a-grid/animation.html) | Khó | Dijkstra with parity-adjusted waiting |
 | 2596 | [Check Knight Tour Configuration](#p2596) | Trung bình | Position table + check each consecutive move |
 | 2603 | [Collect Coins in a Tree](#p2603) · [▶ Hoạt hình](../../hard/2603-collect-coins-in-a-tree/animation.html) | Khó | Prune coinless leaves, then trim two leaf layers |
@@ -258,16 +258,16 @@ flowchart TD
 | 3873 | [Maximum Points Activated with One Addition](#p3873) · [▶ Hoạt hình](../../hard/3873-maximum-points-activated-with-one-addition/animation.html) | Khó | Union-find on rows and columns, join the two largest components |
 | 3887 | [Incremental Even-Weighted Cycle Queries](#p3887) · [▶ Hoạt hình](../../hard/3887-incremental-even-weighted-cycle-queries/animation.html) | Khó | Union-Find with parity |
 | 3898 | [Find the Degree of Each Vertex](#p3898) | Dễ | Row sums of the adjacency matrix |
-| 3905 | [Multi Source Flood Fill](#p3905) | Trung bình | Multi-source BFS seeded by decreasing colour |
+| 3905 | [Multi Source Flood Fill](#p3905) · [▶ Hoạt hình](../../medium/3905-multi-source-flood-fill/animation.html) | Trung bình | Multi-source BFS seeded by decreasing colour |
 | 3910 | [Count Connected Subgraphs with Even Node Sum](#p3910) · [▶ Hoạt hình](../../hard/3910-count-connected-subgraphs-with-even-node-sum/animation.html) | Khó | Subset enumeration with bitmask flood fill |
 | 3928 | [Minimum Cost to Buy Apples II](#p3928) · [▶ Hoạt hình](../../hard/3928-minimum-cost-to-buy-apples-ii/animation.html) | Khó | Per-source Dijkstra on a two-layer state graph |
-| 3970 | [Shortest Path With At Most K Consecutive Identical Characters](#p3970) | Trung bình | Dijkstra on (node, current run length) states |
+| 3970 | [Shortest Path With At Most K Consecutive Identical Characters](#p3970) · [▶ Hoạt hình](../../medium/3970-shortest-path-with-at-most-k-consecutive-identical-characters/animation.html) | Trung bình | Dijkstra on (node, current run length) states |
 | 3977 | [Minimum Time to Reach Target With Limited Power](#p3977) · [▶ Hoạt hình](../../hard/3977-minimum-time-to-reach-target-with-limited-power/animation.html) | Khó | DP over (remaining power, node), power strictly decreasing |
 | 4003 | [Minimum Cost Path with Alternating Directions III](#p4003) · [▶ Hoạt hình](../../hard/4003-minimum-cost-path-with-alternating-directions-iii/animation.html) | Khó | Dijkstra on (cell, action parity) states |
 | 4046 | [Minimum Cost Path With At Most K Turns](#p4046) · [▶ Hoạt hình](../../hard/4046-minimum-cost-path-with-at-most-k-turns/animation.html) | Khó | Layered DP by turns with straight-line sweeps |
-| 4122 | [Earliest Signal Activation Times](#p4122) | Trung bình | Dijkstra over arrival events, counting signals per node |
-| 4135 | [Minimum Steps to Target Cell](#p4135) | Trung bình | Multi-source BFS from every open boundary side |
-| 4136 | [Minimum Operations to Make Array Palindromic](#p4136) | Trung bình | Union-find over mirrored value pairs |
+| 4122 | [Earliest Signal Activation Times](#p4122) · [▶ Hoạt hình](../../medium/4122-earliest-signal-activation-times/animation.html) | Trung bình | Dijkstra over arrival events, counting signals per node |
+| 4135 | [Minimum Steps to Target Cell](#p4135) · [▶ Hoạt hình](../../medium/4135-minimum-steps-to-target-cell/animation.html) | Trung bình | Multi-source BFS from every open boundary side |
+| 4136 | [Minimum Operations to Make Array Palindromic](#p4136) · [▶ Hoạt hình](../../medium/4136-minimum-operations-to-make-array-palindromic/animation.html) | Trung bình | Union-find over mirrored value pairs |
 | 4137 | [Sort Array Using Prefix Reversals II](#p4137) · [▶ Hoạt hình](../../hard/4137-sort-array-using-prefix-reversals-ii/animation.html) | Khó | Dijkstra over permutations |
 
 ---
@@ -5373,7 +5373,7 @@ flowchart TD
 
 ## <a id="p0864"></a>864. Shortest Path to Get All Keys
 
-**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-to-get-all-keys/) · [Lời giải 4 ngôn ngữ](../../hard/0864-shortest-path-to-get-all-keys/)
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-to-get-all-keys/) · [Lời giải 4 ngôn ngữ](../../hard/0864-shortest-path-to-get-all-keys/) · **[▶ Xem hoạt hình](../../hard/0864-shortest-path-to-get-all-keys/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15851,7 +15851,7 @@ Vì sao "lửa không bao giờ tới đích" nghĩa là an toàn mãi mãi? M�
 
 ## <a id="p2290"></a>2290. Minimum Obstacle Removal to Reach Corner
 
-**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [Lời giải 4 ngôn ngữ](../../hard/2290-minimum-obstacle-removal-to-reach-corner/)
+**Độ khó:** Khó · **Tag:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [Lời giải 4 ngôn ngữ](../../hard/2290-minimum-obstacle-removal-to-reach-corner/) · **[▶ Xem hoạt hình](../../hard/2290-minimum-obstacle-removal-to-reach-corner/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16085,7 +16085,7 @@ flowchart TD
 
 ## <a id="p2322"></a>2322. Minimum Score After Removals on a Tree
 
-**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/2322-minimum-score-after-removals-on-a-tree/)
+**Độ khó:** Khó · **Tag:** Array, Bit Manipulation, Tree, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/) · [Lời giải 4 ngôn ngữ](../../hard/2322-minimum-score-after-removals-on-a-tree/) · **[▶ Xem hoạt hình](../../hard/2322-minimum-score-after-removals-on-a-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16325,7 +16325,7 @@ Sau khi có `d1` và `d2`, duyệt `i` từ 0 tới `n − 1`, chỉ xét đỉn
 
 ## <a id="p2360"></a>2360. Longest Cycle in a Graph
 
-**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-cycle-in-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/2360-longest-cycle-in-a-graph/)
+**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-cycle-in-a-graph/) · [Lời giải 4 ngôn ngữ](../../hard/2360-longest-cycle-in-a-graph/) · **[▶ Xem hoạt hình](../../hard/2360-longest-cycle-in-a-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16666,7 +16666,7 @@ flowchart TD
 
 ## <a id="p2392"></a>2392. Build a Matrix With Conditions
 
-**Độ khó:** Khó · **Tag:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/build-a-matrix-with-conditions/) · [Lời giải 4 ngôn ngữ](../../hard/2392-build-a-matrix-with-conditions/)
+**Độ khó:** Khó · **Tag:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/build-a-matrix-with-conditions/) · [Lời giải 4 ngôn ngữ](../../hard/2392-build-a-matrix-with-conditions/) · **[▶ Xem hoạt hình](../../hard/2392-build-a-matrix-with-conditions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16795,7 +16795,7 @@ Kiểm tra: `1` ở hàng 0, `3` ở hàng 1, cả hai đều trên `2` ở hàn
 
 ## <a id="p2421"></a>2421. Number of Good Paths
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-good-paths/) · [Lời giải 4 ngôn ngữ](../../hard/2421-number-of-good-paths/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Tree, Union-Find, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-good-paths/) · [Lời giải 4 ngôn ngữ](../../hard/2421-number-of-good-paths/) · **[▶ Xem hoạt hình](../../hard/2421-number-of-good-paths/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16910,7 +16910,7 @@ flowchart LR
 
 ## <a id="p2440"></a>2440. Create Components With Same Value
 
-**Độ khó:** Khó · **Tag:** Array, Math, Tree, Depth-First Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/create-components-with-same-value/) · [Lời giải 4 ngôn ngữ](../../hard/2440-create-components-with-same-value/)
+**Độ khó:** Khó · **Tag:** Array, Math, Tree, Depth-First Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/create-components-with-same-value/) · [Lời giải 4 ngôn ngữ](../../hard/2440-create-components-with-same-value/) · **[▶ Xem hoạt hình](../../hard/2440-create-components-with-same-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17384,7 +17384,7 @@ flowchart TD
 
 ## <a id="p2493"></a>2493. Divide Nodes Into the Maximum Number of Groups
 
-**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) · [Lời giải 4 ngôn ngữ](../../hard/2493-divide-nodes-into-the-maximum-number-of-groups/)
+**Độ khó:** Khó · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) · [Lời giải 4 ngôn ngữ](../../hard/2493-divide-nodes-into-the-maximum-number-of-groups/) · **[▶ Xem hoạt hình](../../hard/2493-divide-nodes-into-the-maximum-number-of-groups/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17495,7 +17495,7 @@ flowchart TD
 
 ## <a id="p2503"></a>2503. Maximum Number of Points From Grid Queries
 
-**Độ khó:** Khó · **Tag:** Array, Two Pointers, Breadth-First Search, Union-Find, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2503-maximum-number-of-points-from-grid-queries/)
+**Độ khó:** Khó · **Tag:** Array, Two Pointers, Breadth-First Search, Union-Find, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) · [Lời giải 4 ngôn ngữ](../../hard/2503-maximum-number-of-points-from-grid-queries/) · **[▶ Xem hoạt hình](../../hard/2503-maximum-number-of-points-from-grid-queries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17608,7 +17608,7 @@ flowchart TD
 
 ## <a id="p2508"></a>2508. Add Edges to Make Degrees of All Nodes Even
 
-**Độ khó:** Khó · **Tag:** Hash Table, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/) · [Lời giải 4 ngôn ngữ](../../hard/2508-add-edges-to-make-degrees-of-all-nodes-even/)
+**Độ khó:** Khó · **Tag:** Hash Table, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/) · [Lời giải 4 ngôn ngữ](../../hard/2508-add-edges-to-make-degrees-of-all-nodes-even/) · **[▶ Xem hoạt hình](../../hard/2508-add-edges-to-make-degrees-of-all-nodes-even/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25726,7 +25726,7 @@ flowchart LR
 
 ## <a id="p3905"></a>3905. Multi Source Flood Fill
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/multi-source-flood-fill/) · [Lời giải 4 ngôn ngữ](../../medium/3905-multi-source-flood-fill/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/multi-source-flood-fill/) · [Lời giải 4 ngôn ngữ](../../medium/3905-multi-source-flood-fill/) · **[▶ Xem hoạt hình](../../medium/3905-multi-source-flood-fill/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26073,7 +26073,7 @@ flowchart TD
 
 ## <a id="p3970"></a>3970. Shortest Path With At Most K Consecutive Identical Characters
 
-**Độ khó:** Trung bình · **Tag:** String, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/) · [Lời giải 4 ngôn ngữ](../../medium/3970-shortest-path-with-at-most-k-consecutive-identical-characters/)
+**Độ khó:** Trung bình · **Tag:** String, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/) · [Lời giải 4 ngôn ngữ](../../medium/3970-shortest-path-with-at-most-k-consecutive-identical-characters/) · **[▶ Xem hoạt hình](../../medium/3970-shortest-path-with-at-most-k-consecutive-identical-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26541,7 +26541,7 @@ flowchart LR
 
 ## <a id="p4122"></a>4122. Earliest Signal Activation Times
 
-**Độ khó:** Trung bình · **Tag:** Graph, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-signal-activation-times/) · [Lời giải 4 ngôn ngữ](../../medium/4122-earliest-signal-activation-times/)
+**Độ khó:** Trung bình · **Tag:** Graph, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-signal-activation-times/) · [Lời giải 4 ngôn ngữ](../../medium/4122-earliest-signal-activation-times/) · **[▶ Xem hoạt hình](../../medium/4122-earliest-signal-activation-times/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26667,7 +26667,7 @@ flowchart TD
 
 ## <a id="p4135"></a>4135. Minimum Steps to Target Cell
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Bit Manipulation, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-steps-to-target-cell/) · [Lời giải 4 ngôn ngữ](../../medium/4135-minimum-steps-to-target-cell/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Bit Manipulation, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-steps-to-target-cell/) · [Lời giải 4 ngôn ngữ](../../medium/4135-minimum-steps-to-target-cell/) · **[▶ Xem hoạt hình](../../medium/4135-minimum-steps-to-target-cell/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26776,7 +26776,7 @@ flowchart TD
 
 ## <a id="p4136"></a>4136. Minimum Operations to Make Array Palindromic
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Union Find · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/) · [Lời giải 4 ngôn ngữ](../../medium/4136-minimum-operations-to-make-array-palindromic/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Union Find · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/) · [Lời giải 4 ngôn ngữ](../../medium/4136-minimum-operations-to-make-array-palindromic/) · **[▶ Xem hoạt hình](../../medium/4136-minimum-operations-to-make-array-palindromic/animation.html)**
 
 ### Bài toán hỏi gì
 

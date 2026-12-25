@@ -1,6 +1,6 @@
 # 2407. Longest Increasing Subsequence II
 
-**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Dynamic Programming, Binary Indexed Tree, Segment Tree, Queue, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/longest-increasing-subsequence-ii/)
+**Difficulty:** Hard · **Tags:** Array, Divide and Conquer, Dynamic Programming, Binary Indexed Tree, Segment Tree, Queue, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/longest-increasing-subsequence-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

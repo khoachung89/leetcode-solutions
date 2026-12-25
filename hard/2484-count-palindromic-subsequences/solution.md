@@ -1,6 +1,6 @@
 # 2484. Count Palindromic Subsequences
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-palindromic-subsequences/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-palindromic-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Given a string of digits, count the subsequences of length 5 that read the same both ways, modulo 10^9 + 7.

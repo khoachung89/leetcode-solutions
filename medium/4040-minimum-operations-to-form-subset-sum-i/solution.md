@@ -1,6 +1,6 @@
 # 4040. Minimum Operations to Form Subset Sum I
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subset-sum-i/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subset-sum-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each element can be doubled or halved (floor) repeatedly, with all doublings before any halving. Find the fewest operations so that some subset of the changed array sums to `sum`, or `-1`.

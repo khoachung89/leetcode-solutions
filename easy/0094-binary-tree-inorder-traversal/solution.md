@@ -1,6 +1,6 @@
 # 94. Binary Tree Inorder Traversal
 
-**Difficulty:** Easy · **Tags:** Stack, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-inorder-traversal/)
+**Difficulty:** Easy · **Tags:** Stack, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-inorder-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

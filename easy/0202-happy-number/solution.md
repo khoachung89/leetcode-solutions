@@ -1,6 +1,6 @@
 # 202. Happy Number
 
-**Difficulty:** Easy · **Tags:** Hash Table, Math, Two Pointers, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/happy-number/)
+**Difficulty:** Easy · **Tags:** Hash Table, Math, Two Pointers, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/happy-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

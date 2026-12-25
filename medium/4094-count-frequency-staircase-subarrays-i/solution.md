@@ -1,6 +1,6 @@
 # 4094. Count Frequency Staircase Subarrays I
 
-**Difficulty:** Medium · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/count-frequency-staircase-subarrays-i/)
+**Difficulty:** Medium · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/count-frequency-staircase-subarrays-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the subarrays whose distinct values, taken in order of first appearance, occur exactly 1, 2, 3, ... times.

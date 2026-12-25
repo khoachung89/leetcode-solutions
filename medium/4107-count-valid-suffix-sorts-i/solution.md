@@ -1,6 +1,6 @@
 # 4107. Count Valid Suffix Sorts I
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-i/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For each start index `i`, keep `nums[0..i-1]` as it is and sort the rest of `nums` from largest to smallest. Count how many choices of `i` produce exactly the array `target`.

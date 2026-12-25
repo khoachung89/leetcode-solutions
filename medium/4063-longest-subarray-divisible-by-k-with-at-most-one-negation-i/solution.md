@@ -1,6 +1,6 @@
 # 4063. Longest Subarray Divisible by K with At Most One Negation I
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-divisible-by-k-with-at-most-one-negation-i/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-divisible-by-k-with-at-most-one-negation-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the longest subarray whose sum is a multiple of `k`, either as it is or after flipping the sign of one of its own elements.

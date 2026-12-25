@@ -1,6 +1,6 @@
 # 2322. Minimum Score After Removals on a Tree
 
-**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/)
+**Difficulty:** Hard · **Tags:** Array, Bit Manipulation, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-score-after-removals-on-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

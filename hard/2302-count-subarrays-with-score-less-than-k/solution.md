@@ -1,6 +1,6 @@
 # 2302. Count Subarrays With Score Less Than K
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-score-less-than-k/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-score-less-than-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

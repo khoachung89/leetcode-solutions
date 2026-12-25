@@ -1,6 +1,6 @@
 # 4099. Minimum Operations to Sort With Locked Indices
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Merge Sort · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-with-locked-indices/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Merge Sort · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-with-locked-indices/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Sort a permutation using adjacent swaps between two unlocked indices plus at most `k` unlock operations, minimising the total number of operations, or return -1.

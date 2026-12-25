@@ -1,6 +1,6 @@
 # 3964. Minimum Lights to Illuminate a Road
 
-**Difficulty:** Medium · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/)
+**Difficulty:** Medium · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Existing bulbs light ranges of a road of `n` positions. A new bulb lights its own position and its two neighbours. Find the fewest new bulbs so that every position is lit.

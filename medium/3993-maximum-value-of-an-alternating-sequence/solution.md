@@ -1,6 +1,6 @@
 # 3993. Maximum Value of an Alternating Sequence
 
-**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-an-alternating-sequence/)
+**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-an-alternating-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A sequence of `n` integers starts at `s`, strictly alternates between going up and going down, and each step changes the value by at most `m`. Return the largest value that can appear in such a sequence.

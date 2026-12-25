@@ -1,6 +1,6 @@
 # 3937. Minimum Operations to Make Array Modulo Alternating I
 
-**Difficulty:** Medium · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-modulo-alternating-i/)
+**Difficulty:** Medium · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-modulo-alternating-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 One step adds or subtracts 1 from an element. Make all even-index elements share one remainder `x` modulo `k` and all odd-index elements share a different remainder `y`, using as few steps as possible.

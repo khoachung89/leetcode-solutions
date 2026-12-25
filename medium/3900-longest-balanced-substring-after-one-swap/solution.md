@@ -1,6 +1,6 @@
 # 3900. Longest Balanced Substring After One Swap
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-balanced-substring-after-one-swap/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-balanced-substring-after-one-swap/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

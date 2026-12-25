@@ -1,6 +1,6 @@
 # 3942. Minimum Operations to Sort a Permutation
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-a-permutation/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-a-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A permutation of `0..n-1` may only be reversed as a whole or rotated left by one position. Find the fewest operations that sort it, or `-1` if it can never be sorted.

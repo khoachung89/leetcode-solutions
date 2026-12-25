@@ -1,6 +1,6 @@
 # 4103. Remove Elements by Type and Color
 
-**Difficulty:** Medium · **Tags:** Array, Stack · [Problem on LeetCode](https://leetcode.com/problems/remove-elements-by-type-and-color/)
+**Difficulty:** Medium · **Tags:** Array, Stack · [Problem on LeetCode](https://leetcode.com/problems/remove-elements-by-type-and-color/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Elements have a type and a colour; you may delete exactly `groupSize[t]` adjacent elements that all share type `t` and one colour, after which the rest closes up. Decide whether everything can be deleted.

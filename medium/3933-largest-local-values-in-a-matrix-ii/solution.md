@@ -1,6 +1,6 @@
 # 3933. Largest Local Values in a Matrix II
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix-ii/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each non-zero cell with value `x` looks at the cells within `x` rows and `x` columns of it, except the four extreme corners of that square. Count the non-zero cells for which none of those cells holds a larger value.

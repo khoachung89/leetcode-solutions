@@ -1,6 +1,6 @@
 # 4112. Maximize Score After Zeroing Subtrees
 
-**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/maximize-score-after-zeroing-subtrees/)
+**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/maximize-score-after-zeroing-subtrees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In a rooted tree every internal node wipes out (sets to zero) the scores of one child's whole subtree: optionally when its `op` is 0, compulsorily when its `op` is 1. Choose the wiped children to make the total remaining score as large as possible.

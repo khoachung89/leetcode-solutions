@@ -1,6 +1,6 @@
 # 3947. Maximum Number of Items From Sale II
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Item types have a factor and a price; any number of copies can be bought within a budget (up to 10^9). Each bought copy of type `i` may bring one free copy of a different type `j` whose factor is a multiple of `factor_i`, but each ordered pair `(i, j)` can be used only once. Maximise the number of copies taken home.

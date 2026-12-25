@@ -1,6 +1,6 @@
 # 2386. Find the K-Sum of an Array
 
-**Difficulty:** Hard · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-the-k-sum-of-an-array/)
+**Difficulty:** Hard · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-the-k-sum-of-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4108. Minimum Cost to Make Red Nodes Connected
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-red-nodes-connected/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Tree, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-red-nodes-connected/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each node of a rooted tree is red or blue. Recolouring a node costs the size of its subtree. Find the cheapest set of recolourings after which all red nodes form one connected piece (having no red node at all is also fine).

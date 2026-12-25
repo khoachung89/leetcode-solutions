@@ -1,6 +1,6 @@
 # 2430. Maximum Deletions on a String
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/maximum-deletions-on-a-string/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Rolling Hash, String Matching, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/maximum-deletions-on-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2281. Sum of Total Strength of Wizards
 
-**Difficulty:** Hard · **Tags:** Array, Stack, Monotonic Stack, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-total-strength-of-wizards/)
+**Difficulty:** Hard · **Tags:** Array, Stack, Monotonic Stack, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

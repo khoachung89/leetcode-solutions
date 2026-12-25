@@ -44,12 +44,12 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 17 | [Letter Combinations of a Phone Number](#p0017) | Trung bình | Backtracking: pick one letter per digit, recurse, undo |
+| 17 | [Letter Combinations of a Phone Number](#p0017) · [▶ Hoạt hình](../../medium/0017-letter-combinations-of-a-phone-number/animation.html) | Trung bình | Backtracking: pick one letter per digit, recurse, undo |
 | 22 | [Generate Parentheses](#p0022) | Trung bình | Backtracking with open/close counters that only build valid prefixes |
 | 37 | [Sudoku Solver](#p0037) · [▶ Hoạt hình](../../hard/0037-sudoku-solver/animation.html) | Khó | Backtracking with bitmask candidates, filling the most constrained cell first |
 | 39 | [Combination Sum](#p0039) | Trung bình | Backtracking over sorted candidates, reusing the current index |
 | 40 | [Combination Sum II](#p0040) | Trung bình | Backtracking over sorted input, skipping equal values at the same depth |
-| 46 | [Permutations](#p0046) | Trung bình | Backtracking with a used[] flag per position |
+| 46 | [Permutations](#p0046) · [▶ Hoạt hình](../../medium/0046-permutations/animation.html) | Trung bình | Backtracking with a used[] flag per position |
 | 47 | [Permutations II](#p0047) | Trung bình | Sort, then backtrack using equal values only in index order |
 | 51 | [N-Queens](#p0051) · [▶ Hoạt hình](../../hard/0051-n-queens/animation.html) | Khó | Row-by-row backtracking with column and diagonal occupancy sets |
 | 52 | [N-Queens II](#p0052) · [▶ Hoạt hình](../../hard/0052-n-queens-ii/animation.html) | Khó | Row-by-row backtracking with bitmasks for attacked columns and diagonals |
@@ -106,7 +106,7 @@ flowchart TD
 
 ## <a id="p0017"></a>17. Letter Combinations of a Phone Number
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) · [Lời giải 4 ngôn ngữ](../../medium/0017-letter-combinations-of-a-phone-number/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/letter-combinations-of-a-phone-number/) · [Lời giải 4 ngôn ngữ](../../medium/0017-letter-combinations-of-a-phone-number/) · **[▶ Xem hoạt hình](../../medium/0017-letter-combinations-of-a-phone-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -691,7 +691,7 @@ flowchart LR
 
 ## <a id="p0046"></a>46. Permutations
 
-**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/permutations/) · [Lời giải 4 ngôn ngữ](../../medium/0046-permutations/)
+**Độ khó:** Trung bình · **Tag:** Array, Backtracking · [Đề bài trên LeetCode](https://leetcode.com/problems/permutations/) · [Lời giải 4 ngôn ngữ](../../medium/0046-permutations/) · **[▶ Xem hoạt hình](../../medium/0046-permutations/animation.html)**
 
 ### Bài toán hỏi gì
 

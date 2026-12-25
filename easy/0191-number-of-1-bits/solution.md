@@ -1,6 +1,6 @@
 # 191. Number of 1 Bits
 
-**Difficulty:** Easy · **Tags:** Divide and Conquer, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-1-bits/)
+**Difficulty:** Easy · **Tags:** Divide and Conquer, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-1-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

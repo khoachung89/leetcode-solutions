@@ -1,6 +1,6 @@
 # 4135. Minimum Steps to Target Cell
 
-**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-steps-to-target-cell/)
+**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-steps-to-target-cell/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Every cell of a grid stores a 4-bit mask of which of its sides are open (1 up, 2 right, 4 down, 8 left); neighbouring cells always agree on their shared side. You may step in from outside through an open side on the border, and move between cells through open sides; each entry or move costs one step. Return the fewest steps to reach the target cell, or -1.

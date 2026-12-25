@@ -1,6 +1,6 @@
 # 119. Pascal's Triangle II
 
-**Difficulty:** Easy · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/pascals-triangle-ii/)
+**Difficulty:** Easy · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/pascals-triangle-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

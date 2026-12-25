@@ -1,6 +1,6 @@
 # 3974. Maximum Total Sum of K Selected Elements
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-sum-of-k-selected-elements/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-sum-of-k-selected-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

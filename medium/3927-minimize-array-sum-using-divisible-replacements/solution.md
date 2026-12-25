@@ -1,6 +1,6 @@
 # 3927. Minimize Array Sum Using Divisible Replacements
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-array-sum-using-divisible-replacements/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-array-sum-using-divisible-replacements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 You may overwrite an element with another element's value whenever that value divides it, as often as you like. Find the smallest possible sum of the array.

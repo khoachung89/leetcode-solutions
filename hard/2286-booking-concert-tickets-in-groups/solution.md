@@ -1,6 +1,6 @@
 # 2286. Booking Concert Tickets in Groups
 
-**Difficulty:** Hard · **Tags:** Binary Search, Design, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/booking-concert-tickets-in-groups/)
+**Difficulty:** Hard · **Tags:** Binary Search, Design, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/booking-concert-tickets-in-groups/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

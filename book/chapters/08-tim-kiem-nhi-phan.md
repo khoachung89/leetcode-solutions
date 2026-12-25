@@ -40,10 +40,10 @@ flowchart TD
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
 | 4 | [Median of Two Sorted Arrays](#p0004) · [▶ Hoạt hình](../../hard/0004-median-of-two-sorted-arrays/animation.html) | Khó | Binary search for the partition point on the shorter array |
-| 33 | [Search in Rotated Sorted Array](#p0033) | Trung bình | Binary search that keeps the half which is still sorted |
-| 34 | [Find First and Last Position of Element in Sorted Array](#p0034) | Trung bình | Two lower-bound binary searches (target and target + 1) |
+| 33 | [Search in Rotated Sorted Array](#p0033) · [▶ Hoạt hình](../../medium/0033-search-in-rotated-sorted-array/animation.html) | Trung bình | Binary search that keeps the half which is still sorted |
+| 34 | [Find First and Last Position of Element in Sorted Array](#p0034) · [▶ Hoạt hình](../../medium/0034-find-first-and-last-position-of-element-in-sorted-array/animation.html) | Trung bình | Two lower-bound binary searches (target and target + 1) |
 | 35 | [Search Insert Position](#p0035) · [▶ Hoạt hình](../../easy/0035-search-insert-position/animation.html) | Dễ | Lower-bound binary search for the first value >= target |
-| 69 | [Sqrt(x)](#p0069) | Dễ | Binary search for the largest r with r * r <= x |
+| 69 | [Sqrt(x)](#p0069) · [▶ Hoạt hình](../../easy/0069-sqrtx/animation.html) | Dễ | Binary search for the largest r with r * r <= x |
 | 74 | [Search a 2D Matrix](#p0074) | Trung bình | Binary search over the matrix read as one flat sorted array |
 | 81 | [Search in Rotated Sorted Array II](#p0081) | Trung bình | Binary search on the sorted half, shrinking both ends when duplicates hide it |
 | 153 | [Find Minimum in Rotated Sorted Array](#p0153) | Trung bình | Binary search comparing the middle with the right end |
@@ -101,9 +101,9 @@ flowchart TD
 | 2332 | [The Latest Time to Catch a Bus](#p2332) | Trung bình | Sorting and boarding simulation with two pointers |
 | 2389 | [Longest Subsequence With Limited Sum](#p2389) | Dễ | Sort, prefix sums, upper-bound binary search |
 | 2439 | [Minimize Maximum of Array](#p2439) | Trung bình | Prefix sum averages (ceil) |
-| 2448 | [Minimum Cost to Make Array Equal](#p2448) | Khó | Weighted median |
+| 2448 | [Minimum Cost to Make Array Equal](#p2448) · [▶ Hoạt hình](../../hard/2448-minimum-cost-to-make-array-equal/animation.html) | Khó | Weighted median |
 | 2517 | [Maximum Tastiness of Candy Basket](#p2517) | Trung bình | Binary search on the answer with a greedy check |
-| 2528 | [Maximize the Minimum Powered City](#p2528) | Khó | Binary search on the answer, greedy placement with a difference array |
+| 2528 | [Maximize the Minimum Powered City](#p2528) · [▶ Hoạt hình](../../hard/2528-maximize-the-minimum-powered-city/animation.html) | Khó | Binary search on the answer, greedy placement with a difference array |
 | 2529 | [Maximum Count of Positive Integer and Negative Integer](#p2529) | Dễ | Two lower-bound binary searches (for 0 and for 1) |
 | 2560 | [House Robber IV](#p2560) | Trung bình | Binary search on the answer with a greedy check |
 | 2563 | [Count the Number of Fair Pairs](#p2563) | Trung bình | Sort, then count pairs with sum at most X by two pointers |
@@ -145,12 +145,12 @@ flowchart TD
 | 3920 | [Maximize Fixed Points After Deletions](#p3920) · [▶ Hoạt hình](../../hard/3920-maximize-fixed-points-after-deletions/animation.html) | Khó | Sort by (index - value) then strictly increasing LIS |
 | 3924 | [Minimum Threshold Path With Limited Heavy Edges](#p3924) · [▶ Hoạt hình](../../hard/3924-minimum-threshold-path-with-limited-heavy-edges/animation.html) | Khó | Binary search on threshold with 0-1 BFS |
 | 3985 | [Palindromic Subarray Sum](#p3985) · [▶ Hoạt hình](../../hard/3985-palindromic-subarray-sum/animation.html) | Khó | Manacher's algorithm with prefix sums |
-| 4008 | [Minimum Initial Strength to Defeat All Monsters](#p4008) | Trung bình | Difference array plus backward requirement scan |
-| 4012 | [Count of Unfinished Tasks After Each Shift](#p4012) | Trung bình | Prefix sums plus binary search on work done |
-| 4031 | [Find All Numbers Disappeared in an Array II](#p4031) | Trung bình | Presence array scan |
-| 4053 | [Minimum Operations to Make Every Element Palindromic](#p4053) | Trung bình | Precomputed palindromes split by parity + binary search |
+| 4008 | [Minimum Initial Strength to Defeat All Monsters](#p4008) · [▶ Hoạt hình](../../medium/4008-minimum-initial-strength-to-defeat-all-monsters/animation.html) | Trung bình | Difference array plus backward requirement scan |
+| 4012 | [Count of Unfinished Tasks After Each Shift](#p4012) · [▶ Hoạt hình](../../medium/4012-count-of-unfinished-tasks-after-each-shift/animation.html) | Trung bình | Prefix sums plus binary search on work done |
+| 4031 | [Find All Numbers Disappeared in an Array II](#p4031) · [▶ Hoạt hình](../../medium/4031-find-all-numbers-disappeared-in-an-array-ii/animation.html) | Trung bình | Presence array scan |
+| 4053 | [Minimum Operations to Make Every Element Palindromic](#p4053) · [▶ Hoạt hình](../../medium/4053-minimum-operations-to-make-every-element-palindromic/animation.html) | Trung bình | Precomputed palindromes split by parity + binary search |
 | 4056 | [Number of Intersecting Interval Pairs I](#p4056) | Dễ | Check every pair |
-| 4057 | [Number of Intersecting Interval Pairs II](#p4057) | Trung bình | Complement counting with sorted starts |
+| 4057 | [Number of Intersecting Interval Pairs II](#p4057) · [▶ Hoạt hình](../../medium/4057-number-of-intersecting-interval-pairs-ii/animation.html) | Trung bình | Complement counting with sorted starts |
 
 ---
 
@@ -280,7 +280,7 @@ Kiểm tra: gộp lại là `1 3 7 8 9 10 11`, phần tử giữa đúng là 8. 
 
 ## <a id="p0033"></a>33. Search in Rotated Sorted Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/search-in-rotated-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0033-search-in-rotated-sorted-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/search-in-rotated-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0033-search-in-rotated-sorted-array/) · **[▶ Xem hoạt hình](../../medium/0033-search-in-rotated-sorted-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -395,7 +395,7 @@ Dấu `≤` trong `nums[lo] <= nums[mid]` quan trọng khi `lo == mid` (còn hai
 
 ## <a id="p0034"></a>34. Find First and Last Position of Element in Sorted Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0034-find-first-and-last-position-of-element-in-sorted-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0034-find-first-and-last-position-of-element-in-sorted-array/) · **[▶ Xem hoạt hình](../../medium/0034-find-first-and-last-position-of-element-in-sorted-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -611,7 +611,7 @@ flowchart TD
 
 ## <a id="p0069"></a>69. Sqrt(x)
 
-**Độ khó:** Dễ · **Tag:** Math, Binary Search, Newton's Method · [Đề bài trên LeetCode](https://leetcode.com/problems/sqrtx/) · [Lời giải 4 ngôn ngữ](../../easy/0069-sqrtx/)
+**Độ khó:** Dễ · **Tag:** Math, Binary Search, Newton's Method · [Đề bài trên LeetCode](https://leetcode.com/problems/sqrtx/) · [Lời giải 4 ngôn ngữ](../../easy/0069-sqrtx/) · **[▶ Xem hoạt hình](../../easy/0069-sqrtx/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6975,7 +6975,7 @@ flowchart TD
 
 ## <a id="p2448"></a>2448. Minimum Cost to Make Array Equal
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equal/) · [Lời giải 4 ngôn ngữ](../../hard/2448-minimum-cost-to-make-array-equal/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equal/) · [Lời giải 4 ngôn ngữ](../../hard/2448-minimum-cost-to-make-array-equal/) · **[▶ Xem hoạt hình](../../hard/2448-minimum-cost-to-make-array-equal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7189,7 +7189,7 @@ Lưu ý làm tròn **lên** khi tính `mid` vì ta gán `lo = mid`; làm tròn x
 
 ## <a id="p2528"></a>2528. Maximize the Minimum Powered City
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Queue, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [Lời giải 4 ngôn ngữ](../../hard/2528-maximize-the-minimum-powered-city/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Greedy, Queue, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [Lời giải 4 ngôn ngữ](../../hard/2528-maximize-the-minimum-powered-city/) · **[▶ Xem hoạt hình](../../hard/2528-maximize-the-minimum-powered-city/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11851,7 +11851,7 @@ Vì `right` chỉ tăng, tổng số lần mở rộng là O(n).
 
 ## <a id="p4008"></a>4008. Minimum Initial Strength to Defeat All Monsters
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-initial-strength-to-defeat-all-monsters/) · [Lời giải 4 ngôn ngữ](../../medium/4008-minimum-initial-strength-to-defeat-all-monsters/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-initial-strength-to-defeat-all-monsters/) · [Lời giải 4 ngôn ngữ](../../medium/4008-minimum-initial-strength-to-defeat-all-monsters/) · **[▶ Xem hoạt hình](../../medium/4008-minimum-initial-strength-to-defeat-all-monsters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11961,7 +11961,7 @@ flowchart TD
 
 ## <a id="p4012"></a>4012. Count of Unfinished Tasks After Each Shift
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-unfinished-tasks-after-each-shift/) · [Lời giải 4 ngôn ngữ](../../medium/4012-count-of-unfinished-tasks-after-each-shift/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-of-unfinished-tasks-after-each-shift/) · [Lời giải 4 ngôn ngữ](../../medium/4012-count-of-unfinished-tasks-after-each-shift/) · **[▶ Xem hoạt hình](../../medium/4012-count-of-unfinished-tasks-after-each-shift/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12065,7 +12065,7 @@ flowchart TD
 
 ## <a id="p4031"></a>4031. Find All Numbers Disappeared in an Array II
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4031-find-all-numbers-disappeared-in-an-array-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4031-find-all-numbers-disappeared-in-an-array-ii/) · **[▶ Xem hoạt hình](../../medium/4031-find-all-numbers-disappeared-in-an-array-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12170,7 +12170,7 @@ flowchart TD
 
 ## <a id="p4053"></a>4053. Minimum Operations to Make Every Element Palindromic
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/) · [Lời giải 4 ngôn ngữ](../../medium/4053-minimum-operations-to-make-every-element-palindromic/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/) · [Lời giải 4 ngôn ngữ](../../medium/4053-minimum-operations-to-make-every-element-palindromic/) · **[▶ Xem hoạt hình](../../medium/4053-minimum-operations-to-make-every-element-palindromic/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12368,7 +12368,7 @@ Với `[[1, 2], [2, 3], [3, 4]]`: cặp đầu có `lo = hi = 2`, cặp thứ ha
 
 ## <a id="p4057"></a>4057. Number of Intersecting Interval Pairs II
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4057-number-of-intersecting-interval-pairs-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4057-number-of-intersecting-interval-pairs-ii/) · **[▶ Xem hoạt hình](../../medium/4057-number-of-intersecting-interval-pairs-ii/animation.html)**
 
 ### Bài toán hỏi gì
 

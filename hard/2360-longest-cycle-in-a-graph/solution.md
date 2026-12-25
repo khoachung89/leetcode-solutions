@@ -1,6 +1,6 @@
 # 2360. Longest Cycle in a Graph
 
-**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Problem on LeetCode](https://leetcode.com/problems/longest-cycle-in-a-graph/)
+**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Problem on LeetCode](https://leetcode.com/problems/longest-cycle-in-a-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

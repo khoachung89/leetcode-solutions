@@ -1,6 +1,6 @@
 # 4145. Count Subarrays With Exactly Two Equal Endpoints
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-exactly-two-equal-endpoints/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-exactly-two-equal-endpoints/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

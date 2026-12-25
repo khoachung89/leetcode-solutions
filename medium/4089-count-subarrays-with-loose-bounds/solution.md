@@ -1,6 +1,6 @@
 # 4089. Count Subarrays With Loose Bounds
 
-**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-loose-bounds/)
+**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-loose-bounds/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the subarrays whose every element lies in `[minK, maxK]`.

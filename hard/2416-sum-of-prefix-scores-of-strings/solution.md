@@ -1,6 +1,6 @@
 # 2416. Sum of Prefix Scores of Strings
 
-**Difficulty:** Hard · **Tags:** Array, String, Trie, Counting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/)
+**Difficulty:** Hard · **Tags:** Array, String, Trie, Counting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

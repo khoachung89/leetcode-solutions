@@ -1,6 +1,6 @@
 # 3998. Transform Binary String Using Subsequence Sort
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/transform-binary-string-using-subsequence-sort/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/transform-binary-string-using-subsequence-sort/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A binary string `s` may be changed by picking any subsequence and sorting it. For each pattern of `0`, `1` and `?` (a `?` may become either bit), decide whether some filling of the pattern can be reached from `s`.

@@ -1,6 +1,6 @@
 # 3923. Minimum Generations to Target Point
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-generations-to-target-point/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-generations-to-target-point/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Start with a set of 3D integer points. Each generation adds the rounded-down midpoint of every pair of different points available so far (all at once). Find how many generations it takes until a given target point is available, or `-1` if it never appears.

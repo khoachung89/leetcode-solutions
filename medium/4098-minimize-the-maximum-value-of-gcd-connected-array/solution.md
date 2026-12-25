@@ -1,6 +1,6 @@
 # 4098. Minimize the Maximum Value of GCD-Connected Array
 
-**Difficulty:** Medium · **Tags:** Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-value-of-gcd-connected-array/)
+**Difficulty:** Medium · **Tags:** Math, Greedy, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-value-of-gcd-connected-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Build a strictly increasing array of positive integers of length `n` in which neighbours share a factor greater than 1 and position `index` holds `value`; minimise the last element, or report that no such array exists.

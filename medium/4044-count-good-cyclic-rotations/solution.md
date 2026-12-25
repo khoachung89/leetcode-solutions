@@ -1,6 +1,6 @@
 # 4044. Count Good Cyclic Rotations
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-good-cyclic-rotations/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-good-cyclic-rotations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For an even-length array, count rotations whose first half sums to strictly more than its second half.

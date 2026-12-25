@@ -1,6 +1,6 @@
 # 902. Numbers At Most N Given Digit Set
 
-**Difficulty:** Hard · **Tags:** Array, Math, String, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/)
+**Difficulty:** Hard · **Tags:** Array, Math, String, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

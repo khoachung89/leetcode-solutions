@@ -1,6 +1,6 @@
 # 2454. Next Greater Element IV
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Sorting, Heap (Priority Queue), Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/next-greater-element-iv/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Stack, Sorting, Heap (Priority Queue), Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/next-greater-element-iv/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 168. Excel Sheet Column Title
 
-**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/excel-sheet-column-title/)
+**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/excel-sheet-column-title/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4121. Minimum Cost to Make All Array Elements Equal
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-all-array-elements-equal/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-all-array-elements-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 An operation picks an interior index `i` (never the first or last) and copies `nums[i]` onto everything before it (paying `i * nums[i]`) or onto everything after it (paying `(n - 1 - i) * nums[i]`). Find the cheapest way to make the whole array equal.

@@ -1,6 +1,6 @@
 # 4008. Minimum Initial Strength to Defeat All Monsters
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-initial-strength-to-defeat-all-monsters/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-initial-strength-to-defeat-all-monsters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

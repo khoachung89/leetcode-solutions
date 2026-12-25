@@ -1,6 +1,6 @@
 # 2334. Subarray With Elements Greater Than Varying Threshold
 
-**Difficulty:** Hard · **Tags:** Array, Stack, Union-Find, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/subarray-with-elements-greater-than-varying-threshold/)
+**Difficulty:** Hard · **Tags:** Array, Stack, Union-Find, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/subarray-with-elements-greater-than-varying-threshold/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4122. Earliest Signal Activation Times
 
-**Difficulty:** Medium · **Tags:** Graph, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/earliest-signal-activation-times/)
+**Difficulty:** Medium · **Tags:** Graph, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/earliest-signal-activation-times/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In a directed graph with positive edge delays, node 0 switches on at time 0 and every node, when it switches on, sends one signal down each outgoing edge. Any other node switches on once signals from a given number of different in-neighbours have reached it. Report each node's switch-on time, or -1 if it never switches on.

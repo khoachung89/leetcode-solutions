@@ -1,6 +1,6 @@
 # 3970. Shortest Path With At Most K Consecutive Identical Characters
 
-**Difficulty:** Medium · **Tags:** String, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/)
+**Difficulty:** Medium · **Tags:** String, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

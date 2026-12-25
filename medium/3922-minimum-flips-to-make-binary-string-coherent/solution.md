@@ -1,6 +1,6 @@
 # 3922. Minimum Flips to Make Binary String Coherent
 
-**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/minimum-flips-to-make-binary-string-coherent/)
+**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/minimum-flips-to-make-binary-string-coherent/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Flip as few bits of a binary string as possible so that neither `011` nor `110` appears as a subsequence (not necessarily contiguous).

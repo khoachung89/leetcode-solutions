@@ -1,6 +1,6 @@
 # 3961. Maximize Sum of Device Ratings
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-device-ratings/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-device-ratings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Every device holds `n` units and its rating is its smallest unit. Each device may act as a source once, handing one of its units to another device. Maximise the sum of ratings.

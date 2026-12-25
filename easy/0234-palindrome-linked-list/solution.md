@@ -1,6 +1,6 @@
 # 234. Palindrome Linked List
 
-**Difficulty:** Easy · **Tags:** Linked List, Two Pointers, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/palindrome-linked-list/)
+**Difficulty:** Easy · **Tags:** Linked List, Two Pointers, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/palindrome-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

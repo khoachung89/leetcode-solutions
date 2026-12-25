@@ -1,6 +1,6 @@
 # 2354. Number of Excellent Pairs
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-excellent-pairs/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Binary Search, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-excellent-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

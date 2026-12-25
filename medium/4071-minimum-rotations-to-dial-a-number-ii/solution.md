@@ -1,6 +1,6 @@
 # 4071. Minimum Rotations to Dial a Number II
 
-**Difficulty:** Medium · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/minimum-rotations-to-dial-a-number-ii/)
+**Difficulty:** Medium · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/minimum-rotations-to-dial-a-number-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 As in part I, dial the digits of `s` on a circular 0-9 dial starting from 0, but first you may reverse one suffix of `s`. Return the smallest possible total number of steps.

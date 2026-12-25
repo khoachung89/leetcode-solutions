@@ -1,6 +1,6 @@
 # 4113. Game of Divisible Sums
 
-**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/game-of-divisible-sums/)
+**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/game-of-divisible-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two players take one or two elements from the front of an array. If the sum just taken is a multiple of 3 the turn passes to the opponent, otherwise the same player moves again. Both play optimally to maximise their own total; return the first player's total minus the second's.

@@ -1,6 +1,6 @@
 # 4118. Minimum Operations to Make Mountain Array I
 
-**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-mountain-array-i/)
+**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-mountain-array-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each operation moves one element up or down by 1, and every element must stay at least 1. Find the fewest operations that turn the array into a mountain (strictly rising to a peak that is not at either end, then strictly falling), or -1 when that is impossible.

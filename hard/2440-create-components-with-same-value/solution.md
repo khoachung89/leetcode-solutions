@@ -1,6 +1,6 @@
 # 2440. Create Components With Same Value
 
-**Difficulty:** Hard · **Tags:** Array, Math, Tree, Depth-First Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/create-components-with-same-value/)
+**Difficulty:** Hard · **Tags:** Array, Math, Tree, Depth-First Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/create-components-with-same-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

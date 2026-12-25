@@ -1,6 +1,6 @@
 # 4126. Count Valid K-Distance Strings
 
-**Difficulty:** Medium · **Tags:** Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-valid-k-distance-strings/)
+**Difficulty:** Medium · **Tags:** Math, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/count-valid-k-distance-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the lowercase strings of length `n` in which every character differs from the character `k` positions after it, modulo `10^9 + 7`.

@@ -1,6 +1,6 @@
 # 2499. Minimum Total Cost to Make Arrays Unequal
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-total-cost-to-make-arrays-unequal/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-total-cost-to-make-arrays-unequal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

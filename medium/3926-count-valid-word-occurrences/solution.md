@@ -1,6 +1,6 @@
 # 3926. Count Valid Word Occurrences
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-valid-word-occurrences/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-valid-word-occurrences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Glue a list of text pieces together. Split the result into words: a word is a maximal run of lowercase letters and "joining" hyphens, where a hyphen joins only if it has a letter directly on both sides; everything else separates words. For each query, count how many words equal it.

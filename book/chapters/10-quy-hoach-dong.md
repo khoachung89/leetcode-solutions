@@ -60,8 +60,8 @@ flowchart TD
 | 96 | [Unique Binary Search Trees](#p0096) | Trung bình | Catalan-number DP: sum over the root of left count times right count |
 | 97 | [Interleaving String](#p0097) | Trung bình | 2D prefix DP (rolled into one row): last char of s3 comes from s1 or s2 |
 | 115 | [Distinct Subsequences](#p0115) · [▶ Hoạt hình](../../hard/0115-distinct-subsequences/animation.html) | Khó | Prefix-count DP on a 1D array, updated right to left |
-| 118 | [Pascal's Triangle](#p0118) | Dễ | Build each row from the previous one |
-| 119 | [Pascal's Triangle II](#p0119) | Dễ | One array updated in place from right to left |
+| 118 | [Pascal's Triangle](#p0118) · [▶ Hoạt hình](../../easy/0118-pascals-triangle/animation.html) | Dễ | Build each row from the previous one |
+| 119 | [Pascal's Triangle II](#p0119) · [▶ Hoạt hình](../../easy/0119-pascals-triangle-ii/animation.html) | Dễ | One array updated in place from right to left |
 | 120 | [Triangle](#p0120) | Trung bình | Bottom-up DP from the last row, one row of memory |
 | 121 | [Best Time to Buy and Sell Stock](#p0121) · [▶ Hoạt hình](../../easy/0121-best-time-to-buy-and-sell-stock/animation.html) | Dễ | One pass tracking the running minimum price |
 | 123 | [Best Time to Buy and Sell Stock III](#p0123) · [▶ Hoạt hình](../../hard/0123-best-time-to-buy-and-sell-stock-iii/animation.html) | Khó | State-machine DP with four running balances |
@@ -132,7 +132,7 @@ flowchart TD
 | 877 | [Stone Game](#p0877) | Trung bình | Interval DP on score difference |
 | 879 | [Profitable Schemes](#p0879) · [▶ Hoạt hình](../../hard/0879-profitable-schemes/animation.html) | Khó | 0/1 knapsack DP with capped profit |
 | 887 | [Super Egg Drop](#p0887) · [▶ Hoạt hình](../../hard/0887-super-egg-drop/animation.html) | Khó | Reverse DP: floors coverable with m moves and j eggs |
-| 903 | [Valid Permutations for DI Sequence](#p0903) | Khó | DP over the rank of the last element with prefix sums |
+| 903 | [Valid Permutations for DI Sequence](#p0903) · [▶ Hoạt hình](../../hard/0903-valid-permutations-for-di-sequence/animation.html) | Khó | DP over the rank of the last element with prefix sums |
 | 913 | [Cat and Mouse](#p0913) · [▶ Hoạt hình](../../hard/0913-cat-and-mouse/animation.html) | Khó | Retrograde BFS over (mouse, cat, turn) states |
 | 918 | [Maximum Sum Circular Subarray](#p0918) | Trung bình | Kadane for max and min, wrap = total - min |
 | 920 | [Number of Music Playlists](#p0920) · [▶ Hoạt hình](../../hard/0920-number-of-music-playlists/animation.html) | Khó | DP over length and distinct songs used |
@@ -252,25 +252,25 @@ flowchart TD
 | 2272 | [Substring With Largest Variance](#p2272) · [▶ Hoạt hình](../../hard/2272-substring-with-largest-variance/animation.html) | Khó | Kadane per letter pair with a must-contain flag |
 | 2304 | [Minimum Path Cost in a Grid](#p2304) | Trung bình | Row-by-row DP over the previous row's columns |
 | 2311 | [Longest Binary Subsequence Less Than or Equal to K](#p2311) | Trung bình | Greedy from the right: keep every 0, keep a 1 while it fits |
-| 2312 | [Selling Pieces of Wood](#p2312) | Khó | 2D interval DP over every cut |
-| 2318 | [Number of Distinct Roll Sequences](#p2318) | Khó | DP over the last two rolls |
+| 2312 | [Selling Pieces of Wood](#p2312) · [▶ Hoạt hình](../../hard/2312-selling-pieces-of-wood/animation.html) | Khó | 2D interval DP over every cut |
+| 2318 | [Number of Distinct Roll Sequences](#p2318) · [▶ Hoạt hình](../../hard/2318-number-of-distinct-roll-sequences/animation.html) | Khó | DP over the last two rolls |
 | 2320 | [Count Number of Ways to Place Houses](#p2320) | Trung bình | Fibonacci DP for one side, then square |
-| 2321 | [Maximum Score Of Spliced Array](#p2321) | Khó | Kadane on the difference array |
+| 2321 | [Maximum Score Of Spliced Array](#p2321) · [▶ Hoạt hình](../../hard/2321-maximum-score-of-spliced-array/animation.html) | Khó | Kadane on the difference array |
 | 2327 | [Number of People Aware of a Secret](#p2327) | Trung bình | DP on new learners per day with a sliding sharer count |
-| 2328 | [Number of Increasing Paths in a Grid](#p2328) | Khó | DP over cells sorted by value (topological order) |
+| 2328 | [Number of Increasing Paths in a Grid](#p2328) · [▶ Hoạt hình](../../hard/2328-number-of-increasing-paths-in-a-grid/animation.html) | Khó | DP over cells sorted by value (topological order) |
 | 2369 | [Check if There is a Valid Partition For The Array](#p2369) | Trung bình | Prefix DP over the last block of length 2 or 3 |
 | 2370 | [Longest Ideal Subsequence](#p2370) | Trung bình | DP indexed by the last letter (26 states) |
-| 2376 | [Count Special Integers](#p2376) | Khó | Digit counting with permutations of unused digits |
+| 2376 | [Count Special Integers](#p2376) · [▶ Hoạt hình](../../hard/2376-count-special-integers/animation.html) | Khó | Digit counting with permutations of unused digits |
 | 2380 | [Time Needed to Rearrange a Binary String](#p2380) | Trung bình | One-pass DP on each '1''s arrival time |
 | 2420 | [Find All Good Indices](#p2420) | Trung bình | Precomputed run lengths from the left and from the right |
-| 2430 | [Maximum Deletions on a String](#p2430) | Khó | Suffix DP with a longest-common-prefix table |
-| 2435 | [Paths in Matrix Whose Sum Is Divisible by K](#p2435) | Khó | Grid DP with the remainder as an extra state |
-| 2463 | [Minimum Total Distance Traveled](#p2463) | Khó | Sort both sides, DP over factories taking a contiguous block of robots |
+| 2430 | [Maximum Deletions on a String](#p2430) · [▶ Hoạt hình](../../hard/2430-maximum-deletions-on-a-string/animation.html) | Khó | Suffix DP with a longest-common-prefix table |
+| 2435 | [Paths in Matrix Whose Sum Is Divisible by K](#p2435) · [▶ Hoạt hình](../../hard/2435-paths-in-matrix-whose-sum-is-divisible-by-k/animation.html) | Khó | Grid DP with the remainder as an extra state |
+| 2463 | [Minimum Total Distance Traveled](#p2463) · [▶ Hoạt hình](../../hard/2463-minimum-total-distance-traveled/animation.html) | Khó | Sort both sides, DP over factories taking a contiguous block of robots |
 | 2466 | [Count Ways To Build Good Strings](#p2466) | Trung bình | Bottom-up DP on string length (climbing stairs with two step sizes) |
-| 2472 | [Maximum Number of Non-overlapping Palindrome Substrings](#p2472) | Khó | Greedy earliest end, checking only lengths k and k + 1 |
-| 2478 | [Number of Beautiful Partitions](#p2478) | Khó | DP over legal cut points with a running prefix sum per layer |
-| 2484 | [Count Palindromic Subsequences](#p2484) | Khó | Fix the middle; prefix and suffix digit-pair counts (10 x 10) |
-| 2518 | [Number of Great Partitions](#p2518) | Khó | Complement counting with a 0/1 knapsack over small sums |
+| 2472 | [Maximum Number of Non-overlapping Palindrome Substrings](#p2472) · [▶ Hoạt hình](../../hard/2472-maximum-number-of-non-overlapping-palindrome-substrings/animation.html) | Khó | Greedy earliest end, checking only lengths k and k + 1 |
+| 2478 | [Number of Beautiful Partitions](#p2478) · [▶ Hoạt hình](../../hard/2478-number-of-beautiful-partitions/animation.html) | Khó | DP over legal cut points with a running prefix sum per layer |
+| 2484 | [Count Palindromic Subsequences](#p2484) · [▶ Hoạt hình](../../hard/2484-count-palindromic-subsequences/animation.html) | Khó | Fix the middle; prefix and suffix digit-pair counts (10 x 10) |
+| 2518 | [Number of Great Partitions](#p2518) · [▶ Hoạt hình](../../hard/2518-number-of-great-partitions/animation.html) | Khó | Complement counting with a 0/1 knapsack over small sums |
 | 2547 | [Minimum Cost to Split an Array](#p2547) · [▶ Hoạt hình](../../hard/2547-minimum-cost-to-split-an-array/animation.html) | Khó | Partition DP with running duplicate count |
 | 2552 | [Count Increasing Quadruplets](#p2552) · [▶ Hoạt hình](../../hard/2552-count-increasing-quadruplets/animation.html) | Khó | O(n^2) DP counting 132-triplets per middle index |
 | 2556 | [Disconnect Path in a Binary Matrix by at Most One Flip](#p2556) | Trung bình | Forward/backward reachability, anti-diagonal cut cell |
@@ -432,34 +432,34 @@ flowchart TD
 | 3891 | [Minimum Increase to Maximize Special Indices](#p3891) | Trung bình | Parity pattern with prefix and suffix sums |
 | 3892 | [Minimum Operations to Achieve At Least K Peaks](#p3892) · [▶ Hoạt hình](../../hard/3892-minimum-operations-to-achieve-at-least-k-peaks/animation.html) | Khó | Regret greedy on a circular linked list |
 | 3915 | [Maximum Sum of Alternating Subsequence With Distance at Least K](#p3915) · [▶ Hoạt hình](../../hard/3915-maximum-sum-of-alternating-subsequence-with-distance-at-least-k/animation.html) | Khó | Up/down DP with Fenwick prefix maximum over values |
-| 3938 | [Maximum Path Intersection Sum in a Grid](#p3938) | Trung bình | Shape of the intersection + max run sum per row/column |
-| 3946 | [Maximum Number of Items From Sale I](#p3946) | Trung bình | 0/1 knapsack on first copies + greedy cheapest refill |
-| 3952 | [Maximum Total Value of Covered Indices](#p3952) | Trung bình | Greedy per block of consecutive tokens |
+| 3938 | [Maximum Path Intersection Sum in a Grid](#p3938) · [▶ Hoạt hình](../../medium/3938-maximum-path-intersection-sum-in-a-grid/animation.html) | Trung bình | Shape of the intersection + max run sum per row/column |
+| 3946 | [Maximum Number of Items From Sale I](#p3946) · [▶ Hoạt hình](../../medium/3946-maximum-number-of-items-from-sale-i/animation.html) | Trung bình | 0/1 knapsack on first copies + greedy cheapest refill |
+| 3952 | [Maximum Total Value of Covered Indices](#p3952) · [▶ Hoạt hình](../../medium/3952-maximum-total-value-of-covered-indices/animation.html) | Trung bình | Greedy per block of consecutive tokens |
 | 3956 | [Maximum Sum of M Non-Overlapping Subarrays I](#p3956) · [▶ Hoạt hình](../../hard/3956-maximum-sum-of-m-non-overlapping-subarrays-i/animation.html) | Khó | Layered DP with a monotonic deque |
 | 3957 | [Maximum Sum of M Non-Overlapping Subarrays II](#p3957) · [▶ Hoạt hình](../../hard/3957-maximum-sum-of-m-non-overlapping-subarrays-ii/animation.html) | Khó | Aliens trick (Lagrangian relaxation) with a monotonic deque DP |
-| 3976 | [Maximum Subarray Sum After Multiplier](#p3976) | Trung bình | Three-phase Kadane, once per operation |
-| 3980 | [Minimum Operations to Transform Binary String](#p3980) | Trung bình | Cost formula 3·pairs + Δones, greedy interval cover |
+| 3976 | [Maximum Subarray Sum After Multiplier](#p3976) · [▶ Hoạt hình](../../medium/3976-maximum-subarray-sum-after-multiplier/animation.html) | Trung bình | Three-phase Kadane, once per operation |
+| 3980 | [Minimum Operations to Transform Binary String](#p3980) · [▶ Hoạt hình](../../medium/3980-minimum-operations-to-transform-binary-string/animation.html) | Trung bình | Cost formula 3·pairs + Δones, greedy interval cover |
 | 3981 | [Count Distinct Ways to Form Target from Two Strings](#p3981) · [▶ Hoạt hình](../../hard/3981-count-distinct-ways-to-form-target-from-two-strings/animation.html) | Khó | 3D DP with suffix sums, minus single-string counts |
 | 3989 | [Maximum Consistent Columns in a Grid](#p3989) · [▶ Hoạt hình](../../hard/3989-maximum-consistent-columns-in-a-grid/animation.html) | Khó | Longest-chain DP over columns |
 | 4009 | [Minimum Possible Maximum Waiting Time](#p4009) · [▶ Hoạt hình](../../hard/4009-minimum-possible-maximum-waiting-time/animation.html) | Khó | Layered DP over fuel left and relative free times |
-| 4016 | [Maximum Area of Two Non-Overlapping Square Submatrices](#p4016) | Trung bình | Square DP + bounding box of corners |
+| 4016 | [Maximum Area of Two Non-Overlapping Square Submatrices](#p4016) · [▶ Hoạt hình](../../medium/4016-maximum-area-of-two-non-overlapping-square-submatrices/animation.html) | Trung bình | Square DP + bounding box of corners |
 | 4023 | [Elevator Requests II](#p4023) · [▶ Hoạt hình](../../hard/4023-elevator-requests-ii/animation.html) | Khó | Interval DP on a line |
 | 4027 | [Elevator Requests III](#p4027) · [▶ Hoạt hình](../../hard/4027-elevator-requests-iii/animation.html) | Khó | Bitmask DP over orders |
-| 4040 | [Minimum Operations to Form Subset Sum I](#p4040) | Trung bình | Group knapsack over reachable values |
+| 4040 | [Minimum Operations to Form Subset Sum I](#p4040) · [▶ Hoạt hình](../../medium/4040-minimum-operations-to-form-subset-sum-i/animation.html) | Trung bình | Group knapsack over reachable values |
 | 4041 | [Minimum Operations to Form Subset Sum II](#p4041) · [▶ Hoạt hình](../../hard/4041-minimum-operations-to-form-subset-sum-ii/animation.html) | Khó | Group knapsack over halve-then-double values |
-| 4050 | [Minimum Days to Score Exactly N Points](#p4050) | Trung bình | Unbounded knapsack over triangular numbers |
-| 4058 | [Maximum Pulse Value After One Subarray Rotation](#p4058) | Trung bình | Delta formula with prefix sums and running maxima by parity |
+| 4050 | [Minimum Days to Score Exactly N Points](#p4050) · [▶ Hoạt hình](../../medium/4050-minimum-days-to-score-exactly-n-points/animation.html) | Trung bình | Unbounded knapsack over triangular numbers |
+| 4058 | [Maximum Pulse Value After One Subarray Rotation](#p4058) · [▶ Hoạt hình](../../medium/4058-maximum-pulse-value-after-one-subarray-rotation/animation.html) | Trung bình | Delta formula with prefix sums and running maxima by parity |
 | 4068 | [Maximize Meeting Earnings with Idle Gaps](#p4068) · [▶ Hoạt hình](../../hard/4068-maximize-meeting-earnings-with-idle-gaps/animation.html) | Khó | DP over meetings sorted by end with prefix max and binary search |
-| 4072 | [Maximum Alternating Subarray Sum With One Deletion](#p4072) | Trung bình | State DP: last sign and whether the deletion is used |
+| 4072 | [Maximum Alternating Subarray Sum With One Deletion](#p4072) · [▶ Hoạt hình](../../medium/4072-maximum-alternating-subarray-sum-with-one-deletion/animation.html) | Trung bình | State DP: last sign and whether the deletion is used |
 | 4081 | [Prime Subset Selection II](#p4081) · [▶ Hoạt hình](../../hard/4081-prime-subset-selection-ii/animation.html) | Khó | Suffix subset-sum DP + greedy rebuild |
-| 4113 | [Game of Divisible Sums](#p4113) | Trung bình | Minimax DP on the score difference |
-| 4118 | [Minimum Operations to Make Mountain Array I](#p4118) | Trung bình | Value DP from both ends, meet at the peak |
-| 4127 | [Maximum Billboard Revenue](#p4127) | Trung bình | Prefix and suffix DP, then try each digital city |
+| 4113 | [Game of Divisible Sums](#p4113) · [▶ Hoạt hình](../../medium/4113-game-of-divisible-sums/animation.html) | Trung bình | Minimax DP on the score difference |
+| 4118 | [Minimum Operations to Make Mountain Array I](#p4118) · [▶ Hoạt hình](../../medium/4118-minimum-operations-to-make-mountain-array-i/animation.html) | Trung bình | Value DP from both ends, meet at the peak |
+| 4127 | [Maximum Billboard Revenue](#p4127) · [▶ Hoạt hình](../../medium/4127-maximum-billboard-revenue/animation.html) | Trung bình | Prefix and suffix DP, then try each digital city |
 | 4133 | [Longest Mirror Subsequence](#p4133) · [▶ Hoạt hình](../../hard/4133-longest-mirror-subsequence/animation.html) | Khó | Prefix and suffix (count, sum) reachability, then try every split |
 | 4139 | [Longest Subsequence With Prime Differences I](#p4139) | Dễ | O(n^2) DP over index gaps |
-| 4141 | [Longest Subsequence With Prime Differences II](#p4141) | Trung bình | Sieve plus O(n^2) DP |
-| 4146 | [Maximum Score With Switching and Decay Penalties I](#p4146) | Trung bình | DP over state and run length |
-| 4150 | [Count Good Arrays](#p4150) | Trung bình | DP over the last value |
+| 4141 | [Longest Subsequence With Prime Differences II](#p4141) · [▶ Hoạt hình](../../medium/4141-longest-subsequence-with-prime-differences-ii/animation.html) | Trung bình | Sieve plus O(n^2) DP |
+| 4146 | [Maximum Score With Switching and Decay Penalties I](#p4146) · [▶ Hoạt hình](../../medium/4146-maximum-score-with-switching-and-decay-penalties-i/animation.html) | Trung bình | DP over state and run length |
+| 4150 | [Count Good Arrays](#p4150) · [▶ Hoạt hình](../../medium/4150-count-good-arrays/animation.html) | Trung bình | DP over the last value |
 
 ---
 
@@ -1925,7 +1925,7 @@ flowchart LR
 
 ## <a id="p0118"></a>118. Pascal's Triangle
 
-**Độ khó:** Dễ · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/pascals-triangle/) · [Lời giải 4 ngôn ngữ](../../easy/0118-pascals-triangle/)
+**Độ khó:** Dễ · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/pascals-triangle/) · [Lời giải 4 ngôn ngữ](../../easy/0118-pascals-triangle/) · **[▶ Xem hoạt hình](../../easy/0118-pascals-triangle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2028,7 +2028,7 @@ Mẹo cài đặt: tạo hàng mới toàn số 1 với độ dài `len(prev) + 
 
 ## <a id="p0119"></a>119. Pascal's Triangle II
 
-**Độ khó:** Dễ · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/pascals-triangle-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0119-pascals-triangle-ii/)
+**Độ khó:** Dễ · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/pascals-triangle-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0119-pascals-triangle-ii/) · **[▶ Xem hoạt hình](../../easy/0119-pascals-triangle-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9833,7 +9833,7 @@ Khi nén về mảng một chiều `cover[j]`, cập nhật `j` từ **lớn xu�
 
 ## <a id="p0903"></a>903. Valid Permutations for DI Sequence
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-permutations-for-di-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/0903-valid-permutations-for-di-sequence/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-permutations-for-di-sequence/) · [Lời giải 4 ngôn ngữ](../../hard/0903-valid-permutations-for-di-sequence/) · **[▶ Xem hoạt hình](../../hard/0903-valid-permutations-for-di-sequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23280,7 +23280,7 @@ flowchart TD
 
 ## <a id="p2312"></a>2312. Selling Pieces of Wood
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/selling-pieces-of-wood/) · [Lời giải 4 ngôn ngữ](../../hard/2312-selling-pieces-of-wood/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/selling-pieces-of-wood/) · [Lời giải 4 ngôn ngữ](../../hard/2312-selling-pieces-of-wood/) · **[▶ Xem hoạt hình](../../hard/2312-selling-pieces-of-wood/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23395,7 +23395,7 @@ Bán từng ô vuông nhỏ (6 đồng) lời hơn bán nguyên tấm (5 đồng
 
 ## <a id="p2318"></a>2318. Number of Distinct Roll Sequences
 
-**Độ khó:** Khó · **Tag:** Dynamic Programming, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-distinct-roll-sequences/) · [Lời giải 4 ngôn ngữ](../../hard/2318-number-of-distinct-roll-sequences/)
+**Độ khó:** Khó · **Tag:** Dynamic Programming, Memoization · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-distinct-roll-sequences/) · [Lời giải 4 ngôn ngữ](../../hard/2318-number-of-distinct-roll-sequences/) · **[▶ Xem hoạt hình](../../hard/2318-number-of-distinct-roll-sequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23605,7 +23605,7 @@ flowchart LR
 
 ## <a id="p2321"></a>2321. Maximum Score Of Spliced Array
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-of-spliced-array/) · [Lời giải 4 ngôn ngữ](../../hard/2321-maximum-score-of-spliced-array/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-of-spliced-array/) · [Lời giải 4 ngôn ngữ](../../hard/2321-maximum-score-of-spliced-array/) · **[▶ Xem hoạt hình](../../hard/2321-maximum-score-of-spliced-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23819,7 +23819,7 @@ flowchart TD
 
 ## <a id="p2328"></a>2328. Number of Increasing Paths in a Grid
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../hard/2328-number-of-increasing-paths-in-a-grid/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../hard/2328-number-of-increasing-paths-in-a-grid/) · **[▶ Xem hoạt hình](../../hard/2328-number-of-increasing-paths-in-a-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24140,7 +24140,7 @@ flowchart TD
 
 ## <a id="p2376"></a>2376. Count Special Integers
 
-**Độ khó:** Khó · **Tag:** Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-special-integers/) · [Lời giải 4 ngôn ngữ](../../hard/2376-count-special-integers/)
+**Độ khó:** Khó · **Tag:** Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-special-integers/) · [Lời giải 4 ngôn ngữ](../../hard/2376-count-special-integers/) · **[▶ Xem hoạt hình](../../hard/2376-count-special-integers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24475,7 +24475,7 @@ flowchart TD
 
 ## <a id="p2430"></a>2430. Maximum Deletions on a String
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-deletions-on-a-string/) · [Lời giải 4 ngôn ngữ](../../hard/2430-maximum-deletions-on-a-string/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-deletions-on-a-string/) · [Lời giải 4 ngôn ngữ](../../hard/2430-maximum-deletions-on-a-string/) · **[▶ Xem hoạt hình](../../hard/2430-maximum-deletions-on-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24586,7 +24586,7 @@ Nhận xét: xóa ít ký tự nhất có thể (`k = 1`) **không** phải lúc
 
 ## <a id="p2435"></a>2435. Paths in Matrix Whose Sum Is Divisible by K
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/paths-in-matrix-whose-sum-is-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../hard/2435-paths-in-matrix-whose-sum-is-divisible-by-k/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/paths-in-matrix-whose-sum-is-divisible-by-k/) · [Lời giải 4 ngôn ngữ](../../hard/2435-paths-in-matrix-whose-sum-is-divisible-by-k/) · **[▶ Xem hoạt hình](../../hard/2435-paths-in-matrix-whose-sum-is-divisible-by-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24697,7 +24697,7 @@ Cả hai đường đều có tổng 3, chia hết cho 3.
 
 ## <a id="p2463"></a>2463. Minimum Total Distance Traveled
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-total-distance-traveled/) · [Lời giải 4 ngôn ngữ](../../hard/2463-minimum-total-distance-traveled/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-total-distance-traveled/) · [Lời giải 4 ngôn ngữ](../../hard/2463-minimum-total-distance-traveled/) · **[▶ Xem hoạt hình](../../hard/2463-minimum-total-distance-traveled/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24912,7 +24912,7 @@ flowchart LR
 
 ## <a id="p2472"></a>2472. Maximum Number of Non-overlapping Palindrome Substrings
 
-**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-palindrome-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/2472-maximum-number-of-non-overlapping-palindrome-substrings/)
+**Độ khó:** Khó · **Tag:** Two Pointers, String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-palindrome-substrings/) · [Lời giải 4 ngôn ngữ](../../hard/2472-maximum-number-of-non-overlapping-palindrome-substrings/) · **[▶ Xem hoạt hình](../../hard/2472-maximum-number-of-non-overlapping-palindrome-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25020,7 +25020,7 @@ Ví dụ `s = "abaccdbbd"`, `k = 3`: tại `i = 0`, `"aba"` đối xứng, chọ
 
 ## <a id="p2478"></a>2478. Number of Beautiful Partitions
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-beautiful-partitions/) · [Lời giải 4 ngôn ngữ](../../hard/2478-number-of-beautiful-partitions/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-beautiful-partitions/) · [Lời giải 4 ngôn ngữ](../../hard/2478-number-of-beautiful-partitions/) · **[▶ Xem hoạt hình](../../hard/2478-number-of-beautiful-partitions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25133,7 +25133,7 @@ Các vị trí không phải biên luôn có giá trị 0, nên cứ cộng th�
 
 ## <a id="p2484"></a>2484. Count Palindromic Subsequences
 
-**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/2484-count-palindromic-subsequences/)
+**Độ khó:** Khó · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../hard/2484-count-palindromic-subsequences/) · **[▶ Xem hoạt hình](../../hard/2484-count-palindromic-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25253,7 +25253,7 @@ Bỏ `c` khỏi bên phải **trước** khi tính, và thêm vào bên trái **
 
 ## <a id="p2518"></a>2518. Number of Great Partitions
 
-**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-great-partitions/) · [Lời giải 4 ngôn ngữ](../../hard/2518-number-of-great-partitions/)
+**Độ khó:** Khó · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-great-partitions/) · [Lời giải 4 ngôn ngữ](../../hard/2518-number-of-great-partitions/) · **[▶ Xem hoạt hình](../../hard/2518-number-of-great-partitions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -42944,7 +42944,7 @@ flowchart TD
 
 ## <a id="p3938"></a>3938. Maximum Path Intersection Sum in a Grid
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-path-intersection-sum-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3938-maximum-path-intersection-sum-in-a-grid/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-path-intersection-sum-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/3938-maximum-path-intersection-sum-in-a-grid/) · **[▶ Xem hoạt hình](../../medium/3938-maximum-path-intersection-sum-in-a-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -43066,7 +43066,7 @@ Với mỗi dãy, tổng đoạn dài ít nhất 2 kết thúc ở `r` là `pref
 
 ## <a id="p3946"></a>3946. Maximum Number of Items From Sale I
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-items-from-sale-i/) · [Lời giải 4 ngôn ngữ](../../medium/3946-maximum-number-of-items-from-sale-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-items-from-sale-i/) · [Lời giải 4 ngôn ngữ](../../medium/3946-maximum-number-of-items-from-sale-i/) · **[▶ Xem hoạt hình](../../medium/3946-maximum-number-of-items-from-sale-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -43177,7 +43177,7 @@ flowchart LR
 
 ## <a id="p3952"></a>3952. Maximum Total Value of Covered Indices
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-value-of-covered-indices/) · [Lời giải 4 ngôn ngữ](../../medium/3952-maximum-total-value-of-covered-indices/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-total-value-of-covered-indices/) · [Lời giải 4 ngôn ngữ](../../medium/3952-maximum-total-value-of-covered-indices/) · **[▶ Xem hoạt hình](../../medium/3952-maximum-total-value-of-covered-indices/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -43510,7 +43510,7 @@ flowchart LR
 
 ## <a id="p3976"></a>3976. Maximum Subarray Sum After Multiplier
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-after-multiplier/) · [Lời giải 4 ngôn ngữ](../../medium/3976-maximum-subarray-sum-after-multiplier/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-sum-after-multiplier/) · [Lời giải 4 ngôn ngữ](../../medium/3976-maximum-subarray-sum-after-multiplier/) · **[▶ Xem hoạt hình](../../medium/3976-maximum-subarray-sum-after-multiplier/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -43626,7 +43626,7 @@ flowchart LR
 
 ## <a id="p3980"></a>3980. Minimum Operations to Transform Binary String
 
-**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-binary-string/) · [Lời giải 4 ngôn ngữ](../../medium/3980-minimum-operations-to-transform-binary-string/)
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-binary-string/) · [Lời giải 4 ngôn ngữ](../../medium/3980-minimum-operations-to-transform-binary-string/) · **[▶ Xem hoạt hình](../../medium/3980-minimum-operations-to-transform-binary-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44051,7 +44051,7 @@ flowchart LR
 
 ## <a id="p4016"></a>4016. Maximum Area of Two Non-Overlapping Square Submatrices
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-area-of-two-non-overlapping-square-submatrices/) · [Lời giải 4 ngôn ngữ](../../medium/4016-maximum-area-of-two-non-overlapping-square-submatrices/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-area-of-two-non-overlapping-square-submatrices/) · [Lời giải 4 ngôn ngữ](../../medium/4016-maximum-area-of-two-non-overlapping-square-submatrices/) · **[▶ Xem hoạt hình](../../medium/4016-maximum-area-of-two-non-overlapping-square-submatrices/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44369,7 +44369,7 @@ flowchart TD
 
 ## <a id="p4040"></a>4040. Minimum Operations to Form Subset Sum I
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subset-sum-i/) · [Lời giải 4 ngôn ngữ](../../medium/4040-minimum-operations-to-form-subset-sum-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-form-subset-sum-i/) · [Lời giải 4 ngôn ngữ](../../medium/4040-minimum-operations-to-form-subset-sum-i/) · **[▶ Xem hoạt hình](../../medium/4040-minimum-operations-to-form-subset-sum-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44584,7 +44584,7 @@ Với `nums = [6, 3]`, `sum = 8`: giữ 6 nguyên, biến 3 thành 2 với 2 ph�
 
 ## <a id="p4050"></a>4050. Minimum Days to Score Exactly N Points
 
-**Độ khó:** Trung bình · **Tag:** Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-days-to-score-exactly-n-points/) · [Lời giải 4 ngôn ngữ](../../medium/4050-minimum-days-to-score-exactly-n-points/)
+**Độ khó:** Trung bình · **Tag:** Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-days-to-score-exactly-n-points/) · [Lời giải 4 ngôn ngữ](../../medium/4050-minimum-days-to-score-exactly-n-points/) · **[▶ Xem hoạt hình](../../medium/4050-minimum-days-to-score-exactly-n-points/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44691,7 +44691,7 @@ Bản Python xử lý mỗi `k` theo từng khối dài `T(k)` bằng phép cắ
 
 ## <a id="p4058"></a>4058. Maximum Pulse Value After One Subarray Rotation
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-pulse-value-after-one-subarray-rotation/) · [Lời giải 4 ngôn ngữ](../../medium/4058-maximum-pulse-value-after-one-subarray-rotation/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-pulse-value-after-one-subarray-rotation/) · [Lời giải 4 ngôn ngữ](../../medium/4058-maximum-pulse-value-after-one-subarray-rotation/) · **[▶ Xem hoạt hình](../../medium/4058-maximum-pulse-value-after-one-subarray-rotation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -44909,7 +44909,7 @@ flowchart TD
 
 ## <a id="p4072"></a>4072. Maximum Alternating Subarray Sum With One Deletion
 
-**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-alternating-subarray-sum-with-one-deletion/) · [Lời giải 4 ngôn ngữ](../../medium/4072-maximum-alternating-subarray-sum-with-one-deletion/)
+**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-alternating-subarray-sum-with-one-deletion/) · [Lời giải 4 ngôn ngữ](../../medium/4072-maximum-alternating-subarray-sum-with-one-deletion/) · **[▶ Xem hoạt hình](../../medium/4072-maximum-alternating-subarray-sum-with-one-deletion/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45118,7 +45118,7 @@ flowchart LR
 
 ## <a id="p4113"></a>4113. Game of Divisible Sums
 
-**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/game-of-divisible-sums/) · [Lời giải 4 ngôn ngữ](../../medium/4113-game-of-divisible-sums/)
+**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/game-of-divisible-sums/) · [Lời giải 4 ngôn ngữ](../../medium/4113-game-of-divisible-sums/) · **[▶ Xem hoạt hình](../../medium/4113-game-of-divisible-sums/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45220,7 +45220,7 @@ flowchart LR
 
 ## <a id="p4118"></a>4118. Minimum Operations to Make Mountain Array I
 
-**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-mountain-array-i/) · [Lời giải 4 ngôn ngữ](../../medium/4118-minimum-operations-to-make-mountain-array-i/)
+**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-mountain-array-i/) · [Lời giải 4 ngôn ngữ](../../medium/4118-minimum-operations-to-make-mountain-array-i/) · **[▶ Xem hoạt hình](../../medium/4118-minimum-operations-to-make-mountain-array-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45316,7 +45316,7 @@ Ví dụ `nums = [9, 4, 9]`: đỉnh duy nhất có thể là chỉ số 1. Hai 
 
 ## <a id="p4127"></a>4127. Maximum Billboard Revenue
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-billboard-revenue/) · [Lời giải 4 ngôn ngữ](../../medium/4127-maximum-billboard-revenue/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-billboard-revenue/) · [Lời giải 4 ngôn ngữ](../../medium/4127-maximum-billboard-revenue/) · **[▶ Xem hoạt hình](../../medium/4127-maximum-billboard-revenue/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45636,7 +45636,7 @@ flowchart TD
 
 ## <a id="p4141"></a>4141. Longest Subsequence With Prime Differences II
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4141-longest-subsequence-with-prime-differences-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-with-prime-differences-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4141-longest-subsequence-with-prime-differences-ii/) · **[▶ Xem hoạt hình](../../medium/4141-longest-subsequence-with-prime-differences-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45739,7 +45739,7 @@ flowchart TD
 
 ## <a id="p4146"></a>4146. Maximum Score With Switching and Decay Penalties I
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-with-switching-and-decay-penalties-i/) · [Lời giải 4 ngôn ngữ](../../medium/4146-maximum-score-with-switching-and-decay-penalties-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-score-with-switching-and-decay-penalties-i/) · [Lời giải 4 ngôn ngữ](../../medium/4146-maximum-score-with-switching-and-decay-penalties-i/) · **[▶ Xem hoạt hình](../../medium/4146-maximum-score-with-switching-and-decay-penalties-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45853,7 +45853,7 @@ flowchart LR
 
 ## <a id="p4150"></a>4150. Count Good Arrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-arrays/) · [Lời giải 4 ngôn ngữ](../../medium/4150-count-good-arrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-arrays/) · [Lời giải 4 ngôn ngữ](../../medium/4150-count-good-arrays/) · **[▶ Xem hoạt hình](../../medium/4150-count-good-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 

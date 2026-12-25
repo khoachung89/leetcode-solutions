@@ -1,6 +1,6 @@
 # 4032. Longest Subarray With at Most K Distinct Prime Factors
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Sliding Window, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Sliding Window, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the longest subarray whose elements together have at most `k` distinct prime factors.

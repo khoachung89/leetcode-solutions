@@ -1,6 +1,6 @@
 # 83. Remove Duplicates from Sorted List
 
-**Difficulty:** Easy · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list/)
+**Difficulty:** Easy · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

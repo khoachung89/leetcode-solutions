@@ -1,6 +1,6 @@
 # 4016. Maximum Area of Two Non-Overlapping Square Submatrices
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-area-of-two-non-overlapping-square-submatrices/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-area-of-two-non-overlapping-square-submatrices/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In a 0/1 matrix, pick two all-ones squares of the same side that share no cell; return the largest possible area of one of them, or 0.

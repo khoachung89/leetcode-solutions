@@ -1,6 +1,6 @@
 # 2366. Minimum Replacements to Sort the Array
 
-**Difficulty:** Hard · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-replacements-to-sort-the-array/)
+**Difficulty:** Hard · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-replacements-to-sort-the-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

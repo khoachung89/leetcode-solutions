@@ -1,6 +1,6 @@
 # 257. Binary Tree Paths
 
-**Difficulty:** Easy · **Tags:** String, Backtracking, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-paths/)
+**Difficulty:** Easy · **Tags:** String, Backtracking, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/binary-tree-paths/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

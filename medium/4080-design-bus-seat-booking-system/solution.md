@@ -1,6 +1,6 @@
 # 4080. Design Bus Seat Booking System
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Design · [Problem on LeetCode](https://leetcode.com/problems/design-bus-seat-booking-system/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Design · [Problem on LeetCode](https://leetcode.com/problems/design-bus-seat-booking-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A bus has rows of four seats A-B-C-D. Booking costs 1 second, except a window seat (A or D) whose neighbouring middle seat (B or C) is already booked, which costs 3. Support toggling a seat (book or free it), the total cost of the currently booked seats in the order they were actually booked, and the smallest possible total for the same set of seats.

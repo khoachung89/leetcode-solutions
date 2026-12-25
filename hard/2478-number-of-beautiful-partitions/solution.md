@@ -1,6 +1,6 @@
 # 2478. Number of Beautiful Partitions
 
-**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-beautiful-partitions/)
+**Difficulty:** Hard · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-beautiful-partitions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the ways to cut a digit string into exactly `k` pieces, each at least `minLength` long, so that every piece begins with a prime digit (2, 3, 5, 7) and ends with a non-prime digit. Return the count modulo 10^9 + 7.

@@ -1,6 +1,6 @@
 # 2296. Design a Text Editor
 
-**Difficulty:** Hard · **Tags:** Linked List, String, Stack, Design, Simulation, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/design-a-text-editor/)
+**Difficulty:** Hard · **Tags:** Linked List, String, Stack, Design, Simulation, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/design-a-text-editor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

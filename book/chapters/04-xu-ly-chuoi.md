@@ -39,13 +39,13 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 5 | [Longest Palindromic Substring](#p0005) | Trung bình | Expand around every centre (odd and even) |
-| 6 | [Zigzag Conversion](#p0006) | Trung bình | Simulate the row index bouncing between top and bottom |
+| 5 | [Longest Palindromic Substring](#p0005) · [▶ Hoạt hình](../../medium/0005-longest-palindromic-substring/animation.html) | Trung bình | Expand around every centre (odd and even) |
+| 6 | [Zigzag Conversion](#p0006) · [▶ Hoạt hình](../../medium/0006-zigzag-conversion/animation.html) | Trung bình | Simulate the row index bouncing between top and bottom |
 | 8 | [String to Integer (atoi)](#p0008) | Trung bình | Single left-to-right scan with an overflow clamp |
-| 28 | [Find the Index of the First Occurrence in a String](#p0028) | Dễ | Knuth–Morris–Pratt with a prefix-function (LPS) table |
-| 38 | [Count and Say](#p0038) | Trung bình | Iterative run-length encoding of the previous term |
+| 28 | [Find the Index of the First Occurrence in a String](#p0028) · [▶ Hoạt hình](../../easy/0028-find-the-index-of-the-first-occurrence-in-a-string/animation.html) | Dễ | Knuth–Morris–Pratt with a prefix-function (LPS) table |
+| 38 | [Count and Say](#p0038) · [▶ Hoạt hình](../../medium/0038-count-and-say/animation.html) | Trung bình | Iterative run-length encoding of the previous term |
 | 43 | [Multiply Strings](#p0043) | Trung bình | Grade-school multiplication into an array of m + n digit positions |
-| 58 | [Length of Last Word](#p0058) | Dễ | Scan from the end: skip trailing spaces, then count letters |
+| 58 | [Length of Last Word](#p0058) · [▶ Hoạt hình](../../easy/0058-length-of-last-word/animation.html) | Dễ | Scan from the end: skip trailing spaces, then count letters |
 | 65 | [Valid Number](#p0065) · [▶ Hoạt hình](../../hard/0065-valid-number/animation.html) | Khó | Single scan with flags for digit, dot and exponent |
 | 67 | [Add Binary](#p0067) | Trung bình | Column addition from the right with a carry bit |
 | 68 | [Text Justification](#p0068) · [▶ Hoạt hình](../../hard/0068-text-justification/animation.html) | Khó | Greedy line packing, then spread spaces with divmod (extra to the left) |
@@ -198,7 +198,7 @@ flowchart TD
 | 2278 | [Percentage of Letter in String](#p2278) | Dễ | Count then integer division |
 | 2288 | [Apply Discount to Prices](#p2288) | Trung bình | Word-by-word parsing with exact integer cents |
 | 2299 | [Strong Password Checker II](#p2299) | Dễ | Single scan with category flags |
-| 2301 | [Match Substring After Replacement](#p2301) | Khó | Brute-force window check with a replacement lookup table |
+| 2301 | [Match Substring After Replacement](#p2301) · [▶ Hoạt hình](../../hard/2301-match-substring-after-replacement/animation.html) | Khó | Brute-force window check with a replacement lookup table |
 | 2309 | [Greatest English Letter in Upper and Lower Case](#p2309) | Dễ | Character set, scan letters from Z down |
 | 2315 | [Count Asterisks](#p2315) | Dễ | Single scan with an inside-pair flag |
 | 2325 | [Decode the Message](#p2325) | Dễ | Hash map built from first occurrences |
@@ -211,7 +211,7 @@ flowchart TD
 | 2437 | [Number of Valid Clock Times](#p2437) | Dễ | Count matching hours and minutes separately, then multiply |
 | 2446 | [Determine if Two Events Have Conflict](#p2446) | Dễ | Interval overlap via string comparison |
 | 2452 | [Words Within Two Edits of Dictionary](#p2452) | Trung bình | Brute-force comparison counting mismatched positions |
-| 2468 | [Split Message Based on Limit](#p2468) | Khó | Enumerate the part count with a running digit total, then cut greedily |
+| 2468 | [Split Message Based on Limit](#p2468) · [▶ Hoạt hình](../../hard/2468-split-message-based-on-limit/animation.html) | Khó | Enumerate the part count with a running digit total, then cut greedily |
 | 2490 | [Circular Sentence](#p2490) | Dễ | Check characters around each space |
 | 2496 | [Maximum Value of a String in an Array](#p2496) | Dễ | Direct evaluation |
 | 2515 | [Shortest Distance to Target String in a Circular Array](#p2515) | Dễ | Linear scan with circular distance min(d, n - d) |
@@ -281,32 +281,32 @@ flowchart TD
 | 3863 | [Minimum Operations to Sort a String](#p3863) | Trung bình | Case analysis on where the minimum and maximum characters sit |
 | 3864 | [Minimum Cost to Partition a Binary String](#p3864) · [▶ Hoạt hình](../../hard/3864-minimum-cost-to-partition-a-binary-string/animation.html) | Khó | Divide and conquer over halves with prefix counts |
 | 3894 | [Traffic Signal Color](#p3894) | Dễ | Simple conditionals |
-| 3900 | [Longest Balanced Substring After One Swap](#p3900) | Trung bình | Prefix balance with position lists and binary search |
-| 3913 | [Sort Vowels by Frequency](#p3913) | Trung bình | Count, sort five keys, refill vowel slots |
+| 3900 | [Longest Balanced Substring After One Swap](#p3900) · [▶ Hoạt hình](../../medium/3900-longest-balanced-substring-after-one-swap/animation.html) | Trung bình | Prefix balance with position lists and binary search |
+| 3913 | [Sort Vowels by Frequency](#p3913) · [▶ Hoạt hình](../../medium/3913-sort-vowels-by-frequency/animation.html) | Trung bình | Count, sort five keys, refill vowel slots |
 | 3921 | [Score Validator](#p3921) | Dễ | Direct simulation |
-| 3922 | [Minimum Flips to Make Binary String Coherent](#p3922) | Trung bình | Classify coherent strings into three shapes |
+| 3922 | [Minimum Flips to Make Binary String Coherent](#p3922) · [▶ Hoạt hình](../../medium/3922-minimum-flips-to-make-binary-string-coherent/animation.html) | Trung bình | Classify coherent strings into three shapes |
 | 3931 | [Check Adjacent Digit Differences](#p3931) | Dễ | Single pass over neighbours |
 | 3934 | [Smallest Unique Subarray](#p3934) · [▶ Hoạt hình](../../hard/3934-smallest-unique-subarray/animation.html) | Khó | Binary search on length with double rolling hash |
-| 3955 | [Valid Binary Strings With Cost Limit](#p3955) | Trung bình | Backtracking with pruning on cost |
-| 3968 | [Maximum Manhattan Distance After All Moves](#p3968) | Trung bình | Count moves; every wildcard adds one unit |
+| 3955 | [Valid Binary Strings With Cost Limit](#p3955) · [▶ Hoạt hình](../../medium/3955-valid-binary-strings-with-cost-limit/animation.html) | Trung bình | Backtracking with pruning on cost |
+| 3968 | [Maximum Manhattan Distance After All Moves](#p3968) · [▶ Hoạt hình](../../medium/3968-maximum-manhattan-distance-after-all-moves/animation.html) | Trung bình | Count moves; every wildcard adds one unit |
 | 3986 | [Number of Elapsed Seconds Between Two Times](#p3986) | Dễ | Convert to seconds since midnight |
 | 3995 | [Minimum Cost to Convert String III](#p3995) · [▶ Hoạt hình](../../hard/3995-minimum-cost-to-convert-string-iii/animation.html) | Khó | Prefix DP over non-overlapping rule applications |
 | 4006 | [Count Valid Prefixes](#p4006) | Dễ | Running balance of zeros minus ones |
-| 4021 | [Minimum Operations to Make a Rotated Palindrome I](#p4021) | Trung bình | Enumerate rotations |
+| 4021 | [Minimum Operations to Make a Rotated Palindrome I](#p4021) · [▶ Hoạt hình](../../medium/4021-minimum-operations-to-make-a-rotated-palindrome-i/animation.html) | Trung bình | Enumerate rotations |
 | 4097 | [Minimum Value of Merged Integers](#p4097) | Dễ | Simulation with string concatenation |
-| 4102 | [Count Valid Substrings I](#p4102) | Trung bình | Count by right end after the last forbidden occurrence |
-| 4104 | [Count Valid Substrings II](#p4104) | Trung bình | Greedy latest a-b-c chain per right end |
+| 4102 | [Count Valid Substrings I](#p4102) · [▶ Hoạt hình](../../medium/4102-count-valid-substrings-i/animation.html) | Trung bình | Count by right end after the last forbidden occurrence |
+| 4104 | [Count Valid Substrings II](#p4104) · [▶ Hoạt hình](../../medium/4104-count-valid-substrings-ii/animation.html) | Trung bình | Greedy latest a-b-c chain per right end |
 | 4105 | [Repeated String Match II](#p4105) · [▶ Hoạt hình](../../hard/4105-repeated-string-match-ii/animation.html) | Khó | Offsets into the period, checked over one lcm |
-| 4106 | [Find Mismatched Segments Between Two Strings](#p4106) | Trung bình | Linear scan over maximal runs |
+| 4106 | [Find Mismatched Segments Between Two Strings](#p4106) · [▶ Hoạt hình](../../medium/4106-find-mismatched-segments-between-two-strings/animation.html) | Trung bình | Linear scan over maximal runs |
 | 4109 | [Count Valid Suffix Sorts II](#p4109) · [▶ Hoạt hình](../../hard/4109-count-valid-suffix-sorts-ii/animation.html) | Khó | Z-function, sliding multiset and run starts |
-| 4131 | [Decrypt the Message](#p4131) | Trung bình | Split tokens, shift letters back by key mod 26 |
+| 4131 | [Decrypt the Message](#p4131) · [▶ Hoạt hình](../../medium/4131-decrypt-the-message/animation.html) | Trung bình | Split tokens, shift letters back by key mod 26 |
 | 4142 | [Smallest Balanced Split Queries](#p4142) · [▶ Hoạt hình](../../hard/4142-smallest-balanced-split-queries/animation.html) | Khó | Monotone balance at first/last occurrences |
 
 ---
 
 ## <a id="p0005"></a>5. Longest Palindromic Substring
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming, Manacher · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindromic-substring/) · [Lời giải 4 ngôn ngữ](../../medium/0005-longest-palindromic-substring/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Dynamic Programming, Manacher · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindromic-substring/) · [Lời giải 4 ngôn ngữ](../../medium/0005-longest-palindromic-substring/) · **[▶ Xem hoạt hình](../../medium/0005-longest-palindromic-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -417,7 +417,7 @@ Khi vòng mở rộng dừng, `lo` và `hi` đã đi **quá** một bước, nê
 
 ## <a id="p0006"></a>6. Zigzag Conversion
 
-**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/zigzag-conversion/) · [Lời giải 4 ngôn ngữ](../../medium/0006-zigzag-conversion/)
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/zigzag-conversion/) · [Lời giải 4 ngôn ngữ](../../medium/0006-zigzag-conversion/) · **[▶ Xem hoạt hình](../../medium/0006-zigzag-conversion/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -636,7 +636,7 @@ flowchart TD
 
 ## <a id="p0028"></a>28. Find the Index of the First Occurrence in a String
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0028-find-the-index-of-the-first-occurrence-in-a-string/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/0028-find-the-index-of-the-first-occurrence-in-a-string/) · **[▶ Xem hoạt hình](../../easy/0028-find-the-index-of-the-first-occurrence-in-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -743,7 +743,7 @@ flowchart TD
 
 ## <a id="p0038"></a>38. Count and Say
 
-**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-and-say/) · [Lời giải 4 ngôn ngữ](../../medium/0038-count-and-say/)
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-and-say/) · [Lời giải 4 ngôn ngữ](../../medium/0038-count-and-say/) · **[▶ Xem hoạt hình](../../medium/0038-count-and-say/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -951,7 +951,7 @@ flowchart LR
 
 ## <a id="p0058"></a>58. Length of Last Word
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/length-of-last-word/) · [Lời giải 4 ngôn ngữ](../../easy/0058-length-of-last-word/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/length-of-last-word/) · [Lời giải 4 ngôn ngữ](../../easy/0058-length-of-last-word/) · **[▶ Xem hoạt hình](../../easy/0058-length-of-last-word/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17376,7 +17376,7 @@ flowchart LR
 
 ## <a id="p2301"></a>2301. Match Substring After Replacement
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/match-substring-after-replacement/) · [Lời giải 4 ngôn ngữ](../../hard/2301-match-substring-after-replacement/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/match-substring-after-replacement/) · [Lời giải 4 ngôn ngữ](../../hard/2301-match-substring-after-replacement/) · **[▶ Xem hoạt hình](../../hard/2301-match-substring-after-replacement/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18784,7 +18784,7 @@ flowchart TD
 
 ## <a id="p2468"></a>2468. Split Message Based on Limit
 
-**Độ khó:** Khó · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/split-message-based-on-limit/) · [Lời giải 4 ngôn ngữ](../../hard/2468-split-message-based-on-limit/)
+**Độ khó:** Khó · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/split-message-based-on-limit/) · [Lời giải 4 ngôn ngữ](../../hard/2468-split-message-based-on-limit/) · **[▶ Xem hoạt hình](../../hard/2468-split-message-based-on-limit/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26160,7 +26160,7 @@ flowchart LR
 
 ## <a id="p3900"></a>3900. Longest Balanced Substring After One Swap
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-substring-after-one-swap/) · [Lời giải 4 ngôn ngữ](../../medium/3900-longest-balanced-substring-after-one-swap/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-balanced-substring-after-one-swap/) · [Lời giải 4 ngôn ngữ](../../medium/3900-longest-balanced-substring-after-one-swap/) · **[▶ Xem hoạt hình](../../medium/3900-longest-balanced-substring-after-one-swap/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26272,7 +26272,7 @@ flowchart LR
 
 ## <a id="p3913"></a>3913. Sort Vowels by Frequency
 
-**Độ khó:** Trung bình · **Tag:** String, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-vowels-by-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/3913-sort-vowels-by-frequency/)
+**Độ khó:** Trung bình · **Tag:** String, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-vowels-by-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/3913-sort-vowels-by-frequency/) · **[▶ Xem hoạt hình](../../medium/3913-sort-vowels-by-frequency/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26467,7 +26467,7 @@ Ví dụ `["1", "4", "W", "6", "WD"]`: điểm lần lượt 1, 5, 5, 11, 12; b�
 
 ## <a id="p3922"></a>3922. Minimum Flips to Make Binary String Coherent
 
-**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-flips-to-make-binary-string-coherent/) · [Lời giải 4 ngôn ngữ](../../medium/3922-minimum-flips-to-make-binary-string-coherent/)
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-flips-to-make-binary-string-coherent/) · [Lời giải 4 ngôn ngữ](../../medium/3922-minimum-flips-to-make-binary-string-coherent/) · **[▶ Xem hoạt hình](../../medium/3922-minimum-flips-to-make-binary-string-coherent/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26767,7 +26767,7 @@ flowchart TD
 
 ## <a id="p3955"></a>3955. Valid Binary Strings With Cost Limit
 
-**Độ khó:** Trung bình · **Tag:** String, Backtracking, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-binary-strings-with-cost-limit/) · [Lời giải 4 ngôn ngữ](../../medium/3955-valid-binary-strings-with-cost-limit/)
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-binary-strings-with-cost-limit/) · [Lời giải 4 ngôn ngữ](../../medium/3955-valid-binary-strings-with-cost-limit/) · **[▶ Xem hoạt hình](../../medium/3955-valid-binary-strings-with-cost-limit/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26878,7 +26878,7 @@ flowchart LR
 
 ## <a id="p3968"></a>3968. Maximum Manhattan Distance After All Moves
 
-**Độ khó:** Trung bình · **Tag:** Math, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-all-moves/) · [Lời giải 4 ngôn ngữ](../../medium/3968-maximum-manhattan-distance-after-all-moves/)
+**Độ khó:** Trung bình · **Tag:** Math, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-all-moves/) · [Lời giải 4 ngôn ngữ](../../medium/3968-maximum-manhattan-distance-after-all-moves/) · **[▶ Xem hoạt hình](../../medium/3968-maximum-manhattan-distance-after-all-moves/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27295,7 +27295,7 @@ flowchart TD
 
 ## <a id="p4021"></a>4021. Minimum Operations to Make a Rotated Palindrome I
 
-**Độ khó:** Trung bình · **Tag:** Math, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-i/) · [Lời giải 4 ngôn ngữ](../../medium/4021-minimum-operations-to-make-a-rotated-palindrome-i/)
+**Độ khó:** Trung bình · **Tag:** Math, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-i/) · [Lời giải 4 ngôn ngữ](../../medium/4021-minimum-operations-to-make-a-rotated-palindrome-i/) · **[▶ Xem hoạt hình](../../medium/4021-minimum-operations-to-make-a-rotated-palindrome-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27489,7 +27489,7 @@ Lưu ý: ghép không giống so sánh từng số riêng lẻ. Cặp `(9, 20)` 
 
 ## <a id="p4102"></a>4102. Count Valid Substrings I
 
-**Độ khó:** Trung bình · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-substrings-i/) · [Lời giải 4 ngôn ngữ](../../medium/4102-count-valid-substrings-i/)
+**Độ khó:** Trung bình · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-substrings-i/) · [Lời giải 4 ngôn ngữ](../../medium/4102-count-valid-substrings-i/) · **[▶ Xem hoạt hình](../../medium/4102-count-valid-substrings-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27593,7 +27593,7 @@ flowchart TD
 
 ## <a id="p4104"></a>4104. Count Valid Substrings II
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-substrings-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4104-count-valid-substrings-ii/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-substrings-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4104-count-valid-substrings-ii/) · **[▶ Xem hoạt hình](../../medium/4104-count-valid-substrings-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27803,7 +27803,7 @@ flowchart TD
 
 ## <a id="p4106"></a>4106. Find Mismatched Segments Between Two Strings
 
-**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-mismatched-segments-between-two-strings/) · [Lời giải 4 ngôn ngữ](../../medium/4106-find-mismatched-segments-between-two-strings/)
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-mismatched-segments-between-two-strings/) · [Lời giải 4 ngôn ngữ](../../medium/4106-find-mismatched-segments-between-two-strings/) · **[▶ Xem hoạt hình](../../medium/4106-find-mismatched-segments-between-two-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -28020,7 +28020,7 @@ Kết quả `[2, 1, 0, 2]`.
 
 ## <a id="p4131"></a>4131. Decrypt the Message
 
-**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/decrypt-the-message/) · [Lời giải 4 ngôn ngữ](../../medium/4131-decrypt-the-message/)
+**Độ khó:** Trung bình · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/decrypt-the-message/) · [Lời giải 4 ngôn ngữ](../../medium/4131-decrypt-the-message/) · **[▶ Xem hoạt hình](../../medium/4131-decrypt-the-message/animation.html)**
 
 ### Bài toán hỏi gì
 

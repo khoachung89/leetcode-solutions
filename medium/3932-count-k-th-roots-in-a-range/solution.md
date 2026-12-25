@@ -1,6 +1,6 @@
 # 3932. Count K-th Roots in a Range
 
-**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/count-k-th-roots-in-a-range/)
+**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/count-k-th-roots-in-a-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the integers in `[l, r]` (with `0 <= l <= r <= 10^9`) that are exact `k`-th powers of some integer.

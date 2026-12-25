@@ -1,6 +1,6 @@
 # 2344. Minimum Deletions to Make Array Divisible
 
-**Difficulty:** Hard · **Tags:** Array, Math, Sorting, Heap (Priority Queue), Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-array-divisible/)
+**Difficulty:** Hard · **Tags:** Array, Math, Sorting, Heap (Priority Queue), Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-array-divisible/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

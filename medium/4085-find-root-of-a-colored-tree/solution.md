@@ -1,6 +1,6 @@
 # 4085. Find Root of a Colored Tree
 
-**Difficulty:** Medium · **Tags:** Tree, Graph · [Problem on LeetCode](https://leetcode.com/problems/find-root-of-a-colored-tree/)
+**Difficulty:** Medium · **Tags:** Tree, Graph · [Problem on LeetCode](https://leetcode.com/problems/find-root-of-a-colored-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each node of a tree is coloured R, B or W. Find a node that, used as the root, gives every node at most two children and colours every depth level with one colour following the cycle R → B → W → R. Return it, or -1.

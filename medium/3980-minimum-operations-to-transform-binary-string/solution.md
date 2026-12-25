@@ -1,6 +1,6 @@
 # 3980. Minimum Operations to Transform Binary String
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-binary-string/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-transform-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

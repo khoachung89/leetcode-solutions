@@ -1,6 +1,6 @@
 # 231. Power of Two
 
-**Difficulty:** Easy · **Tags:** Math, Bit Manipulation, Recursion · [Problem on LeetCode](https://leetcode.com/problems/power-of-two/)
+**Difficulty:** Easy · **Tags:** Math, Bit Manipulation, Recursion · [Problem on LeetCode](https://leetcode.com/problems/power-of-two/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

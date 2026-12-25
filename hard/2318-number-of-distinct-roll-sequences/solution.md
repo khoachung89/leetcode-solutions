@@ -1,6 +1,6 @@
 # 2318. Number of Distinct Roll Sequences
 
-**Difficulty:** Hard · **Tags:** Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/number-of-distinct-roll-sequences/)
+**Difficulty:** Hard · **Tags:** Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/number-of-distinct-roll-sequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

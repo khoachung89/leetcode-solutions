@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. 3Sum Closest: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 16, 3Sum Closest. Every sum of three numbers lands as a dot on a number line, and a band between the target and the best sum so far shrinks as two pointers close in on the sorted array. Viewers play, pause, step or scrub, switch language, change speed and try random inputs. It reads like a two pointer visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../02-hai-con-tro.html#p0016">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/3sum-closest/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">16. 3Sum Closest</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 16, 3Sum Closest. Every sum of three numbers lands as a dot on a number line, and a band between the target and the best sum so far shrinks as two pointers close in on the sorted array. Viewers play, pause, step or scrub, switch language, change speed and try random inputs. It reads like a two pointer visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[2, -5, 8, -1, 4, -8], 3] },
+    exact: { name: ["Trúng đích", "Exact hit"], input: [[4, 0, 5, -5, 3, -4], -2] },
+    far: { name: ["Đích quá xa", "Target out of reach"], input: [[4, 0, 2, 1], 20] },
+  },
+  random() {
+    while (true) {
+      const n = 4 + Math.floor(Math.random() * 3), a = Array.from({ length: n }, () => Math.floor(Math.random() * 19) - 9), target = Math.floor(Math.random() * 21) - 10, sums = new Set();
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) sums.add(a[i] + a[j] + a[k]);
+      // LeetCode promises that the closest sum is unique.
+      const near = Math.min(...[...sums].map((s) => Math.abs(s - target)));
+      if ([...sums].filter((s) => Math.abs(s - target) === near).length === 1) return [a, target];
+    }
+  },
+  code: [
+    "nums.sort()",
+    "best = nums[0] + nums[1] + nums[2]",
+    "for i in range(n - 2):",
+    "    lo, hi = i + 1, n - 1",
+    "    while lo < hi:",
+    "        total = nums[i] + nums[lo] + nums[hi]",
+    "        if abs(total - target) < abs(best - target):",
+    "            best = total",
+    "        if total < target: lo += 1",
+    "        elif total > target: hi -= 1",
+    "        else: return total",
+    "return best",
+  ],
+
+  record([input, target]) {
+    const n = input.length, show = (v) => String(v).replace("-", "−"), sum = (...a) => a.map((v, k) => k ? (v < 0 ? "− " + -v : "+ " + v) : show(v)).join(" ");
+    const steps = [], tried = [], T = show(target), off = (s) => Math.abs(s - target);
+    let cards = input.map((v, id) => ({ v, id })), best;
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, cards, tried: [...tried], best, ...extra });
+
+    const all = new Map();
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) { const s = input[a] + input[b] + input[c]; if (!all.has(s)) all.set(s, [a, b, c]); }
+    const sums = [...all.keys()].sort((x, y) => x - y), nearest = sums.reduce((x, y) => off(y) < off(x) ? y : x), triples = n * (n - 1) * (n - 2) / 6;
+
+    push(0, ["Tổng ba số gần đích nhất", "The three-number sum nearest a target"], [`Chọn ba số ở ba vị trí khác nhau sao cho tổng <b>gần ${T} nhất</b>. Chỉ cần trả về tổng đó.`, `Pick three numbers from different positions so that their sum is <b>as near to ${T} as possible</b>. Only that sum is returned.`], { axis: true });
+    push(0, [`Ở đây đáp án là ${show(nearest)}`, `Here the answer is ${show(nearest)}`], off(nearest)
+      ? [`<b>${sum(...all.get(nearest).map((k) => input[k]))} = ${show(nearest)}</b>, chỉ lệch ${off(nearest)} so với đích. Không bộ ba nào khác cho tổng gần hơn.`, `<b>${sum(...all.get(nearest).map((k) => input[k]))} = ${show(nearest)}</b>, only ${off(nearest)} away from the target. No other triple gets nearer.`]
+      : [`<b>${sum(...all.get(nearest).map((k) => input[k]))} = ${show(nearest)}</b>, đúng bằng đích. Không gì gần hơn được nữa.`, `<b>${sum(...all.get(nearest).map((k) => input[k]))} = ${show(nearest)}</b>, exactly the target. Nothing can be nearer.`], { axis: true, mark: all.get(nearest), best: nearest });
+
+    push(1, ["Thử mọi bộ ba?", "Try every triple?"], [`Mỗi chấm là một tổng (tổng bằng nhau thì chung chấm). Ở đây có <b>${triples}</b> bộ ba, nhưng với 500 số là hơn <b>20 triệu</b> bộ, tăng theo n³.`, `Each dot is one sum (equal sums share a dot). There ${triples === 1 ? "is" : "are"} <b>${triples}</b> triple${triples === 1 ? "" : "s"} here, but 500 numbers give over <b>20 million</b>, growing like n³.`], { axis: true, tried: sums });
+    push(1, [`Hay tìm đúng tổng ${T}?`, `Or look up the exact sum ${T}?`], off(nearest)
+      ? [`Tra bảng chỉ trả lời “có tổng ${T} hay không”. Ở đây là <b>không có</b>, và ta chẳng biết thêm tổng nào gần nhất.`, `A lookup table only answers “is there a sum of ${T}?”. Here the answer is <b>no</b>, and it says nothing about which sum is nearest.`]
+      : [`Ở đây may mắn có tổng ${T}. Nhưng khi <b>không có</b>, tra bảng không cho biết tổng nào gần nhất.`, `Luckily a sum of ${T} exists here. But when there is <b>none</b>, a lookup table says nothing about which sum is nearest.`], { axis: true, tried: sums });
+
+    cards = [...cards].sort((a, b) => a.v - b.v);
+    const a = cards.map((x) => x.v);
+    push(2, ["Sắp xếp để biết hướng đi", "Sort, so we know which way to go"], ["Trên mảng tăng dần, đi sang phải thì tổng <b>không giảm</b>, đi sang trái thì <b>không tăng</b>. Vậy ta lái được tổng về phía đích.", "In sorted order, moving right <b>never lowers</b> the sum and moving left <b>never raises</b> it. So we can steer the sum towards the target."], { sorted: true, axis: true, lines: [0] });
+    best = a[0] + a[1] + a[2];
+    tried.push(best);
+    push(2, ["Tổng tốt nhất ban đầu", "A first best sum"], [`Lấy ba số đầu: <b>${sum(a[0], a[1], a[2])} = ${show(best)}</b>. Dải màu là <b>độ lệch</b> tới đích, ta muốn nó càng ngắn càng tốt.`, `Take the first three: <b>${sum(a[0], a[1], a[2])} = ${show(best)}</b>. The coloured band is the <b>distance</b> to the target, and we want it as short as possible.`], { sorted: true, axis: true, mark: [0, 1, 2], lines: [1] });
+    let looks = 0, exact = false, low = 0, high = 0;
+    for (let i = 0; i < n - 2 && !exact; i++) {
+      let lo = i + 1, hi = n - 1;
+      push(2, [`Cố định ${show(a[i])}`, `Fix ${show(a[i])}`], i ? [`Đổi sang số cố định kế tiếp. lo và hi lại đứng ở hai đầu phần bên phải.`, "Go on to the next fixed number. lo and hi start again at both ends of what lies to its right."] : [`Giữ yên số này và chọn hai số bên phải. <b>lo</b> đứng ở số nhỏ nhất, <b>hi</b> ở số lớn nhất.`, "Keep this number and choose two on its right. <b>lo</b> starts at the smallest, <b>hi</b> at the largest."], { sorted: true, axis: true, i, lo, hi, lines: [2, 3] });
+      while (lo < hi) {
+        const total = a[i] + a[lo] + a[hi], better = off(total) < off(best), old = best, x = show(a[lo]), y = show(a[hi]);
+        looks++;
+        if (better) best = total;
+        const judge = better ? [`Lệch ${off(total)}, <b>gần hơn</b> mức ${off(old)} cũ.`, `It is ${off(total)} away, <b>nearer</b> than the old ${off(old)}.`] : [`Lệch ${off(total)}, không gần hơn mức ${off(old)}.`, `It is ${off(total)} away, no nearer than ${off(old)}.`];
+        const at = { sorted: true, axis: true, i, lo, hi, total, old: better ? old : undefined, calc: [{ c: "red", t: `${sum(a[i], a[lo], a[hi])} = <strong>${show(total)}</strong>` }, { c: "g1", t: [`gần nhất: <strong>${show(best)}</strong>`, `best: <strong>${show(best)}</strong>`] }] };
+        let move, lines;
+        if (total < target) {
+          move = low++ ? [`Còn thiếu, nên <b>lo sang phải</b>.`, `Still too small: <b>lo moves right</b>.`] : [`Tổng còn thiếu mà hi đã lớn nhất. Giữ ${x} thì chỉ có thể lệch thêm, nên <b>lo sang phải</b>.`, `The sum is too small although hi is already the largest. Keeping ${x} cannot get nearer, so <b>lo moves right</b>.`];
+          lines = [8]; at.drop = "lo"; lo++;
+        } else if (total > target) {
+          move = high++ ? [`Đang thừa, nên <b>hi sang trái</b>.`, `Too big: <b>hi moves left</b>.`] : [`Tổng đang thừa mà lo đã nhỏ nhất. Giữ ${y} thì không gần hơn được, nên <b>hi sang trái</b>.`, `The sum is too big although lo is already the smallest. Keeping ${y} cannot get nearer, so <b>hi moves left</b>.`];
+          lines = [9]; at.drop = "hi"; hi--;
+        } else {
+          exact = true;
+          move = ["Trúng đích thì không thể gần hơn nữa: <b>trả về ngay</b>.", "Nothing beats an exact hit: <b>return at once</b>."];
+          lines = [10];
+        }
+        push(2, exact ? [`Tổng ${show(total)}: trúng đích`, `Sum ${show(total)}: an exact hit`] : better ? [`Tổng ${show(total)}: gần hơn`, `Sum ${show(total)}: nearer`] : [`Tổng ${show(total)}: không gần hơn`, `Sum ${show(total)}: not nearer`],
+          exact ? move : [judge[0] + " " + move[0], judge[1] + " " + move[1]], { ...at, lines: better ? [4, 5, 6, 7, ...lines] : [4, 5, 6, ...lines] });
+        if (!tried.includes(total)) tried.push(total);
+        if (exact) break;
+      }
+    }
+    if (off(best) !== off(nearest)) throw new Error("recorded run differs from trying every triple");
+
+    push(3, ["Xong", "Done"], exact ? [`Trả về <b>${show(best)}</b>, đúng bằng đích, sau ${looks} lần tính tổng.`, `Return <b>${show(best)}</b>, exactly the target, after ${looks} sum${looks === 1 ? "" : "s"}.`] : [`Tổng gần ${T} nhất là <b>${show(best)}</b>, lệch ${off(best)}. Hai con trỏ chỉ thử ${looks} lần.`, `The sum nearest to ${T} is <b>${show(best)}</b>, ${off(best)} away. The two pointers tried only ${looks} sum${looks === 1 ? "" : "s"}.`], { sorted: true, axis: true, lines: exact ? [10] : [11] });
+    push(3, ["Chi phí", "Cost"], ["Với mỗi số cố định, lo và hi chỉ tiến vào nhau: O(n). Cả thảy <b>O(n²)</b> thay vì O(n³). Ngoài việc sắp xếp, bộ nhớ thêm là <b>O(1)</b>.", "For each fixed number, lo and hi only move towards each other: O(n). In total <b>O(n²)</b> instead of O(n³). Apart from the sort, extra memory is <b>O(1)</b>."], { sorted: true, axis: true });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Giống 3Sum, chỉ khác là <b>mọi tổng đi qua đều là ứng viên</b>: giữ lại tổng gần nhất, còn hướng đi thì so với đích.", "It is 3Sum with one change: <b>every sum on the way is a candidate</b>. Keep the nearest, and let the target tell you which way to move."], { sorted: true, axis: true });
+    return { n, target, answer: best, steps, from: Math.min(target, sums[0]), to: Math.max(target, sums[sums.length - 1]) };
+  },
+
+  draw(st, g, { n, target, from, to }) {
+    const { W } = g, pitch = Math.min(92, (W - 6) / n), c = Math.min(60, pitch - 6), y = 62, X = (k) => W / 2 + (k - (n - 1) / 2) * pitch, show = (v) => String(v).replace("-", "−");
+    const active = st.i !== undefined;
+    g.text("cap", W / 2, 13, st.sorted ? ["đã sắp xếp tăng dần", "sorted, smallest first"] : ["mảng ban đầu", "the array as given"], { size: 14 });
+    if (active) g.box("range", (X(st.lo) + X(st.hi)) / 2, y, X(st.hi) - X(st.lo) + c + 6, c + 12, { layer: 0, c: "g0", fill: "tint", r: 10 });
+    st.cards.forEach(({ v, id }, k) => {
+      const isI = active && k === st.i, ptr = active && (k === st.lo || k === st.hi), mark = st.mark?.includes(k), bad = st.drop && k === st[st.drop];
+      g.box("v" + id, X(k), y, c, c, { t: show(v), size: Math.min(26, c * .46), c: mark ? "g1" : bad ? "red" : isI ? "g3" : ptr ? "g0" : "line", fill: mark || isI ? "tint" : "pane", on: isI || ptr || mark, dim: active && !isI && (k < st.lo || k > st.hi) && .3 });
+    });
+    const under = y + c / 2 + 3, name = under + 32;
+    if (active) { g.tag("i", X(st.i), under, name, "i", "g3"); g.tag("lo", X(st.lo), under, name, "lo", "g0"); g.tag("hi", X(st.hi), under, name, "hi", "g0"); }
+
+    // The number line of sums: dots already tried, the target, and a band as long as the best distance.
+    const gy = name + 66, half = Math.min(440, W / 2 - 24), wide = to - from || 1, G = (v) => W / 2 + ((v - from) / wide * 2 - 1) * half, clamp = (x, m) => Math.max(m, Math.min(W - m, x));
+    const tx = G(target);
+    if (st.best !== undefined) g.box("band", (G(st.best) + tx) / 2, gy, Math.abs(G(st.best) - tx), 20, { layer: 0, c: "g1", fill: "tint", r: 2 });
+    g.line("axis", W / 2 - half - 14, gy, W / 2 + half + 14, gy, { c: "soft", w: 2 });
+    st.tried.forEach((s) => g.box("d" + s, G(s), gy, 9, 9, { r: 5, c: "soft", fill: "solid" }));
+    g.line("goal", tx, gy - 16, tx, gy + 16, { c: "g2", w: 5, layer: 1 });
+    g.text("goalt", clamp(tx, 42), gy + 29, [`đích ${show(target)}`, `target ${show(target)}`], { c: "g2", bold: true, size: 15 });
+    if (st.best !== undefined) {
+      const away = Math.abs(st.best - target);
+      g.box("best", G(st.best), gy, 16, 16, { r: 2, c: "g1", fill: "solid", layer: 2 });
+      g.text("bestt", clamp(G(st.best), 78), gy + 54, [`gần nhất ${show(st.best)}, lệch ${away}`, `best ${show(st.best)}, off by ${away}`], { c: "g1", bold: true, size: 15 });
+    }
+    if (st.total !== undefined) {
+      g.box("sum", G(st.total), gy, 26, 26, { r: 13, c: "red", fill: "none", on: true, layer: 2 });
+      g.text("sumt", clamp(G(st.total), 42), gy - 33, [`tổng ${show(st.total)}`, `sum ${show(st.total)}`], { c: "red", bold: true, size: 15 });
+      const way = Math.sign(target - st.total);
+      if (Math.abs(tx - G(st.total)) > 48) g.line("way", G(st.total) + way * 17, gy - 14, G(st.total) + way * 41, gy - 14, { arrow: true, c: "red", w: 3, layer: 2 });
+    } else g.text("axt", W / 2, gy - 30, ["trục số của các tổng", "number line of the sums"], { size: 14 });
+    g.text("floor", 0, gy + 62, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

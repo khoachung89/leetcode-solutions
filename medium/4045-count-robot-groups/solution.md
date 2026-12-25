@@ -1,6 +1,6 @@
 # 4045. Count Robot Groups
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-robot-groups/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-robot-groups/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Robots move right at constant speeds. When two robots or groups come within `distance`, they merge, and the group then moves exactly like its rightmost robot. Count the groups left at the end.

@@ -1,6 +1,6 @@
 # 4140. Count Pairs With Equal Digit Sum and Index Gap
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

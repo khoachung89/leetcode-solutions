@@ -1,6 +1,6 @@
 # 2350. Shortest Impossible Sequence of Rolls
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/shortest-impossible-sequence-of-rolls/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/shortest-impossible-sequence-of-rolls/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

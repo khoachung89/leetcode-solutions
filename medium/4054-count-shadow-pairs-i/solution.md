@@ -1,6 +1,6 @@
 # 4054. Count Shadow Pairs I
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-shadow-pairs-i/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-shadow-pairs-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count index pairs `i < j` with `nums[i] < nums[j]` such that no index strictly between them holds a value smaller than `nums[i]`.

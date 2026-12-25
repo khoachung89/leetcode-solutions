@@ -1,6 +1,6 @@
 # 2338. Count the Number of Ideal Arrays
 
-**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Combinatorics, Number Theory, Prime Factorization, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-ideal-arrays/)
+**Difficulty:** Hard · **Tags:** Math, Dynamic Programming, Combinatorics, Number Theory, Prime Factorization, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-ideal-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

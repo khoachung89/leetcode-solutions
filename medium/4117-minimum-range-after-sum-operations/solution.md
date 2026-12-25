@@ -1,6 +1,6 @@
 # 4117. Minimum Range After Sum Operations
 
-**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/minimum-range-after-sum-operations/)
+**Difficulty:** Medium · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/minimum-range-after-sum-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Three positive integers may repeatedly have one of them replaced by the sum of the other two. Find the smallest possible difference between the largest and smallest of the three.

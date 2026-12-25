@@ -1,6 +1,6 @@
 # 4031. Find All Numbers Disappeared in an Array II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Return the maximal runs of integers in `[lower, upper]` that do not appear in the array, as `[start, end]` pairs in increasing order.

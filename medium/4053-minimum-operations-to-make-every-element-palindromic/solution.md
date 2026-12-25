@@ -1,6 +1,6 @@
 # 4053. Minimum Operations to Make Every Element Palindromic
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 One operation adds 2 to or subtracts 2 from a single element. Find the fewest operations that turn every element into a positive palindromic number (each element may end at a different palindrome).

@@ -1,6 +1,6 @@
 # 2472. Maximum Number of Non-overlapping Palindrome Substrings
 
-**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-palindrome-substrings/)
+**Difficulty:** Hard · **Tags:** Two Pointers, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-palindrome-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

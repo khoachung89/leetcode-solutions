@@ -73,8 +73,8 @@ flowchart TD
 | 2231 | [Largest Number After Digit Swaps by Parity](#p2231) | Dễ | Sort each parity's digits descending and refill their positions |
 | 2233 | [Maximum Product After K Increments](#p2233) | Trung bình | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
 | 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) | Trung bình | Sort and take the largest gap |
-| 2386 | [Find the K-Sum of an Array](#p2386) | Khó | Max sum minus the k-th smallest loss, found with a min-heap |
-| 2402 | [Meeting Rooms III](#p2402) | Khó | Two heaps: free rooms by number, busy rooms by end time |
+| 2386 | [Find the K-Sum of an Array](#p2386) · [▶ Hoạt hình](../../hard/2386-find-the-k-sum-of-an-array/animation.html) | Khó | Max sum minus the k-th smallest loss, found with a min-heap |
+| 2402 | [Meeting Rooms III](#p2402) · [▶ Hoạt hình](../../hard/2402-meeting-rooms-iii/animation.html) | Khó | Two heaps: free rooms by number, busy rooms by end time |
 | 2406 | [Divide Intervals Into Minimum Number of Groups](#p2406) | Trung bình | Sorted starts and ends, sweep for maximum overlap |
 | 2418 | [Sort the People](#p2418) | Dễ | Sort indexes by height in descending order |
 | 2456 | [Most Popular Video Creator](#p2456) | Trung bình | Hash maps of view totals and best video per creator |
@@ -89,7 +89,7 @@ flowchart TD
 | 2593 | [Find Score of an Array After Marking All Elements](#p2593) | Trung bình | Sort indices by (value, index) and simulate marking |
 | 4055 | [Count Shadow Pairs II](#p4055) · [▶ Hoạt hình](../../hard/4055-count-shadow-pairs-ii/animation.html) | Khó | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
 | 4065 | [Rearrange Array by Removing Distinct Values](#p4065) | Dễ | Counting, then round-by-round output |
-| 4099 | [Minimum Operations to Sort With Locked Indices](#p4099) | Trung bình | Forced unlocks plus inversion count (Fenwick tree) |
+| 4099 | [Minimum Operations to Sort With Locked Indices](#p4099) · [▶ Hoạt hình](../../medium/4099-minimum-operations-to-sort-with-locked-indices/animation.html) | Trung bình | Forced unlocks plus inversion count (Fenwick tree) |
 | 4147 | [Sum of Subarray Extremum Ratios II](#p4147) · [▶ Hoạt hình](../../hard/4147-sum-of-subarray-extremum-ratios-ii/animation.html) | Khó | Divide and conquer with prefix sums |
 
 ---
@@ -4389,7 +4389,7 @@ flowchart TD
 
 ## <a id="p2386"></a>2386. Find the K-Sum of an Array
 
-**Độ khó:** Khó · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-k-sum-of-an-array/) · [Lời giải 4 ngôn ngữ](../../hard/2386-find-the-k-sum-of-an-array/)
+**Độ khó:** Khó · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-k-sum-of-an-array/) · [Lời giải 4 ngôn ngữ](../../hard/2386-find-the-k-sum-of-an-array/) · **[▶ Xem hoạt hình](../../hard/2386-find-the-k-sum-of-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4504,7 +4504,7 @@ Các mất mát theo thứ tự: 0, 2, 2, 4, 4, ... nên tổng thứ 5 là `6 �
 
 ## <a id="p2402"></a>2402. Meeting Rooms III
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/meeting-rooms-iii/) · [Lời giải 4 ngôn ngữ](../../hard/2402-meeting-rooms-iii/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/meeting-rooms-iii/) · [Lời giải 4 ngôn ngữ](../../hard/2402-meeting-rooms-iii/) · **[▶ Xem hoạt hình](../../hard/2402-meeting-rooms-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6114,7 +6114,7 @@ flowchart TD
 
 ## <a id="p4099"></a>4099. Minimum Operations to Sort With Locked Indices
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Merge Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-with-locked-indices/) · [Lời giải 4 ngôn ngữ](../../medium/4099-minimum-operations-to-sort-with-locked-indices/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Greedy, Binary Indexed Tree, Segment Tree, Sorting, Merge Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-sort-with-locked-indices/) · [Lời giải 4 ngôn ngữ](../../medium/4099-minimum-operations-to-sort-with-locked-indices/) · **[▶ Xem hoạt hình](../../medium/4099-minimum-operations-to-sort-with-locked-indices/animation.html)**
 
 ### Bài toán hỏi gì
 

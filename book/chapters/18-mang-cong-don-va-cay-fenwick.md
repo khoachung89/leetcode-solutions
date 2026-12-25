@@ -96,12 +96,12 @@ flowchart TD
 | 2251 | [Number of Flowers in Full Bloom](#p2251) · [▶ Hoạt hình](../../hard/2251-number-of-flowers-in-full-bloom/animation.html) | Khó | Sort starts and ends separately; started minus finished via binary search |
 | 2256 | [Minimum Average Difference](#p2256) | Trung bình | Running prefix sum against the total |
 | 2270 | [Number of Ways to Split Array](#p2270) | Trung bình | Running prefix sum against the total |
-| 2286 | [Booking Concert Tickets in Groups](#p2286) | Khó | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
+| 2286 | [Booking Concert Tickets in Groups](#p2286) · [▶ Hoạt hình](../../hard/2286-booking-concert-tickets-in-groups/animation.html) | Khó | Segment tree of max and sum of free seats per row, with a first-non-full-row pointer |
 | 2381 | [Shifting Letters II](#p2381) | Trung bình | Difference array of range shifts, then prefix sum |
-| 2382 | [Maximum Segment Sum After Removals](#p2382) | Khó | Reverse the removals and merge segments with union-find |
+| 2382 | [Maximum Segment Sum After Removals](#p2382) · [▶ Hoạt hình](../../hard/2382-maximum-segment-sum-after-removals/animation.html) | Khó | Reverse the removals and merge segments with union-find |
 | 2391 | [Minimum Amount of Time to Collect Garbage](#p2391) | Trung bình | Count units plus prefix travel to each kind's last house |
-| 2407 | [Longest Increasing Subsequence II](#p2407) | Khó | DP over values with a max segment tree |
-| 2426 | [Number of Pairs Satisfying Inequality](#p2426) | Khó | Rewrite as d[i] <= d[j] + diff, count with a Fenwick tree |
+| 2407 | [Longest Increasing Subsequence II](#p2407) · [▶ Hoạt hình](../../hard/2407-longest-increasing-subsequence-ii/animation.html) | Khó | DP over values with a max segment tree |
+| 2426 | [Number of Pairs Satisfying Inequality](#p2426) · [▶ Hoạt hình](../../hard/2426-number-of-pairs-satisfying-inequality/animation.html) | Khó | Rewrite as d[i] <= d[j] + diff, count with a Fenwick tree |
 | 2438 | [Range Product Queries of Powers](#p2438) | Trung bình | Prefix sums of exponents of the set bits |
 | 2483 | [Minimum Penalty for a Shop](#p2483) | Trung bình | One-pass running balance (prefix sum of +1/-1) |
 | 2536 | [Increment Submatrices by One](#p2536) | Trung bình | 2D difference array plus 2D prefix sum |
@@ -162,14 +162,14 @@ flowchart TD
 | 3777 | [Minimum Deletions to Make Alternating Substring](#p3777) · [▶ Hoạt hình](../../hard/3777-minimum-deletions-to-make-alternating-substring/animation.html) | Khó | Fenwick tree over equal adjacent pairs |
 | 3862 | [Find the Smallest Balanced Index](#p3862) | Trung bình | Prefix sum against a clamped suffix product |
 | 3903 | [Smallest Stable Index I](#p3903) | Dễ | Prefix maximum and suffix minimum |
-| 3904 | [Smallest Stable Index II](#p3904) | Trung bình | Prefix maximum and suffix minimum |
+| 3904 | [Smallest Stable Index II](#p3904) · [▶ Hoạt hình](../../medium/3904-smallest-stable-index-ii/animation.html) | Trung bình | Prefix maximum and suffix minimum |
 | 3943 | [Number of Pairs After Increment](#p3943) · [▶ Hoạt hình](../../hard/3943-number-of-pairs-after-increment/animation.html) | Khó | Sqrt decomposition with per-block hash counts and lazy add |
-| 4011 | [Count Subarrays With Even Odd Ratio I](#p4011) | Trung bình | Weighted prefix sums, count non-increasing pairs with a Fenwick tree |
+| 4011 | [Count Subarrays With Even Odd Ratio I](#p4011) · [▶ Hoạt hình](../../medium/4011-count-subarrays-with-even-odd-ratio-i/animation.html) | Trung bình | Weighted prefix sums, count non-increasing pairs with a Fenwick tree |
 | 4013 | [Count Subarrays With Even Odd Ratio II](#p4013) · [▶ Hoạt hình](../../hard/4013-count-subarrays-with-even-odd-ratio-ii/animation.html) | Khó | Weighted prefix sums, count non-increasing pairs with a Fenwick tree |
 | 4017 | [Peaks in Array II](#p4017) · [▶ Hoạt hình](../../hard/4017-peaks-in-array-ii/animation.html) | Khó | Segment tree with pair-count merge |
 | 4033 | [Valid K-Unique Subarrays I](#p4033) · [▶ Hoạt hình](../../hard/4033-valid-k-unique-subarrays-i/animation.html) | Khó | Offline BIT distinct count plus XOR-hash parity check |
 | 4051 | [Count Subarrays with Distant Sums](#p4051) · [▶ Hoạt hình](../../hard/4051-count-subarrays-with-distant-sums/animation.html) | Khó | Prefix sums with a Fenwick tree over ranks |
-| 4063 | [Longest Subarray Divisible by K with At Most One Negation I](#p4063) | Trung bình | Prefix sums with a set of doubled residues |
+| 4063 | [Longest Subarray Divisible by K with At Most One Negation I](#p4063) · [▶ Hoạt hình](../../medium/4063-longest-subarray-divisible-by-k-with-at-most-one-negation-i/animation.html) | Trung bình | Prefix sums with a set of doubled residues |
 | 4064 | [Longest Subarray Divisible by K with At Most One Negation II](#p4064) · [▶ Hoạt hình](../../hard/4064-longest-subarray-divisible-by-k-with-at-most-one-negation-ii/animation.html) | Khó | Prefix residues: first/last occurrence plus next-position search |
 | 4128 | [Weighted Range Sum Queries](#p4128) · [▶ Hoạt hình](../../hard/4128-weighted-range-sum-queries/animation.html) | Khó | Two Fenwick trees: sum of a[i] and sum of i * a[i] |
 
@@ -6645,7 +6645,7 @@ flowchart TD
 
 ## <a id="p2286"></a>2286. Booking Concert Tickets in Groups
 
-**Độ khó:** Khó · **Tag:** Binary Search, Design, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/booking-concert-tickets-in-groups/) · [Lời giải 4 ngôn ngữ](../../hard/2286-booking-concert-tickets-in-groups/)
+**Độ khó:** Khó · **Tag:** Binary Search, Design, Binary Indexed Tree, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/booking-concert-tickets-in-groups/) · [Lời giải 4 ngôn ngữ](../../hard/2286-booking-concert-tickets-in-groups/) · **[▶ Xem hoạt hình](../../hard/2286-booking-concert-tickets-in-groups/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6870,7 +6870,7 @@ flowchart LR
 
 ## <a id="p2382"></a>2382. Maximum Segment Sum After Removals
 
-**Độ khó:** Khó · **Tag:** Array, Union-Find, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-segment-sum-after-removals/) · [Lời giải 4 ngôn ngữ](../../hard/2382-maximum-segment-sum-after-removals/)
+**Độ khó:** Khó · **Tag:** Array, Union-Find, Prefix Sum, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-segment-sum-after-removals/) · [Lời giải 4 ngôn ngữ](../../hard/2382-maximum-segment-sum-after-removals/) · **[▶ Xem hoạt hình](../../hard/2382-maximum-segment-sum-after-removals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7092,7 +7092,7 @@ flowchart LR
 
 ## <a id="p2407"></a>2407. Longest Increasing Subsequence II
 
-**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Dynamic Programming, Binary Indexed Tree, Segment Tree, Queue, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-increasing-subsequence-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2407-longest-increasing-subsequence-ii/)
+**Độ khó:** Khó · **Tag:** Array, Divide and Conquer, Dynamic Programming, Binary Indexed Tree, Segment Tree, Queue, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-increasing-subsequence-ii/) · [Lời giải 4 ngôn ngữ](../../hard/2407-longest-increasing-subsequence-ii/) · **[▶ Xem hoạt hình](../../hard/2407-longest-increasing-subsequence-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7204,7 +7204,7 @@ Chú ý bước `8`: phần tử trước nó phải trong `[5, 7]`, nên chỉ 
 
 ## <a id="p2426"></a>2426. Number of Pairs Satisfying Inequality
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-pairs-satisfying-inequality/) · [Lời giải 4 ngôn ngữ](../../hard/2426-number-of-pairs-satisfying-inequality/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-pairs-satisfying-inequality/) · [Lời giải 4 ngôn ngữ](../../hard/2426-number-of-pairs-satisfying-inequality/) · **[▶ Xem hoạt hình](../../hard/2426-number-of-pairs-satisfying-inequality/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13797,7 +13797,7 @@ flowchart TD
 
 ## <a id="p3904"></a>3904. Smallest Stable Index II
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-stable-index-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3904-smallest-stable-index-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-stable-index-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3904-smallest-stable-index-ii/) · **[▶ Xem hoạt hình](../../medium/3904-smallest-stable-index-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14021,7 +14021,7 @@ Ví dụ 1: `nums1 = [1, 2]`, `nums2 = [3, 4]`. Truy vấn đếm 5: cần phầ
 
 ## <a id="p4011"></a>4011. Count Subarrays With Even Odd Ratio I
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-i/) · [Lời giải 4 ngôn ngữ](../../medium/4011-count-subarrays-with-even-odd-ratio-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-i/) · [Lời giải 4 ngôn ngữ](../../medium/4011-count-subarrays-with-even-odd-ratio-i/) · **[▶ Xem hoạt hình](../../medium/4011-count-subarrays-with-even-odd-ratio-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14569,7 +14569,7 @@ Cặp đầu là mảng con `[-1]` (tổng -1), cặp sau là cả mảng (tổn
 
 ## <a id="p4063"></a>4063. Longest Subarray Divisible by K with At Most One Negation I
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-divisible-by-k-with-at-most-one-negation-i/) · [Lời giải 4 ngôn ngữ](../../medium/4063-longest-subarray-divisible-by-k-with-at-most-one-negation-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-divisible-by-k-with-at-most-one-negation-i/) · [Lời giải 4 ngôn ngữ](../../medium/4063-longest-subarray-divisible-by-k-with-at-most-one-negation-i/) · **[▶ Xem hoạt hình](../../medium/4063-longest-subarray-divisible-by-k-with-at-most-one-negation-i/animation.html)**
 
 ### Bài toán hỏi gì
 

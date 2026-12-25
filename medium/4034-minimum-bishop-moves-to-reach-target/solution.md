@@ -1,6 +1,6 @@
 # 4034. Minimum Bishop Moves to Reach Target
 
-**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-bishop-moves-to-reach-target/)
+**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-bishop-moves-to-reach-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 On an empty 8 x 8 board, find the fewest bishop moves from one square to another, or `-1` if it is impossible.

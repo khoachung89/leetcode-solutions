@@ -1,6 +1,6 @@
 # 4036. Lexicographically Largest String After Pair Transformations
 
-**Difficulty:** Medium · **Tags:** Array, String, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-largest-string-after-pair-transformations/)
+**Difficulty:** Medium · **Tags:** Array, String, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-largest-string-after-pair-transformations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Start from `x` copies of `'a'`. Two equal neighbouring letters may merge into the next letter (`'z'` cannot grow). For each `x`, return the lexicographically largest string you can reach.

@@ -1,6 +1,6 @@
 # 2528. Maximize the Minimum Powered City
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Queue, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-minimum-powered-city/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Queue, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-minimum-powered-city/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3955. Valid Binary Strings With Cost Limit
 
-**Difficulty:** Medium · **Tags:** String, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/valid-binary-strings-with-cost-limit/)
+**Difficulty:** Medium · **Tags:** String, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/valid-binary-strings-with-cost-limit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 List every binary string of length `n` with no two adjacent `'1'`s whose cost, the sum of the indexes holding a `'1'`, is at most `k`. Any order is accepted.

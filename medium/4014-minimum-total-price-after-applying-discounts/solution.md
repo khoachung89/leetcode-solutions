@@ -1,6 +1,6 @@
 # 4014. Minimum Total Price After Applying Discounts
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-total-price-after-applying-discounts/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-total-price-after-applying-discounts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

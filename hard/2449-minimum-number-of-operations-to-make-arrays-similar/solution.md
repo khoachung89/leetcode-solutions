@@ -1,6 +1,6 @@
 # 2449. Minimum Number of Operations to Make Arrays Similar
 
-**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-arrays-similar/)
+**Difficulty:** Hard · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-make-arrays-similar/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

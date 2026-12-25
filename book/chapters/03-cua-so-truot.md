@@ -36,7 +36,7 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 3 | [Longest Substring Without Repeating Characters](#p0003) | Trung bình | Sliding window with a last-seen index map |
+| 3 | [Longest Substring Without Repeating Characters](#p0003) · [▶ Hoạt hình](../../medium/0003-longest-substring-without-repeating-characters/animation.html) | Trung bình | Sliding window with a last-seen index map |
 | 30 | [Substring with Concatenation of All Words](#p0030) · [▶ Hoạt hình](../../hard/0030-substring-with-concatenation-of-all-words/animation.html) | Khó | Word-sized sliding window with count maps, one pass per offset |
 | 76 | [Minimum Window Substring](#p0076) · [▶ Hoạt hình](../../hard/0076-minimum-window-substring/animation.html) | Khó | Sliding window with a need-count table and a missing counter |
 | 209 | [Minimum Size Subarray Sum](#p0209) | Trung bình | Variable-size sliding window |
@@ -91,11 +91,11 @@ flowchart TD
 | 2200 | [Find All K-Distant Indices in an Array](#p2200) | Dễ | Merge the windows around each key with a moving pointer |
 | 2269 | [Find the K-Beauty of a Number](#p2269) | Dễ | Fixed-size window over the decimal digits |
 | 2271 | [Maximum White Tiles Covered by a Carpet](#p2271) | Trung bình | Sort, then sliding window with the carpet starting at a tile |
-| 2302 | [Count Subarrays With Score Less Than K](#p2302) | Khó | Variable-size sliding window counting subarrays per right end |
+| 2302 | [Count Subarrays With Score Less Than K](#p2302) · [▶ Hoạt hình](../../hard/2302-count-subarrays-with-score-less-than-k/animation.html) | Khó | Variable-size sliding window counting subarrays per right end |
 | 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](#p2379) | Dễ | Fixed-size sliding window counting white blocks |
-| 2398 | [Maximum Number of Robots Within Budget](#p2398) | Khó | Sliding window with a monotonic deque for the maximum |
+| 2398 | [Maximum Number of Robots Within Budget](#p2398) · [▶ Hoạt hình](../../hard/2398-maximum-number-of-robots-within-budget/animation.html) | Khó | Sliding window with a monotonic deque for the maximum |
 | 2401 | [Longest Nice Subarray](#p2401) | Trung bình | Sliding window with an OR mask of used bits |
-| 2444 | [Count Subarrays With Fixed Bounds](#p2444) | Khó | Last-seen positions |
+| 2444 | [Count Subarrays With Fixed Bounds](#p2444) · [▶ Hoạt hình](../../hard/2444-count-subarrays-with-fixed-bounds/animation.html) | Khó | Last-seen positions |
 | 2461 | [Maximum Sum of Distinct Subarrays With Length K](#p2461) | Trung bình | Fixed-size sliding window with a count map |
 | 2516 | [Take K of Each Character From Left and Right](#p2516) | Trung bình | Complement: longest middle window to leave untaken |
 | 2537 | [Count the Number of Good Subarrays](#p2537) | Trung bình | Sliding window counting equal pairs |
@@ -153,17 +153,17 @@ flowchart TD
 | 3795 | [Minimum Subarray Length With Distinct Sum At Least K](#p3795) | Trung bình | Sliding window with value counts |
 | 3835 | [Count Subarrays With Cost Less Than or Equal to K](#p3835) | Trung bình | Sliding window with monotonic max and min deques |
 | 3859 | [Count Subarrays With K Distinct Integers](#p3859) · [▶ Hoạt hình](../../hard/3859-count-subarrays-with-k-distinct-integers/animation.html) | Khó | Two sliding windows for exactly k distinct plus a lazy min-heap of m-th-last positions |
-| 3969 | [Valid Subarrays With Matching Sum Digits I](#p3969) | Trung bình | Enumerate all subarrays with running sums |
-| 4032 | [Longest Subarray With at Most K Distinct Prime Factors](#p4032) | Trung bình | Sliding window + SPF sieve |
+| 3969 | [Valid Subarrays With Matching Sum Digits I](#p3969) · [▶ Hoạt hình](../../medium/3969-valid-subarrays-with-matching-sum-digits-i/animation.html) | Trung bình | Enumerate all subarrays with running sums |
+| 4032 | [Longest Subarray With at Most K Distinct Prime Factors](#p4032) · [▶ Hoạt hình](../../medium/4032-longest-subarray-with-at-most-k-distinct-prime-factors/animation.html) | Trung bình | Sliding window + SPF sieve |
 | 4043 | [Count Rotations With Exactly K Equal Adjacent Pairs](#p4043) | Dễ | Cyclic equal-pair count minus the cut pair |
-| 4044 | [Count Good Cyclic Rotations](#p4044) | Trung bình | Sliding window over the circular array |
-| 4067 | [Longest Subarray With Restricted Pair Sums](#p4067) | Trung bình | Sliding window with an incremental count of bad value pairs |
+| 4044 | [Count Good Cyclic Rotations](#p4044) · [▶ Hoạt hình](../../medium/4044-count-good-cyclic-rotations/animation.html) | Trung bình | Sliding window over the circular array |
+| 4067 | [Longest Subarray With Restricted Pair Sums](#p4067) · [▶ Hoạt hình](../../medium/4067-longest-subarray-with-restricted-pair-sums/animation.html) | Trung bình | Sliding window with an incremental count of bad value pairs |
 
 ---
 
 ## <a id="p0003"></a>3. Longest Substring Without Repeating Characters
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · [Lời giải 4 ngôn ngữ](../../medium/0003-longest-substring-without-repeating-characters/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · [Lời giải 4 ngôn ngữ](../../medium/0003-longest-substring-without-repeating-characters/) · **[▶ Xem hoạt hình](../../medium/0003-longest-substring-without-repeating-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6152,7 +6152,7 @@ Mỗi lần `i` tiến, ta trừ độ dài đoạn `i` khỏi tổng phủ tr�
 
 ## <a id="p2302"></a>2302. Count Subarrays With Score Less Than K
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-score-less-than-k/) · [Lời giải 4 ngôn ngữ](../../hard/2302-count-subarrays-with-score-less-than-k/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-score-less-than-k/) · [Lời giải 4 ngôn ngữ](../../hard/2302-count-subarrays-with-score-less-than-k/) · **[▶ Xem hoạt hình](../../hard/2302-count-subarrays-with-score-less-than-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6367,7 +6367,7 @@ flowchart TD
 
 ## <a id="p2398"></a>2398. Maximum Number of Robots Within Budget
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) · [Lời giải 4 ngôn ngữ](../../hard/2398-maximum-number-of-robots-within-budget/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) · [Lời giải 4 ngôn ngữ](../../hard/2398-maximum-number-of-robots-within-budget/) · **[▶ Xem hoạt hình](../../hard/2398-maximum-number-of-robots-within-budget/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6586,7 +6586,7 @@ flowchart LR
 
 ## <a id="p2444"></a>2444. Count Subarrays With Fixed Bounds
 
-**Độ khó:** Khó · **Tag:** Array, Queue, Sliding Window, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/) · [Lời giải 4 ngôn ngữ](../../hard/2444-count-subarrays-with-fixed-bounds/)
+**Độ khó:** Khó · **Tag:** Array, Queue, Sliding Window, Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-fixed-bounds/) · [Lời giải 4 ngôn ngữ](../../hard/2444-count-subarrays-with-fixed-bounds/) · **[▶ Xem hoạt hình](../../hard/2444-count-subarrays-with-fixed-bounds/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12805,7 +12805,7 @@ flowchart LR
 
 ## <a id="p3969"></a>3969. Valid Subarrays With Matching Sum Digits I
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-subarrays-with-matching-sum-digits-i/) · [Lời giải 4 ngôn ngữ](../../medium/3969-valid-subarrays-with-matching-sum-digits-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-subarrays-with-matching-sum-digits-i/) · [Lời giải 4 ngôn ngữ](../../medium/3969-valid-subarrays-with-matching-sum-digits-i/) · **[▶ Xem hoạt hình](../../medium/3969-valid-subarrays-with-matching-sum-digits-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12915,7 +12915,7 @@ flowchart LR
 
 ## <a id="p4032"></a>4032. Longest Subarray With at Most K Distinct Prime Factors
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Sliding Window, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/) · [Lời giải 4 ngôn ngữ](../../medium/4032-longest-subarray-with-at-most-k-distinct-prime-factors/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Sliding Window, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/) · [Lời giải 4 ngôn ngữ](../../medium/4032-longest-subarray-with-at-most-k-distinct-prime-factors/) · **[▶ Xem hoạt hình](../../medium/4032-longest-subarray-with-at-most-k-distinct-prime-factors/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13119,7 +13119,7 @@ flowchart TD
 
 ## <a id="p4044"></a>4044. Count Good Cyclic Rotations
 
-**Độ khó:** Trung bình · **Tag:** Array, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-cyclic-rotations/) · [Lời giải 4 ngôn ngữ](../../medium/4044-count-good-cyclic-rotations/)
+**Độ khó:** Trung bình · **Tag:** Array, Sliding Window, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-cyclic-rotations/) · [Lời giải 4 ngôn ngữ](../../medium/4044-count-good-cyclic-rotations/) · **[▶ Xem hoạt hình](../../medium/4044-count-good-cyclic-rotations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13225,7 +13225,7 @@ flowchart TD
 
 ## <a id="p4067"></a>4067. Longest Subarray With Restricted Pair Sums
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/) · [Lời giải 4 ngôn ngữ](../../medium/4067-longest-subarray-with-restricted-pair-sums/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/) · [Lời giải 4 ngôn ngữ](../../medium/4067-longest-subarray-with-restricted-pair-sums/) · **[▶ Xem hoạt hình](../../medium/4067-longest-subarray-with-restricted-pair-sums/animation.html)**
 
 ### Bài toán hỏi gì
 

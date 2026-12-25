@@ -1,6 +1,6 @@
 # 2448. Minimum Cost to Make Array Equal
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equal/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-make-array-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

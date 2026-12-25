@@ -1,6 +1,6 @@
 # 4062. Transform Array Using Pair Operations
 
-**Difficulty:** Medium · **Tags:** Array, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/transform-array-using-pair-operations/)
+**Difficulty:** Medium · **Tags:** Array, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/transform-array-using-pair-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 An operation picks two different positions, overwrites one of them with any integer and gives the other whatever keeps their sum the same. Decide whether some number of operations can turn `source` into `target`.

@@ -1,6 +1,6 @@
 # 3946. Maximum Number of Items From Sale I
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-items-from-sale-i/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-items-from-sale-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each item type has a factor and a price, and any number of copies can be bought within a budget. Buying at least one copy of type `i` also brings one free copy of every other type whose factor is a multiple of `factor_i` (only once per bought type). Maximise the number of copies taken home, bought plus free.

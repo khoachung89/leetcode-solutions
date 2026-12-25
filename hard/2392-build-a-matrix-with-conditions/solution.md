@@ -1,6 +1,6 @@
 # 2392. Build a Matrix With Conditions
 
-**Difficulty:** Hard · **Tags:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/build-a-matrix-with-conditions/)
+**Difficulty:** Hard · **Tags:** Array, Graph Theory, Topological Sort, Matrix, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/build-a-matrix-with-conditions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

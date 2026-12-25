@@ -1,6 +1,6 @@
 # 4106. Find Mismatched Segments Between Two Strings
 
-**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/find-mismatched-segments-between-two-strings/)
+**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/find-mismatched-segments-between-two-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two strings of equal length are compared position by position. Every longest stretch of positions where the two characters differ is reported, left to right, as the pair of pieces cut from each string.

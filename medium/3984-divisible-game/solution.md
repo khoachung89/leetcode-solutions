@@ -1,6 +1,6 @@
 # 3984. Divisible Game
 
-**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/divisible-game/)
+**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/divisible-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Alice picks a divisor `k > 1` and a contiguous range of the array. Inside the range, multiples of `k` count for her and every other value counts against her. Among all choices, take the largest possible difference (breaking ties by the smallest `k`) and return that difference times `k`, modulo 10^9 + 7.

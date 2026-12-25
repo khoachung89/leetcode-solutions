@@ -1,6 +1,6 @@
 # 3988. Create Grid With Exactly K Paths I
 
-**Difficulty:** Medium · **Tags:** Array, Math, Matrix, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/create-grid-with-exactly-k-paths-i/)
+**Difficulty:** Medium · **Tags:** Array, Math, Matrix, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/create-grid-with-exactly-k-paths-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Build an `m x n` grid of free and blocked cells that has exactly `k` right/down paths from the top-left to the bottom-right cell, or return an empty list when no such grid exists (`k <= 4`).

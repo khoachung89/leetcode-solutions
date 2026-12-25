@@ -1,6 +1,6 @@
 # 4075. Longest Resilient Subarray I
 
-**Difficulty:** Medium · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/longest-resilient-subarray-i/)
+**Difficulty:** Medium · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/longest-resilient-subarray-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A subarray is resilient when removing any single element leaves a sum divisible by `k`. Return the length of the longest resilient subarray (a single element always counts).

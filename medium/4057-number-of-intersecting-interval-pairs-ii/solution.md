@@ -1,6 +1,6 @@
 # 4057. Number of Intersecting Interval Pairs II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Same task as part I (count pairs of closed intervals that share a point, touching counts), but with up to 10^5 intervals, so checking every pair is too slow.

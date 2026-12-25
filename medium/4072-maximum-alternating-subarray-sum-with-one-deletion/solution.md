@@ -1,6 +1,6 @@
 # 4072. Maximum Alternating Subarray Sum With One Deletion
 
-**Difficulty:** Medium · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/maximum-alternating-subarray-sum-with-one-deletion/)
+**Difficulty:** Medium · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/maximum-alternating-subarray-sum-with-one-deletion/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 You may delete at most one element, then pick a non-empty subarray of what remains. Its alternating sum adds the elements at even positions (counted from the subarray's own start) and subtracts the ones at odd positions. Return the largest possible value.

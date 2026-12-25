@@ -1,6 +1,6 @@
 # 4025. Minimize the Maximum Waiting Time at Synchronized Traffic Lights
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-waiting-time-at-synchronized-traffic-lights/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimize-the-maximum-waiting-time-at-synchronized-traffic-lights/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Cars arrive at given times at synchronised traffic lights with a common period and different green lengths; assign each car to a light so that the largest waiting time is as small as possible.

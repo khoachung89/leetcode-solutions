@@ -1,6 +1,6 @@
 # 4026. Maximum Gap Between Stations
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-gap-between-stations/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-gap-between-stations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Assign each worker, in order, to a station with the same letter at strictly increasing indices; maximise the largest index jump between consecutive workers.

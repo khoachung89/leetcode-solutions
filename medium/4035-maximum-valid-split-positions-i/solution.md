@@ -1,6 +1,6 @@
 # 4035. Maximum Valid Split Positions I
 
-**Difficulty:** Medium · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-valid-split-positions-i/)
+**Difficulty:** Medium · **Tags:** Array, Math, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-valid-split-positions-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 You may delete at most one element. Then count cut points where the gcd of the left part equals the gcd of the right part, and maximise that count.

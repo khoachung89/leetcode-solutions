@@ -1,6 +1,6 @@
 # 14. Longest Common Prefix
 
-**Difficulty:** Easy · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/longest-common-prefix/)
+**Difficulty:** Easy · **Tags:** Array, String, Trie · [Problem on LeetCode](https://leetcode.com/problems/longest-common-prefix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

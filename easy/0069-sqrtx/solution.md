@@ -1,6 +1,6 @@
 # 69. Sqrt(x)
 
-**Difficulty:** Easy · **Tags:** Math, Binary Search, Newton's Method · [Problem on LeetCode](https://leetcode.com/problems/sqrtx/)
+**Difficulty:** Easy · **Tags:** Math, Binary Search, Newton's Method · [Problem on LeetCode](https://leetcode.com/problems/sqrtx/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

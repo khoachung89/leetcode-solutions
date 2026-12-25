@@ -1,6 +1,6 @@
 # 3987. Minimum Total Cost to Process All Elements
 
-**Difficulty:** Medium · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-total-cost-to-process-all-elements/)
+**Difficulty:** Medium · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-total-cost-to-process-all-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 We start with `k` units and spend `nums[i]` units on each element, left to right. Whenever we are short we may add `k` units; the first addition costs 1, the second 2, and so on. Return the cheapest total cost modulo 10^9 + 7.

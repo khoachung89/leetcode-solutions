@@ -1,6 +1,6 @@
 # 2328. Number of Increasing Paths in a Grid
 
-**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix · [Problem on LeetCode](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/)
+**Difficulty:** Hard · **Tags:** Array, Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Memoization, Matrix · [Problem on LeetCode](https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

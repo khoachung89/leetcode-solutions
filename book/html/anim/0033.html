@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>33. Search in Rotated Sorted Array: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 33, Search in Rotated Sorted Array. The array stands as two rising flights of bars, the target is a level line across them, and each look at the middle finds the sorted half and throws one half away. Viewers play, pause, step or scrub, switch language, change speed and try random arrays.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../08-tim-kiem-nhi-phan.html#p0033">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/search-in-rotated-sorted-array/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">33. Search in Rotated Sorted Array</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 33, Search in Rotated Sorted Array. The array stands as two rising flights of bars, the target is a level line across them, and each look at the middle finds the sorted half and throws one half away. Viewers play, pause, step or scrub, switch language, change speed and try random arrays.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[13, 16, 19, 22, 25, 28, 2, 4, 7, 9, 11], 4] },
+    none: { name: ["Không có số cần tìm", "Target missing"], input: [[22, 25, 28, 3, 6, 9, 12, 15, 18], 20] },
+    plain: { name: ["Không bị xoay", "Not rotated"], input: [[2, 5, 8, 11, 14, 17, 20], 17] },
+  },
+  random() {
+    const n = 6 + Math.floor(Math.random() * 6), a = [];
+    for (let v = Math.floor(Math.random() * 5); a.length < n; v += 1 + Math.floor(Math.random() * 6)) a.push(v);
+    const cut = Math.floor(Math.random() * n), r = [...a.slice(cut), ...a.slice(0, cut)];
+    return [r, Math.random() < .75 ? r[Math.floor(Math.random() * n)] : Math.floor(Math.random() * 40)];
+  },
+  code: [
+    "lo, hi = 0, len(nums) - 1",
+    "while lo <= hi:",
+    "    mid = (lo + hi) // 2",
+    "    if nums[mid] == target: return mid",
+    ["    if nums[lo] <= nums[mid]:  # nửa trái đã sắp xếp", "    if nums[lo] <= nums[mid]:  # left half is sorted"],
+    "        if nums[lo] <= target < nums[mid]: hi = mid - 1",
+    "        else: lo = mid + 1",
+    ["    else:  # nửa phải đã sắp xếp", "    else:  # right half is sorted"],
+    "        if nums[mid] < target <= nums[hi]: lo = mid + 1",
+    "        else: hi = mid - 1",
+    "return -1",
+  ],
+
+  record([nums, target]) {
+    const n = nums.length, steps = [], sorted = [...nums].sort((a, b) => a - b), brk = nums.findIndex((v, k) => k && v < nums[k - 1]), truth = nums.indexOf(target);
+    const s = (v) => String(v).replace("-", "−"), T = s(target);
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, a: nums, lo: 0, hi: n - 1, ...extra });
+    // Ordinary binary search, to see whom it loses.
+    const usual = (x) => { let lo = 0, hi = n - 1; while (lo <= hi) { const m = (lo + hi) >> 1; if (nums[m] === x) return { ok: true }; const left = x < nums[m], at = nums.indexOf(x); if (at >= 0 && (left ? at > m : at < m)) return { m, left, at, lo, hi }; if (left) hi = m - 1; else lo = m + 1; } return { ok: true }; };
+
+    push(0, ["Ban đầu là mảng tăng dần", "It started out sorted"], [`${n} số khác nhau, xếp từ nhỏ tới lớn, như một dãy bậc thang đi lên.`, `${n === 1 ? "One number" : `${n} different numbers from small to large`}, like stairs going up.`], { a: sorted });
+    push(0, brk < 0 ? ["Lần này xoay 0 bước", "This time the shift is zero"] : ["Rồi bị xoay", "Then it was rotated"], brk < 0 ? ["Mảng có thể bị xoay ở một chỗ nào đó, nhưng ta <b>không được cho biết</b>. Ở đây nó vẫn nguyên.", "It may have been rotated somewhere, but we are <b>not told</b>. Here it is still in order."] : [`Đoạn đầu bị chuyển ra sau. Giờ có <b>hai dãy bậc thang</b>, và ta không được cho biết chỗ gãy ở đâu.`, `The front part moved to the back. Now there are <b>two flights of stairs</b>, and we are not told where the break is.`], { brk });
+    push(0, [`Tìm số ${T}`, `Find ${T}`], [`Trả về vị trí của <b>${T}</b>, hoặc −1 nếu không có. Phải nhanh: <b>O(log n)</b>. Đường ngang đứt nét là độ cao của ${T}.`, `Return the position of <b>${T}</b>, or −1 if it is absent. It must be fast: <b>O(log n)</b>. The dashed line marks the height of ${T}.`], { line: target });
+
+    const looks = truth < 0 ? n : truth + 1;
+    push(1, ["Cách 1: xem từng số", "Idea 1: check every number"], [`Ở đây phải xem ${looks} số. Với một triệu số, có thể phải xem cả <b>một triệu</b>, trong khi O(log n) chỉ cần khoảng 20 lần.`, `That takes ${looks} look${looks === 1 ? "" : "s"} here. With a million numbers it may take <b>a million</b>, while O(log n) needs about 20.`], { line: target, scan: looks });
+    const x = usual(target).ok ? nums.find((v) => !usual(v).ok) : target, bad = x === undefined ? null : usual(x);
+    if (bad) push(1, ["Cách 2: tìm nhị phân như thường", "Idea 2: ordinary binary search"], [`Tìm ${s(x)}: số ở giữa là ${s(nums[bad.m])}, ${bad.left ? "lớn" : "nhỏ"} hơn, nên ta bỏ nửa ${bad.left ? "phải" : "trái"}. Nhưng ${s(x)} <b>nằm đúng trong nửa vừa bỏ</b>!`, `Looking for ${s(x)}: the middle is ${s(nums[bad.m])}, which is ${bad.left ? "larger" : "smaller"}, so we drop the ${bad.left ? "right" : "left"} half. But ${s(x)} <b>was in the half we dropped</b>!`], { line: x, lo: bad.left ? bad.lo : bad.m + 1, hi: bad.left ? bad.m - 1 : bad.hi, mid: bad.m, lost: bad.at });
+    else push(1, ["Cách 2: tìm nhị phân như thường", "Idea 2: ordinary binary search"], ["Với mảng này thì vẫn chạy đúng. Nhưng với 4 5 1 2 3, tìm 5: số giữa là 1, ta đi sang phải và <b>mất số 5</b>.", "It works on this array. But on 4 5 1 2 3, looking for 5: the middle is 1, we go right and <b>lose the 5</b>."], { line: target });
+
+    let lo = 0, hi = n - 1, turn = 0, answer = -1, mid;
+    push(2, ["Luôn có một nửa còn nguyên", "One half is always intact"], ["Chỉ có <b>nhiều nhất một chỗ gãy</b>. Cắt ở giữa thì chỗ gãy chỉ nằm một bên, nên bên kia <b>chắc chắn tăng dần</b>.", "There is <b>at most one break</b>. Cut in the middle and the break is on one side only, so the other side is <b>surely sorted</b>."], { line: target, mid: (n - 1) >> 1, half: nums[0] <= nums[(n - 1) >> 1] ? [0, (n - 1) >> 1] : [(n - 1) >> 1, n - 1] });
+    push(2, ["Nửa nguyên trả lời được ngay", "The intact half can answer"], [`Nửa tăng dần thì chỉ cần nhìn <b>hai đầu</b> là biết ${T} có thể nằm trong đó hay không. Có thì giữ nó, không thì giữ nửa kia.`, `For a sorted half, its <b>two ends</b> tell us whether ${T} can be inside. If yes keep it, otherwise keep the other half.`], { line: target, mid: (n - 1) >> 1, half: nums[0] <= nums[(n - 1) >> 1] ? [0, (n - 1) >> 1] : [(n - 1) >> 1, n - 1], ends: true, lines: [0] });
+    while (lo <= hi) {
+      mid = (lo + hi) >> 1; turn++;
+      const m = nums[mid], rows = [null, null, null], view = { line: target, lo, hi, mid, turn }, left = nums[lo] <= m;
+      if (m === target) {
+        answer = mid;
+        push(2, [`Vòng ${turn}: số ở giữa là ${s(m)}`, `Round ${turn}: the middle is ${s(m)}`], [`Đúng số cần tìm, ở vị trí <b>${mid}</b>. Dừng ngay.`, `That is the target, at position <b>${mid}</b>. Stop here.`], { ...view, found: mid, lines: [1, 2, 3] });
+        break;
+      }
+      push(2, [`Vòng ${turn}: số ở giữa là ${s(m)}`, `Round ${turn}: the middle is ${s(m)}`], lo === hi ? [`Chỉ còn một số, và ${s(m)} không phải ${T}.`, `Only one number is left, and ${s(m)} is not ${T}.`] : [`Xét ô ${lo} tới ${hi}, ô giữa là ${mid}. ${s(m)} không phải ${T}, vậy nên tìm ở nửa nào?`, `We look at cells ${lo} to ${hi}; the middle one is ${mid}. ${s(m)} is not ${T}, so which half is next?`], { ...view, rows: [...rows], lines: [1, 2, 3] });
+      const half = left ? [lo, mid] : [mid, hi], p = nums[half[0]], q = nums[half[1]];
+      rows[0] = left ? [`${s(nums[lo])} ≤ ${s(m)}: trái`, `${s(nums[lo])} ≤ ${s(m)}: left`] : [`${s(nums[lo])} > ${s(m)}: phải`, `${s(nums[lo])} > ${s(m)}: right`];
+      if (lo < hi) push(2, left ? ["Nửa trái còn nguyên", "The left half is intact"] : ["Nửa phải còn nguyên", "The right half is intact"], left
+        ? (lo === mid ? [`Nửa trái chỉ có một số, nên dĩ nhiên đã sắp xếp. Đây là lý do phải dùng <b>≤</b> chứ không phải &lt;.`, `The left half is a single number, so of course it is sorted. This is why the test is <b>≤</b> and not &lt;.`] : [`Đầu trái ${s(nums[lo])} không lớn hơn ${s(m)}, nên từ đó tới giữa <b>không có chỗ gãy</b>.`, `The left end ${s(nums[lo])} is not above ${s(m)}, so there is <b>no break</b> between them.`])
+        : [`Đầu trái ${s(nums[lo])} lại lớn hơn ${s(m)}, nên chỗ gãy nằm bên trái. Nửa phải <b>chắc chắn tăng dần</b>.`, `The left end ${s(nums[lo])} is above ${s(m)}, so the break is on the left. The right half is <b>surely sorted</b>.`], { ...view, half, rows: [...rows], lines: left ? [4] : [4, 7] });
+      const inside = left ? p <= target && target < q : p < target && target <= q;
+      rows[1] = inside ? ["có", "yes"] : ["không", "no"];
+      const was = [lo, hi];
+      if (left === inside) hi = mid - 1; else lo = mid + 1;
+      rows[2] = lo > hi ? ["hết ô", "nothing"] : lo === hi ? [`ô ${lo}`, `cell ${lo}`] : [`ô ${lo} tới ${hi}`, `cells ${lo} to ${hi}`];
+      const test = left ? `${s(p)} ≤ ${T} &lt; ${s(q)}` : `${s(p)} &lt; ${T} ≤ ${s(q)}`, side = left === inside ? 0 : 1, gone = was[1] - was[0] - Math.max(0, hi - lo + 1) + 1;
+      push(2, inside ? [`${T} lọt vào nửa đó`, `${T} fits inside that half`] : [`${T} không thể ở nửa đó`, `${T} cannot be in that half`], [
+        `${test}: <b>${inside ? "đúng" : "sai"}</b>. ${lo > hi ? "Không còn ô nào để tìm." : `Đi sang ${side ? "phải" : "trái"}, bỏ ${gone} ô.`}`,
+        `${test}: <b>${inside ? "true" : "false"}</b>. ${lo > hi ? "No cells are left to search." : `Go ${side ? "right" : "left"} and drop ${gone} cell${gone === 1 ? "" : "s"}.`}`], { ...view, lo, hi, half, ends: true, rows: [...rows], lines: left ? [inside ? 5 : 6] : [inside ? 8 : 9] });
+    }
+    if (answer !== truth) throw new Error("differs from a plain scan");
+    push(3, answer < 0 ? [`Không có ${T}: trả về −1`, `${T} is absent: return −1`] : [`Đáp án: vị trí ${answer}`, `Answer: position ${answer}`], [`Chỉ xem số ở giữa <b>${turn} lần</b> cho ${n} số, dù mảng có thể đã bị xoay.`, `Only <b>${turn} middle number${turn === 1 ? "" : "s"}</b> checked for ${n} number${n === 1 ? "" : "s"}, rotated or not.`], { line: target, lo, hi, found: answer, lines: answer < 0 ? [10] : [3] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi vòng bỏ đi ít nhất một nửa số ô, nên một triệu số chỉ cần khoảng 20 vòng. Thời gian <b>O(log n)</b>, bộ nhớ O(1).", "Each round drops at least half of the cells, so a million numbers need about 20 rounds. <b>O(log n)</b> time, O(1) memory."], { line: target, lo, hi, found: answer });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Tìm nhị phân không cần cả mảng tăng dần. Chỉ cần <b>một nửa đáng tin</b> để biết nên bỏ bên nào.", "Binary search does not need the whole array sorted. It needs <b>one half you can trust</b> to know which side to drop."], { line: target, lo, hi, found: answer });
+    return { n, answer, steps, sorted };
+  },
+
+  draw(st, g, { n, sorted }) {
+    const { W } = g, side = W >= 640, room = side ? W * .6 : W, x0 = 52, pitch = Math.min(60, (room - x0 - 4) / n), w = Math.min(44, pitch - 5), top = 40, base = top + (side ? 170 : 116), s = (v) => String(v).replace("-", "−");
+    const shift = side && !st.rows && st.found === undefined ? (W - room) / 2 : 0, left = shift + x0 + (room - x0 - pitch * n) / 2, X = (k) => left + (k + .5) * pitch, unit = (base - top) / Math.max(1, n), high = (v) => { const r = sorted.filter((q) => q < v).length; return unit * (sorted.includes(v) ? r + 1 : r + .5); };
+    const a0 = left, a1 = left + pitch * n;
+    st.a.forEach((v, k) => {
+      const out = k < st.lo || k > st.hi, mid = k === st.mid, hit = st.found === k, half = st.half && k >= st.half[0] && k <= st.half[1], seen = st.scan !== undefined && k < st.scan, lost = st.lost === k, h = high(v);
+      const dim = out && !mid && !hit && !lost && .3;
+      g.box("b" + v, X(k), base - h / 2, w, h, { r: 3, c: hit ? "g2" : mid || lost ? "red" : half ? "g2" : seen ? "g1" : "g0", fill: hit ? "solid" : half || mid || seen || lost ? "tint" : "pane", on: mid || hit || lost, edge: 2, dim });
+      g.text("v" + v, X(k), base + 15, s(v), { size: pitch < 30 && s(v).length > 2 ? 13 : 16, c: hit ? "g2" : mid || lost ? "red" : "ink", bold: true, dim });
+      g.text("n" + k, X(k), base + 34, k, { size: 13, dim });
+    });
+    g.line("floor", a0, base + 1, a1, base + 1, { w: 2 });
+    if (st.line !== undefined) {
+      const y = base - high(st.line);
+      g.line("lv", shift + 46, y, a1, y, { c: "g3", dash: true, layer: 2, w: 2 });
+      g.box("lt", shift + 23, y, 44, 26, { t: s(st.line), size: 16, c: "g3", fill: "solid" });
+      g.text("ln", shift + 23, y > 60 ? y - 23 : y + 23, ["tìm", "find"], { size: 14, c: "g3", bold: true });
+    }
+    if (st.brk > 0) { const x = left + st.brk * pitch; g.line("bk", x, top - 10, x, base + 26, { c: "red", dash: true, w: 2, layer: 2 }); g.text("bkt", Math.max(80, Math.min(W - 40, x)), top - 24, ["chỗ gãy", "the break"], { c: "red", bold: true, size: 14 }); }
+    if (st.mid !== undefined) g.tag("mid", X(st.mid), base - high(st.a[st.mid]) - 4, 12, ["giữa", "mid"]);
+    if (st.lost !== undefined && Math.abs(st.lost - st.mid) * pitch > 50) g.tag("lost", X(st.lost), base - high(st.a[st.lost]) - 4, 12, ["bị bỏ", "lost"]);
+    if ((st.part === 2 || st.part === 1 && st.mid !== undefined) && st.lo <= st.hi) {
+      if (st.lo === st.hi) g.tag("lo", X(st.lo), base + 44, base + 66, "lo = hi", "g0");
+      else { g.tag("lo", X(st.lo), base + 44, base + 66, "lo", "g0"); g.tag("hi", X(st.hi), base + 44, base + 66, "hi", "g0"); }
+    }
+    const y2 = base + 86;
+    if (st.half) {
+      const p = X(st.half[0]) - w / 2, q = X(st.half[1]) + w / 2, e = g.t(["đã sắp xếp", "sorted"]);
+      g.line("h0", p, y2, q, y2, { c: "g2", w: 3 }); g.line("h1", p, y2, p, y2 - 6, { c: "g2", w: 3 }); g.line("h2", q, y2, q, y2 - 6, { c: "g2", w: 3 });
+      const words = st.ends && st.half[0] !== st.half[1] ? `${e}: ${s(st.a[st.half[0]])} → ${s(st.a[st.half[1]])}` : e, ww = words.length * 4 + 6;
+      g.text("ht", Math.max(ww, Math.min(W - ww, (p + q) / 2)), y2 + 14, words, { c: "g2", bold: true, size: 14 });
+    }
+    // The three questions of a round.
+    const px = side ? room + 28 : 0, pw = W - px, rh = side ? 48 : 32, y0 = side ? 56 : y2 + 42;
+    if (st.rows) {
+      g.text("rh", px + 4, y0, [`Vòng ${st.turn}`, `Round ${st.turn}`], { a: "start", c: "ink", bold: true, size: 15 });
+      [["Nửa nào đã sắp xếp?", "Which half is sorted?"], [`${s(st.line)} có thể ở trong đó?`, `Can ${s(st.line)} be in it?`], ["Còn phải tìm", "Still to search"]].forEach((words, q) => {
+        const y = y0 + 12 + rh * (q + .5), got = st.rows[q], now = got && !st.rows[q + 1];
+        g.box("rb" + q, px + pw / 2, y, pw - 4, rh - 5, { c: now ? "g2" : "line", on: now, layer: 0 });
+        g.text("rt" + q, px + 12, y, words, { a: "start", size: 15, c: got ? "ink" : "soft" });
+        if (got) g.text("rr" + q, px + pw - 12, y, got, { a: "end", size: 15, c: "g2", bold: true });
+      });
+    } else if (st.found !== undefined) g.box("ans", side ? px + pw / 2 : W / 2, side ? base - 60 : y0 + 30, Math.min(pw - 4, 260), 48, { t: st.found < 0 ? ["trả về −1", "return −1"] : [`trả về ${st.found}`, `return ${st.found}`], size: 20, c: st.found < 0 ? "red" : "g2", fill: "tint", on: true });
+    g.text("end", 0, side ? y2 + 10 : y0 + 10 + rh * 3, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

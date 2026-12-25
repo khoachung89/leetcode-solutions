@@ -45,8 +45,8 @@ flowchart TD
 |---:|---|---|---|
 | 48 | [Rotate Image](#p0048) | Trung bình | Transpose, then reverse each row (in place) |
 | 54 | [Spiral Matrix](#p0054) | Trung bình | Walk the outer ring with four shrinking boundaries |
-| 56 | [Merge Intervals](#p0056) | Trung bình | Sort by start, then extend or open a new interval in one sweep |
-| 57 | [Insert Interval](#p0057) | Trung bình | Three-phase linear scan: copy before, absorb overlaps, copy after |
+| 56 | [Merge Intervals](#p0056) · [▶ Hoạt hình](../../medium/0056-merge-intervals/animation.html) | Trung bình | Sort by start, then extend or open a new interval in one sweep |
+| 57 | [Insert Interval](#p0057) · [▶ Hoạt hình](../../medium/0057-insert-interval/animation.html) | Trung bình | Three-phase linear scan: copy before, absorb overlaps, copy after |
 | 59 | [Spiral Matrix II](#p0059) | Trung bình | Fill ring by ring with four shrinking boundaries |
 | 289 | [Game of Life](#p0289) | Trung bình | In-place simulation storing the next state in a second bit |
 | 352 | [Data Stream as Disjoint Intervals](#p0352) · [▶ Hoạt hình](../../hard/0352-data-stream-as-disjoint-intervals/animation.html) | Khó | Sorted list of disjoint intervals, binary search and merge with neighbours |
@@ -109,7 +109,7 @@ flowchart TD
 | 2210 | [Count Hills and Valleys in an Array](#p2210) | Dễ | One pass, comparing each run of equal values with its neighbours |
 | 2245 | [Maximum Trailing Zeros in a Cornered Path](#p2245) | Trung bình | Row and column prefix sums of factors 2 and 5; try 4 L-shapes per corner |
 | 2257 | [Count Unguarded Cells in the Grid](#p2257) | Trung bình | Four directional sweeps with a 'currently seeing' flag |
-| 2276 | [Count Integers in Intervals](#p2276) | Khó | Sorted disjoint intervals merged on insert with a running total |
+| 2276 | [Count Integers in Intervals](#p2276) · [▶ Hoạt hình](../../hard/2276-count-integers-in-intervals/animation.html) | Khó | Sorted disjoint intervals merged on insert with a running total |
 | 2293 | [Min Max Game](#p2293) | Dễ | In-place round-by-round simulation |
 | 2303 | [Calculate Amount Paid in Taxes](#p2303) | Dễ | Walk the brackets, taxing each slice of income |
 | 2319 | [Check if Matrix Is X-Matrix](#p2319) | Dễ | Cell-by-cell diagonal check |
@@ -139,13 +139,13 @@ flowchart TD
 | 3567 | [Minimum Absolute Difference in Sliding Submatrix](#p3567) | Trung bình | Brute force each window, sort and compare neighbours |
 | 3643 | [Flip Square Submatrix Vertically](#p3643) | Dễ | Two pointers on rows |
 | 3701 | [Compute Alternating Sum](#p3701) | Dễ | Single pass with a sign by index parity |
-| 3933 | [Largest Local Values in a Matrix II](#p3933) | Trung bình | Per-value 2D prefix sums of larger cells |
-| 3964 | [Minimum Lights to Illuminate a Road](#p3964) | Trung bình | Difference array plus greedy covering |
+| 3933 | [Largest Local Values in a Matrix II](#p3933) · [▶ Hoạt hình](../../medium/3933-largest-local-values-in-a-matrix-ii/animation.html) | Trung bình | Per-value 2D prefix sums of larger cells |
+| 3964 | [Minimum Lights to Illuminate a Road](#p3964) · [▶ Hoạt hình](../../medium/3964-minimum-lights-to-illuminate-a-road/animation.html) | Trung bình | Difference array plus greedy covering |
 | 4020 | [Elevator Requests I](#p4020) | Dễ | Simulation |
 | 4052 | [Cyclically Shift Rows and Columns](#p4052) | Dễ | Index arithmetic modulo n |
-| 4084 | [Last Visited Cell in a Directional Grid](#p4084) | Trung bình | Simulation with a visited grid |
+| 4084 | [Last Visited Cell in a Directional Grid](#p4084) · [▶ Hoạt hình](../../medium/4084-last-visited-cell-in-a-directional-grid/animation.html) | Trung bình | Simulation with a visited grid |
 | 4116 | [Assign Umbrella on Rainy Days](#p4116) | Dễ | Day-by-day simulation with two counters |
-| 4130 | [Time Needed to Receive Candy](#p4130) | Trung bình | Simulate each bag with spill-over between the two queues |
+| 4130 | [Time Needed to Receive Candy](#p4130) · [▶ Hoạt hình](../../medium/4130-time-needed-to-receive-candy/animation.html) | Trung bình | Simulate each bag with spill-over between the two queues |
 | 4134 | [K-Step Array Simulation](#p4134) | Dễ | Step-by-step simulation with a fresh copy per step |
 
 ---
@@ -383,7 +383,7 @@ flowchart TD
 
 ## <a id="p0056"></a>56. Merge Intervals
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting, Quicksort · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-intervals/) · [Lời giải 4 ngôn ngữ](../../medium/0056-merge-intervals/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Quicksort · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-intervals/) · [Lời giải 4 ngôn ngữ](../../medium/0056-merge-intervals/) · **[▶ Xem hoạt hình](../../medium/0056-merge-intervals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -486,7 +486,7 @@ Dùng `max` vì một khoảng có thể nằm **trọn trong** khoảng trướ
 
 ## <a id="p0057"></a>57. Insert Interval
 
-**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-interval/) · [Lời giải 4 ngôn ngữ](../../medium/0057-insert-interval/)
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-interval/) · [Lời giải 4 ngôn ngữ](../../medium/0057-insert-interval/) · **[▶ Xem hoạt hình](../../medium/0057-insert-interval/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7371,7 +7371,7 @@ flowchart LR
 
 ## <a id="p2276"></a>2276. Count Integers in Intervals
 
-**Độ khó:** Khó · **Tag:** Design, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/count-integers-in-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/2276-count-integers-in-intervals/)
+**Độ khó:** Khó · **Tag:** Design, Segment Tree, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/count-integers-in-intervals/) · [Lời giải 4 ngôn ngữ](../../hard/2276-count-integers-in-intervals/) · **[▶ Xem hoạt hình](../../hard/2276-count-integers-in-intervals/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10579,7 +10579,7 @@ flowchart TD
 
 ## <a id="p3933"></a>3933. Largest Local Values in a Matrix II
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3933-largest-local-values-in-a-matrix-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3933-largest-local-values-in-a-matrix-ii/) · **[▶ Xem hoạt hình](../../medium/3933-largest-local-values-in-a-matrix-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10701,7 +10701,7 @@ flowchart LR
 
 ## <a id="p3964"></a>3964. Minimum Lights to Illuminate a Road
 
-**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) · [Lời giải 4 ngôn ngữ](../../medium/3964-minimum-lights-to-illuminate-a-road/)
+**Độ khó:** Trung bình · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) · [Lời giải 4 ngôn ngữ](../../medium/3964-minimum-lights-to-illuminate-a-road/) · **[▶ Xem hoạt hình](../../medium/3964-minimum-lights-to-illuminate-a-road/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10997,7 +10997,7 @@ flowchart TD
 
 ## <a id="p4084"></a>4084. Last Visited Cell in a Directional Grid
 
-**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/last-visited-cell-in-a-directional-grid/) · [Lời giải 4 ngôn ngữ](../../medium/4084-last-visited-cell-in-a-directional-grid/)
+**Độ khó:** Trung bình · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/last-visited-cell-in-a-directional-grid/) · [Lời giải 4 ngôn ngữ](../../medium/4084-last-visited-cell-in-a-directional-grid/) · **[▶ Xem hoạt hình](../../medium/4084-last-visited-cell-in-a-directional-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11187,7 +11187,7 @@ flowchart LR
 
 ## <a id="p4130"></a>4130. Time Needed to Receive Candy
 
-**Độ khó:** Trung bình · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-receive-candy/) · [Lời giải 4 ngôn ngữ](../../medium/4130-time-needed-to-receive-candy/)
+**Độ khó:** Trung bình · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-receive-candy/) · [Lời giải 4 ngôn ngữ](../../medium/4130-time-needed-to-receive-candy/) · **[▶ Xem hoạt hình](../../medium/4130-time-needed-to-receive-candy/animation.html)**
 
 ### Bài toán hỏi gì
 

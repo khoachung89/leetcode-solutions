@@ -1,6 +1,6 @@
 # 2468. Split Message Based on Limit
 
-**Difficulty:** Hard · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/split-message-based-on-limit/)
+**Difficulty:** Hard · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/split-message-based-on-limit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

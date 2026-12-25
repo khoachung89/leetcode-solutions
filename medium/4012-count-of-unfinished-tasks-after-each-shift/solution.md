@@ -1,6 +1,6 @@
 # 4012. Count of Unfinished Tasks After Each Shift
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-of-unfinished-tasks-after-each-shift/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-of-unfinished-tasks-after-each-shift/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

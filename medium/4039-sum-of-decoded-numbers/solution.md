@@ -1,6 +1,6 @@
 # 4039. Sum of Decoded Numbers
 
-**Difficulty:** Medium · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-decoded-numbers/)
+**Difficulty:** Medium · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-decoded-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each number hides a base `x` and exponent `y`: its last digit says how many leading digits of the rest form `x`, the remaining digits form `y`. Sum all `x^y` modulo `10^9 + 7`.

@@ -33,23 +33,23 @@ flowchart TD
 |---:|---|---|---|
 | 1 | [Two Sum](#p0001) · [▶ Hoạt hình](../../easy/0001-two-sum/animation.html) | Dễ | One pass with a hash map from value to index |
 | 12 | [Integer to Roman](#p0012) | Trung bình | Greedy over a value table that includes the subtractive pairs |
-| 13 | [Roman to Integer](#p0013) | Dễ | Add each symbol, subtract it when a larger symbol follows |
-| 14 | [Longest Common Prefix](#p0014) | Dễ | Vertical scan, column by column against the first word |
-| 36 | [Valid Sudoku](#p0036) | Trung bình | One pass with seen-sets (bitmasks) per row, column and box |
+| 13 | [Roman to Integer](#p0013) · [▶ Hoạt hình](../../easy/0013-roman-to-integer/animation.html) | Dễ | Add each symbol, subtract it when a larger symbol follows |
+| 14 | [Longest Common Prefix](#p0014) · [▶ Hoạt hình](../../easy/0014-longest-common-prefix/animation.html) | Dễ | Vertical scan, column by column against the first word |
+| 36 | [Valid Sudoku](#p0036) · [▶ Hoạt hình](../../medium/0036-valid-sudoku/animation.html) | Trung bình | One pass with seen-sets (bitmasks) per row, column and box |
 | 41 | [First Missing Positive](#p0041) · [▶ Hoạt hình](../../hard/0041-first-missing-positive/animation.html) | Khó | In-place cyclic placement: value v goes to index v - 1 |
 | 49 | [Group Anagrams](#p0049) | Trung bình | Hash map keyed by each word's sorted letters |
-| 66 | [Plus One](#p0066) | Dễ | Carry from the last digit; all nines grow by one digit |
+| 66 | [Plus One](#p0066) · [▶ Hoạt hình](../../easy/0066-plus-one/animation.html) | Dễ | Carry from the last digit; all nines grow by one digit |
 | 73 | [Set Matrix Zeroes](#p0073) | Trung bình | First row and column as zero markers (O(1) extra space) |
 | 128 | [Longest Consecutive Sequence](#p0128) | Trung bình | Hash set, counting runs only from their smallest value |
 | 169 | [Majority Element](#p0169) · [▶ Hoạt hình](../../easy/0169-majority-element/animation.html) | Dễ | Boyer-Moore majority vote |
 | 187 | [Repeated DNA Sequences](#p0187) | Trung bình | Sliding window with a 2-bit rolling encoding and hash sets |
-| 205 | [Isomorphic Strings](#p0205) | Dễ | Two hash maps checking the character mapping in both directions |
-| 217 | [Contains Duplicate](#p0217) | Dễ | Hash set of values seen so far |
-| 219 | [Contains Duplicate II](#p0219) | Dễ | Hash map of each value's latest index |
-| 228 | [Summary Ranges](#p0228) | Dễ | Linear scan grouping runs of consecutive values |
+| 205 | [Isomorphic Strings](#p0205) · [▶ Hoạt hình](../../easy/0205-isomorphic-strings/animation.html) | Dễ | Two hash maps checking the character mapping in both directions |
+| 217 | [Contains Duplicate](#p0217) · [▶ Hoạt hình](../../easy/0217-contains-duplicate/animation.html) | Dễ | Hash set of values seen so far |
+| 219 | [Contains Duplicate II](#p0219) · [▶ Hoạt hình](../../easy/0219-contains-duplicate-ii/animation.html) | Dễ | Hash map of each value's latest index |
+| 228 | [Summary Ranges](#p0228) · [▶ Hoạt hình](../../easy/0228-summary-ranges/animation.html) | Dễ | Linear scan grouping runs of consecutive values |
 | 229 | [Majority Element II](#p0229) | Trung bình | Boyer-Moore voting with two candidates, then a verification pass |
 | 238 | [Product of Array Except Self](#p0238) | Trung bình | Prefix and suffix products in two passes, no division |
-| 242 | [Valid Anagram](#p0242) | Dễ | Letter count array: add for one string, subtract for the other |
+| 242 | [Valid Anagram](#p0242) · [▶ Hoạt hình](../../easy/0242-valid-anagram/animation.html) | Dễ | Letter count array: add for one string, subtract for the other |
 | 268 | [Missing Number](#p0268) | Dễ | XOR of indices and values |
 | 274 | [H-Index](#p0274) | Trung bình | Counting sort with counts capped at n |
 | 290 | [Word Pattern](#p0290) | Dễ | Two hash maps enforcing a one-to-one mapping |
@@ -230,7 +230,7 @@ flowchart TD
 | 2284 | [Sender With Largest Word Count](#p2284) | Trung bình | Hash map of word totals with a tie-break by name |
 | 2287 | [Rearrange Characters to Make Target String](#p2287) | Dễ | Letter counts, minimum ratio over needed letters |
 | 2295 | [Replace Elements in an Array](#p2295) | Trung bình | Hash map from value to index, updated per operation |
-| 2306 | [Naming a Company](#p2306) | Khó | Group suffixes by first letter and count pairs of letter groups |
+| 2306 | [Naming a Company](#p2306) · [▶ Hoạt hình](../../hard/2306-naming-a-company/animation.html) | Khó | Group suffixes by first letter and count pairs of letter groups |
 | 2341 | [Maximum Number of Pairs in Array](#p2341) | Dễ | Count occurrences, pairs = sum of count / 2 |
 | 2342 | [Max Sum of a Pair With Equal Sum of Digits](#p2342) | Trung bình | Hash map from digit sum to the largest value seen |
 | 2347 | [Best Poker Hand](#p2347) | Dễ | Check suits, then the highest rank count |
@@ -246,7 +246,7 @@ flowchart TD
 | 2451 | [Odd String Difference](#p2451) | Dễ | Difference arrays as hash keys, find the unique one |
 | 2453 | [Destroy Sequential Targets](#p2453) | Trung bình | Count values by remainder modulo space |
 | 2475 | [Number of Unequal Triplets in Array](#p2475) | Dễ | Count values, then before x group x after for each group |
-| 2488 | [Count Subarrays With Median K](#p2488) | Khó | Balance counting around k's position |
+| 2488 | [Count Subarrays With Median K](#p2488) · [▶ Hoạt hình](../../hard/2488-count-subarrays-with-median-k/animation.html) | Khó | Balance counting around k's position |
 | 2501 | [Longest Square Streak in an Array](#p2501) | Trung bình | Hash set: follow the chain x, x^2, x^4, ... |
 | 2506 | [Count Pairs Of Similar Strings](#p2506) | Dễ | Bitmask of letters + counting equal masks |
 | 2512 | [Reward Top K Students](#p2512) | Trung bình | Hash map of word weights + sort by (score desc, id asc) |
@@ -470,38 +470,38 @@ flowchart TD
 | 3889 | [Mirror Frequency Distance](#p3889) | Trung bình | Frequency counting over mirror pairs |
 | 3890 | [Integers With Multiple Sum of Two Cubes](#p3890) | Trung bình | Enumerate cube pairs with a hash map |
 | 3895 | [Count Digit Appearances](#p3895) | Trung bình | Digit extraction |
-| 3909 | [Compare Sums of Bitonic Parts](#p3909) | Trung bình | Find the peak, then two sums |
+| 3909 | [Compare Sums of Bitonic Parts](#p3909) · [▶ Hoạt hình](../../medium/3909-compare-sums-of-bitonic-parts/animation.html) | Trung bình | Find the peak, then two sums |
 | 3912 | [Valid Elements in an Array](#p3912) | Dễ | Prefix and suffix maximum |
 | 3917 | [Count Indices With Opposite Parity](#p3917) | Dễ | Suffix parity counts |
-| 3923 | [Minimum Generations to Target Point](#p3923) | Trung bình | Generation-by-generation set expansion |
+| 3923 | [Minimum Generations to Target Point](#p3923) · [▶ Hoạt hình](../../medium/3923-minimum-generations-to-target-point/animation.html) | Trung bình | Generation-by-generation set expansion |
 | 3925 | [Concatenate Array With Reverse](#p3925) | Dễ | Array construction |
-| 3926 | [Count Valid Word Occurrences](#p3926) | Trung bình | Linear scan tokenizer with a hash map of word counts |
-| 3941 | [Password Strength](#p3941) | Trung bình | Set of distinct characters |
+| 3926 | [Count Valid Word Occurrences](#p3926) · [▶ Hoạt hình](../../medium/3926-count-valid-word-occurrences/animation.html) | Trung bình | Linear scan tokenizer with a hash map of word counts |
+| 3941 | [Password Strength](#p3941) · [▶ Hoạt hình](../../medium/3941-password-strength/animation.html) | Trung bình | Set of distinct characters |
 | 3945 | [Digit Frequency Score](#p3945) | Dễ | Digit sum |
-| 3960 | [Frequency Balance Subarray](#p3960) | Trung bình | Enumerate starts with frequency-of-frequency counts |
+| 3960 | [Frequency Balance Subarray](#p3960) · [▶ Hoạt hình](../../medium/3960-frequency-balance-subarray/animation.html) | Trung bình | Enumerate starts with frequency-of-frequency counts |
 | 3978 | [Unique Middle Element](#p3978) | Dễ | Count occurrences of the middle value |
-| 3979 | [Maximum Valid Pair Sum](#p3979) | Trung bình | Enumerate the right index with a lagged prefix maximum |
+| 3979 | [Maximum Valid Pair Sum](#p3979) · [▶ Hoạt hình](../../medium/3979-maximum-valid-pair-sum/animation.html) | Trung bình | Enumerate the right index with a lagged prefix maximum |
 | 3982 | [Sum of Integers with Maximum Digit Range](#p3982) | Dễ | Digit extraction with a running maximum and sum |
 | 3996 | [Even Number of Knight Moves](#p3996) | Dễ | Board colouring parity |
 | 4007 | [Widest Possible Fence](#p4007) · [▶ Hoạt hình](../../hard/4007-widest-possible-fence/animation.html) | Khó | Enumerate value pairs, group by target sum |
 | 4024 | [Nearest Available Drone](#p4024) | Dễ | Linear scan |
 | 4038 | [Count Integers Appearing in a Single Block](#p4038) | Dễ | First/last occurrence span versus count |
 | 4048 | [Count Values With Equally Spaced Occurrences I](#p4048) | Dễ | Group indices by value |
-| 4049 | [Count Values With Equally Spaced Occurrences II](#p4049) | Trung bình | Hash map of last index and gap |
-| 4062 | [Transform Array Using Pair Operations](#p4062) | Trung bình | Invariant: the total sum is preserved |
-| 4066 | [Maximum Equal Adjacent Pairs After at Most One Replacement](#p4066) | Trung bình | Count adjacent unordered value pairs |
+| 4049 | [Count Values With Equally Spaced Occurrences II](#p4049) · [▶ Hoạt hình](../../medium/4049-count-values-with-equally-spaced-occurrences-ii/animation.html) | Trung bình | Hash map of last index and gap |
+| 4062 | [Transform Array Using Pair Operations](#p4062) · [▶ Hoạt hình](../../medium/4062-transform-array-using-pair-operations/animation.html) | Trung bình | Invariant: the total sum is preserved |
+| 4066 | [Maximum Equal Adjacent Pairs After at Most One Replacement](#p4066) · [▶ Hoạt hình](../../medium/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement/animation.html) | Trung bình | Count adjacent unordered value pairs |
 | 4074 | [Maximum Product Pair With Target Sum](#p4074) | Dễ | Hash map of value to first index |
 | 4088 | [Difference Between Peaks and Valleys](#p4088) | Dễ | Single pass |
-| 4089 | [Count Subarrays With Loose Bounds](#p4089) | Trung bình | Count runs of in-range values |
-| 4090 | [Count Magical Substring Pairs I](#p4090) | Trung bình | Distinct-count buckets per split point |
+| 4089 | [Count Subarrays With Loose Bounds](#p4089) · [▶ Hoạt hình](../../medium/4089-count-subarrays-with-loose-bounds/animation.html) | Trung bình | Count runs of in-range values |
+| 4090 | [Count Magical Substring Pairs I](#p4090) · [▶ Hoạt hình](../../medium/4090-count-magical-substring-pairs-i/animation.html) | Trung bình | Distinct-count buckets per split point |
 | 4091 | [Count Magical Substring Pairs II](#p4091) · [▶ Hoạt hình](../../hard/4091-count-magical-substring-pairs-ii/animation.html) | Khó | Per-split distinct-count histograms from last/next occurrences |
-| 4094 | [Count Frequency Staircase Subarrays I](#p4094) | Trung bình | Enumerate starts, track how many values match their rank |
+| 4094 | [Count Frequency Staircase Subarrays I](#p4094) · [▶ Hoạt hình](../../medium/4094-count-frequency-staircase-subarrays-i/animation.html) | Trung bình | Enumerate starts, track how many values match their rank |
 | 4095 | [Count Frequency Staircase Subarrays II](#p4095) · [▶ Hoạt hình](../../hard/4095-count-frequency-staircase-subarrays-ii/animation.html) | Khó | Triangular lengths with occurrence-index windows |
-| 4107 | [Count Valid Suffix Sorts I](#p4107) | Trung bình | Common prefix plus sorted-suffix bound |
+| 4107 | [Count Valid Suffix Sorts I](#p4107) · [▶ Hoạt hình](../../medium/4107-count-valid-suffix-sorts-i/animation.html) | Trung bình | Common prefix plus sorted-suffix bound |
 | 4120 | [Count Dominant Elements](#p4120) | Dễ | Single pass, compare without division |
 | 4125 | [Find the Mirror Exception](#p4125) | Dễ | Hash set lookup of each reversed value |
-| 4140 | [Count Pairs With Equal Digit Sum and Index Gap](#p4140) | Trung bình | Sliding counter of digit sums |
-| 4145 | [Count Subarrays With Exactly Two Equal Endpoints](#p4145) | Trung bình | Count consecutive equal-value pairs |
+| 4140 | [Count Pairs With Equal Digit Sum and Index Gap](#p4140) · [▶ Hoạt hình](../../medium/4140-count-pairs-with-equal-digit-sum-and-index-gap/animation.html) | Trung bình | Sliding counter of digit sums |
+| 4145 | [Count Subarrays With Exactly Two Equal Endpoints](#p4145) · [▶ Hoạt hình](../../medium/4145-count-subarrays-with-exactly-two-equal-endpoints/animation.html) | Trung bình | Count consecutive equal-value pairs |
 | 4148 | [Total Character Score](#p4148) | Dễ | Count letters, cap by limit |
 
 ---
@@ -722,7 +722,7 @@ Lời giải trong repo gộp "lặp trong khi còn vừa" thành một phép `d
 
 ## <a id="p0013"></a>13. Roman to Integer
 
-**Độ khó:** Dễ · **Tag:** Hash Table, Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/roman-to-integer/) · [Lời giải 4 ngôn ngữ](../../easy/0013-roman-to-integer/)
+**Độ khó:** Dễ · **Tag:** Hash Table, Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/roman-to-integer/) · [Lời giải 4 ngôn ngữ](../../easy/0013-roman-to-integer/) · **[▶ Xem hoạt hình](../../easy/0013-roman-to-integer/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -824,7 +824,7 @@ Một cách nghĩ tương đương: duyệt **từ phải sang trái**, giữ gi
 
 ## <a id="p0014"></a>14. Longest Common Prefix
 
-**Độ khó:** Dễ · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/0014-longest-common-prefix/)
+**Độ khó:** Dễ · **Tag:** Array, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-common-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/0014-longest-common-prefix/) · **[▶ Xem hoạt hình](../../easy/0014-longest-common-prefix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -928,7 +928,7 @@ Nếu đi hết từ đầu tiên mà không gặp khác biệt, cả từ đầ
 
 ## <a id="p0036"></a>36. Valid Sudoku
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-sudoku/) · [Lời giải 4 ngôn ngữ](../../medium/0036-valid-sudoku/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-sudoku/) · [Lời giải 4 ngôn ngữ](../../medium/0036-valid-sudoku/) · **[▶ Xem hoạt hình](../../medium/0036-valid-sudoku/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1258,7 +1258,7 @@ Từ rỗng không cần xử lý riêng: mọi chuỗi rỗng có khóa `""` v�
 
 ## <a id="p0066"></a>66. Plus One
 
-**Độ khó:** Dễ · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/plus-one/) · [Lời giải 4 ngôn ngữ](../../easy/0066-plus-one/)
+**Độ khó:** Dễ · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/plus-one/) · [Lời giải 4 ngôn ngữ](../../easy/0066-plus-one/) · **[▶ Xem hoạt hình](../../easy/0066-plus-one/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1800,7 +1800,7 @@ Với chuỗi 13 chữ `A`, cửa sổ `"AAAAAAAAAA"` xuất hiện ở vị tr�
 
 ## <a id="p0205"></a>205. Isomorphic Strings
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/isomorphic-strings/) · [Lời giải 4 ngôn ngữ](../../easy/0205-isomorphic-strings/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/isomorphic-strings/) · [Lời giải 4 ngôn ngữ](../../easy/0205-isomorphic-strings/) · **[▶ Xem hoạt hình](../../easy/0205-isomorphic-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1911,7 +1911,7 @@ Nếu đi hết chuỗi mà không xung đột, trả về true.
 
 ## <a id="p0217"></a>217. Contains Duplicate
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate/) · [Lời giải 4 ngôn ngữ](../../easy/0217-contains-duplicate/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate/) · [Lời giải 4 ngôn ngữ](../../easy/0217-contains-duplicate/) · **[▶ Xem hoạt hình](../../easy/0217-contains-duplicate/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2016,7 +2016,7 @@ flowchart LR
 
 ## <a id="p0219"></a>219. Contains Duplicate II
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0219-contains-duplicate-ii/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/contains-duplicate-ii/) · [Lời giải 4 ngôn ngữ](../../easy/0219-contains-duplicate-ii/) · **[▶ Xem hoạt hình](../../easy/0219-contains-duplicate-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2120,7 +2120,7 @@ flowchart TD
 
 ## <a id="p0228"></a>228. Summary Ranges
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/summary-ranges/) · [Lời giải 4 ngôn ngữ](../../easy/0228-summary-ranges/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/summary-ranges/) · [Lời giải 4 ngôn ngữ](../../easy/0228-summary-ranges/) · **[▶ Xem hoạt hình](../../easy/0228-summary-ranges/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2453,7 +2453,7 @@ flowchart TD
 
 ## <a id="p0242"></a>242. Valid Anagram
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-anagram/) · [Lời giải 4 ngôn ngữ](../../easy/0242-valid-anagram/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-anagram/) · [Lời giải 4 ngôn ngữ](../../easy/0242-valid-anagram/) · **[▶ Xem hoạt hình](../../easy/0242-valid-anagram/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21365,7 +21365,7 @@ flowchart LR
 
 ## <a id="p2306"></a>2306. Naming a Company
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/naming-a-company/) · [Lời giải 4 ngôn ngữ](../../hard/2306-naming-a-company/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, String, Bit Manipulation, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/naming-a-company/) · [Lời giải 4 ngôn ngữ](../../hard/2306-naming-a-company/) · **[▶ Xem hoạt hình](../../hard/2306-naming-a-company/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23023,7 +23023,7 @@ flowchart TD
 
 ## <a id="p2488"></a>2488. Count Subarrays With Median K
 
-**Độ khó:** Khó · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-median-k/) · [Lời giải 4 ngôn ngữ](../../hard/2488-count-subarrays-with-median-k/)
+**Độ khó:** Khó · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-median-k/) · [Lời giải 4 ngôn ngữ](../../hard/2488-count-subarrays-with-median-k/) · **[▶ Xem hoạt hình](../../hard/2488-count-subarrays-with-median-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -45843,7 +45843,7 @@ flowchart TD
 
 ## <a id="p3909"></a>3909. Compare Sums of Bitonic Parts
 
-**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-sums-of-bitonic-parts/) · [Lời giải 4 ngôn ngữ](../../medium/3909-compare-sums-of-bitonic-parts/)
+**Độ khó:** Trung bình · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-sums-of-bitonic-parts/) · [Lời giải 4 ngôn ngữ](../../medium/3909-compare-sums-of-bitonic-parts/) · **[▶ Xem hoạt hình](../../medium/3909-compare-sums-of-bitonic-parts/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46133,7 +46133,7 @@ flowchart LR
 
 ## <a id="p3923"></a>3923. Minimum Generations to Target Point
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-generations-to-target-point/) · [Lời giải 4 ngôn ngữ](../../medium/3923-minimum-generations-to-target-point/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-generations-to-target-point/) · [Lời giải 4 ngôn ngữ](../../medium/3923-minimum-generations-to-target-point/) · **[▶ Xem hoạt hình](../../medium/3923-minimum-generations-to-target-point/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46323,7 +46323,7 @@ flowchart LR
 
 ## <a id="p3926"></a>3926. Count Valid Word Occurrences
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-word-occurrences/) · [Lời giải 4 ngôn ngữ](../../medium/3926-count-valid-word-occurrences/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-word-occurrences/) · [Lời giải 4 ngôn ngữ](../../medium/3926-count-valid-word-occurrences/) · **[▶ Xem hoạt hình](../../medium/3926-count-valid-word-occurrences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46436,7 +46436,7 @@ flowchart LR
 
 ## <a id="p3941"></a>3941. Password Strength
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/password-strength/) · [Lời giải 4 ngôn ngữ](../../medium/3941-password-strength/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/password-strength/) · [Lời giải 4 ngôn ngữ](../../medium/3941-password-strength/) · **[▶ Xem hoạt hình](../../medium/3941-password-strength/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46635,7 +46635,7 @@ flowchart TD
 
 ## <a id="p3960"></a>3960. Frequency Balance Subarray
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/frequency-balance-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/3960-frequency-balance-subarray/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/frequency-balance-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/3960-frequency-balance-subarray/) · **[▶ Xem hoạt hình](../../medium/3960-frequency-balance-subarray/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -46833,7 +46833,7 @@ flowchart LR
 
 ## <a id="p3979"></a>3979. Maximum Valid Pair Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-valid-pair-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3979-maximum-valid-pair-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-valid-pair-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3979-maximum-valid-pair-sum/) · **[▶ Xem hoạt hình](../../medium/3979-maximum-valid-pair-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -47524,7 +47524,7 @@ Mẹo nhỏ: ta không cần sắp xếp gì cả, vì chỉ số được thêm
 
 ## <a id="p4049"></a>4049. Count Values With Equally Spaced Occurrences II
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4049-count-values-with-equally-spaced-occurrences-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-ii/) · [Lời giải 4 ngôn ngữ](../../medium/4049-count-values-with-equally-spaced-occurrences-ii/) · **[▶ Xem hoạt hình](../../medium/4049-count-values-with-equally-spaced-occurrences-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -47627,7 +47627,7 @@ Cuối cùng, giá trị được đếm khi `cnt ≥ 3` và chưa hỏng. Lưu 
 
 ## <a id="p4062"></a>4062. Transform Array Using Pair Operations
 
-**Độ khó:** Trung bình · **Tag:** Array, Brainteaser · [Đề bài trên LeetCode](https://leetcode.com/problems/transform-array-using-pair-operations/) · [Lời giải 4 ngôn ngữ](../../medium/4062-transform-array-using-pair-operations/)
+**Độ khó:** Trung bình · **Tag:** Array, Brainteaser · [Đề bài trên LeetCode](https://leetcode.com/problems/transform-array-using-pair-operations/) · [Lời giải 4 ngôn ngữ](../../medium/4062-transform-array-using-pair-operations/) · **[▶ Xem hoạt hình](../../medium/4062-transform-array-using-pair-operations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -47726,7 +47726,7 @@ flowchart TD
 
 ## <a id="p4066"></a>4066. Maximum Equal Adjacent Pairs After at Most One Replacement
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-equal-adjacent-pairs-after-at-most-one-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-equal-adjacent-pairs-after-at-most-one-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement/) · **[▶ Xem hoạt hình](../../medium/4066-maximum-equal-adjacent-pairs-after-at-most-one-replacement/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -48021,7 +48021,7 @@ flowchart TD
 
 ## <a id="p4089"></a>4089. Count Subarrays With Loose Bounds
 
-**Độ khó:** Trung bình · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-loose-bounds/) · [Lời giải 4 ngôn ngữ](../../medium/4089-count-subarrays-with-loose-bounds/)
+**Độ khó:** Trung bình · **Tag:** Array, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-loose-bounds/) · [Lời giải 4 ngôn ngữ](../../medium/4089-count-subarrays-with-loose-bounds/) · **[▶ Xem hoạt hình](../../medium/4089-count-subarrays-with-loose-bounds/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -48121,7 +48121,7 @@ flowchart TD
 
 ## <a id="p4090"></a>4090. Count Magical Substring Pairs I
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-magical-substring-pairs-i/) · [Lời giải 4 ngôn ngữ](../../medium/4090-count-magical-substring-pairs-i/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-magical-substring-pairs-i/) · [Lời giải 4 ngôn ngữ](../../medium/4090-count-magical-substring-pairs-i/) · **[▶ Xem hoạt hình](../../medium/4090-count-magical-substring-pairs-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -48329,7 +48329,7 @@ flowchart TD
 
 ## <a id="p4094"></a>4094. Count Frequency Staircase Subarrays I
 
-**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/count-frequency-staircase-subarrays-i/) · [Lời giải 4 ngôn ngữ](../../medium/4094-count-frequency-staircase-subarrays-i/)
+**Độ khó:** Trung bình · **Tag:**  · [Đề bài trên LeetCode](https://leetcode.com/problems/count-frequency-staircase-subarrays-i/) · [Lời giải 4 ngôn ngữ](../../medium/4094-count-frequency-staircase-subarrays-i/) · **[▶ Xem hoạt hình](../../medium/4094-count-frequency-staircase-subarrays-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -48531,7 +48531,7 @@ flowchart TD
 
 ## <a id="p4107"></a>4107. Count Valid Suffix Sorts I
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-i/) · [Lời giải 4 ngôn ngữ](../../medium/4107-count-valid-suffix-sorts-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-valid-suffix-sorts-i/) · [Lời giải 4 ngôn ngữ](../../medium/4107-count-valid-suffix-sorts-i/) · **[▶ Xem hoạt hình](../../medium/4107-count-valid-suffix-sorts-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -48820,7 +48820,7 @@ flowchart TD
 
 ## <a id="p4140"></a>4140. Count Pairs With Equal Digit Sum and Index Gap
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/) · [Lời giải 4 ngôn ngữ](../../medium/4140-count-pairs-with-equal-digit-sum-and-index-gap/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-with-equal-digit-sum-and-index-gap/) · [Lời giải 4 ngôn ngữ](../../medium/4140-count-pairs-with-equal-digit-sum-and-index-gap/) · **[▶ Xem hoạt hình](../../medium/4140-count-pairs-with-equal-digit-sum-and-index-gap/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -48924,7 +48924,7 @@ flowchart TD
 
 ## <a id="p4145"></a>4145. Count Subarrays With Exactly Two Equal Endpoints
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-exactly-two-equal-endpoints/) · [Lời giải 4 ngôn ngữ](../../medium/4145-count-subarrays-with-exactly-two-equal-endpoints/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-subarrays-with-exactly-two-equal-endpoints/) · [Lời giải 4 ngôn ngữ](../../medium/4145-count-subarrays-with-exactly-two-equal-endpoints/) · **[▶ Xem hoạt hình](../../medium/4145-count-subarrays-with-exactly-two-equal-endpoints/animation.html)**
 
 ### Bài toán hỏi gì
 

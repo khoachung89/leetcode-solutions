@@ -1,6 +1,6 @@
 # 3941. Password Strength
 
-**Difficulty:** Medium · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/password-strength/)
+**Difficulty:** Medium · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/password-strength/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Score a password by its distinct characters: each distinct lowercase letter is worth 1, uppercase 2, digit 3 and each of the special characters `!@#$` 5. Repeats add nothing.

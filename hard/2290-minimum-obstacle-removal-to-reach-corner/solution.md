@@ -1,6 +1,6 @@
 # 2290. Minimum Obstacle Removal to Reach Corner
 
-**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/)
+**Difficulty:** Hard · **Tags:** Array, Breadth-First Search, Graph Theory, Heap (Priority Queue), Matrix, Shortest Path, 0-1 BFS, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

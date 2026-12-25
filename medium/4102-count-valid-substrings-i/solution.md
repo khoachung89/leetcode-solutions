@@ -1,6 +1,6 @@
 # 4102. Count Valid Substrings I
 
-**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-valid-substrings-i/)
+**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-valid-substrings-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the substrings of a string over `a`, `b`, `c` that do not contain the block `"abc"`.

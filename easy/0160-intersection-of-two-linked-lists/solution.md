@@ -1,6 +1,6 @@
 # 160. Intersection of Two Linked Lists
 
-**Difficulty:** Easy · **Tags:** Hash Table, Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/intersection-of-two-linked-lists/)
+**Difficulty:** Easy · **Tags:** Hash Table, Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/intersection-of-two-linked-lists/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

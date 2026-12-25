@@ -1,6 +1,6 @@
 # 2426. Number of Pairs Satisfying Inequality
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/number-of-pairs-satisfying-inequality/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Divide and Conquer, Binary Indexed Tree, Segment Tree, Merge Sort, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/number-of-pairs-satisfying-inequality/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

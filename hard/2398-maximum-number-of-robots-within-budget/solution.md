@@ -1,6 +1,6 @@
 # 2398. Maximum Number of Robots Within Budget
 
-**Difficulty:** Hard · **Tags:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-robots-within-budget/)
+**Difficulty:** Hard · **Tags:** Array, Binary Search, Queue, Sliding Window, Heap (Priority Queue), Prefix Sum, Monotonic Queue · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-robots-within-budget/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

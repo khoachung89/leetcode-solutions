@@ -1,6 +1,6 @@
 # 4067. Longest Subarray With Restricted Pair Sums
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-with-restricted-pair-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A subarray is good when no element in it equals the sum of two other elements at different positions of the same subarray. Return the length of the longest good subarray.

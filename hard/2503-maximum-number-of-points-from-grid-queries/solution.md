@@ -1,6 +1,6 @@
 # 2503. Maximum Number of Points From Grid Queries
 
-**Difficulty:** Hard · **Tags:** Array, Two Pointers, Breadth-First Search, Union-Find, Sorting, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/)
+**Difficulty:** Hard · **Tags:** Array, Two Pointers, Breadth-First Search, Union-Find, Sorting, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-points-from-grid-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

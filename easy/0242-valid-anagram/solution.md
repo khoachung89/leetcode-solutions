@@ -1,6 +1,6 @@
 # 242. Valid Anagram
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/valid-anagram/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/valid-anagram/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4022. K-th Digit in Infinite String
 
-**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/k-th-digit-in-infinite-string/)
+**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/k-th-digit-in-infinite-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The positive integers are written one after another, but every odd block of ten (`10b..10b+9` with `b` odd) is written in decreasing order; return the `k`-th digit (1-indexed).

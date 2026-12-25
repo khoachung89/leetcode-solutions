@@ -1,6 +1,6 @@
 # 3938. Maximum Path Intersection Sum in a Grid
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-path-intersection-sum-in-a-grid/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-path-intersection-sum-in-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 One walker goes from the top-left to the bottom-right corner moving only right or down; another goes from the bottom-left to the top-right corner moving only right or up. Choose both routes so that the cells they have in common have the largest possible total value, and return that total.

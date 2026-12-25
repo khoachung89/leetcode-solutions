@@ -39,8 +39,8 @@ flowchart TD
 | 146 | [LRU Cache](#p0146) | Trung bình | Hash map plus doubly linked list ordered by recency |
 | 155 | [Min Stack](#p0155) | Trung bình | Stack of (value, running minimum) pairs |
 | 173 | [Binary Search Tree Iterator](#p0173) | Trung bình | Controlled in-order traversal with an explicit stack |
-| 225 | [Implement Stack using Queues](#p0225) | Dễ | Single queue rotated after each push |
-| 232 | [Implement Queue using Stacks](#p0232) | Dễ | Inbox and outbox stacks, refill outbox only when empty |
+| 225 | [Implement Stack using Queues](#p0225) · [▶ Hoạt hình](../../easy/0225-implement-stack-using-queues/animation.html) | Dễ | Single queue rotated after each push |
+| 232 | [Implement Queue using Stacks](#p0232) · [▶ Hoạt hình](../../easy/0232-implement-queue-using-stacks/animation.html) | Dễ | Inbox and outbox stacks, refill outbox only when empty |
 | 284 | [Peeking Iterator](#p0284) | Trung bình | Read one item ahead into a buffer |
 | 295 | [Find Median from Data Stream](#p0295) · [▶ Hoạt hình](../../hard/0295-find-median-from-data-stream/animation.html) | Khó | Two heaps: max-heap for the lower half, min-heap for the upper half |
 | 297 | [Serialize and Deserialize Binary Tree](#p0297) · [▶ Hoạt hình](../../hard/0297-serialize-and-deserialize-binary-tree/animation.html) | Khó | Level-order encoding with a null marker, rebuilt with a queue |
@@ -88,7 +88,7 @@ flowchart TD
 | 2069 | [Walking Robot Simulation II](#p2069) | Trung bình | Track the position as an offset along the perimeter, modulo its length |
 | 2080 | [Range Frequency Queries](#p2080) | Trung bình | Index lists per value plus binary search |
 | 2241 | [Design an ATM Machine](#p2241) | Trung bình | Greedy from the largest note, commit only on success |
-| 2296 | [Design a Text Editor](#p2296) | Khó | Two stacks split at the cursor |
+| 2296 | [Design a Text Editor](#p2296) · [▶ Hoạt hình](../../hard/2296-design-a-text-editor/animation.html) | Khó | Two stacks split at the cursor |
 | 2336 | [Smallest Number in Infinite Set](#p2336) | Trung bình | Counter for the untouched tail plus a min-heap of added-back numbers |
 | 2349 | [Design a Number Container System](#p2349) | Trung bình | Per-number min-heaps of indexes with lazy deletion |
 | 2353 | [Design a Food Rating System](#p2353) | Trung bình | Per-cuisine max-heaps with lazy deletion |
@@ -106,7 +106,7 @@ flowchart TD
 | 3815 | [Design Auction System](#p3815) | Trung bình | Per-item max-heap with lazy deletion, checked against a bid map |
 | 3829 | [Design Ride Sharing System](#p3829) | Trung bình | Two FIFO queues with lazy deletion of cancelled riders |
 | 3885 | [Design Event Manager](#p3885) | Trung bình | Max-heap with lazy deletion |
-| 4080 | [Design Bus Seat Booking System](#p4080) | Trung bình | Per-seat cost bookkeeping |
+| 4080 | [Design Bus Seat Booking System](#p4080) · [▶ Hoạt hình](../../medium/4080-design-bus-seat-booking-system/animation.html) | Trung bình | Per-seat cost bookkeeping |
 
 ---
 
@@ -479,7 +479,7 @@ Quan sát: mỗi nút được đẩy vào đúng một lần và lấy ra đún
 
 ## <a id="p0225"></a>225. Implement Stack using Queues
 
-**Độ khó:** Dễ · **Tag:** Stack, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-stack-using-queues/) · [Lời giải 4 ngôn ngữ](../../easy/0225-implement-stack-using-queues/)
+**Độ khó:** Dễ · **Tag:** Stack, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-stack-using-queues/) · [Lời giải 4 ngôn ngữ](../../easy/0225-implement-stack-using-queues/) · **[▶ Xem hoạt hình](../../easy/0225-implement-stack-using-queues/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -594,7 +594,7 @@ flowchart LR
 
 ## <a id="p0232"></a>232. Implement Queue using Stacks
 
-**Độ khó:** Dễ · **Tag:** Stack, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-queue-using-stacks/) · [Lời giải 4 ngôn ngữ](../../easy/0232-implement-queue-using-stacks/)
+**Độ khó:** Dễ · **Tag:** Stack, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-queue-using-stacks/) · [Lời giải 4 ngôn ngữ](../../easy/0232-implement-queue-using-stacks/) · **[▶ Xem hoạt hình](../../easy/0232-implement-queue-using-stacks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6432,7 +6432,7 @@ flowchart LR
 
 ## <a id="p2296"></a>2296. Design a Text Editor
 
-**Độ khó:** Khó · **Tag:** Linked List, String, Stack, Design, Simulation, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-text-editor/) · [Lời giải 4 ngôn ngữ](../../hard/2296-design-a-text-editor/)
+**Độ khó:** Khó · **Tag:** Linked List, String, Stack, Design, Simulation, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-text-editor/) · [Lời giải 4 ngôn ngữ](../../hard/2296-design-a-text-editor/) · **[▶ Xem hoạt hình](../../hard/2296-design-a-text-editor/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8559,7 +8559,7 @@ Chú ý trường hợp đổi ưu tiên A → B → A: trong heap có hai bản
 
 ## <a id="p4080"></a>4080. Design Bus Seat Booking System
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-bus-seat-booking-system/) · [Lời giải 4 ngôn ngữ](../../medium/4080-design-bus-seat-booking-system/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-bus-seat-booking-system/) · [Lời giải 4 ngôn ngữ](../../medium/4080-design-bus-seat-booking-system/) · **[▶ Xem hoạt hình](../../medium/4080-design-bus-seat-booking-system/animation.html)**
 
 ### Bài toán hỏi gì
 

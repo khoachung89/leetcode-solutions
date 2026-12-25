@@ -1,6 +1,6 @@
 # 225. Implement Stack using Queues
 
-**Difficulty:** Easy · **Tags:** Stack, Design, Queue · [Problem on LeetCode](https://leetcode.com/problems/implement-stack-using-queues/)
+**Difficulty:** Easy · **Tags:** Stack, Design, Queue · [Problem on LeetCode](https://leetcode.com/problems/implement-stack-using-queues/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

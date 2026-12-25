@@ -1,6 +1,6 @@
 # 2493. Divide Nodes Into the Maximum Number of Groups
 
-**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/)
+**Difficulty:** Hard · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/divide-nodes-into-the-maximum-number-of-groups/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

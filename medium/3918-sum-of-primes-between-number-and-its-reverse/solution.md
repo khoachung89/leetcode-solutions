@@ -1,6 +1,6 @@
 # 3918. Sum of Primes Between Number and Its Reverse
 
-**Difficulty:** Medium · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-primes-between-number-and-its-reverse/)
+**Difficulty:** Medium · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-of-primes-between-number-and-its-reverse/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Reverse the decimal digits of `n` (trailing zeros of `n` disappear, so `10` becomes `1`), then add up every prime between `n` and its reverse, both ends included.

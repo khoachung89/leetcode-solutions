@@ -1,6 +1,6 @@
 # 3960. Frequency Balance Subarray
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/frequency-balance-subarray/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/frequency-balance-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the longest subarray that either holds a single distinct value, or in which every value occurs either `f` or `2f` times for some `f`, with both counts actually present.

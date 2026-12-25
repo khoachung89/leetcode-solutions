@@ -1,6 +1,6 @@
 # 2306. Naming a Company
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/naming-a-company/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, String, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/naming-a-company/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

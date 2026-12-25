@@ -1,6 +1,6 @@
 # 3913. Sort Vowels by Frequency
 
-**Difficulty:** Medium · **Tags:** String, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/sort-vowels-by-frequency/)
+**Difficulty:** Medium · **Tags:** String, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/sort-vowels-by-frequency/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Leave consonants where they are and rewrite only the vowel positions, so that reading the vowels left to right gives the most frequent vowel first (all its copies), then the next, and so on; equal frequencies keep the order in which the vowels first appear in the string.

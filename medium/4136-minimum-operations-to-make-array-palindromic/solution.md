@@ -1,6 +1,6 @@
 # 4136. Minimum Operations to Make Array Palindromic
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Union Find · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Union Find · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-palindromic/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

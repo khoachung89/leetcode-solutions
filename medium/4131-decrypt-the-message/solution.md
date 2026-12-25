@@ -1,6 +1,6 @@
 # 4131. Decrypt the Message
 
-**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/decrypt-the-message/)
+**Difficulty:** Medium · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/decrypt-the-message/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The input is a space-separated list of tokens of the form `letters#key`. Undo a Caesar shift on each token: move every letter `key` places back in the alphabet (wrapping from `a` to `z`), drop the `#key` part, and join the words with single spaces.

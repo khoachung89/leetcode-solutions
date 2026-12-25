@@ -1,6 +1,6 @@
 # 3905. Multi Source Flood Fill
 
-**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/multi-source-flood-fill/)
+**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/multi-source-flood-fill/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Some cells of an `n x m` grid start with a colour. Every step, each coloured cell paints its uncoloured side neighbours, all at once; a cell reached by several colours in the same step keeps the largest one. Return the grid once nothing changes.

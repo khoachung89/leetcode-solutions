@@ -1,6 +1,6 @@
 # 3952. Maximum Total Value of Covered Indices
 
-**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-value-of-covered-indices/)
+**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-value-of-covered-indices/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Some positions of an array hold a token. Every token may be shifted one step to the left at most once (never past index 0). Afterwards, add up the array values at the positions that hold at least one token, and make that total as large as possible.

@@ -1,6 +1,6 @@
 # 3914. Minimum Operations to Make Array Non Decreasing
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-non-decreasing/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-non-decreasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 An operation adds the same positive amount `x` to every element of one contiguous block. Make the array non-decreasing while keeping the sum of all the `x` values used as small as possible.

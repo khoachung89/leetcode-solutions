@@ -1,6 +1,6 @@
 # 4127. Maximum Billboard Revenue
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-billboard-revenue/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-billboard-revenue/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Cities sit at increasing positions on a line, each with a revenue. Choose cities for billboards so that any two chosen cities are at least `gap` apart. Optionally one chosen billboard can be digital: it earns `boost` times its revenue but needs every other billboard at least `2 * gap` away. Maximise the total revenue.

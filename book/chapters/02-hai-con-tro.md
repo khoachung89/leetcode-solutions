@@ -41,16 +41,16 @@ flowchart TD
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
 | 11 | [Container With Most Water](#p0011) | Trung bình | Two pointers from both ends, always moving the shorter wall |
-| 15 | [3Sum](#p0015) | Trung bình | Sort, then two pointers around each anchor, skipping duplicates |
-| 16 | [3Sum Closest](#p0016) | Trung bình | Sort, then two pointers per anchor while tracking the nearest sum |
-| 18 | [4Sum](#p0018) | Trung bình | Sort, fix two values, two pointers for the rest, skipping duplicates |
+| 15 | [3Sum](#p0015) · [▶ Hoạt hình](../../medium/0015-3sum/animation.html) | Trung bình | Sort, then two pointers around each anchor, skipping duplicates |
+| 16 | [3Sum Closest](#p0016) · [▶ Hoạt hình](../../medium/0016-3sum-closest/animation.html) | Trung bình | Sort, then two pointers per anchor while tracking the nearest sum |
+| 18 | [4Sum](#p0018) · [▶ Hoạt hình](../../medium/0018-4sum/animation.html) | Trung bình | Sort, fix two values, two pointers for the rest, skipping duplicates |
 | 26 | [Remove Duplicates from Sorted Array](#p0026) · [▶ Hoạt hình](../../easy/0026-remove-duplicates-from-sorted-array/animation.html) | Dễ | Read/write pointers: copy each new value to the write position |
-| 27 | [Remove Element](#p0027) | Dễ | Read/write two pointers, compacting kept values to the front |
-| 31 | [Next Permutation](#p0031) | Trung bình | Find the rightmost ascent, swap with its successor, reverse the suffix |
+| 27 | [Remove Element](#p0027) · [▶ Hoạt hình](../../easy/0027-remove-element/animation.html) | Dễ | Read/write two pointers, compacting kept values to the front |
+| 31 | [Next Permutation](#p0031) · [▶ Hoạt hình](../../medium/0031-next-permutation/animation.html) | Trung bình | Find the rightmost ascent, swap with its successor, reverse the suffix |
 | 42 | [Trapping Rain Water](#p0042) · [▶ Hoạt hình](../../hard/0042-trapping-rain-water/animation.html) | Khó | Two pointers moving in from the lower wall, tracking running maxima |
 | 75 | [Sort Colors](#p0075) | Trung bình | Dutch national flag: three-way partition in one pass |
 | 80 | [Remove Duplicates from Sorted Array II](#p0080) | Trung bình | Read/write pointers: keep a value unless it equals the one two slots back |
-| 88 | [Merge Sorted Array](#p0088) | Dễ | Three pointers filling nums1 from the back |
+| 88 | [Merge Sorted Array](#p0088) · [▶ Hoạt hình](../../easy/0088-merge-sorted-array/animation.html) | Dễ | Three pointers filling nums1 from the back |
 | 125 | [Valid Palindrome](#p0125) · [▶ Hoạt hình](../../easy/0125-valid-palindrome/animation.html) | Dễ | Two pointers skipping non-alphanumeric characters |
 | 151 | [Reverse Words in a String](#p0151) | Trung bình | Scan from the right, cutting out each word with two pointers |
 | 165 | [Compare Version Numbers](#p0165) | Trung bình | Two pointers parsing one revision at a time |
@@ -161,13 +161,13 @@ flowchart TD
 | 3896 | [Minimum Operations to Transform Array into Alternating Prime](#p3896) | Trung bình | Sieve with next-prime table |
 | 3936 | [Minimum Swaps to Move Zeros to End](#p3936) | Dễ | Count zeros in the target prefix |
 | 3940 | [Limit Occurrences in Sorted Array](#p3940) | Dễ | Read/write pointers, compare with k-th kept item |
-| 3983 | [Subsequence After One Replacement](#p3983) | Trung bình | Greedy prefix and suffix matching, then try each replaced position |
+| 3983 | [Subsequence After One Replacement](#p3983) · [▶ Hoạt hình](../../medium/3983-subsequence-after-one-replacement/animation.html) | Trung bình | Greedy prefix and suffix matching, then try each replaced position |
 | 3992 | [Rearrange String to Avoid Character Pair](#p3992) | Dễ | Counting: y block, others, x block |
-| 3998 | [Transform Binary String Using Subsequence Sort](#p3998) | Trung bình | Prefix-count dominance with late wildcards |
+| 3998 | [Transform Binary String Using Subsequence Sort](#p3998) · [▶ Hoạt hình](../../medium/3998-transform-binary-string-using-subsequence-sort/animation.html) | Trung bình | Prefix-count dominance with late wildcards |
 | 3999 | [Minimum Number of String Groups Through Transformations](#p3999) · [▶ Hoạt hình](../../hard/3999-minimum-number-of-string-groups-through-transformations/animation.html) | Khó | Canonical least rotation of even and odd parts |
-| 4001 | [Aggregate Two Time Series](#p4001) | Trung bình | Two-pointer merge of sorted series |
-| 4014 | [Minimum Total Price After Applying Discounts](#p4014) | Trung bình | Sort both, pair largest with largest |
-| 4026 | [Maximum Gap Between Stations](#p4026) | Trung bình | Greedy leftmost / rightmost matching |
+| 4001 | [Aggregate Two Time Series](#p4001) · [▶ Hoạt hình](../../medium/4001-aggregate-two-time-series/animation.html) | Trung bình | Two-pointer merge of sorted series |
+| 4014 | [Minimum Total Price After Applying Discounts](#p4014) · [▶ Hoạt hình](../../medium/4014-minimum-total-price-after-applying-discounts/animation.html) | Trung bình | Sort both, pair largest with largest |
+| 4026 | [Maximum Gap Between Stations](#p4026) · [▶ Hoạt hình](../../medium/4026-maximum-gap-between-stations/animation.html) | Trung bình | Greedy leftmost / rightmost matching |
 | 4030 | [Check ASCII Palindromic](#p4030) | Dễ | Two pointers + bit reversal |
 
 ---
@@ -287,7 +287,7 @@ Khi hai thành cao bằng nhau, dời bên nào cũng an toàn: mọi bể còn 
 
 ## <a id="p0015"></a>15. 3Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum/) · [Lời giải 4 ngôn ngữ](../../medium/0015-3sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum/) · [Lời giải 4 ngôn ngữ](../../medium/0015-3sum/) · **[▶ Xem hoạt hình](../../medium/0015-3sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -400,7 +400,7 @@ Chống trùng diễn ra ở hai tầng: **neo** (bỏ neo bằng neo trước) 
 
 ## <a id="p0016"></a>16. 3Sum Closest
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum-closest/) · [Lời giải 4 ngôn ngữ](../../medium/0016-3sum-closest/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum-closest/) · [Lời giải 4 ngôn ngữ](../../medium/0016-3sum-closest/) · **[▶ Xem hoạt hình](../../medium/0016-3sum-closest/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -504,7 +504,7 @@ flowchart LR
 
 ## <a id="p0018"></a>18. 4Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/4sum/) · [Lời giải 4 ngôn ngữ](../../medium/0018-4sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/4sum/) · [Lời giải 4 ngôn ngữ](../../medium/0018-4sum/) · **[▶ Xem hoạt hình](../../medium/0018-4sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -724,7 +724,7 @@ flowchart LR
 
 ## <a id="p0027"></a>27. Remove Element
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-element/) · [Lời giải 4 ngôn ngữ](../../easy/0027-remove-element/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-element/) · [Lời giải 4 ngôn ngữ](../../easy/0027-remove-element/) · **[▶ Xem hoạt hình](../../easy/0027-remove-element/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -828,7 +828,7 @@ flowchart LR
 
 ## <a id="p0031"></a>31. Next Permutation
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/next-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/0031-next-permutation/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/next-permutation/) · [Lời giải 4 ngôn ngữ](../../medium/0031-next-permutation/) · **[▶ Xem hoạt hình](../../medium/0031-next-permutation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1279,7 +1279,7 @@ Lưu ý: ta so với `nums[k - 2]` (đoạn đã giữ), **không** so với `nu
 
 ## <a id="p0088"></a>88. Merge Sorted Array
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/0088-merge-sorted-array/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/0088-merge-sorted-array/) · **[▶ Xem hoạt hình](../../easy/0088-merge-sorted-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13064,7 +13064,7 @@ Lưu ý: việc ghi đè `nums[w]` không làm hỏng phép so sánh sau này, v
 
 ## <a id="p3983"></a>3983. Subsequence After One Replacement
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/subsequence-after-one-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/3983-subsequence-after-one-replacement/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/subsequence-after-one-replacement/) · [Lời giải 4 ngôn ngữ](../../medium/3983-subsequence-after-one-replacement/) · **[▶ Xem hoạt hình](../../medium/3983-subsequence-after-one-replacement/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13267,7 +13267,7 @@ flowchart LR
 
 ## <a id="p3998"></a>3998. Transform Binary String Using Subsequence Sort
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/transform-binary-string-using-subsequence-sort/) · [Lời giải 4 ngôn ngữ](../../medium/3998-transform-binary-string-using-subsequence-sort/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/transform-binary-string-using-subsequence-sort/) · [Lời giải 4 ngôn ngữ](../../medium/3998-transform-binary-string-using-subsequence-sort/) · **[▶ Xem hoạt hình](../../medium/3998-transform-binary-string-using-subsequence-sort/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13493,7 +13493,7 @@ Dừng khi `i`, `j` hoặc `k` chạm độ dài; điểm bắt đầu tốt nh�
 
 ## <a id="p4001"></a>4001. Aggregate Two Time Series
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/aggregate-two-time-series/) · [Lời giải 4 ngôn ngữ](../../medium/4001-aggregate-two-time-series/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/aggregate-two-time-series/) · [Lời giải 4 ngôn ngữ](../../medium/4001-aggregate-two-time-series/) · **[▶ Xem hoạt hình](../../medium/4001-aggregate-two-time-series/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13603,7 +13603,7 @@ flowchart TD
 
 ## <a id="p4014"></a>4014. Minimum Total Price After Applying Discounts
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-total-price-after-applying-discounts/) · [Lời giải 4 ngôn ngữ](../../medium/4014-minimum-total-price-after-applying-discounts/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-total-price-after-applying-discounts/) · [Lời giải 4 ngôn ngữ](../../medium/4014-minimum-total-price-after-applying-discounts/) · **[▶ Xem hoạt hình](../../medium/4014-minimum-total-price-after-applying-discounts/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13712,7 +13712,7 @@ flowchart TD
 
 ## <a id="p4026"></a>4026. Maximum Gap Between Stations
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-gap-between-stations/) · [Lời giải 4 ngôn ngữ](../../medium/4026-maximum-gap-between-stations/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-gap-between-stations/) · [Lời giải 4 ngôn ngữ](../../medium/4026-maximum-gap-between-stations/) · **[▶ Xem hoạt hình](../../medium/4026-maximum-gap-between-stations/animation.html)**
 
 ### Bài toán hỏi gì
 

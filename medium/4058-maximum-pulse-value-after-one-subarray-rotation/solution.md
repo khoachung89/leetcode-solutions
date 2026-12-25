@@ -1,6 +1,6 @@
 # 4058. Maximum Pulse Value After One Subarray Rotation
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-pulse-value-after-one-subarray-rotation/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-pulse-value-after-one-subarray-rotation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The pulse of an array is its alternating sum `a[0] - a[1] + a[2] - ...`. You may rotate one subarray of length at least 2 left by one position (its first element moves to its end), or do nothing. Return the largest pulse you can reach.

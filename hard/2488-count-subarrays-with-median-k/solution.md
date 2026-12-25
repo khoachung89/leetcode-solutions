@@ -1,6 +1,6 @@
 # 2488. Count Subarrays With Median K
 
-**Difficulty:** Hard · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-median-k/)
+**Difficulty:** Hard · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-with-median-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

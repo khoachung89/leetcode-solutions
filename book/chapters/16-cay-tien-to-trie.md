@@ -55,7 +55,7 @@ flowchart TD
 | 1948 | [Delete Duplicate Folders in System](#p1948) · [▶ Hoạt hình](../../hard/1948-delete-duplicate-folders-in-system/animation.html) | Khó | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
 | 2227 | [Encrypt and Decrypt Strings](#p2227) · [▶ Hoạt hình](../../hard/2227-encrypt-and-decrypt-strings/animation.html) | Khó | Encrypt the dictionary up front and count the results |
 | 2261 | [K Divisible Elements Subarrays](#p2261) | Trung bình | Trie of subarrays: count new nodes while extending each start |
-| 2416 | [Sum of Prefix Scores of Strings](#p2416) | Khó | Trie with a pass-through counter on every node |
+| 2416 | [Sum of Prefix Scores of Strings](#p2416) · [▶ Hoạt hình](../../hard/2416-sum-of-prefix-scores-of-strings/animation.html) | Khó | Trie with a pass-through counter on every node |
 | 2935 | [Maximum Strong Pair XOR II](#p2935) · [▶ Hoạt hình](../../hard/2935-maximum-strong-pair-xor-ii/animation.html) | Khó | Sorted sliding window with a binary trie that supports deletion |
 | 3042 | [Count Prefix and Suffix Pairs I](#p3042) | Dễ | Check every pair |
 | 3045 | [Count Prefix and Suffix Pairs II](#p3045) · [▶ Hoạt hình](../../hard/3045-count-prefix-and-suffix-pairs-ii/animation.html) | Khó | Trie over (prefix char, suffix char) pairs |
@@ -2508,7 +2508,7 @@ flowchart TD
 
 ## <a id="p2416"></a>2416. Sum of Prefix Scores of Strings
 
-**Độ khó:** Khó · **Tag:** Array, String, Trie, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2416-sum-of-prefix-scores-of-strings/)
+**Độ khó:** Khó · **Tag:** Array, String, Trie, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-prefix-scores-of-strings/) · [Lời giải 4 ngôn ngữ](../../hard/2416-sum-of-prefix-scores-of-strings/) · **[▶ Xem hoạt hình](../../hard/2416-sum-of-prefix-scores-of-strings/animation.html)**
 
 ### Bài toán hỏi gì
 

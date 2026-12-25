@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>871. Minimum Number of Refueling Stops: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 871, Minimum Number of Refueling Stops. A car drives as far as its fuel goes, collects the cans of every station it passes in a max-heap, and uses the biggest can only when it would run dry. Viewers play, pause, step or scrub, switch language, change speed and try random roads. It reads like a greedy and heap visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../11-tham-lam.html#p0871">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/minimum-number-of-refueling-stops/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">871. Minimum Number of Refueling Stops</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 871, Minimum Number of Refueling Stops. A car drives as far as its fuel goes, collects the cans of every station it passes in a max-heap, and uses the biggest can only when it would run dry. Viewers play, pause, step or scrub, switch language, change speed and try random roads. It reads like a greedy and heap visualizer.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [115, 30, [[10, 40], [25, 10], [38, 12], [50, 20], [70, 30]]] },
+    two: { name: ["Hai lần dừng", "Two stops"], input: [100, 10, [[10, 60], [20, 30], [30, 30], [60, 40]]] },
+    stuck: { name: ["Không tới được", "Out of reach"], input: [100, 20, [[10, 20], [30, 25], [80, 50]]] },
+  },
+  random() {
+    const pick = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), target = pick(8, 12) * 10, n = pick(4, 6), gap = Math.ceil(target * .11), out = [];
+    let at = pick(4, 9);
+    for (let i = 0; i < n && at < target * .88; i++) { out.push([at, pick(10, 40)]); at += gap + pick(0, 8); }
+    return [target, pick(12, 40), out];
+  },
+  code: [
+    ["heap = []            # xăng ở các trạm đã đi qua, chưa dùng", "heap = []            # fuel of passed, unused stations"],
+    "reach, stops, i = startFuel, 0, 0",
+    "while reach < target:",
+    "    while i < len(stations) and stations[i][0] <= reach:",
+    "        heappush(heap, -stations[i][1])",
+    "        i += 1",
+    "    if not heap: return -1",
+    ["    reach += -heappop(heap)   # lấy can lớn nhất", "    reach += -heappop(heap)   # take the biggest can"],
+    "    stops += 1",
+    "return stops",
+  ],
+
+  record([target, startFuel, stations]) {
+    const n = stations.length, steps = [], fuel = (i) => stations[i][1], pos = (i) => stations[i][0];
+    const list = (xs, w) => xs.length > 1 ? xs.slice(0, -1).join(", ") + ` ${w} ` + xs.at(-1) : String(xs[0]), stopsEn = (k) => `${k} stop${k === 1 ? "" : "s"}`;
+    // The run, kept as events.
+    const events = [], order = (h) => [...h].sort((a, b) => fuel(b) - fuel(a) || a - b);
+    let heap = [], used = [], reach = startFuel, i = 0, answer = 0;
+    while (reach < target) {
+      const fresh = [];
+      while (i < n && pos(i) <= reach) { fresh.push(i); heap.push(i++); }
+      heap = order(heap);
+      events.push({ type: "drive", reach, fresh, heap: [...heap], used: [...used] });
+      if (!heap.length) { answer = -1; events.push({ type: "stuck", reach, heap: [], used: [...used] }); break; }
+      const take = heap.shift(), before = reach;
+      reach += fuel(take); used.push(take); answer++;
+      events.push({ type: "take", take, before, reach, heap: [...heap], used: [...used] });
+    }
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, used: [], heap: [], passed: [], car: 0, tape: true, ...extra });
+    const ok = answer >= 0, upTo = (r) => stations.map((_, k) => k).filter((k) => pos(k) <= r);
+
+    push(0, [`Lái xe tới mốc ${target}`, `Drive to position ${target}`], [`Xe có <b>${startFuel}</b> xăng, mỗi đơn vị xăng đi được 1 đơn vị đường. ${n ? "Mỗi can trên đường là một trạm, số ghi trên can là lượng xăng." : "Trên đường không có trạm nào."}`, `The car has <b>${startFuel}</b> fuel and burns 1 per unit of road. ${n ? "Each can along the road is a station, and the number on it is its fuel." : "There are no stations on the way."}`], { car: 0 });
+    push(0, ["Dừng ở trạm thì lấy hết xăng", "A stop takes all the fuel there"], [`Bình xăng <b>không giới hạn</b>. Cần số lần dừng <b>ít nhất</b> để tới đích, hoặc -1 nếu không tới được.`, `The tank has <b>no limit</b>. We want the <b>fewest stops</b> that reach the target, or -1 if it cannot be done.`], { car: 0, focus: true });
+    push(0, ok ? answer ? [`Ở đây cần ${answer} lần dừng`, `Here ${stopsEn(answer)} ${answer === 1 ? "is" : "are"} needed`] : ["Ở đây không cần dừng", "Here no stop is needed"] : ["Ở đây không tới được", "Here it cannot be done"], ok ? answer ? [`Dừng ở mốc ${list([...used].sort((a, b) => a - b).map(pos), "và")}: tổng xăng ${[startFuel, ...[...used].sort((a, b) => a - b).map(fuel)].join(" + ")} = <b>${reach}</b> ≥ ${target}.`, `Stop at ${list([...used].sort((a, b) => a - b).map(pos), "and")}: total fuel ${[startFuel, ...[...used].sort((a, b) => a - b).map(fuel)].join(" + ")} = <b>${reach}</b> ≥ ${target}.`] : [`Xăng ban đầu ${startFuel} đã đủ cho ${target}: <b>0</b> lần dừng.`, `The starting fuel ${startFuel} already covers ${target}: <b>0</b> stops.`] : [`Lấy hết mọi can gặp được cũng chỉ tới mốc <b>${reach}</b>, nên trả về <b>-1</b>.`, `Even with every can within reach the car gets only to <b>${reach}</b>, so we return <b>-1</b>.`], { used: [...used].sort((a, b) => a - b), car: reach });
+
+    push(1, ["Thử mọi cách chọn trạm?", "Try every choice of stations?"], [`Mỗi trạm có hai lựa chọn: dừng hoặc bỏ qua. ${n} trạm là 2^${n} = <b>${2 ** n}</b> cách. Đề cho tới 500 trạm thì không thể thử hết.`, `Each station can be used or skipped. ${n} station${n === 1 ? "" : "s"} give${n === 1 ? "s" : ""} 2^${n} = <b>${2 ** n}</b> choice${n === 0 ? "" : "s"}. With up to 500 stations we cannot try them all.`]);
+    let at = 0, far = startFuel;
+    const tried = [];
+    while (far < target) {
+      const next = stations.map((_, k) => k).filter((k) => pos(k) > at && pos(k) <= far).at(-1);
+      if (next === undefined) break;
+      at = pos(next); far += fuel(next); tried.push(next);
+    }
+    const made = far >= target;
+    push(1, ["Cố chạy tới trạm xa nhất rồi mới đổ?", "Always go to the farthest station?"], !answer ? ["Ở đây xăng ban đầu đã đủ nên không thấy vấn đề. Nhưng trạm xa nhất có thể có <b>rất ít xăng</b>, còn trạm nhiều xăng thì đã lỡ chạy qua.", "Here the starting fuel is enough, so nothing goes wrong. But the farthest station may hold <b>very little fuel</b>, while a rich one was already passed."]
+      : ok && !made ? [`Cách này dừng ở mốc ${list(tried.map(pos), "và")} rồi <b>hết xăng ở ${far}</b>. Trạm xa nhất có thể ít xăng, còn trạm nhiều xăng thì đã lỡ chạy qua.`, `This stops at ${list(tried.map(pos), "and")}, then <b>runs dry at ${far}</b>. The farthest station may hold little fuel, while a richer one was driven past.`]
+      : ok && tried.length > answer ? [`Cách này dừng <b>${tried.length}</b> lần, trong khi chỉ cần ${answer}. Trạm xa nhất có thể ít xăng, còn trạm nhiều xăng thì đã lỡ chạy qua.`, `This makes <b>${stopsEn(tried.length)}</b>, but ${answer} would do. The farthest station may hold little fuel, while a richer one was driven past.`]
+      : [`Ở đây kết quả vẫn đúng, nhưng chỉ là may mắn: trạm xa nhất có thể có <b>rất ít xăng</b>, còn trạm nhiều xăng thì đã lỡ chạy qua.`, `Here the result is still right, but only by luck: the farthest station may hold <b>very little fuel</b>, while a rich one was already passed.`], { used: tried, car: far, bad: ok && answer > 0 && (!made || tried.length > answer) });
+
+    push(2, ["Ý chính: đừng quyết định sớm", "Key idea: do not decide early"], ["Đi qua trạm nào thì <b>ghi nhớ can xăng</b> của trạm đó, chưa tính là dừng. Chỉ khi sắp hết xăng mới chọn: đáng lẽ nên đổ ở đâu?", "When passing a station, just <b>remember its can</b> without counting a stop. Only when the fuel runs out do we ask: where should we have stopped?"], { focus: true, lines: [0, 1] });
+    push(2, ["Chọn muộn mà vẫn hợp lệ", "Choosing late is still fair"], ["Bình không giới hạn, nên đổ lúc đi qua hay tính lại về sau đều cho <b>cùng một tầm đi</b>. Vậy cứ lấy <b>can lớn nhất</b> đã đi qua: mỗi lần dừng đi được xa nhất.", "With no tank limit, filling up on the way or counting it later gives <b>the same reach</b>. So take the <b>biggest can</b> we passed: each stop then buys the most road."], { focus: true, lines: [0, 7] });
+    let place = 0;
+    events.forEach((e) => {
+      const calc = [{ c: "g2", t: [`tầm đi <strong>${e.reach}</strong>`, `reach <strong>${e.reach}</strong>`] }, { c: "red", t: [`số lần dừng <strong>${e.used.length}</strong>`, `stops <strong>${e.used.length}</strong>`] }], base = { used: e.used, heap: e.heap, calc };
+      if (e.type === "drive") {
+        const names = e.fresh.map(fuel);
+        push(2, [`Chạy tới hết xăng: mốc ${e.reach}`, `Drive until empty: position ${e.reach}`], e.fresh.length ? [`Trên đường đi qua ${e.fresh.length} trạm. Cất ${e.fresh.length === 1 ? "can" : "các can"} <b>${list(names, "và")}</b> vào max-heap, chưa tính lần dừng nào.`, `The car passes ${e.fresh.length} station${e.fresh.length === 1 ? "" : "s"}. Put ${e.fresh.length === 1 ? "can" : "cans"} <b>${list(names, "and")}</b> in the max-heap without counting a stop.`] : ["Đoạn này <b>không có trạm mới</b> nào. Đành trông vào những can còn trong heap.", "There is <b>no new station</b> on this stretch. We depend on the cans left in the heap."], { ...base, passed: upTo(e.reach), fresh: e.fresh, car: e.reach, lines: [2, 3, 4, 5] });
+        place = e.reach;
+      } else if (e.type === "take") push(2, [`Lấy can lớn nhất: ${fuel(e.take)}`, `Take the biggest can: ${fuel(e.take)}`], [`Coi như đã dừng ở mốc ${pos(e.take)}. Tầm đi: ${e.before} + ${fuel(e.take)} = <b>${e.reach}</b>${e.reach >= target ? `, đủ tới ${target}.` : `, vẫn chưa tới ${target}.`}`, `Count a stop at position ${pos(e.take)}. Reach: ${e.before} + ${fuel(e.take)} = <b>${e.reach}</b>${e.reach >= target ? `, enough for ${target}.` : `, still short of ${target}.`}`], { ...base, passed: upTo(e.before), take: e.take, car: place, lines: [7, 8] });
+      else push(2, ["Hết xăng, heap cũng rỗng", "No fuel, and the heap is empty"], [`Mọi can đã đi qua đều dùng hết mà vẫn kẹt ở mốc <b>${e.reach}</b>. Không có cách nào tới đích.`, `Every can we passed is used, and we are stuck at <b>${e.reach}</b>. No plan can reach the target.`], { ...base, passed: upTo(e.reach), car: e.reach, bad: true, lines: [6] });
+    });
+    if (ok) push(2, ["Chạy thẳng tới đích", "Drive on to the target"], [`Tầm đi ${reach} ≥ ${target}, vòng lặp dừng. ${answer ? "Các can còn lại không cần dùng tới." : "Không cần can nào cả."}`, `Reach ${reach} ≥ ${target}, so the loop ends. ${answer ? "Any other cans are not needed." : "No can is needed."}`], { used, heap, passed: upTo(target), car: target, lines: [2] });
+
+    const end = { used, heap: [], passed: upTo(Math.min(reach, target)), car: Math.min(reach, target), bad: !ok };
+    push(3, [`Đáp án: ${answer}`, `Answer: ${answer}`], ok ? answer ? [`Dừng <b>${answer}</b> lần. Mỗi lần ta lấy can lớn nhất có thể lấy, nên không cách nào tới đích với ít lần dừng hơn.`, `<b>${stopsEn(answer)}</b>. Each time we took the biggest can available, so no plan gets there with fewer.`] : ["Không cần dừng lần nào: <b>0</b>.", "No stop is needed: <b>0</b>."] : ["Lấy hết các can đã đi qua vẫn không tới, nên trả về <b>-1</b>.", "Even with every can we passed the target is out of reach, so return <b>-1</b>."], { ...end, lines: [ok ? 9 : 6] });
+    push(3, ["Chi phí", "Cost"], ["Mỗi can vào heap một lần và ra nhiều nhất một lần, mỗi lần O(log n): thời gian <b>O(n log n)</b>, bộ nhớ <b>O(n)</b>.", "Each can enters the heap once and leaves at most once, at O(log n) each: <b>O(n log n)</b> time, <b>O(n)</b> memory."], end);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khi chưa biết lựa chọn nào tốt, hãy <b>cất các lựa chọn vào heap</b> và chỉ dùng cái tốt nhất <b>khi buộc phải dùng</b>. Tham lam kiểu “hối hận muộn”.", "When you cannot tell which choice is good yet, <b>store the options in a heap</b> and use the best one <b>only when forced to</b>. This is greedy with hindsight."], end);
+    return { target, startFuel, stations, answer, steps };
+  },
+
+  draw(st, g, { target, startFuel, stations }) {
+    const { W } = g, side = W >= 640, x0 = side ? 40 : 20, x1 = W - (side ? 70 : 40), X = (p) => x0 + Math.min(p, target) / target * (x1 - x0), past = x1 + (side ? 40 : 28);
+    const cw = side ? 48 : 28, ch = side ? 38 : 30, road = side ? 118 : 92, tape = road + (side ? 82 : 74), store = tape + (side ? 90 : 84);
+    // The road, the stations and the car.
+    g.line("road", x0 - 8, road, past - 6, road, { c: "ink", w: 4 });
+    g.text("p0", x0, road + 16, "0", { size: 14 });
+    g.line("goal", x1, road, x1, road - (side ? 78 : 62), { c: "g2", w: 3 });
+    g.box("flag", x1 + (side ? 24 : 17), road - (side ? 68 : 53), side ? 48 : 34, 20, { t: ["đích", "goal"], size: side ? 15 : 13, c: "g2", fill: "solid", r: 2 });
+    g.text("p1", x1, road + 16, String(target), { size: 14, c: "g2", bold: true });
+    stations.forEach(([p, f], i) => {
+      const x = X(p), used = st.used.includes(i), kept = st.heap.includes(i), y = side ? 26 : 20;
+      g.line("pole" + i, x, y + ch / 2, x, road, { c: used ? "g2" : kept ? "g1" : "line", w: 2 });
+      g.box("s" + i, x, y, cw, ch, { t: String(f), size: side ? 18 : 15, bold: used || kept, c: used ? "g2" : kept ? "g1" : "soft", fill: used || kept || st.focus ? "tint" : "pane", on: used || kept, r: 5, pop: st.take === i });
+      g.text("sp" + i, x, road + 16, String(p), { size: 13 });
+      if (used) g.text("su" + i, x + 9, y + ch / 2 + 9, "✓", { size: 14, c: "g2", bold: true });
+    });
+    const cx = Math.min(X(st.car), x1), by = road - (side ? 13 : 11), bw = side ? 46 : 32, bh = side ? 14 : 11;
+    g.box("cab", cx, by - bh * .8, bw * .5, bh, { c: "red", fill: "solid", r: 4, edge: 0, layer: 2 });
+    g.box("body", cx, by, bw, bh, { c: "red", fill: "solid", r: 4, edge: 0, layer: 2 });
+    for (const s of [-1, 1]) g.box("wheel" + s, cx + s * bw * .27, road - 5, side ? 11 : 9, side ? 11 : 9, { c: "ink", fill: "solid", r: 6, layer: 2 });
+    // The fuel, laid along the road: every can is as long as the road it pays for.
+    const th = side ? 32 : 28;
+    g.text("tt", x0 - 6, tape - th / 2 - 13, ["Xăng đã dùng, trải dài theo đường:", "Fuel used, laid along the road:"], { a: "start", size: 14 });
+    let from = 0;
+    const seg = (key, amount, o) => {
+      const a = X(from), over = from + amount > target, b = over ? past : X(from + amount), w = Math.max(2, b - a - 2);
+      if (from <= target) g.box(key, (a + b) / 2, tape, w, th, { r: 4, ...o });
+      // The number stays clear of the goal line.
+      const mid = !over ? (a + b) / 2 : x1 - a > 26 ? (a + x1) / 2 : (x1 + past) / 2;
+      if (from <= target && w > 21) g.text(key + "n", mid, tape, String(amount), { size: 16, bold: true, c: "ink" });
+      from += amount;
+    };
+    seg("start", startFuel, { c: "g0", fill: "tint" });
+    st.used.forEach((i) => seg("f" + i, stations[i][1], { c: "g2", fill: "tint", on: st.take === i }));
+    g.line("goal2", x1, tape - th / 2 - 5, x1, tape + th / 2 + 5, { c: "g2", w: 3, layer: 2 });
+    const end = Math.min(X(from), past);
+    if (from < target) g.text("end", Math.max(x0 + 10, end), tape + th / 2 + 13, st.bad ? [`hết xăng ở ${from}`, `runs dry at ${from}`] : String(from), { size: 14, c: st.bad ? "red" : "ink", bold: true });
+    // Cans that were passed but not used yet, biggest first.
+    if (st.part === 2) {
+      const bw2 = side ? 52 : 40, sh = side ? 44 : 38;
+      g.text("ht", x0 - 6, store - sh / 2 - 13, ["Max-heap: can đã đi qua, chưa dùng", "Max-heap: cans passed, not used"], { a: "start", size: 14, c: "g1", bold: true });
+      g.box("hb", (x0 - 6 + past) / 2, store, past - x0 + 6, sh, { fill: "none", r: 8, layer: 0 });
+      st.heap.forEach((i, k) => { const w = Math.min(bw2, (past - x0) / st.heap.length); g.box("f" + i, x0 + 2 + (k + .5) * w, store, w - 6, sh - 12, { t: String(stations[i][1]), size: 16, bold: true, c: "g1", fill: "tint", on: k === 0, r: 5, from: st.fresh?.includes(i) ? [X(stations[i][0]), side ? 26 : 20] : undefined }); });
+      if (!st.heap.length) g.text("he", (x0 + past) / 2, store, ["trống", "empty"], { size: 14 });
+      else g.text("hm", x0 + 2, store + sh / 2 + 12, ["lớn nhất ở đầu", "biggest first"], { a: "start", size: 13 });
+    }
+    g.text("floor", 0, store + 26, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 2514. Count Anagrams
 
-**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-anagrams/)
+**Difficulty:** Hard · **Tags:** Hash Table, Math, String, Combinatorics, Counting, Fermat's Little Theorem · [Problem on LeetCode](https://leetcode.com/problems/count-anagrams/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

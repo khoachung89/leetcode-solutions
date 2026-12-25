@@ -93,12 +93,12 @@ flowchart TD
 | 2116 | [Check if a Parentheses String Can Be Valid](#p2116) | Trung bình | Two greedy balance scans (left and right) |
 | 2197 | [Replace Non-Coprime Numbers in Array](#p2197) · [▶ Hoạt hình](../../hard/2197-replace-non-coprime-numbers-in-array/animation.html) | Khó | Stack merging with gcd/lcm |
 | 2211 | [Count Collisions on a Road](#p2211) | Trung bình | Trim escaping cars at both ends, count the remaining movers |
-| 2281 | [Sum of Total Strength of Wizards](#p2281) | Khó | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
+| 2281 | [Sum of Total Strength of Wizards](#p2281) · [▶ Hoạt hình](../../hard/2281-sum-of-total-strength-of-wizards/animation.html) | Khó | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
 | 2289 | [Steps to Make Array Non-decreasing](#p2289) | Trung bình | Monotonic stack storing the step each value is removed |
-| 2334 | [Subarray With Elements Greater Than Varying Threshold](#p2334) | Khó | Monotonic stack: widest window per minimum |
+| 2334 | [Subarray With Elements Greater Than Varying Threshold](#p2334) · [▶ Hoạt hình](../../hard/2334-subarray-with-elements-greater-than-varying-threshold/animation.html) | Khó | Monotonic stack: widest window per minimum |
 | 2375 | [Construct Smallest Number From DI String](#p2375) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
 | 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) | Trung bình | Greedy stack with suffix minimums |
-| 2454 | [Next Greater Element IV](#p2454) | Khó | Two monotonic stacks (waiting for first and second greater) |
+| 2454 | [Next Greater Element IV](#p2454) · [▶ Hoạt hình](../../hard/2454-next-greater-element-iv/animation.html) | Khó | Two monotonic stacks (waiting for first and second greater) |
 | 2696 | [Minimum String Length After Removing Substrings](#p2696) | Dễ | Stack cancels matching pairs |
 | 2736 | [Maximum Sum Queries](#p2736) · [▶ Hoạt hình](../../hard/2736-maximum-sum-queries/animation.html) | Khó | Offline queries sorted by x with a monotonic stack and binary search |
 | 2751 | [Robot Collisions](#p2751) · [▶ Hoạt hình](../../hard/2751-robot-collisions/animation.html) | Khó | Sort by position, stack of right-moving robots |
@@ -121,9 +121,9 @@ flowchart TD
 | 3746 | [Minimum String Length After Balanced Removals](#p3746) | Trung bình | Counting: balanced removals cancel a/b pairs |
 | 3834 | [Merge Adjacent Equal Elements](#p3834) | Trung bình | Stack that merges the top pair while equal |
 | 3878 | [Count Good Subarrays](#p3878) · [▶ Hoạt hình](../../hard/3878-count-good-subarrays/animation.html) | Khó | Contribution counting with per-bit nearest blockers |
-| 4045 | [Count Robot Groups](#p4045) | Trung bình | Right-to-left monotonic stack with exact catch-up times |
-| 4054 | [Count Shadow Pairs I](#p4054) | Trung bình | Next smaller element with a monotonic stack |
-| 4103 | [Remove Elements by Type and Color](#p4103) | Trung bình | Stack of runs (confluent removal) |
+| 4045 | [Count Robot Groups](#p4045) · [▶ Hoạt hình](../../medium/4045-count-robot-groups/animation.html) | Trung bình | Right-to-left monotonic stack with exact catch-up times |
+| 4054 | [Count Shadow Pairs I](#p4054) · [▶ Hoạt hình](../../medium/4054-count-shadow-pairs-i/animation.html) | Trung bình | Next smaller element with a monotonic stack |
+| 4103 | [Remove Elements by Type and Color](#p4103) · [▶ Hoạt hình](../../medium/4103-remove-elements-by-type-and-color/animation.html) | Trung bình | Stack of runs (confluent removal) |
 | 4151 | [Sum of Subarray Extremum Ratios IV](#p4151) · [▶ Hoạt hình](../../hard/4151-sum-of-subarray-extremum-ratios-iv/animation.html) | Khó | Min contribution, harmonic thresholds, offline DSU |
 
 ---
@@ -6335,7 +6335,7 @@ flowchart TD
 
 ## <a id="p2281"></a>2281. Sum of Total Strength of Wizards
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [Lời giải 4 ngôn ngữ](../../hard/2281-sum-of-total-strength-of-wizards/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Monotonic Stack, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) · [Lời giải 4 ngôn ngữ](../../hard/2281-sum-of-total-strength-of-wizards/) · **[▶ Xem hoạt hình](../../hard/2281-sum-of-total-strength-of-wizards/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6562,7 +6562,7 @@ Kiểm tra bằng mô phỏng: bước 1 xoá `3, 3, 8, 5`; bước 2 xoá số 
 
 ## <a id="p2334"></a>2334. Subarray With Elements Greater Than Varying Threshold
 
-**Độ khó:** Khó · **Tag:** Array, Stack, Union-Find, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/subarray-with-elements-greater-than-varying-threshold/) · [Lời giải 4 ngôn ngữ](../../hard/2334-subarray-with-elements-greater-than-varying-threshold/)
+**Độ khó:** Khó · **Tag:** Array, Stack, Union-Find, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/subarray-with-elements-greater-than-varying-threshold/) · [Lời giải 4 ngôn ngữ](../../hard/2334-subarray-with-elements-greater-than-varying-threshold/) · **[▶ Xem hoạt hình](../../hard/2334-subarray-with-elements-greater-than-varying-threshold/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6880,7 +6880,7 @@ Ba ký tự đầu đều phải chờ, vì chữ `a` ở cuối nhỏ hơn tấ
 
 ## <a id="p2454"></a>2454. Next Greater Element IV
 
-**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Sorting, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-iv/) · [Lời giải 4 ngôn ngữ](../../hard/2454-next-greater-element-iv/)
+**Độ khó:** Khó · **Tag:** Array, Binary Search, Stack, Sorting, Heap (Priority Queue), Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-iv/) · [Lời giải 4 ngôn ngữ](../../hard/2454-next-greater-element-iv/) · **[▶ Xem hoạt hình](../../hard/2454-next-greater-element-iv/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9351,7 +9351,7 @@ flowchart TD
 
 ## <a id="p4045"></a>4045. Count Robot Groups
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-robot-groups/) · [Lời giải 4 ngôn ngữ](../../medium/4045-count-robot-groups/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-robot-groups/) · [Lời giải 4 ngôn ngữ](../../medium/4045-count-robot-groups/) · **[▶ Xem hoạt hình](../../medium/4045-count-robot-groups/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9461,7 +9461,7 @@ flowchart TD
 
 ## <a id="p4054"></a>4054. Count Shadow Pairs I
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-shadow-pairs-i/) · [Lời giải 4 ngôn ngữ](../../medium/4054-count-shadow-pairs-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-shadow-pairs-i/) · [Lời giải 4 ngôn ngữ](../../medium/4054-count-shadow-pairs-i/) · **[▶ Xem hoạt hình](../../medium/4054-count-shadow-pairs-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9565,7 +9565,7 @@ Chú ý: dùng `>` chặt. Giá trị bằng nhau không chặn nhau (ví dụ c
 
 ## <a id="p4103"></a>4103. Remove Elements by Type and Color
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-elements-by-type-and-color/) · [Lời giải 4 ngôn ngữ](../../medium/4103-remove-elements-by-type-and-color/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-elements-by-type-and-color/) · [Lời giải 4 ngôn ngữ](../../medium/4103-remove-elements-by-type-and-color/) · **[▶ Xem hoạt hình](../../medium/4103-remove-elements-by-type-and-color/animation.html)**
 
 ### Bài toán hỏi gì
 

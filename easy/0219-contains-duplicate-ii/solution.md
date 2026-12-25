@@ -1,6 +1,6 @@
 # 219. Contains Duplicate II
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/contains-duplicate-ii/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/contains-duplicate-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

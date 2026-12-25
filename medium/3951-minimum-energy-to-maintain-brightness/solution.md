@@ -1,6 +1,6 @@
 # 3951. Minimum Energy to Maintain Brightness
 
-**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-energy-to-maintain-brightness/)
+**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-energy-to-maintain-brightness/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 `n` bulbs stand in a row; a lit bulb lights its own position and its two neighbours. During every time unit covered by at least one of the given inclusive intervals, at least `brightness` positions must be lit. Each lit bulb costs 1 per time unit; find the least total cost.

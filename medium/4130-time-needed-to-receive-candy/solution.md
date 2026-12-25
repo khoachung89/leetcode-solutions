@@ -1,6 +1,6 @@
 # 4130. Time Needed to Receive Candy
 
-**Difficulty:** Medium · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-receive-candy/)
+**Difficulty:** Medium · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-receive-candy/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two queues (adults, and children with Bob standing last) are served by a bag of 12 candies every 5 minutes starting at minute 0: normally 8 to the children's queue and 4 to the adults', with any share a queue cannot use passing to the other queue. Return the minute at which Bob gets his candy.

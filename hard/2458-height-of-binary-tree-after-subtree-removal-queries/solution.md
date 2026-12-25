@@ -1,6 +1,6 @@
 # 2458. Height of Binary Tree After Subtree Removal Queries
 
-**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/height-of-binary-tree-after-subtree-removal-queries/)
+**Difficulty:** Hard · **Tags:** Array, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/height-of-binary-tree-after-subtree-removal-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

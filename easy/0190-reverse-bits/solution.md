@@ -1,6 +1,6 @@
 # 190. Reverse Bits
 
-**Difficulty:** Easy · **Tags:** Divide and Conquer, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-bits/)
+**Difficulty:** Easy · **Tags:** Divide and Conquer, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

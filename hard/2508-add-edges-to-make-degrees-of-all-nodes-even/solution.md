@@ -1,6 +1,6 @@
 # 2508. Add Edges to Make Degrees of All Nodes Even
 
-**Difficulty:** Hard · **Tags:** Hash Table, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/)
+**Difficulty:** Hard · **Tags:** Hash Table, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/add-edges-to-make-degrees-of-all-nodes-even/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

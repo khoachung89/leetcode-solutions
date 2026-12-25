@@ -1,6 +1,6 @@
 # 108. Convert Sorted Array to Binary Search Tree
 
-**Difficulty:** Easy · **Tags:** Array, Divide and Conquer, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
+**Difficulty:** Easy · **Tags:** Array, Divide and Conquer, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

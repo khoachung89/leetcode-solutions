@@ -40,15 +40,15 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 2 | [Add Two Numbers](#p0002) | Trung bình | Digit-by-digit addition with a carry, building a new list |
-| 19 | [Remove Nth Node From End of List](#p0019) | Trung bình | Fast and slow pointers n apart, with a dummy head |
+| 2 | [Add Two Numbers](#p0002) · [▶ Hoạt hình](../../medium/0002-add-two-numbers/animation.html) | Trung bình | Digit-by-digit addition with a carry, building a new list |
+| 19 | [Remove Nth Node From End of List](#p0019) · [▶ Hoạt hình](../../medium/0019-remove-nth-node-from-end-of-list/animation.html) | Trung bình | Fast and slow pointers n apart, with a dummy head |
 | 21 | [Merge Two Sorted Lists](#p0021) · [▶ Hoạt hình](../../easy/0021-merge-two-sorted-lists/animation.html) | Dễ | Splice the smaller head onto a dummy-headed tail, then attach the rest |
 | 23 | [Merge k Sorted Lists](#p0023) · [▶ Hoạt hình](../../hard/0023-merge-k-sorted-lists/animation.html) | Khó | Divide and conquer: merge lists in pairs, doubling the gap each round |
 | 24 | [Swap Nodes in Pairs](#p0024) | Trung bình | Iterative pointer rewiring of each pair behind a dummy head |
 | 25 | [Reverse Nodes in k-Group](#p0025) · [▶ Hoạt hình](../../hard/0025-reverse-nodes-in-k-group/animation.html) | Khó | Check k nodes ahead, reverse that group in place, reconnect, repeat |
 | 61 | [Rotate List](#p0061) | Trung bình | Measure length, reduce k mod length, cut at the new tail and relink |
 | 82 | [Remove Duplicates from Sorted List II](#p0082) | Trung bình | Dummy head; unlink whole runs of repeated values |
-| 83 | [Remove Duplicates from Sorted List](#p0083) | Dễ | Single pass, unlinking a node when it repeats its predecessor |
+| 83 | [Remove Duplicates from Sorted List](#p0083) · [▶ Hoạt hình](../../easy/0083-remove-duplicates-from-sorted-list/animation.html) | Dễ | Single pass, unlinking a node when it repeats its predecessor |
 | 86 | [Partition List](#p0086) | Trung bình | Split into two dummy-headed lists (< x and >= x), then join them |
 | 92 | [Reverse Linked List II](#p0092) | Trung bình | Dummy head, then repeatedly move the next node to the front of the section |
 | 138 | [Copy List with Random Pointer](#p0138) | Trung bình | Interleave copies with originals, then split (O(1) extra space) |
@@ -57,10 +57,10 @@ flowchart TD
 | 143 | [Reorder List](#p0143) | Trung bình | Find the middle, reverse the second half, merge alternately |
 | 147 | [Insertion Sort List](#p0147) | Trung bình | Insertion sort with a dummy head and a sorted-tail shortcut |
 | 148 | [Sort List](#p0148) | Trung bình | Bottom-up merge sort on the list (O(1) extra space) |
-| 160 | [Intersection of Two Linked Lists](#p0160) | Dễ | Two pointers that switch lists to cancel the length difference |
-| 203 | [Remove Linked List Elements](#p0203) | Dễ | Dummy head and a trailing pointer |
+| 160 | [Intersection of Two Linked Lists](#p0160) · [▶ Hoạt hình](../../easy/0160-intersection-of-two-linked-lists/animation.html) | Dễ | Two pointers that switch lists to cancel the length difference |
+| 203 | [Remove Linked List Elements](#p0203) · [▶ Hoạt hình](../../easy/0203-remove-linked-list-elements/animation.html) | Dễ | Dummy head and a trailing pointer |
 | 206 | [Reverse Linked List](#p0206) · [▶ Hoạt hình](../../easy/0206-reverse-linked-list/animation.html) | Dễ | Iterative pointer reversal with prev/cur |
-| 234 | [Palindrome Linked List](#p0234) | Dễ | Fast/slow pointers to the middle, reverse the second half, compare |
+| 234 | [Palindrome Linked List](#p0234) · [▶ Hoạt hình](../../easy/0234-palindrome-linked-list/animation.html) | Dễ | Fast/slow pointers to the middle, reverse the second half, compare |
 | 237 | [Delete Node in a Linked List](#p0237) | Trung bình | Copy the next node's value, then unlink the next node |
 | 328 | [Odd Even Linked List](#p0328) | Trung bình | Two interleaved chains, then link odd tail to even head |
 | 430 | [Flatten a Multilevel Doubly Linked List](#p0430) | Trung bình | Splice each child level in place while walking (O(1) extra space) |
@@ -88,7 +88,7 @@ flowchart TD
 
 ## <a id="p0002"></a>2. Add Two Numbers
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/add-two-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0002-add-two-numbers/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/add-two-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0002-add-two-numbers/) · **[▶ Xem hoạt hình](../../medium/0002-add-two-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -199,7 +199,7 @@ flowchart TD
 
 ## <a id="p0019"></a>19. Remove Nth Node From End of List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) · [Lời giải 4 ngôn ngữ](../../medium/0019-remove-nth-node-from-end-of-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) · [Lời giải 4 ngôn ngữ](../../medium/0019-remove-nth-node-from-end-of-list/) · **[▶ Xem hoạt hình](../../medium/0019-remove-nth-node-from-end-of-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1014,7 +1014,7 @@ Bước C và D cho thấy vì sao `prev` phải đứng yên sau khi bỏ một
 
 ## <a id="p0083"></a>83. Remove Duplicates from Sorted List
 
-**Độ khó:** Dễ · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) · [Lời giải 4 ngôn ngữ](../../easy/0083-remove-duplicates-from-sorted-list/)
+**Độ khó:** Dễ · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) · [Lời giải 4 ngôn ngữ](../../easy/0083-remove-duplicates-from-sorted-list/) · **[▶ Xem hoạt hình](../../easy/0083-remove-duplicates-from-sorted-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2009,7 +2009,7 @@ flowchart TD
 
 ## <a id="p0160"></a>160. Intersection of Two Linked Lists
 
-**Độ khó:** Dễ · **Tag:** Hash Table, Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/intersection-of-two-linked-lists/) · [Lời giải 4 ngôn ngữ](../../easy/0160-intersection-of-two-linked-lists/)
+**Độ khó:** Dễ · **Tag:** Hash Table, Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/intersection-of-two-linked-lists/) · [Lời giải 4 ngôn ngữ](../../easy/0160-intersection-of-two-linked-lists/) · **[▶ Xem hoạt hình](../../easy/0160-intersection-of-two-linked-lists/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2136,7 +2136,7 @@ Vòng lặp chỉ có một điều kiện `while p is not q`, nên trường h�
 
 ## <a id="p0203"></a>203. Remove Linked List Elements
 
-**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-linked-list-elements/) · [Lời giải 4 ngôn ngữ](../../easy/0203-remove-linked-list-elements/)
+**Độ khó:** Dễ · **Tag:** Linked List, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-linked-list-elements/) · [Lời giải 4 ngôn ngữ](../../easy/0203-remove-linked-list-elements/) · **[▶ Xem hoạt hình](../../easy/0203-remove-linked-list-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2352,7 +2352,7 @@ flowchart TD
 
 ## <a id="p0234"></a>234. Palindrome Linked List
 
-**Độ khó:** Dễ · **Tag:** Linked List, Two Pointers, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-linked-list/) · [Lời giải 4 ngôn ngữ](../../easy/0234-palindrome-linked-list/)
+**Độ khó:** Dễ · **Tag:** Linked List, Two Pointers, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/palindrome-linked-list/) · [Lời giải 4 ngôn ngữ](../../easy/0234-palindrome-linked-list/) · **[▶ Xem hoạt hình](../../easy/0234-palindrome-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 

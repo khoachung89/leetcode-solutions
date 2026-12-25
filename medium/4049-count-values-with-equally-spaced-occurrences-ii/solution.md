@@ -1,6 +1,6 @@
 # 4049. Count Values With Equally Spaced Occurrences II
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-ii/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the distinct values that occur at least three times and whose occurrences form an arithmetic progression of indices: every two consecutive occurrences are the same distance apart.

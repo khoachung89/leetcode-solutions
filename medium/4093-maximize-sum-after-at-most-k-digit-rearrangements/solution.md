@@ -1,6 +1,6 @@
 # 4093. Maximize Sum After At Most K Digit Rearrangements
 
-**Difficulty:** Medium · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-after-at-most-k-digit-rearrangements/)
+**Difficulty:** Medium · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-after-at-most-k-digit-rearrangements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Up to `k` times you may reorder the digits of one array element; maximise the final sum of the array.

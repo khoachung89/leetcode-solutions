@@ -1,6 +1,6 @@
 # 4090. Count Magical Substring Pairs I
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-magical-substring-pairs-i/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-magical-substring-pairs-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the ways to pick two adjacent non-empty substrings `s[i..j]` and `s[j+1..k]` that contain the same number of distinct letters.

@@ -1,6 +1,6 @@
 # 3994. Minimum Adjacent Swaps to Partition Array
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-to-partition-array/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-adjacent-swaps-to-partition-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Rearrange the array with swaps of neighbours so that it consists of the values below `a`, then the values in `[a, b]`, then the values above `b`. Return the fewest swaps modulo 10^9 + 7.

@@ -1,6 +1,6 @@
 # 4050. Minimum Days to Score Exactly N Points
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-days-to-score-exactly-n-points/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/minimum-days-to-score-exactly-n-points/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each day you either play, earning one point more than the previous day of the current streak (1, 2, 3, ...), or rest, which earns nothing and restarts the streak at 1. Find the fewest days needed to end with exactly `n` points.
