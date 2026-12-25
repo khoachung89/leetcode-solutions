@@ -1,0 +1,52 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 813, Largest Sum of Averages. Pick where the first part ends; the rest is the same problem with one part fewer. So keep the best score for every ending stretch and every number of parts. Viewers play, pause, step or scrub, switch language, change speed and try random up to seven numbers and up to four parts.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 1, 7, 5, 6, 2, 3], 3] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[9, 1, 2, 3, 9], 3] },
+    ex1: { name: ["Chỉ một đoạn", "Just one part"], input: [[1, 2, 3], 1] },
+  },
+  expected: (c) => +c.output.toFixed(6),
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const n = r(1, 7); return [arr(n, () => r(1, 9)), r(1, Math.min(4, n))];
+  },
+  code: [
+    ["dồn = tổng dồn, để tính trung bình trong O(1)", "pre = running sums, for O(1) averages"],
+    ["tốt[1][i] = trung bình của a[i …]", "best[1][i] = average of a[i …]"],
+    ["với g = 2 … k,     với mỗi i:", "for g = 2 … k,     for each i:"],
+    ["    đoạn đầu là a[i … j−1], với mọi j > i:", "    first part is a[i … j−1], for all j > i:"],
+    ["        tốt[g][i] = max(trung bình(i, j)         + tốt[g−1][j])", "        best[g][i] = max(average(i, j)         + best[g−1][j])"],
+    ["trả về tốt[k][0]", "return best[k][0]"],
+  ],
+
+  record([A, K]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = A.length, pre = [0]; A.forEach((v) => pre.push(pre.at(-1) + v)); const av = (i, j) => (pre[j] - pre[i]) / (j - i), B = [Array.from({ length: n }, (_, i) => av(i, n))], C = [Array(n).fill(n)]; for (let q = 1; q < K; q++) { const p = B[q - 1], b = [...p], c = [...C[q - 1]]; for (let i = 0; i < n; i++) { c[i] = -1; for (let j = i + 1; j < n; j++) { const v = av(i, j) + p[j]; if (v > b[i] + 1e-12) { b[i] = v; c[i] = j; } } } B.push(b); C.push(c); } const cut = (q, i) => { const o = []; while (i < n) { while (q > 0 && C[q][i] === -1) q--; const j = C[q][i]; o.push([i, j]); i = j; q--; } return o; }, answer = +B[K - 1][0].toFixed(6), sm = n <= 8 && K <= 5 && Math.max(...A) < 100, f = (v) => String(+v.toFixed(2)), vi = (t) => t.replace(".", ","), sg = sm ? cut(K - 1, 0) : [], sz = Math.ceil(n / K), eq = []; for (let i = 0; i < n; i += sz) eq.push([i, Math.min(n, i + sz)]); const ev = eq.reduce((a, [i, j]) => a + av(i, j), 0), F = sm ? B.map((q) => q.map(f)) : [], tx = (o) => o.map(([i, j]) => f(av(i, j))).join(" + ");
+    push(0, ["Tổng các trung bình lớn nhất", "The largest sum of averages"], [`Chia dãy ${num(n)} số thành <b>tối đa ${num(K)} đoạn liền</b>, rồi cộng trung bình của từng đoạn. Tổng lớn nhất là bao nhiêu?`, `Split ${numE(n)} number${es(n)} into <b>at most ${numE(K)} consecutive part${es(K)}</b> and add up the averages of the parts. How large can the sum be?`], { z: 0 });
+    push(0, [`Lớn nhất: ${vi(f(answer))}`, `The largest: ${f(answer)}`], sm ? [`${vi(tx(sg))}${sg.length > 1 ? ` = ${vi(f(answer))}` : ""}. Vạch ngang là trung bình của mỗi đoạn.`, `${tx(sg)}${sg.length > 1 ? ` = ${f(answer)}` : ""}. The horizontal line is the average of each part.`] : [`Với tối đa ${num(K)} đoạn.`, `With at most ${numE(K)} parts.`], { z: 0, sg });
+    push(1, ["Chia thành các đoạn dài bằng nhau?", "Cut into parts of equal length?"], ev < answer - 1e-6 ? [`Chỉ được <b>${vi(f(ev))}</b>. Số lớn nên đứng một mình để không bị số nhỏ kéo xuống. Còn thử mọi chỗ cắt thì số cách quá nhiều.`, `That gives only <b>${f(ev)}</b>. Large numbers should stand alone, not be pulled down by small ones. Trying all cuts is far too many.`] : ["Ở đây không thua, nhưng số lớn thường nên đứng một mình để không bị số nhỏ kéo xuống. Còn thử mọi chỗ cắt thì số cách quá nhiều.", "No loss here, but large numbers usually should stand alone, not be pulled down by small ones. Trying all cuts is far too many."], { z: 0, sg: sm ? eq : [], bad: 1 });
+    push(2, ["Chỉ quyết định đoạn đầu tiên", "Decide the first part only"], ["Chọn xong chỗ kết thúc của đoạn đầu thì phần sau lại là <b>bài toán y hệt</b>, với ít hơn một đoạn. Vậy nhớ điểm tốt nhất cho <b>từng phần đuôi</b> và <b>từng số đoạn</b>.", "Once the first part's end is chosen, the rest is <b>the same problem</b> with one part fewer. So remember the best score for <b>each ending stretch</b> and <b>each number of parts</b>."], { z: 0, lines: [0] });
+    if (sm) for (let q = 0; q < K; q++) { const s = cut(q, 0), j = s[0][1], one = s.length === 1; push(2, q ? [`Tối đa ${q + 1} đoạn: ${vi(F[q][0])}`, `At most ${q + 1} parts: ${F[q][0]}`] : [`Một đoạn: ${vi(F[0][0])}`, `One part: ${F[0][0]}`], q ? (one ? ["Thêm đoạn cũng không tốt hơn cho cả dãy.", "More parts do not help the whole row."] : [`Đoạn đầu dài ${j}: trung bình ${vi(f(av(0, j)))}, cộng ô phía trên ở cột ${j} là <b>${vi(F[q - 1][j])}</b>.`, `First part of length ${j}: average ${f(av(0, j))}, plus the cell above in column ${j}, <b>${F[q - 1][j]}</b>.`]) : ["Hàng này là trung bình của từng phần đuôi.", "This row holds the average of each ending stretch."], { z: q + 1, q, j: q && !one ? j : null, sg: s, lines: q ? [2, 3, 4] : [1] }); } else push(2, ["Tăng dần số đoạn được phép", "Allow one more part each time"], [`${num(K)} hàng, mỗi hàng ${num(n)} ô.`, `${numE(K)} row${es(K)} of ${numE(n)} cells.`], { z: 0, lines: [1, 2, 3, 4] });
+    end([`Tổng lớn nhất: <b>${vi(f(answer))}</b>.`, `The largest sum: <b>${f(answer)}</b>.`], ["k hàng, n cột, mỗi ô thử mọi chỗ kết thúc: <b>O(k · n²)</b>.", "k rows, n columns, each cell tries every end: <b>O(k · n²)</b>."], ["Chia dãy thành đoạn: <b>cố định đoạn đầu (hoặc cuối)</b>, phần còn lại là bài toán nhỏ hơn.", "Splitting a row into parts: <b>fix the first (or last) part</b>, the rest is a smaller problem."], { z: sm ? K : 0, sg });
+    return { answer, steps, A: sm ? A : [], F, AV: sm ? Array.from({ length: n }, (_, i) => Array.from({ length: n + 1 }, (_, j) => (j > i ? av(i, j) : 0))) : [], n, sm, fa: f(answer), answer };
+  },
+
+  draw(st, g, { A, F, AV, n, sm, fa }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const table = (k, rows, f = () => "", o = {}) => { const m = Math.max(1, ...rows.map((r) => r.length)), sw = o.side ? o.sw || 34 : 0, h = o.h || 34, c = Math.min(o.max || 46, ((o.w || W - 8) - sw) / m), x0 = (o.x || W / 2) - (m * c + sw) / 2 + sw, X = (j) => x0 + (j + .5) * c, y0 = y + (o.top ? 19 : 2) + h / 2, Y = (i) => y0 + i * h, size = sizeOf(rows.flat().map((v) => v ?? ""), c - 6, o.size || 17); (o.top || []).forEach((v, j) => g.text(k + "t" + j, X(j), y + 8, v, { size: Math.min(13, Math.max(11, c * .5)) })); (o.side || []).slice(0, rows.length).forEach((v, i) => g.text(k + "s" + i, x0 - 6, Y(i), v, { size: 13, a: "end" })); rows.forEach((r, i) => r.forEach((v, j) => { if (v !== null) g.box(k + i + "_" + j, X(j), Y(i), c - 3, h - 3, { t: v, size, bold: true, r: 5, ...look(f(v, i, j)) }); })); y = y0 + (rows.length - .5) * h + 6; return { X, Y, c, h }; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(dãy quá dài để vẽ)", "(row too long to draw)"]); else { const sw = 26, u = Math.min(46, (W - sw - 8) / n), x0 = sw + (W - sw - 8 - n * u) / 2, X = (i) => x0 + (i + 0.5) * u, H = 96, mx = Math.max(...A, 1), yb = y + H + 12, h = (v) => (v / mx) * (H - 6), K = ["g0", "g1", "g3", "g4", "g2"], own = Array(n).fill(-1); (st.sg || []).forEach(([a, b], k) => { for (let i = a; i < b; i++) own[i] = k; }); A.forEach((v, i) => { const c = own[i] < 0 ? "soft" : st.bad ? "soft" : K[own[i] % 5]; g.box("b" + i, X(i), yb - Math.max(4, h(v)) / 2, u - 7, Math.max(4, h(v)), { r: 4, c, fill: "tint" }); g.text("v" + i, X(i), yb + 13, String(v), { size: 15, bold: true }); }); (st.sg || []).forEach(([a, b], k) => { const q = AV[a][b], yy = yb - h(q); g.line("a" + a, X(a) - u / 2 + 3, yy, X(b - 1) + u / 2 - 3, yy, { c: st.bad ? "red" : K[k % 5], w: 4, layer: 2 }); if (b < n) g.line("k" + b, X(b) - u / 2, yb - H + 4, X(b) - u / 2, yb + 22, { c: "ink", w: 1.4, dash: true, layer: 0 }); }); y = yb + 32; note("tl", ["hàng: số đoạn tối đa, cột: bắt đầu từ vị trí i", "row: most parts allowed, column: starting index i"], { size: 12, c: "soft" }); table("t", F.map((q, i) => q.map((v) => (i < st.z ? g.t([v.replace(".", ","), v]) : ""))), (v, i, j) => (st.q === i && j === 0 ? "g1!" : st.q === i + 1 && st.j === j ? "g0!" : i < st.z && j === 0 && i === F.length - 1 ? "g2!" : st.q === i ? "g1" : ""), { top: A.map((_, i) => String(i)), side: F.map((_, i) => String(i + 1)), sw, max: 46, h: 27, size: u < 42 ? 12 : 14 }); }
+    if (st.done) ans([fa.replace(".", ","), fa]);
+    g.text("floor", 0, y, "");
+  },
+};
