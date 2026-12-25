@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2467, Most Profitable Path in a Tree. Bob has only one way to the root, so note the second he opens each gate. Alice reaches a node exactly at its depth; comparing the two times gives her share there, and totals simply add up on the way down. Viewers play, pause, step or scrub, switch language, change speed and try random small trees with gates.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[0, 1], [0, 2], [1, 3], [1, 4], [4, 5], [5, 6], [4, 7], [2, 8]], 6, [-2, 4, 8, 6, -10, 12, 20, 14, -4]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[[0, 1], [1, 2], [1, 3], [3, 4]], 3, [-2, 4, 2, -4, 6]] },
+    ex1: { name: ["Buộc phải đi vào lá lỗ", "Forced into a loss"], input: [[[0, 1]], 1, [-8, 6]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const n = r(2, 9), e = []; for (let i = 1; i < n; i++) e.push([r(Math.max(0, i - 3), i - 1), i]); return [e, r(1, n - 1), arr(n, () => 2 * r(-6, 9))];
+  },
+  code: [
+    ["duyệt cây từ gốc 0:   ghi cha và độ sâu          (Alice tới v ở giây sâu[v])", "walk the tree from root 0:   parents and depths          (Alice reaches v at second depth[v])"],
+    ["đi từ nút của Bob lên gốc:   bob[v] = giây Bob tới v          (nút khác: không bao giờ)", "climb from Bob to the root:   bob[v] = second Bob reaches v          (elsewhere: never)"],
+    ["với mỗi nút v,   cha trước con:", "for each node v,   parents first:"],
+    ["    sâu[v] < bob[v]:   nhận cả,     bằng nhau:   nhận nửa,     lớn hơn:   0", "    depth[v] < bob[v]:   all of it,     equal:   half,     greater:   0"],
+    ["    thu[v] = thu[cha] + phần nhận", "    total[v] = total[parent] + that share"],
+    ["trả về thu lớn nhất trong các lá", "return the largest total among the leaves"],
+  ],
+
+  record([E, bob, V]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = V.length, adj = V.map(() => []); E.forEach(([a, b]) => { adj[a].push(b); adj[b].push(a); }); const par = Array(n).fill(-1), dep = Array(n).fill(0), ord = [0], sn = Array(n).fill(false); sn[0] = true; for (let h = 0; h < ord.length; h++) for (const v of adj[ord[h]]) if (!sn[v]) { sn[v] = true; par[v] = ord[h]; dep[v] = dep[ord[h]] + 1; ord.push(v); } const bt = Array(n).fill(-1); for (let u = bob, t = 0; u >= 0; u = par[u], t++) bt[u] = t; const inc = Array(n).fill(0), raw = Array(n).fill(0), T = []; let answer = -Infinity, bi = 0, bl = -1; const f = (v) => (v < 0 ? "−" + num(-v) : num(v)), fE = (v) => (v < 0 ? "−" + numE(-v) : numE(v)); ord.forEach((u, z) => { const w = bt[u] < 0 || dep[u] < bt[u] ? 0 : dep[u] === bt[u] ? 1 : 2, gn = w === 0 ? V[u] : w === 1 ? V[u] / 2 : 0; inc[u] = gn + (u ? inc[par[u]] : 0); raw[u] = V[u] + (u ? raw[par[u]] : 0); const lf = u !== 0 && adj[u].length === 1; if (lf && inc[u] > answer) { answer = inc[u]; bi = u; } if (lf && (bl < 0 || raw[u] > raw[bl])) bl = u; T.push({ u, w, gn, lf, I: ord.slice(0, z + 1) }); }); const path = (u) => { const q = []; for (; u >= 0; u = par[u]) q.push(u); return q.reverse(); }, lv = adj.filter((a, i) => i && a.length === 1).length, sm = n <= 10 && lv <= 6 && Math.max(...dep) <= 6;
+    push(0, ["Alice đi xuống, Bob đi lên", "Alice goes down, Bob comes up"], ["Cổng ở mỗi nút cho hoặc lấy tiền. <b>Ai tới trước</b> hưởng hết, tới cùng lúc thì chia đôi, tới sau thì không được gì.", "Each gate gives or takes money. <b>First to arrive</b> gets it all, a tie splits it, the late one gets nothing."], {});
+    push(0, [`Alice được nhiều nhất ${f(answer)}`, `Alice can get at most ${fE(answer)}`], sm ? [`Cô đi <b>${path(bi).join(" → ")}</b>.`, `She walks <b>${path(bi).join(" → ")}</b>.`] : ["Cô phải dừng ở một lá.", "She must end at a leaf."], { P: path(bi), I: path(bi) });
+    push(1, ["Quên Bob đi, chọn đường nhiều tiền?", "Ignore Bob and take the richest path?"], inc[bl] < answer ? [`Tới nút ${bl} trông như được ${f(raw[bl])}, nhưng Bob đã mở mất cổng: thật ra chỉ <b>${f(inc[bl])}</b>.`, `Node ${bl} looks like ${fE(raw[bl])}, but Bob opened gates first: really just <b>${fE(inc[bl])}</b>.`] : ["Bob có thể đã mở mất vài cổng trên đường, nên phải tính theo <b>thời gian</b>.", "Bob may have opened some gates already, so <b>timing</b> matters."], { P: path(bl), bad: inc[bl] < answer });
+    push(2, ["Bob chỉ có một đường lên gốc", "Bob has only one way up"], ["Ghi lại <b>giây Bob tới</b> từng nút. Các nút khác Bob không bao giờ tới.", "Note <b>the second Bob reaches</b> each node. He never visits the others."], { bt: true, lines: [0, 1] });
+    if (sm) T.forEach((t) => { const b = bt[t.u]; push(2, t.w === 0 ? [`Nút ${t.u}: Alice nhận ${f(t.gn)}`, `Node ${t.u}: Alice gets ${fE(t.gn)}`] : t.w === 1 ? [`Nút ${t.u}: tới cùng lúc, chia đôi`, `Node ${t.u}: a tie, split it`] : [`Nút ${t.u}: Bob tới trước, được 0`, `Node ${t.u}: Bob was first, gets 0`], [`${b < 0 ? "Bob không qua đây" : `Alice giây ${dep[t.u]}, Bob giây ${b}`}. Tổng của Alice: <b>${f(inc[t.u])}</b>${t.lf ? " (lá)" : ""}.`, `${b < 0 ? "Bob never comes here" : `Alice at second ${dep[t.u]}, Bob at ${b}`}. Alice's total: <b>${fE(inc[t.u])}</b>${t.lf ? " (leaf)" : ""}.`], { bt: true, I: t.I, u: t.u, lines: [2, 3, 4] }); }); else push(2, ["Cộng dồn từ gốc xuống", "Add up from the root down"], ["So độ sâu với giây của Bob ở từng nút.", "Compare depth with Bob's second at each node."], { lines: [2, 3, 4] });
+    end([`Lá tốt nhất cho <b>${f(answer)}</b>.`, `The best leaf gives <b>${fE(answer)}</b>.`], ["Mỗi nút xét một lần: <b>O(n)</b>.", "Each node is handled once: <b>O(n)</b>."], ["Hai người cùng đi? <b>Ghi thời gian</b> của người không có lựa chọn trước.", "Two walkers? First <b>record the times</b> of the one with no choice."], { bt: true, I: ord, P: path(bi), lines: [5] });
+    return { answer, steps, par, n, V, bob, bt, inc, sm, out: f(answer), outE: fE(answer) };
+  },
+
+  draw(st, g, { par, n, V, bob, bt, inc, sm, out, outE }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const tree = (k, par, f = () => "", o = {}) => { const n = par.length, r = o.r || 16, kids = par.map(() => []), dep = Array(n).fill(0), px = Array(n), root = par.findIndex((p) => p < 0); par.forEach((p, i) => { if (p >= 0) kids[p].push(i); }); let leaf = 0; const go = (u, d) => { dep[u] = d; if (!kids[u].length) px[u] = leaf++; else { kids[u].forEach((v) => go(v, d + 1)); px[u] = (px[kids[u][0]] + px[kids[u].at(-1)]) / 2; } }; go(root, 0); const ww = Math.min(o.w || W - 10, leaf * (o.gap || 64)), dy = o.dy || 54, X = (i) => (o.x || W / 2) - ww / 2 + (px[i] + .5) * ww / leaf, y0 = y + r + 3, Y = (i) => y0 + dep[i] * dy; par.forEach((p, i) => { if (p >= 0) { const s = look(o.e ? o.e(i) : ""); g.line(k + "e" + i, X(p), Y(p), X(i), Y(i), { c: s.c, w: s.on ? 4 : 2, dim: s.dim, dash: s.dash }); } }); par.forEach((p, i) => { g.box(k + i, X(i), Y(i), 2 * r, 2 * r, { t: o.t ? o.t(i) : i, size: o.size || 15, bold: true, r, ...look(f(i)) }); const s = o.sub && o.sub(i); if (s || s === 0) g.box(k + "s" + i, X(i), Y(i) + r + 11, String(g.t(s)).length * 7.6 + 8, 18, { t: s, size: 13, bold: true, r: 5, layer: 2, edge: 0, ink: o.subc || "ink" }); }); y = y0 + Math.max(...dep) * dy + r + (o.sub ? 22 : 8); return { X, Y, kids, dep }; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(cây quá lớn để vẽ)", "(tree too large to draw)"]); else { const f = (v) => (v < 0 ? "−" + -v : String(v)), P = st.P, I = st.I || [], pc = st.bad ? "red" : "g2", T = tree("t", par, (i) => (i === st.u ? "g1!" : P && P.includes(i) ? pc + "!" : st.bt && bt[i] >= 0 ? "g3" : i === bob ? "g3!" : "g0"), { r: 15, dy: 56, gap: 66, t: (i) => f(V[i]), size: 13, e: (i) => (P && P.includes(i) ? pc + "!" : ""), sub: (i) => (I.includes(i) ? "= " + f(inc[i]) : ""), subc: "g2" }); par.forEach((_, i) => { if (st.bt && bt[i] >= 0) g.text("b" + i, T.X(i) + 27, T.Y(i), "B" + bt[i], { size: 12.5, bold: true, c: "g3" }); }); note("lg", st.bt ? ["tím, B2: Bob tới ở giây 2, dấu =: tổng của Alice", "purple, B2: Bob arrives at second 2, =: Alice's total"] : ["số trong nút: tiền ở cổng, tím: chỗ Bob xuất phát", "in a node: the gate's money, purple: Bob's start"], { size: 12 }); }
+    if (st.done) ans([out, outE]);
+    g.text("floor", 0, y, "");
+  },
+};
