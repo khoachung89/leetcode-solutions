@@ -1,6 +1,6 @@
 # 92. Reverse Linked List II
 
-**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/reverse-linked-list-ii/)
+**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/reverse-linked-list-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
