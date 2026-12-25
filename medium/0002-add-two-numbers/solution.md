@@ -1,6 +1,6 @@
 # 2. Add Two Numbers
 
-**Difficulty:** Medium · **Tags:** Linked List, Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/add-two-numbers/)
+**Difficulty:** Medium · **Tags:** Linked List, Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/add-two-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
