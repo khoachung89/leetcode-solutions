@@ -1,6 +1,6 @@
 # 62. Unique Paths
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/unique-paths/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/unique-paths/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
