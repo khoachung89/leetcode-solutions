@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1352, Product of the Last K Numbers. Keep running products. The last k numbers are the whole product divided by the product just before them. A zero wipes the slate, since any window reaching it is zero anyway. Viewers play, pause, step or scrub, switch language, change speed and try random add and query calls.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["ProductOfNumbers", "add", "add", "add", "getProduct", "add", "add", "add", "getProduct", "getProduct"], [[], [4], [2], [3], [2], [0], [5], [2], [2], [3]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [["ProductOfNumbers", "add", "add", "add", "add", "add", "getProduct", "getProduct", "getProduct", "add", "getProduct"], [[], [3], [0], [2], [5], [4], [2], [3], [4], [8], [2]]] },
+    ex1: { name: ["Không có số 0", "No zeros"], input: [["ProductOfNumbers", "add", "add", "add", "getProduct", "getProduct"], [[], [6], [1], [5], [1], [3]]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const o = ["ProductOfNumbers"], a = [[]]; let c = 0; for (let q = r(3, 10); q--;) { if (c && r(0, 2) === 0) { o.push("getProduct"); a.push([r(1, c)]); } else { o.push("add"); a.push([r(0, 5)]); c++; } } return [o, a];
+  },
+  code: [
+    ["tích = [1]", "products = [1]"],
+    ["add(x):     x = 0     →     tích = [1]          (xóa sạch, làm lại)", "add(x):     x = 0     →     products = [1]          (wipe and start again)"],
+    ["    x khác 0     →     thêm vào cuối: số cuối · x", "    x is not 0     →     append: last one · x"],
+    ["getProduct(k):     k ≥ độ dài     →     trả về 0          (dính số 0)", "getProduct(k):     k ≥ length     →     return 0          (a zero is inside)"],
+    ["    trả về số cuối / số đứng trước nó k ô", "    return the last one / the one k places before it"],
+  ],
+
+  record([ops, args]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const X = [], answer = [null], T = [], out = []; let P = [1], z = 0; for (let q = 1; q < ops.length; q++) { const v = args[q][0]; if (ops[q] === "add") { X.push(v); if (v === 0) { P = [1]; z = X.length; } else P.push(P[P.length - 1] * v); answer.push(null); if (T.length < 20) T.push({ a: 1, v, n: X.length, P: [...P], z }); } else { const o = v >= P.length ? 0 : P[P.length - 1] / P[P.length - 1 - v]; answer.push(o); out.push(o); if (T.length < 20) T.push({ k: v, o, n: X.length, P: [...P], z, hi: P[P.length - 1], lo: v >= P.length ? null : P[P.length - 1 - v] }); } } const sm = T.length === ops.length - 1 && X.length <= 7 && T.every((t) => t.P.every((p) => p <= 9999)), la = T[T.length - 1] || { n: 0, P: [1], z: 0 }, tx = out.map((x) => num(x)).join("; "), te = out.map((x) => numE(x)).join(", "), few = out.length && out.length <= 8;
+    push(0, ["Tích của k số vừa thêm vào", "The product of the last k numbers"], ["Các số không âm được thêm lần lượt. Bất cứ lúc nào cũng phải trả lời ngay: <b>k số cuối</b> nhân với nhau bằng bao nhiêu?", "Non-negative numbers arrive one by one. At any moment we must say at once: what do the <b>last k</b> multiply to?"], { n: 0, P: null });
+    push(0, few ? [`Trả lời: ${tx}`, `Answers: ${te}`] : [`${num(out.length)} câu trả lời`, `${numE(out.length)} answer${es(out.length)}`], ["Dính một số 0 là cả tích bằng 0.", "A single zero makes the whole product 0."], { n: sm ? X.length : 0, P: null });
+    push(1, ["Nhân lại k số mỗi lần hỏi?", "Multiply k numbers at every question?"], ["k có thể tới <b>40.000</b>, và có hàng chục nghìn câu hỏi. Tức hàng trăm triệu phép nhân.", "k may be <b>40,000</b> with tens of thousands of questions: hundreds of millions of products."], { n: 0, P: null });
+    push(2, ["Giữ tích từ đầu tới từng chỗ", "Keep the product up to each place"], ["Như tổng tiền tố, nhưng <b>chia</b> thay vì trừ: tích k số cuối = tích tất cả / tích phần đứng trước chúng.", "Like prefix sums, but <b>divide</b> instead of subtract: the last k = everything / the part before them."], { n: 0, P: [1], z: 0, lines: [0] });
+    if (sm) T.forEach((t) => { if (t.a) push(2, [`add(${t.v})`, `add(${t.v})`], t.v ? [`Thêm tích mới: ${t.P[t.P.length - 2]} · ${t.v} = <b>${t.P[t.P.length - 1]}</b>.`, `Append the new product: ${t.P[t.P.length - 2]} · ${t.v} = <b>${t.P[t.P.length - 1]}</b>.`] : ["Đoạn nào chứa số 0 cũng cho 0, nên <b>xóa sạch</b> và bắt đầu lại từ 1.", "Any stretch with this zero gives 0, so <b>wipe everything</b> and start again from 1."], { n: t.n, P: t.P, z: t.z, nw: 1, lines: t.v ? [2] : [1] }); else push(2, [`getProduct(${t.k}) → ${t.o}`, `getProduct(${t.k}) → ${t.o}`], t.lo == null ? [`Từ số 0 gần nhất mới có ${t.P.length - 1} số, nên ${t.k} số cuối <b>dính số 0</b>.`, `Only ${t.P.length - 1} number${es(t.P.length - 1)} since the last zero, so the last ${t.k} <b>include a zero</b>.`] : [`${t.hi} / ${t.lo} = <b>${t.o}</b>.`, `${t.hi} / ${t.lo} = <b>${t.o}</b>.`], { n: t.n, P: t.P, z: t.z, w: t.k, qk: t.lo == null ? 0 : 1, eq: t.lo == null ? null : `${t.hi} / ${t.lo} = ${t.o}`, lines: t.lo == null ? [3] : [4] }); }); else push(2, ["Mỗi lệnh một phép tính", "One operation per call"], ["Nhân khi thêm, chia khi hỏi.", "Multiply on adding, divide on asking."], { n: 0, P: [1], z: 0, lines: [1, 2, 3, 4] });
+    end([few ? `<b>${tx}</b>.` : `Đã trả lời ${num(out.length)} câu.`, few ? `<b>${te}</b>.` : `${numE(out.length)} answered.`], ["Mỗi lệnh một phép nhân hoặc chia: <b>O(1)</b>.", "One product or division per call: <b>O(1)</b>."], ["Phép tính nào <b>đảo ngược được</b> cũng dùng được mẹo tiền tố. Chỉ cần coi chừng số 0.", "The prefix trick works for any operation you <b>can undo</b>. Just beware of zero."], { n: sm ? X.length : 0, P: sm ? la.P : null, z: la.z, lines: [] });
+    return { answer, steps, X: sm ? X : [], sm, tx: few && tx.length <= 30 ? tx : "✓", te: few && te.length <= 30 ? te : "✓", answer };
+  },
+
+  draw(st, g, { X, sm, tx, te }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(quá nhiều lệnh để vẽ)", "(too many calls to draw)"]); else { const m = X.length, sw = 44, u = Math.min(52, (W - sw - 8) / (m + 1)), x0 = Math.max(sw, W / 2 - ((m + 1) * u) / 2 + 16), Xc = (i) => x0 + (i + 0.5) * u, y1 = y + 20, y2 = y1 + 46; g.text("l1", x0 + u - 8, y1, ["số", "number"], { size: 13, c: "soft", a: "end" }); if (st.P) g.text("l2", x0 - 6, y2, ["tích", "prod."], { size: 13, c: "soft", a: "end" }); X.forEach((v, i) => { const on = i < st.n, w = st.w && on && i >= st.n - st.w, old = on && i < st.z; g.box("x" + i, Xc(i + 1), y1, u - 6, 32, { t: on ? String(v) : "", size: 17, bold: true, r: 7, c: !on ? "line" : w ? (st.qk ? "g2" : "red") : v === 0 ? "red" : old ? "soft" : "g0", fill: on ? "tint" : "pane", dash: !on, on: !!w || (!!st.nw && i === st.n - 1) }); }); if (st.P) st.P.forEach((p, j) => { const i = st.z + j, L = st.P.length, hi = st.qk && j === L - 1, lo = st.qk && j === L - 1 - st.w; g.box("p" + i, Xc(i), y2, u - 6, 30, { t: String(p), size: Math.max(11, Math.min(15, ((u - 10) / String(p).length) * 1.55)), bold: true, r: 7, c: hi ? "g2" : lo ? "g1" : "g3", fill: "tint", on: !!hi || !!lo || (!!st.nw && j === L - 1) }); }); y = y2 + 26; if (st.eq) chips("q", [st.eq], () => "g2", { size: 16, h: 30 }); else if (st.w && !st.qk) chips("q", [g.t(["dính số 0", "a zero inside"])], () => "red", { size: 15, h: 30 }); }
+    if (st.done) ans([tx, te]);
+    g.text("floor", 0, y, "");
+  },
+};
