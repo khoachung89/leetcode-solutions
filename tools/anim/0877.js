@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 877, Stone Game. What is left is always one stretch of the row. For each stretch keep how far the player to move can get ahead: a pile taken, minus the lead the other player then gets. Viewers play, pause, step or scrub, switch language, change speed and try random an even number of piles.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [[3, 8, 1, 4, 2, 5]] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 9, 1, 1, 5, 3]] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[5, 3, 4, 5]] },
     ex1: { name: ["Đống to nằm giữa", "A big pile inside"], input: [[1, 100, 1, 1]] },
   },
