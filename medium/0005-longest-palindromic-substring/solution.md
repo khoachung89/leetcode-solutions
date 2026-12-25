@@ -1,6 +1,6 @@
 # 5. Longest Palindromic Substring
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Dynamic Programming, Manacher · [Problem on LeetCode](https://leetcode.com/problems/longest-palindromic-substring/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Dynamic Programming, Manacher · [Problem on LeetCode](https://leetcode.com/problems/longest-palindromic-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
