@@ -1,6 +1,6 @@
 # 95. Unique Binary Search Trees II
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Backtracking, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/unique-binary-search-trees-ii/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Backtracking, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/unique-binary-search-trees-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
