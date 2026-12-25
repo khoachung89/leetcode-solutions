@@ -1,6 +1,6 @@
 # 57. Insert Interval
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/insert-interval/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/insert-interval/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
