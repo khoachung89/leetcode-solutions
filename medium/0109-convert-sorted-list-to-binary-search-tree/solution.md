@@ -1,6 +1,6 @@
 # 109. Convert Sorted List to Binary Search Tree
 
-**Difficulty:** Medium · **Tags:** Linked List, Divide and Conquer, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/)
+**Difficulty:** Medium · **Tags:** Linked List, Divide and Conquer, Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
