@@ -55,7 +55,7 @@ const PROBLEM = {
     const c = cells("a", A, (v, i) => (inside(i) ? (st.bad ? (i === st.win[1] ? "g1!" : "red") : st.done || !st.cnt ? "g2!" : i === st.win[1] ? "g0!" : "g0") : ""), { idx: false, max: 58 });
     const most = Math.max(...F.map((f) => f.length)), rows = Array.from({ length: most }, (_, i) => F.map((f) => f[i] ?? null));
     const y0 = y; F.forEach((f, i) => f.forEach((p, j) => g.text("f" + i + "_" + j, c.X(i), y0 + 8 + j * 17, p, { size: 14, bold: true, c: inside(i) ? "g0" : "soft" }))); y = y0 + most * 17 + 6; note("fn", ["thừa số nguyên tố của mỗi số", "the primes of each number"]);
-    if (st.cnt) { const has = P.filter((p) => st.cnt[p]); chips("p", P.map((p) => `${p} × ${st.cnt[p] || 0}`), (v, i) => (st.cnt[P[i]] ? (st.bad ? "red" : "g1") : "-"), { size: 14 }); chips("s", [[`${has.length} số nguyên tố, tối đa ${k}`, `${has.length} prime${has.length === 1 ? "" : "s"}, at most ${k}`]], () => (st.bad ? "red!" : "g1")); if (st.best !== undefined) chips("b", [[`tốt nhất ${st.best}`, `best ${st.best}`]], () => (st.best === answer ? "g2" : "")); }
+    if (st.cnt) { const has = P.filter((p) => st.cnt[p]); chips("p", P.map((p) => `${p} × ${st.cnt[p] || 0}`), (v, i) => (st.cnt[P[i]] ? (st.bad ? "red" : "g1") : "-"), { size: 14 }); note("pn", ["số nguyên tố × bao nhiêu số đang dùng nó", "prime × how many numbers use it"], { size: 13 }); chips("s", [[`${has.length} số nguyên tố, tối đa ${k}`, `${has.length} prime${has.length === 1 ? "" : "s"}, at most ${k}`]], () => (st.bad ? "red!" : "g1")); if (st.best !== undefined) chips("b", [[`tốt nhất ${st.best}`, `best ${st.best}`]], () => (st.best === answer ? "g2" : "")); }
     if (st.done) ans([`đáp án ${answer}`, `answer ${answer}`]);
     g.text("floor", 0, y, "");
   },
