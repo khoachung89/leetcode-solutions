@@ -1,6 +1,6 @@
 # 22. Generate Parentheses
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Backtracking, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/generate-parentheses/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Backtracking, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/generate-parentheses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
