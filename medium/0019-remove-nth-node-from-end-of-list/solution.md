@@ -1,6 +1,6 @@
 # 19. Remove Nth Node From End of List
 
-**Difficulty:** Medium · **Tags:** Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
