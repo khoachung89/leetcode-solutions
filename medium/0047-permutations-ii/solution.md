@@ -1,6 +1,6 @@
 # 47. Permutations II
 
-**Difficulty:** Medium · **Tags:** Array, Backtracking, Sorting · [Problem on LeetCode](https://leetcode.com/problems/permutations-ii/)
+**Difficulty:** Medium · **Tags:** Array, Backtracking, Sorting · [Problem on LeetCode](https://leetcode.com/problems/permutations-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
