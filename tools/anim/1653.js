@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1653, Minimum Deletions to Make String Balanced. When an a arrives after some b, somebody has to go: either this a, or every b before it. Keep the cheaper choice at each step. Viewers play, pause, step or scrub, switch language, change speed and try random strings of a and b.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: ["aababbaab"] },
+    main: { name: ["Ví dụ chính", "Main example"], input: ["abaaabbab"] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["bbaaaaabb"] },
     ex1: { name: ["Đã cân sẵn", "Already balanced"], input: ["aaabbb"] },
   },
