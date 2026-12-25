@@ -51,7 +51,7 @@ flowchart TD
 | 394 | [Decode String](#p0394) | Trung bình | Stack of (prefix, count) frames |
 | 402 | [Remove K Digits](#p0402) | Trung bình | Greedy monotonic increasing stack |
 | 456 | [132 Pattern](#p0456) | Trung bình | Monotonic stack from the right |
-| 496 | [Next Greater Element I](#p0496) | Dễ | Monotonic stack plus hash map |
+| 496 | [Next Greater Element I](#p0496) · [▶ Hoạt hình](../../easy/0496-next-greater-element-i/animation.html) | Dễ | Monotonic stack plus hash map |
 | 503 | [Next Greater Element II](#p0503) | Trung bình | Monotonic stack over two passes of the circular array |
 | 636 | [Exclusive Time of Functions](#p0636) | Trung bình | Call stack simulation with a running timestamp |
 | 678 | [Valid Parenthesis String](#p0678) | Trung bình | Greedy: track the range [lo, hi] of possible open-bracket counts |
@@ -1713,7 +1713,7 @@ flowchart LR
 
 ## <a id="p0496"></a>496. Next Greater Element I
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-i/) · [Lời giải 4 ngôn ngữ](../../easy/0496-next-greater-element-i/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-i/) · [Lời giải 4 ngôn ngữ](../../easy/0496-next-greater-element-i/) · **[▶ Xem hoạt hình](../../easy/0496-next-greater-element-i/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -83,7 +83,7 @@ flowchart TD
 | 437 | [Path Sum III](#p0437) | Trung bình | DFS with a hash map of prefix sums on the current path |
 | 449 | [Serialize and Deserialize BST](#p0449) | Trung bình | Preorder encoding rebuilt with value bounds |
 | 450 | [Delete Node in a BST](#p0450) | Trung bình | Iterative BST search, replace with in-order successor |
-| 501 | [Find Mode in Binary Search Tree](#p0501) | Dễ | In-order traversal counting runs of equal values |
+| 501 | [Find Mode in Binary Search Tree](#p0501) · [▶ Hoạt hình](../../easy/0501-find-mode-in-binary-search-tree/animation.html) | Dễ | In-order traversal counting runs of equal values |
 | 508 | [Most Frequent Subtree Sum](#p0508) | Trung bình | Post-order subtree sums counted in a hash map |
 | 513 | [Find Bottom Left Tree Value](#p0513) | Trung bình | Right-to-left BFS, the last node dequeued |
 | 515 | [Find Largest Value in Each Tree Row](#p0515) | Trung bình | Level-order BFS keeping each row's maximum |
@@ -4683,7 +4683,7 @@ flowchart LR
 
 ## <a id="p0501"></a>501. Find Mode in Binary Search Tree
 
-**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-mode-in-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0501-find-mode-in-binary-search-tree/)
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-mode-in-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../easy/0501-find-mode-in-binary-search-tree/) · **[▶ Xem hoạt hình](../../easy/0501-find-mode-in-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 3479. Fruits Into Baskets III
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/fruits-into-baskets-iii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/fruits-into-baskets-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

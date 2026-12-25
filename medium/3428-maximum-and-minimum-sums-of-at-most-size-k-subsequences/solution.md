@@ -1,6 +1,6 @@
 # 3428. Maximum and Minimum Sums of at Most Size K Subsequences
 
-**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Sorting, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences/)
+**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Sorting, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

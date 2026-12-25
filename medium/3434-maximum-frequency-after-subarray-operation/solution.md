@@ -1,6 +1,6 @@
 # 3434. Maximum Frequency After Subarray Operation
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-frequency-after-subarray-operation/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-frequency-after-subarray-operation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

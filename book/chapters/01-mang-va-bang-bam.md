@@ -32,14 +32,14 @@ flowchart TD
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
 | 1 | [Two Sum](#p0001) · [▶ Hoạt hình](../../easy/0001-two-sum/animation.html) | Dễ | One pass with a hash map from value to index |
-| 12 | [Integer to Roman](#p0012) | Trung bình | Greedy over a value table that includes the subtractive pairs |
+| 12 | [Integer to Roman](#p0012) · [▶ Hoạt hình](../../medium/0012-integer-to-roman/animation.html) | Trung bình | Greedy over a value table that includes the subtractive pairs |
 | 13 | [Roman to Integer](#p0013) · [▶ Hoạt hình](../../easy/0013-roman-to-integer/animation.html) | Dễ | Add each symbol, subtract it when a larger symbol follows |
 | 14 | [Longest Common Prefix](#p0014) · [▶ Hoạt hình](../../easy/0014-longest-common-prefix/animation.html) | Dễ | Vertical scan, column by column against the first word |
 | 36 | [Valid Sudoku](#p0036) · [▶ Hoạt hình](../../medium/0036-valid-sudoku/animation.html) | Trung bình | One pass with seen-sets (bitmasks) per row, column and box |
 | 41 | [First Missing Positive](#p0041) · [▶ Hoạt hình](../../hard/0041-first-missing-positive/animation.html) | Khó | In-place cyclic placement: value v goes to index v - 1 |
-| 49 | [Group Anagrams](#p0049) | Trung bình | Hash map keyed by each word's sorted letters |
+| 49 | [Group Anagrams](#p0049) · [▶ Hoạt hình](../../medium/0049-group-anagrams/animation.html) | Trung bình | Hash map keyed by each word's sorted letters |
 | 66 | [Plus One](#p0066) · [▶ Hoạt hình](../../easy/0066-plus-one/animation.html) | Dễ | Carry from the last digit; all nines grow by one digit |
-| 73 | [Set Matrix Zeroes](#p0073) | Trung bình | First row and column as zero markers (O(1) extra space) |
+| 73 | [Set Matrix Zeroes](#p0073) · [▶ Hoạt hình](../../medium/0073-set-matrix-zeroes/animation.html) | Trung bình | First row and column as zero markers (O(1) extra space) |
 | 128 | [Longest Consecutive Sequence](#p0128) | Trung bình | Hash set, counting runs only from their smallest value |
 | 169 | [Majority Element](#p0169) · [▶ Hoạt hình](../../easy/0169-majority-element/animation.html) | Dễ | Boyer-Moore majority vote |
 | 187 | [Repeated DNA Sequences](#p0187) | Trung bình | Sliding window with a 2-bit rolling encoding and hash sets |
@@ -67,8 +67,8 @@ flowchart TD
 | 448 | [Find All Numbers Disappeared in an Array](#p0448) · [▶ Hoạt hình](../../easy/0448-find-all-numbers-disappeared-in-an-array/animation.html) | Dễ | In-place sign marking |
 | 454 | [4Sum II](#p0454) | Trung bình | Hash map of pair sums (meet in the middle) |
 | 485 | [Max Consecutive Ones](#p0485) · [▶ Hoạt hình](../../easy/0485-max-consecutive-ones/animation.html) | Dễ | Single pass counting the current run |
-| 500 | [Keyboard Row](#p0500) | Dễ | Map each letter to its keyboard row |
-| 506 | [Relative Ranks](#p0506) | Dễ | Sort indices by score, write each place back |
+| 500 | [Keyboard Row](#p0500) · [▶ Hoạt hình](../../easy/0500-keyboard-row/animation.html) | Dễ | Map each letter to its keyboard row |
+| 506 | [Relative Ranks](#p0506) · [▶ Hoạt hình](../../easy/0506-relative-ranks/animation.html) | Dễ | Sort indices by score, write each place back |
 | 532 | [K-diff Pairs in an Array](#p0532) | Trung bình | Frequency map; look up x + k for each distinct value |
 | 554 | [Brick Wall](#p0554) | Trung bình | Hash map counting brick-edge positions |
 | 565 | [Array Nesting](#p0565) | Trung bình | Cycle decomposition of a permutation |
@@ -411,7 +411,7 @@ flowchart TD
 | 3404 | [Count Special Subsequences](#p3404) | Trung bình | Count reduced ratios of the left pair, look them up from the right pair |
 | 3423 | [Maximum Difference Between Adjacent Elements in a Circular Array](#p3423) | Dễ | Single pass with wrap-around index |
 | 3438 | [Find Valid Pair of Adjacent Digits in String](#p3438) | Dễ | Frequency count, then scan adjacent pairs |
-| 3447 | [Assign Elements to Groups with Constraints](#p3447) | Trung bình | Sieve over multiples |
+| 3447 | [Assign Elements to Groups with Constraints](#p3447) · [▶ Hoạt hình](../../medium/3447-assign-elements-to-groups-with-constraints/animation.html) | Trung bình | Sieve over multiples |
 | 3452 | [Sum of Good Numbers](#p3452) | Dễ | Direct scan |
 | 3467 | [Transform Array by Parity](#p3467) | Dễ | Count the evens |
 | 3471 | [Find the Largest Almost Missing Integer](#p3471) | Dễ | Case analysis on k with counting |
@@ -611,7 +611,7 @@ flowchart TD
 
 ## <a id="p0012"></a>12. Integer to Roman
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/integer-to-roman/) · [Lời giải 4 ngôn ngữ](../../medium/0012-integer-to-roman/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, String · [Đề bài trên LeetCode](https://leetcode.com/problems/integer-to-roman/) · [Lời giải 4 ngôn ngữ](../../medium/0012-integer-to-roman/) · **[▶ Xem hoạt hình](../../medium/0012-integer-to-roman/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1148,7 +1148,7 @@ flowchart TD
 
 ## <a id="p0049"></a>49. Group Anagrams
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/group-anagrams/) · [Lời giải 4 ngôn ngữ](../../medium/0049-group-anagrams/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/group-anagrams/) · [Lời giải 4 ngôn ngữ](../../medium/0049-group-anagrams/) · **[▶ Xem hoạt hình](../../medium/0049-group-anagrams/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1364,7 +1364,7 @@ Trong đa số trường hợp, vòng lặp dừng ngay ở chữ số cuối, n
 
 ## <a id="p0073"></a>73. Set Matrix Zeroes
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/set-matrix-zeroes/) · [Lời giải 4 ngôn ngữ](../../medium/0073-set-matrix-zeroes/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/set-matrix-zeroes/) · [Lời giải 4 ngôn ngữ](../../medium/0073-set-matrix-zeroes/) · **[▶ Xem hoạt hình](../../medium/0073-set-matrix-zeroes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4334,7 +4334,7 @@ Quy tắc ở mỗi phần tử rất gọn: gặp 1 thì nối dài, gặp 0 th
 
 ## <a id="p0500"></a>500. Keyboard Row
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/keyboard-row/) · [Lời giải 4 ngôn ngữ](../../easy/0500-keyboard-row/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/keyboard-row/) · [Lời giải 4 ngôn ngữ](../../easy/0500-keyboard-row/) · **[▶ Xem hoạt hình](../../easy/0500-keyboard-row/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4428,7 +4428,7 @@ flowchart TD
 
 ## <a id="p0506"></a>506. Relative Ranks
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/relative-ranks/) · [Lời giải 4 ngôn ngữ](../../easy/0506-relative-ranks/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/relative-ranks/) · [Lời giải 4 ngôn ngữ](../../easy/0506-relative-ranks/) · **[▶ Xem hoạt hình](../../easy/0506-relative-ranks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -39911,7 +39911,7 @@ Lưu ý điều kiện "khác nhau" không thừa: với `"22"` chữ số 2 xu�
 
 ## <a id="p3447"></a>3447. Assign Elements to Groups with Constraints
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-elements-to-groups-with-constraints/) · [Lời giải 4 ngôn ngữ](../../medium/3447-assign-elements-to-groups-with-constraints/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/assign-elements-to-groups-with-constraints/) · [Lời giải 4 ngôn ngữ](../../medium/3447-assign-elements-to-groups-with-constraints/) · **[▶ Xem hoạt hình](../../medium/3447-assign-elements-to-groups-with-constraints/animation.html)**
 
 ### Bài toán hỏi gì
 

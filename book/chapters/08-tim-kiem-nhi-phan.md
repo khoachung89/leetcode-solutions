@@ -44,7 +44,7 @@ flowchart TD
 | 34 | [Find First and Last Position of Element in Sorted Array](#p0034) · [▶ Hoạt hình](../../medium/0034-find-first-and-last-position-of-element-in-sorted-array/animation.html) | Trung bình | Two lower-bound binary searches (target and target + 1) |
 | 35 | [Search Insert Position](#p0035) · [▶ Hoạt hình](../../easy/0035-search-insert-position/animation.html) | Dễ | Lower-bound binary search for the first value >= target |
 | 69 | [Sqrt(x)](#p0069) · [▶ Hoạt hình](../../easy/0069-sqrtx/animation.html) | Dễ | Binary search for the largest r with r * r <= x |
-| 74 | [Search a 2D Matrix](#p0074) | Trung bình | Binary search over the matrix read as one flat sorted array |
+| 74 | [Search a 2D Matrix](#p0074) · [▶ Hoạt hình](../../medium/0074-search-a-2d-matrix/animation.html) | Trung bình | Binary search over the matrix read as one flat sorted array |
 | 81 | [Search in Rotated Sorted Array II](#p0081) | Trung bình | Binary search on the sorted half, shrinking both ends when duplicates hide it |
 | 153 | [Find Minimum in Rotated Sorted Array](#p0153) | Trung bình | Binary search comparing the middle with the right end |
 | 154 | [Find Minimum in Rotated Sorted Array II](#p0154) · [▶ Hoạt hình](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/animation.html) | Khó | Binary search against the right end, shrinking by one on ties |
@@ -125,9 +125,9 @@ flowchart TD
 | 3398 | [Smallest Substring With Identical Characters I](#p3398) · [▶ Hoạt hình](../../hard/3398-smallest-substring-with-identical-characters-i/animation.html) | Khó | Binary search on the answer, run splitting |
 | 3399 | [Smallest Substring With Identical Characters II](#p3399) · [▶ Hoạt hình](../../hard/3399-smallest-substring-with-identical-characters-ii/animation.html) | Khó | Binary search on the answer, run splitting |
 | 3449 | [Maximize the Minimum Game Score](#p3449) · [▶ Hoạt hình](../../hard/3449-maximize-the-minimum-game-score/animation.html) | Khó | Binary search on the answer with greedy check |
-| 3453 | [Separate Squares I](#p3453) | Trung bình | Sweep line over y with exact area |
+| 3453 | [Separate Squares I](#p3453) · [▶ Hoạt hình](../../medium/3453-separate-squares-i/animation.html) | Trung bình | Sweep line over y with exact area |
 | 3464 | [Maximize the Distance Between Points on a Square](#p3464) · [▶ Hoạt hình](../../hard/3464-maximize-the-distance-between-points-on-a-square/animation.html) | Khó | Binary search on the answer with a greedy walk around the perimeter |
-| 3488 | [Closest Equal Element Queries](#p3488) | Trung bình | Group indices by value, circular neighbours |
+| 3488 | [Closest Equal Element Queries](#p3488) · [▶ Hoạt hình](../../medium/3488-closest-equal-element-queries/animation.html) | Trung bình | Group indices by value, circular neighbours |
 | 3508 | [Implement Router](#p3508) · [▶ Hoạt hình](../../medium/3508-implement-router/animation.html) | Trung bình | Queue + per-destination timestamp lists with binary search |
 | 3532 | [Path Existence Queries in a Graph I](#p3532) · [▶ Hoạt hình](../../medium/3532-path-existence-queries-in-a-graph-i/animation.html) | Trung bình | Component labels from gaps in a sorted array |
 | 3534 | [Path Existence Queries in a Graph II](#p3534) · [▶ Hoạt hình](../../hard/3534-path-existence-queries-in-a-graph-ii/animation.html) | Khó | Sort, two-pointer reach, binary lifting over greedy jumps |
@@ -715,7 +715,7 @@ Về tràn số: `mid` có thể tới khoảng 10⁹, `mid * mid` khoảng 10¹
 
 ## <a id="p0074"></a>74. Search a 2D Matrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0074-search-a-2d-matrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0074-search-a-2d-matrix/) · **[▶ Xem hoạt hình](../../medium/0074-search-a-2d-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9627,7 +9627,7 @@ flowchart LR
 
 ## <a id="p3453"></a>3453. Separate Squares I
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/separate-squares-i/) · [Lời giải 4 ngôn ngữ](../../medium/3453-separate-squares-i/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/separate-squares-i/) · [Lời giải 4 ngôn ngữ](../../medium/3453-separate-squares-i/) · **[▶ Xem hoạt hình](../../medium/3453-separate-squares-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9850,7 +9850,7 @@ Ví dụ `side = 2`, bốn góc: tọa độ chu vi là 0, 2, 4, 6. Với `d = 2
 
 ## <a id="p3488"></a>3488. Closest Equal Element Queries
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-equal-element-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3488-closest-equal-element-queries/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/closest-equal-element-queries/) · [Lời giải 4 ngôn ngữ](../../medium/3488-closest-equal-element-queries/) · **[▶ Xem hoạt hình](../../medium/3488-closest-equal-element-queries/animation.html)**
 
 ### Bài toán hỏi gì
 

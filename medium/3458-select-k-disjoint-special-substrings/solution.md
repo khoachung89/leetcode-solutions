@@ -1,6 +1,6 @@
 # 3458. Select K Disjoint Special Substrings
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/select-k-disjoint-special-substrings/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/select-k-disjoint-special-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

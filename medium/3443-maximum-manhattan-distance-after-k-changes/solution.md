@@ -1,6 +1,6 @@
 # 3443. Maximum Manhattan Distance After K Changes
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-k-changes/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-manhattan-distance-after-k-changes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

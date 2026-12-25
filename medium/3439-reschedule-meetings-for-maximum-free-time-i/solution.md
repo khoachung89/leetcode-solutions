@@ -1,6 +1,6 @@
 # 3439. Reschedule Meetings for Maximum Free Time I
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-i/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

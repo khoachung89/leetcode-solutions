@@ -1,6 +1,6 @@
 # 496. Next Greater Element I
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/next-greater-element-i/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/next-greater-element-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

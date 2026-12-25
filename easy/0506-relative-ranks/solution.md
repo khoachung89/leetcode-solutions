@@ -1,6 +1,6 @@
 # 506. Relative Ranks
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/relative-ranks/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/relative-ranks/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

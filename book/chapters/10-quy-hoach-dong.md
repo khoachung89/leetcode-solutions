@@ -363,18 +363,18 @@ flowchart TD
 | 3409 | [Longest Subsequence With Decreasing Adjacent Difference](#p3409) | Trung bình | DP over (last value, last difference) with suffix maxima |
 | 3410 | [Maximize Subarray Sum After Removing All Occurrences of One Element](#p3410) · [▶ Hoạt hình](../../hard/3410-maximize-subarray-sum-after-removing-all-occurrences-of-one-element/animation.html) | Khó | Segment tree of max-subarray nodes; zero out each negative value in turn |
 | 3414 | [Maximum Score of Non-overlapping Intervals](#p3414) · [▶ Hoạt hình](../../hard/3414-maximum-score-of-non-overlapping-intervals/animation.html) | Khó | DP over (position in start order, intervals left) carrying weight and index list |
-| 3418 | [Maximum Amount of Money Robot Can Earn](#p3418) | Trung bình | Grid DP with an extra dimension for neutralisations used |
-| 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](#p3428) | Trung bình | Sort and count each element's contribution with binomials |
-| 3429 | [Paint House IV](#p3429) | Trung bình | DP over mirrored pairs from the ends inward |
-| 3434 | [Maximum Frequency After Subarray Operation](#p3434) | Trung bình | Kadane's algorithm per candidate value |
+| 3418 | [Maximum Amount of Money Robot Can Earn](#p3418) · [▶ Hoạt hình](../../medium/3418-maximum-amount-of-money-robot-can-earn/animation.html) | Trung bình | Grid DP with an extra dimension for neutralisations used |
+| 3428 | [Maximum and Minimum Sums of at Most Size K Subsequences](#p3428) · [▶ Hoạt hình](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/animation.html) | Trung bình | Sort and count each element's contribution with binomials |
+| 3429 | [Paint House IV](#p3429) · [▶ Hoạt hình](../../medium/3429-paint-house-iv/animation.html) | Trung bình | DP over mirrored pairs from the ends inward |
+| 3434 | [Maximum Frequency After Subarray Operation](#p3434) · [▶ Hoạt hình](../../medium/3434-maximum-frequency-after-subarray-operation/animation.html) | Trung bình | Kadane's algorithm per candidate value |
 | 3441 | [Minimum Cost Good Caption](#p3441) · [▶ Hoạt hình](../../hard/3441-minimum-cost-good-caption/animation.html) | Khó | Suffix DP over runs with greedy rebuild |
 | 3448 | [Count Substrings Divisible By Last Digit](#p3448) · [▶ Hoạt hình](../../hard/3448-count-substrings-divisible-by-last-digit/animation.html) | Khó | DP on remainders for each divisor |
-| 3458 | [Select K Disjoint Special Substrings](#p3458) | Trung bình | Closed intervals per character, then greedy interval scheduling |
+| 3458 | [Select K Disjoint Special Substrings](#p3458) · [▶ Hoạt hình](../../medium/3458-select-k-disjoint-special-substrings/animation.html) | Trung bình | Closed intervals per character, then greedy interval scheduling |
 | 3459 | [Length of Longest V-Shaped Diagonal Segment](#p3459) · [▶ Hoạt hình](../../hard/3459-length-of-longest-v-shaped-diagonal-segment/animation.html) | Khó | DP per diagonal direction with and without the turn |
-| 3469 | [Find Minimum Cost to Remove Array Elements](#p3469) | Trung bình | DP over (carried element, position) |
-| 3472 | [Longest Palindromic Subsequence After at Most K Operations](#p3472) | Trung bình | Interval DP with an operation budget |
-| 3473 | [Sum of K Subarrays With Length at Least M](#p3473) | Trung bình | Layered DP with running prefix-sum maximum |
-| 3489 | [Zero Array Transformation IV](#p3489) | Trung bình | Per-index subset-sum DP over the queries |
+| 3469 | [Find Minimum Cost to Remove Array Elements](#p3469) · [▶ Hoạt hình](../../medium/3469-find-minimum-cost-to-remove-array-elements/animation.html) | Trung bình | DP over (carried element, position) |
+| 3472 | [Longest Palindromic Subsequence After at Most K Operations](#p3472) · [▶ Hoạt hình](../../medium/3472-longest-palindromic-subsequence-after-at-most-k-operations/animation.html) | Trung bình | Interval DP with an operation budget |
+| 3473 | [Sum of K Subarrays With Length at Least M](#p3473) · [▶ Hoạt hình](../../medium/3473-sum-of-k-subarrays-with-length-at-least-m/animation.html) | Trung bình | Layered DP with running prefix-sum maximum |
+| 3489 | [Zero Array Transformation IV](#p3489) · [▶ Hoạt hình](../../medium/3489-zero-array-transformation-iv/animation.html) | Trung bình | Per-index subset-sum DP over the queries |
 | 3490 | [Count Beautiful Numbers](#p3490) · [▶ Hoạt hình](../../hard/3490-count-beautiful-numbers/animation.html) | Khó | Digit DP over (digit sum, digit product) |
 | 3500 | [Minimum Cost to Divide Array Into Subarrays](#p3500) · [▶ Hoạt hình](../../hard/3500-minimum-cost-to-divide-array-into-subarrays/animation.html) | Khó | Partition DP with suffix-sum rewrite of the index term |
 | 3504 | [Longest Palindrome After Substring Concatenation II](#p3504) · [▶ Hoạt hình](../../hard/3504-longest-palindrome-after-substring-concatenation-ii/animation.html) | Khó | Mirror-match DP plus longest palindrome at each end |
@@ -35375,7 +35375,7 @@ Lưu ý: ít khoảng hơn **không** tự động thắng; chỉ thứ tự t�
 
 ## <a id="p3418"></a>3418. Maximum Amount of Money Robot Can Earn
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-amount-of-money-robot-can-earn/) · [Lời giải 4 ngôn ngữ](../../medium/3418-maximum-amount-of-money-robot-can-earn/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-amount-of-money-robot-can-earn/) · [Lời giải 4 ngôn ngữ](../../medium/3418-maximum-amount-of-money-robot-can-earn/) · **[▶ Xem hoạt hình](../../medium/3418-maximum-amount-of-money-robot-can-earn/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -35486,7 +35486,7 @@ flowchart LR
 
 ## <a id="p3428"></a>3428. Maximum and Minimum Sums of at Most Size K Subsequences
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming, Sorting, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming, Sorting, Combinatorics · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/) · **[▶ Xem hoạt hình](../../medium/3428-maximum-and-minimum-sums-of-at-most-size-k-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -35595,7 +35595,7 @@ flowchart TD
 
 ## <a id="p3429"></a>3429. Paint House IV
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/paint-house-iv/) · [Lời giải 4 ngôn ngữ](../../medium/3429-paint-house-iv/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/paint-house-iv/) · [Lời giải 4 ngôn ngữ](../../medium/3429-paint-house-iv/) · **[▶ Xem hoạt hình](../../medium/3429-paint-house-iv/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -35703,7 +35703,7 @@ Ví dụ `n = 4`, chi phí `[[3,5,7],[6,2,9],[4,8,1],[7,3,5]]`: chọn nhà 0 m�
 
 ## <a id="p3434"></a>3434. Maximum Frequency After Subarray Operation
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-after-subarray-operation/) · [Lời giải 4 ngôn ngữ](../../medium/3434-maximum-frequency-after-subarray-operation/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Dynamic Programming, Greedy, Enumeration, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-frequency-after-subarray-operation/) · [Lời giải 4 ngôn ngữ](../../medium/3434-maximum-frequency-after-subarray-operation/) · **[▶ Xem hoạt hình](../../medium/3434-maximum-frequency-after-subarray-operation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -36025,7 +36025,7 @@ Cộng thêm chuỗi `"3"` (đếm khi đọc chữ số 3, bảng `d = 3`), đ�
 
 ## <a id="p3458"></a>3458. Select K Disjoint Special Substrings
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Dynamic Programming, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/select-k-disjoint-special-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3458-select-k-disjoint-special-substrings/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Dynamic Programming, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/select-k-disjoint-special-substrings/) · [Lời giải 4 ngôn ngữ](../../medium/3458-select-k-disjoint-special-substrings/) · **[▶ Xem hoạt hình](../../medium/3458-select-k-disjoint-special-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -36263,7 +36263,7 @@ Ví dụ một đoạn độ dài 5: `1 → 2 → 0` đi xuống-phải, rẽ sa
 
 ## <a id="p3469"></a>3469. Find Minimum Cost to Remove Array Elements
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-cost-to-remove-array-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3469-find-minimum-cost-to-remove-array-elements/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-cost-to-remove-array-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3469-find-minimum-cost-to-remove-array-elements/) · **[▶ Xem hoạt hình](../../medium/3469-find-minimum-cost-to-remove-array-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -36372,7 +36372,7 @@ flowchart LR
 
 ## <a id="p3472"></a>3472. Longest Palindromic Subsequence After at Most K Operations
 
-**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindromic-subsequence-after-at-most-k-operations/) · [Lời giải 4 ngôn ngữ](../../medium/3472-longest-palindromic-subsequence-after-at-most-k-operations/)
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-palindromic-subsequence-after-at-most-k-operations/) · [Lời giải 4 ngôn ngữ](../../medium/3472-longest-palindromic-subsequence-after-at-most-k-operations/) · **[▶ Xem hoạt hình](../../medium/3472-longest-palindromic-subsequence-after-at-most-k-operations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -36482,7 +36482,7 @@ Thứ tự tính: `i` đi từ phải sang trái, `j` từ trái sang phải; t�
 
 ## <a id="p3473"></a>3473. Sum of K Subarrays With Length at Least M
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-k-subarrays-with-length-at-least-m/) · [Lời giải 4 ngôn ngữ](../../medium/3473-sum-of-k-subarrays-with-length-at-least-m/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-k-subarrays-with-length-at-least-m/) · [Lời giải 4 ngôn ngữ](../../medium/3473-sum-of-k-subarrays-with-length-at-least-m/) · **[▶ Xem hoạt hình](../../medium/3473-sum-of-k-subarrays-with-length-at-least-m/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -36594,7 +36594,7 @@ Trạng thái không đạt được (ví dụ chưa đủ chỗ cho `t` đoạn
 
 ## <a id="p3489"></a>3489. Zero Array Transformation IV
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/zero-array-transformation-iv/) · [Lời giải 4 ngôn ngữ](../../medium/3489-zero-array-transformation-iv/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/zero-array-transformation-iv/) · [Lời giải 4 ngôn ngữ](../../medium/3489-zero-array-transformation-iv/) · **[▶ Xem hoạt hình](../../medium/3489-zero-array-transformation-iv/animation.html)**
 
 ### Bài toán hỏi gì
 

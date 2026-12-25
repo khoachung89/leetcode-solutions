@@ -209,11 +209,11 @@ flowchart TD
 | 3301 | [Maximize the Total Height of Unique Towers](#p3301) | Trung bình | Sort descending and cap each height |
 | 3362 | [Zero Array Transformation III](#p3362) | Trung bình | Sweep with a max-heap of right ends, greedily keeping the farthest-reaching queries |
 | 3397 | [Maximum Number of Distinct Elements After Operations](#p3397) | Trung bình | Sort and greedily take the smallest free value |
-| 3424 | [Minimum Cost to Make Arrays Identical](#p3424) | Trung bình | Compare direct cost with sorted matching plus k |
-| 3440 | [Reschedule Meetings for Maximum Free Time II](#p3440) | Trung bình | Prefix and suffix maximum of gaps |
-| 3457 | [Eat Pizzas!](#p3457) | Trung bình | Sort, then greedily take the heaviest for odd days |
-| 3462 | [Maximum Sum With at Most K Elements](#p3462) | Trung bình | Take each row's best, then the global top k |
-| 3478 | [Choose K Elements With Maximum Sum](#p3478) | Trung bình | Sort by key and keep top k in a min-heap |
+| 3424 | [Minimum Cost to Make Arrays Identical](#p3424) · [▶ Hoạt hình](../../medium/3424-minimum-cost-to-make-arrays-identical/animation.html) | Trung bình | Compare direct cost with sorted matching plus k |
+| 3440 | [Reschedule Meetings for Maximum Free Time II](#p3440) · [▶ Hoạt hình](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/animation.html) | Trung bình | Prefix and suffix maximum of gaps |
+| 3457 | [Eat Pizzas!](#p3457) · [▶ Hoạt hình](../../medium/3457-eat-pizzas/animation.html) | Trung bình | Sort, then greedily take the heaviest for odd days |
+| 3462 | [Maximum Sum With at Most K Elements](#p3462) · [▶ Hoạt hình](../../medium/3462-maximum-sum-with-at-most-k-elements/animation.html) | Trung bình | Take each row's best, then the global top k |
+| 3478 | [Choose K Elements With Maximum Sum](#p3478) · [▶ Hoạt hình](../../medium/3478-choose-k-elements-with-maximum-sum/animation.html) | Trung bình | Sort by key and keep top k in a min-heap |
 | 3547 | [Maximum Sum of Edge Values in a Graph](#p3547) · [▶ Hoạt hình](../../hard/3547-maximum-sum-of-edge-values-in-a-graph/animation.html) | Khó | Greedy zigzag placement around the largest value |
 | 3576 | [Transform Array to All Equal Elements](#p3576) · [▶ Hoạt hình](../../medium/3576-transform-array-to-all-equal-elements/animation.html) | Trung bình | Greedy left-to-right pair flips for each target |
 | 3587 | [Minimum Adjacent Swaps to Alternate Parity](#p3587) · [▶ Hoạt hình](../../medium/3587-minimum-adjacent-swaps-to-alternate-parity/animation.html) | Trung bình | Greedy matching of evens to target slots |
@@ -18934,7 +18934,7 @@ flowchart TD
 
 ## <a id="p3424"></a>3424. Minimum Cost to Make Arrays Identical
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-arrays-identical/) · [Lời giải 4 ngôn ngữ](../../medium/3424-minimum-cost-to-make-arrays-identical/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-to-make-arrays-identical/) · [Lời giải 4 ngôn ngữ](../../medium/3424-minimum-cost-to-make-arrays-identical/) · **[▶ Xem hoạt hình](../../medium/3424-minimum-cost-to-make-arrays-identical/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19038,7 +19038,7 @@ flowchart LR
 
 ## <a id="p3440"></a>3440. Reschedule Meetings for Maximum Free Time II
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/reschedule-meetings-for-maximum-free-time-ii/) · [Lời giải 4 ngôn ngữ](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/) · **[▶ Xem hoạt hình](../../medium/3440-reschedule-meetings-for-maximum-free-time-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19148,7 +19148,7 @@ Vì sao phải loại hai khoảng kề? Nếu đặt cuộc họp lại vào ch
 
 ## <a id="p3457"></a>3457. Eat Pizzas!
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/eat-pizzas/) · [Lời giải 4 ngôn ngữ](../../medium/3457-eat-pizzas/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/eat-pizzas/) · [Lời giải 4 ngôn ngữ](../../medium/3457-eat-pizzas/) · **[▶ Xem hoạt hình](../../medium/3457-eat-pizzas/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19250,7 +19250,7 @@ flowchart TD
 
 ## <a id="p3462"></a>3462. Maximum Sum With at Most K Elements
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-with-at-most-k-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3462-maximum-sum-with-at-most-k-elements/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-sum-with-at-most-k-elements/) · [Lời giải 4 ngôn ngữ](../../medium/3462-maximum-sum-with-at-most-k-elements/) · **[▶ Xem hoạt hình](../../medium/3462-maximum-sum-with-at-most-k-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19354,7 +19354,7 @@ flowchart TD
 
 ## <a id="p3478"></a>3478. Choose K Elements With Maximum Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/choose-k-elements-with-maximum-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3478-choose-k-elements-with-maximum-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/choose-k-elements-with-maximum-sum/) · [Lời giải 4 ngôn ngữ](../../medium/3478-choose-k-elements-with-maximum-sum/) · **[▶ Xem hoạt hình](../../medium/3478-choose-k-elements-with-maximum-sum/animation.html)**
 
 ### Bài toán hỏi gì
 

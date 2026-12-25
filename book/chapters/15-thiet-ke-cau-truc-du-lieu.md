@@ -100,7 +100,7 @@ flowchart TD
 | 3242 | [Design Neighbor Sum Service](#p3242) | Dễ | Map each value to its cell, then sum the in-grid neighbours |
 | 3275 | [K-th Nearest Obstacle Queries](#p3275) | Trung bình | Max-heap of the k smallest distances |
 | 3408 | [Design Task Manager](#p3408) | Trung bình | Max-heap with lazy deletion checked against a hash map |
-| 3484 | [Design Spreadsheet](#p3484) | Trung bình | Hash map of set cells and formula parsing |
+| 3484 | [Design Spreadsheet](#p3484) · [▶ Hoạt hình](../../medium/3484-design-spreadsheet/animation.html) | Trung bình | Hash map of set cells and formula parsing |
 | 3636 | [Threshold Majority Queries](#p3636) · [▶ Hoạt hình](../../hard/3636-threshold-majority-queries/animation.html) | Khó | Rollback Mo's algorithm |
 | 3709 | [Design Exam Scores Tracker](#p3709) · [▶ Hoạt hình](../../medium/3709-design-exam-scores-tracker/animation.html) | Trung bình | Prefix sums with binary search |
 | 3815 | [Design Auction System](#p3815) · [▶ Hoạt hình](../../medium/3815-design-auction-system/animation.html) | Trung bình | Per-item max-heap with lazy deletion, checked against a bid map |
@@ -7837,7 +7837,7 @@ stateDiagram-v2
 
 ## <a id="p3484"></a>3484. Design Spreadsheet
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/design-spreadsheet/) · [Lời giải 4 ngôn ngữ](../../medium/3484-design-spreadsheet/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/design-spreadsheet/) · [Lời giải 4 ngôn ngữ](../../medium/3484-design-spreadsheet/) · **[▶ Xem hoạt hình](../../medium/3484-design-spreadsheet/animation.html)**
 
 ### Bài toán hỏi gì
 

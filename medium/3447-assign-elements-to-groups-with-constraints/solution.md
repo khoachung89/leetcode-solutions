@@ -1,6 +1,6 @@
 # 3447. Assign Elements to Groups with Constraints
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/assign-elements-to-groups-with-constraints/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/assign-elements-to-groups-with-constraints/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

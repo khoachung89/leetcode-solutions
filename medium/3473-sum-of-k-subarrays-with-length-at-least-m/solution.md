@@ -1,6 +1,6 @@
 # 3473. Sum of K Subarrays With Length at Least M
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-k-subarrays-with-length-at-least-m/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-k-subarrays-with-length-at-least-m/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
