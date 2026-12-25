@@ -178,7 +178,7 @@ const PROBLEM = {
     const S = Array.from({ length: p }, (_, i) => i), side = A.map((v, i) => [`đèn ${i + 1}`, `light ${i + 1}`]);
     const t = table("l", A.map((v) => S.map((s) => (s < v ? "" : ""))), (v, i, j) => (j < A[i] ? "g2" : "red") + (st.best && i !== at ? "-" : ""), { top: S, side, sw: 50, max: 38, h: 30 });
     note("ln", ["xanh: đi, đỏ: chờ; số là giây trong chu kỳ", "green: go, red: wait; numbers are seconds"], { size: 13 });
-    if (st.cars) { const l = log[st.q], u = l && l.u; const c = table("k", [S.map((s) => { const n = log.filter((q) => q.u === s).length; return n ? (n > 1 ? "🚗" + n : "🚗") : ""; })], (v, i, j) => (j === u ? (l.wait && st.best ? "red!" : st.best ? "g2!" : "g0!") : l && st.wait && j > u ? "red" : ""), { side: [["xe đến", "cars"]], sw: 50, max: 38, h: 34, size: 16 }); note("cn", ["mỗi xe ở giây t mod chu kỳ", "each car at second t mod cycle"], { size: 13 }); }
+    if (st.cars) { const l = log[st.q], u = l && l.u; const c = table("k", [S.map((s) => { const n = log.filter((q) => q.u === s).length; return n ? (n > 1 ? "●" + n : "●") : ""; })], (v, i, j) => (j === u ? (l.wait && st.best ? "red!" : st.best ? "g2!" : "g0!") : l && st.wait && j > u ? "red" : ""), { side: [["xe đến", "cars"]], sw: 50, max: 38, h: 34, size: 16 }); note("cn", ["mỗi xe ở giây t mod chu kỳ", "each car at second t mod cycle"], { size: 13 }); }
     chips("c", C.map((v) => v), (v, i) => (i === st.q ? "g0!" : "")); note("an", ["thời điểm các xe đến", "arrival times"], { size: 13 });
     if (st.w !== undefined) chips("w", [[`chờ ${st.wait}`, `wait ${st.wait}`], [`lâu nhất ${st.w}`, `longest ${st.w}`]], (v, i) => (i ? (st.w === answer ? "g1" : "") : st.wait ? "red" : "g2"));
     if (st.done) ans([`đáp án ${answer}`, `answer ${answer}`]);
