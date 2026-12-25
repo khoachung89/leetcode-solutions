@@ -1,6 +1,6 @@
 # 139. Word Break
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Dynamic Programming, Trie, Memoization, Brute-Force Search · [Problem on LeetCode](https://leetcode.com/problems/word-break/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Dynamic Programming, Trie, Memoization, Brute-Force Search · [Problem on LeetCode](https://leetcode.com/problems/word-break/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
