@@ -1,0 +1,50 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1023, Camelcase Matching. Every letter of the word is either matched with the pattern or was put in, and only small letters may be put in. One pointer per word settles it. Viewers play, pause, step or scrub, switch language, change speed and try random a few words and a pattern.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [["FootBall", "FooBarTest", "ForBid", "FrogBeat"], "FoBa"] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [["FooBar", "FooBarTest", "FootBall", "FrameBuffer", "ForceFeedBack"], "FB"] },
+    ex1: { name: ["Mẫu có chữ thường", "Small letters in the pattern"], input: [["Ab", "AB", "aAbb"], "Ab"] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const w = (n) => arr(n, () => "aabAB"[r(0, 4)]).join(""), p = w(r(1, 3)); return [arr(r(1, 4), () => { if (r(0, 2)) return [...p].map((c) => (r(0, 1) ? "ab"[r(0, 1)] : "") + c).join("") + (r(0, 3) ? "" : "AB"[r(0, 1)]); return w(r(1, 7)); }), p];
+  },
+  code: [
+    ["với mỗi từ:     j = 0          (chữ tiếp theo của mẫu)", "for each word:     j = 0          (next letter of the pattern)"],
+    ["    với mỗi chữ c của từ:", "    for each letter c of the word:"],
+    ["        c = mẫu[j]:     khớp,     j + 1", "        c = pattern[j]:     matched,     j + 1"],
+    ["        c là chữ hoa:     sai, chữ hoa không được chèn", "        c is a capital:     false, capitals cannot be put in"],
+    ["    đúng khi j đã đi hết mẫu", "    true when j has passed the whole pattern"],
+  ],
+
+  record([Q, p]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const up = (c) => c >= "A" && c <= "Z", R = Q.map((q) => { const s = []; let j = 0, bad = -1; for (let i = 0; i < q.length; i++) { if (j < p.length && q[i] === p[j]) { s.push(1); j++; } else if (up(q[i])) { s.push(2); bad = i; break; } else s.push(0); } return { s, j, bad, ok: bad < 0 && j === p.length }; }), answer = R.map((x) => x.ok), sub = Q.map((q) => { let j = 0; for (const c of q) if (c === p[j]) j++; return j === p.length; }), wr = sub.filter((x, i) => x !== answer[i]).length, wi = sub.findIndex((x, i) => x !== answer[i]), n = Q.length, sm = n <= 6 && Q.every((q) => q.length <= 14) && p.length <= 10, yes = answer.filter(Boolean).length;
+    push(0, [`Chèn chữ thường vào ${sm ? p : "mẫu"} có ra từ này không?`, `Can small letters turn ${sm ? p : "the pattern"} into the word?`], ["Được chèn bao nhiêu <b>chữ thường</b> cũng được, ở bất cứ đâu. Không được chèn chữ hoa. Trả lời cho từng từ.", "Any number of <b>small letters</b> may be put in, anywhere. Capitals may not. Answer for each word."], { k: 0 });
+    push(0, [`${num(yes)} / ${num(n)} từ làm được`, `${numE(yes)} of ${numE(n)} word${es(n)} can be made`], ["Xanh: khớp với mẫu. Xám: chữ thường chèn thêm. Đỏ: chữ hoa thừa.", "Green: matches the pattern. Grey: a small letter put in. Red: an extra capital."], { k: n });
+    push(1, ["Chỉ cần mẫu nằm trong từ theo thứ tự?", "Is it enough that the pattern occurs in order?"], wi >= 0 ? [`${sm ? Q[wi] : "Có từ"} có đủ các chữ của mẫu theo thứ tự, nhưng <b>còn thừa chữ hoa</b>, mà chữ hoa thì không được chèn.`, `${sm ? Q[wi] : "One word"} has all pattern letters in order, but <b>a capital is left over</b>, and capitals cannot be put in.`] : ["Chưa đủ: nếu còn thừa chữ hoa nào thì từ đó không làm ra được.", "Not enough: if any capital is left over, the word cannot be made."], { k: 0, t: wi });
+    push(2, ["Mỗi chữ: khớp, hoặc là chữ chèn vào", "Each letter: matched, or put in"], ["Đi từ trái sang, gặp chữ trùng với mẫu thì <b>khớp ngay</b>. Khớp sớm không bao giờ tệ hơn khớp muộn. Chữ không khớp phải là <b>chữ thường</b>.", "Go from the left and <b>match at once</b> when the letter fits. Early is never worse than late. An unmatched letter must be <b>small</b>."], { k: 0, lines: [0, 1] });
+    if (sm) Q.forEach((q, k) => { const x = R[k]; if (k === 0 && q.length <= 9) { let j = 0; for (let i = 0; i < x.s.length; i++) { const s = x.s[i]; if (s === 1) j++; push(2, s === 1 ? [`${q[i]}: khớp với mẫu`, `${q[i]}: matches the pattern`] : s ? [`${q[i]}: chữ hoa thừa`, `${q[i]}: an extra capital`] : [`${q[i]}: chữ thường chèn thêm`, `${q[i]}: a small letter put in`], s === 1 ? [`Đã khớp ${j}/${p.length} chữ của mẫu.`, `${j} of ${p.length} pattern letters matched.`] : s ? ["Không được chèn, từ này sai.", "It cannot be put in, so the answer is false."] : [j < p.length ? `Đang chờ chữ ${p[j]}, nên bỏ qua.` : "Mẫu đã khớp hết, chữ thường thừa không sao.", j < p.length ? `Waiting for ${p[j]}, so pass over it.` : "The pattern is done, extra small letters are fine."], { k, u: k, i: i + 1, j, lines: s === 1 ? [1, 2] : s ? [1, 3] : [1] }); } } else push(2, [`${q}: ${x.ok ? "được" : "không được"}`, `${q}: ${x.ok ? "yes" : "no"}`], x.ok ? ["Khớp hết mẫu, các chữ còn lại đều là chữ thường.", "The whole pattern matches, all the rest are small letters."] : x.bad >= 0 ? [`Chữ hoa <b>${q[x.bad]}</b> không khớp với mẫu mà cũng không được chèn.`, `The capital <b>${q[x.bad]}</b> does not match and may not be put in.`] : [`Hết từ mà mẫu còn thiếu <b>${p.slice(x.j)}</b>.`, `The word ends while <b>${p.slice(x.j)}</b> of the pattern is still missing.`], { k: k + 1, u: k, i: q.length, j: x.j, lines: x.ok ? [2, 4] : x.bad >= 0 ? [3] : [4] }); }); else push(2, ["Xét từng từ", "Word by word"], [`${num(n)} từ.`, `${numE(n)} word${es(n)}.`], { k: 0, lines: [1, 2, 3, 4] });
+    end([sm ? `<b>[${answer.join(", ")}]</b>` : `<b>${num(yes)}</b> từ làm được.`, sm ? `<b>[${answer.join(", ")}]</b>` : `<b>${numE(yes)}</b> word${es(yes)} can be made.`], ["Mỗi chữ xem một lần: <b>O(tổng độ dài)</b>.", "Each letter is read once: <b>O(total length)</b>."], ["Mẫu là <b>dãy con</b> của từ, thêm một điều kiện cho <b>những chữ bị bỏ qua</b>.", "The pattern is a <b>subsequence</b> of the word, plus a rule for <b>the letters passed over</b>."], { k: n });
+    return { answer, steps, Q: sm ? Q : [], pc: sm ? [...p] : [], R, n, sm, yes, answer };
+  },
+
+  draw(st, g, { Q, pc, R, n, sm, yes, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const table = (k, rows, f = () => "", o = {}) => { const m = Math.max(1, ...rows.map((r) => r.length)), sw = o.side ? o.sw || 34 : 0, h = o.h || 34, c = Math.min(o.max || 46, ((o.w || W - 8) - sw) / m), x0 = (o.x || W / 2) - (m * c + sw) / 2 + sw, X = (j) => x0 + (j + .5) * c, y0 = y + (o.top ? 19 : 2) + h / 2, Y = (i) => y0 + i * h, size = sizeOf(rows.flat().map((v) => v ?? ""), c - 6, o.size || 17); (o.top || []).forEach((v, j) => g.text(k + "t" + j, X(j), y + 8, v, { size: Math.min(13, Math.max(11, c * .5)) })); (o.side || []).slice(0, rows.length).forEach((v, i) => g.text(k + "s" + i, x0 - 6, Y(i), v, { size: 13, a: "end" })); rows.forEach((r, i) => r.forEach((v, j) => { if (v !== null) g.box(k + i + "_" + j, X(j), Y(i), c - 3, h - 3, { t: v, size, bold: true, r: 5, ...look(f(v, i, j)) }); })); y = y0 + (rows.length - .5) * h + 6; return { X, Y, c, h }; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(quá nhiều chữ để vẽ)", "(too many letters to draw)"]); else { table("pt", [pc], (v, i, j) => (st.j != null ? (j < st.j ? "g2" : j === st.j ? "g1!" : "") : "g0"), { side: [["mẫu", "pattern"]], sw: 56, max: 32, h: 30, size: 16 }); y += 4; const M = Math.max(...Q.map((q) => q.length)), u = Math.min(27, (W - 40) / M), x0 = (W - 30 - M * u) / 2 + 2; Q.forEach((q, k) => { const cy = y + 17, f = k < st.k, h = st.u === k ? st.i : f ? q.length : 0, x = R[k]; [...q].forEach((c, i) => { const s = i < h && i < x.s.length ? x.s[i] : -1, cap = c >= "A" && c <= "Z"; g.box("c" + k + "." + i, x0 + (i + 0.5) * u, cy, u - 3, 29, { t: c, size: Math.max(11, Math.min(16, u * 0.6)), bold: true, r: 6, c: s === 1 ? "g2" : s === 2 ? "red" : s === 0 ? "soft" : "line", fill: s >= 0 ? "tint" : "pane", on: (st.u === k && !f && i === h - 1) || s === 2 || (st.t === k && cap && i > 0 && x.bad === i) }); }); const dn = f; g.text("m" + k, x0 + M * u + 16, cy, dn ? (x.ok ? "✓" : "✗") : "·", { size: 18, bold: true, c: dn ? (x.ok ? "g2" : "red") : "line" }); y += 36; }); y += 2; }
+    if (st.done) ans([`${yes} từ làm được`, `${yes} can be made`]);
+    g.text("floor", 0, y, "");
+  },
+};
