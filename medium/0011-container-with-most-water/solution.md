@@ -1,6 +1,6 @@
 # 11. Container With Most Water
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy · [Problem on LeetCode](https://leetcode.com/problems/container-with-most-water/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy · [Problem on LeetCode](https://leetcode.com/problems/container-with-most-water/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
