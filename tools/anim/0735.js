@@ -1,0 +1,47 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 735, Asteroid Collision. Only a right-flyer followed by a left-flyer can meet. Keep the survivors on a stack. A new left-flyer hits the last right-flyer first, then the one before it, until one side blows up. Viewers play, pause, step or scrub, switch language, change speed and try random two to nine rocks of size 1 to 9.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[-2, 7, 3, 2, -5, 4, -4]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[5, 10, -5]] },
+    ex1: { name: ["Không ai gặp ai", "Nobody ever meets"], input: [[-2, -1, 1, 2]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    return [arr(r(2, 9), () => r(1, 9) * (r(0, 1) ? 1 : -1))];
+  },
+  code: [
+    ["sống = ngăn xếp rỗng", "alive = empty stack"],
+    ["với mỗi thiên thạch a, từ trái sang:", "for each rock a, from the left:"],
+    ["    a bay sang trái và cuối ngăn xếp bay sang phải:", "while a flies left and the last one alive flies right:"],
+    ["        cái nhỏ hơn nổ,     bằng nhau thì cả hai nổ", "        the smaller one blows up,     equal ones both do"],
+    ["    a còn thì cho vào ngăn xếp", "    if a is still there, put it on the stack"],
+    ["trả về ngăn xếp", "return the stack"],
+  ],
+
+  record([A]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = A.length, sk = [], S = [], sm = n <= 11 && A.every((v) => Math.abs(v) < 100), gone = []; const z = (v) => Math.abs(v), sg = (v) => String(v).replace("-", "−"); A.forEach((a, i) => { let ok = true, hit = 0; while (ok && a < 0 && sk.length && A[sk.at(-1)] > 0) { const j = sk.at(-1), b = A[j]; hit++; let k; if (b < z(a)) { sk.pop(); k = "top"; } else if (b === z(a)) { sk.pop(); ok = false; k = "both"; } else { ok = false; k = "new"; } if (sm) S.push({ i, j, k, sk: [...sk], g: [...gone] }); if (k !== "new") gone.push(j); if (k !== "top") gone.push(i); } if (ok) { sk.push(i); if (sm) S.push({ i, k: "in", hit, sk: [...sk], g: [...gone] }); } }); const answer = sk.map((i) => A[i]); let one = null; { const B = []; for (let i = 0; i < n; i++) { if (B.length && B.at(-1) > 0 && A[i] < 0) { const b = B.at(-1), a = A[i]; if (b < -a) B[B.length - 1] = a; else if (b === -a) B.pop(); } else B.push(A[i]); } one = B; } const bad = one.join() !== answer.join(), rows = (v) => v.map(sg).join(", ");
+    push(0, ["Các thiên thạch đâm nhau", "Rocks on a collision course"], ["Số dương bay sang phải, số âm bay sang trái, cùng tốc độ. Hai cái gặp nhau thì <b>cái nhỏ hơn nổ</b>, bằng nhau thì cả hai nổ. Cuối cùng còn lại những cái nào?", "Positive numbers fly right, negative ones left, all equally fast. When two meet <b>the smaller one blows up</b>, equal ones both do. Which are left in the end?"], { sk: [], g: [], i: -1 });
+    push(0, [`Còn lại ${num(answer.length)}`, `${numE(answer.length)} left`], [sm ? (answer.length ? `<b>${rows(answer)}</b>.` : "Không còn cái nào.") : "Quá nhiều để liệt kê.", sm ? (answer.length ? `<b>${rows(answer)}</b>.` : "Nothing is left.") : "Too many to list."], { sk: [...sk], g: Array.from({ length: n }, (_, i) => i).filter((i) => !sk.includes(i)), i: -1 });
+    push(1, ["Mỗi cái chỉ so với cái bên trái?", "Compare each just with its left neighbour?"], bad && sm ? [`Ra ${one.length ? rows(one) : "rỗng"}: <b>sai</b>. Cái lớn phá xong một cái còn <b>bay tiếp</b> và gặp cái kế. Còn dò lại từ đầu sau mỗi vụ nổ thì tốn n² bước.`, `That gives ${one.length ? rows(one) : "nothing"}: <b>wrong</b>. After one crash the bigger rock <b>flies on</b> and meets the next. And starting over after each crash takes n² steps.`] : ["Ở đây trùng nhau, nhưng cái lớn phá xong một cái còn <b>bay tiếp</b> và gặp cái kế. Còn dò lại từ đầu sau mỗi vụ nổ thì tốn n² bước.", "It agrees here, but after one crash the bigger rock <b>flies on</b> and meets the next. And starting over after each crash takes n² steps."], { sk: [], g: [], i: -1 });
+    push(2, ["Ai gặp ai trước?", "Who meets whom first?"], ["Chỉ có thể gặp khi bên trái bay <b>sang phải</b> và bên phải bay <b>sang trái</b>. Một cái bay sang trái sẽ gặp cái <b>gần nhất</b> trước, tức là cái vừa giữ lại sau cùng: đó là <b>ngăn xếp</b>.", "They meet only if the left one flies <b>right</b> and the right one flies <b>left</b>. A left-flyer meets the <b>nearest</b> first, the one kept last: that is a <b>stack</b>."], { sk: [], g: [], i: -1, lines: [0] });
+    if (sm) S.forEach((t) => { const a = sg(A[t.i]), b = t.j != null ? sg(A[t.j]) : ""; push(2, t.k === "in" ? [`${a}: sống, giữ lại`, `${a}: alive, keep it`] : t.k === "top" ? [`${b} gặp ${a}: ${b} nổ`, `${b} meets ${a}: ${b} blows up`] : t.k === "new" ? [`${b} gặp ${a}: ${a} nổ`, `${b} meets ${a}: ${a} blows up`] : [`${b} gặp ${a}: cả hai nổ`, `${b} meets ${a}: both blow up`], t.k === "in" ? [t.hit ? "Không còn cái nào chắn đường." : A[t.i] > 0 ? "Bay sang phải, chưa gặp ai." : "Bay sang trái mà phía trước không có cái nào bay ngược lại.", t.hit ? "Nothing is in its way any more." : A[t.i] > 0 ? "It flies right and meets nobody yet." : "It flies left and nothing ahead comes the other way."] : t.k === "top" ? [`${a} lớn hơn nên bay tiếp.`, `${a} is bigger and flies on.`] : t.k === "new" ? [`${b} lớn hơn, vẫn ở lại.`, `${b} is bigger and stays.`] : ["Hai cái to bằng nhau.", "They are equally big."], { i: t.i, j: t.j, k: t.k, sk: t.k === "new" ? t.sk : t.k === "in" ? t.sk : [...t.sk, t.j], g: t.g, lines: t.k === "in" ? [1, 4] : [1, 2, 3] }); }); else push(2, ["Đi từ trái sang", "Go from the left"], [`${num(n)} thiên thạch.`, `${numE(n)} rocks.`], { sk: [], g: [], i: -1, lines: [1, 2, 3, 4] });
+    end([sm ? `<b>[${rows(answer)}]</b>.` : `Còn ${num(answer.length)} cái.`, sm ? `<b>[${rows(answer)}]</b>.` : `${numE(answer.length)} left.`], ["Mỗi cái vào ngăn xếp một lần, ra nhiều nhất một lần: <b>O(n)</b>.", "Each enters the stack once and leaves at most once: <b>O(n)</b>."], ["Cái mới tới phải xử lý với <b>cái gần nhất còn lại</b> trước: nghĩ tới ngăn xếp.", "When a newcomer deals with <b>the nearest one left</b> first, think of a stack."], { sk: [...sk], g: Array.from({ length: n }, (_, i) => i).filter((i) => !sk.includes(i)), i: -1 });
+    return { answer, steps, A: sm ? A : [], n, sm, answer };
+  },
+
+  draw(st, g, { A, n, sm, answer }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(quá nhiều để vẽ)", "(too many to draw)"]); else { const u = Math.min(48, (W - 14) / n), x0 = (W - n * u) / 2, X = (i) => x0 + (i + 0.5) * u, mx = Math.max(...A.map(Math.abs)), R = (v) => 11.5 + (Math.sqrt(Math.abs(v) / mx)) * (u / 2 - 13.5), y1 = y + 40, y2 = y1 + 100, G = (v) => (v > 0 ? "g0" : "g1"), T = (v) => String(v).replace("-", "−"); g.text("h1", W / 2, y + 6, g.t(["chưa xét", "still to come"]), { size: 12.5, c: "soft" }); g.text("h2", W / 2, y2 - 42, g.t(["đang còn (ngăn xếp)", "alive (a stack)"]), { size: 12.5, c: "soft" }); g.line("gd", 8, y2 + 38, W - 8, y2 + 38, { c: "line", w: 2 }); const pos = {}, gone = new Set(st.g); A.forEach((_, i) => { if (!gone.has(i)) pos[i] = [X(i), y1]; }); st.sk.forEach((i, q) => { pos[i] = [X(q), y2]; }); const hit = st.k && st.k !== "in"; if (hit) pos[st.i] = [Math.min(X(st.sk.length) + 6, W - u / 2), y2]; A.forEach((v, i) => { const p = pos[i]; if (!p) return; const boom = hit && ((i === st.j && st.k !== "new") || (i === st.i && st.k !== "top")), q = R(v), c = boom ? "red" : G(v), d = v > 0 ? 1 : -1; g.box("r" + i, p[0], p[1], 2 * q, 2 * q, { t: T(v), size: Math.min(15, q * 0.95 + 1), bold: true, r: q, c, fill: boom ? "solid" : "tint", on: st.i === i, layer: 1 }); g.line("a" + i, p[0] - d * 9, p[1] + u / 2 + 3, p[0] + d * 9, p[1] + u / 2 + 3, { c, w: 2.6, arrow: true }); }); y = y2 + 44; note("lg", hit ? ["đỏ: nổ", "red: blows up"] : ["xanh: bay sang phải, cam: bay sang trái", "blue: flying right, orange: flying left"], { size: 12.5, c: hit ? "red" : "soft" }); }
+    if (st.done) ans(sm ? "[" + answer.map((v) => String(v).replace("-", "−")).join(", ") + "]" : [`còn ${answer.length}`, `${answer.length} left`]);
+    g.text("floor", 0, y, "");
+  },
+};
