@@ -1,0 +1,48 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1094, Car Pooling. The number of people on board changes only where someone gets on or off. Note those changes along the road, add them up from the left, and compare each sum with the seats. Viewers play, pause, step or scrub, switch language, change speed and try random trips along a road.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[3, 1, 4], [2, 2, 6], [3, 4, 8]], 5] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[[2, 1, 5], [3, 3, 7]], 4] },
+    ex1: { name: ["Đủ chỗ sát nút", "Exactly enough seats"], input: [[[2, 1, 5], [3, 3, 7]], 5] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    const n = r(1, 5); return [arr(n, () => { const a = r(0, 8); return [r(1, 6), a, r(a + 1, 10)]; }), r(3, 12)];
+  },
+  code: [
+    ["thay đổi[mọi vị trí] = 0", "change[every position] = 0"],
+    ["với mỗi chuyến (khách, lên, xuống):", "for each trip (people, from, to):"],
+    ["    thay đổi[lên] + khách,     thay đổi[xuống] − khách", "    change[from] + people,     change[to] − people"],
+    ["đi từ đầu đường:     trên xe = trên xe + thay đổi", "drive from the start:     on board = on board + change"],
+    ["    trên xe > số ghế:     trả về sai", "    on board > seats:     return false"],
+    ["trả về đúng", "return true"],
+  ],
+
+  record([A, cap]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const pos = [...new Set(A.flatMap(([, a, b]) => [a, b]))].sort((a, b) => a - b), m = pos.length, up = pos.map((p) => A.reduce((s, [c, a]) => s + (a === p ? c : 0), 0)), dn = pos.map((p) => A.reduce((s, [c, , b]) => s + (b === p ? c : 0), 0)), ld = []; let q = 0; pos.forEach((_, i) => { q += up[i] - dn[i]; ld.push(q); }); const bad = ld.findIndex((v) => v > cap), answer = bad < 0, tot = A.reduce((s, t) => s + t[0], 0), pk = Math.max(...ld), sm = m <= 11 && A.length <= 6;
+    push(0, [`Xe ${num(cap)} ghế có chở hết được không?`, `Can a car with ${numE(cap)} seat${es(cap)} take them all?`], [`${num(A.length)} chuyến. Mỗi nhóm khách lên ở một vị trí, xuống ở vị trí xa hơn. <b>Không lúc nào</b> được quá số ghế.`, `${numE(A.length)} trip${es(A.length)}. Each group gets on at one position and off further on. The seats may <b>never</b> be exceeded.`], { k: 0 });
+    push(0, answer ? ["Được", "Yes"] : ["Không được", "No"], [`Lúc đông nhất có <b>${num(pk)}</b> người trên xe, xe có ${num(cap)} ghế.`, `At the fullest moment <b>${numE(pk)}</b> ${pk === 1 ? "person is" : "people are"} on board, with ${numE(cap)} seat${es(cap)}.`], { k: 0 });
+    push(1, ["Cộng hết số khách lại?", "Just add up all the people?"], tot > cap ? (answer ? [`Tổng là ${num(tot)}, hơn ${num(cap)}, nghe như không được. <b>Sai</b>: họ không ngồi trên xe cùng lúc.`, `The total is ${numE(tot)}, above ${numE(cap)}, so it looks impossible. <b>Wrong</b>: they are not all on board at once.`] : [`Tổng là ${num(tot)}, hơn ${num(cap)}. Nhưng vậy chưa đủ để kết luận: họ có thể không ngồi cùng lúc.`, `The total is ${numE(tot)}, above ${numE(cap)}. That settles nothing: they may not be on board at once.`]) : [`Tổng là ${num(tot)}, không quá ${num(cap)}, nên chắc chắn được. Nhưng khi tổng lớn hơn thì cách này không trả lời nổi.`, `The total is ${numE(tot)}, no more than ${numE(cap)}, so it surely works. With a larger total this check says nothing.`], { k: 0, tt: 1 });
+    push(2, ["Số người chỉ đổi khi có ai lên xuống", "It changes only when someone gets on or off"], ["Ghi <b>+ khách</b> ở chỗ lên và <b>− khách</b> ở chỗ xuống. Người xuống thì ghế trống ngay, nên cùng một chỗ cứ cộng trừ chung.", "Note <b>+ people</b> where they get on and <b>− people</b> where they get off. A seat is free at once, so changes at one spot simply combine."], { k: 0, z: 1, lines: [0, 1, 2] });
+    if (sm) { const lim = bad < 0 ? m : bad + 1; for (let i = 0; i < lim; i++) { const p = i ? ld[i - 1] : 0, v = ld[i], ov = v > cap, de = (up[i] ? ` + ${num(up[i])}` : "") + (dn[i] ? ` − ${num(dn[i])}` : ""); push(2, [`Vị trí ${num(pos[i])}: ${num(p)}${de} = ${num(v)}`, `Position ${numE(pos[i])}: ${numE(p)}${(up[i] ? ` + ${numE(up[i])}` : "") + (dn[i] ? ` − ${numE(dn[i])}` : "")} = ${numE(v)}`], ov ? [`<b>${num(v)} hơn ${num(cap)}</b>: thiếu ghế. Dừng ngay.`, `<b>${numE(v)} is above ${numE(cap)}</b>: too few seats. Stop here.`] : up[i] && dn[i] ? [`${num(dn[i])} người xuống, ${num(up[i])} người lên cùng một chỗ. Vẫn không quá ${num(cap)}.`, `${numE(dn[i])} off and ${numE(up[i])} on at the same spot. Still within ${numE(cap)}.`] : [`Không quá ${num(cap)} ghế.`, `Within ${numE(cap)} seat${es(cap)}.`], { k: i + 1, z: 1, cu: i, lines: ov ? [3, 4] : [3] }); } } else push(2, ["Cộng dồn dọc đường", "Add up along the road"], [`Đông nhất: ${num(pk)}.`, `At most: ${numE(pk)}.`], { k: 0, z: 1, lines: [3, 4, 5] });
+    end([answer ? "<b>true</b>: lúc nào cũng đủ ghế." : `<b>false</b>: có lúc ${num(ld[bad])} người trên xe.`, answer ? "<b>true</b>: there are always enough seats." : `<b>false</b>: at some point ${numE(ld[bad])} people are on board.`], ["Mỗi chuyến hai lần ghi, rồi một lượt qua P vị trí: <b>O(n + P)</b>.", "Two notes per trip, then one pass over P positions: <b>O(n + P)</b>."], ["Hỏi \"lúc đông nhất\"? Ghi <b>+ lúc vào, − lúc ra</b>, rồi cộng dồn.", "Asked for the busiest moment? Note <b>+ on entry, − on exit</b>, then add up."], sm ? { k: bad < 0 ? m : bad + 1, z: 1 } : { k: 0 });
+    return { answer, steps, A: sm ? A : [], cap, pos: sm ? pos : [], ld: sm ? ld : [], ch: sm ? ld.map((v, i) => (i ? v - ld[i - 1] : v)) : [], sm, pk, answer };
+  },
+
+  draw(st, g, { A, cap, pos, ld, ch, sm, pk, answer }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("bb", ["(quá nhiều chuyến để vẽ)", "(too many trips to draw)"]); else { const m = pos.length, lf = 76, u = (W - lf - 18) / Math.max(1, m - 1), X = (i) => (m < 2 ? W / 2 : lf + i * u), ix = (p) => pos.indexOf(p), K = ["g1", "g0", "g3", "g4"], top = y; A.forEach(([c, a, b], q) => { const cy = y + 14 + q * 29, x1 = X(ix(a)), x2 = X(ix(b)); g.text("lb" + q, lf - 20, cy, [`chuyến ${q + 1}`, `trip ${q + 1}`], { size: 12.5, c: "soft", a: "end" }); const nw = st.cu != null && (pos[st.cu] === a || pos[st.cu] === b); g.box("t" + q, (x1 + x2) / 2, cy, x2 - x1 - 3, 23, { t: String(c), size: 14, bold: true, r: 7, c: st.tt ? "red" : K[q % 4], fill: "tint", on: nw }); }); y += A.length * 29 + 8; const ry = y + 6; g.line("rd", X(0) - 14, ry, X(m - 1) + 14, ry, { c: "ink", w: 2 }); pos.forEach((p, i) => { g.box("pt" + i, X(i), ry, 9, 9, { r: 4.5, c: st.cu === i ? "g2" : "ink", fill: "solid" }); g.text("po" + i, X(i), ry + 15, String(p), { size: m > 9 ? 11.5 : 13, bold: true, c: st.cu === i ? "g2" : "soft" }); }); g.text("lp", lf - 20, ry + 15, ["vị trí", "place"], { size: 12.5, c: "soft", a: "end" }); y = ry + 28; if (st.z) { const cy = y + 12; g.text("lc", lf - 20, cy, ["đổi", "change"], { size: 12.5, bold: true, c: "g1", a: "end" }); ch.forEach((v, i) => { const t = (v > 0 ? "+" : "") + String(v).replace("-", "−"); g.text("ch" + i, X(i), cy, t, { size: m > 9 ? 11.5 : 14, bold: true, c: v > 0 ? "g2" : v < 0 ? "red" : "soft" }); }); y = cy + 18; const H = 78, mx = Math.max(pk, cap <= pk * 2 ? cap : pk), sc = H / mx, bs = y + H + 14; g.text("ll", lf - 20, bs - 10, ["trên xe", "on board"], { size: 12.5, bold: true, c: "g0", a: "end" }); g.line("bs", X(0) - 14, bs, X(m - 1) + 14, bs, { c: "line", w: 1.5 }); if (cap <= pk * 2) { g.line("cp", X(0) - 14, bs - cap * sc, X(m - 1) + 14, bs - cap * sc, { c: "red", w: 1.6, dash: true, layer: 2 }); g.text("ct", lf - 20, bs - cap * sc, [`${cap} ghế`, `${cap} seat${cap === 1 ? "" : "s"}`], { size: 12.5, bold: true, c: "red", a: "end" }); } for (let i = 0; i < m - 1; i++) if (i < st.k) { const v = ld[i], h = Math.max(3, v * sc), ov = v > cap; g.box("l" + i, (X(i) + X(i + 1)) / 2, bs - h / 2 - 0.5, u - 3, h, { r: 3, c: ov ? "red" : "g0", fill: "tint", on: st.cu === i }); g.text("lv" + i, (X(i) + X(i + 1)) / 2, bs + 13, String(v), { size: m > 9 ? 12 : 14, bold: true, c: ov ? "red" : "g0" }); } y = bs + 26; } }
+    if (st.done) ans([String(answer), String(answer)]);
+    g.text("floor", 0, y, "");
+  },
+};
