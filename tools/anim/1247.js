@@ -1,9 +1,9 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 1247, Minimum Swaps to Make Strings Equal. There are just two kinds of wrong columns. Two of the same kind are fixed by one swap; a last pair of different kinds takes two. Viewers play, pause, step or scrub, switch language, change speed and try random short x/y strings.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: ["xxyxxx", "yyyyxy"] },
+    main: { name: ["Ví dụ chính", "Main example"], input: ["xxxyx", "yyyxx"] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["xy", "yx"] },
-    ex1: { name: ["Ví dụ dài hơn", "A longer one"], input: ["xxxyx", "yyyxx"] },
+    ex1: { name: ["Chỉ một loại cột lệch", "Just one kind of wrong column"], input: ["xxyxxx", "yyyyxy"] },
     ex2: { name: ["Không thể", "Impossible"], input: ["xx", "xy"] },
   },
   random() {
