@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>782. Transform to Chessboard: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 782, Transform to Chessboard. It shows what row and column swaps can never change, checks the two kinds of rows and the counts of ones, then compares the first row and first column with an alternating pattern and slides whole columns and rows into place. Viewers play, pause, step or scrub, switch language, change speed and try random boards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/transform-to-chessboard/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">782. Transform to Chessboard</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 782, Transform to Chessboard. It shows what row and column swaps can never change, checks the two kinds of rows and the counts of ones, then compares the first row and first column with an alternating pattern and slides whole columns and rows into place. Viewers play, pause, step or scrub, switch language, change speed and try random boards.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[0, 1, 1, 0], [0, 1, 1, 0], [1, 0, 0, 1], [1, 0, 0, 1]]] },
+    odd: { name: ["Cỡ lẻ 5×5", "Odd size 5×5"], input: [[[0, 1, 1, 0, 1], [1, 0, 0, 1, 0], [1, 0, 0, 1, 0], [0, 1, 1, 0, 1], [0, 1, 1, 0, 1]]] },
+    never: { name: ["Không thể", "Impossible"], input: [[[1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 0], [1, 0, 0, 1]]] },
+  },
+  random() {
+    const n = 3 + Math.floor(Math.random() * 4), bit = () => Math.floor(Math.random() * 2), luck = Math.random();
+    const line = () => { const x = Array.from({ length: n }, (_, i) => i % 2); for (let i = n - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+    const r = line(), c = luck > .9 ? r.map(bit) : line(), flip = bit(), b = r.map((v) => c.map((w) => v ^ w ^ flip));
+    if (luck < .15) b[Math.floor(Math.random() * n)][Math.floor(Math.random() * n)] ^= 1;
+    return [b];
+  },
+  code: [
+    "for i in range(n):",
+    "    for j in range(n):",
+    ["        if b[0][0] ^ b[i][0] ^ b[0][j] ^ b[i][j]: return -1   # hàng lạ", "        if b[0][0] ^ b[i][0] ^ b[0][j] ^ b[i][j]: return -1   # odd row out"],
+    "row_ones, col_ones = sum(b[0]), sum(b[i][0] for i in range(n))",
+    "if not n // 2 <= row_ones <= (n + 1) // 2: return -1",
+    "if not n // 2 <= col_ones <= (n + 1) // 2: return -1",
+    ["col_miss = sum(b[0][j] == j % 2 for j in range(n))   # khác 1010...", "col_miss = sum(b[0][j] == j % 2 for j in range(n))   # not 1010..."],
+    "row_miss = sum(b[i][0] == i % 2 for i in range(n))",
+    ["if n % 2:                                            # chọn số chẵn", "if n % 2:                                            # keep the even one"],
+    "    col_miss, row_miss = [n - x if x % 2 else x for x in (col_miss, row_miss)]",
+    ["else:                                                # chọn mẫu lệch ít", "else:                                                # keep the smaller"],
+    "    col_miss, row_miss = [min(x, n - x) for x in (col_miss, row_miss)]",
+    "return (col_miss + row_miss) // 2",
+  ],
+
+  record([b]) {
+    const n = b.length, steps = [], rows = [...Array(n).keys()], cols = [...rows], lo = Math.floor(n / 2), hi = Math.floor((n + 1) / 2);
+    const now = { check: [null, null, null, null] };
+    const push = (part, title, text, extra = {}) => steps.push({ part, title, text, rows: [...rows], cols: [...cols], check: [...now.check], ...extra });
+    const pat = (first) => Array.from({ length: n }, (_, j) => (j + 1 - first) % 2 ? 0 : 1), show = (first) => pat(first).join("");
+
+    /* 1. the problem */
+    push(0, ["Một bảng 0 và 1", "A grid of zeros and ones"], [`Bảng ${n}×${n}, ô tô màu là 1, ô không tô là 0. Ta muốn biến nó thành <b>bàn cờ</b>.`, `A ${n}×${n} grid: filled cells are 1, plain cells are 0. We want to turn it into a <b>chessboard</b>.`]);
+    push(0, ["Chỉ được đổi cả hàng hoặc cả cột", "Only whole rows or columns may swap"], ["Mỗi bước chọn hai cột bất kỳ, hoặc hai hàng bất kỳ, rồi <b>đổi chỗ</b> chúng. Ở đây cột c0 và c1 vừa đổi cho nhau.", "One move picks any two columns, or any two rows, and <b>swaps</b> them. Here columns c0 and c1 have just traded places."], { cols: [1, 0, ...cols.slice(2)], swap: ["c", 0, 1] });
+    push(0, ["Đích: hai ô kề luôn khác nhau", "Goal: neighbours always differ"], ["Góc trên trái là 0 hay 1 đều được. Trả về <b>số lần đổi ít nhất</b>, hoặc <b>-1</b> nếu không thể.", "The top-left corner may be 0 or 1. Return the <b>fewest swaps</b>, or <b>-1</b> if it cannot be done."], { goal: true });
+
+    /* 2. the trap */
+    let fact = 1;
+    for (let k = 2; k <= n; k++) fact *= k;
+    push(1, ["Thử mọi cách sắp xếp?", "Try every arrangement?"], [`Có ${n}! cách xếp hàng nhân ${n}! cách xếp cột: <b>${fact * fact}</b> bảng. Đề cho n tới 30, khi đó là khoảng <b>7 × 10⁶⁴</b>.`, `There are ${n}! row orders times ${n}! column orders: <b>${fact * fact}</b> grids. With n up to 30, that is about <b>7 × 10⁶⁴</b>.`]);
+    push(1, ["Sửa từng ô một?", "Fix one cell at a time?"], [`Đổi hai cột là <b>${2 * n} ô</b> cùng chạy, sửa chỗ này lại động chỗ kia. Thay vì đuổi theo từng ô, hãy tìm điều mà phép đổi <b>không bao giờ làm thay đổi</b>.`, `Swapping two columns moves <b>${2 * n} cells</b> at once, so fixing one spot disturbs others. Instead of chasing cells, look for what a swap can <b>never change</b>.`], { cols: [1, 0, ...cols.slice(2)], swap: ["c", 0, 1] });
+
+    /* 3. the solution */
+    push(2, ["Bàn cờ chỉ có hai kiểu hàng", "A chessboard has two kinds of rows"], ["Mỗi hàng hoặc <b>giống</b> hàng đầu, hoặc <b>ngược</b> hẳn. Đổi chỗ không phá được điều này: hai hàng giống nhau vẫn giống, ngược nhau vẫn ngược.", "Each row is either <b>the same</b> as the first or its exact <b>opposite</b>. Swaps cannot break this: equal rows stay equal, opposite rows stay opposite."], { goal: true, lines: [0, 1, 2] });
+    let bad = null;
+    for (let i = 0; i < n && !bad; i++) for (let j = 0; j < n && !bad; j++) if (b[0][0] ^ b[i][0] ^ b[0][j] ^ b[i][j]) bad = [i, j];
+    let answer = null;
+    const formula = (i, j) => { const v = b[0][0] ^ b[i][0] ^ b[0][j] ^ b[i][j]; return [{ c: v ? "red" : "g2", t: `${b[0][0]} ^ ${b[i][0]} ^ ${b[0][j]} ^ ${b[i][j]} = <strong>${v}</strong>` }]; };
+    now.check[0] = !bad;
+    if (bad) {
+      const [i, j] = bad, like = b[i][0] === b[0][0];
+      push(2, [`Hàng ${i} không thuộc kiểu nào`, `Row ${i} is neither kind`], [`Theo ô đầu tiên thì hàng ${i} phải <b>${like ? "giống" : "ngược"}</b> hàng 0, nhưng ở cột ${j} thì không. Bàn cờ không có hàng như vậy, nên không thể.`, `Judging by its first cell, row ${i} should be <b>${like ? "the same as" : "the opposite of"}</b> row 0, but in column ${j} it is not. No chessboard has such a row, so it is impossible.`], { kinds: i + 1, bad, calc: formula(i, j), lines: [0, 1, 2] });
+      answer = -1;
+    } else push(2, ["Mọi hàng đều hợp lệ", "Every row fits"], [`So từng hàng với hàng 0: chỉ có “giống” và “ngược”. Phép XOR bốn ô trong code kiểm tra đúng điều đó, và luôn ra <b>0</b>.`, `Compare each row with row 0: only “same” and “flip” (the opposite) appear. The XOR of four cells in the code checks exactly this, and it is always <b>0</b>.`], { kinds: n, calc: formula(n - 1, n - 1), lines: [0, 1, 2] });
+
+    if (answer === null) {
+      const ro = b[0].reduce((x, y) => x + y), co = b.reduce((s, r) => s + r[0], 0), okR = ro >= lo && ro <= hi, okC = co >= lo && co <= hi, need = lo === hi ? `${lo}` : [`${lo} hoặc ${hi}`, `${lo} or ${hi}`], N = (l) => Array.isArray(need) ? need[l] : need;
+      now.check[1] = okR && okC;
+      push(2, okR && okC ? ["Đếm số 1: đủ để xen kẽ", "Count the ones: enough to alternate"] : ["Đếm số 1: không thể xen kẽ", "Count the ones: they cannot alternate"], [`Đổi chỗ cũng không đổi số lượng số 1. Muốn xen kẽ, một hàng ${n} ô phải có <b>${N(0)}</b> số 1. Hàng 0 có ${ro}, cột 0 có ${co}${okR && okC ? "." : ", nên không thể."}`, `Swaps do not change how many ones there are either. To alternate, a line of ${n} cells needs <b>${N(1)}</b> one${lo === hi && lo === 1 ? "" : "s"}. Row 0 has ${ro} and column 0 has ${co}${okR && okC ? "." : ", so it is impossible."}`], { ones: [okR, okC], kinds: n, lines: okR ? okC ? [3, 4, 5] : [3, 5] : [3, 4], calc: [{ c: okR ? "g2" : "red", t: [`số 1 ở hàng 0: <strong>${ro}</strong>`, `ones in row 0: <strong>${ro}</strong>`] }, { c: okC ? "g2" : "red", t: [`số 1 ở cột 0: <strong>${co}</strong>`, `ones in column 0: <strong>${co}</strong>`] }] });
+      if (!(okR && okC)) answer = -1;
+    }
+    let total = 0;
+    const parts = [];
+    if (answer === null) {
+      push(2, ["Cột và hàng tách riêng được", "Columns and rows are separate jobs"], ["Vì chỉ có hai kiểu hàng, chỉ cần <b>hàng 0</b> xen kẽ là hàng nào cũng xen kẽ. Tương tự, <b>cột 0</b> quyết định thứ tự các hàng.", "With only two kinds of rows, once <b>row 0</b> alternates, every row does. In the same way, <b>column 0</b> decides the order of the rows."], { heads: true, lines: [6, 7] });
+      for (const axis of ["c", "r"]) {
+        const col = axis === "c", order = col ? cols : rows, value = (k) => col ? b[0][order[k]] : b[order[k]][0], misses = (first) => order.map((_, k) => k).filter((k) => value(k) !== pat(first)[k]);
+        const X = col ? ["hàng 0", "row 0"] : ["cột 0", "column 0"], W = col ? ["cột", "column"] : ["hàng", "row"], L = col ? 6 : 7, at = (first) => ({ axis, first, miss: misses(first) });
+        const m = misses(1).length;
+        const chip = (x) => [{ c: "red", t: [`lệch <strong>${x}</strong> chỗ`, `<strong>${x}</strong> mismatch${x === 1 ? "" : "es"}`] }];
+        push(2, [`So ${X[0]} với ${show(1)}`, `Compare ${X[1]} with ${show(1)}`], [m ? `Đặt mẫu xen kẽ bắt đầu bằng 1 cạnh ${X[0]}. Có <b>${m}</b> chỗ khác mẫu, viền đỏ.` : `Đặt mẫu xen kẽ bắt đầu bằng 1 cạnh ${X[0]}. <b>Không lệch</b> chỗ nào.`, m ? `Put the alternating pattern that starts with 1 next to ${X[1]}. <b>${m}</b> place${m === 1 ? " differs" : "s differ"}, framed in red.` : `Put the alternating pattern that starts with 1 next to ${X[1]}. <b>Nothing differs</b>.`], { ...at(1), lines: [L], calc: chip(m) });
+        let first = 1, miss = m;
+        if (n % 2) {
+          if (m % 2) { first = 0; miss = n - m; }
+          push(2, m % 2 ? [`Lệch ${m} là số lẻ: dùng mẫu kia`, `${m} is odd: use the other pattern`] : [`Lệch ${m} là số chẵn: đúng mẫu`, `${m} is even: this is the pattern`], m % 2 ? [`Mỗi lần đổi sửa đúng hai chỗ, nên số chỗ lệch phải <b>chẵn</b>. Đổi sang mẫu ${show(0)}: lệch ${n}\u00a0−\u00a0${m}\u00a0= <b>${miss}</b>.`, `Each swap fixes exactly two places, so the mismatches must be <b>even</b>. Switch to ${show(0)}: ${n}\u00a0−\u00a0${m}\u00a0= <b>${miss}</b> differ${miss === 1 ? "s" : ""}.`] : [`Mỗi lần đổi sửa đúng hai chỗ, nên số chỗ lệch phải <b>chẵn</b>. Với n lẻ, chỉ một trong hai mẫu có đủ số 1, chính là mẫu này.`, `Each swap fixes exactly two places, so the mismatches must be <b>even</b>. For odd n only one of the two patterns has the right number of ones: this one.`], { ...at(first), lines: [8, 9], calc: chip(miss) });
+        } else {
+          if (n - m < m) { first = 0; miss = n - m; }
+          push(2, ["Cỡ chẵn: chọn mẫu lệch ít hơn", "Even size: take the closer pattern"], [`Mẫu ${show(0)} lệch ${n}\u00a0−\u00a0${m}\u00a0= ${n - m} chỗ. ${n - m === m ? "Hai mẫu <b>bằng nhau</b>, giữ mẫu đầu." : `Chọn mẫu <b>${show(first)}</b>, chỉ lệch ${miss}.`}`, `The pattern ${show(0)} differs in ${n}\u00a0−\u00a0${m}\u00a0= ${n - m} place${n - m === 1 ? "" : "s"}. ${n - m === m ? "It is a <b>tie</b>, so keep the first one." : `Take <b>${show(first)}</b>, with only ${miss}.`}`], { ...at(first), lines: [10, 11], calc: chip(miss) });
+        }
+        const count = miss / 2, tick = col ? 2 : 3;
+        if (!count) steps[steps.length - 1].check[tick] = true;
+        for (let k = 0; k < count; k++) {
+          const left = misses(first), want = pat(first), p = left.find((q) => want[q] === 1), q = left.find((z) => want[z] === 0), [u, v] = [p, q].sort((x, y) => x - y), ids = [order[u], order[v]], t = col ? "c" : "h";
+          [order[u], order[v]] = [order[v], order[u]];
+          total++;
+          const rest = misses(first).length;
+          if (!rest) now.check[tick] = true;
+          push(2, [`Đổi ${W[0]} ${ids[0]} với ${W[0]} ${ids[1]}`, `Swap ${W[1]}s ${ids[0]} and ${ids[1]}`], [`Một chỗ cần 1 mà đang là 0, một chỗ cần 0 mà đang là 1. Đổi cho nhau là <b>sửa được cả hai</b>.${rest ? ` Còn lệch ${rest}.` : ` Các ${W[0]} đã đúng thứ tự.`}`, `One place needs a 1 and holds a 0, the other is the reverse. Trading them <b>fixes both</b>.${rest ? ` ${rest} mismatches left.` : ` The ${W[1]}s are now in order.`}`], { ...at(first), swap: [axis, u, v], lines: [12], calc: [{ c: "g2", t: [`đã đổi <strong>${total}</strong> lần`, `swaps so far: <strong>${total}</strong>`] }] });
+        }
+        now.check[tick] = true;
+        parts.push(count);
+      }
+      if (rows.some((r, i) => cols.some((c, j) => (i && b[rows[i - 1]][c] === b[r][c]) || (j && b[r][cols[j - 1]] === b[r][c])))) throw new Error("not a chessboard");
+      answer = total;
+    }
+
+    /* 4. the result */
+    const kind = now.check[0] ? "số lượng số 1" : "các kiểu hàng", kindE = now.check[0] ? "number of ones" : "kinds of rows";
+    push(3, [`Kết quả: ${answer}`, `Result: ${answer}`], answer < 0 ? [`Đổi chỗ không thể sửa được ${kind}, nên không bao giờ thành bàn cờ: <b>-1</b>.`, `Swaps cannot repair the ${kindE}, so this never becomes a chessboard: <b>-1</b>.`] : [`Đổi cột ${parts[0]} lần, đổi hàng ${parts[1]} lần: tổng <b>${answer}</b>. Mỗi lần sửa được nhiều nhất hai chỗ lệch, nên không thể ít hơn.`, `${parts[0]} column swap${parts[0] === 1 ? "" : "s"} and ${parts[1]} row swap${parts[1] === 1 ? "" : "s"}: <b>${answer}</b> in all. One swap fixes at most two mismatches, so fewer is impossible.`], { lines: [answer < 0 ? now.check[0] ? now.check[1] === false ? 4 : 2 : 2 : 12], bad, kinds: bad ? bad[0] + 1 : 0 });
+    if (answer < 0 && now.check[0]) steps[steps.length - 1].lines = steps[steps.length - 2].lines;
+    push(3, ["Chi phí", "Cost"], ["Kiểm tra các kiểu hàng xem mỗi ô một lần: <b>O(n²)</b>. Phần đếm chỉ nhìn hàng 0 và cột 0. Bộ nhớ O(1), không cần đổi thật.", "Checking the kinds of rows looks at each cell once: <b>O(n²)</b>. The counting only looks at row 0 and column 0. O(1) memory, no real swapping needed."]);
+    push(3, ["Điều nên nhớ", "What to remember"], ["Khi có quá nhiều cách biến đổi, hãy tìm thứ <b>không đổi</b>. Ở đây nó cho biết bài có giải được không, và biến bảng hai chiều thành <b>hai dãy riêng</b>.", "When there are too many ways to transform something, look for what <b>never changes</b>. Here it tells whether a solution exists, and splits the grid into <b>two separate lines</b>."]);
+    return { b, n, answer, steps };
+  },
+
+  draw(st, g, { b, n }) {
+    const { W } = g, side = W >= 640, c = side ? Math.min(60, 300 / n, W * .36 / n) : Math.min(50, (W - 122) / n), mid = side && (st.goal || st.part > 1) ? W * .33 : W / 2, x0 = mid - n * c / 2, y0 = 62, X = (j) => x0 + (j + .5) * c, Y = (i) => y0 + (i + .5) * c, bottom = y0 + n * c;
+    const tile = (key, x, y, s, v, o = {}) => g.box(key, x, y, s, s, { t: o.bare ? "" : v, c: v ? "g0" : "line", fill: v ? "solid" : "pane", size: Math.min(20, s * .45), r: 4, ...o });
+    g.box("bg", mid, y0 + n * c / 2, n * c + 8, n * c + 8, { fill: "none", layer: 0, r: 8 });
+    const at = { r: Array(n), c: Array(n) };
+    st.rows.forEach((r, i) => { at.r[r] = i; });
+    st.cols.forEach((q, j) => { at.c[q] = j; });
+    // Every cell keeps the name of its row and column, so swaps slide whole lines.
+    const hit = (i, j) => st.miss?.includes(st.axis === "c" ? j : i) && (st.axis === "c" ? i : j) === 0;
+    for (let r = 0; r < n; r++) {
+      g.text("rn" + r, x0 - 17, Y(at.r[r]), ["h" + r, "r" + r], { size: 14, bold: st.heads });
+      g.text("cn" + r, X(at.c[r]), y0 - 15, "c" + r, { size: 14, bold: st.heads });
+      for (let q = 0; q < n; q++) {
+        const i = at.r[r], j = at.c[q], v = b[r][q], wrong = st.bad && st.bad[0] === r && st.bad[1] === q, focus = st.heads || st.ones || st.axis, lead = st.axis ? (st.axis === "c" ? !i : !j) : !i || !j;
+        tile(`t${r}-${q}`, X(j), Y(i), c - 5, v, { dim: focus && !lead ? .45 : 0 });
+        if (wrong || hit(i, j)) g.box(`w${r}-${q}`, X(j), Y(i), c - 1, c - 1, { c: "red", fill: "none", on: true, r: 5, layer: 2 });
+      }
+    }
+    // Frames: the first row and column, or the two lines that just traded places.
+    if (st.heads || st.ones) {
+      const ok = st.ones || [true, true];
+      g.box("hr", mid, Y(0), n * c + 4, c + 2, { c: ok[0] ? "g2" : "red", fill: "none", on: true, layer: 2 });
+      g.box("hc", X(0), y0 + n * c / 2, c + 2, n * c + 4, { c: ok[1] ? "g1" : "red", fill: "none", on: true, layer: 2 });
+    }
+    if (st.swap) st.swap.slice(1).forEach((k, q) => st.swap[0] === "c" ? g.box("s" + q, X(k), y0 + n * c / 2, c + 1, n * c + 6, { c: "g2", fill: "none", on: true, layer: 2 }) : g.box("s" + q, mid, Y(k), n * c + 6, c + 1, { c: "g2", fill: "none", on: true, layer: 2 }));
+    if (st.kinds) for (let r = 0; r < st.kinds; r++) {
+      const wrong = st.bad?.[0] === r, like = b[r][0] === b[0][0];
+      g.text("k" + r, x0 + n * c + 8, Y(at.r[r]), wrong ? ["lạ!", "neither"] : !r ? ["gốc", "first"] : like ? ["giống", "same"] : ["ngược", "flip"], { size: 14, a: "start", c: wrong ? "red" : like ? "g2" : "g3", bold: true });
+    }
+    if (st.axis) {
+      const want = Array.from({ length: n }, (_, k) => (k + st.first) % 2), s = Math.min(26, c - 6);
+      want.forEach((v, k) => { const [x, y] = st.axis === "c" ? [X(k), 18] : [x0 - 44, Y(k)]; tile("p" + k, x, y, s, v, { r: s / 2, size: 14, c: st.miss.includes(k) ? "red" : v ? "g0" : "line", on: st.miss.includes(k) && !v, edge: 2 }); });
+      if (st.axis === "c") g.text("pl", x0 - 8, 18, ["mẫu", "want"], { size: 14, a: "end" }); else g.text("pl", x0 - 44, y0 - 15, ["mẫu", "want"], { size: 14 });
+      g.text("pn", mid, bottom + 20, st.miss.length ? [`lệch mẫu: ${st.miss.length} chỗ`, `mismatches: ${st.miss.length}`] : ["khớp mẫu hoàn toàn", "matches the pattern"], { size: 15, bold: true, c: st.miss.length ? "red" : "g2" });
+    }
+    if (st.goal) {
+      // The two chessboards of this size.
+      const s = side ? Math.min(30, 170 / n, (W * .46 - 40) / (2 * n)) : 80 / n, wide = n * s, gy = side ? y0 + 30 : bottom + 32, mx = side ? W * .75 : W / 2;
+      g.text("gl", mx, gy - 16, ["hai đích có thể", "the two possible goals"], { size: 14, c: "g2", bold: true });
+      for (const f of [0, 1]) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) tile(`g${f}-${i}-${j}`, mx + (f ? 1 : -1) * (wide / 2 + 16) + (j - n / 2 + .5) * s, gy + (i + .5) * s, s - 1, (i + j + f) % 2, { bare: true, r: 2 });
+    } else if (side && st.part > 1) {
+      const px = Math.max(W * .58, x0 + n * c + 66), items = [["Chỉ có hai kiểu hàng", "Only two kinds of rows"], ["Đủ số 1 để xen kẽ", "The right number of ones"], ["Các cột đúng thứ tự", "Columns in order"], ["Các hàng đúng thứ tự", "Rows in order"]];
+      g.text("lt", px, y0 - 15, ["Việc cần làm", "What has to be done"], { size: 15, a: "start" });
+      items.forEach((words, k) => {
+        const ok = st.check[k], col = ok === null ? "line" : ok ? "g2" : "red", y = y0 + 24 + k * 48;
+        g.box("lb" + k, px + 14, y, 28, 28, { t: ok === null ? k + 1 : ok ? "✓" : "✗", c: col, fill: ok === null ? "pane" : "solid", r: 14, size: 15 });
+        g.text("lw" + k, px + 42, y, words, { size: 17, a: "start", c: ok === null ? "soft" : "ink" });
+      });
+    }
+    g.text("floor", 0, bottom + 22, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

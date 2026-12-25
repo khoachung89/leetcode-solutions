@@ -1,6 +1,6 @@
 # 782. Transform to Chessboard
 
-**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/transform-to-chessboard/)
+**Difficulty:** Hard · **Tags:** Array, Math, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/transform-to-chessboard/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
