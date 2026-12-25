@@ -1,6 +1,6 @@
 # 53. Maximum Subarray
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
