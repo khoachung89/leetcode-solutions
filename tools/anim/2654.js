@@ -1,0 +1,55 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 2654, Minimum Number of Operations to Make All Array Elements Equal to 1. Once a 1 exists it spreads, one step for each other element. To make the first 1, fold the shortest stretch whose greatest common divisor is 1. The purple row shows the running divisor for each left end. Viewers play, pause, step or scrub, switch language, change speed and try random short arrays.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[12, 6, 10, 15, 9, 12]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[2, 6, 3, 4]] },
+    ex1: { name: ["Không thể được", "Impossible"], input: [[2, 10, 6, 14]] },
+    ex2: { name: ["Đã có sẵn số 1", "Already has a 1"], input: [[2, 3, 4, 6, 1, 1]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+    return [arr(r(2, 7), () => [2, 3, 4, 6, 6, 9, 10, 12, 14, 15, 1][r(0, 10)])];
+  },
+  code: [
+    ["có sẵn m số 1 (m > 0):   trả về n − m", "already m ones (m > 0):   return n − m"],
+    ["L = độ dài đoạn ngắn nhất có ước chung là 1:", "L = length of the shortest stretch whose divisor is 1:"],
+    ["    với mỗi đầu trái i:   kéo sang phải,   u = ucln(u, A[j]),   dừng khi u = 1", "    for each left end i:   extend right,   d = gcd(d, A[j]),   stop when d = 1"],
+    ["không có đoạn nào:   trả về −1", "no such stretch:   return −1"],
+    ["trả về (L − 1) + (n − 1)          (tạo số 1,   rồi lan ra)", "return (L − 1) + (n − 1)          (make a 1,   then spread it)"],
+  ],
+
+  record([A]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = A.length, sm = n <= 9 && A.every((v) => v < 1000), gc = (a, b) => (b ? gc(b, a % b) : a), ones = A.filter((v) => v === 1).length, T = []; let best = Infinity, bi = -1; if (!ones) for (let i = 0; i < n - 1; i++) { let d = A[i]; const G = [d]; let j = i; while (d > 1 && j < n - 1) { j++; d = gc(d, A[j]); G.push(d); } const hit = d === 1, up = hit && j - i + 1 < best; if (up) { best = j - i + 1; bi = i; } if (sm) T.push({ i, j, G, hit, up, b: best === Infinity ? null : best }); } const answer = ones ? n - ones : best === Infinity ? -1 : best - 1 + n - 1, all = A.reduce(gc);
+    const I = A.map((v, i) => i), O = I.map(() => 1);
+    push(0, ["Biến mọi số thành 1", "Turn every number into 1"], ["Mỗi bước chọn hai số kề nhau và thay <b>một trong hai</b> bằng <b>ước chung lớn nhất</b> của chúng.", "Each step picks two neighbours and replaces <b>one of them</b> by their <b>greatest common divisor</b>."], {});
+    push(0, answer < 0 ? ["Không thể được", "It is impossible"] : [`Cần ${num(answer)} bước`, `${numE(answer)} step${es(answer)} needed`], ["Đã có một số 1 thì nó <b>lan</b> sang bên cạnh: ucln(1, x) = 1.", "Once there is a 1 it <b>spreads</b> to its neighbour: gcd(1, x) = 1."], {});
+    push(1, ["Thử mọi dãy thao tác?", "Try all sequences of steps?"], ["Mỗi bước có <b>2(n − 1)</b> lựa chọn, số dãy tăng theo cấp số nhân.", "Each step has <b>2(n − 1)</b> choices, so sequences multiply quickly."], {});
+    if (ones) { push(2, [`Đã có ${ones} số 1`, `There ${ones > 1 ? "are" : "is"} already ${ones} one${es(ones)}`], [`Mỗi bước chỉ đổi được <b>một</b> số. Còn ${n - ones} số khác 1, nên cần đúng ${n - ones} bước.`, `Each step fixes only <b>one</b> number. ${n - ones} are not 1, so exactly ${n - ones} step${es(n - ones)}.`], { one: true, lines: [0] }); if (n > ones) push(2, ["Lan số 1 ra", "Spread the 1"], ["Mỗi bước, một số cạnh số 1 thành 1.", "Each step, a number beside a 1 becomes 1."], { v: O, from: true, ops: answer, lines: [0] }); } else {
+    push(2, ["Cần tạo ra số 1 đầu tiên", "We need a first 1"], ["Gộp một đoạn dài L mất <b>L − 1</b> bước, ra ước chung của cả đoạn. Tìm đoạn <b>ngắn nhất</b> có ước chung 1.", "Folding a stretch of length L takes <b>L − 1</b> steps and gives its divisor. Find the <b>shortest</b> one with divisor 1."], { lines: [1] });
+    T.forEach((t) => push(2, t.hit ? [`Từ vị trí ${t.i}: dài ${t.j - t.i + 1} thì ra 1`, `From position ${t.i}: length ${t.j - t.i + 1} gives 1`] : [`Từ vị trí ${t.i}: không ra 1`, `From position ${t.i}: never 1`], [`Ước chung: ${t.G.join(" → ")}.${t.up ? " <b>Ngắn nhất đến giờ.</b>" : ""}`, `Divisor: ${t.G.join(" → ")}.${t.up ? " <b>Shortest so far.</b>" : ""}`], { t, lines: [2] }));
+    if (best < Infinity) { if (sm) { const v = [...A]; for (let q = bi + best - 2; q >= bi; q--) v[q] = gc(v[q], v[q + 1]); push(2, [`Gộp đoạn đó: ${best - 1} bước`, `Fold it: ${best - 1} step${es(best - 1)}`], [`Gộp từ phải sang, ${A.slice(bi, bi + best).join(", ")} cho ra <b>số 1</b>.`, `Folding from the right, ${A.slice(bi, bi + best).join(", ")} gives <b>a 1</b>.`], { v, w: [bi, bi + best - 1], ops: best - 1, lines: [4] }); push(2, [`Lan ra: thêm ${n - 1} bước`, `Spread: ${n - 1} more step${es(n - 1)}`], [`Tổng ${best - 1} + ${n - 1} = <b>${answer}</b>.`, `In total ${best - 1} + ${n - 1} = <b>${answer}</b>.`], { v: O, src: bi, ops: answer, lines: [4] }); } else push(2, ["Rồi lan ra", "Then spread"], ["Thêm n − 1 bước.", "Another n − 1 steps."], { lines: [2, 4] }); } else push(2, [`Mọi số đều chia hết cho ${num(all)}`, `Everything is divisible by ${numE(all)}`], ["Ước chung của chúng cũng vậy, nên <b>không bao giờ</b> ra 1.", "So are all their divisors taken together: a 1 <b>never</b> appears."], { nope: true, lines: [3] }); }
+    end(answer < 0 ? ["Không thể: <b>−1</b>.", "Impossible: <b>−1</b>."] : [`Ít nhất: <b>${num(answer)}</b> bước.`, `Fewest: <b>${numE(answer)}</b> step${es(answer)}.`], ["Mọi đầu trái, kéo sang phải: <b>O(n²)</b> lần tính ước chung.", "Every left end, extended right: <b>O(n²)</b> gcd calls."], ["Tách bài làm hai: <b>tạo ra</b> thứ cần, rồi <b>lan</b> nó đi.", "Split the job: <b>create</b> the thing you need, then <b>spread</b> it."], answer < 0 ? { nope: true, lines: [3] } : { v: O, ops: answer, lines: [ones ? 0 : 4] });
+    return { answer, steps, A, n, sm, out: num(answer), outE: numE(answer), answer };
+  },
+
+  draw(st, g, { A, n, sm, out, outE, answer }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const cells = (k, list, f = () => "", o = {}) => { const n = list.length, c = Math.min(o.max || 54, (o.w || W - 14) / Math.max(1, n)), X = (i) => (o.x || W / 2) + (i - (n - 1) / 2) * c, h = o.h || 38, at = y + h / 2 + 2, size = sizeOf(list, c - 7, o.size || 18); list.forEach((v, i) => { g.box(k + i, X(i), at, c - (c > 24 ? 5 : 3), h, { t: v, size, bold: true, r: Math.min(7, c / 4), ...look(f(v, i)) }); if (o.idx !== false) g.text(k + "i" + i, X(i), at + h / 2 + 11, i + (o.base || 0), { size: 12.5 }); }); y += h + (o.idx === false ? 10 : 28); return { X, c, y: at, h }; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(mảng quá lớn để vẽ)", "(array too large to draw)"]); else { const t = st.t, v = st.v || A; y += 16; const top = y, C = cells("a", v, (x, i) => (t ? (i < t.i || i > t.j ? "-" : i === t.j && t.hit ? "g2!" : "g0") : st.nope ? "red" : st.v ? (x === 1 ? (i === st.src || (st.w && i === st.w[0]) ? "g2!" : "g2") : st.w && i >= st.w[0] && i <= st.w[1] ? "g1" : "") : x === 1 ? "g2!" : ""), { max: 46 }); if (st.w) for (let q = st.w[1]; q > st.w[0]; q--) g.line("w" + q, C.X(q), top - 2, C.X(q - 1), top - 2, { c: "g1", w: 2.4, bend: -11, arrow: true }); if (st.src != null) for (let q = 0; q < n; q++) if (q !== st.src) { const f = q < st.src ? q + 1 : q - 1; g.line("s" + q, C.X(f), top - 2, C.X(q), top - 2, { c: "g2", w: 2.2, bend: q < st.src ? -11 : 11, arrow: true }); } if (st.from) for (let q = 0; q < n; q++) if (A[q] !== 1) { let L = -1, R = -1; for (let k = q; k >= 0; k--) if (A[k] === 1) { L = k; break; } for (let k = q; k < n; k++) if (A[k] === 1) { R = k; break; } const f = L >= 0 && (R < 0 || q - L <= R - q) ? q - 1 : q + 1; g.line("s" + q, C.X(f), top - 2, C.X(q), top - 2, { c: "g2", w: 2.2, bend: f < q ? 11 : -11, arrow: true }); } if (t) { t.G.forEach((d, q) => g.box("G" + q, C.X(t.i + q), y + 13, C.c, 28, { t: String(d), size: 14, bold: true, r: 14, c: d === 1 ? "g2" : "g3", on: d === 1, fill: "tint" })); y += 34; note("n", ["hàng dưới: ước chung khi kéo dài đoạn", "bottom row: the divisor as it grows"], { size: 12.5 }); if (t.b != null) chips("z", [[`ngắn nhất: ${t.b}`, `shortest: ${t.b}`]], () => (t.up ? "g2!" : "g2"), { size: 13 }); } else if (st.ops != null) chips("z", [[`đã dùng ${st.ops} bước`, `${st.ops} step${st.ops === 1 ? "" : "s"} used`]], () => "g1", { size: 13 }); }
+    if (st.done) ans(answer < 0 ? "−1" : [`${out} bước`, `${outE} step${answer === 1 ? "" : "s"}`]);
+    g.text("floor", 0, y, "");
+  },
+};
