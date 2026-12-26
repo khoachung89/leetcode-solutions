@@ -3,12 +3,12 @@
 
    node check.js 1313 1331 ...        build each page (runs its tests), check the layout, make a contact sheet
    node check.js --sample=tie 1313    the sheet shows another sample than main
-   node check.js --phone 1313         the sheet shows the phone layout (360 px), actual size
+   node check.js --desk 1313          the sheet shows the wide layout, shrunk to a third (the phone layout at actual size otherwise)
    node check.js --audit [1313 ...]   layout check only, of the pages as they are (no numbers = every page)
 
    A short form in build/anim-src/NNNN.txt that is newer than tools/anim/NNNN.js is expanded first (short.md).
-   Results go to build/anim-check/ (ignored by git): NNNN.png is the contact sheet, NNNN.ok says this
-   exact version passed. ship.sh refuses an animation without it. Exit code 1 = something is wrong.
+   Results go to build/anim-check/ (ignored by git): NNNN.png is the contact sheet (with Chrome 9 steps each,
+   the next ones in NNNN-2.png, NNNN-3.png), NNNN.ok says this exact version passed. ship.sh refuses an animation without it. Exit code 1 = something is wrong.
    Chrome or lite.js (jsdom, estimated letter widths)? The first line that fits decides:
      LITE=1 -> lite, LITE=0 -> Chrome
      no Chrome in the usual places nor in CHROME -> lite
@@ -18,7 +18,7 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { spawn, spawnSync } = require("child_process"), { pathToFileURL } = require("url");
 const git = spawnSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" });
 const ROOT = path.resolve(git.stdout.trim()), OUT = path.join(ROOT, "build", "anim-check"), TMP = path.join(OUT, "tmp-" + process.pid);
-const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), audit = flags.includes("--audit"), phoneSheet = flags.includes("--phone"), sample = (flags.find((f) => f.startsWith("--sample=")) || "=main").split("=")[1];
+const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), audit = flags.includes("--audit"), phoneSheet = !flags.includes("--desk"), sample = (flags.find((f) => f.startsWith("--sample=")) || "=main").split("=")[1];
 let ids = process.argv.slice(2).filter((a) => /^\d+$/.test(a)).map((a) => a.padStart(4, "0"));
 const CHROME = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => p && fs.existsSync(p));
 const TOOLS = path.resolve(process.env.ANIM_TOOLS || path.join(ROOT, "build", "anim-tools")), ROOT_USER = process.getuid && process.getuid() === 0 ? ["--no-sandbox"] : []; // Chrome refuses root otherwise
@@ -33,7 +33,7 @@ if (!ids.length && !flags.includes("--engine") && !flags.includes("--tools")) { 
 const hash = (id) => crypto.createHash("sha1").update([source(id), page(id)].map((f) => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n")).join("\0")).digest("hex");
 
 /* Runs inside the page: plays every sample and some random inputs in both languages and measures each step. */
-function probe(names, sheet, randoms) {
+function probe(names, sheet, randoms, font) {
   const A = window.animation, P = window.PROBLEM_, svg = document.getElementById("scene"), bad = new Set(), cards = [];
   let runs = 0;
   A.stop();
@@ -50,13 +50,14 @@ function probe(names, sheet, randoms) {
         for (const r of svg.querySelectorAll("rect")) { const q = r.getBoundingClientRect(); if (q.width && (q.left < B.left - 2 || q.right > B.right + 2 || q.top < B.top - 2)) say("box out"); }
         for (const x of svg.querySelectorAll(".s")) { const r = x.querySelector("rect"), t = x.querySelector("rect+text"); if (r && t && t.textContent && t.getBoundingClientRect().width > r.getBoundingClientRect().width + 1) say("wider than box: " + t.textContent); }
         for (let a = 0; a < T.length; a++) for (let b = a + 1; b < T.length; b++) { const p = T[a][1], q = T[b][1], w = Math.min(p.right, q.right) - Math.max(p.left, q.left), h = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top); if (w > 2 && h > 5) say(`overlap: ${T[a][0]} / ${T[b][0]}`); }
-        if (sheet) cards.push(`<div style="border:1px solid #999;padding:6px"><b>${i + 1}. ${document.querySelector("#say h2").textContent}</b><div>${document.querySelector("#say p").innerHTML}</div>${document.getElementById("calc").outerHTML.replace("min-height", "x")}${svg.outerHTML}</div>`);
+        if (sheet && i >= (sheet - 1) * 9 && i < sheet * 9) cards.push(`<div style="border:1px solid #999;padding:6px"><b>${i + 1}. ${document.querySelector("#say h2").textContent}</b><div>${document.querySelector("#say p").innerHTML}</div>${document.getElementById("calc").outerHTML.replace("min-height", "x")}${svg.outerHTML}</div>`);
       }
     }
   }
   if (sheet) document.body.innerHTML = `<style>#scene{width:100%}body{width:auto!important;max-width:none!important}</style><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px">${cards.join("")}</div>`;
   const d = document.createElement("pre");
-  d.textContent = "REPORT" + JSON.stringify({ runs, bad: [...bad].slice(0, 12), more: Math.max(0, bad.size - 12) }) + "END";
+  if (sheet) return;
+  d.textContent = "REPORT" + JSON.stringify({ font, runs, bad: [...bad].slice(0, 12), more: Math.max(0, bad.size - 12) }) + "END";
   document.body.append(d);
 }
 
@@ -69,8 +70,9 @@ function chrome(id, tag, width, names, sheet, tries = 2) {
       .replace("<head>", () => `<head><script>try{localStorage.setItem("anim-lang","vi")}catch{}</script><style>*{transition:none!important;animation:none!important}</style>`)
       .replace("</head>", () => `<style>${phone}</style></head>`)
       .replace("window.animation = {", () => "window.PROBLEM_ = PROBLEM; window.animation = {")
-      .replace("</body>", () => `<script>(${probe})(${JSON.stringify(names)},${sheet},${audit ? 5 : 25})</script></body>`));
-    const args = ["--headless=new", ...ROOT_USER, "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${prof}`, "--virtual-time-budget=4000", `--window-size=${width === 360 ? 500 : width},${sheet ? process.env.H || 1100 : 900}`, sheet ? `--screenshot=${path.join(OUT, id + ".png")}` : "--dump-dom", pathToFileURL(f).href];
+      .replace("</body>", () => `<script>{ const font = () => document.fonts.check("16px Literata", "aế"), go = () => (${probe})(${JSON.stringify(names)},${sheet},${audit ? 5 : 25},font()); // widths only mean something in the real font, so wait for it
+        Promise.race([Promise.all(["400", "600"].map((w) => document.fonts.load(w + " 16px Literata", "aếđ−"))), new Promise((r) => setTimeout(r, 3000))]).then(go, go); }</script></body>`));
+    const args = ["--headless=new", ...ROOT_USER, "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${prof}`, "--virtual-time-budget=8000", `--window-size=${width === 360 ? 500 : width},${sheet ? process.env.H || 1700 : 900}`, sheet ? `--screenshot=${path.join(OUT, id + (sheet > 1 ? "-" + sheet : "") + ".png")}` : "--dump-dom", pathToFileURL(f).href];
     const p = spawn(CHROME, args, { stdio: ["ignore", "pipe", "ignore"] }), timer = setTimeout(() => p.kill(), 45000);
     let o = "";
     p.stdout.on("data", (d) => (o += d));
@@ -122,14 +124,18 @@ async function one(id) {
     lines.push(text.split("\n").filter((l) => l.trim() && !/^\s+at |^Node\.js/.test(l)).slice(0, 14).join("\n"));
     if (code) { failed++; return console.log(`${id} FAIL build\n${lines.join("\n")}\n`); }
   }
-  const names = [...Object.keys(new Function(fs.readFileSync(source(id), "utf8") + "\nreturn PROBLEM")().samples), "random"];
-  const chromeCheck = () => Promise.all([...[360, 1120].map((w) => chrome(id, w, w, names, false)), ...(audit ? [] : [chrome(id, "sheet", 1200, [sample], true)])]);
+  const P = new Function(fs.readFileSync(source(id), "utf8") + "\nreturn PROBLEM")(), names = [...Object.keys(P.samples), "random"];
+  if (!P.samples[sample]) { failed++; return console.log(`${id} FAIL no sample "${sample}", there are: ${names.slice(0, -1).join(", ")}`); }
+  const sheets = audit || lite ? [] : Array.from({ length: Math.ceil(P.record(structuredClone(P.samples[sample].input)).steps.length / 9) }, (_, i) => i + 1), old = (k) => path.join(OUT, `${id}-${k}.png`);
+  if (!audit) for (let k = 2; fs.existsSync(old(k)); k++) fs.rmSync(old(k));
+  const chromeCheck = () => Promise.all([...[360, 1120].map((w) => chrome(id, w, w, names, 0)), ...sheets.map((k) => chrome(id, "sheet" + k, 1200, [sample], k))]);
   const [phone, desk] = await (lite ? liteCheck(id) : chromeCheck());
   for (const [w, r] of [[360, phone], [1120, desk]]) if (r.bad.length) lines.push(`  ${w}px: ${r.bad.join(" | ")}${r.more ? ` | +${r.more} more` : ""}`);
+  if (phone.font === false || desk.font === false) lines.push("  NOTE: the font Literata did not load, widths are those of Georgia. Run it again when the network is back.");
   const bad = phone.bad.length + desk.bad.length;
   if (bad) failed++;
   else if (!audit) fs.writeFileSync(ok, hash(id));
-  if (bad || !audit) console.log(`${id} ${bad ? "FAIL layout" : `OK (${phone.runs} + ${desk.runs} runs), sheet build/anim-check/${id}.png`}\n${lines.join("\n")}`);
+  if (bad || !audit) console.log(`${id} ${bad ? "FAIL layout" : `OK (${phone.runs} + ${desk.runs} runs), sheet build/anim-check/${id}.png${sheets.length > 1 ? ` to ${id}-${sheets.length}.png` : ""}`}\n${lines.join("\n")}`);
 }
 
 if (flags.includes("--verify")) { // used by ship.sh: did this exact version pass?

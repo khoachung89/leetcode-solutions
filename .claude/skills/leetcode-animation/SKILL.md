@@ -17,7 +17,7 @@ Mọi lệnh chạy bằng Bash (Git Bash trên Windows) từ thư mục gốc c
 bash .claude/skills/leetcode-animation/scripts/setup.sh
 ```
 
-Chạy đầu mỗi phiên; chạy lại lúc nào cũng được. Nó nhận ra máy, chuẩn bị phần còn thiếu (chỉ trong `build/`), cập nhật theo `main`, rồi in ra cách làm việc. Có dòng `STOP` thì xử lý dòng đó trước. Sau đó `cd` tới chỗ ghi ở dòng cuối `go on in:` và chạy **mọi** lệnh từ đó.
+Chạy đầu mỗi phiên; chạy lại lúc nào cũng được. Nó nhận ra máy, chuẩn bị phần còn thiếu (chỉ trong `build/`), cập nhật theo `main`, rồi in ra cách làm việc. Có dòng `STOP` thì xử lý dòng đó trước. Lần đầu trên Windows mất khoảng 1,5 phút vì phải chép hơn 3.000 thư mục bài, nên đặt timeout ít nhất 3 phút. Sau đó `cd` tới chỗ ghi ở dòng cuối `go on in:` và chạy **mọi** lệnh từ đó.
 
 Các script tự chọn theo bảng này, dòng nào khớp trước thì theo dòng đó. Không cần đặt biến hay sửa lệnh theo máy:
 
@@ -46,7 +46,7 @@ Cần Node và Git Bash (có sẵn cùng Git trên Windows). Không cần Python
 | 3. Đọc lời giải và test | `bash $K/peek.sh 1408 1413 …` |
 | 4. Viết | `build/anim-src/NNNN.txt` theo [dạng gọn](short.md), hoặc thẳng `tools/anim/NNNN.js` |
 | 5. Tạo trang, kiểm tra | `node $K/check.js 1408 1413 …` |
-| 6. Xem ảnh | mở `build/anim-check/NNNN.png` của **từng bài** |
+| 6. Xem ảnh | mở `build/anim-check/NNNN.png`, `NNNN-2.png`… của **từng bài** |
 | 7. Đưa lên main | `bash $K/ship.sh 1408 "Lý do cách này đúng" 1413 "…"` |
 
 Xong bước 7 thì quay lại bước 1 cho nhóm tiếp theo. Khi người dùng đã bảo làm hết thì làm liên tục, không dừng giữa chừng để hỏi.
@@ -57,7 +57,9 @@ Xong bước 7 thì quay lại bước 1 cho nhóm tiếp theo. Khi người dù
 
 **5. Kiểm tra.** `check.js` chạy `build_anim.js` (mọi test của bài và 200 dữ liệu ngẫu nhiên), rồi phát mọi ví dụ ở cả hai ngôn ngữ, hai cỡ 360 và 1120 px, để tìm chữ tràn, chồng nhau, và lỗi trong `draw`. Phải ra `OK`. Còn `FAIL` thì sửa rồi chạy lại; sửa xong **luôn** chạy lại.
 
-**6. Xem ảnh là bắt buộc.** Máy không thấy được mũi tên cắt ngang số, màu sai nghĩa, câu chữ sai, bước thừa. Cờ `--phone` cho ảnh cỡ điện thoại, `--sample=ten` cho ví dụ khác. Với Chrome, ảnh cao 1.100 px; câu chuyện dài hơn thì đặt `H=2000`. Kiểm tra không dùng trình duyệt thì ảnh luôn đủ mọi bước.
+**6. Xem ảnh là bắt buộc.** Máy không thấy được mũi tên cắt ngang số, màu sai nghĩa, câu chữ sai, bước thừa. Ảnh vẽ cỡ điện thoại, đúng kích thước thật; với Chrome mỗi ảnh có 9 bước, bước 10 trở đi nằm ở `NNNN-2.png`, nên phải mở **hết** các ảnh mà dòng `OK` nêu. `--desk` cho bản màn hình rộng (bị thu còn một phần ba, chỉ để xem bố cục chung), `--sample=ten` cho ví dụ khác. Hình quá cao bị cắt thì đặt `H=2400`. Kiểm tra không dùng trình duyệt thì một ảnh có đủ mọi bước.
+
+Soát từng ảnh theo danh sách này (cả năm lỗi đều từng lọt qua máy trong một nhóm 6 bài đã `OK`): đường kẻ có cắt chữ hay chui sau ô khác không; bước 1–3 có lộ hình chưa được giải thích không; bước kết quả có còn đủ số liệu không; chú thích màu có tả đúng thứ đang vẽ không; con số có đọc nhầm được không.
 
 **7. Đưa lên main.** `ship.sh` tạo cho mỗi bài một commit và một merge commit, rồi push **một lần, nguyên khối**: `main` nhận bài và các nhánh giữ chỗ bị xóa cùng lúc, hoặc không có gì thay đổi. Có người push chen ngang thì script tự ghép lại trên `main` mới và thử lại (tối đa 8 lần). Trên máy đi đường PR (xem Chuẩn bị) thì mỗi bài là một PR được merge ngay. Chỉ tin dòng `landed on main`; đọc nó cho từng bài.
 
@@ -102,6 +104,11 @@ Quy ước chung (đo trên 2.130 bài đã có):
 | `overlap` ở 360px | Nhãn dưới các ô hẹp. Dùng từ ngắn hơn, đặt so le, hoặc co cỡ chữ theo ô. Kẹp nhãn vào mép có thể đẩy nó đè nhãn bên cạnh (đã xảy ra ở bài 1313). |
 | `wider than box` | Co cỡ chữ theo độ dài: `Math.min(24, s * .48, (s - 4) / t.length * 1.7)`. |
 | Mũi tên, cung cắt qua số | Máy không báo. Nâng cung lên trên ô, cho đường đi cạnh số, đặt đường ở layer 0. |
+| Mũi tên dọc chui sau một nút ở giữa | Hai đầu cùng cột thì thêm `bend` lớn hơn bán kính nút (bài 0143 dùng 36). |
+| Hai con trỏ cùng một ô (slow và fast lúc đầu) | Đường của nhãn dưới cắt qua nhãn trên. Đặt một nhãn **trên** ô, một nhãn **dưới** ô, thay vì chồng hai `g.tag`. |
+| Bảng hay lưới trống trơn ở ba bước kết quả | `end` nhận trạng thái ban đầu. Truyền cho nó trạng thái **cuối cùng** của lời giải. |
+| `put 1,10` bị đọc thành số thập phân | Lời gọi hàm viết đủ ngoặc và dấu cách: `put(1, 10)`. |
+| `NOTE: the font Literata did not load` | Mạng chậm nên chữ được đo bằng Georgia, dấu tiếng Việt trong ảnh bị tách rời. Trang không sai; chạy lại khi có mạng. |
 | Còn tô sáng từ bước trước | Bước kết quả phải bỏ `now`, `i`, `j`. |
 | `&`, `<` mất hoặc hỏng câu | Chỉ `text` là HTML: viết `&amp;`, `&lt;`. `title`, `code` và chữ trong hình thì viết thường. |
 | Bài nhận nhiều đáp án (`$check`) | Thêm `expected` và `raw`, xem reference.md. |
@@ -123,7 +130,8 @@ Quy ước chung (đo trên 2.130 bài đã có):
 4. Đẩy cả nhóm bằng một lệnh `ship.sh` thay vì từng bài.
 5. Phần lâu nhất còn lại là viết. Dùng [dạng gọn](short.md) khi hình là hàng ô, cột, bảng, cây, đồ thị.
 6. Bắt đầu từ bài mẫu cùng dạng trong reference.md, chép `draw` rồi sửa. Đừng thiết kế lại từ đầu.
-7. Đọc hết kết quả của lệnh chạy nền ở lượt kế tiếp: đủ dòng `landed`, không có `FAIL`.
+7. Sau khi `ship.sh` xong, `git status` vẫn hiện `??` các file vừa đưa lên. Bình thường: chạy lại `setup.sh` là sạch.
+8. Đọc hết kết quả của lệnh chạy nền ở lượt kế tiếp: đủ dòng `landed`, không có `FAIL`.
 
 ## Soát lại các bài đã có
 

@@ -1,8 +1,8 @@
 # Trang còn lỗi bố cục nhỏ
 
-Kết quả `check.js --audit` ngày 2026-12-26 trên 2.133 trang: 1.975 trang sạch, 157 trang dưới đây còn lỗi (bài 1313 đã sửa xong). Mỗi dòng chỉ ghi lỗi đầu tiên của mỗi cỡ màn hình. Phần lớn là nhãn lấn mép hoặc chạm nhau vài điểm ảnh, nên xem ảnh trước khi sửa:
+Kết quả `check.js --audit` ngày 2026-12-26 trên 2.133 trang: 1.975 trang sạch, 157 trang có lỗi (sau đó 0137 và 1313 đã sạch, còn lại dưới đây). Mỗi dòng chỉ ghi lỗi đầu tiên của mỗi cỡ màn hình. Phần lớn là nhãn lấn mép hoặc chạm nhau vài điểm ảnh, nên xem ảnh trước khi sửa. Lần chạy đó còn đo chữ bằng phông dự phòng Georgia; `check.js` giờ đợi đúng phông Literata, nên có bài trong danh sách nay đã sạch (ví dụ 0137): chạy lại, thấy sạch thì chỉ việc xóa dòng.
 
-    node .claude/skills/leetcode-animation/scripts/check.js --phone NNNN
+    node .claude/skills/leetcode-animation/scripts/check.js NNNN
 
 Sửa `tools/anim/NNNN.js`, chạy lại check.js cho sạch, đưa lên bằng `ship.sh --fix`, rồi xóa dòng tương ứng ở đây.
 
@@ -31,7 +31,6 @@ Sửa `tools/anim/NNNN.js`, chạy lại check.js cho sạch, đưa lên bằng 
 - 0113: 360px step 4 [vi main] out: result: lối dẫn tới path
 - 0117: 360px step 20 [vi main] box out
 - 0128: 360px step 9 [vi main] out: không có
-- 0137: 360px step 5 [vi main] out: đếm số 1
 - 0174: 360px step 1 [vi row] out: công chúa
 - 0233: 360px step 7 [en big] out: 82,488,329 full cycles, each cell is 1 number; 1120px step 10 [vi big] overlap: 82.488.330 / 82.488.330
 - 0273: 360px step 2 [vi main] out: (không tên)
