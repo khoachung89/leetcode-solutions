@@ -9,26 +9,33 @@ Mỗi bài gồm đúng hai file: `tools/anim/NNNN.js` (viết tay) và `<độ 
 
 Trước khi viết hình vẽ, đọc [reference.md](reference.md): API của bút vẽ, bài mẫu theo từng dạng, công thức bố cục.
 
-Mọi lệnh chạy từ thư mục gốc của worktree. Đặt `K=.claude/skills/leetcode-animation/scripts`.
+Mọi lệnh chạy bằng Bash (Git Bash trên Windows) từ thư mục gốc của chỗ làm. Đặt `K=.claude/skills/leetcode-animation/scripts`.
 
-## Chuẩn bị (một lần)
-
-Làm trong worktree riêng, không làm trong checkout chính của người dùng. Bỏ `book/` cho nhẹ; checkout đầy đủ có thể mất hơn 10 phút trên Windows:
+## Chuẩn bị: một lệnh cho mọi máy
 
 ```bash
-git fetch origin main
-git worktree add --detach --no-checkout build/worktrees/<ten> origin/main
-cd build/worktrees/<ten>
-git sparse-checkout set .claude data tools easy medium hard
-git checkout --detach origin/main
+bash .claude/skills/leetcode-animation/scripts/setup.sh
 ```
 
-Cần Node và Chrome (hoặc Edge). Nếu Chrome nằm chỗ lạ thì đặt biến `CHROME`. Không cần Python hay `gh`.
+Chạy đầu mỗi phiên; chạy lại lúc nào cũng được. Nó nhận ra máy, chuẩn bị phần còn thiếu (chỉ trong `build/`), cập nhật theo `main`, rồi in ra cách làm việc. Có dòng `STOP` thì xử lý dòng đó trước. Sau đó `cd` tới chỗ ghi ở dòng cuối `go on in:` và chạy **mọi** lệnh từ đó.
 
-**Máy cloud** (container của agent) đã là bản sao riêng nên không cần worktree, nhưng khác ở hai chỗ:
+Các script tự chọn theo bảng này, dòng nào khớp trước thì theo dòng đó. Không cần đặt biến hay sửa lệnh theo máy:
 
-- Thường không có Chrome chạy được. Cài một lần cách kiểm tra không cần trình duyệt: `npm i --prefix build/anim-tools jsdom @resvg/resvg-js`. `check.js` tự dùng nó khi không thấy Chrome hoặc Chrome không khởi động; `LITE=1` để chọn thẳng. Bề rộng chữ lúc đó là ước lượng, nên có lúc khắt khe hơn Chrome và không thấy được phông chữ thật.
-- Có thể không được push thẳng lên `main` hay xóa nhánh (lỗi 403). `ship.sh` tự chuyển sang mỗi bài một PR rồi merge luôn (cần `gh`). Biết trước thì đặt `VIA=pr` cho khỏi mất lần thử đầu.
+| Việc | Nếu | Thì |
+| --- | --- | --- |
+| Chỗ làm | Máy cloud (`CLAUDE_CODE_REMOTE=true`, như Duet hay Claude Code trên web) | Làm ngay trong bản sao đó |
+| | Đang ở trong một worktree phụ | Làm ngay ở đó |
+| | Máy của người dùng (Windows, Mac, Linux), đang ở checkout chính | Tạo và dùng `build/worktrees/animation`, không đụng checkout chính. Nhiều agent cùng máy: `setup.sh <tên>` cho mỗi agent một chỗ |
+| Kiểm tra trang | `LITE=1` hoặc `LITE=0` | Không dùng trình duyệt, hoặc dùng Chrome |
+| | Không tìm thấy Chrome hay Edge | Không dùng trình duyệt (`lite.js`) |
+| | Có Chrome nhưng không khởi động được | Như trên, và nhớ trong 6 giờ |
+| | Còn lại (thường là Windows) | Chrome. Nằm chỗ lạ thì đặt `CHROME` |
+| Đưa lên `main` | `VIA=pr` hoặc `VIA=direct` | Theo đúng cách đó |
+| | Máy cloud | Mỗi bài một PR rồi merge luôn (cần `gh`) |
+| | Lần trước push bị từ chối 403 | Như trên |
+| | Còn lại (thường là Windows) | Push thẳng một lần; bị 403 thì chuyển sang PR và nhớ lại |
+
+Cần Node và Git Bash (có sẵn cùng Git trên Windows). Không cần Python; `gh` chỉ cần khi đi đường PR. Kiểm tra không dùng trình duyệt thì bề rộng chữ là ước lượng: có lúc khắt khe hơn Chrome, và không thấy phông chữ thật.
 
 ## Vòng lặp
 
@@ -50,9 +57,9 @@ Xong bước 7 thì quay lại bước 1 cho nhóm tiếp theo. Khi người dù
 
 **5. Kiểm tra.** `check.js` chạy `build_anim.js` (mọi test của bài và 200 dữ liệu ngẫu nhiên), rồi phát mọi ví dụ ở cả hai ngôn ngữ, hai cỡ 360 và 1120 px, để tìm chữ tràn, chồng nhau, và lỗi trong `draw`. Phải ra `OK`. Còn `FAIL` thì sửa rồi chạy lại; sửa xong **luôn** chạy lại.
 
-**6. Xem ảnh là bắt buộc.** Máy không thấy được mũi tên cắt ngang số, màu sai nghĩa, câu chữ sai, bước thừa. Cờ `--phone` cho ảnh cỡ điện thoại, `--sample=ten` cho ví dụ khác. Ảnh cao 1.100 px; câu chuyện dài hơn thì đặt `H=2000`.
+**6. Xem ảnh là bắt buộc.** Máy không thấy được mũi tên cắt ngang số, màu sai nghĩa, câu chữ sai, bước thừa. Cờ `--phone` cho ảnh cỡ điện thoại, `--sample=ten` cho ví dụ khác. Với Chrome, ảnh cao 1.100 px; câu chuyện dài hơn thì đặt `H=2000`. Kiểm tra không dùng trình duyệt thì ảnh luôn đủ mọi bước.
 
-**7. Đưa lên main.** `ship.sh` tạo cho mỗi bài một commit và một merge commit, rồi push **một lần, nguyên khối**: `main` nhận bài và các nhánh giữ chỗ bị xóa cùng lúc, hoặc không có gì thay đổi. Bị từ chối 403 thì script đi đường PR (xem Chuẩn bị). Có người push chen ngang thì script tự ghép lại trên `main` mới và thử lại (tối đa 8 lần). Không cần PR. Chỉ tin dòng `landed on main`; đọc nó cho từng bài.
+**7. Đưa lên main.** `ship.sh` tạo cho mỗi bài một commit và một merge commit, rồi push **một lần, nguyên khối**: `main` nhận bài và các nhánh giữ chỗ bị xóa cùng lúc, hoặc không có gì thay đổi. Có người push chen ngang thì script tự ghép lại trên `main` mới và thử lại (tối đa 8 lần). Trên máy đi đường PR (xem Chuẩn bị) thì mỗi bài là một PR được merge ngay. Chỉ tin dòng `landed on main`; đọc nó cho từng bài.
 
 - Tiêu đề commit do script viết từ `meta.json`. Câu trong ngoặc kép là một câu tiếng Anh nói vì sao cách giải đúng.
 - Dòng ghi công: đặt `COAUTHOR="Claude Opus 5.6 <noreply@anthropic.com>"` theo đúng model đang chạy.
@@ -90,7 +97,7 @@ Quy ước chung (đo trên 2.130 bài đã có):
 | `parts out of order` | Thiếu part, hoặc đặt trường riêng của bước trùng tên `part`. |
 | `needs both languages` | Một ô của cặp `[vi, en]` rỗng. |
 | Lỗi có `undefined`, `NaN`, `[object` | Biến trống lọt vào câu chữ, thường ở ví dụ rỗng hoặc bước đầu, bước cuối. |
-| `NO REPORT` | `draw` ném lỗi, hoặc máy quá tải nên trang tải không kịp. Script đã tự thử lại; vẫn còn thì là lỗi `draw`. Mọi bài đều bị thì thử `LITE=1`. |
+| `NO REPORT` | `draw` ném lỗi, hoặc máy quá tải nên trang tải không kịp. Script đã tự thử lại; vẫn còn thì là lỗi `draw`. Mọi bài đều bị thì Chrome có vấn đề: chạy `setup.sh` rồi thử `LITE=1`. |
 | `out: …` ở 360px | Nhãn rộng hơn chỗ của nó. Kẹp x vào trong mép, rút ngắn chữ, chữ đầu tiên đặt y ≥ 12. |
 | `overlap` ở 360px | Nhãn dưới các ô hẹp. Dùng từ ngắn hơn, đặt so le, hoặc co cỡ chữ theo ô. Kẹp nhãn vào mép có thể đẩy nó đè nhãn bên cạnh (đã xảy ra ở bài 1313). |
 | `wider than box` | Co cỡ chữ theo độ dài: `Math.min(24, s * .48, (s - 4) / t.length * 1.7)`. |
@@ -102,12 +109,13 @@ Quy ước chung (đo trên 2.130 bài đã có):
 | Nhiều `animation.html` hiện ` M` trong `git status` | Chỉ khác kiểu xuống dòng (CRLF), `git diff` không thấy gì. Để yên. |
 | Chạy `build_anim.js` không kèm số | Tạo lại cả 2.000 trang. Luôn kèm số bài. |
 | Lệnh Bash quá dài trên Windows | Mỗi lệnh ghi tối đa ba file, hoặc dùng công cụ Write. |
+| `git checkout` hay `merge` báo file chưa theo dõi bị ghi đè | Bản nháp của bài đã lên main còn nằm lại. Chạy `setup.sh`: nó chỉ xóa bản nào giống hệt trên main. |
 | Push bị từ chối liên tục | `main` có lúc nhận một merge mỗi 20 giây. Đừng tự ghép tay; `ship.sh` tự làm lại. |
 | Script đưa file thừa lên | Không dùng `git add .` hay `git commit -a`. `ship.sh` chỉ lấy hai file của mỗi bài và dừng nếu thấy file khác. |
 
 ## Làm nhanh mà không bỏ bước kiểm tra
 
-Chậm nhất không phải là viết mà là chờ lần lượt: mỗi bài một lần push riêng từng mất gần một phút.
+Đo trên máy cloud với nhóm 6 bài (0187–0201): 217 giây, tức 36 giây một bài; viết 160 giây, kiểm tra 5 giây, đưa lên 31 giây. Làm lẻ từng bài thì khoảng một phút.
 
 1. Làm theo nhóm 6 bài. Viết 3 file trong một lệnh, hai lệnh song song trong cùng một lượt.
 2. Trong cùng lượt đó: đẩy nhóm **đã xem ảnh và đã OK** (chạy nền), viết nhóm hiện tại, `peek.sh` nhóm kế tiếp.

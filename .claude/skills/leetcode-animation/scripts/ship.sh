@@ -3,11 +3,18 @@
 # For each problem: one commit and one merge commit. Then ONE atomic push puts them all on main and deletes their
 # animation/<id> branches: either everything lands or nothing does.
 # It works in an index of its own: it never switches branch, touches no other file, and can run while you write the next ones.
-# Where that push is refused with 403 (cloud sessions may neither delete a branch nor push main), it goes through one
-# pull request per problem instead, merged at once; GitHub deletes the branch. VIA=pr goes that way directly. Needs gh.
+# Push or pull requests (one per problem, merged at once, GitHub deletes the branch; needs gh)? The first line that fits decides:
+#   VIA=pr or VIA=direct      -> that way
+#   a cloud session (CLAUDE_CODE_REMOTE=true: it may neither delete a branch nor push main) -> pull requests
+#   the push was refused with 403 earlier (remembered in build/anim-check/ship-by-pr)       -> pull requests
+#   otherwise                 -> push; if it is refused with 403, remember that and go on with pull requests
+# ship.sh --way prints the choice.
 # --fix : the animation is already on main; replace it (the sentence says what was wrong).
 cd "$(git rev-parse --show-toplevel)" || exit 1
 here=.claude/skills/leetcode-animation/scripts
+remembered=build/anim-check/ship-by-pr
+way=${VIA:-direct}; [ -z "$VIA" ] && { [ "$CLAUDE_CODE_REMOTE" = true ] || [ -f $remembered ]; } && way=pr
+[ "$1" = --way ] && { echo "$way"; exit 0; }
 fix=; [ "$1" = --fix ] && { fix=1; shift; }
 who=${COAUTHOR:-Claude <noreply@anthropic.com>}
 usage='usage: ship.sh [--fix] 1408 "why" 1413 "why" ...'
@@ -25,7 +32,7 @@ folder() { ls -d {easy,medium,hard}/"$1"-* 2>/dev/null | head -1; }
 only_animations='^(tools/anim/[0-9]{4}\.js|(easy|medium|hard)/[^/]+/animation\.html)$'
 
 by_pull_request() {
-  command -v gh >/dev/null || { echo "main cannot be pushed from here and gh is missing, nothing landed: ${ids[*]}"; return 1; }
+  command -v gh >/dev/null || { echo "main cannot be pushed from here and gh is missing, nothing landed: ${ids[*]}"; tail -5 <<<"$err"; return 1; }
   local repo tip i id c n k refs=() commits=() bad=0
   repo=$(git remote get-url origin | sed -E 's|\.git$||; s|.*[/:]([^/]+/[^/]+)$|\1|')
   git fetch -q origin main || return 1
@@ -54,7 +61,7 @@ by_pull_request() {
 }
 
 export GIT_INDEX_FILE; GIT_INDEX_FILE=$(git rev-parse --absolute-git-dir)/anim-ship-index   # overwritten on every run
-refused='403|not permitted|permission denied|protected branch'
+refused='error: 403|not permitted|protected branch'
 for try in 1 2 3 4 5 6 7 8; do
   git fetch -q origin main 2>/dev/null || { sleep 1; continue; }
   tip=$(git rev-parse origin/main); m=$tip; refs=()
@@ -77,12 +84,15 @@ for try in 1 2 3 4 5 6 7 8; do
   done
   extra=$(git diff --name-only "$tip" "$m" | grep -vE "$only_animations")
   [ -n "$extra" ] && { echo "unexpected files, nothing pushed: $extra"; exit 1; }
-  [ "$VIA" = pr ] && { by_pull_request; exit; }
+  [ "$way" = pr ] && { by_pull_request; exit; }
   if err=$(git push -q --atomic origin "$m:refs/heads/main" "${refs[@]}" 2>&1); then
     for id in "${ids[@]}"; do echo "$id landed on main${refs:+, branch deleted}"; done
     exit 0
   fi
-  grep -qiE "$refused" <<<"$err" && { echo "pushing to main or deleting a branch is refused here: using pull requests (VIA=pr skips this try)"; by_pull_request; exit; }
+  if [ -z "$VIA" ] && grep -qiE "$refused" <<<"$err"; then
+    echo "pushing to main or deleting a branch is refused here: using pull requests from now on"
+    mkdir -p build/anim-check; touch $remembered; by_pull_request; exit
+  fi
   sleep $((RANDOM % 3))   # someone pushed first: build the merges again on the new main
 done
 echo "PUSH FAILED, nothing landed: ${ids[*]}"; tail -5 <<<"$err"; exit 1
