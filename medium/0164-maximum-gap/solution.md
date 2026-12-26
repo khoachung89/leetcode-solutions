@@ -1,6 +1,6 @@
 # 164. Maximum Gap
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Bucket Sort, Radix Sort, Pigeonhole Principle · [Problem on LeetCode](https://leetcode.com/problems/maximum-gap/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Bucket Sort, Radix Sort, Pigeonhole Principle · [Problem on LeetCode](https://leetcode.com/problems/maximum-gap/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
