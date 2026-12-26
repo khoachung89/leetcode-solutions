@@ -1,6 +1,6 @@
 # 150. Evaluate Reverse Polish Notation
 
-**Difficulty:** Medium · **Tags:** Array, Math, Stack · [Problem on LeetCode](https://leetcode.com/problems/evaluate-reverse-polish-notation/)
+**Difficulty:** Medium · **Tags:** Array, Math, Stack · [Problem on LeetCode](https://leetcode.com/problems/evaluate-reverse-polish-notation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
