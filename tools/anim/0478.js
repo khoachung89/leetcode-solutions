@@ -1,7 +1,7 @@
 const PROBLEM = {
   search: "A step-by-step animation, in Vietnamese and English, of LeetCode 478, Generate Random Point in a Circle. Outer rings are longer, so they need more points than inner ones. Taking the square root of a random number pushes the points outwards by exactly the right amount. Viewers play, pause, step or scrub, switch language, change speed and try random circles with small whole radius and centre.",
   samples: {
-    main: { name: ["Ví dụ chính", "Main example"], input: [2, 1, -1, [[0.25, 0.125], [0.64, 0.7]]] },
+    main: { name: ["Ví dụ chính", "Main example"], input: [2, 1, -1, [[0.25, 0.15], [0.64, 0.7]]] },
     leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [1, 0, 0, [[0.36, 0.4]]] },
     ex1: { name: ["Bán kính 5", "Radius five"], input: [5, 3, 0, [[0.81, 0.9], [0.04, 0.3]]] },
   },
