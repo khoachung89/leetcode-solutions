@@ -1,0 +1,49 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 447, Number of Boomerangs. Fix the corner point first. Then the question is only how many other points share the same distance from it, and a group of c points gives c times c minus one ordered pairs. Viewers play, pause, step or scrub, switch language, change speed and try random three to six points on a small grid.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[[2, 2], [0, 2], [4, 2], [2, 4], [3, 1]]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[[0, 0], [1, 0], [2, 0]]] },
+    ex1: { name: ["Bốn đỉnh hình vuông", "The corners of a square"], input: [[[0, 0], [1, 0], [0, 1], [1, 1]]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const o = [], s = new Set(), n = r(3, 6); while (o.length < n) { const a = r(0, 4), b = r(0, 4); if (!s.has(a * 9 + b)) { s.add(a * 9 + b); o.push([a, b]); } } return [o];
+  },
+  code: [
+    ["tổng = 0", "total = 0"],
+    ["với mỗi điểm i:", "for each point i:"],
+    ["    đếm[d] = số điểm cách i đúng d          (d là bình phương khoảng cách)", "    count[d] = points at distance d from i          (d is the squared distance)"],
+    ["    với mỗi c trong đếm:     tổng += c · (c − 1)", "    for each c in count:     total += c · (c − 1)"],
+    ["trả về tổng", "return total"],
+  ],
+
+  record([Q]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = Q.length, S = []; let answer = 0; Q.forEach(([a, b], i) => { const M = new Map(); Q.forEach(([x, z], j) => { if (j === i) return; const d = (a - x) ** 2 + (b - z) ** 2; if (!M.has(d)) M.set(d, []); M.get(d).push(j); }); const G = [...M.entries()].sort((p, q) => p[0] - q[0]).map(([d, L]) => ({ d, L })); const g0 = G.reduce((t, q) => t + q.L.length * (q.L.length - 1), 0); answer += g0; if (n <= 7) S.push({ i, G, add: g0, tot: answer }); }); const xs = Q.map((p) => p[0]), ys = Q.map((p) => p[1]), bx = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], sm = n <= 7 && bx[1] - bx[0] <= 8 && bx[3] - bx[2] <= 8, pt = (N, i) => `(${N(Q[i][0])}, ${N(Q[i][1])})`; const first = S.find((t) => t.G.some((q) => q.L.length > 1)), eg = first && [first.i, ...first.G.find((q) => q.L.length > 1).L.slice(0, 2)];
+    push(0, ["Đếm các bộ ba cách đều", "Count the equidistant triples"], ["Bộ (i, j, k) hợp lệ khi <b>từ i tới j</b> bằng <b>từ i tới k</b>. Đổi chỗ j và k là một bộ khác.", "A triple (i, j, k) counts when <b>i to j</b> equals <b>i to k</b>. Swapping j and k gives another one."], { });
+    push(0, [`Có ${num(answer)} bộ`, answer === 1 ? "There is 1" : `There are ${numE(answer)}`], eg && sm ? [`Ví dụ i = ${pt(num, eg[0])} cách đều ${pt(num, eg[1])} và ${pt(num, eg[2])}.`, `For example i = ${pt(numE, eg[0])} is equally far from ${pt(numE, eg[1])} and ${pt(numE, eg[2])}.`] : answer ? ["Luôn là số chẵn, vì j và k đổi chỗ được.", "Always even, since j and k can swap."] : ["Không điểm nào cách đều hai điểm khác.", "No point is equally far from two others."], { eg: eg && sm ? eg : undefined });
+    push(1, ["Thử mọi bộ ba?", "Try every triple?"], [`Ở đây ${num(n * (n - 1) * (n - 2))} bộ, 500 điểm thì là <b>124 triệu</b>. Lấy căn để so khoảng cách còn dính <b>sai số làm tròn</b>.`, `Here ${numE(n * (n - 1) * (n - 2))} triple${es(n * (n - 1) * (n - 2))}, with 500 points <b>124 million</b>. And comparing square roots brings <b>rounding errors</b>.`], { });
+    push(2, ["Cố định điểm i ở giữa", "Fix the point i"], ["Chỉ cần đếm có bao nhiêu điểm <b>cùng khoảng cách</b> tới i. Nhóm c điểm cho <b>c · (c − 1)</b> cặp có thứ tự: chọn j có c cách, chọn k còn c − 1. So bằng <b>bình phương</b> khoảng cách.", "Just count how many points share <b>the same distance</b> from i. A group of c gives <b>c · (c − 1)</b> ordered pairs: c choices for j, c − 1 left for k. Compare <b>squared</b> distances."], { lines: [0] });
+    if (sm) S.forEach((t) => { const B = t.G.filter((q) => q.L.length > 1); push(2, [`i = ${pt(num, t.i)}: thêm ${t.add}`, `i = ${pt(numE, t.i)}: add ${t.add}`], [B.length ? `${B.map((q) => `${q.L.length} điểm có d = ${q.d}: ${q.L.length} · ${q.L.length - 1} = <b>${q.L.length * (q.L.length - 1)}</b>`).join("; ")}. Tổng: <b>${t.tot}</b>.` : `Mọi khoảng cách đều khác nhau, không có cặp nào. Tổng vẫn ${t.tot}.`, B.length ? `${B.map((q) => `${q.L.length} points with d = ${q.d}: ${q.L.length} · ${q.L.length - 1} = <b>${q.L.length * (q.L.length - 1)}</b>`).join("; ")}. Total: <b>${t.tot}</b>.` : `All distances differ, so no pairs. The total stays ${t.tot}.`], { k: t.i, lines: B.length ? [1, 2, 3] : [1, 2] }); }); else push(2, ["Làm vậy với mỗi điểm", "Do this for each point"], [`Tổng cộng ${num(answer)}.`, `In total ${numE(answer)}.`], { lines: [1, 2, 3] });
+    end([`Có <b>${num(answer)}</b> bộ ba.`, `There ${answer === 1 ? "is" : "are"} <b>${numE(answer)}</b> triple${es(answer)}.`], ["Mỗi điểm quét các điểm còn lại một lượt: <b>O(n²)</b>.", "Each point scans the others once: <b>O(n²)</b>."], ["Bộ ba có một điểm đặc biệt: <b>cố định điểm đó</b>, phần còn lại thành bài đếm theo nhóm.", "If a triple has one special member, <b>fix that one</b>; the rest is counting by groups."], { });
+    return { answer, steps, Q: sm ? Q : [], S: sm ? S : [], bx, sm, as: num(answer), answer };
+  },
+
+  draw(st, g, { Q, S, bx, sm, as }) {
+    const { W } = g;
+    let y = 0;
+    const look = (s) => { const c = (s || "").replace(/[^a-z0-9]/g, "") || "line", has = (x) => (s || "").includes(x), solid = has("#"); return { c, ink: solid ? undefined : "ink", fill: solid ? "solid" : c === "line" ? "pane" : "tint", on: has("!"), dim: has("-"), dash: has("~") }; };
+    const sizeOf = (list, room, most) => Math.max(11, Math.min(most, room / Math.max(1, ...list.map((v) => String(g.t(v)).length)) * 1.75));
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const chips = (k, list, f = () => "", o = {}) => { const h = o.h || 30, size = o.size || 15, wide = list.map((v) => Math.min(W - 6, Math.max(o.min || 30, String(g.t(v)).length * size * .57 + 16))), rows = [[]]; let x = 0; list.forEach((v, i) => { if (x && x + wide[i] > (o.w || W - 6)) { rows.push([]); x = 0; } rows.at(-1).push(i); x += wide[i] + 6; }); for (const r of rows) { let a = (o.x || W / 2) - r.reduce((s, i) => s + wide[i] + 6, -6) / 2; for (const i of r) { g.box(k + i, a + wide[i] / 2, y + h / 2 + 2, wide[i], h, { t: list[i], size: Math.min(size, sizeOf([list[i]], wide[i] - 8, size)), bold: true, r: 8, ...look(f(list[i], i)) }); a += wide[i] + 6; } y += h + 6; } y += 4; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(quá nhiều điểm hoặc quá xa để vẽ)", "(too many points or too far apart to draw)"]); else { const [x1, x2, y1, y2] = bx, dx = Math.max(1, x2 - x1), dy = y2 - y1, u = Math.min(52, (W - 70) / dx, 200 / Math.max(1, dy)), x0 = (W - dx * u) / 2 + 6, X = (v) => x0 + (v - x1) * u, H = Math.max(dy * u, 60), b0 = y + 16 + H, Y = (v) => b0 - (v - y1) * u, t = st.k != null ? S[st.k] : null, pal = ["g2", "g3", "g4", "red"]; for (let v = x1; v <= x2; v++) { g.line("vx" + v, X(v), b0 + 6, X(v), b0 - dy * u - 6, { c: "line", w: 1, layer: 0 }); g.text("tx" + v, X(v), b0 + 27, String(v), { size: 12, c: "soft" }); } for (let v = y1; v <= y2; v++) { g.line("hz" + v, X(x1) - 6, Y(v), X(x2) + 6, Y(v), { c: "line", w: 1, layer: 0 }); g.text("ty" + v, X(x1) - 28, Y(v), String(v), { size: 12, c: "soft" }); } const col = {}; if (t) { let q = 0; t.G.forEach((G) => { if (G.L.length < 2) return; const c = pal[q++ % 4], [cx, cy] = Q[t.i], rr = Math.sqrt(G.d) * u; if (X(cx) - rr > 3 && X(cx) + rr < W - 3 && Y(cy) - rr > y + 2 && Y(cy) + rr < b0 + 18) g.box("ci" + G.d, X(cx), Y(cy), 2 * rr, 2 * rr, { t: "", r: rr, c, fill: "none", layer: 0, dash: true }); G.L.forEach((j) => { col[j] = c; g.line("s" + j, X(cx), Y(cy), X(Q[j][0]), Y(Q[j][1]), { c, w: 2.4 }); }); }); } if (st.eg) { const [i, j, k] = st.eg; [j, k].forEach((z) => { col[z] = "g2"; g.line("s" + z, X(Q[i][0]), Y(Q[i][1]), X(Q[z][0]), Y(Q[z][1]), { c: "g2", w: 2.4 }); }); } Q.forEach(([a, b], i) => { const me = t ? t.i === i : st.eg && st.eg[0] === i, c = me ? "g1" : col[i] || (t || st.eg ? "soft" : "g0"); g.box("p" + i, X(a), Y(b), me ? 20 : 16, me ? 20 : 16, { t: "", r: me ? 10 : 8, c, fill: me || col[i] ? "solid" : "tint" }); }); y = b0 + 46; if (t) { let q = 0; const T = t.G.map((G) => [`d ${G.d}: ×${G.L.length}`, G.L.length > 1 ? pal[q++ % 4] : "soft"]); chips("d", T.map((z) => z[0]), (v, i) => T[i][1], { size: 13.5, h: 26 }); } else y += 32; }
+    if (st.done) ans([as, as.replace(/\./g, ",")]);
+    g.text("floor", 0, y, "");
+  },
+};
