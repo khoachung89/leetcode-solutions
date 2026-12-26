@@ -109,6 +109,11 @@ Quy ước chung (đo trên 2.130 bài đã có):
 | Bảng hay lưới trống trơn ở ba bước kết quả | `end` nhận trạng thái ban đầu. Truyền cho nó trạng thái **cuối cùng** của lời giải. |
 | `put 1,10` bị đọc thành số thập phân | Lời gọi hàm viết đủ ngoặc và dấu cách: `put(1, 10)`. |
 | `NOTE: the font Literata did not load` | Mạng chậm nên chữ được đo bằng Georgia, dấu tiếng Việt trong ảnh bị tách rời. Trang không sai; chạy lại khi có mạng. |
+| `NO REPORT` ở mọi ví dụ của một bài, dù máy rảnh | Thường do `draw` gọi `num`, `numE` (chỉ có trong `record`). Tính sẵn chuỗi rồi đưa qua `ret`, ví dụ `big: [num(x), numE(x)]`. |
+| Tô màu sai ô mà máy vẫn `OK` | Hàm tô của `cells`, `chips` nhận `(v, i)`: giá trị trước, chỉ số sau. Truyền thẳng một hàm `(i) => …` là lấy nhầm giá trị làm chỉ số (bài 1566). |
+| `overlap: 2 / 2`, mọi ô đều bị | Ô gốc và bản sao di chuyển còn nằm chồng nhau. Chỉ vẽ ô gốc sau khi bản sao đã rời đi (bài 1636). |
+| Nhãn trơ trọi, bên dưới không có gì | Chỉ vẽ nhãn khi phần nó gọi tên đang hiện (bài 1629, 1640). |
+| `ship.sh` bị ngắt vì quá thời gian | Nhóm trên 12 bài có thể lâu hơn 2 phút: chạy nền, ghi ra log. Bị ngắt thì xem `origin/main` và các nhánh giữ chỗ trước, chưa lên thì chạy lại đúng lệnh đó. |
 | Còn tô sáng từ bước trước | Bước kết quả phải bỏ `now`, `i`, `j`. |
 | `&`, `<` mất hoặc hỏng câu | Chỉ `text` là HTML: viết `&amp;`, `&lt;`. `title`, `code` và chữ trong hình thì viết thường. |
 | Bài nhận nhiều đáp án (`$check`) | Thêm `expected` và `raw`, xem reference.md. |

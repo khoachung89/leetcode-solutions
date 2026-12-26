@@ -28,9 +28,12 @@ if (st.done) ans(String(answer));
 - `random:` là một biểu thức, hoặc `{ …; return [...]; }`. Luôn trả về **danh sách tham số**. Có sẵn `r(a, b)` và `arr(n, () => …)`.
 - `record` có sẵn `push`, `end` (ba bước kết quả, tự đặt `st.done`), `num` (1.234), `numE` (1,234), `es` (đuôi số nhiều). Phải đặt biến `answer`. Đừng khai báo biến trùng các tên này hoặc `steps`.
 - `ret:` nêu những gì `draw` cần thêm; `answer` và `steps` có sẵn.
-- Tên ví dụ không được chứa ` = `.
+- Tên ví dụ không được chứa ` = `: viết `k bằng 0|k is 0`, không viết `k = 0|k = 0`.
+- Các ví dụ và tùy chọn (`raw`, `expected`, …) phải đứng **trước** `random:`.
 
 ## Hàm vẽ
+
+Vài khoảng cách hay phải sửa: mũi tên dưới một hàng `cells` có chỉ số bắt đầu từ `R.y + 43`; số ghi trên cột cao nhất cần chừa 26 px phía trên; ô trống để vật khác trượt vào thì đặt `layer: 0`; chip có chữ dài dần thì đặt `min` bằng bề rộng của chữ cuối cùng.
 
 `y` là mép trên của chỗ còn trống; mỗi hàm vẽ xong tự đẩy `y` xuống. Key không được trùng giữa các hàm.
 

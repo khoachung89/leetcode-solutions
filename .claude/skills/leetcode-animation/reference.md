@@ -41,6 +41,7 @@ const PROBLEM = {
 | Chỉ `function` | Không cần gì; dữ liệu ngẫu nhiên được so với `solution.js`. |
 | `judge.mode` là `unordered` | Vẫn được so, bỏ qua thứ tự. |
 | `output: {"$check": …}` | `expected: (c) => (c.output.$check ? undefined : c.output), raw: (x) => x,`. Tự kiểm đáp án hợp lệ trong `record`. |
+| `judge: {mode: "float"}` | `build_anim.js` so chính xác từng số và không so ngẫu nhiên với `solution.js`. Test đã làm tròn (4.777778) thì cho `expected` tính lại từ `c.input` và trả về số chính xác nếu lệch dưới 1e-5 (bài 1619). |
 | `judge: {mode: "inplace"}` | `answer` là mảng sau khi sửa. |
 | `types` (cây, danh sách, bản sao) | Đầu vào là mảng thô; `record` tự dựng nút. Không được so với `solution.js`, nên phải có cách tính độc lập. |
 | `design: true` | Đầu vào là `[ops, args]`; `answer` là mảng kết quả, `null` cho hàm dựng và hàm không trả gì. |
@@ -58,7 +59,7 @@ const PROBLEM = {
 - Màu: `g0` xanh dương, `g1` cam, `g2` xanh ngọc, `g3` tím, `g4` ô liu, `red`, `line`, `soft`, `ink`.
 - **Cùng `key` giữa hai bước thì hình trượt tới chỗ mới.** Gắn key theo phần tử (`"a" + chỉ số gốc`), không theo vị trí. Phần tử mới dùng `from` để bay ra từ chỗ cũ.
 - Layer chỉ có 0, 1, 2. Đường mặc định ở 0, ô ở 1, chữ ở 2.
-- `bend` dương thì cung vồng lên khi vẽ từ trái sang phải. Nhãn trên cung đặt ở `y − bend − 16`.
+- `bend` dương thì cung vồng lên khi vẽ từ trái sang phải, và võng xuống khi vẽ từ phải sang trái. Nhãn trên cung đặt ở `y − bend − 16`.
 
 ## Công thức bố cục
 
@@ -85,18 +86,21 @@ Mở file cùng dạng trong `tools/anim/`, chép phần `draw` rồi sửa.
 | Hai con trỏ, phân hoạch | 0344, 0680, 0844, 0905, 0922, 0977, 1332 |
 | Tìm nhị phân | 0704, 0744, 1385; theo hàng 1337 |
 | Cửa sổ trượt, đoạn liên tiếp | 0643, 1078, 0830, 0696, 1313 |
-| Cột, biểu đồ | 0674, 0747, 0941, 1051, 1221, 1599, 2414 |
-| Bảng, ma trận | loang từ mép 0130; 0733, 0766, 0867, 0999, 1030, 1260, 1275, 1351, 1380 |
-| Hình học | 0812, 0836, 1037, 1232, 1266 |
+| Cột, biểu đồ | cột kèm ngăn xếp 1475; cột sắp xếp lại 1619; mức ngang cắt qua cột 1608; 0674, 0747, 0941, 1051, 1221, 1599, 2414 |
+| Bảng, ma trận | tổng hàng và cột 1582, 1672; loang từ mép 0130; 0733, 0766, 0867, 0999, 1030, 1260, 1275, 1351, 1380 |
+| Hình học | đường đi trên lưới 1496; dải trống giữa các điểm 1637; 0812, 0836, 1037, 1232, 1266 |
 | Ngăn xếp, heap | 1021, 1047, 1541; 0703, 1046 |
 | Bảng băm, tập hợp, đếm | 0705, 0771, 0888, 0961, 1189, 1207, 1346, 1370, 1394, 1399 |
 | Tổng dồn, lớn nhất phía sau | 1365; 1299, 3904 |
 | Sắp xếp, thứ hạng, tham lam | 1122, 1331, 1356, 1389, 1403 |
-| Bit | 0693, 0762, 0868, 1009, 1342 |
+| Bit | hàng bit thẳng cột 1486; 0693, 0762, 0868, 1009, 1342 |
 | Lưới số, sàng | 0204 |
 | Chữ số, cộng cột, ngày tháng | 0989, 1281, 1295, 1317; 1154, 1185, 1360 |
 | Quy hoạch động | 0746, 1137; bảng chạy theo cột, có ứng viên 0152 |
 | Quay lui, cây lựa chọn | 0131 |
-| Chuỗi, từ | 0819, 0824, 0929, 1108, 1160, 1309 |
+| Chuỗi, từ | tách mảnh, nhảy qua cả mảnh 1678; dấu cách, chia nhóm 1592, 1694; hai con trỏ (từ, chữ) 1662; 0819, 0824, 0929, 1108, 1160, 1309 |
+| Vòng tròn | 1560, 1652 |
+| Ghép mảnh, trượt vào chỗ | 1470, 1528, 1640 |
+| Vòng đấu, loại dần | 1688 |
 | Đồ thị, trò chơi | 0997; 1025 |
-| Thiết kế lớp | bảng băm + danh sách đôi 0146; 0225, 0232, 0303, 0703, 0706, 0933 |
+| Thiết kế lớp | con trỏ chỉ đi tới 1656; đếm chỗ 1603; ngăn xếp có min 0155; bảng băm + danh sách đôi 0146; 0225, 0232, 0303, 0703, 0706, 0933 |
