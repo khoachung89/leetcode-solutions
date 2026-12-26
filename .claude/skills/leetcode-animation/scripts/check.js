@@ -9,8 +9,12 @@
    A short form in build/anim-src/NNNN.txt that is newer than tools/anim/NNNN.js is expanded first (short.md).
    Results go to build/anim-check/ (ignored by git): NNNN.png is the contact sheet, NNNN.ok says this
    exact version passed. ship.sh refuses an animation without it. Exit code 1 = something is wrong.
-   Chrome is searched in the usual places; set CHROME to point at another one. Without a Chrome that starts,
-   or with LITE=1, lite.js does the same job with jsdom and estimated letter widths. */
+   Chrome or lite.js (jsdom, estimated letter widths)? The first line that fits decides:
+     LITE=1 -> lite, LITE=0 -> Chrome
+     no Chrome in the usual places nor in CHROME -> lite
+     Chrome does not start (remembered for 6 hours in build/anim-check/no-chrome) -> lite, if its tools are there
+     otherwise -> Chrome
+   --engine prints the choice, --tools tells by its exit code whether lite.js has what it needs (setup.sh uses both). */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { spawn, spawnSync } = require("child_process"), { pathToFileURL } = require("url");
 const git = spawnSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" });
 const ROOT = path.resolve(git.stdout.trim()), OUT = path.join(ROOT, "build", "anim-check"), TMP = path.join(OUT, "tmp-" + process.pid);
@@ -18,13 +22,14 @@ const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), audit = f
 let ids = process.argv.slice(2).filter((a) => /^\d+$/.test(a)).map((a) => a.padStart(4, "0"));
 const CHROME = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => p && fs.existsSync(p));
 const TOOLS = path.resolve(process.env.ANIM_TOOLS || path.join(ROOT, "build", "anim-tools")), ROOT_USER = process.getuid && process.getuid() === 0 ? ["--no-sandbox"] : []; // Chrome refuses root otherwise
-let lite = !!process.env.LITE || !CHROME;
+const DEAD = path.join(OUT, "no-chrome"), hasTools = () => ["jsdom", "@resvg/resvg-js"].every((m) => fs.existsSync(path.join(TOOLS, "node_modules", m)));
+let lite = false;
 
 const folders = {};
 for (const d of ["easy", "medium", "hard"]) for (const f of fs.readdirSync(path.join(ROOT, d))) folders[f.slice(0, 4)] = path.join(ROOT, d, f);
 const page = (id) => path.join(folders[id], "animation.html"), source = (id) => path.join(ROOT, "tools", "anim", id + ".js");
 if (audit && !ids.length) ids = Object.keys(folders).filter((id) => fs.existsSync(page(id)) && fs.existsSync(source(id))).sort();
-if (!ids.length) { console.error("give at least one problem number"); process.exit(1); }
+if (!ids.length && !flags.includes("--engine") && !flags.includes("--tools")) { console.error("give at least one problem number"); process.exit(1); }
 const hash = (id) => crypto.createHash("sha1").update([source(id), page(id)].map((f) => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n")).join("\0")).digest("hex");
 
 /* Runs inside the page: plays every sample and some random inputs in both languages and measures each step. */
@@ -90,6 +95,14 @@ const starts = () => new Promise((done) => {
   p.on("error", () => done(false));
   p.on("close", () => { clearTimeout(timer); done(o.includes("ready")); });
 });
+async function pickEngine() {
+  if (process.env.LITE) return process.env.LITE !== "0" || !CHROME;
+  if (!CHROME) return true;
+  try { if (fs.readFileSync(DEAD, "utf8") === CHROME && Date.now() - fs.statSync(DEAD).mtimeMs < 6 * 3600e3) return true; } catch {}
+  if (await starts()) { fs.rmSync(DEAD, { force: true }); return false; }
+  fs.writeFileSync(DEAD, CHROME);
+  return true;
+}
 async function liteCheck(id) {
   const [, text] = await run(process.execPath, [path.join(__dirname, "lite.js"), id, page(id), source(id), audit ? "-" : path.join(OUT, id + ".png"), sample, phoneSheet ? "1" : "0", audit ? "3" : "12"], { ANIM_TOOLS: TOOLS });
   const m = text.match(/REPORT([\s\S]*)END/), none = { runs: 0, bad: ["NO REPORT: " + text.trim().split("\n").slice(0, 6).join(" ")], more: 0 };
@@ -124,16 +137,22 @@ if (flags.includes("--verify")) { // used by ship.sh: did this exact version pas
   if (stale.length) console.error("not checked since the last change, or the check failed: " + stale.join(" "));
   process.exit(stale.length ? 1 : 0);
 }
+if (flags.includes("--tools")) process.exit(hasTools() ? 0 : 1);
 fs.mkdirSync(TMP, { recursive: true });
 (async () => {
-  if (!lite && !(await starts())) { lite = true; console.log(`Chrome does not start here (${CHROME})`); }
-  if (lite) {
-    if (!["jsdom", "@resvg/resvg-js"].every((m) => fs.existsSync(path.join(TOOLS, "node_modules", m)))) { console.error("No Chrome that works. Set CHROME=/path/to/chrome, or get the check without a browser once with: npm i --prefix build/anim-tools jsdom @resvg/resvg-js"); process.exit(1); }
-    console.log("checking without a browser: letter widths are estimates");
+  const clean = () => { try { fs.rmSync(TMP, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} };
+  lite = await pickEngine();
+  if (flags.includes("--engine")) { clean(); return console.log(lite ? "lite" : "chrome"); }
+  if (lite && !hasTools()) {
+    const how = "run setup.sh, or: npm i --prefix build/anim-tools jsdom @resvg/resvg-js";
+    if (!CHROME) { clean(); console.error("No Chrome found (set CHROME=/path/to/chrome) and no tools to check without it: " + how); process.exit(1); }
+    console.log("Chrome was slow to start, trying it anyway. If every page says NO REPORT, " + how);
+    lite = false;
   }
+  if (lite) console.log("checking without a browser: letter widths are estimates");
   const queue = [...ids], total = ids.length;
   await Promise.all(Array.from({ length: Number(process.env.JOBS) || (audit ? 6 : 3) }, async () => { while (queue.length) await one(queue.shift()); }));
-  try { fs.rmSync(TMP, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
+  clean();
   console.log(`${total - failed} of ${total} clean`);
   process.exit(failed ? 1 : 0);
 })();
