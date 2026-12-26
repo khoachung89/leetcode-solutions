@@ -1,6 +1,6 @@
 # 1472. Design Browser History
 
-**Difficulty:** Medium · **Tags:** Array, Linked List, Stack, Design, Doubly-Linked List, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-browser-history/)
+**Difficulty:** Medium · **Tags:** Array, Linked List, Stack, Design, Doubly-Linked List, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-browser-history/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

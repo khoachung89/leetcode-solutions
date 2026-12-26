@@ -1,6 +1,6 @@
 # 3512. Minimum Operations to Make Array Sum Divisible by K
 
-**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-sum-divisible-by-k/)
+**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-sum-divisible-by-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

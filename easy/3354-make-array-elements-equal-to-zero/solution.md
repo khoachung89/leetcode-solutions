@@ -1,6 +1,6 @@
 # 3354. Make Array Elements Equal to Zero
 
-**Difficulty:** Easy · **Tags:** Array, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/make-array-elements-equal-to-zero/)
+**Difficulty:** Easy · **Tags:** Array, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/make-array-elements-equal-to-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

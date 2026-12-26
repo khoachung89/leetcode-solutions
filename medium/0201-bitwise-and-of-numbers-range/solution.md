@@ -1,6 +1,6 @@
 # 201. Bitwise AND of Numbers Range
 
-**Difficulty:** Medium · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/bitwise-and-of-numbers-range/)
+**Difficulty:** Medium · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/bitwise-and-of-numbers-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

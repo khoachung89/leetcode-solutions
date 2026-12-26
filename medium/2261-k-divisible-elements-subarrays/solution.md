@@ -1,6 +1,6 @@
 # 2261. K Divisible Elements Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Trie, Rolling Hash, Hash Function, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/k-divisible-elements-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Trie, Rolling Hash, Hash Function, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/k-divisible-elements-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

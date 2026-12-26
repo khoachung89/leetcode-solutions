@@ -1,6 +1,6 @@
 # 2285. Maximum Total Importance of Roads
 
-**Difficulty:** Medium · **Tags:** Greedy, Graph Theory, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-importance-of-roads/)
+**Difficulty:** Medium · **Tags:** Greedy, Graph Theory, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-total-importance-of-roads/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

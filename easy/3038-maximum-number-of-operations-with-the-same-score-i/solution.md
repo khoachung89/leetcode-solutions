@@ -1,6 +1,6 @@
 # 3038. Maximum Number of Operations With the Same Score I
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-i/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-operations-with-the-same-score-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

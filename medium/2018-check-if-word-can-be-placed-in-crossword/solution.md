@@ -1,6 +1,6 @@
 # 2018. Check if Word Can Be Placed In Crossword
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/check-if-word-can-be-placed-in-crossword/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/check-if-word-can-be-placed-in-crossword/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

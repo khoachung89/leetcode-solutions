@@ -1,6 +1,6 @@
 # 284. Peeking Iterator
 
-**Difficulty:** Medium · **Tags:** Array, Design, Iterator · [Problem on LeetCode](https://leetcode.com/problems/peeking-iterator/)
+**Difficulty:** Medium · **Tags:** Array, Design, Iterator · [Problem on LeetCode](https://leetcode.com/problems/peeking-iterator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2116. Check if a Parentheses String Can Be Valid
 
-**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/)
+**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

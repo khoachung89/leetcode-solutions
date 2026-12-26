@@ -1,6 +1,6 @@
 # 3264. Final Array State After K Multiplication Operations I
 
-**Difficulty:** Easy · **Tags:** Array, Math, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-i/)
+**Difficulty:** Easy · **Tags:** Array, Math, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

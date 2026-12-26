@@ -1,6 +1,6 @@
 # 567. Permutation in String
 
-**Difficulty:** Medium · **Tags:** Hash Table, Two Pointers, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/permutation-in-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, Two Pointers, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/permutation-in-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

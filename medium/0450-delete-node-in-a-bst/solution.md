@@ -1,6 +1,6 @@
 # 450. Delete Node in a BST
 
-**Difficulty:** Medium · **Tags:** Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/delete-node-in-a-bst/)
+**Difficulty:** Medium · **Tags:** Tree, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/delete-node-in-a-bst/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

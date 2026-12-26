@@ -1,6 +1,6 @@
 # 1663. Smallest String With A Given Numeric Value
 
-**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/)
+**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

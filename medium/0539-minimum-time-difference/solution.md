@@ -1,6 +1,6 @@
 # 539. Minimum Time Difference
 
-**Difficulty:** Medium · **Tags:** Array, Math, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-difference/)
+**Difficulty:** Medium · **Tags:** Array, Math, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

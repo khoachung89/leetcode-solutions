@@ -1,6 +1,6 @@
 # 215. Kth Largest Element in an Array
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect · [Problem on LeetCode](https://leetcode.com/problems/kth-largest-element-in-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect · [Problem on LeetCode](https://leetcode.com/problems/kth-largest-element-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

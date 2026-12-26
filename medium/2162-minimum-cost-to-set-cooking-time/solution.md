@@ -1,6 +1,6 @@
 # 2162. Minimum Cost to Set Cooking Time
 
-**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-set-cooking-time/)
+**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-set-cooking-time/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

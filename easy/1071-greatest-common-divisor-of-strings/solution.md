@@ -1,6 +1,6 @@
 # 1071. Greatest Common Divisor of Strings
 
-**Difficulty:** Easy · **Tags:** Math, String, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/greatest-common-divisor-of-strings/)
+**Difficulty:** Easy · **Tags:** Math, String, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/greatest-common-divisor-of-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

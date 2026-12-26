@@ -1,6 +1,6 @@
 # 1996. The Number of Weak Characters in the Game
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-weak-characters-in-the-game/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-weak-characters-in-the-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3110. Score of a String
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/score-of-a-string/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/score-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4134. K-Step Array Simulation
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/k-step-array-simulation/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/k-step-array-simulation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Apply a local rule `k` times: in each step an element gains 1 if it is strictly greater than its left neighbour and loses 1 if it is at most its right neighbour, all decided from the array as it was at the start of the step. Return the array after `k` steps.

@@ -1,6 +1,6 @@
 # 1317. Convert Integer to the Sum of Two No-Zero Integers
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 189. Rotate Array
 
-**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/rotate-array/)
+**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/rotate-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1608. Special Array With X Elements Greater Than or Equal X
 
-**Difficulty:** Easy · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x/)
+**Difficulty:** Easy · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/special-array-with-x-elements-greater-than-or-equal-x/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

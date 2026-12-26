@@ -1,6 +1,6 @@
 # 1619. Mean of Array After Removing Some Elements
 
-**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/mean-of-array-after-removing-some-elements/)
+**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/mean-of-array-after-removing-some-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

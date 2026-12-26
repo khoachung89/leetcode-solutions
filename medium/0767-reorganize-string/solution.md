@@ -1,6 +1,6 @@
 # 767. Reorganize String
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting · [Problem on LeetCode](https://leetcode.com/problems/reorganize-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting, Heap (Priority Queue), Counting · [Problem on LeetCode](https://leetcode.com/problems/reorganize-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

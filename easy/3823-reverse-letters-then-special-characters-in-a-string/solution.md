@@ -1,6 +1,6 @@
 # 3823. Reverse Letters Then Special Characters in a String
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-letters-then-special-characters-in-a-string/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-letters-then-special-characters-in-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

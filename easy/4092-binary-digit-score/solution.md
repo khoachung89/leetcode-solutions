@@ -1,6 +1,6 @@
 # 4092. Binary Digit Score
 
-**Difficulty:** Easy · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/binary-digit-score/)
+**Difficulty:** Easy · **Tags:** none listed on LeetCode yet · [Problem on LeetCode](https://leetcode.com/problems/binary-digit-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the 1 bits of two numbers; if the first count is at least the second, return their product, otherwise the second divided by the first (rounded down).

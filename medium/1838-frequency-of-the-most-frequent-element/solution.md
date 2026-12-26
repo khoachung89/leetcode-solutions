@@ -1,6 +1,6 @@
 # 1838. Frequency of the Most Frequent Element
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/frequency-of-the-most-frequent-element/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sliding Window, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/frequency-of-the-most-frequent-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

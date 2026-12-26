@@ -1,6 +1,6 @@
 # 698. Partition to K Equal Sum Subsets
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask · [Problem on LeetCode](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

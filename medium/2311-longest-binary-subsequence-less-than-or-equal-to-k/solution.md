@@ -1,6 +1,6 @@
 # 2311. Longest Binary Subsequence Less Than or Equal to K
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy, Memoization · [Problem on LeetCode](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Greedy, Memoization · [Problem on LeetCode](https://leetcode.com/problems/longest-binary-subsequence-less-than-or-equal-to-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

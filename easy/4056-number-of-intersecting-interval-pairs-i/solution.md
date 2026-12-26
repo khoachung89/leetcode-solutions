@@ -1,6 +1,6 @@
 # 4056. Number of Intersecting Interval Pairs I
 
-**Difficulty:** Easy · **Tags:** Array, Binary Search, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-i/)
+**Difficulty:** Easy · **Tags:** Array, Binary Search, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Given at most 100 closed intervals, count the pairs that have at least one point in common (touching at an endpoint counts).

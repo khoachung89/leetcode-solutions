@@ -1,6 +1,6 @@
 # 1093. Statistics from a Large Sample
 
-**Difficulty:** Medium · **Tags:** Array, Math, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/statistics-from-a-large-sample/)
+**Difficulty:** Medium · **Tags:** Array, Math, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/statistics-from-a-large-sample/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2385. Amount of Time for Binary Tree to Be Infected
 
-**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/)
+**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

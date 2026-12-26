@@ -1,6 +1,6 @@
 # 851. Loud and Rich
 
-**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/loud-and-rich/)
+**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/loud-and-rich/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

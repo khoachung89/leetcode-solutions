@@ -1,6 +1,6 @@
 # 3477. Fruits Into Baskets II
 
-**Difficulty:** Easy · **Tags:** Array, Binary Search, Segment Tree, Simulation, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/fruits-into-baskets-ii/)
+**Difficulty:** Easy · **Tags:** Array, Binary Search, Segment Tree, Simulation, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/fruits-into-baskets-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

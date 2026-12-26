@@ -1,6 +1,6 @@
 # 1688. Count of Matches in Tournament
 
-**Difficulty:** Easy · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-of-matches-in-tournament/)
+**Difficulty:** Easy · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-of-matches-in-tournament/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1039. Minimum Score Triangulation of Polygon
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Triangulation, Polygons · [Problem on LeetCode](https://leetcode.com/problems/minimum-score-triangulation-of-polygon/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Triangulation, Polygons · [Problem on LeetCode](https://leetcode.com/problems/minimum-score-triangulation-of-polygon/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

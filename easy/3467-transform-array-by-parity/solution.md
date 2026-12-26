@@ -1,6 +1,6 @@
 # 3467. Transform Array by Parity
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/transform-array-by-parity/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/transform-array-by-parity/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

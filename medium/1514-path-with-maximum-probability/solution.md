@@ -1,6 +1,6 @@
 # 1514. Path with Maximum Probability
 
-**Difficulty:** Medium · **Tags:** Array, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/path-with-maximum-probability/)
+**Difficulty:** Medium · **Tags:** Array, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/path-with-maximum-probability/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

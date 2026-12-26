@@ -1,6 +1,6 @@
 # 2195. Append K Integers With Minimal Sum
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/append-k-integers-with-minimal-sum/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/append-k-integers-with-minimal-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

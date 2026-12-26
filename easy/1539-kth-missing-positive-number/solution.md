@@ -1,6 +1,6 @@
 # 1539. Kth Missing Positive Number
 
-**Difficulty:** Easy · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/kth-missing-positive-number/)
+**Difficulty:** Easy · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/kth-missing-positive-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

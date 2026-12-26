@@ -1,6 +1,6 @@
 # 1552. Magnetic Force Between Two Balls
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/magnetic-force-between-two-balls/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/magnetic-force-between-two-balls/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

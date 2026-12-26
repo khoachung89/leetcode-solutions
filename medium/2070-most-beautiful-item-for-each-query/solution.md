@@ -1,6 +1,6 @@
 # 2070. Most Beautiful Item for Each Query
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/most-beautiful-item-for-each-query/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/most-beautiful-item-for-each-query/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

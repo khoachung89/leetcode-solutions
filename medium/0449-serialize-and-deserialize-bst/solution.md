@@ -1,6 +1,6 @@
 # 449. Serialize and Deserialize BST
 
-**Difficulty:** Medium · **Tags:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/serialize-and-deserialize-bst/)
+**Difficulty:** Medium · **Tags:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/serialize-and-deserialize-bst/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

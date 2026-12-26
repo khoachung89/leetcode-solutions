@@ -1,6 +1,6 @@
 # 1441. Build an Array With Stack Operations
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/build-an-array-with-stack-operations/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/build-an-array-with-stack-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

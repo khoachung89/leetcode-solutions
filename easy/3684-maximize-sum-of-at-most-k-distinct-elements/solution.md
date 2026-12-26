@@ -1,6 +1,6 @@
 # 3684. Maximize Sum of At Most K Distinct Elements
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-at-most-k-distinct-elements/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximize-sum-of-at-most-k-distinct-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

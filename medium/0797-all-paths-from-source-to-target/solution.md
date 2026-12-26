@@ -1,6 +1,6 @@
 # 797. All Paths From Source to Target
 
-**Difficulty:** Medium · **Tags:** Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/all-paths-from-source-to-target/)
+**Difficulty:** Medium · **Tags:** Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/all-paths-from-source-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

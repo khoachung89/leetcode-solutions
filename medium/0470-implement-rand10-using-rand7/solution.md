@@ -1,6 +1,6 @@
 # 470. Implement Rand10() Using Rand7()
 
-**Difficulty:** Medium · **Tags:** Math, Rejection Sampling, Randomized, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/implement-rand10-using-rand7/)
+**Difficulty:** Medium · **Tags:** Math, Rejection Sampling, Randomized, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/implement-rand10-using-rand7/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

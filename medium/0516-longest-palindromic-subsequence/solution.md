@@ -1,6 +1,6 @@
 # 516. Longest Palindromic Subsequence
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-palindromic-subsequence/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-palindromic-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

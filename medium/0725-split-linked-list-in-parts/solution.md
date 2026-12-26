@@ -1,6 +1,6 @@
 # 725. Split Linked List in Parts
 
-**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/split-linked-list-in-parts/)
+**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/split-linked-list-in-parts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

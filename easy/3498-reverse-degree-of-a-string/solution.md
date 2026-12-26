@@ -1,6 +1,6 @@
 # 3498. Reverse Degree of a String
 
-**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-degree-of-a-string/)
+**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reverse-degree-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

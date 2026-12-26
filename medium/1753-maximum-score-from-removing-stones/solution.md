@@ -1,6 +1,6 @@
 # 1753. Maximum Score From Removing Stones
 
-**Difficulty:** Medium · **Tags:** Math, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-from-removing-stones/)
+**Difficulty:** Medium · **Tags:** Math, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-from-removing-stones/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 There are three piles of stones. Each move takes one stone from two different non-empty piles and scores one point. Find the most points possible before fewer than two piles are non-empty.

@@ -1,6 +1,6 @@
 # 2374. Node With Highest Edge Score
 
-**Difficulty:** Medium · **Tags:** Hash Table, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/node-with-highest-edge-score/)
+**Difficulty:** Medium · **Tags:** Hash Table, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/node-with-highest-edge-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3136. Valid Word
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/valid-word/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/valid-word/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

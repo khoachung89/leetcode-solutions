@@ -1,6 +1,6 @@
 # 3456. Find Special Substring of Length K
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/find-special-substring-of-length-k/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/find-special-substring-of-length-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

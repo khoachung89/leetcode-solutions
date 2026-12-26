@@ -1,6 +1,6 @@
 # 649. Dota2 Senate
 
-**Difficulty:** Medium · **Tags:** String, Greedy, Queue · [Problem on LeetCode](https://leetcode.com/problems/dota2-senate/)
+**Difficulty:** Medium · **Tags:** String, Greedy, Queue · [Problem on LeetCode](https://leetcode.com/problems/dota2-senate/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

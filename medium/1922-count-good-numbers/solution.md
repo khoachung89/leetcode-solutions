@@ -1,6 +1,6 @@
 # 1922. Count Good Numbers
 
-**Difficulty:** Medium · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/count-good-numbers/)
+**Difficulty:** Medium · **Tags:** Math, Recursion · [Problem on LeetCode](https://leetcode.com/problems/count-good-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the digit strings of length `n` (leading zeros allowed) whose digits at even indexes are even and whose digits at odd indexes are prime, modulo `10^9 + 7`. `n` can be as large as 10^15.

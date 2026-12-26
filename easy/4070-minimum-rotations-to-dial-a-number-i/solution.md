@@ -1,6 +1,6 @@
 # 4070. Minimum Rotations to Dial a Number I
 
-**Difficulty:** Easy · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/minimum-rotations-to-dial-a-number-i/)
+**Difficulty:** Easy · **Tags:** none listed yet · [Problem on LeetCode](https://leetcode.com/problems/minimum-rotations-to-dial-a-number-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A circular dial shows the digits 0 to 9 and starts at 0. Dial the ten digits of `s` one after another, moving one step at a time in either direction, and return the smallest total number of steps.

@@ -1,6 +1,6 @@
 # 307. Range Sum Query - Mutable
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition · [Problem on LeetCode](https://leetcode.com/problems/range-sum-query-mutable/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Design, Binary Indexed Tree, Segment Tree, Sqrt Decomposition · [Problem on LeetCode](https://leetcode.com/problems/range-sum-query-mutable/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

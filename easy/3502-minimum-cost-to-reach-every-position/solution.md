@@ -1,6 +1,6 @@
 # 3502. Minimum Cost to Reach Every Position
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-reach-every-position/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-reach-every-position/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

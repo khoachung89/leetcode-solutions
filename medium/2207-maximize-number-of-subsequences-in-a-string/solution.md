@@ -1,6 +1,6 @@
 # 2207. Maximize Number of Subsequences in a String
 
-**Difficulty:** Medium · **Tags:** String, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-number-of-subsequences-in-a-string/)
+**Difficulty:** Medium · **Tags:** String, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-number-of-subsequences-in-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 722. Remove Comments
 
-**Difficulty:** Medium · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/remove-comments/)
+**Difficulty:** Medium · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/remove-comments/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

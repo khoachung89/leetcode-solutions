@@ -1,6 +1,6 @@
 # 2317. Maximum XOR After Operations
 
-**Difficulty:** Medium · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-after-operations/)
+**Difficulty:** Medium · **Tags:** Array, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-after-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

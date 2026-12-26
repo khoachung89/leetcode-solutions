@@ -1,6 +1,6 @@
 # 3289. The Two Sneaky Numbers of Digitville
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/the-two-sneaky-numbers-of-digitville/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/the-two-sneaky-numbers-of-digitville/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

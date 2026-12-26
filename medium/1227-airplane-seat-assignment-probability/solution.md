@@ -1,6 +1,6 @@
 # 1227. Airplane Seat Assignment Probability
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Brainteaser, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/airplane-seat-assignment-probability/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Brainteaser, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/airplane-seat-assignment-probability/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4144. Sum of Subarray Extremum Ratios I
 
-**Difficulty:** Easy · **Tags:** Array, Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-i/)
+**Difficulty:** Easy · **Tags:** Array, Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-extremum-ratios-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

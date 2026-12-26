@@ -1,6 +1,6 @@
 # 853. Car Fleet
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/car-fleet/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/car-fleet/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

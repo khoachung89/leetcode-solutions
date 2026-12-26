@@ -1,6 +1,6 @@
 # 1367. Linked List in Binary Tree
 
-**Difficulty:** Medium · **Tags:** Linked List, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/linked-list-in-binary-tree/)
+**Difficulty:** Medium · **Tags:** Linked List, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/linked-list-in-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

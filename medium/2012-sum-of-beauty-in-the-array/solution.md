@@ -1,6 +1,6 @@
 # 2012. Sum of Beauty in the Array
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/sum-of-beauty-in-the-array/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/sum-of-beauty-in-the-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

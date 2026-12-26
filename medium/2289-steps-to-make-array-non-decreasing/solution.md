@@ -1,6 +1,6 @@
 # 2289. Steps to Make Array Non-decreasing
 
-**Difficulty:** Medium · **Tags:** Array, Linked List, Dynamic Programming, Stack, Monotonic Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/steps-to-make-array-non-decreasing/)
+**Difficulty:** Medium · **Tags:** Array, Linked List, Dynamic Programming, Stack, Monotonic Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/steps-to-make-array-non-decreasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

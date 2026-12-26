@@ -1,6 +1,6 @@
 # 1616. Split Two Strings to Make Palindrome
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/split-two-strings-to-make-palindrome/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/split-two-strings-to-make-palindrome/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

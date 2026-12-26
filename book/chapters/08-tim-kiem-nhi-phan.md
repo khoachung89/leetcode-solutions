@@ -46,59 +46,59 @@ flowchart TD
 | 69 | [Sqrt(x)](#p0069) · [▶ Hoạt hình](../../easy/0069-sqrtx/animation.html) | Dễ | Binary search for the largest r with r * r <= x |
 | 74 | [Search a 2D Matrix](#p0074) · [▶ Hoạt hình](../../medium/0074-search-a-2d-matrix/animation.html) | Trung bình | Binary search over the matrix read as one flat sorted array |
 | 81 | [Search in Rotated Sorted Array II](#p0081) · [▶ Hoạt hình](../../medium/0081-search-in-rotated-sorted-array-ii/animation.html) | Trung bình | Binary search on the sorted half, shrinking both ends when duplicates hide it |
-| 153 | [Find Minimum in Rotated Sorted Array](#p0153) | Trung bình | Binary search comparing the middle with the right end |
+| 153 | [Find Minimum in Rotated Sorted Array](#p0153) · [▶ Hoạt hình](../../medium/0153-find-minimum-in-rotated-sorted-array/animation.html) | Trung bình | Binary search comparing the middle with the right end |
 | 154 | [Find Minimum in Rotated Sorted Array II](#p0154) · [▶ Hoạt hình](../../hard/0154-find-minimum-in-rotated-sorted-array-ii/animation.html) | Khó | Binary search against the right end, shrinking by one on ties |
-| 162 | [Find Peak Element](#p0162) | Trung bình | Binary search on the slope (compare mid with mid + 1) |
-| 240 | [Search a 2D Matrix II](#p0240) | Trung bình | Staircase search from the top-right corner |
-| 275 | [H-Index II](#p0275) | Trung bình | Binary search for the first i with citations[i] >= n - i |
+| 162 | [Find Peak Element](#p0162) · [▶ Hoạt hình](../../medium/0162-find-peak-element/animation.html) | Trung bình | Binary search on the slope (compare mid with mid + 1) |
+| 240 | [Search a 2D Matrix II](#p0240) · [▶ Hoạt hình](../../medium/0240-search-a-2d-matrix-ii/animation.html) | Trung bình | Staircase search from the top-right corner |
+| 275 | [H-Index II](#p0275) · [▶ Hoạt hình](../../medium/0275-h-index-ii/animation.html) | Trung bình | Binary search for the first i with citations[i] >= n - i |
 | 278 | [First Bad Version](#p0278) · [▶ Hoạt hình](../../easy/0278-first-bad-version/animation.html) | Dễ | Binary search for the first true of a monotone predicate |
 | 374 | [Guess Number Higher or Lower](#p0374) · [▶ Hoạt hình](../../easy/0374-guess-number-higher-or-lower/animation.html) | Dễ | Binary search on a three-way answer |
-| 378 | [Kth Smallest Element in a Sorted Matrix](#p0378) | Trung bình | Binary search on the value + staircase count |
+| 378 | [Kth Smallest Element in a Sorted Matrix](#p0378) · [▶ Hoạt hình](../../medium/0378-kth-smallest-element-in-a-sorted-matrix/animation.html) | Trung bình | Binary search on the value + staircase count |
 | 410 | [Split Array Largest Sum](#p0410) · [▶ Hoạt hình](../../hard/0410-split-array-largest-sum/animation.html) | Khó | Binary search on the answer with a greedy check |
-| 436 | [Find Right Interval](#p0436) | Trung bình | Sort starts with indices, binary search each end |
+| 436 | [Find Right Interval](#p0436) · [▶ Hoạt hình](../../medium/0436-find-right-interval/animation.html) | Trung bình | Sort starts with indices, binary search each end |
 | 441 | [Arranging Coins](#p0441) · [▶ Hoạt hình](../../easy/0441-arranging-coins/animation.html) | Dễ | Binary search on the number of full rows |
 | 483 | [Smallest Good Base](#p0483) · [▶ Hoạt hình](../../hard/0483-smallest-good-base/animation.html) | Khó | Try each digit count, binary search the base |
-| 540 | [Single Element in a Sorted Array](#p0540) | Trung bình | Binary search on even indices by pair alignment |
+| 540 | [Single Element in a Sorted Array](#p0540) · [▶ Hoạt hình](../../medium/0540-single-element-in-a-sorted-array/animation.html) | Trung bình | Binary search on even indices by pair alignment |
 | 668 | [Kth Smallest Number in Multiplication Table](#p0668) · [▶ Hoạt hình](../../hard/0668-kth-smallest-number-in-multiplication-table/animation.html) | Khó | Binary search on the answer, counting entries <= mid row by row |
 | 704 | [Binary Search](#p0704) · [▶ Hoạt hình](../../easy/0704-binary-search/animation.html) | Dễ | Classic binary search on a closed interval |
 | 744 | [Find Smallest Letter Greater Than Target](#p0744) · [▶ Hoạt hình](../../easy/0744-find-smallest-letter-greater-than-target/animation.html) | Dễ | Binary search for the first greater letter with wrap-around |
-| 852 | [Peak Index in a Mountain Array](#p0852) | Trung bình | Binary search on the slope: compare arr[mid] with arr[mid + 1] |
-| 875 | [Koko Eating Bananas](#p0875) | Trung bình | Binary search on the answer |
+| 852 | [Peak Index in a Mountain Array](#p0852) · [▶ Hoạt hình](../../medium/0852-peak-index-in-a-mountain-array/animation.html) | Trung bình | Binary search on the slope: compare arr[mid] with arr[mid + 1] |
+| 875 | [Koko Eating Bananas](#p0875) · [▶ Hoạt hình](../../medium/0875-koko-eating-bananas/animation.html) | Trung bình | Binary search on the answer |
 | 878 | [Nth Magical Number](#p0878) · [▶ Hoạt hình](../../hard/0878-nth-magical-number/animation.html) | Khó | Binary search on the answer with inclusion-exclusion |
-| 911 | [Online Election](#p0911) | Trung bình | Precompute the leader at each vote time, binary search per query |
-| 981 | [Time Based Key-Value Store](#p0981) | Trung bình | Hash map of append-only timestamp lists with binary search |
-| 1011 | [Capacity To Ship Packages Within D Days](#p1011) | Trung bình | Binary search on the answer (capacity) with a greedy check |
+| 911 | [Online Election](#p0911) · [▶ Hoạt hình](../../medium/0911-online-election/animation.html) | Trung bình | Precompute the leader at each vote time, binary search per query |
+| 981 | [Time Based Key-Value Store](#p0981) · [▶ Hoạt hình](../../medium/0981-time-based-key-value-store/animation.html) | Trung bình | Hash map of append-only timestamp lists with binary search |
+| 1011 | [Capacity To Ship Packages Within D Days](#p1011) · [▶ Hoạt hình](../../medium/1011-capacity-to-ship-packages-within-d-days/animation.html) | Trung bình | Binary search on the answer (capacity) with a greedy check |
 | 1095 | [Find in Mountain Array](#p1095) · [▶ Hoạt hình](../../hard/1095-find-in-mountain-array/animation.html) | Khó | Three binary searches |
-| 1170 | [Compare Strings by Frequency of the Smallest Character](#p1170) | Trung bình | Bucket counts of f(word) with suffix sums |
-| 1283 | [Find the Smallest Divisor Given a Threshold](#p1283) | Trung bình | Binary search on the answer |
-| 1300 | [Sum of Mutated Array Closest to Target](#p1300) | Trung bình | Sort, then solve for the cap on the right segment |
-| 1351 | [Count Negative Numbers in a Sorted Matrix](#p1351) | Dễ | Staircase walk from the bottom-left corner |
-| 1385 | [Find the Distance Value Between Two Arrays](#p1385) | Dễ | Sorting and binary search |
+| 1170 | [Compare Strings by Frequency of the Smallest Character](#p1170) · [▶ Hoạt hình](../../medium/1170-compare-strings-by-frequency-of-the-smallest-character/animation.html) | Trung bình | Bucket counts of f(word) with suffix sums |
+| 1283 | [Find the Smallest Divisor Given a Threshold](#p1283) · [▶ Hoạt hình](../../medium/1283-find-the-smallest-divisor-given-a-threshold/animation.html) | Trung bình | Binary search on the answer |
+| 1300 | [Sum of Mutated Array Closest to Target](#p1300) · [▶ Hoạt hình](../../medium/1300-sum-of-mutated-array-closest-to-target/animation.html) | Trung bình | Sort, then solve for the cap on the right segment |
+| 1351 | [Count Negative Numbers in a Sorted Matrix](#p1351) · [▶ Hoạt hình](../../easy/1351-count-negative-numbers-in-a-sorted-matrix/animation.html) | Dễ | Staircase walk from the bottom-left corner |
+| 1385 | [Find the Distance Value Between Two Arrays](#p1385) · [▶ Hoạt hình](../../easy/1385-find-the-distance-value-between-two-arrays/animation.html) | Dễ | Sorting and binary search |
 | 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](#p1439) · [▶ Hoạt hình](../../hard/1439-find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/animation.html) | Khó | Merge rows one by one, keeping only the k smallest partial sums |
-| 1482 | [Minimum Number of Days to Make m Bouquets](#p1482) | Trung bình | Binary search on the answer (day) |
-| 1508 | [Range Sum of Sorted Subarray Sums](#p1508) | Trung bình | Binary search on the k-th sum with a sliding window over prefix sums |
-| 1539 | [Kth Missing Positive Number](#p1539) | Dễ | Binary search on the count of missing numbers before each index |
-| 1552 | [Magnetic Force Between Two Balls](#p1552) | Trung bình | Binary search on the answer with a greedy feasibility check |
-| 1648 | [Sell Diminishing-Valued Colored Balls](#p1648) | Trung bình | Binary search the price threshold, then sum arithmetic series |
+| 1482 | [Minimum Number of Days to Make m Bouquets](#p1482) · [▶ Hoạt hình](../../medium/1482-minimum-number-of-days-to-make-m-bouquets/animation.html) | Trung bình | Binary search on the answer (day) |
+| 1508 | [Range Sum of Sorted Subarray Sums](#p1508) · [▶ Hoạt hình](../../medium/1508-range-sum-of-sorted-subarray-sums/animation.html) | Trung bình | Binary search on the k-th sum with a sliding window over prefix sums |
+| 1539 | [Kth Missing Positive Number](#p1539) · [▶ Hoạt hình](../../easy/1539-kth-missing-positive-number/animation.html) | Dễ | Binary search on the count of missing numbers before each index |
+| 1552 | [Magnetic Force Between Two Balls](#p1552) · [▶ Hoạt hình](../../medium/1552-magnetic-force-between-two-balls/animation.html) | Trung bình | Binary search on the answer with a greedy feasibility check |
+| 1648 | [Sell Diminishing-Valued Colored Balls](#p1648) · [▶ Hoạt hình](../../medium/1648-sell-diminishing-valued-colored-balls/animation.html) | Trung bình | Binary search the price threshold, then sum arithmetic series |
 | 1713 | [Minimum Operations to Make a Subsequence](#p1713) · [▶ Hoạt hình](../../hard/1713-minimum-operations-to-make-a-subsequence/animation.html) | Khó | Map to target indices, then LIS with binary search |
-| 1760 | [Minimum Limit of Balls in a Bag](#p1760) | Trung bình | Binary search on the answer (bag size) |
-| 1802 | [Maximum Value at a Given Index in a Bounded Array](#p1802) | Trung bình | Binary search on the answer with arithmetic-series sums |
-| 1818 | [Minimum Absolute Sum Difference](#p1818) | Trung bình | Sorted copy and binary search for the best single replacement |
-| 1870 | [Minimum Speed to Arrive on Time](#p1870) | Trung bình | Binary search on the answer |
+| 1760 | [Minimum Limit of Balls in a Bag](#p1760) · [▶ Hoạt hình](../../medium/1760-minimum-limit-of-balls-in-a-bag/animation.html) | Trung bình | Binary search on the answer (bag size) |
+| 1802 | [Maximum Value at a Given Index in a Bounded Array](#p1802) · [▶ Hoạt hình](../../medium/1802-maximum-value-at-a-given-index-in-a-bounded-array/animation.html) | Trung bình | Binary search on the answer with arithmetic-series sums |
+| 1818 | [Minimum Absolute Sum Difference](#p1818) · [▶ Hoạt hình](../../medium/1818-minimum-absolute-sum-difference/animation.html) | Trung bình | Sorted copy and binary search for the best single replacement |
+| 1870 | [Minimum Speed to Arrive on Time](#p1870) · [▶ Hoạt hình](../../medium/1870-minimum-speed-to-arrive-on-time/animation.html) | Trung bình | Binary search on the answer |
 | 1889 | [Minimum Space Wasted From Packaging](#p1889) · [▶ Hoạt hình](../../hard/1889-minimum-space-wasted-from-packaging/animation.html) | Khó | Sort and binary-search package ranges per box size |
-| 1898 | [Maximum Number of Removable Characters](#p1898) | Trung bình | Binary search on the answer with a two-pointer subsequence check |
-| 1901 | [Find a Peak Element II](#p1901) | Trung bình | Binary search on rows, comparing each row's maximum with the cell below |
+| 1898 | [Maximum Number of Removable Characters](#p1898) · [▶ Hoạt hình](../../medium/1898-maximum-number-of-removable-characters/animation.html) | Trung bình | Binary search on the answer with a two-pointer subsequence check |
+| 1901 | [Find a Peak Element II](#p1901) · [▶ Hoạt hình](../../medium/1901-find-a-peak-element-ii/animation.html) | Trung bình | Binary search on rows, comparing each row's maximum with the cell below |
 | 1964 | [Find the Longest Valid Obstacle Course at Each Position](#p1964) · [▶ Hoạt hình](../../hard/1964-find-the-longest-valid-obstacle-course-at-each-position/animation.html) | Khó | Non-decreasing LIS with tails array and upper-bound binary search |
 | 2040 | [Kth Smallest Product of Two Sorted Arrays](#p2040) · [▶ Hoạt hình](../../hard/2040-kth-smallest-product-of-two-sorted-arrays/animation.html) | Khó | Binary search on the answer with per-row counting |
-| 2064 | [Minimized Maximum of Products Distributed to Any Store](#p2064) | Trung bình | Binary search on the answer with a ceiling-division count |
-| 2070 | [Most Beautiful Item for Each Query](#p2070) | Trung bình | Sort by price, prefix maximum of beauty, binary search each query |
+| 2064 | [Minimized Maximum of Products Distributed to Any Store](#p2064) · [▶ Hoạt hình](../../medium/2064-minimized-maximum-of-products-distributed-to-any-store/animation.html) | Trung bình | Binary search on the answer with a ceiling-division count |
+| 2070 | [Most Beautiful Item for Each Query](#p2070) · [▶ Hoạt hình](../../medium/2070-most-beautiful-item-for-each-query/animation.html) | Trung bình | Sort by price, prefix maximum of beauty, binary search each query |
 | 2071 | [Maximum Number of Tasks You Can Assign](#p2071) · [▶ Hoạt hình](../../hard/2071-maximum-number-of-tasks-you-can-assign/animation.html) | Khó | Binary search on k with a greedy deque check |
 | 2111 | [Minimum Operations to Make the Array K-Increasing](#p2111) · [▶ Hoạt hình](../../hard/2111-minimum-operations-to-make-the-array-k-increasing/animation.html) | Khó | Split into k chains, longest non-decreasing subsequence by patience sorting |
 | 2141 | [Maximum Running Time of N Computers](#p2141) · [▶ Hoạt hình](../../hard/2141-maximum-running-time-of-n-computers/animation.html) | Khó | Greedy: retire oversized batteries, then average |
-| 2187 | [Minimum Time to Complete Trips](#p2187) | Trung bình | Binary search on the answer |
-| 2226 | [Maximum Candies Allocated to K Children](#p2226) | Trung bình | Binary search on the answer |
-| 2300 | [Successful Pairs of Spells and Potions](#p2300) | Trung bình | Sort potions, binary search the ceiling threshold per spell |
-| 2332 | [The Latest Time to Catch a Bus](#p2332) | Trung bình | Sorting and boarding simulation with two pointers |
+| 2187 | [Minimum Time to Complete Trips](#p2187) · [▶ Hoạt hình](../../medium/2187-minimum-time-to-complete-trips/animation.html) | Trung bình | Binary search on the answer |
+| 2226 | [Maximum Candies Allocated to K Children](#p2226) · [▶ Hoạt hình](../../medium/2226-maximum-candies-allocated-to-k-children/animation.html) | Trung bình | Binary search on the answer |
+| 2300 | [Successful Pairs of Spells and Potions](#p2300) · [▶ Hoạt hình](../../medium/2300-successful-pairs-of-spells-and-potions/animation.html) | Trung bình | Sort potions, binary search the ceiling threshold per spell |
+| 2332 | [The Latest Time to Catch a Bus](#p2332) · [▶ Hoạt hình](../../medium/2332-the-latest-time-to-catch-a-bus/animation.html) | Trung bình | Sorting and boarding simulation with two pointers |
 | 2389 | [Longest Subsequence With Limited Sum](#p2389) | Dễ | Sort, prefix sums, upper-bound binary search |
 | 2439 | [Minimize Maximum of Array](#p2439) · [▶ Hoạt hình](../../medium/2439-minimize-maximum-of-array/animation.html) | Trung bình | Prefix sum averages (ceil) |
 | 2448 | [Minimum Cost to Make Array Equal](#p2448) · [▶ Hoạt hình](../../hard/2448-minimum-cost-to-make-array-equal/animation.html) | Khó | Weighted median |
@@ -149,7 +149,7 @@ flowchart TD
 | 4012 | [Count of Unfinished Tasks After Each Shift](#p4012) · [▶ Hoạt hình](../../medium/4012-count-of-unfinished-tasks-after-each-shift/animation.html) | Trung bình | Prefix sums plus binary search on work done |
 | 4031 | [Find All Numbers Disappeared in an Array II](#p4031) · [▶ Hoạt hình](../../medium/4031-find-all-numbers-disappeared-in-an-array-ii/animation.html) | Trung bình | Presence array scan |
 | 4053 | [Minimum Operations to Make Every Element Palindromic](#p4053) · [▶ Hoạt hình](../../medium/4053-minimum-operations-to-make-every-element-palindromic/animation.html) | Trung bình | Precomputed palindromes split by parity + binary search |
-| 4056 | [Number of Intersecting Interval Pairs I](#p4056) | Dễ | Check every pair |
+| 4056 | [Number of Intersecting Interval Pairs I](#p4056) · [▶ Hoạt hình](../../easy/4056-number-of-intersecting-interval-pairs-i/animation.html) | Dễ | Check every pair |
 | 4057 | [Number of Intersecting Interval Pairs II](#p4057) · [▶ Hoạt hình](../../medium/4057-number-of-intersecting-interval-pairs-ii/animation.html) | Trung bình | Complement counting with sorted starts |
 
 ---
@@ -935,7 +935,7 @@ Lưu ý nhánh "trái có thứ tự" ở đây vẫn đúng: khi không phải 
 
 ## <a id="p0153"></a>153. Find Minimum in Rotated Sorted Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0153-find-minimum-in-rotated-sorted-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0153-find-minimum-in-rotated-sorted-array/) · **[▶ Xem hoạt hình](../../medium/0153-find-minimum-in-rotated-sorted-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1161,7 +1161,7 @@ flowchart LR
 
 ## <a id="p0162"></a>162. Find Peak Element
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-peak-element/) · [Lời giải 4 ngôn ngữ](../../medium/0162-find-peak-element/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-peak-element/) · [Lời giải 4 ngôn ngữ](../../medium/0162-find-peak-element/) · **[▶ Xem hoạt hình](../../medium/0162-find-peak-element/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1272,7 +1272,7 @@ flowchart TD
 
 ## <a id="p0240"></a>240. Search a 2D Matrix II
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Divide and Conquer, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0240-search-a-2d-matrix-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Divide and Conquer, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/search-a-2d-matrix-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0240-search-a-2d-matrix-ii/) · **[▶ Xem hoạt hình](../../medium/0240-search-a-2d-matrix-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1401,7 +1401,7 @@ flowchart TD
 
 ## <a id="p0275"></a>275. H-Index II
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/h-index-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0275-h-index-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/h-index-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0275-h-index-ii/) · **[▶ Xem hoạt hình](../../medium/0275-h-index-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1723,7 +1723,7 @@ Mỗi ngôn ngữ nhận `guess` theo cách của LeetCode: biến toàn cục t
 
 ## <a id="p0378"></a>378. Kth Smallest Element in a Sorted Matrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0378-kth-smallest-element-in-a-sorted-matrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0378-kth-smallest-element-in-a-sorted-matrix/) · **[▶ Xem hoạt hình](../../medium/0378-kth-smallest-element-in-a-sorted-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1941,7 +1941,7 @@ flowchart LR
 
 ## <a id="p0436"></a>436. Find Right Interval
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-right-interval/) · [Lời giải 4 ngôn ngữ](../../medium/0436-find-right-interval/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-right-interval/) · [Lời giải 4 ngôn ngữ](../../medium/0436-find-right-interval/) · **[▶ Xem hoạt hình](../../medium/0436-find-right-interval/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2261,7 +2261,7 @@ flowchart TD
 
 ## <a id="p0540"></a>540. Single Element in a Sorted Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/single-element-in-a-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0540-single-element-in-a-sorted-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/single-element-in-a-sorted-array/) · [Lời giải 4 ngôn ngữ](../../medium/0540-single-element-in-a-sorted-array/) · **[▶ Xem hoạt hình](../../medium/0540-single-element-in-a-sorted-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2692,7 +2692,7 @@ flowchart TD
 
 ## <a id="p0852"></a>852. Peak Index in a Mountain Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Ternary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/peak-index-in-a-mountain-array/) · [Lời giải 4 ngôn ngữ](../../medium/0852-peak-index-in-a-mountain-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Ternary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/peak-index-in-a-mountain-array/) · [Lời giải 4 ngôn ngữ](../../medium/0852-peak-index-in-a-mountain-array/) · **[▶ Xem hoạt hình](../../medium/0852-peak-index-in-a-mountain-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2800,7 +2800,7 @@ flowchart TD
 
 ## <a id="p0875"></a>875. Koko Eating Bananas
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/koko-eating-bananas/) · [Lời giải 4 ngôn ngữ](../../medium/0875-koko-eating-bananas/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/koko-eating-bananas/) · [Lời giải 4 ngôn ngữ](../../medium/0875-koko-eating-bananas/) · **[▶ Xem hoạt hình](../../medium/0875-koko-eating-bananas/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3008,7 +3008,7 @@ flowchart TD
 
 ## <a id="p0911"></a>911. Online Election
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/online-election/) · [Lời giải 4 ngôn ngữ](../../medium/0911-online-election/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/online-election/) · [Lời giải 4 ngôn ngữ](../../medium/0911-online-election/) · **[▶ Xem hoạt hình](../../medium/0911-online-election/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3122,7 +3122,7 @@ flowchart TD
 
 ## <a id="p0981"></a>981. Time Based Key-Value Store
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/time-based-key-value-store/) · [Lời giải 4 ngôn ngữ](../../medium/0981-time-based-key-value-store/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/time-based-key-value-store/) · [Lời giải 4 ngôn ngữ](../../medium/0981-time-based-key-value-store/) · **[▶ Xem hoạt hình](../../medium/0981-time-based-key-value-store/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3237,7 +3237,7 @@ Ví dụ với `'love'`: `get('love', 15)` cho `lo = 1` (vì 20 > 15), trả `va
 
 ## <a id="p1011"></a>1011. Capacity To Ship Packages Within D Days
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [Lời giải 4 ngôn ngữ](../../medium/1011-capacity-to-ship-packages-within-d-days/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [Lời giải 4 ngôn ngữ](../../medium/1011-capacity-to-ship-packages-within-d-days/) · **[▶ Xem hoạt hình](../../medium/1011-capacity-to-ship-packages-within-d-days/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3461,7 +3461,7 @@ Mỗi ngôn ngữ nhận API như LeetCode: một đối tượng truyền vào 
 
 ## <a id="p1170"></a>1170. Compare Strings by Frequency of the Smallest Character
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/) · [Lời giải 4 ngôn ngữ](../../medium/1170-compare-strings-by-frequency-of-the-smallest-character/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/) · [Lời giải 4 ngôn ngữ](../../medium/1170-compare-strings-by-frequency-of-the-smallest-character/) · **[▶ Xem hoạt hình](../../medium/1170-compare-strings-by-frequency-of-the-smallest-character/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3573,7 +3573,7 @@ flowchart TD
 
 ## <a id="p1283"></a>1283. Find the Smallest Divisor Given a Threshold
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/) · [Lời giải 4 ngôn ngữ](../../medium/1283-find-the-smallest-divisor-given-a-threshold/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/) · [Lời giải 4 ngôn ngữ](../../medium/1283-find-the-smallest-divisor-given-a-threshold/) · **[▶ Xem hoạt hình](../../medium/1283-find-the-smallest-divisor-given-a-threshold/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3678,7 +3678,7 @@ flowchart TD
 
 ## <a id="p1300"></a>1300. Sum of Mutated Array Closest to Target
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-mutated-array-closest-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/1300-sum-of-mutated-array-closest-to-target/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-mutated-array-closest-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/1300-sum-of-mutated-array-closest-to-target/) · **[▶ Xem hoạt hình](../../medium/1300-sum-of-mutated-array-closest-to-target/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3793,7 +3793,7 @@ Vì sao làm tròn vẫn nằm trong đoạn đúng? Lần kiểm tra trước (
 
 ## <a id="p1351"></a>1351. Count Negative Numbers in a Sorted Matrix
 
-**Độ khó:** Dễ · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1351-count-negative-numbers-in-a-sorted-matrix/)
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1351-count-negative-numbers-in-a-sorted-matrix/) · **[▶ Xem hoạt hình](../../easy/1351-count-negative-numbers-in-a-sorted-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3914,7 +3914,7 @@ flowchart LR
 
 ## <a id="p1385"></a>1385. Find the Distance Value Between Two Arrays
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/1385-find-the-distance-value-between-two-arrays/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/1385-find-the-distance-value-between-two-arrays/) · **[▶ Xem hoạt hình](../../easy/1385-find-the-distance-value-between-two-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4127,7 +4127,7 @@ flowchart LR
 
 ## <a id="p1482"></a>1482. Minimum Number of Days to Make m Bouquets
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/) · [Lời giải 4 ngôn ngữ](../../medium/1482-minimum-number-of-days-to-make-m-bouquets/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/) · [Lời giải 4 ngôn ngữ](../../medium/1482-minimum-number-of-days-to-make-m-bouquets/) · **[▶ Xem hoạt hình](../../medium/1482-minimum-number-of-days-to-make-m-bouquets/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4234,7 +4234,7 @@ flowchart TD
 
 ## <a id="p1508"></a>1508. Range Sum of Sorted Subarray Sums
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-sum-of-sorted-subarray-sums/) · [Lời giải 4 ngôn ngữ](../../medium/1508-range-sum-of-sorted-subarray-sums/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/range-sum-of-sorted-subarray-sums/) · [Lời giải 4 ngôn ngữ](../../medium/1508-range-sum-of-sorted-subarray-sums/) · **[▶ Xem hoạt hình](../../medium/1508-range-sum-of-sorted-subarray-sums/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4344,7 +4344,7 @@ flowchart LR
 
 ## <a id="p1539"></a>1539. Kth Missing Positive Number
 
-**Độ khó:** Dễ · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-missing-positive-number/) · [Lời giải 4 ngôn ngữ](../../easy/1539-kth-missing-positive-number/)
+**Độ khó:** Dễ · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-missing-positive-number/) · [Lời giải 4 ngôn ngữ](../../easy/1539-kth-missing-positive-number/) · **[▶ Xem hoạt hình](../../easy/1539-kth-missing-positive-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4453,7 +4453,7 @@ flowchart TD
 
 ## <a id="p1552"></a>1552. Magnetic Force Between Two Balls
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/magnetic-force-between-two-balls/) · [Lời giải 4 ngôn ngữ](../../medium/1552-magnetic-force-between-two-balls/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/magnetic-force-between-two-balls/) · [Lời giải 4 ngôn ngữ](../../medium/1552-magnetic-force-between-two-balls/) · **[▶ Xem hoạt hình](../../medium/1552-magnetic-force-between-two-balls/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4568,7 +4568,7 @@ Vậy đáp án là 3. Chú ý dùng `mid = (lo + hi + 1) / 2` (làm tròn lên)
 
 ## <a id="p1648"></a>1648. Sell Diminishing-Valued Colored Balls
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/) · [Lời giải 4 ngôn ngữ](../../medium/1648-sell-diminishing-valued-colored-balls/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/) · [Lời giải 4 ngôn ngữ](../../medium/1648-sell-diminishing-valued-colored-balls/) · **[▶ Xem hoạt hình](../../medium/1648-sell-diminishing-valued-colored-balls/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4791,7 +4791,7 @@ flowchart TD
 
 ## <a id="p1760"></a>1760. Minimum Limit of Balls in a Bag
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/) · [Lời giải 4 ngôn ngữ](../../medium/1760-minimum-limit-of-balls-in-a-bag/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/) · [Lời giải 4 ngôn ngữ](../../medium/1760-minimum-limit-of-balls-in-a-bag/) · **[▶ Xem hoạt hình](../../medium/1760-minimum-limit-of-balls-in-a-bag/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4892,7 +4892,7 @@ flowchart LR
 
 ## <a id="p1802"></a>1802. Maximum Value at a Given Index in a Bounded Array
 
-**Độ khó:** Trung bình · **Tag:** Math, Binary Search, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-at-a-given-index-in-a-bounded-array/) · [Lời giải 4 ngôn ngữ](../../medium/1802-maximum-value-at-a-given-index-in-a-bounded-array/)
+**Độ khó:** Trung bình · **Tag:** Math, Binary Search, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-at-a-given-index-in-a-bounded-array/) · [Lời giải 4 ngôn ngữ](../../medium/1802-maximum-value-at-a-given-index-in-a-bounded-array/) · **[▶ Xem hoạt hình](../../medium/1802-maximum-value-at-a-given-index-in-a-bounded-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5001,7 +5001,7 @@ flowchart TD
 
 ## <a id="p1818"></a>1818. Minimum Absolute Sum Difference
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-sum-difference/) · [Lời giải 4 ngôn ngữ](../../medium/1818-minimum-absolute-sum-difference/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-sum-difference/) · [Lời giải 4 ngôn ngữ](../../medium/1818-minimum-absolute-sum-difference/) · **[▶ Xem hoạt hình](../../medium/1818-minimum-absolute-sum-difference/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5107,7 +5107,7 @@ flowchart LR
 
 ## <a id="p1870"></a>1870. Minimum Speed to Arrive on Time
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-speed-to-arrive-on-time/) · [Lời giải 4 ngôn ngữ](../../medium/1870-minimum-speed-to-arrive-on-time/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-speed-to-arrive-on-time/) · [Lời giải 4 ngôn ngữ](../../medium/1870-minimum-speed-to-arrive-on-time/) · **[▶ Xem hoạt hình](../../medium/1870-minimum-speed-to-arrive-on-time/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5332,7 +5332,7 @@ flowchart TD
 
 ## <a id="p1898"></a>1898. Maximum Number of Removable Characters
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-removable-characters/) · [Lời giải 4 ngôn ngữ](../../medium/1898-maximum-number-of-removable-characters/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-removable-characters/) · [Lời giải 4 ngôn ngữ](../../medium/1898-maximum-number-of-removable-characters/) · **[▶ Xem hoạt hình](../../medium/1898-maximum-number-of-removable-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5440,7 +5440,7 @@ flowchart TD
 
 ## <a id="p1901"></a>1901. Find a Peak Element II
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-a-peak-element-ii/) · [Lời giải 4 ngôn ngữ](../../medium/1901-find-a-peak-element-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-a-peak-element-ii/) · [Lời giải 4 ngôn ngữ](../../medium/1901-find-a-peak-element-ii/) · **[▶ Xem hoạt hình](../../medium/1901-find-a-peak-element-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5787,7 +5787,7 @@ flowchart TD
 
 ## <a id="p2064"></a>2064. Minimized Maximum of Products Distributed to Any Store
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/) · [Lời giải 4 ngôn ngữ](../../medium/2064-minimized-maximum-of-products-distributed-to-any-store/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/) · [Lời giải 4 ngôn ngữ](../../medium/2064-minimized-maximum-of-products-distributed-to-any-store/) · **[▶ Xem hoạt hình](../../medium/2064-minimized-maximum-of-products-distributed-to-any-store/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5888,7 +5888,7 @@ flowchart LR
 
 ## <a id="p2070"></a>2070. Most Beautiful Item for Each Query
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-beautiful-item-for-each-query/) · [Lời giải 4 ngôn ngữ](../../medium/2070-most-beautiful-item-for-each-query/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-beautiful-item-for-each-query/) · [Lời giải 4 ngôn ngữ](../../medium/2070-most-beautiful-item-for-each-query/) · **[▶ Xem hoạt hình](../../medium/2070-most-beautiful-item-for-each-query/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6325,7 +6325,7 @@ Hai pin 10 mỗi pin nuôi một máy; máy thứ ba dùng pin 3 rồi pin 5, t�
 
 ## <a id="p2187"></a>2187. Minimum Time to Complete Trips
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-complete-trips/) · [Lời giải 4 ngôn ngữ](../../medium/2187-minimum-time-to-complete-trips/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-complete-trips/) · [Lời giải 4 ngôn ngữ](../../medium/2187-minimum-time-to-complete-trips/) · **[▶ Xem hoạt hình](../../medium/2187-minimum-time-to-complete-trips/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6430,7 +6430,7 @@ flowchart TD
 
 ## <a id="p2226"></a>2226. Maximum Candies Allocated to K Children
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-candies-allocated-to-k-children/) · [Lời giải 4 ngôn ngữ](../../medium/2226-maximum-candies-allocated-to-k-children/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-candies-allocated-to-k-children/) · [Lời giải 4 ngôn ngữ](../../medium/2226-maximum-candies-allocated-to-k-children/) · **[▶ Xem hoạt hình](../../medium/2226-maximum-candies-allocated-to-k-children/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6532,7 +6532,7 @@ flowchart LR
 
 ## <a id="p2300"></a>2300. Successful Pairs of Spells and Potions
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/) · [Lời giải 4 ngôn ngữ](../../medium/2300-successful-pairs-of-spells-and-potions/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/) · [Lời giải 4 ngôn ngữ](../../medium/2300-successful-pairs-of-spells-and-potions/) · **[▶ Xem hoạt hình](../../medium/2300-successful-pairs-of-spells-and-potions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6642,7 +6642,7 @@ flowchart TD
 
 ## <a id="p2332"></a>2332. The Latest Time to Catch a Bus
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/the-latest-time-to-catch-a-bus/) · [Lời giải 4 ngôn ngữ](../../medium/2332-the-latest-time-to-catch-a-bus/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/the-latest-time-to-catch-a-bus/) · [Lời giải 4 ngôn ngữ](../../medium/2332-the-latest-time-to-catch-a-bus/) · **[▶ Xem hoạt hình](../../medium/2332-the-latest-time-to-catch-a-bus/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12275,7 +12275,7 @@ flowchart TD
 
 ## <a id="p4056"></a>4056. Number of Intersecting Interval Pairs I
 
-**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-i/) · [Lời giải 4 ngôn ngữ](../../easy/4056-number-of-intersecting-interval-pairs-i/)
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-intersecting-interval-pairs-i/) · [Lời giải 4 ngôn ngữ](../../easy/4056-number-of-intersecting-interval-pairs-i/) · **[▶ Xem hoạt hình](../../easy/4056-number-of-intersecting-interval-pairs-i/animation.html)**
 
 ### Bài toán hỏi gì
 

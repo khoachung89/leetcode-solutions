@@ -1,6 +1,6 @@
 # 638. Shopping Offers
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/shopping-offers/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Bit Manipulation, Memoization, Bitmask, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/shopping-offers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

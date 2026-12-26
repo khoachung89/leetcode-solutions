@@ -52,78 +52,78 @@ flowchart TD
 | 80 | [Remove Duplicates from Sorted Array II](#p0080) · [▶ Hoạt hình](../../medium/0080-remove-duplicates-from-sorted-array-ii/animation.html) | Trung bình | Read/write pointers: keep a value unless it equals the one two slots back |
 | 88 | [Merge Sorted Array](#p0088) · [▶ Hoạt hình](../../easy/0088-merge-sorted-array/animation.html) | Dễ | Three pointers filling nums1 from the back |
 | 125 | [Valid Palindrome](#p0125) · [▶ Hoạt hình](../../easy/0125-valid-palindrome/animation.html) | Dễ | Two pointers skipping non-alphanumeric characters |
-| 151 | [Reverse Words in a String](#p0151) | Trung bình | Scan from the right, cutting out each word with two pointers |
-| 165 | [Compare Version Numbers](#p0165) | Trung bình | Two pointers parsing one revision at a time |
-| 167 | [Two Sum II - Input Array Is Sorted](#p0167) | Trung bình | Two pointers moving inward from both ends |
-| 189 | [Rotate Array](#p0189) | Trung bình | Three reversals in place |
+| 151 | [Reverse Words in a String](#p0151) · [▶ Hoạt hình](../../medium/0151-reverse-words-in-a-string/animation.html) | Trung bình | Scan from the right, cutting out each word with two pointers |
+| 165 | [Compare Version Numbers](#p0165) · [▶ Hoạt hình](../../medium/0165-compare-version-numbers/animation.html) | Trung bình | Two pointers parsing one revision at a time |
+| 167 | [Two Sum II - Input Array Is Sorted](#p0167) · [▶ Hoạt hình](../../medium/0167-two-sum-ii-input-array-is-sorted/animation.html) | Trung bình | Two pointers moving inward from both ends |
+| 189 | [Rotate Array](#p0189) · [▶ Hoạt hình](../../medium/0189-rotate-array/animation.html) | Trung bình | Three reversals in place |
 | 283 | [Move Zeroes](#p0283) · [▶ Hoạt hình](../../easy/0283-move-zeroes/animation.html) | Dễ | Read/write pointers, swapping non-zeros forward |
-| 287 | [Find the Duplicate Number](#p0287) | Trung bình | Floyd's cycle detection on index -> value links |
+| 287 | [Find the Duplicate Number](#p0287) · [▶ Hoạt hình](../../medium/0287-find-the-duplicate-number/animation.html) | Trung bình | Floyd's cycle detection on index -> value links |
 | 344 | [Reverse String](#p0344) · [▶ Hoạt hình](../../easy/0344-reverse-string/animation.html) | Dễ | Two pointers swapping from both ends |
 | 345 | [Reverse Vowels of a String](#p0345) · [▶ Hoạt hình](../../easy/0345-reverse-vowels-of-a-string/animation.html) | Dễ | Two pointers that skip non-vowels and swap vowels |
 | 392 | [Is Subsequence](#p0392) · [▶ Hoạt hình](../../easy/0392-is-subsequence/animation.html) | Dễ | Greedy two pointers |
-| 443 | [String Compression](#p0443) | Trung bình | Read and write pointers over runs, in place |
+| 443 | [String Compression](#p0443) · [▶ Hoạt hình](../../medium/0443-string-compression/animation.html) | Trung bình | Read and write pointers over runs, in place |
 | 455 | [Assign Cookies](#p0455) · [▶ Hoạt hình](../../easy/0455-assign-cookies/animation.html) | Dễ | Greedy two pointers after sorting |
-| 457 | [Circular Array Loop](#p0457) | Trung bình | Floyd cycle detection with direction check |
+| 457 | [Circular Array Loop](#p0457) · [▶ Hoạt hình](../../medium/0457-circular-array-loop/animation.html) | Trung bình | Floyd cycle detection with direction check |
 | 466 | [Count The Repetitions](#p0466) · [▶ Hoạt hình](../../hard/0466-count-the-repetitions/animation.html) | Khó | Greedy matching with cycle detection on the position in s2 |
-| 475 | [Heaters](#p0475) | Trung bình | Sort both lists, two pointers to the nearest heater |
-| 481 | [Magical String](#p0481) | Trung bình | Generate the string with a read pointer and a write end |
-| 522 | [Longest Uncommon Subsequence II](#p0522) | Trung bình | Check each whole string with a two-pointer subsequence test |
-| 524 | [Longest Word in Dictionary through Deleting](#p0524) | Trung bình | Two-pointer subsequence check, keep the best candidate |
+| 475 | [Heaters](#p0475) · [▶ Hoạt hình](../../medium/0475-heaters/animation.html) | Trung bình | Sort both lists, two pointers to the nearest heater |
+| 481 | [Magical String](#p0481) · [▶ Hoạt hình](../../medium/0481-magical-string/animation.html) | Trung bình | Generate the string with a read pointer and a write end |
+| 522 | [Longest Uncommon Subsequence II](#p0522) · [▶ Hoạt hình](../../medium/0522-longest-uncommon-subsequence-ii/animation.html) | Trung bình | Check each whole string with a two-pointer subsequence test |
+| 524 | [Longest Word in Dictionary through Deleting](#p0524) · [▶ Hoạt hình](../../medium/0524-longest-word-in-dictionary-through-deleting/animation.html) | Trung bình | Two-pointer subsequence check, keep the best candidate |
 | 541 | [Reverse String II](#p0541) · [▶ Hoạt hình](../../easy/0541-reverse-string-ii/animation.html) | Dễ | Step by 2k; reverse the first k of each block with two pointers |
 | 557 | [Reverse Words in a String III](#p0557) · [▶ Hoạt hình](../../easy/0557-reverse-words-in-a-string-iii/animation.html) | Dễ | Two pointers reversing each word |
-| 581 | [Shortest Unsorted Continuous Subarray](#p0581) | Trung bình | Two passes with running max and running min |
-| 611 | [Valid Triangle Number](#p0611) | Trung bình | Sort, fix the largest side, count pairs with two pointers |
-| 633 | [Sum of Square Numbers](#p0633) | Trung bình | Two pointers over square roots |
-| 658 | [Find K Closest Elements](#p0658) | Trung bình | Binary search on the left edge of the k-wide window |
+| 581 | [Shortest Unsorted Continuous Subarray](#p0581) · [▶ Hoạt hình](../../medium/0581-shortest-unsorted-continuous-subarray/animation.html) | Trung bình | Two passes with running max and running min |
+| 611 | [Valid Triangle Number](#p0611) · [▶ Hoạt hình](../../medium/0611-valid-triangle-number/animation.html) | Trung bình | Sort, fix the largest side, count pairs with two pointers |
+| 633 | [Sum of Square Numbers](#p0633) · [▶ Hoạt hình](../../medium/0633-sum-of-square-numbers/animation.html) | Trung bình | Two pointers over square roots |
+| 658 | [Find K Closest Elements](#p0658) · [▶ Hoạt hình](../../medium/0658-find-k-closest-elements/animation.html) | Trung bình | Binary search on the left edge of the k-wide window |
 | 680 | [Valid Palindrome II](#p0680) · [▶ Hoạt hình](../../easy/0680-valid-palindrome-ii/animation.html) | Dễ | Two pointers; at the first mismatch try skipping either side once |
 | 696 | [Count Binary Substrings](#p0696) · [▶ Hoạt hình](../../easy/0696-count-binary-substrings/animation.html) | Dễ | Run-length groups, add min of neighbouring runs |
 | 719 | [Find K-th Smallest Pair Distance](#p0719) · [▶ Hoạt hình](../../hard/0719-find-k-th-smallest-pair-distance/animation.html) | Khó | Binary search on the answer with a sliding-window count |
-| 777 | [Swap Adjacent in LR String](#p0777) | Trung bình | Two pointers over the non-X characters |
-| 786 | [K-th Smallest Prime Fraction](#p0786) | Trung bình | Binary search on the fraction value with a two-pointer count |
-| 795 | [Number of Subarrays with Bounded Maximum](#p0795) | Trung bình | One pass tracking the last too-big and last in-range index |
-| 809 | [Expressive Words](#p0809) | Trung bình | Run-length comparison with two pointers |
+| 777 | [Swap Adjacent in LR String](#p0777) · [▶ Hoạt hình](../../medium/0777-swap-adjacent-in-lr-string/animation.html) | Trung bình | Two pointers over the non-X characters |
+| 786 | [K-th Smallest Prime Fraction](#p0786) · [▶ Hoạt hình](../../medium/0786-k-th-smallest-prime-fraction/animation.html) | Trung bình | Binary search on the fraction value with a two-pointer count |
+| 795 | [Number of Subarrays with Bounded Maximum](#p0795) · [▶ Hoạt hình](../../medium/0795-number-of-subarrays-with-bounded-maximum/animation.html) | Trung bình | One pass tracking the last too-big and last in-range index |
+| 809 | [Expressive Words](#p0809) · [▶ Hoạt hình](../../medium/0809-expressive-words/animation.html) | Trung bình | Run-length comparison with two pointers |
 | 821 | [Shortest Distance to a Character](#p0821) · [▶ Hoạt hình](../../easy/0821-shortest-distance-to-a-character/animation.html) | Dễ | Two passes: nearest occurrence on the left, then on the right |
-| 825 | [Friends Of Appropriate Ages](#p0825) | Trung bình | Counting sort by age plus prefix sums over the allowed age window |
-| 826 | [Most Profit Assigning Work](#p0826) | Trung bình | Sort jobs and workers, sweep with a running best profit |
+| 825 | [Friends Of Appropriate Ages](#p0825) · [▶ Hoạt hình](../../medium/0825-friends-of-appropriate-ages/animation.html) | Trung bình | Counting sort by age plus prefix sums over the allowed age window |
+| 826 | [Most Profit Assigning Work](#p0826) · [▶ Hoạt hình](../../medium/0826-most-profit-assigning-work/animation.html) | Trung bình | Sort jobs and workers, sweep with a running best profit |
 | 832 | [Flipping an Image](#p0832) · [▶ Hoạt hình](../../easy/0832-flipping-an-image/animation.html) | Dễ | Two pointers per row with XOR inversion |
 | 844 | [Backspace String Compare](#p0844) · [▶ Hoạt hình](../../easy/0844-backspace-string-compare/animation.html) | Dễ | Two pointers from the end, skipping deleted characters |
-| 845 | [Longest Mountain in Array](#p0845) | Trung bình | One pass: climb up, then down, from each left foot |
+| 845 | [Longest Mountain in Array](#p0845) · [▶ Hoạt hình](../../medium/0845-longest-mountain-in-array/animation.html) | Trung bình | One pass: climb up, then down, from each left foot |
 | 876 | [Middle of the Linked List](#p0876) · [▶ Hoạt hình](../../easy/0876-middle-of-the-linked-list/animation.html) | Dễ | Slow and fast pointers |
-| 881 | [Boats to Save People](#p0881) | Trung bình | Sort and greedy two pointers |
+| 881 | [Boats to Save People](#p0881) · [▶ Hoạt hình](../../medium/0881-boats-to-save-people/animation.html) | Trung bình | Sort and greedy two pointers |
 | 896 | [Monotonic Array](#p0896) · [▶ Hoạt hình](../../easy/0896-monotonic-array/animation.html) | Dễ | One pass with two flags (can still be non-decreasing / non-increasing) |
 | 905 | [Sort Array By Parity](#p0905) · [▶ Hoạt hình](../../easy/0905-sort-array-by-parity/animation.html) | Dễ | Two pointers swapping evens to the front in place |
 | 917 | [Reverse Only Letters](#p0917) · [▶ Hoạt hình](../../easy/0917-reverse-only-letters/animation.html) | Dễ | Two pointers skipping non-letters |
 | 922 | [Sort Array By Parity II](#p0922) · [▶ Hoạt hình](../../easy/0922-sort-array-by-parity-ii/animation.html) | Dễ | Two pointers over even and odd indexes, swapping misplaced pairs |
-| 923 | [3Sum With Multiplicity](#p0923) | Trung bình | Count values, enumerate value triples, combinatorics |
+| 923 | [3Sum With Multiplicity](#p0923) · [▶ Hoạt hình](../../medium/0923-3sum-with-multiplicity/animation.html) | Trung bình | Count values, enumerate value triples, combinatorics |
 | 925 | [Long Pressed Name](#p0925) · [▶ Hoạt hình](../../easy/0925-long-pressed-name/animation.html) | Dễ | Two pointers, extra chars must repeat the previous one |
 | 941 | [Valid Mountain Array](#p0941) · [▶ Hoạt hình](../../easy/0941-valid-mountain-array/animation.html) | Dễ | Walk up, then walk down |
 | 942 | [DI String Match](#p0942) · [▶ Hoạt hình](../../easy/0942-di-string-match/animation.html) | Dễ | Greedy with the lowest and highest unused numbers |
-| 948 | [Bag of Tokens](#p0948) | Trung bình | Greedy two pointers on sorted tokens |
-| 969 | [Pancake Sorting](#p0969) | Trung bình | Two flips per size bring the largest unsorted value to its place |
+| 948 | [Bag of Tokens](#p0948) · [▶ Hoạt hình](../../medium/0948-bag-of-tokens/animation.html) | Trung bình | Greedy two pointers on sorted tokens |
+| 969 | [Pancake Sorting](#p0969) · [▶ Hoạt hình](../../medium/0969-pancake-sorting/animation.html) | Trung bình | Two flips per size bring the largest unsorted value to its place |
 | 977 | [Squares of a Sorted Array](#p0977) · [▶ Hoạt hình](../../easy/0977-squares-of-a-sorted-array/animation.html) | Dễ | Two pointers from both ends, filling the result from the back |
-| 986 | [Interval List Intersections](#p0986) | Trung bình | Two pointers, advancing the interval that ends first |
-| 1023 | [Camelcase Matching](#p1023) | Trung bình | Two pointers: subsequence check that rejects extra uppercase |
-| 1089 | [Duplicate Zeros](#p1089) | Dễ | Count the shift, then copy backwards in place |
-| 1237 | [Find Positive Integer Solution for a Given Equation](#p1237) | Trung bình | Two pointers on a monotone grid (staircase walk) |
-| 1332 | [Remove Palindromic Subsequences](#p1332) | Dễ | Observation: answer is 1 if palindrome, else 2 |
-| 1471 | [The k Strongest Values in an Array](#p1471) | Trung bình | Sort, then two pointers from both ends |
-| 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](#p1498) | Trung bình | Sort, then two pointers counting 2^(right-left) subsets per minimum |
+| 986 | [Interval List Intersections](#p0986) · [▶ Hoạt hình](../../medium/0986-interval-list-intersections/animation.html) | Trung bình | Two pointers, advancing the interval that ends first |
+| 1023 | [Camelcase Matching](#p1023) · [▶ Hoạt hình](../../medium/1023-camelcase-matching/animation.html) | Trung bình | Two pointers: subsequence check that rejects extra uppercase |
+| 1089 | [Duplicate Zeros](#p1089) · [▶ Hoạt hình](../../easy/1089-duplicate-zeros/animation.html) | Dễ | Count the shift, then copy backwards in place |
+| 1237 | [Find Positive Integer Solution for a Given Equation](#p1237) · [▶ Hoạt hình](../../medium/1237-find-positive-integer-solution-for-a-given-equation/animation.html) | Trung bình | Two pointers on a monotone grid (staircase walk) |
+| 1332 | [Remove Palindromic Subsequences](#p1332) · [▶ Hoạt hình](../../easy/1332-remove-palindromic-subsequences/animation.html) | Dễ | Observation: answer is 1 if palindrome, else 2 |
+| 1471 | [The k Strongest Values in an Array](#p1471) · [▶ Hoạt hình](../../medium/1471-the-k-strongest-values-in-an-array/animation.html) | Trung bình | Sort, then two pointers from both ends |
+| 1498 | [Number of Subsequences That Satisfy the Given Sum Condition](#p1498) · [▶ Hoạt hình](../../medium/1498-number-of-subsequences-that-satisfy-the-given-sum-condition/animation.html) | Trung bình | Sort, then two pointers counting 2^(right-left) subsets per minimum |
 | 1537 | [Get the Maximum Score](#p1537) · [▶ Hoạt hình](../../hard/1537-get-the-maximum-score/animation.html) | Khó | Two pointers summing each array between common values, keeping the larger segment |
-| 1574 | [Shortest Subarray to be Removed to Make Array Sorted](#p1574) | Trung bình | Sorted prefix and suffix joined with two pointers |
+| 1574 | [Shortest Subarray to be Removed to Make Array Sorted](#p1574) · [▶ Hoạt hình](../../medium/1574-shortest-subarray-to-be-removed-to-make-array-sorted/animation.html) | Trung bình | Sorted prefix and suffix joined with two pointers |
 | 1585 | [Check If String Is Transformable With Substring Sort Operations](#p1585) · [▶ Hoạt hình](../../hard/1585-check-if-string-is-transformable-with-substring-sort-operations/animation.html) | Khó | Greedy with a position queue per digit |
-| 1616 | [Split Two Strings to Make Palindrome](#p1616) | Trung bình | Greedy two pointers across both strings, then check the middle |
-| 1750 | [Minimum Length of String After Deleting Similar Ends](#p1750) | Trung bình | Two pointers trimming equal runs from both ends |
-| 1764 | [Form Array by Concatenating Subarrays of Another Array](#p1764) | Trung bình | Greedy earliest match of each group in order |
+| 1616 | [Split Two Strings to Make Palindrome](#p1616) · [▶ Hoạt hình](../../medium/1616-split-two-strings-to-make-palindrome/animation.html) | Trung bình | Greedy two pointers across both strings, then check the middle |
+| 1750 | [Minimum Length of String After Deleting Similar Ends](#p1750) · [▶ Hoạt hình](../../medium/1750-minimum-length-of-string-after-deleting-similar-ends/animation.html) | Trung bình | Two pointers trimming equal runs from both ends |
+| 1764 | [Form Array by Concatenating Subarrays of Another Array](#p1764) · [▶ Hoạt hình](../../medium/1764-form-array-by-concatenating-subarrays-of-another-array/animation.html) | Trung bình | Greedy earliest match of each group in order |
 | 1793 | [Maximum Score of a Good Subarray](#p1793) · [▶ Hoạt hình](../../hard/1793-maximum-score-of-a-good-subarray/animation.html) | Khó | Greedy two pointers expanding from k |
-| 1813 | [Sentence Similarity III](#p1813) | Trung bình | Common prefix and suffix of word lists |
-| 1855 | [Maximum Distance Between a Pair of Values](#p1855) | Trung bình | Two pointers |
-| 1877 | [Minimize Maximum Pair Sum in Array](#p1877) | Trung bình | Sort, then pair smallest with largest (two pointers) |
-| 1930 | [Unique Length-3 Palindromic Subsequences](#p1930) | Trung bình | First/last occurrence per letter, bitmask of distinct letters between |
-| 2091 | [Removing Minimum and Maximum From Array](#p2091) | Trung bình | Compare the three ways to reach both positions |
-| 2105 | [Watering Plants II](#p2105) | Trung bình | Two pointers from both ends, simulate the cans |
-| 2149 | [Rearrange Array Elements by Sign](#p2149) | Trung bình | Two write pointers: even slots for positives, odd for negatives |
+| 1813 | [Sentence Similarity III](#p1813) · [▶ Hoạt hình](../../medium/1813-sentence-similarity-iii/animation.html) | Trung bình | Common prefix and suffix of word lists |
+| 1855 | [Maximum Distance Between a Pair of Values](#p1855) · [▶ Hoạt hình](../../medium/1855-maximum-distance-between-a-pair-of-values/animation.html) | Trung bình | Two pointers |
+| 1877 | [Minimize Maximum Pair Sum in Array](#p1877) · [▶ Hoạt hình](../../medium/1877-minimize-maximum-pair-sum-in-array/animation.html) | Trung bình | Sort, then pair smallest with largest (two pointers) |
+| 1930 | [Unique Length-3 Palindromic Subsequences](#p1930) · [▶ Hoạt hình](../../medium/1930-unique-length-3-palindromic-subsequences/animation.html) | Trung bình | First/last occurrence per letter, bitmask of distinct letters between |
+| 2091 | [Removing Minimum and Maximum From Array](#p2091) · [▶ Hoạt hình](../../medium/2091-removing-minimum-and-maximum-from-array/animation.html) | Trung bình | Compare the three ways to reach both positions |
+| 2105 | [Watering Plants II](#p2105) · [▶ Hoạt hình](../../medium/2105-watering-plants-ii/animation.html) | Trung bình | Two pointers from both ends, simulate the cans |
+| 2149 | [Rearrange Array Elements by Sign](#p2149) · [▶ Hoạt hình](../../medium/2149-rearrange-array-elements-by-sign/animation.html) | Trung bình | Two write pointers: even slots for positives, odd for negatives |
 | 2193 | [Minimum Number of Moves to Make Palindrome](#p2193) · [▶ Hoạt hình](../../hard/2193-minimum-number-of-moves-to-make-palindrome/animation.html) | Khó | Greedy two pointers: fix the outer pair, bubble the partner |
-| 2337 | [Move Pieces to Obtain a String](#p2337) | Trung bình | Two pointers over the pieces, skipping blanks |
+| 2337 | [Move Pieces to Obtain a String](#p2337) · [▶ Hoạt hình](../../medium/2337-move-pieces-to-obtain-a-string/animation.html) | Trung bình | Two pointers over the pieces, skipping blanks |
 | 2511 | [Maximum Enemy Forts That Can Be Captured](#p2511) | Dễ | One pass remembering the last non-zero cell |
 | 2540 | [Minimum Common Value](#p2540) | Dễ | Two pointers on sorted arrays |
 | 2562 | [Find the Array Concatenation Value](#p2562) | Dễ | Two pointers from both ends |
@@ -133,10 +133,10 @@ flowchart TD
 | 2824 | [Count Pairs Whose Sum is Less than Target](#p2824) | Dễ | Sort, then two pointers counting pairs in bulk |
 | 2825 | [Make String a Subsequence Using Cyclic Increments](#p2825) · [▶ Hoạt hình](../../medium/2825-make-string-a-subsequence-using-cyclic-increments/animation.html) | Trung bình | Greedy two-pointer subsequence matching |
 | 2856 | [Minimum Array Length After Pair Removals](#p2856) · [▶ Hoạt hình](../../medium/2856-minimum-array-length-after-pair-removals/animation.html) | Trung bình | Majority count decides the leftover |
-| 2903 | [Find Indices With Index and Value Difference I](#p2903) | Dễ | Sliding gap with running min/max index |
+| 2903 | [Find Indices With Index and Value Difference I](#p2903) · [▶ Hoạt hình](../../easy/2903-find-indices-with-index-and-value-difference-i/animation.html) | Dễ | Sliding gap with running min/max index |
 | 2905 | [Find Indices With Index and Value Difference II](#p2905) · [▶ Hoạt hình](../../medium/2905-find-indices-with-index-and-value-difference-ii/animation.html) | Trung bình | Sliding gap with running min/max index |
 | 2938 | [Separate Black and White Balls](#p2938) · [▶ Hoạt hình](../../medium/2938-separate-black-and-white-balls/animation.html) | Trung bình | Count inversions: ones seen before each zero |
-| 2970 | [Count the Number of Incremovable Subarrays I](#p2970) | Dễ | Increasing prefix and suffix with two pointers |
+| 2970 | [Count the Number of Incremovable Subarrays I](#p2970) · [▶ Hoạt hình](../../easy/2970-count-the-number-of-incremovable-subarrays-i/animation.html) | Dễ | Increasing prefix and suffix with two pointers |
 | 2972 | [Count the Number of Incremovable Subarrays II](#p2972) · [▶ Hoạt hình](../../hard/2972-count-the-number-of-incremovable-subarrays-ii/animation.html) | Khó | Increasing prefix and suffix with two pointers |
 | 3132 | [Find the Integer Added to Array II](#p3132) · [▶ Hoạt hình](../../medium/3132-find-the-integer-added-to-array-ii/animation.html) | Trung bình | Sorting plus subsequence check for three candidates |
 | 3186 | [Maximum Total Damage With Spell Casting](#p3186) · [▶ Hoạt hình](../../medium/3186-maximum-total-damage-with-spell-casting/animation.html) | Trung bình | Sort distinct values, DP with a lagging pointer |
@@ -147,28 +147,28 @@ flowchart TD
 | 3403 | [Find the Lexicographically Largest String From the Box I](#p3403) · [▶ Hoạt hình](../../medium/3403-find-the-lexicographically-largest-string-from-the-box-i/animation.html) | Trung bình | Longest allowed piece from every start, keep the maximum |
 | 3455 | [Shortest Matching Substring](#p3455) · [▶ Hoạt hình](../../hard/3455-shortest-matching-substring/animation.html) | Khó | KMP occurrence lists and two pointers around the middle part |
 | 3584 | [Maximum Product of First and Last Elements of a Subsequence](#p3584) · [▶ Hoạt hình](../../medium/3584-maximum-product-of-first-and-last-elements-of-a-subsequence/animation.html) | Trung bình | Prefix min and max at distance m - 1 |
-| 3633 | [Earliest Finish Time for Land and Water Rides I](#p3633) | Dễ | Greedy: earliest finish of the first kind, then scan the second |
+| 3633 | [Earliest Finish Time for Land and Water Rides I](#p3633) · [▶ Hoạt hình](../../easy/3633-earliest-finish-time-for-land-and-water-rides-i/animation.html) | Dễ | Greedy: earliest finish of the first kind, then scan the second |
 | 3635 | [Earliest Finish Time for Land and Water Rides II](#p3635) · [▶ Hoạt hình](../../medium/3635-earliest-finish-time-for-land-and-water-rides-ii/animation.html) | Trung bình | Greedy: earliest finish of the first kind, then scan the second |
 | 3645 | [Maximum Total from Optimal Activation Order](#p3645) · [▶ Hoạt hình](../../medium/3645-maximum-total-from-optimal-activation-order/animation.html) | Trung bình | Group by limit, take top values |
 | 3649 | [Number of Perfect Pairs](#p3649) · [▶ Hoạt hình](../../medium/3649-number-of-perfect-pairs/animation.html) | Trung bình | Sort absolute values + two pointers |
 | 3722 | [Lexicographically Smallest String After Reverse](#p3722) · [▶ Hoạt hình](../../medium/3722-lexicographically-smallest-string-after-reverse/animation.html) | Trung bình | Enumerate every prefix and suffix reversal |
 | 3752 | [Lexicographically Smallest Negated Permutation that Sums to Target](#p3752) · [▶ Hoạt hình](../../medium/3752-lexicographically-smallest-negated-permutation-that-sums-to-target/animation.html) | Trung bình | Greedy: negate the largest values first |
 | 3775 | [Reverse Words With Same Vowel Count](#p3775) · [▶ Hoạt hình](../../medium/3775-reverse-words-with-same-vowel-count/animation.html) | Trung bình | Count vowels and reverse matching words |
-| 3794 | [Reverse String Prefix](#p3794) | Dễ | Two-pointer reversal of a prefix |
+| 3794 | [Reverse String Prefix](#p3794) · [▶ Hoạt hình](../../easy/3794-reverse-string-prefix/animation.html) | Dễ | Two-pointer reversal of a prefix |
 | 3814 | [Maximum Capacity Within Budget](#p3814) · [▶ Hoạt hình](../../medium/3814-maximum-capacity-within-budget/animation.html) | Trung bình | Sort by cost, binary search the partner range, prefix maximum |
-| 3823 | [Reverse Letters Then Special Characters in a String](#p3823) | Dễ | Split by type, refill each slot from the end of its group |
-| 3884 | [First Matching Character From Both Ends](#p3884) | Dễ | Two pointers from both ends |
+| 3823 | [Reverse Letters Then Special Characters in a String](#p3823) · [▶ Hoạt hình](../../easy/3823-reverse-letters-then-special-characters-in-a-string/animation.html) | Dễ | Split by type, refill each slot from the end of its group |
+| 3884 | [First Matching Character From Both Ends](#p3884) · [▶ Hoạt hình](../../easy/3884-first-matching-character-from-both-ends/animation.html) | Dễ | Two pointers from both ends |
 | 3896 | [Minimum Operations to Transform Array into Alternating Prime](#p3896) · [▶ Hoạt hình](../../medium/3896-minimum-operations-to-transform-array-into-alternating-prime/animation.html) | Trung bình | Sieve with next-prime table |
-| 3936 | [Minimum Swaps to Move Zeros to End](#p3936) | Dễ | Count zeros in the target prefix |
-| 3940 | [Limit Occurrences in Sorted Array](#p3940) | Dễ | Read/write pointers, compare with k-th kept item |
+| 3936 | [Minimum Swaps to Move Zeros to End](#p3936) · [▶ Hoạt hình](../../easy/3936-minimum-swaps-to-move-zeros-to-end/animation.html) | Dễ | Count zeros in the target prefix |
+| 3940 | [Limit Occurrences in Sorted Array](#p3940) · [▶ Hoạt hình](../../easy/3940-limit-occurrences-in-sorted-array/animation.html) | Dễ | Read/write pointers, compare with k-th kept item |
 | 3983 | [Subsequence After One Replacement](#p3983) · [▶ Hoạt hình](../../medium/3983-subsequence-after-one-replacement/animation.html) | Trung bình | Greedy prefix and suffix matching, then try each replaced position |
-| 3992 | [Rearrange String to Avoid Character Pair](#p3992) | Dễ | Counting: y block, others, x block |
+| 3992 | [Rearrange String to Avoid Character Pair](#p3992) · [▶ Hoạt hình](../../easy/3992-rearrange-string-to-avoid-character-pair/animation.html) | Dễ | Counting: y block, others, x block |
 | 3998 | [Transform Binary String Using Subsequence Sort](#p3998) · [▶ Hoạt hình](../../medium/3998-transform-binary-string-using-subsequence-sort/animation.html) | Trung bình | Prefix-count dominance with late wildcards |
 | 3999 | [Minimum Number of String Groups Through Transformations](#p3999) · [▶ Hoạt hình](../../hard/3999-minimum-number-of-string-groups-through-transformations/animation.html) | Khó | Canonical least rotation of even and odd parts |
 | 4001 | [Aggregate Two Time Series](#p4001) · [▶ Hoạt hình](../../medium/4001-aggregate-two-time-series/animation.html) | Trung bình | Two-pointer merge of sorted series |
 | 4014 | [Minimum Total Price After Applying Discounts](#p4014) · [▶ Hoạt hình](../../medium/4014-minimum-total-price-after-applying-discounts/animation.html) | Trung bình | Sort both, pair largest with largest |
 | 4026 | [Maximum Gap Between Stations](#p4026) · [▶ Hoạt hình](../../medium/4026-maximum-gap-between-stations/animation.html) | Trung bình | Greedy leftmost / rightmost matching |
-| 4030 | [Check ASCII Palindromic](#p4030) | Dễ | Two pointers + bit reversal |
+| 4030 | [Check ASCII Palindromic](#p4030) · [▶ Hoạt hình](../../easy/4030-check-ascii-palindromic/animation.html) | Dễ | Two pointers + bit reversal |
 
 ---
 
@@ -1497,7 +1497,7 @@ Ví dụ với `"No 'x' in Nixon"`: con trỏ trái gặp `N`, phải gặp `n` 
 
 ## <a id="p0151"></a>151. Reverse Words in a String
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-words-in-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/0151-reverse-words-in-a-string/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-words-in-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/0151-reverse-words-in-a-string/) · **[▶ Xem hoạt hình](../../medium/0151-reverse-words-in-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1606,7 +1606,7 @@ flowchart TD
 
 ## <a id="p0165"></a>165. Compare Version Numbers
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-version-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0165-compare-version-numbers/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/compare-version-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0165-compare-version-numbers/) · **[▶ Xem hoạt hình](../../medium/0165-compare-version-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1717,7 +1717,7 @@ flowchart TD
 
 ## <a id="p0167"></a>167. Two Sum II - Input Array Is Sorted
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/0167-two-sum-ii-input-array-is-sorted/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/0167-two-sum-ii-input-array-is-sorted/) · **[▶ Xem hoạt hình](../../medium/0167-two-sum-ii-input-array-is-sorted/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1830,7 +1830,7 @@ flowchart TD
 
 ## <a id="p0189"></a>189. Rotate Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/rotate-array/) · [Lời giải 4 ngôn ngữ](../../medium/0189-rotate-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/rotate-array/) · [Lời giải 4 ngôn ngữ](../../medium/0189-rotate-array/) · **[▶ Xem hoạt hình](../../medium/0189-rotate-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2036,7 +2036,7 @@ flowchart TD
 
 ## <a id="p0287"></a>287. Find the Duplicate Number
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-duplicate-number/) · [Lời giải 4 ngôn ngữ](../../medium/0287-find-the-duplicate-number/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-duplicate-number/) · [Lời giải 4 ngôn ngữ](../../medium/0287-find-the-duplicate-number/) · **[▶ Xem hoạt hình](../../medium/0287-find-the-duplicate-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2454,7 +2454,7 @@ flowchart TD
 
 ## <a id="p0443"></a>443. String Compression
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/string-compression/) · [Lời giải 4 ngôn ngữ](../../medium/0443-string-compression/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/string-compression/) · [Lời giải 4 ngôn ngữ](../../medium/0443-string-compression/) · **[▶ Xem hoạt hình](../../medium/0443-string-compression/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2665,7 +2665,7 @@ flowchart LR
 
 ## <a id="p0457"></a>457. Circular Array Loop
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/circular-array-loop/) · [Lời giải 4 ngôn ngữ](../../medium/0457-circular-array-loop/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/circular-array-loop/) · [Lời giải 4 ngôn ngữ](../../medium/0457-circular-array-loop/) · **[▶ Xem hoạt hình](../../medium/0457-circular-array-loop/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2888,7 +2888,7 @@ flowchart TD
 
 ## <a id="p0475"></a>475. Heaters
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/heaters/) · [Lời giải 4 ngôn ngữ](../../medium/0475-heaters/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/heaters/) · [Lời giải 4 ngôn ngữ](../../medium/0475-heaters/) · **[▶ Xem hoạt hình](../../medium/0475-heaters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2993,7 +2993,7 @@ flowchart LR
 
 ## <a id="p0481"></a>481. Magical String
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/magical-string/) · [Lời giải 4 ngôn ngữ](../../medium/0481-magical-string/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/magical-string/) · [Lời giải 4 ngôn ngữ](../../medium/0481-magical-string/) · **[▶ Xem hoạt hình](../../medium/0481-magical-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3095,7 +3095,7 @@ Với `n = 6`, sáu chữ số đầu `122112` có ba chữ số 1.
 
 ## <a id="p0522"></a>522. Longest Uncommon Subsequence II
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-uncommon-subsequence-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0522-longest-uncommon-subsequence-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-uncommon-subsequence-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0522-longest-uncommon-subsequence-ii/) · **[▶ Xem hoạt hình](../../medium/0522-longest-uncommon-subsequence-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3208,7 +3208,7 @@ Ví dụ `["aabbcc", "aabbcc", "cb"]`: hai chuỗi `"aabbcc"` loại nhau; `"cb"
 
 ## <a id="p0524"></a>524. Longest Word in Dictionary through Deleting
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/) · [Lời giải 4 ngôn ngữ](../../medium/0524-longest-word-in-dictionary-through-deleting/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/) · [Lời giải 4 ngôn ngữ](../../medium/0524-longest-word-in-dictionary-through-deleting/) · **[▶ Xem hoạt hình](../../medium/0524-longest-word-in-dictionary-through-deleting/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3509,7 +3509,7 @@ flowchart LR
 
 ## <a id="p0581"></a>581. Shortest Unsorted Continuous Subarray
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Stack, Greedy, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/0581-shortest-unsorted-continuous-subarray/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Stack, Greedy, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/) · [Lời giải 4 ngôn ngữ](../../medium/0581-shortest-unsorted-continuous-subarray/) · **[▶ Xem hoạt hình](../../medium/0581-shortest-unsorted-continuous-subarray/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3612,7 +3612,7 @@ flowchart RL
 
 ## <a id="p0611"></a>611. Valid Triangle Number
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-triangle-number/) · [Lời giải 4 ngôn ngữ](../../medium/0611-valid-triangle-number/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-triangle-number/) · [Lời giải 4 ngôn ngữ](../../medium/0611-valid-triangle-number/) · **[▶ Xem hoạt hình](../../medium/0611-valid-triangle-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3719,7 +3719,7 @@ flowchart LR
 
 ## <a id="p0633"></a>633. Sum of Square Numbers
 
-**Độ khó:** Trung bình · **Tag:** Math, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-square-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0633-sum-of-square-numbers/)
+**Độ khó:** Trung bình · **Tag:** Math, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-square-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0633-sum-of-square-numbers/) · **[▶ Xem hoạt hình](../../medium/0633-sum-of-square-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3827,7 +3827,7 @@ Vì sao an toàn khi tăng `a` lúc tổng nhỏ? Với `a` hiện tại, `b` đ
 
 ## <a id="p0658"></a>658. Find K Closest Elements
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sliding Window, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-closest-elements/) · [Lời giải 4 ngôn ngữ](../../medium/0658-find-k-closest-elements/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sliding Window, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-closest-elements/) · [Lời giải 4 ngôn ngữ](../../medium/0658-find-k-closest-elements/) · **[▶ Xem hoạt hình](../../medium/0658-find-k-closest-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4259,7 +4259,7 @@ Ba cặp đó là (1,3), (3,4), (7,9). Con trỏ `left` chỉ đi tới, nên c�
 
 ## <a id="p0777"></a>777. Swap Adjacent in LR String
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/swap-adjacent-in-lr-string/) · [Lời giải 4 ngôn ngữ](../../medium/0777-swap-adjacent-in-lr-string/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/swap-adjacent-in-lr-string/) · [Lời giải 4 ngôn ngữ](../../medium/0777-swap-adjacent-in-lr-string/) · **[▶ Xem hoạt hình](../../medium/0777-swap-adjacent-in-lr-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4375,7 +4375,7 @@ flowchart TD
 
 ## <a id="p0786"></a>786. K-th Smallest Prime Fraction
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-smallest-prime-fraction/) · [Lời giải 4 ngôn ngữ](../../medium/0786-k-th-smallest-prime-fraction/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/k-th-smallest-prime-fraction/) · [Lời giải 4 ngôn ngữ](../../medium/0786-k-th-smallest-prime-fraction/) · **[▶ Xem hoạt hình](../../medium/0786-k-th-smallest-prime-fraction/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4483,7 +4483,7 @@ flowchart LR
 
 ## <a id="p0795"></a>795. Number of Subarrays with Bounded Maximum
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/) · [Lời giải 4 ngôn ngữ](../../medium/0795-number-of-subarrays-with-bounded-maximum/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/) · [Lời giải 4 ngôn ngữ](../../medium/0795-number-of-subarrays-with-bounded-maximum/) · **[▶ Xem hoạt hình](../../medium/0795-number-of-subarrays-with-bounded-maximum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4593,7 +4593,7 @@ Ba mảng con là `[2]`, `[2, 1]`, `[3]`.
 
 ## <a id="p0809"></a>809. Expressive Words
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/expressive-words/) · [Lời giải 4 ngôn ngữ](../../medium/0809-expressive-words/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/expressive-words/) · [Lời giải 4 ngôn ngữ](../../medium/0809-expressive-words/) · **[▶ Xem hoạt hình](../../medium/0809-expressive-words/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4802,7 +4802,7 @@ flowchart LR
 
 ## <a id="p0825"></a>825. Friends Of Appropriate Ages
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/friends-of-appropriate-ages/) · [Lời giải 4 ngôn ngữ](../../medium/0825-friends-of-appropriate-ages/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/friends-of-appropriate-ages/) · [Lời giải 4 ngôn ngữ](../../medium/0825-friends-of-appropriate-ages/) · **[▶ Xem hoạt hình](../../medium/0825-friends-of-appropriate-ages/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4906,7 +4906,7 @@ flowchart LR
 
 ## <a id="p0826"></a>826. Most Profit Assigning Work
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-profit-assigning-work/) · [Lời giải 4 ngôn ngữ](../../medium/0826-most-profit-assigning-work/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-profit-assigning-work/) · [Lời giải 4 ngôn ngữ](../../medium/0826-most-profit-assigning-work/) · **[▶ Xem hoạt hình](../../medium/0826-most-profit-assigning-work/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5218,7 +5218,7 @@ flowchart LR
 
 ## <a id="p0845"></a>845. Longest Mountain in Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Dynamic Programming, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-mountain-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/0845-longest-mountain-in-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Dynamic Programming, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-mountain-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/0845-longest-mountain-in-array/) · **[▶ Xem hoạt hình](../../medium/0845-longest-mountain-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5431,7 +5431,7 @@ flowchart TD
 
 ## <a id="p0881"></a>881. Boats to Save People
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Timsort · [Đề bài trên LeetCode](https://leetcode.com/problems/boats-to-save-people/) · [Lời giải 4 ngôn ngữ](../../medium/0881-boats-to-save-people/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting, Timsort · [Đề bài trên LeetCode](https://leetcode.com/problems/boats-to-save-people/) · [Lời giải 4 ngôn ngữ](../../medium/0881-boats-to-save-people/) · **[▶ Xem hoạt hình](../../medium/0881-boats-to-save-people/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5953,7 +5953,7 @@ flowchart TD
 
 ## <a id="p0923"></a>923. 3Sum With Multiplicity
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum-with-multiplicity/) · [Lời giải 4 ngôn ngữ](../../medium/0923-3sum-with-multiplicity/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Two Pointers, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/3sum-with-multiplicity/) · [Lời giải 4 ngôn ngữ](../../medium/0923-3sum-with-multiplicity/) · **[▶ Xem hoạt hình](../../medium/0923-3sum-with-multiplicity/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6369,7 +6369,7 @@ flowchart TD
 
 ## <a id="p0948"></a>948. Bag of Tokens
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/bag-of-tokens/) · [Lời giải 4 ngôn ngữ](../../medium/0948-bag-of-tokens/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/bag-of-tokens/) · [Lời giải 4 ngôn ngữ](../../medium/0948-bag-of-tokens/) · **[▶ Xem hoạt hình](../../medium/0948-bag-of-tokens/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6477,7 +6477,7 @@ flowchart TD
 
 ## <a id="p0969"></a>969. Pancake Sorting
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/pancake-sorting/) · [Lời giải 4 ngôn ngữ](../../medium/0969-pancake-sorting/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/pancake-sorting/) · [Lời giải 4 ngôn ngữ](../../medium/0969-pancake-sorting/) · **[▶ Xem hoạt hình](../../medium/0969-pancake-sorting/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6691,7 +6691,7 @@ flowchart TD
 
 ## <a id="p0986"></a>986. Interval List Intersections
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sweep Line · [Đề bài trên LeetCode](https://leetcode.com/problems/interval-list-intersections/) · [Lời giải 4 ngôn ngữ](../../medium/0986-interval-list-intersections/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sweep Line · [Đề bài trên LeetCode](https://leetcode.com/problems/interval-list-intersections/) · [Lời giải 4 ngôn ngữ](../../medium/0986-interval-list-intersections/) · **[▶ Xem hoạt hình](../../medium/0986-interval-list-intersections/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6804,7 +6804,7 @@ Tiếp tục như vậy ta thu thêm `[24,24]` và `[25,25]`. Để ý đoạn `
 
 ## <a id="p1023"></a>1023. Camelcase Matching
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Trie, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/camelcase-matching/) · [Lời giải 4 ngôn ngữ](../../medium/1023-camelcase-matching/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String, Trie, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/camelcase-matching/) · [Lời giải 4 ngôn ngữ](../../medium/1023-camelcase-matching/) · **[▶ Xem hoạt hình](../../medium/1023-camelcase-matching/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6916,7 +6916,7 @@ flowchart LR
 
 ## <a id="p1089"></a>1089. Duplicate Zeros
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/duplicate-zeros/) · [Lời giải 4 ngôn ngữ](../../easy/1089-duplicate-zeros/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/duplicate-zeros/) · [Lời giải 4 ngôn ngữ](../../easy/1089-duplicate-zeros/) · **[▶ Xem hoạt hình](../../easy/1089-duplicate-zeros/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7025,7 +7025,7 @@ flowchart LR
 
 ## <a id="p1237"></a>1237. Find Positive Integer Solution for a Given Equation
 
-**Độ khó:** Trung bình · **Tag:** Math, Two Pointers, Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/) · [Lời giải 4 ngôn ngữ](../../medium/1237-find-positive-integer-solution-for-a-given-equation/)
+**Độ khó:** Trung bình · **Tag:** Math, Two Pointers, Binary Search, Interactive · [Đề bài trên LeetCode](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/) · [Lời giải 4 ngôn ngữ](../../medium/1237-find-positive-integer-solution-for-a-given-equation/) · **[▶ Xem hoạt hình](../../medium/1237-find-positive-integer-solution-for-a-given-equation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7145,7 +7145,7 @@ Kết quả `[[1,4],[2,3],[3,2],[4,1]]`. Thứ tự các cặp không quan trọ
 
 ## <a id="p1332"></a>1332. Remove Palindromic Subsequences
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../easy/1332-remove-palindromic-subsequences/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../easy/1332-remove-palindromic-subsequences/) · **[▶ Xem hoạt hình](../../easy/1332-remove-palindromic-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7244,7 +7244,7 @@ flowchart LR
 
 ## <a id="p1471"></a>1471. The k Strongest Values in an Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/the-k-strongest-values-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/1471-the-k-strongest-values-in-an-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/the-k-strongest-values-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/1471-the-k-strongest-values-in-an-array/) · **[▶ Xem hoạt hình](../../medium/1471-the-k-strongest-values-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7348,7 +7348,7 @@ flowchart LR
 
 ## <a id="p1498"></a>1498. Number of Subsequences That Satisfy the Given Sum Condition
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subsequences-that-satisfy-the-given-sum-condition/) · [Lời giải 4 ngôn ngữ](../../medium/1498-number-of-subsequences-that-satisfy-the-given-sum-condition/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-subsequences-that-satisfy-the-given-sum-condition/) · [Lời giải 4 ngôn ngữ](../../medium/1498-number-of-subsequences-that-satisfy-the-given-sum-condition/) · **[▶ Xem hoạt hình](../../medium/1498-number-of-subsequences-that-satisfy-the-given-sum-condition/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7562,7 +7562,7 @@ flowchart TD
 
 ## <a id="p1574"></a>1574. Shortest Subarray to be Removed to Make Array Sorted
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/1574-shortest-subarray-to-be-removed-to-make-array-sorted/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/1574-shortest-subarray-to-be-removed-to-make-array-sorted/) · **[▶ Xem hoạt hình](../../medium/1574-shortest-subarray-to-be-removed-to-make-array-sorted/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7778,7 +7778,7 @@ Ngược lại với `s = "12345"`, `t = "12435"`: tới `t[2] = 4` (vị trí 3
 
 ## <a id="p1616"></a>1616. Split Two Strings to Make Palindrome
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/split-two-strings-to-make-palindrome/) · [Lời giải 4 ngôn ngữ](../../medium/1616-split-two-strings-to-make-palindrome/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/split-two-strings-to-make-palindrome/) · [Lời giải 4 ngôn ngữ](../../medium/1616-split-two-strings-to-make-palindrome/) · **[▶ Xem hoạt hình](../../medium/1616-split-two-strings-to-make-palindrome/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7882,7 +7882,7 @@ flowchart TD
 
 ## <a id="p1750"></a>1750. Minimum Length of String After Deleting Similar Ends
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/) · [Lời giải 4 ngôn ngữ](../../medium/1750-minimum-length-of-string-after-deleting-similar-ends/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/) · [Lời giải 4 ngôn ngữ](../../medium/1750-minimum-length-of-string-after-deleting-similar-ends/) · **[▶ Xem hoạt hình](../../medium/1750-minimum-length-of-string-after-deleting-similar-ends/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7988,7 +7988,7 @@ Hai chi tiết tinh tế:
 
 ## <a id="p1764"></a>1764. Form Array by Concatenating Subarrays of Another Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, String Matching, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/) · [Lời giải 4 ngôn ngữ](../../medium/1764-form-array-by-concatenating-subarrays-of-another-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, String Matching, Knuth–Morris–Pratt Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/) · [Lời giải 4 ngôn ngữ](../../medium/1764-form-array-by-concatenating-subarrays-of-another-array/) · **[▶ Xem hoạt hình](../../medium/1764-form-array-by-concatenating-subarrays-of-another-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8213,7 +8213,7 @@ flowchart LR
 
 ## <a id="p1813"></a>1813. Sentence Similarity III
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/sentence-similarity-iii/) · [Lời giải 4 ngôn ngữ](../../medium/1813-sentence-similarity-iii/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/sentence-similarity-iii/) · [Lời giải 4 ngôn ngữ](../../medium/1813-sentence-similarity-iii/) · **[▶ Xem hoạt hình](../../medium/1813-sentence-similarity-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8326,7 +8326,7 @@ Ví dụ ngược: `a = "of"`, `b = "A lot of words"`. Từ `"of"` không khớp
 
 ## <a id="p1855"></a>1855. Maximum Distance Between a Pair of Values
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-distance-between-a-pair-of-values/) · [Lời giải 4 ngôn ngữ](../../medium/1855-maximum-distance-between-a-pair-of-values/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-distance-between-a-pair-of-values/) · [Lời giải 4 ngôn ngữ](../../medium/1855-maximum-distance-between-a-pair-of-values/) · **[▶ Xem hoạt hình](../../medium/1855-maximum-distance-between-a-pair-of-values/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8433,7 +8433,7 @@ flowchart LR
 
 ## <a id="p1877"></a>1877. Minimize Maximum Pair Sum in Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/1877-minimize-maximum-pair-sum-in-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/) · [Lời giải 4 ngôn ngữ](../../medium/1877-minimize-maximum-pair-sum-in-array/) · **[▶ Xem hoạt hình](../../medium/1877-minimize-maximum-pair-sum-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8541,7 +8541,7 @@ flowchart TD
 
 ## <a id="p1930"></a>1930. Unique Length-3 Palindromic Subsequences
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-length-3-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/1930-unique-length-3-palindromic-subsequences/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Bit Manipulation, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/unique-length-3-palindromic-subsequences/) · [Lời giải 4 ngôn ngữ](../../medium/1930-unique-length-3-palindromic-subsequences/) · **[▶ Xem hoạt hình](../../medium/1930-unique-length-3-palindromic-subsequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8643,7 +8643,7 @@ flowchart LR
 
 ## <a id="p2091"></a>2091. Removing Minimum and Maximum From Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/removing-minimum-and-maximum-from-array/) · [Lời giải 4 ngôn ngữ](../../medium/2091-removing-minimum-and-maximum-from-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/removing-minimum-and-maximum-from-array/) · [Lời giải 4 ngôn ngữ](../../medium/2091-removing-minimum-and-maximum-from-array/) · **[▶ Xem hoạt hình](../../medium/2091-removing-minimum-and-maximum-from-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8745,7 +8745,7 @@ flowchart LR
 
 ## <a id="p2105"></a>2105. Watering Plants II
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/watering-plants-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2105-watering-plants-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/watering-plants-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2105-watering-plants-ii/) · **[▶ Xem hoạt hình](../../medium/2105-watering-plants-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8854,7 +8854,7 @@ flowchart TD
 
 ## <a id="p2149"></a>2149. Rearrange Array Elements by Sign
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-array-elements-by-sign/) · [Lời giải 4 ngôn ngữ](../../medium/2149-rearrange-array-elements-by-sign/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-array-elements-by-sign/) · [Lời giải 4 ngôn ngữ](../../medium/2149-rearrange-array-elements-by-sign/) · **[▶ Xem hoạt hình](../../medium/2149-rearrange-array-elements-by-sign/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9069,7 +9069,7 @@ flowchart TD
 
 ## <a id="p2337"></a>2337. Move Pieces to Obtain a String
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/move-pieces-to-obtain-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/2337-move-pieces-to-obtain-a-string/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/move-pieces-to-obtain-a-string/) · [Lời giải 4 ngôn ngữ](../../medium/2337-move-pieces-to-obtain-a-string/) · **[▶ Xem hoạt hình](../../medium/2337-move-pieces-to-obtain-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10100,7 +10100,7 @@ Mỗi cặp có hai giá trị khác nhau, nên xóa được cả ba cặp.
 
 ## <a id="p2903"></a>2903. Find Indices With Index and Value Difference I
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-i/) · [Lời giải 4 ngôn ngữ](../../easy/2903-find-indices-with-index-and-value-difference-i/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/find-indices-with-index-and-value-difference-i/) · [Lời giải 4 ngôn ngữ](../../easy/2903-find-indices-with-index-and-value-difference-i/) · **[▶ Xem hoạt hình](../../easy/2903-find-indices-with-index-and-value-difference-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10422,7 +10422,7 @@ flowchart LR
 
 ## <a id="p2970"></a>2970. Count the Number of Incremovable Subarrays I
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-incremovable-subarrays-i/) · [Lời giải 4 ngôn ngữ](../../easy/2970-count-the-number-of-incremovable-subarrays-i/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-incremovable-subarrays-i/) · [Lời giải 4 ngôn ngữ](../../easy/2970-count-the-number-of-incremovable-subarrays-i/) · **[▶ Xem hoạt hình](../../easy/2970-count-the-number-of-incremovable-subarrays-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11607,7 +11607,7 @@ flowchart TD
 
 ## <a id="p3633"></a>3633. Earliest Finish Time for Land and Water Rides I
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-i/) · [Lời giải 4 ngôn ngữ](../../easy/3633-earliest-finish-time-for-land-and-water-rides-i/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-i/) · [Lời giải 4 ngôn ngữ](../../easy/3633-earliest-finish-time-for-land-and-water-rides-i/) · **[▶ Xem hoạt hình](../../easy/3633-earliest-finish-time-for-land-and-water-rides-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12356,7 +12356,7 @@ flowchart TD
 
 ## <a id="p3794"></a>3794. Reverse String Prefix
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-string-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/3794-reverse-string-prefix/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-string-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/3794-reverse-string-prefix/) · **[▶ Xem hoạt hình](../../easy/3794-reverse-string-prefix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12557,7 +12557,7 @@ flowchart LR
 
 ## <a id="p3823"></a>3823. Reverse Letters Then Special Characters in a String
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-letters-then-special-characters-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/3823-reverse-letters-then-special-characters-in-a-string/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-letters-then-special-characters-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/3823-reverse-letters-then-special-characters-in-a-string/) · **[▶ Xem hoạt hình](../../easy/3823-reverse-letters-then-special-characters-in-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12657,7 +12657,7 @@ flowchart TD
 
 ## <a id="p3884"></a>3884. First Matching Character From Both Ends
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/first-matching-character-from-both-ends/) · [Lời giải 4 ngôn ngữ](../../easy/3884-first-matching-character-from-both-ends/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/first-matching-character-from-both-ends/) · [Lời giải 4 ngôn ngữ](../../easy/3884-first-matching-character-from-both-ends/) · **[▶ Xem hoạt hình](../../easy/3884-first-matching-character-from-both-ends/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12858,7 +12858,7 @@ flowchart TD
 
 ## <a id="p3936"></a>3936. Minimum Swaps to Move Zeros to End
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-swaps-to-move-zeros-to-end/) · [Lời giải 4 ngôn ngữ](../../easy/3936-minimum-swaps-to-move-zeros-to-end/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-swaps-to-move-zeros-to-end/) · [Lời giải 4 ngôn ngữ](../../easy/3936-minimum-swaps-to-move-zeros-to-end/) · **[▶ Xem hoạt hình](../../easy/3936-minimum-swaps-to-move-zeros-to-end/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12960,7 +12960,7 @@ flowchart TD
 
 ## <a id="p3940"></a>3940. Limit Occurrences in Sorted Array
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/limit-occurrences-in-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/3940-limit-occurrences-in-sorted-array/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/limit-occurrences-in-sorted-array/) · [Lời giải 4 ngôn ngữ](../../easy/3940-limit-occurrences-in-sorted-array/) · **[▶ Xem hoạt hình](../../easy/3940-limit-occurrences-in-sorted-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13173,7 +13173,7 @@ flowchart TD
 
 ## <a id="p3992"></a>3992. Rearrange String to Avoid Character Pair
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-string-to-avoid-character-pair/) · [Lời giải 4 ngôn ngữ](../../easy/3992-rearrange-string-to-avoid-character-pair/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-string-to-avoid-character-pair/) · [Lời giải 4 ngôn ngữ](../../easy/3992-rearrange-string-to-avoid-character-pair/) · **[▶ Xem hoạt hình](../../easy/3992-rearrange-string-to-avoid-character-pair/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13814,7 +13814,7 @@ flowchart TD
 
 ## <a id="p4030"></a>4030. Check ASCII Palindromic
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/check-ascii-palindromic/) · [Lời giải 4 ngôn ngữ](../../easy/4030-check-ascii-palindromic/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/check-ascii-palindromic/) · [Lời giải 4 ngôn ngữ](../../easy/4030-check-ascii-palindromic/) · **[▶ Xem hoạt hình](../../easy/4030-check-ascii-palindromic/animation.html)**
 
 ### Bài toán hỏi gì
 

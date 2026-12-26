@@ -1,6 +1,6 @@
 # 398. Random Pick Index
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, Reservoir Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-pick-index/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, Reservoir Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-pick-index/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

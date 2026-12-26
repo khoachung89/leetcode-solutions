@@ -1,6 +1,6 @@
 # 781. Rabbits in Forest
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/rabbits-in-forest/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/rabbits-in-forest/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

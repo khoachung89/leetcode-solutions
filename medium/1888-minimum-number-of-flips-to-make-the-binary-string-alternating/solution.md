@@ -1,6 +1,6 @@
 # 1888. Minimum Number of Flips to Make the Binary String Alternating
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-flips-to-make-the-binary-string-alternating/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-flips-to-make-the-binary-string-alternating/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

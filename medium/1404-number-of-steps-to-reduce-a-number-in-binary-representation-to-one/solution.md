@@ -1,6 +1,6 @@
 # 1404. Number of Steps to Reduce a Number in Binary Representation to One
 
-**Difficulty:** Medium · **Tags:** String, Bit Manipulation, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/)
+**Difficulty:** Medium · **Tags:** String, Bit Manipulation, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

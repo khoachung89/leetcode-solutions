@@ -1,6 +1,6 @@
 # 1638. Count Substrings That Differ by One Character
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-that-differ-by-one-character/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-that-differ-by-one-character/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

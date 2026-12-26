@@ -1,6 +1,6 @@
 # 1694. Reformat Phone Number
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/reformat-phone-number/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/reformat-phone-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4006. Count Valid Prefixes
 
-**Difficulty:** Easy · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-valid-prefixes/)
+**Difficulty:** Easy · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-valid-prefixes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

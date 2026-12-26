@@ -1,6 +1,6 @@
 # 2049. Count Nodes With the Highest Score
 
-**Difficulty:** Medium · **Tags:** Array, Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/count-nodes-with-the-highest-score/)
+**Difficulty:** Medium · **Tags:** Array, Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/count-nodes-with-the-highest-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

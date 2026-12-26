@@ -1,6 +1,6 @@
 # 1007. Minimum Domino Rotations For Equal Row
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-domino-rotations-for-equal-row/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

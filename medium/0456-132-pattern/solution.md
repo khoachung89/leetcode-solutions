@@ -1,6 +1,6 @@
 # 456. 132 Pattern
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Stack, Monotonic Stack, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/132-pattern/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Stack, Monotonic Stack, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/132-pattern/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 462. Minimum Moves to Equal Array Elements II
 
-**Difficulty:** Medium · **Tags:** Array, Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/)
+**Difficulty:** Medium · **Tags:** Array, Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1346. Check If N and Its Double Exist
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-n-and-its-double-exist/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-n-and-its-double-exist/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3750. Minimum Number of Flips to Reverse Binary String
 
-**Difficulty:** Easy · **Tags:** Math, Two Pointers, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-flips-to-reverse-binary-string/)
+**Difficulty:** Easy · **Tags:** Math, Two Pointers, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-flips-to-reverse-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

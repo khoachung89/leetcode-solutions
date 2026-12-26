@@ -1,6 +1,6 @@
 # 998. Maximum Binary Tree II
 
-**Difficulty:** Medium · **Tags:** Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-binary-tree-ii/)
+**Difficulty:** Medium · **Tags:** Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-binary-tree-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3285. Find Indices of Stable Mountains
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/find-indices-of-stable-mountains/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/find-indices-of-stable-mountains/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

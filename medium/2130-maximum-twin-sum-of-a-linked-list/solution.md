@@ -1,6 +1,6 @@
 # 2130. Maximum Twin Sum of a Linked List
 
-**Difficulty:** Medium · **Tags:** Linked List, Two Pointers, Stack · [Problem on LeetCode](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Two Pointers, Stack · [Problem on LeetCode](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

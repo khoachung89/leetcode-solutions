@@ -1,6 +1,6 @@
 # 1605. Find Valid Matrix Given Row and Column Sums
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Matrix, Flow Network · [Problem on LeetCode](https://leetcode.com/problems/find-valid-matrix-given-row-and-column-sums/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Matrix, Flow Network · [Problem on LeetCode](https://leetcode.com/problems/find-valid-matrix-given-row-and-column-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 837. New 21 Game
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Sliding Window, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/new-21-game/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Sliding Window, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/new-21-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

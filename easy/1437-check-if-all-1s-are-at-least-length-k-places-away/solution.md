@@ -1,6 +1,6 @@
 # 1437. Check If All 1's Are at Least Length K Places Away
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

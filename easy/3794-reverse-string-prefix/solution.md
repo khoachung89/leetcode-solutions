@@ -1,6 +1,6 @@
 # 3794. Reverse String Prefix
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/reverse-string-prefix/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/reverse-string-prefix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Turn the first `k` characters of a string around and leave the rest untouched.

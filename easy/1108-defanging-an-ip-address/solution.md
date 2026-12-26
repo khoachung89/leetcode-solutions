@@ -1,6 +1,6 @@
 # 1108. Defanging an IP Address
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/defanging-an-ip-address/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/defanging-an-ip-address/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

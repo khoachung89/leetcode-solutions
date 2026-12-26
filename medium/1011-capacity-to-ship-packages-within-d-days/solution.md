@@ -1,6 +1,6 @@
 # 1011. Capacity To Ship Packages Within D Days
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

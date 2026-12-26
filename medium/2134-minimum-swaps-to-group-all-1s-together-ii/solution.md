@@ -1,6 +1,6 @@
 # 2134. Minimum Swaps to Group All 1's Together II
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

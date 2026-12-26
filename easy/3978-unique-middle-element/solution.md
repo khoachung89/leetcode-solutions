@@ -1,6 +1,6 @@
 # 3978. Unique Middle Element
 
-**Difficulty:** Easy · **Tags:** Array, Counting · [Problem on LeetCode](https://leetcode.com/problems/unique-middle-element/)
+**Difficulty:** Easy · **Tags:** Array, Counting · [Problem on LeetCode](https://leetcode.com/problems/unique-middle-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

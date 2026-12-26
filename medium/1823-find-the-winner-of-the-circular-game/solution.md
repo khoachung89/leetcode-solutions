@@ -1,6 +1,6 @@
 # 1823. Find the Winner of the Circular Game
 
-**Difficulty:** Medium · **Tags:** Array, Math, Recursion, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-winner-of-the-circular-game/)
+**Difficulty:** Medium · **Tags:** Array, Math, Recursion, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-winner-of-the-circular-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Friends numbered 1 to n sit in a circle. Counting k positions clockwise (starting from the current friend) removes the friend counted last, and counting resumes from the next one. Return the number of the last friend left. This is the classic Josephus problem.

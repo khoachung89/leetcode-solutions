@@ -1,6 +1,6 @@
 # 1519. Number of Nodes in the Sub-Tree With the Same Label
 
-**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Counting, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/)
+**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Counting, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A tree rooted at node 0 is given as an undirected edge list, and every node carries a lowercase letter. For each node, report how many nodes inside its own subtree (itself included) carry the same letter.

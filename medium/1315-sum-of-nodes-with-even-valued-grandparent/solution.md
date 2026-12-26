@@ -1,6 +1,6 @@
 # 1315. Sum of Nodes with Even-Valued Grandparent
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

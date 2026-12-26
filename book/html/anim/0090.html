@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>90. Subsets II: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 90, Subsets II. The array is sorted and the subsets grow as a tree; among equal numbers offered at the same node only the first may start a branch, so no subset appears twice. Viewers play, pause, step or scrub, switch language, change speed and try random arrays.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../09-quay-lui.html#p0090">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/subsets-ii/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">90. Subsets II</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 90, Subsets II. The array is sorted and the subsets grow as a tree; among equal numbers offered at the same node only the first may start a branch, so no subset appears twice. Viewers play, pause, step or scrub, switch language, change speed and try random arrays.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[2, 1, 2]] },
+    same: { name: ["Ba số bằng nhau", "Three equal numbers"], input: [[4, 4, 4]] },
+    four: { name: ["Bốn số", "Four numbers"], input: [[3, 1, 3, 2]] },
+  },
+  random() { const top = 2 + Math.floor(Math.random() * 3); return [Array.from({ length: 2 + Math.floor(Math.random() * 3) }, () => 1 + Math.floor(Math.random() * top))]; },
+  code: [
+    ["nums.sort()  # số bằng nhau đứng cạnh nhau", "nums.sort()  # equal numbers become neighbours"],
+    "def backtrack(start):",
+    ["    result.append(path[:])  # mỗi nút là một tập con", "    result.append(path[:])  # every node is a subset"],
+    "    for i in range(start, len(nums)):",
+    "        if i > start and nums[i] == nums[i - 1]:",
+    ["            continue  # nhánh này đã có rồi", "            continue  # we already have this branch"],
+    "        path.append(nums[i])",
+    "        backtrack(i + 1)",
+    "        path.pop()",
+    "backtrack(0)",
+    "return result",
+  ],
+
+  record([input]) {
+    const n = input.length, steps = [], s = (v) => String(v).replace("-", "−"), order = input.map((_, i) => i).sort((a, b) => input[a] - input[b] || a - b), nums = order.map((i) => input[i]), big = (x, k) => x.toLocaleString(k ? "en" : "vi"), pl = (x, w) => `${big(x, 1)} ${w}${x === 1 ? "" : "s"}`;
+    // Copies of one value get a letter, so that the viewer can tell them apart: 2a, 2b.
+    const name = nums.map((v, i) => s(v) + (nums.filter((w) => w === v).length > 1 ? "abcdefghijklmnopqrstuvwxyz"[i - nums.indexOf(v)] : "")), twin = nums.some((v, i) => i && nums[i - 1] === v), set = (ids) => `[${ids.map((i) => s(nums[i])).join(", ")}]`;
+    const raw = [];
+    for (let m = 0; m < 1 << n; m++) raw.push(Array.from({ length: n }, (_, i) => i).filter((i) => m >> i & 1));
+    raw.sort((a, b) => a.length - b.length || a.join().localeCompare(b.join()));
+    const seen = new Set(), all = raw.map((ids) => { const t = set(ids), dup = seen.has(t); seen.add(t); return { t, dup }; }), distinct = seen.size, extra = all.length - distinct;
+    let sorted = false, path = [], nodes = [], skipped = [], result = [];
+    const push = (part, title, text, more = {}) => steps.push({ part, title, text, sorted, path: [...path], nodes: [...nodes], skipped: [...skipped], done: result.length, ...more });
+
+    push(0, ["Liệt kê mọi tập con", "List every subset"], [`Mỗi số trong [${input.map(s).join(", ")}] có thể <b>lấy hoặc không lấy</b>. ${twin ? "Có những số <b>bằng nhau</b>." : "Mảng có thể có số bằng nhau."}`, `Each number in [${input.map(s).join(", ")}] is either <b>taken or left out</b>. ${twin ? "Some of the numbers are <b>equal</b>." : "The array may hold equal numbers."}`]);
+    push(0, [`Ở đây có ${big(distinct, 0)} tập con khác nhau`, `Here there are ${pl(distinct, "different subset")}`], ["Hai tập có <b>cùng các giá trị</b> được coi là một. Tập rỗng [ ] cũng tính. Thứ tự liệt kê không quan trọng.", "Two subsets with <b>the same values</b> count as one. The empty set [ ] counts too. The order of the list does not matter."], { chips: all.filter((q) => !q.dup) });
+    push(1, ["Lấy hoặc không lấy từng số?", "Take or leave each number?"], extra ? [`Có 2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n] || ` mũ ${n}`} = ${big(1 << n, 0)} cách chọn, nhưng <b>${big(extra, 0)} cách bị lặp lại</b>: chọn bản nào trong các số bằng nhau cũng cho cùng một tập.`, `There are 2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n] || ` to the power ${n}`} = ${big(1 << n, 1)} ways to choose, but <b>${big(extra, 1)} repeat${extra === 1 ? "s" : ""} an earlier one</b>: whichever of the equal numbers we take, the subset is the same.`]
+      : [`Có ${big(1 << n, 0)} cách chọn, ở đây đều khác nhau vì không có số bằng nhau. Nhưng với [2, 2], chọn số 2 nào cũng ra [2]: <b>bị lặp</b>.`, `There ${n ? "are" : "is"} ${pl(1 << n, "way")} to choose, all different here since no numbers are equal. But with [2, 2], either 2 gives [2]: <b>a repeat</b>.`], { chips: all });
+    push(1, ["Dùng set để lọc sau cùng?", "Filter with a set afterwards?"], [`Đúng nhưng phí: phải tạo cả ${big(1 << n, 0)} tập rồi mới bỏ. Với 10 số giống hệt nhau thì tạo <b>1.024</b> tập, chỉ giữ <b>11</b>.`, `Correct but wasteful: we build all ${big(1 << n, 1)} before dropping any. With 10 identical numbers that is <b>1,024</b> subsets built and <b>11</b> kept.`], { chips: all, filter: true });
+
+    sorted = true;
+    const orderly = order.every((v, i) => v === i);
+    push(2, ["Sắp xếp trước", "Sort first"], twin ? [`${orderly ? "Mảng vốn đã có thứ tự." : ""} Các số bằng nhau giờ <b>đứng cạnh nhau</b>. Ta gọi chúng là ${name.filter((q) => /[a-z]/.test(q)).join(", ")} để phân biệt.`.trim(), `${orderly ? "The array is in order already." : ""} Equal numbers now <b>stand side by side</b>. We call them ${name.filter((q) => /[a-z]/.test(q)).join(", ")} to tell them apart.`.trim()] : ["Nếu có số bằng nhau thì chúng sẽ <b>đứng cạnh nhau</b>, nên chỉ cần so với số ngay bên trái.", "Equal numbers would now <b>stand side by side</b>, so comparing with the left neighbour is enough."], { lines: [0] });
+    push(2, ["Cây chọn số từ trái sang phải", "A tree that picks left to right"], ["Mỗi nút là một tập con. Nhánh con thêm một số <b>đứng sau</b> số vừa chọn. Trong các nhánh của cùng một nút, số bằng nhau chỉ được <b>mở nhánh một lần</b>.", "Each node is a subset. A branch adds one number <b>further right</b> than the last pick. Among the branches of one node, equal numbers may <b>start only one</b>."], { lines: [1, 2, 3, 4, 5] });
+    // The real run. Going back up is told together with what happens next.
+    const tree = [];
+    let cut = false, backs = 0;
+    const visit = (start) => {
+      const key = path.join("-"), me = { key, ids: [...path], kids: [] };
+      tree.push(me); nodes.push(key); result.push(path.map((i) => nums[i]));
+      const far = steps.length > 32;
+      if (far) cut = true;
+      else if (!path.length) push(2, ["Bắt đầu với tập rỗng", "Start with the empty set"], ["Gốc cây là <b>[ ]</b>. Ghi ngay nó vào kết quả, vì mỗi nút đã là một tập con hoàn chỉnh.", "The root is <b>[ ]</b>. Record it at once, for every node is already a complete subset."], { cur: key, lines: [2, 9] });
+      else {
+        const i = path[path.length - 1], prevSame = i && nums[i - 1] === nums[i], up = backs ? [`Lùi lên ${backs} tầng. `, `Go up ${pl(backs, "level")}. `] : ["", ""];
+        push(2, [`Chọn ${name[i]}: được ${set(path)}`, `Pick ${name[i]}: we get ${set(path)}`], prevSame ? [`${up[0]}${name[i]} bằng ${name[i - 1]}, nhưng nó là lựa chọn <b>đầu tiên</b> ở nút này (i = start), nên được phép. Nhờ vậy mới có tập nhiều số ${s(nums[i])}.`, `${up[1]}${name[i]} equals ${name[i - 1]}, but it is the <b>first</b> choice at this node (i = start), so it is allowed. That is how subsets with several ${s(nums[i])}s arise.`]
+          : [`${up[0]}Thêm ${name[i]} vào path rồi ghi ${set(path)} vào kết quả. ${i + 1 < n ? `Từ đây chỉ chọn tiếp các số bên phải ${name[i]}.` : `Bên phải ${name[i]} không còn số nào.`}`, `${up[1]}Add ${name[i]} to path and record ${set(path)}. ${i + 1 < n ? `From here only numbers right of ${name[i]} may follow.` : `Nothing is left to the right of ${name[i]}.`}`], { cur: key, card: i, lines: prevSame ? [2, 3, 4, 6, 7] : [2, 3, 6, 7] });
+      }
+      backs = 0;
+      for (let i = start; i < n; i++) {
+        if (i > start && nums[i] === nums[i - 1]) {
+          const k = [...path, i].join("-"), first = nums.indexOf(nums[i], start);
+          me.kids.push(k); tree.push({ key: k, ids: [...path, i], kids: [], skip: true }); skipped.push(k);
+          if (steps.length <= 32) push(2, [`${name[i]}: bỏ qua`, `${name[i]}: skip it`], [`${backs ? `Lùi lên ${backs} tầng. ` : ""}Ở nút ${set(path)}, nhánh ${name[first]} đã sinh mọi tập bắt đầu bằng ${set([...path, i])}. Chọn ${name[i]} chỉ <b>lặp lại chúng</b>.`, `${backs ? `Go up ${pl(backs, "level")}. ` : ""}At node ${set(path)}, the branch ${name[first]} already gave every subset that begins ${set([...path, i])}. Picking ${name[i]} would only <b>repeat them</b>.`], { cur: k, card: i, against: i - 1, lines: [3, 4, 5] });
+          else cut = true;
+          backs = 0;
+          continue;
+        }
+        me.kids.push([...path, i].join("-"));
+        path.push(i); visit(i + 1); path.pop(); backs++;
+      }
+    };
+    visit(0);
+    if (cut) push(2, ["Tua nhanh", "Fast forward"], ["Các nhánh còn lại theo đúng luật đó: chọn, đi sâu, lùi lên, bỏ qua số trùng.", "The remaining branches follow the same rules: pick, go deeper, go back up, skip equal numbers."], { lines: [3, 4, 5, 6, 7, 8] });
+    const texts = result.map((r) => JSON.stringify(r));
+    if (new Set(texts).size !== distinct || texts.length !== distinct) throw new Error("differs from filtering all choices");
+    push(3, [`Xong: ${big(distinct, 0)} tập con`, `Done: ${pl(distinct, "subset")}`], skipped.length ? [`Mỗi nút của cây là một tập khác nhau. <b>${big(skipped.length, 0)} nhánh trùng</b> bị chặn ngay từ đầu, không phải tạo ra rồi mới bỏ.`, `Every node of the tree is a different subset. <b>${pl(skipped.length, "repeated branch").replace("branchs", "branches")}</b> ${skipped.length === 1 ? "was" : "were"} stopped at the start instead of being built and dropped.`] : ["Mỗi nút của cây là một tập khác nhau. Không có nhánh nào phải bỏ.", "Every node of the tree is a different subset. No branch had to be skipped."], { end: true, lines: [10] });
+    push(3, ["Chi phí", "Cost"], ["Nhiều nhất 2ⁿ tập con, chép mỗi tập mất O(n): thời gian <b>O(n · 2ⁿ)</b>. Ngoài kết quả, path và đệ quy tốn <b>O(n)</b> bộ nhớ.", "At most 2ⁿ subsets, each copied in O(n): <b>O(n · 2ⁿ)</b> time. Besides the output, path and the recursion take <b>O(n)</b> memory."], { end: true });
+    push(3, ["Điều nên nhớ", "What to remember"], ["Tránh trùng khi quay lui: <b>sắp xếp</b>, rồi ở mỗi nút <b>bỏ qua số bằng số ngay trước nó</b>. Đi sâu hơn thì vẫn được dùng bản tiếp theo.", "To avoid repeats when backtracking: <b>sort</b>, then at each node <b>skip a number equal to the one before it</b>. Deeper down the next copy may still be used."], { end: true });
+    return { input, n, order, nums, name, tree: n <= 5 ? tree : [], answer: result, steps };
+  },
+
+  draw(st, g, { input, n, order, nums, name, tree, answer }) {
+    const { W } = g, side = W >= 640, s = (v) => String(v).replace("-", "−"), solo = side && (st.part < 2 || st.lines?.[0] === 0), pw = solo ? Math.min(560, W) : side ? Math.min(400, W * .4) : W, tw = side ? W - pw - 40 : W, px = solo ? (W - pw) / 2 : side ? tw + 40 : 0, c = side ? 48 : 38, gap = c + (side ? 14 : 12), y = side ? 46 : 32, cx = px + pw / 2, X = (k) => cx + (k - (n - 1) / 2) * gap;
+    const full = !st.chips && st.part >= 2, y0 = y;
+    order.forEach((from, k) => {
+      const at = st.sorted ? k : from, used = st.path.includes(k), hot = st.card === k, bad = hot && st.against !== undefined, ag = st.against === k;
+      g.box("card" + k, X(at), y0, c, c, { t: st.sorted ? name[k] : s(nums[k]), size: 18, bold: true, c: bad ? "red" : hot || used ? "g0" : ag ? "g1" : "line", fill: used || bad || ag ? "tint" : "pane", on: hot || ag, dash: bad });
+    });
+    if (st.against !== undefined) g.line("eq", X(st.against), y0 - c / 2 - 3, X(st.card), y0 - c / 2 - 3, { bend: 5, c: "red", w: 3 });
+    // Chips: the subsets found so far, or all choices with the repeats marked.
+    const chips = st.chips || answer.slice(0, st.done).map((r) => ({ t: `[${r.map(s).join(", ")}]` })), cw = Math.max(44, n * 15 + 18), per = Math.max(1, Math.floor(pw / (cw + 6))), total = answer.length > 40 ? 40 : Math.max(answer.length, st.chips ? st.chips.length : 0), rowsAll = Math.ceil(Math.max(answer.length, 1) / per);
+    const depth = side ? Math.min(66, 270 / Math.max(n, 1)) : Math.min(48, 190 / Math.max(n, 1)), top = side ? 24 : y0 + c / 2 + 26, r = side ? 40 : 32, treeEnd = top + n * depth + r / 2, chipY = side ? y0 + c / 2 + 66 : st.chips || st.part < 2 || !tree.length ? y0 + c / 2 + 58 : treeEnd + 42;
+    if (st.chips || full && st.nodes.length) {
+      g.text("rl", cx, chipY - 26, st.chips ? st.filter ? ["tạo ra hết, rồi bỏ các bản lặp", "build all, then drop repeats"] : ["các tập con", "the subsets"] : ["kết quả", "result"], { size: 15, bold: true, c: "ink" });
+      chips.forEach((q, k) => {
+        const row = Math.floor(k / per), inRow = Math.min(per, (st.chips ? chips.length : answer.length) - row * per), last = !st.chips && k === st.done - 1 && st.cur !== undefined && st.against === undefined;
+        g.box((st.chips ? "a" : "s") + k, cx + (k % per - (inRow - 1) / 2) * (cw + 6), chipY + row * 30, cw, 25, { t: q.t === "[]" ? "[ ]" : q.t, size: 14, c: q.dup ? "red" : "g2", fill: q.dup || last || st.end ? "tint" : "pane", dash: q.dup, on: last, dim: q.dup && st.filter && .4 });
+      });
+      if (st.chips?.some((q) => q.dup)) g.text("dk", cx, chipY + Math.ceil(chips.length / per) * 30 + 6, ["đỏ, đứt nét: bị lặp lại", "red, dashed: a repeat"], { size: 14, c: "red" });
+    }
+    if (full && tree.length && (st.nodes.length || !st.part)) {
+      const pos = {}, byKey = Object.fromEntries(tree.map((q) => [q.key, q])), leaves = tree.filter((q) => !q.kids.length).length, lw = Math.min(side ? 78 : 60, tw / leaves), rr = Math.min(r, lw - 5);
+      let at = 0;
+      const put = (key) => { const q = byKey[key], kids = q.kids.map(put); return pos[key] = kids.length ? (kids[0] + kids[kids.length - 1]) / 2 : (tw - leaves * lw) / 2 + (at++ + .5) * lw; };
+      put("");
+      const now = st.path.join("-"), xy = (q) => [pos[q.key], top + q.ids.length * depth];
+      tree.forEach((q) => {
+        if (!(q.skip ? st.skipped : st.nodes).includes(q.key)) return;
+        const [x, yy] = xy(q), along = !st.end && st.cur !== undefined && !q.skip && (now === q.key || !q.key || now.startsWith(q.key + "-")), cur = st.cur === q.key;
+        if (q.ids.length) { const [a, b] = xy(byKey[q.ids.slice(0, -1).join("-")]); g.line("e" + q.key, a, b, x, yy, { c: q.skip ? "red" : along ? "g0" : "line", w: along ? 4 : 2, dash: q.skip }); }
+        g.box("n" + q.key, x, yy, q.key ? rr : 44, q.key ? rr : 30, { t: q.key ? name[q.ids[q.ids.length - 1]] : "[ ]", size: Math.min(17, rr * .52), r: rr / 2, c: q.skip ? "red" : along ? "g0" : "g2", fill: q.skip ? "pane" : "tint", on: cur || along, dash: q.skip, pop: cur });
+        if (q.skip) g.text("x" + q.key, x, yy + rr / 2 + 9, side ? ["bỏ qua", "skip"] : "✗", { size: 14, c: "red", bold: true });
+      });
+    } else if (full && !st.nodes.length && st.lines?.[0] === 1) {
+      // Small picture of the rule: two equal numbers under one node.
+      const mx = side ? tw / 2 : W / 2, ty = side ? 60 : top + 40, d = side ? 100 : 74, h = 78;
+      g.line("ka", mx, ty, mx - d, ty + h, { c: "g2", w: 3 }); g.line("kb", mx, ty, mx + d, ty + h, { c: "red", dash: true });
+      g.box("k0", mx, ty, 90, 34, { t: ["một nút", "a node"], size: 15, r: 17, c: "g0", fill: "tint", on: true });
+      g.box("k1", mx - d, ty + h, 42, 42, { t: "xa", size: 18, r: 21, c: "g2", fill: "tint", on: true }); g.box("k2", mx + d, ty + h, 42, 42, { t: "xb", size: 18, r: 21, c: "red", dash: true, on: true });
+      g.text("k3", mx - d, ty + h + 36, ["mở nhánh", "branch"], { size: 15, c: "g2", bold: true }); g.text("k4", mx + d, ty + h + 36, ["lặp lại, bỏ", "repeat, skip"], { size: 15, c: "red", bold: true });
+      g.text("k5", mx, ty + h + 74, ["xa và xb có cùng giá trị", "xa and xb have the same value"], { size: 15 });
+    }
+    g.text("floor", 0, side ? treeEnd + 16 : tree.length ? treeEnd + 42 + (rowsAll - 1) * 30 + 16 : chipY, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

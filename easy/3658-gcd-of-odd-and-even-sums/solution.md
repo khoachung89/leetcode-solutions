@@ -1,6 +1,6 @@
 # 3658. GCD of Odd and Even Sums
 
-**Difficulty:** Easy · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/gcd-of-odd-and-even-sums/)
+**Difficulty:** Easy · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/gcd-of-odd-and-even-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

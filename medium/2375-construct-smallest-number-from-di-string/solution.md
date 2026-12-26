@@ -1,6 +1,6 @@
 # 2375. Construct Smallest Number From DI String
 
-**Difficulty:** Medium · **Tags:** String, Backtracking, Stack, Greedy · [Problem on LeetCode](https://leetcode.com/problems/construct-smallest-number-from-di-string/)
+**Difficulty:** Medium · **Tags:** String, Backtracking, Stack, Greedy · [Problem on LeetCode](https://leetcode.com/problems/construct-smallest-number-from-di-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

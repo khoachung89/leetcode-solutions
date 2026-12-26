@@ -1,6 +1,6 @@
 # 1035. Uncrossed Lines
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/uncrossed-lines/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/uncrossed-lines/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

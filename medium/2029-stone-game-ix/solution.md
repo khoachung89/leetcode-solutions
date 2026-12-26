@@ -1,6 +1,6 @@
 # 2029. Stone Game IX
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Minimax, Counting, Game Theory, Nim Game, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-ix/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Minimax, Counting, Game Theory, Nim Game, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-ix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

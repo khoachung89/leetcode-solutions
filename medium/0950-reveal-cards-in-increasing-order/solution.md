@@ -1,6 +1,6 @@
 # 950. Reveal Cards In Increasing Order
 
-**Difficulty:** Medium · **Tags:** Array, Queue, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reveal-cards-in-increasing-order/)
+**Difficulty:** Medium · **Tags:** Array, Queue, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/reveal-cards-in-increasing-order/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

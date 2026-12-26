@@ -1,6 +1,6 @@
 # 1926. Nearest Exit from Entrance in Maze
 
-**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/)
+**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 In a grid of open cells `.` and walls `+`, find the fewest steps from the entrance to any open cell on the border, other than the entrance itself. Return `-1` if no such cell can be reached.

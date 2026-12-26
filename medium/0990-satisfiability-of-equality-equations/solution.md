@@ -1,6 +1,6 @@
 # 990. Satisfiability of Equality Equations
 
-**Difficulty:** Medium · **Tags:** Array, String, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/satisfiability-of-equality-equations/)
+**Difficulty:** Medium · **Tags:** Array, String, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/satisfiability-of-equality-equations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

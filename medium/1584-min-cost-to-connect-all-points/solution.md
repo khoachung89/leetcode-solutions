@@ -1,6 +1,6 @@
 # 1584. Min Cost to Connect All Points
 
-**Difficulty:** Medium · **Tags:** Array, Union-Find, Graph Theory, Minimum Spanning Tree, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/min-cost-to-connect-all-points/)
+**Difficulty:** Medium · **Tags:** Array, Union-Find, Graph Theory, Minimum Spanning Tree, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/min-cost-to-connect-all-points/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2008. Maximum Earnings From Taxi
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-earnings-from-taxi/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-earnings-from-taxi/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

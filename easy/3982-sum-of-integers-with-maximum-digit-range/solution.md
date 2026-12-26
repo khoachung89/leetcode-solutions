@@ -1,6 +1,6 @@
 # 3982. Sum of Integers with Maximum Digit Range
 
-**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/sum-of-integers-with-maximum-digit-range/)
+**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/sum-of-integers-with-maximum-digit-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

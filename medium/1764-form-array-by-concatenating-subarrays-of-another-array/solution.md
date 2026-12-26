@@ -1,6 +1,6 @@
 # 1764. Form Array by Concatenating Subarrays of Another Array
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, String Matching, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, String Matching, Knuth–Morris–Pratt Algorithm · [Problem on LeetCode](https://leetcode.com/problems/form-array-by-concatenating-subarrays-of-another-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

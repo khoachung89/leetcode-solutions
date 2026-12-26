@@ -1,6 +1,6 @@
 # 2208. Minimum Operations to Halve Array Sum
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

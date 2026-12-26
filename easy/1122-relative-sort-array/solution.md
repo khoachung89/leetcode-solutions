@@ -1,6 +1,6 @@
 # 1122. Relative Sort Array
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/relative-sort-array/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/relative-sort-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

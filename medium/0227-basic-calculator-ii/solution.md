@@ -1,6 +1,6 @@
 # 227. Basic Calculator II
 
-**Difficulty:** Medium · **Tags:** Math, String, Stack · [Problem on LeetCode](https://leetcode.com/problems/basic-calculator-ii/)
+**Difficulty:** Medium · **Tags:** Math, String, Stack · [Problem on LeetCode](https://leetcode.com/problems/basic-calculator-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

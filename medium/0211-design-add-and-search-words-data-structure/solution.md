@@ -1,6 +1,6 @@
 # 211. Design Add and Search Words Data Structure
 
-**Difficulty:** Medium · **Tags:** String, Depth-First Search, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
+**Difficulty:** Medium · **Tags:** String, Depth-First Search, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/design-add-and-search-words-data-structure/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

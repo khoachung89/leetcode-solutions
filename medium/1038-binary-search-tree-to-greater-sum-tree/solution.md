@@ -1,6 +1,6 @@
 # 1038. Binary Search Tree to Greater Sum Tree
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 355. Design Twitter
 
-**Difficulty:** Medium · **Tags:** Hash Table, Linked List, Design, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/design-twitter/)
+**Difficulty:** Medium · **Tags:** Hash Table, Linked List, Design, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/design-twitter/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

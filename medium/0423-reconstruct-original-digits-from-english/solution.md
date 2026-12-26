@@ -1,6 +1,6 @@
 # 423. Reconstruct Original Digits from English
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, String · [Problem on LeetCode](https://leetcode.com/problems/reconstruct-original-digits-from-english/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, String · [Problem on LeetCode](https://leetcode.com/problems/reconstruct-original-digits-from-english/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

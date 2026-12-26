@@ -1,6 +1,6 @@
 # 4120. Count Dominant Elements
 
-**Difficulty:** Easy · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/count-dominant-elements/)
+**Difficulty:** Easy · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/count-dominant-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the elements that are at least the average of their existing neighbours (one or two of them). An element with no neighbours at all counts.

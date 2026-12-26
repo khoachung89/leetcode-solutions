@@ -1,6 +1,6 @@
 # 2100. Find Good Days to Rob the Bank
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-good-days-to-rob-the-bank/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-good-days-to-rob-the-bank/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

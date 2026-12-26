@@ -1,6 +1,6 @@
 # 1477. Find Two Non-overlapping Sub-arrays Each With Target Sum
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-two-non-overlapping-sub-arrays-each-with-target-sum/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-two-non-overlapping-sub-arrays-each-with-target-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

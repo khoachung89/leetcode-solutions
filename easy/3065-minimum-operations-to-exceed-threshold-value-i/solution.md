@@ -1,6 +1,6 @@
 # 3065. Minimum Operations to Exceed Threshold Value I
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-exceed-threshold-value-i/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-exceed-threshold-value-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

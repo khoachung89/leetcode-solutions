@@ -1,6 +1,6 @@
 # 816. Ambiguous Coordinates
 
-**Difficulty:** Medium · **Tags:** String, Backtracking, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/ambiguous-coordinates/)
+**Difficulty:** Medium · **Tags:** String, Backtracking, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/ambiguous-coordinates/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

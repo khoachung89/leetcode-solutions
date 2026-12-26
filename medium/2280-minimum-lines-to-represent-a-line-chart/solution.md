@@ -1,6 +1,6 @@
 # 2280. Minimum Lines to Represent a Line Chart
 
-**Difficulty:** Medium · **Tags:** Array, Math, Geometry, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-lines-to-represent-a-line-chart/)
+**Difficulty:** Medium · **Tags:** Array, Math, Geometry, Sorting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/minimum-lines-to-represent-a-line-chart/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

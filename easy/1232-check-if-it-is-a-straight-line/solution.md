@@ -1,6 +1,6 @@
 # 1232. Check If It Is a Straight Line
 
-**Difficulty:** Easy · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/check-if-it-is-a-straight-line/)
+**Difficulty:** Easy · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/check-if-it-is-a-straight-line/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

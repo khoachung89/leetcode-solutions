@@ -1,6 +1,6 @@
 # 1658. Minimum Operations to Reduce X to Zero
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

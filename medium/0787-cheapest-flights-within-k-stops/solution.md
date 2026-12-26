@@ -1,6 +1,6 @@
 # 787. Cheapest Flights Within K Stops
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/cheapest-flights-within-k-stops/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path · [Problem on LeetCode](https://leetcode.com/problems/cheapest-flights-within-k-stops/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

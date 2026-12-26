@@ -1,6 +1,6 @@
 # 146. LRU Cache
 
-**Difficulty:** Medium · **Tags:** Hash Table, Linked List, Design, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/lru-cache/)
+**Difficulty:** Medium · **Tags:** Hash Table, Linked List, Design, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/lru-cache/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

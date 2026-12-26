@@ -1,6 +1,6 @@
 # 1073. Adding Two Negabinary Numbers
 
-**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/adding-two-negabinary-numbers/)
+**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/adding-two-negabinary-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 809. Expressive Words
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/expressive-words/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/expressive-words/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

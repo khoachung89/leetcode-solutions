@@ -1,6 +1,6 @@
 # 2368. Reachable Nodes With Restrictions
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/reachable-nodes-with-restrictions/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/reachable-nodes-with-restrictions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

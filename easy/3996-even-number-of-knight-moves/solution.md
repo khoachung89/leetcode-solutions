@@ -1,6 +1,6 @@
 # 3996. Even Number of Knight Moves
 
-**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/even-number-of-knight-moves/)
+**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/even-number-of-knight-moves/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 On an 8 x 8 chessboard, decide whether a knight can go from one square to another using an even number of moves.

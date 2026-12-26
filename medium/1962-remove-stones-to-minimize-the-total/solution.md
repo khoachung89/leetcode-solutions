@@ -1,6 +1,6 @@
 # 1962. Remove Stones to Minimize the Total
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/remove-stones-to-minimize-the-total/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/remove-stones-to-minimize-the-total/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

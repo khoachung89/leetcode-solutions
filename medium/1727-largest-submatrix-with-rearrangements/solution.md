@@ -1,6 +1,6 @@
 # 1727. Largest Submatrix With Rearrangements
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/largest-submatrix-with-rearrangements/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/largest-submatrix-with-rearrangements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

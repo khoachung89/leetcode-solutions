@@ -1,6 +1,6 @@
 # 1626. Best Team With No Conflicts
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/best-team-with-no-conflicts/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/best-team-with-no-conflicts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

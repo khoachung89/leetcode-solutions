@@ -1,6 +1,6 @@
 # 173. Binary Search Tree Iterator
 
-**Difficulty:** Medium · **Tags:** Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator · [Problem on LeetCode](https://leetcode.com/problems/binary-search-tree-iterator/)
+**Difficulty:** Medium · **Tags:** Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator · [Problem on LeetCode](https://leetcode.com/problems/binary-search-tree-iterator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

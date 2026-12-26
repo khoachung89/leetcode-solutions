@@ -1,6 +1,6 @@
 # 2380. Time Needed to Rearrange a Binary String
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Simulation · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-rearrange-a-binary-string/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Simulation · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-rearrange-a-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

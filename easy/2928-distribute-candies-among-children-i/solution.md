@@ -1,6 +1,6 @@
 # 2928. Distribute Candies Among Children I
 
-**Difficulty:** Easy · **Tags:** Math, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/distribute-candies-among-children-i/)
+**Difficulty:** Easy · **Tags:** Math, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/distribute-candies-among-children-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

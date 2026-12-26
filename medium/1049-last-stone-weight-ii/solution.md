@@ -1,6 +1,6 @@
 # 1049. Last Stone Weight II
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/last-stone-weight-ii/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/last-stone-weight-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

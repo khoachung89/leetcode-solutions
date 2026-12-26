@@ -1,6 +1,6 @@
 # 1492. The kth Factor of n
 
-**Difficulty:** Medium · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/the-kth-factor-of-n/)
+**Difficulty:** Medium · **Tags:** Math, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/the-kth-factor-of-n/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

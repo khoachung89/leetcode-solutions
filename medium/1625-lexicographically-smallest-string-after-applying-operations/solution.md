@@ -1,6 +1,6 @@
 # 1625. Lexicographically Smallest String After Applying Operations
 
-**Difficulty:** Medium · **Tags:** String, Depth-First Search, Breadth-First Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-applying-operations/)
+**Difficulty:** Medium · **Tags:** String, Depth-First Search, Breadth-First Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-applying-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

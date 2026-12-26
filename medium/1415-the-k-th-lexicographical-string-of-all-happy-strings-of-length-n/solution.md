@@ -1,6 +1,6 @@
 # 1415. The k-th Lexicographical String of All Happy Strings of Length n
 
-**Difficulty:** Medium · **Tags:** String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/)
+**Difficulty:** Medium · **Tags:** String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

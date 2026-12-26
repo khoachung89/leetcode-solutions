@@ -1,6 +1,6 @@
 # 1423. Maximum Points You Can Obtain from Cards
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 131. Palindrome Partitioning
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/palindrome-partitioning/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/palindrome-partitioning/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

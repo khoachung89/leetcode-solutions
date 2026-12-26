@@ -1,6 +1,6 @@
 # 1387. Sort Integers by The Power Value
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Memoization, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-integers-by-the-power-value/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Memoization, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-integers-by-the-power-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

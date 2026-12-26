@@ -1,6 +1,6 @@
 # 2090. K Radius Subarray Averages
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/k-radius-subarray-averages/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/k-radius-subarray-averages/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

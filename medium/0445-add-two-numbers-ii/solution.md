@@ -1,6 +1,6 @@
 # 445. Add Two Numbers II
 
-**Difficulty:** Medium · **Tags:** Linked List, Math, Stack · [Problem on LeetCode](https://leetcode.com/problems/add-two-numbers-ii/)
+**Difficulty:** Medium · **Tags:** Linked List, Math, Stack · [Problem on LeetCode](https://leetcode.com/problems/add-two-numbers-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

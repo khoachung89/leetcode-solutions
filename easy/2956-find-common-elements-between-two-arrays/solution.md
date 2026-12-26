@@ -1,6 +1,6 @@
 # 2956. Find Common Elements Between Two Arrays
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/find-common-elements-between-two-arrays/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/find-common-elements-between-two-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

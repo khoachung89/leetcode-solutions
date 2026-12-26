@@ -1,6 +1,6 @@
 # 1171. Remove Zero Sum Consecutive Nodes from Linked List
 
-**Difficulty:** Medium · **Tags:** Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/)
+**Difficulty:** Medium · **Tags:** Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

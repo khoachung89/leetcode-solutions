@@ -1,6 +1,6 @@
 # 3242. Design Neighbor Sum Service
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Design, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/design-neighbor-sum-service/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Design, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/design-neighbor-sum-service/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

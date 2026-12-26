@@ -1,6 +1,6 @@
 # 310. Minimum Height Trees
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/minimum-height-trees/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/minimum-height-trees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

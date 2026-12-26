@@ -1,6 +1,6 @@
 # 1131. Maximum of Absolute Value Expression
 
-**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/maximum-of-absolute-value-expression/)
+**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/maximum-of-absolute-value-expression/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3921. Score Validator
 
-**Difficulty:** Easy · **Tags:** Array, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/score-validator/)
+**Difficulty:** Easy · **Tags:** Array, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/score-validator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Read a list of scoring events (runs, a counted event `"W"`, and two extras worth one point each) from left to right, keeping a score and a counter, and stop early once the counter reaches 10. Return the final score and counter.

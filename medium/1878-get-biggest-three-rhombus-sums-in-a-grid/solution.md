@@ -1,6 +1,6 @@
 # 1878. Get Biggest Three Rhombus Sums in a Grid
 
-**Difficulty:** Medium · **Tags:** Array, Math, Sorting, Heap (Priority Queue), Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/get-biggest-three-rhombus-sums-in-a-grid/)
+**Difficulty:** Medium · **Tags:** Array, Math, Sorting, Heap (Priority Queue), Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/get-biggest-three-rhombus-sums-in-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1170. Compare Strings by Frequency of the Smallest Character
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1239. Maximum Length of a Concatenated String with Unique Characters
 
-**Difficulty:** Medium · **Tags:** Array, String, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/)
+**Difficulty:** Medium · **Tags:** Array, String, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

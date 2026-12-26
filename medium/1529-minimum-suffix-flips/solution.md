@@ -1,6 +1,6 @@
 # 1529. Minimum Suffix Flips
 
-**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-suffix-flips/)
+**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-suffix-flips/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A binary string starts as all zeros. One operation picks an index and inverts every bit from there to the end. Find the fewest operations that produce the binary string `target`.

@@ -1,6 +1,6 @@
 # 1275. Find Winner on a Tic Tac Toe Game
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

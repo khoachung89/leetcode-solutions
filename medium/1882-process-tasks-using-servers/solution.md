@@ -1,6 +1,6 @@
 # 1882. Process Tasks Using Servers
 
-**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/process-tasks-using-servers/)
+**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/process-tasks-using-servers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

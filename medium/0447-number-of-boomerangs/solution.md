@@ -1,6 +1,6 @@
 # 447. Number of Boomerangs
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/number-of-boomerangs/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/number-of-boomerangs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

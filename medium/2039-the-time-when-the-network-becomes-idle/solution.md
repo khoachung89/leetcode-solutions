@@ -1,6 +1,6 @@
 # 2039. The Time When the Network Becomes Idle
 
-**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/the-time-when-the-network-becomes-idle/)
+**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/the-time-when-the-network-becomes-idle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

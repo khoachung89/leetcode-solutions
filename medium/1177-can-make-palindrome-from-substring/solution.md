@@ -1,6 +1,6 @@
 # 1177. Can Make Palindrome from Substring
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/can-make-palindrome-from-substring/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/can-make-palindrome-from-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

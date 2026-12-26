@@ -1,6 +1,6 @@
 # 1654. Minimum Jumps to Reach Home
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-home/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-home/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A bug starts at 0 on a number line and wants to reach `x`. Each jump moves it `a` forward or `b` backward, it may never jump backward twice in a row, never land on a negative position, and never land on a forbidden position. Return the fewest jumps, or -1 if `x` cannot be reached.

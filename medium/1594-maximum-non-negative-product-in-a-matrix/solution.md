@@ -1,6 +1,6 @@
 # 1594. Maximum Non Negative Product in a Matrix
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-non-negative-product-in-a-matrix/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Matrix · [Problem on LeetCode](https://leetcode.com/problems/maximum-non-negative-product-in-a-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

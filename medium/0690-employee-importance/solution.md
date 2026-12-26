@@ -1,6 +1,6 @@
 # 690. Employee Importance
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/employee-importance/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/employee-importance/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

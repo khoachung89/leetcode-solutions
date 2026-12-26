@@ -1,6 +1,6 @@
 # 1094. Car Pooling
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Heap (Priority Queue), Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/car-pooling/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Heap (Priority Queue), Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/car-pooling/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

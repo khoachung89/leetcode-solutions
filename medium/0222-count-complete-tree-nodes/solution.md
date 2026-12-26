@@ -1,6 +1,6 @@
 # 222. Count Complete Tree Nodes
 
-**Difficulty:** Medium · **Tags:** Binary Search, Bit Manipulation, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/count-complete-tree-nodes/)
+**Difficulty:** Medium · **Tags:** Binary Search, Bit Manipulation, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/count-complete-tree-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

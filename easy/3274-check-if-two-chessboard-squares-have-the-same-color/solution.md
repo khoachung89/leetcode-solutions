@@ -1,6 +1,6 @@
 # 3274. Check if Two Chessboard Squares Have the Same Color
 
-**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-two-chessboard-squares-have-the-same-color/)
+**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-two-chessboard-squares-have-the-same-color/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

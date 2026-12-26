@@ -1,6 +1,6 @@
 # 1578. Minimum Time to Make Rope Colorful
 
-**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-make-rope-colorful/)
+**Difficulty:** Medium · **Tags:** Array, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-make-rope-colorful/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3411. Maximum Subarray With Equal Products
 
-**Difficulty:** Easy · **Tags:** Array, Math, Sliding Window, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-with-equal-products/)
+**Difficulty:** Easy · **Tags:** Array, Math, Sliding Window, Enumeration, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-with-equal-products/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

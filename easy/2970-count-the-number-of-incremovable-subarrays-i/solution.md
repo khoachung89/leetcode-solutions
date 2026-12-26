@@ -1,6 +1,6 @@
 # 2970. Count the Number of Incremovable Subarrays I
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-incremovable-subarrays-i/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-incremovable-subarrays-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

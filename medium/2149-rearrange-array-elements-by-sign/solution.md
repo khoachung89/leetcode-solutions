@@ -1,6 +1,6 @@
 # 2149. Rearrange Array Elements by Sign
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/rearrange-array-elements-by-sign/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/rearrange-array-elements-by-sign/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

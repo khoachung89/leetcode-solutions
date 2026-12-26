@@ -1,6 +1,6 @@
 # 2244. Minimum Rounds to Complete All Tasks
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-rounds-to-complete-all-tasks/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-rounds-to-complete-all-tasks/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

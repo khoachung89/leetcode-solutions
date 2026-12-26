@@ -1,6 +1,6 @@
 # 1042. Flower Planting With No Adjacent
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Graph Coloring · [Problem on LeetCode](https://leetcode.com/problems/flower-planting-with-no-adjacent/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Graph Coloring · [Problem on LeetCode](https://leetcode.com/problems/flower-planting-with-no-adjacent/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

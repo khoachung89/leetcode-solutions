@@ -1,6 +1,6 @@
 # 910. Smallest Range II
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/smallest-range-ii/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/smallest-range-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

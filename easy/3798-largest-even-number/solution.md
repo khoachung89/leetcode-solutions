@@ -1,6 +1,6 @@
 # 3798. Largest Even Number
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/largest-even-number/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/largest-even-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A string holds only the digits 1 and 2. Delete some characters (keeping the order of the rest) so that the remaining digits form the largest possible even number; return it, or an empty string if no even number can be left.

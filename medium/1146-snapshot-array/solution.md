@@ -1,6 +1,6 @@
 # 1146. Snapshot Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design, Persistent Data Structure · [Problem on LeetCode](https://leetcode.com/problems/snapshot-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design, Persistent Data Structure · [Problem on LeetCode](https://leetcode.com/problems/snapshot-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

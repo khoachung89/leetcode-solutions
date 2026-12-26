@@ -1,6 +1,6 @@
 # 4043. Count Rotations With Exactly K Equal Adjacent Pairs
 
-**Difficulty:** Easy · **Tags:** String, Sliding Window, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-rotations-with-exactly-k-equal-adjacent-pairs/)
+**Difficulty:** Easy · **Tags:** String, Sliding Window, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-rotations-with-exactly-k-equal-adjacent-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Among all `n` rotations of a string, count those with exactly `k` positions where a character equals the next one.

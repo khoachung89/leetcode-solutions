@@ -1,6 +1,6 @@
 # 3083. Existence of a Substring in a String and Its Reverse
 
-**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/existence-of-a-substring-in-a-string-and-its-reverse/)
+**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/existence-of-a-substring-in-a-string-and-its-reverse/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1985. Find the Kth Largest Integer in the Array
 
-**Difficulty:** Medium · **Tags:** Array, String, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect · [Problem on LeetCode](https://leetcode.com/problems/find-the-kth-largest-integer-in-the-array/)
+**Difficulty:** Medium · **Tags:** Array, String, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect · [Problem on LeetCode](https://leetcode.com/problems/find-the-kth-largest-integer-in-the-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

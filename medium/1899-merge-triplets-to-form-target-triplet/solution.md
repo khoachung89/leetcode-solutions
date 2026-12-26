@@ -1,6 +1,6 @@
 # 1899. Merge Triplets to Form Target Triplet
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

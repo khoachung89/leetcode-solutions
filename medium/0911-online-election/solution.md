@@ -1,6 +1,6 @@
 # 911. Online Election
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design · [Problem on LeetCode](https://leetcode.com/problems/online-election/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design · [Problem on LeetCode](https://leetcode.com/problems/online-election/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

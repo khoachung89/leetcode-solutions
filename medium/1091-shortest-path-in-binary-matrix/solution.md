@@ -1,6 +1,6 @@
 # 1091. Shortest Path in Binary Matrix
 
-**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-in-binary-matrix/)
+**Difficulty:** Medium · **Tags:** Array, Breadth-First Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

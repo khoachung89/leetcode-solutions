@@ -1,6 +1,6 @@
 # 2908. Minimum Sum of Mountain Triplets I
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-mountain-triplets-i/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-mountain-triplets-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

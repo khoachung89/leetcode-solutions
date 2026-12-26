@@ -1,6 +1,6 @@
 # 1969. Minimum Non-Zero Product of the Array Elements
 
-**Difficulty:** Medium · **Tags:** Math, Greedy, Recursion · [Problem on LeetCode](https://leetcode.com/problems/minimum-non-zero-product-of-the-array-elements/)
+**Difficulty:** Medium · **Tags:** Math, Greedy, Recursion · [Problem on LeetCode](https://leetcode.com/problems/minimum-non-zero-product-of-the-array-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

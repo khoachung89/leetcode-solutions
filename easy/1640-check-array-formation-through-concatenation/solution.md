@@ -1,6 +1,6 @@
 # 1640. Check Array Formation Through Concatenation
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/check-array-formation-through-concatenation/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/check-array-formation-through-concatenation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

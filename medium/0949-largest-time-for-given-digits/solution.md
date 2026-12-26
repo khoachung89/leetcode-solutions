@@ -1,6 +1,6 @@
 # 949. Largest Time for Given Digits
 
-**Difficulty:** Medium · **Tags:** Array, String, Backtracking, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/largest-time-for-given-digits/)
+**Difficulty:** Medium · **Tags:** Array, String, Backtracking, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/largest-time-for-given-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

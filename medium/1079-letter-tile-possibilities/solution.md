@@ -1,6 +1,6 @@
 # 1079. Letter Tile Possibilities
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking, Counting · [Problem on LeetCode](https://leetcode.com/problems/letter-tile-possibilities/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking, Counting · [Problem on LeetCode](https://leetcode.com/problems/letter-tile-possibilities/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

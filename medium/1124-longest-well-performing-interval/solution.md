@@ -1,6 +1,6 @@
 # 1124. Longest Well-Performing Interval
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Stack, Monotonic Stack, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-well-performing-interval/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Stack, Monotonic Stack, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-well-performing-interval/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

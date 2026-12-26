@@ -1,6 +1,6 @@
 # 1443. Minimum Time to Collect All Apples in a Tree
 
-**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/)
+**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

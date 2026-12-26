@@ -1,6 +1,6 @@
 # 3683. Earliest Time to Finish One Task
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/earliest-time-to-finish-one-task/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/earliest-time-to-finish-one-task/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

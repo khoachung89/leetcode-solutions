@@ -1,6 +1,6 @@
 # 959. Regions Cut By Slashes
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Planar Graph · [Problem on LeetCode](https://leetcode.com/problems/regions-cut-by-slashes/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Planar Graph · [Problem on LeetCode](https://leetcode.com/problems/regions-cut-by-slashes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

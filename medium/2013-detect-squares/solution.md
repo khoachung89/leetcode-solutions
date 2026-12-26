@@ -1,6 +1,6 @@
 # 2013. Detect Squares
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Counting, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/detect-squares/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Counting, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/detect-squares/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

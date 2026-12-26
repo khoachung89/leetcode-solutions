@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>433. Minimum Genetic Mutation: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 433, Minimum Genetic Mutation. Genes are places and one changed letter is a road between them. Search outwards layer by layer and take each gene out of the bank when it is reached; the layer where the target shows up is the answer, detours included. Viewers play, pause, step or scrub, switch language, change speed and try random banks of three to eight genes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="../14-do-thi-bfs-dfs.html#p0433">← Về bài trong sách</a><a id="leet" href="https://leetcode.com/problems/minimum-genetic-mutation/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">433. Minimum Genetic Mutation</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 433, Minimum Genetic Mutation. Genes are places and one changed letter is a road between them. Search outwards layer by layer and take each gene out of the bank when it is reached; the layer where the target shows up is the answer, detours included. Viewers play, pause, step or scrub, switch language, change speed and try random banks of three to eight genes.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: ["AACCGGTT", "AACCGGAA", ["AACCGGTC", "ACCCGGTT", "ACCCGCTT", "AACCGGAC", "TACCGGTC", "AACCGGAA"]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: ["AACCGGTT", "AAACGGTA", ["AACCGGTA", "AACCGCTA", "AAACGGTA"]] },
+    ex1: { name: ["Không tới được", "Out of reach"], input: ["AACCGGTT", "AACCGGAA", ["AACCGGTC", "AACCGGAA"]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const mu = (s) => { const i = r(5, 7), c = "ACGT"[r(0, 3)]; return s.slice(0, i) + c + s.slice(i + 1); }; const s = "AACCGGTT", S = new Set(), pool = [s], n = r(3, 8); for (let q = 0; q < 200 && S.size < n; q++) { const x = mu(pool[r(0, pool.length - 1)]); if (x !== s && !S.has(x)) { S.add(x); pool.push(x); } } const B = [...S]; return [s, r(0, 7) ? B[r(0, B.length - 1)] : mu(mu(s)), B];
+  },
+  code: [
+    ["hàng đợi = [gen đầu],     số bước của nó = 0", "queue = [start gene],     its number of steps = 0"],
+    ["khi hàng đợi còn:", "while the queue is not empty:"],
+    ["    lấy gen đứng đầu;     nó là gen đích:     trả về số bước của nó", "    take the first gene;     it is the target:     return its number of steps"],
+    ["    mọi gen CÒN trong ngân hàng, khác nó đúng một chữ:", "    every gene STILL in the bank, one letter away from it:"],
+    ["        lấy ra khỏi ngân hàng, cho vào hàng đợi, bước + 1", "        take it out of the bank, add it to the queue, steps + 1"],
+    ["không gặp gen đích:     trả về −1", "target never met:     return −1"],
+  ],
+
+  record([s, e, bank]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      es = (x) => (x === 1 ? "" : "s"),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const G = [s, ...new Set(bank.filter((x) => x !== s))], n = G.length, df = (a, b) => { const o = []; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) o.push(i); return o; }, dd = Array(n).fill(-1), pr = Array(n).fill(-1), S = [], q = [0]; dd[0] = 0; let answer = -1, end1 = -1, h = 0; while (h < q.length) { const v = q[h++]; if (G[v] === e) { answer = dd[v]; end1 = v; S.push({ v, end: 1, nw: [], qn: q.slice(h) }); break; } const nw = []; for (let i = 0; i < n; i++) if (dd[i] < 0 && df(G[v], G[i]).length === 1) { dd[i] = dd[v] + 1; pr[i] = v; q.push(i); nw.push(i); } S.push({ v, nw, qn: q.slice(h) }); } const ord = [...q], lay = []; ord.forEach((v) => (lay[dd[v]] ||= []).push(v)); const cols = Math.max(3, ...lay.map((x) => x.length)), sm = n <= 9 && cols <= 4 && lay.length <= 7, path = []; for (let v = end1; v >= 0; v = pr[v]) path.unshift(v); const far = df(s, e).length, ti = G.indexOf(e), mk = (v) => { if (!v) return G[v]; const i = df(G[pr[v]], G[v])[0]; return G[v].slice(0, i) + "<b>" + G[v][i] + "</b>" + G[v].slice(i + 1); };
+    push(0, ["Đổi gen, mỗi lần một chữ", "Change a gene, one letter at a time"], [`Từ <b>${s}</b> tới <b>${e}</b>. Mỗi lần đổi đúng một chữ, và gen vừa tạo ra <b>phải có trong ngân hàng</b>. Ít nhất mấy lần?`, `From <b>${s}</b> to <b>${e}</b>. Each time change exactly one letter, and every new gene <b>must be in the bank</b>. What is the least number of changes?`], { k: -1 });
+    push(0, answer < 0 ? ["Không thể: −1", "Impossible: −1"] : [`${num(answer)} lần`, `${numE(answer)} change${es(answer)}`], answer < 0 ? ["Không có đường nào đi qua toàn gen trong ngân hàng.", "No way passes only through genes in the bank."] : path.length > 1 ? [`${path.map(mk).join(" → ")}.`, `${path.map(mk).join(" → ")}.`] : ["Hai gen giống nhau sẵn.", "The two genes are already equal."], { k: S.length - 1, fi: 1 });
+    push(1, [`Khác nhau ${num(far)} chữ, vậy là ${num(far)} lần?`, `${numE(far)} letter${es(far)} differ, so ${numE(far)} change${es(far)}?`], answer < 0 ? ["Không chắc: các gen ở giữa <b>phải có trong ngân hàng</b>. Ở đây không đi được chút nào.", "Not so sure: the genes in between <b>must be in the bank</b>. Here there is no way at all."] : answer > far ? [`Các gen ở giữa <b>phải có trong ngân hàng</b>. Ở đây sửa thẳng không được, phải <b>đi vòng</b> mất ${num(answer)} lần.`, `The genes in between <b>must be in the bank</b>. Here the direct way is closed, and the <b>detour</b> takes ${numE(answer)}.`] : ["Ở đây đúng, nhưng chỉ vì các gen ở giữa <b>có trong ngân hàng</b>. Thiếu một gen là phải đi vòng, hoặc hết đường.", "True here, but only because the genes in between <b>are in the bank</b>. Without one of them you need a detour, or there is no way."], { k: -1 });
+    push(2, ["Gen là điểm, đổi một chữ là đường nối", "Genes are places, one changed letter is a road"], ["Tìm <b>đường ngắn nhất</b>: loang ra từng lớp từ gen đầu. Gen nào tới được thì <b>lấy khỏi ngân hàng</b>, không xét lại nữa.", "Look for <b>the shortest way</b>: spread layer by layer from the start. A gene that is reached <b>leaves the bank</b> and is not tried again."], { k: -1, q: 1, lines: [0] });
+    if (sm) S.forEach((t, k) => push(2, t.end ? [`${G[t.v]} chính là gen đích`, `${G[t.v]} is the target`] : [`Từ ${G[t.v]}: ${t.nw.length ? `thêm ${t.nw.length} gen` : "không thêm được gen nào"}`, `From ${G[t.v]}: ${t.nw.length ? `${t.nw.length} new gene${es(t.nw.length)}` : "no new gene"}`], t.end ? [`Nó nằm ở lớp <b>${dd[t.v]}</b>. Mọi lớp gần hơn đã xét hết, nên không thể ít hơn.`, `It is in layer <b>${dd[t.v]}</b>. All nearer layers are finished, so it cannot be less.`] : t.nw.length ? [`${t.nw.map(mk).join(", ")}: vào lớp <b>${dd[t.v] + 1}</b>.`, `${t.nw.map(mk).join(", ")}: into layer <b>${dd[t.v] + 1}</b>.`] : ["Trong ngân hàng không còn gen nào khác nó đúng một chữ.", "No gene left in the bank is one letter away."], { k, u: t.v, lines: t.end ? [1, 2] : [2, 3, 4] })); else push(2, ["Loang ra từng lớp", "Spread layer by layer"], [`Tới được ${num(ord.length)} gen.`, `${numE(ord.length)} gene${es(ord.length)} reached.`], { k: -1, lines: [1, 2, 3, 4] });
+    if (answer < 0) push(2, ["Hàng đợi đã hết", "The queue is empty"], [ti < 0 ? "Gen đích còn không có trong ngân hàng: <b>−1</b>." : "Gen đích vẫn nằm lại trong ngân hàng: <b>−1</b>.", ti < 0 ? "The target is not even in the bank: <b>−1</b>." : "The target is still left in the bank: <b>−1</b>."], { k: S.length - 1, lines: [5] });
+    end([answer < 0 ? "Không thể: <b>−1</b>." : `Ít nhất <b>${num(answer)}</b> lần.`, answer < 0 ? "Impossible: <b>−1</b>." : `At least <b>${numE(answer)}</b> change${es(answer)}.`], ["Mỗi gen xét một lần, mỗi lần thử 8 × 3 cách đổi: <b>O(số gen)</b>.", "Each gene is handled once, trying 8 × 3 changes: <b>O(number of genes)</b>."], ["“Ít bước nhất”, bước nào cũng như nhau: <b>loang theo lớp (BFS)</b>.", "“Fewest steps” with equal steps: <b>go layer by layer (BFS)</b>."], { k: S.length - 1, fi: 1 });
+    return { answer, steps, G: sm ? G : [], S: sm ? S : [], dd, pr, lay, cols, path, ti, sm, df: G.map((x, i) => (pr[i] >= 0 ? df(G[pr[i]], x)[0] : -1)), as: num(answer), answer };
+  },
+
+  draw(st, g, { G, S, dd, pr, lay, cols, path, ti, sm, df, as }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b", ["(quá nhiều gen để vẽ)", "(too many genes to draw)"]); else { const pw = Math.min(128, (W - 26) / cols), bw = pw - 7, lp = (bw - 6) / 8, y0 = y + 16, dy = 48, D = lay.length, out = new Set([0]); S.slice(0, st.k + 1).forEach((t) => t.nw.forEach((v) => out.add(v))); const pos = {}, cx = (j, m) => 22 + (W - 26) / 2 + (j - (m - 1) / 2) * pw; lay.forEach((L, d) => L.forEach((v, j) => { pos[v] = [cx(j, L.length), y0 + d * dy]; })); const yb = y0 + (D - 1) * dy + 58, last = G.map((_, i) => i).slice(1), br = Math.ceil(last.length / cols); const P = G.map((_, i) => { if (out.has(i)) return pos[i]; const q = last.indexOf(i), rw = Math.floor(q / cols); return [cx(q % cols, cols), yb + rw * 33]; }); for (let d = 0; d < D; d++) g.text("ly" + d, 9, y0 + d * dy, String(d), { size: 13, bold: true, c: lay[d].some((v) => out.has(v)) ? "ink" : "line" }); g.text("bk", W / 2, yb - 27, g.t(["ngân hàng", "the bank"]), { size: 13, c: "soft" }); const t = S[st.k], pt = st.fi ? new Set(path) : new Set(), done = new Set(S.slice(0, st.k + 1).map((x) => x.v)); G.forEach((_, i) => { if (out.has(i) && pr[i] >= 0) { const a = P[pr[i]], b = P[i], gd = pt.has(i); g.line("e" + i, a[0], a[1] + 13, b[0], b[1] - 13, { c: gd ? "g2" : st.u === pr[i] && !st.fi ? "g1" : "soft", w: gd ? 3 : 1.8, arrow: true }); } }); G.forEach((s, i) => { const [x, yy] = P[i], o = out.has(i), u = st.u === i && !st.fi, nw = !st.fi && st.u != null && t && t.nw.includes(i), c = pt.has(i) ? "g2" : u ? "g1" : nw ? "g1" : o ? (done.has(i) ? "soft" : "g0") : "g3"; g.box("n" + i, x, yy, bw, 25, { t: "", r: 6, c: i === ti && !u && !pt.has(i) ? "red" : c, fill: u || (o && !done.has(i)) || nw || pt.has(i) ? "tint" : "pane", on: u || i === ti }); [...s].forEach((ch, j) => { const h = o && df[i] === j; g.text("t" + i + "_" + j, x + (j - 3.5) * lp, yy, ch, { size: Math.max(11, Math.min(15, lp * 1.3)), bold: h, c: h ? "red" : "ink" }); }); }); y = yb + (br - 1) * 33 + 24; if (ti > 0) note("lg", ["viền đỏ: gen đích", "red frame: the target gene"], { size: 13, c: "red" }); }
+    if (st.done) ans([as, as]);
+    g.text("floor", 0, y, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>

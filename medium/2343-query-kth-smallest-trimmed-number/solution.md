@@ -1,6 +1,6 @@
 # 2343. Query Kth Smallest Trimmed Number
 
-**Difficulty:** Medium · **Tags:** Array, String, Divide and Conquer, Sorting, Heap (Priority Queue), Radix Sort, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/query-kth-smallest-trimmed-number/)
+**Difficulty:** Medium · **Tags:** Array, String, Divide and Conquer, Sorting, Heap (Priority Queue), Radix Sort, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/query-kth-smallest-trimmed-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

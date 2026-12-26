@@ -1,6 +1,6 @@
 # 1110. Delete Nodes And Return Forest
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/delete-nodes-and-return-forest/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/delete-nodes-and-return-forest/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

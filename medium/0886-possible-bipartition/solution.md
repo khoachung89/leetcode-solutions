@@ -1,6 +1,6 @@
 # 886. Possible Bipartition
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Problem on LeetCode](https://leetcode.com/problems/possible-bipartition/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Problem on LeetCode](https://leetcode.com/problems/possible-bipartition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

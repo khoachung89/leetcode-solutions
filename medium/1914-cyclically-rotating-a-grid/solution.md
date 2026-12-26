@@ -1,6 +1,6 @@
 # 1914. Cyclically Rotating a Grid
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/cyclically-rotating-a-grid/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/cyclically-rotating-a-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A grid with even dimensions is made of nested rectangular rings. Rotate every ring counter-clockwise by `k` single steps and return the grid.

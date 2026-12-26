@@ -1,6 +1,6 @@
 # 388. Longest Absolute File Path
 
-**Difficulty:** Medium · **Tags:** String, Stack, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/longest-absolute-file-path/)
+**Difficulty:** Medium · **Tags:** String, Stack, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/longest-absolute-file-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

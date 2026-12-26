@@ -1,6 +1,6 @@
 # 1313. Decompress Run-Length Encoded List
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/decompress-run-length-encoded-list/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/decompress-run-length-encoded-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

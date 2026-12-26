@@ -1,6 +1,6 @@
 # 1268. Search Suggestions System
 
-**Difficulty:** Medium · **Tags:** Array, String, Binary Search, Trie, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/search-suggestions-system/)
+**Difficulty:** Medium · **Tags:** Array, String, Binary Search, Trie, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/search-suggestions-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

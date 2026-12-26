@@ -1,6 +1,6 @@
 # 1702. Maximum Binary String After Change
 
-**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-binary-string-after-change/)
+**Difficulty:** Medium · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-binary-string-after-change/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1993. Operations on Tree
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Design · [Problem on LeetCode](https://leetcode.com/problems/operations-on-tree/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Design · [Problem on LeetCode](https://leetcode.com/problems/operations-on-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

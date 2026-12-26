@@ -1,6 +1,6 @@
 # 1798. Maximum Number of Consecutive Values You Can Make
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-consecutive-values-you-can-make/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-consecutive-values-you-can-make/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

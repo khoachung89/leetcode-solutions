@@ -1,6 +1,6 @@
 # 1003. Check If Word Is Valid After Substitutions
 
-**Difficulty:** Medium · **Tags:** String, Stack · [Problem on LeetCode](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/)
+**Difficulty:** Medium · **Tags:** String, Stack · [Problem on LeetCode](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1884. Egg Drop With 2 Eggs and N Floors
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/egg-drop-with-2-eggs-and-n-floors/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/egg-drop-with-2-eggs-and-n-floors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

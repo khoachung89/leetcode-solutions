@@ -1,6 +1,6 @@
 # 1267. Count Servers that Communicate
 
-**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-servers-that-communicate/)
+**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-servers-that-communicate/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

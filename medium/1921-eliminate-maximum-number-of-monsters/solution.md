@@ -1,6 +1,6 @@
 # 1921. Eliminate Maximum Number of Monsters
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/eliminate-maximum-number-of-monsters/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/eliminate-maximum-number-of-monsters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Monsters walk toward a city at constant speeds. A weapon can kill one monster per minute, starting at minute 0, and the game is lost the moment a monster reaches the city before being shot. Return how many monsters can be killed.

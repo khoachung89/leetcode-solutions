@@ -1,6 +1,6 @@
 # 1311. Get Watched Videos by Your Friends
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/get-watched-videos-by-your-friends/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Breadth-First Search, Graph Theory, Sorting · [Problem on LeetCode](https://leetcode.com/problems/get-watched-videos-by-your-friends/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

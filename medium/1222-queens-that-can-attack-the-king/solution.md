@@ -1,6 +1,6 @@
 # 1222. Queens That Can Attack the King
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/queens-that-can-attack-the-king/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/queens-that-can-attack-the-king/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

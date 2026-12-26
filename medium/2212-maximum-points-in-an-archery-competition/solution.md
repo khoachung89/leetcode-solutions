@@ -1,6 +1,6 @@
 # 2212. Maximum Points in an Archery Competition
 
-**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-in-an-archery-competition/)
+**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-points-in-an-archery-competition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

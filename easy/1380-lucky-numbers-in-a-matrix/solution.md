@@ -1,6 +1,6 @@
 # 1380. Lucky Numbers in a Matrix
 
-**Difficulty:** Easy · **Tags:** Array, Matrix · [Problem on LeetCode](https://leetcode.com/problems/lucky-numbers-in-a-matrix/)
+**Difficulty:** Easy · **Tags:** Array, Matrix · [Problem on LeetCode](https://leetcode.com/problems/lucky-numbers-in-a-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 986. Interval List Intersections
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sweep Line · [Problem on LeetCode](https://leetcode.com/problems/interval-list-intersections/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sweep Line · [Problem on LeetCode](https://leetcode.com/problems/interval-list-intersections/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

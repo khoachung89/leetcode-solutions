@@ -1,6 +1,6 @@
 # 1390. Four Divisors
 
-**Difficulty:** Medium · **Tags:** Array, Math, Prime Factorization, Sieve Theory · [Problem on LeetCode](https://leetcode.com/problems/four-divisors/)
+**Difficulty:** Medium · **Tags:** Array, Math, Prime Factorization, Sieve Theory · [Problem on LeetCode](https://leetcode.com/problems/four-divisors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

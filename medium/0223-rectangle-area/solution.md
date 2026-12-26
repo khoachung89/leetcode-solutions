@@ -1,6 +1,6 @@
 # 223. Rectangle Area
 
-**Difficulty:** Medium · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/rectangle-area/)
+**Difficulty:** Medium · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/rectangle-area/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

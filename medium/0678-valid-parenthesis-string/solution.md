@@ -1,6 +1,6 @@
 # 678. Valid Parenthesis String
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/valid-parenthesis-string/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/valid-parenthesis-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

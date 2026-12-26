@@ -1,6 +1,6 @@
 # 385. Mini Parser
 
-**Difficulty:** Medium · **Tags:** String, Stack, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/mini-parser/)
+**Difficulty:** Medium · **Tags:** String, Stack, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/mini-parser/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

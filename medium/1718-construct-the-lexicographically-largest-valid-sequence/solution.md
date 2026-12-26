@@ -1,6 +1,6 @@
 # 1718. Construct the Lexicographically Largest Valid Sequence
 
-**Difficulty:** Medium · **Tags:** Array, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/construct-the-lexicographically-largest-valid-sequence/)
+**Difficulty:** Medium · **Tags:** Array, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/construct-the-lexicographically-largest-valid-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

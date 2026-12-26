@@ -1,6 +1,6 @@
 # 2171. Removing Minimum Number of Magic Beans
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/removing-minimum-number-of-magic-beans/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Enumeration, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/removing-minimum-number-of-magic-beans/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2033. Minimum Operations to Make a Uni-Value Grid
 
-**Difficulty:** Medium · **Tags:** Array, Math, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-uni-value-grid/)
+**Difficulty:** Medium · **Tags:** Array, Math, Sorting, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-a-uni-value-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

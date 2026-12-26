@@ -1,6 +1,6 @@
 # 967. Numbers With Same Consecutive Differences
 
-**Difficulty:** Medium · **Tags:** Backtracking, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/numbers-with-same-consecutive-differences/)
+**Difficulty:** Medium · **Tags:** Backtracking, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/numbers-with-same-consecutive-differences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1754. Largest Merge Of Two Strings
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-merge-of-two-strings/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-merge-of-two-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Build one string by repeatedly moving the first character of either word to the end of the result until both words are used up. Return the lexicographically largest result.

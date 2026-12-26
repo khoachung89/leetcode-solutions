@@ -1,6 +1,6 @@
 # 4061. Minimum Queen Moves to Reach Target
 
-**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-queen-moves-to-reach-target/)
+**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-queen-moves-to-reach-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A queen stands on an empty 8 x 8 board. Find the fewest queen moves (any distance along a row, column or diagonal) that bring it exactly onto a given target square.

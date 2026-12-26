@@ -1,6 +1,6 @@
 # 1026. Maximum Difference Between Node and Ancestor
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

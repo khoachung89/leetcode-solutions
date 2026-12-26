@@ -1,6 +1,6 @@
 # 2181. Merge Nodes in Between Zeros
 
-**Difficulty:** Medium · **Tags:** Linked List, Simulation · [Problem on LeetCode](https://leetcode.com/problems/merge-nodes-in-between-zeros/)
+**Difficulty:** Medium · **Tags:** Linked List, Simulation · [Problem on LeetCode](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1750. Minimum Length of String After Deleting Similar Ends
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

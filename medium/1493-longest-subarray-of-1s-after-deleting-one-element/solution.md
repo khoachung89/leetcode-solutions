@@ -1,6 +1,6 @@
 # 1493. Longest Subarray of 1's After Deleting One Element
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

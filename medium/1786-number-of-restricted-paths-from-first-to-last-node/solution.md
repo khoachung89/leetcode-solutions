@@ -1,6 +1,6 @@
 # 1786. Number of Restricted Paths From First to Last Node
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

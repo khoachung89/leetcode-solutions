@@ -1,6 +1,6 @@
 # 1471. The k Strongest Values in an Array
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/the-k-strongest-values-in-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/the-k-strongest-values-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

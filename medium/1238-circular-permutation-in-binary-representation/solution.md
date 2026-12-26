@@ -1,6 +1,6 @@
 # 1238. Circular Permutation in Binary Representation
 
-**Difficulty:** Medium · **Tags:** Math, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/circular-permutation-in-binary-representation/)
+**Difficulty:** Medium · **Tags:** Math, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/circular-permutation-in-binary-representation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

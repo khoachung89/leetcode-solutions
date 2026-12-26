@@ -1,6 +1,6 @@
 # 2240. Number of Ways to Buy Pens and Pencils
 
-**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-buy-pens-and-pencils/)
+**Difficulty:** Medium · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-buy-pens-and-pencils/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

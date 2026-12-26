@@ -1,6 +1,6 @@
 # 688. Knight Probability in Chessboard
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/knight-probability-in-chessboard/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/knight-probability-in-chessboard/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

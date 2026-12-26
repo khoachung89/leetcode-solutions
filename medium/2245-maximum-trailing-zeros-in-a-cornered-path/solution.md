@@ -1,6 +1,6 @@
 # 2245. Maximum Trailing Zeros in a Cornered Path
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-trailing-zeros-in-a-cornered-path/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-trailing-zeros-in-a-cornered-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

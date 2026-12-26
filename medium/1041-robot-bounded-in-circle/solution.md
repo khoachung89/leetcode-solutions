@@ -1,6 +1,6 @@
 # 1041. Robot Bounded In Circle
 
-**Difficulty:** Medium · **Tags:** Math, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/robot-bounded-in-circle/)
+**Difficulty:** Medium · **Tags:** Math, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/robot-bounded-in-circle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

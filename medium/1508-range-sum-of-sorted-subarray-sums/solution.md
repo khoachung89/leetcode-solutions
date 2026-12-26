@@ -1,6 +1,6 @@
 # 1508. Range Sum of Sorted Subarray Sums
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-sum-of-sorted-subarray-sums/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-sum-of-sorted-subarray-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

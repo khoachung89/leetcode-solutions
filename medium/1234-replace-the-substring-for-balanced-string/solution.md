@@ -1,6 +1,6 @@
 # 1234. Replace the Substring for Balanced String
 
-**Difficulty:** Medium · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/replace-the-substring-for-balanced-string/)
+**Difficulty:** Medium · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/replace-the-substring-for-balanced-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 807. Max Increase to Keep City Skyline
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Matrix · [Problem on LeetCode](https://leetcode.com/problems/max-increase-to-keep-city-skyline/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Matrix · [Problem on LeetCode](https://leetcode.com/problems/max-increase-to-keep-city-skyline/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

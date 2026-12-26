@@ -1,6 +1,6 @@
 # 3178. Find the Child Who Has the Ball After K Seconds
 
-**Difficulty:** Easy · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-child-who-has-the-ball-after-k-seconds/)
+**Difficulty:** Easy · **Tags:** Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-child-who-has-the-ball-after-k-seconds/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

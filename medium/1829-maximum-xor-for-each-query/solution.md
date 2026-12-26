@@ -1,6 +1,6 @@
 # 1829. Maximum XOR for Each Query
 
-**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-for-each-query/)
+**Difficulty:** Medium · **Tags:** Array, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-for-each-query/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

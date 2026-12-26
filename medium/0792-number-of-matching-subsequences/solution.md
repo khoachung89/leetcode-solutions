@@ -1,6 +1,6 @@
 # 792. Number of Matching Subsequences
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Binary Search, Dynamic Programming, Trie, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-matching-subsequences/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Binary Search, Dynamic Programming, Trie, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-matching-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

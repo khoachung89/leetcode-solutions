@@ -1,6 +1,6 @@
 # 2965. Find Missing and Repeated Values
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-missing-and-repeated-values/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-missing-and-repeated-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

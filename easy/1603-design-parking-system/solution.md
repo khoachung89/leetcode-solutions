@@ -1,6 +1,6 @@
 # 1603. Design Parking System
 
-**Difficulty:** Easy · **Tags:** Design, Simulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/design-parking-system/)
+**Difficulty:** Easy · **Tags:** Design, Simulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/design-parking-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

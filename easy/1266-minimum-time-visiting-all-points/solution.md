@@ -1,6 +1,6 @@
 # 1266. Minimum Time Visiting All Points
 
-**Difficulty:** Easy · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-visiting-all-points/)
+**Difficulty:** Easy · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-visiting-all-points/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

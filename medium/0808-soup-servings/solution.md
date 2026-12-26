@@ -1,6 +1,6 @@
 # 808. Soup Servings
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/soup-servings/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Probability and Statistics · [Problem on LeetCode](https://leetcode.com/problems/soup-servings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

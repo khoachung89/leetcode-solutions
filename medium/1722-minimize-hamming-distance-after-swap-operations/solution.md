@@ -1,6 +1,6 @@
 # 1722. Minimize Hamming Distance After Swap Operations
 
-**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/)
+**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -41,144 +41,144 @@ flowchart TD
 |---:|---|---|---|
 | 126 | [Word Ladder II](#p0126) · [▶ Hoạt hình](../../hard/0126-word-ladder-ii/animation.html) | Khó | Level BFS recording parents, then backtrack from the end word |
 | 127 | [Word Ladder](#p0127) · [▶ Hoạt hình](../../hard/0127-word-ladder/animation.html) | Khó | Bidirectional BFS over one-letter changes |
-| 130 | [Surrounded Regions](#p0130) | Trung bình | Flood fill from the border, then flip what was not reached |
+| 130 | [Surrounded Regions](#p0130) · [▶ Hoạt hình](../../medium/0130-surrounded-regions/animation.html) | Trung bình | Flood fill from the border, then flip what was not reached |
 | 133 | [Clone Graph](#p0133) · [▶ Hoạt hình](../../medium/0133-clone-graph/animation.html) | Trung bình | BFS with an original-to-copy hash map |
-| 200 | [Number of Islands](#p0200) | Trung bình | Flood fill (iterative DFS) that sinks each island when first found |
-| 207 | [Course Schedule](#p0207) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
-| 210 | [Course Schedule II](#p0210) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
-| 310 | [Minimum Height Trees](#p0310) | Trung bình | Trim leaves layer by layer (topological peeling) to reach the centre |
+| 200 | [Number of Islands](#p0200) · [▶ Hoạt hình](../../medium/0200-number-of-islands/animation.html) | Trung bình | Flood fill (iterative DFS) that sinks each island when first found |
+| 207 | [Course Schedule](#p0207) · [▶ Hoạt hình](../../medium/0207-course-schedule/animation.html) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
+| 210 | [Course Schedule II](#p0210) · [▶ Hoạt hình](../../medium/0210-course-schedule-ii/animation.html) | Trung bình | Kahn's topological sort (BFS on in-degrees) |
+| 310 | [Minimum Height Trees](#p0310) · [▶ Hoạt hình](../../medium/0310-minimum-height-trees/animation.html) | Trung bình | Trim leaves layer by layer (topological peeling) to reach the centre |
 | 329 | [Longest Increasing Path in a Matrix](#p0329) · [▶ Hoạt hình](../../hard/0329-longest-increasing-path-in-a-matrix/animation.html) | Khó | Topological sort by layers on the cell DAG |
 | 332 | [Reconstruct Itinerary](#p0332) · [▶ Hoạt hình](../../hard/0332-reconstruct-itinerary/animation.html) | Khó | Hierholzer's Eulerian path with sorted adjacency |
-| 399 | [Evaluate Division](#p0399) | Trung bình | Weighted union-find (ratio to root) |
+| 399 | [Evaluate Division](#p0399) · [▶ Hoạt hình](../../medium/0399-evaluate-division/animation.html) | Trung bình | Weighted union-find (ratio to root) |
 | 407 | [Trapping Rain Water II](#p0407) · [▶ Hoạt hình](../../hard/0407-trapping-rain-water-ii/animation.html) | Khó | Min-heap flood fill from the border inward |
-| 417 | [Pacific Atlantic Water Flow](#p0417) | Trung bình | Reverse DFS uphill from each ocean, then intersect |
-| 433 | [Minimum Genetic Mutation](#p0433) | Trung bình | Level-by-level BFS over one-letter changes |
+| 417 | [Pacific Atlantic Water Flow](#p0417) · [▶ Hoạt hình](../../medium/0417-pacific-atlantic-water-flow/animation.html) | Trung bình | Reverse DFS uphill from each ocean, then intersect |
+| 433 | [Minimum Genetic Mutation](#p0433) · [▶ Hoạt hình](../../medium/0433-minimum-genetic-mutation/animation.html) | Trung bình | Level-by-level BFS over one-letter changes |
 | 463 | [Island Perimeter](#p0463) · [▶ Hoạt hình](../../easy/0463-island-perimeter/animation.html) | Dễ | Count land cells and shared edges |
 | 488 | [Zuma Game](#p0488) · [▶ Hoạt hình](../../hard/0488-zuma-game/animation.html) | Khó | BFS over board states with pruned insertions |
-| 542 | [01 Matrix](#p0542) | Trung bình | Multi-source BFS starting from every 0 |
-| 547 | [Number of Provinces](#p0547) | Trung bình | Union-Find; count successful unions |
+| 542 | [01 Matrix](#p0542) · [▶ Hoạt hình](../../medium/0542-01-matrix/animation.html) | Trung bình | Multi-source BFS starting from every 0 |
+| 547 | [Number of Provinces](#p0547) · [▶ Hoạt hình](../../medium/0547-number-of-provinces/animation.html) | Trung bình | Union-Find; count successful unions |
 | 675 | [Cut Off Trees for Golf Event](#p0675) · [▶ Hoạt hình](../../hard/0675-cut-off-trees-for-golf-event/animation.html) | Khó | Sort trees by height, then BFS for the shortest walk between consecutive targets |
-| 684 | [Redundant Connection](#p0684) | Trung bình | Union-Find: the first edge joining two already connected nodes |
+| 684 | [Redundant Connection](#p0684) · [▶ Hoạt hình](../../medium/0684-redundant-connection/animation.html) | Trung bình | Union-Find: the first edge joining two already connected nodes |
 | 685 | [Redundant Connection II](#p0685) · [▶ Hoạt hình](../../hard/0685-redundant-connection-ii/animation.html) | Khó | Two-parent candidates plus union-find cycle check |
-| 690 | [Employee Importance](#p0690) | Trung bình | Hash map by id + DFS over subordinates |
-| 695 | [Max Area of Island](#p0695) | Trung bình | Flood fill with an explicit stack |
-| 721 | [Accounts Merge](#p0721) | Trung bình | Union-find over emails |
-| 743 | [Network Delay Time](#p0743) | Trung bình | Dijkstra's shortest paths (dense version) |
+| 690 | [Employee Importance](#p0690) · [▶ Hoạt hình](../../medium/0690-employee-importance/animation.html) | Trung bình | Hash map by id + DFS over subordinates |
+| 695 | [Max Area of Island](#p0695) · [▶ Hoạt hình](../../medium/0695-max-area-of-island/animation.html) | Trung bình | Flood fill with an explicit stack |
+| 721 | [Accounts Merge](#p0721) · [▶ Hoạt hình](../../medium/0721-accounts-merge/animation.html) | Trung bình | Union-find over emails |
+| 743 | [Network Delay Time](#p0743) · [▶ Hoạt hình](../../medium/0743-network-delay-time/animation.html) | Trung bình | Dijkstra's shortest paths (dense version) |
 | 749 | [Contain Virus](#p0749) · [▶ Hoạt hình](../../hard/0749-contain-virus/animation.html) | Khó | Repeated flood fill simulation |
-| 752 | [Open the Lock](#p0752) | Trung bình | Breadth-first search over lock states |
+| 752 | [Open the Lock](#p0752) · [▶ Hoạt hình](../../medium/0752-open-the-lock/animation.html) | Trung bình | Breadth-first search over lock states |
 | 753 | [Cracking the Safe](#p0753) · [▶ Hoạt hình](../../hard/0753-cracking-the-safe/animation.html) | Khó | Euler circuit on the de Bruijn graph (Hierholzer) |
 | 773 | [Sliding Puzzle](#p0773) · [▶ Hoạt hình](../../hard/0773-sliding-puzzle/animation.html) | Khó | BFS over board states |
 | 778 | [Swim in Rising Water](#p0778) · [▶ Hoạt hình](../../hard/0778-swim-in-rising-water/animation.html) | Khó | Union-find, flooding cells in order of elevation |
-| 785 | [Is Graph Bipartite?](#p0785) | Trung bình | BFS two-colouring |
-| 787 | [Cheapest Flights Within K Stops](#p0787) | Trung bình | Bellman-Ford limited to k + 1 rounds |
-| 797 | [All Paths From Source to Target](#p0797) | Trung bình | Backtracking DFS on a DAG |
-| 802 | [Find Eventual Safe States](#p0802) | Trung bình | Reverse-graph topological peeling (Kahn's algorithm) |
+| 785 | [Is Graph Bipartite?](#p0785) · [▶ Hoạt hình](../../medium/0785-is-graph-bipartite/animation.html) | Trung bình | BFS two-colouring |
+| 787 | [Cheapest Flights Within K Stops](#p0787) · [▶ Hoạt hình](../../medium/0787-cheapest-flights-within-k-stops/animation.html) | Trung bình | Bellman-Ford limited to k + 1 rounds |
+| 797 | [All Paths From Source to Target](#p0797) · [▶ Hoạt hình](../../medium/0797-all-paths-from-source-to-target/animation.html) | Trung bình | Backtracking DFS on a DAG |
+| 802 | [Find Eventual Safe States](#p0802) · [▶ Hoạt hình](../../medium/0802-find-eventual-safe-states/animation.html) | Trung bình | Reverse-graph topological peeling (Kahn's algorithm) |
 | 803 | [Bricks Falling When Hit](#p0803) · [▶ Hoạt hình](../../hard/0803-bricks-falling-when-hit/animation.html) | Khó | Reverse the hits and union-find with a roof node |
 | 815 | [Bus Routes](#p0815) · [▶ Hoạt hình](../../hard/0815-bus-routes/animation.html) | Khó | Level BFS where one level is one bus ride; each route expanded once |
 | 827 | [Making A Large Island](#p0827) · [▶ Hoạt hình](../../hard/0827-making-a-large-island/animation.html) | Khó | Label islands with their sizes, then try each water cell with its distinct neighbours |
 | 834 | [Sum of Distances in Tree](#p0834) · [▶ Hoạt hình](../../hard/0834-sum-of-distances-in-tree/animation.html) | Khó | Re-rooting DP with subtree sizes |
 | 839 | [Similar String Groups](#p0839) · [▶ Hoạt hình](../../hard/0839-similar-string-groups/animation.html) | Khó | Union-find over all similar pairs |
-| 841 | [Keys and Rooms](#p0841) | Trung bình | Graph reachability with an iterative DFS |
+| 841 | [Keys and Rooms](#p0841) · [▶ Hoạt hình](../../medium/0841-keys-and-rooms/animation.html) | Trung bình | Graph reachability with an iterative DFS |
 | 843 | [Guess the Word](#p0843) · [▶ Hoạt hình](../../hard/0843-guess-the-word/animation.html) | Khó | Minimax guess, then keep only words consistent with the reply |
 | 847 | [Shortest Path Visiting All Nodes](#p0847) · [▶ Hoạt hình](../../hard/0847-shortest-path-visiting-all-nodes/animation.html) | Khó | Multi-source BFS over (node, visited bitmask) states |
-| 851 | [Loud and Rich](#p0851) | Trung bình | Topological order (Kahn) from richest down, propagating the quietest candidate |
+| 851 | [Loud and Rich](#p0851) · [▶ Hoạt hình](../../medium/0851-loud-and-rich/animation.html) | Trung bình | Topological order (Kahn) from richest down, propagating the quietest candidate |
 | 854 | [K-Similar Strings](#p0854) · [▶ Hoạt hình](../../hard/0854-k-similar-strings/animation.html) | Khó | BFS over strings, only swapping to fix the first wrong position |
 | 864 | [Shortest Path to Get All Keys](#p0864) · [▶ Hoạt hình](../../hard/0864-shortest-path-to-get-all-keys/animation.html) | Khó | BFS over (cell, collected-keys bitmask) states |
 | 882 | [Reachable Nodes In Subdivided Graph](#p0882) · [▶ Hoạt hình](../../hard/0882-reachable-nodes-in-subdivided-graph/animation.html) | Khó | Dijkstra, then count partial walks along each edge |
-| 886 | [Possible Bipartition](#p0886) | Trung bình | BFS two-coloring of the dislike graph |
-| 909 | [Snakes and Ladders](#p0909) | Trung bình | BFS over squares with boustrophedon index mapping |
+| 886 | [Possible Bipartition](#p0886) · [▶ Hoạt hình](../../medium/0886-possible-bipartition/animation.html) | Trung bình | BFS two-coloring of the dislike graph |
+| 909 | [Snakes and Ladders](#p0909) · [▶ Hoạt hình](../../medium/0909-snakes-and-ladders/animation.html) | Trung bình | BFS over squares with boustrophedon index mapping |
 | 924 | [Minimize Malware Spread](#p0924) · [▶ Hoạt hình](../../hard/0924-minimize-malware-spread/animation.html) | Khó | Union-find components, count infected per component |
 | 928 | [Minimize Malware Spread II](#p0928) · [▶ Hoạt hình](../../hard/0928-minimize-malware-spread-ii/animation.html) | Khó | Union-find on clean nodes, count infected neighbours per component |
-| 934 | [Shortest Bridge](#p0934) | Trung bình | DFS to mark one island, then multi-source BFS |
-| 947 | [Most Stones Removed with Same Row or Column](#p0947) | Trung bình | Union-find on rows and columns |
+| 934 | [Shortest Bridge](#p0934) · [▶ Hoạt hình](../../medium/0934-shortest-bridge/animation.html) | Trung bình | DFS to mark one island, then multi-source BFS |
+| 947 | [Most Stones Removed with Same Row or Column](#p0947) · [▶ Hoạt hình](../../medium/0947-most-stones-removed-with-same-row-or-column/animation.html) | Trung bình | Union-find on rows and columns |
 | 952 | [Largest Component Size by Common Factor](#p0952) · [▶ Hoạt hình](../../hard/0952-largest-component-size-by-common-factor/animation.html) | Khó | Union-find through prime factors |
-| 959 | [Regions Cut By Slashes](#p0959) | Trung bình | Union-find over four triangles per cell |
-| 990 | [Satisfiability of Equality Equations](#p0990) | Trung bình | Union-find: merge on ==, then check every != |
-| 994 | [Rotting Oranges](#p0994) | Trung bình | Multi-source BFS, one level per minute |
-| 1020 | [Number of Enclaves](#p1020) | Trung bình | Flood fill from the border, count the land left unvisited |
-| 1034 | [Coloring A Border](#p1034) | Trung bình | Flood fill, collect border cells, paint afterwards |
+| 959 | [Regions Cut By Slashes](#p0959) · [▶ Hoạt hình](../../medium/0959-regions-cut-by-slashes/animation.html) | Trung bình | Union-find over four triangles per cell |
+| 990 | [Satisfiability of Equality Equations](#p0990) · [▶ Hoạt hình](../../medium/0990-satisfiability-of-equality-equations/animation.html) | Trung bình | Union-find: merge on ==, then check every != |
+| 994 | [Rotting Oranges](#p0994) · [▶ Hoạt hình](../../medium/0994-rotting-oranges/animation.html) | Trung bình | Multi-source BFS, one level per minute |
+| 1020 | [Number of Enclaves](#p1020) · [▶ Hoạt hình](../../medium/1020-number-of-enclaves/animation.html) | Trung bình | Flood fill from the border, count the land left unvisited |
+| 1034 | [Coloring A Border](#p1034) · [▶ Hoạt hình](../../medium/1034-coloring-a-border/animation.html) | Trung bình | Flood fill, collect border cells, paint afterwards |
 | 1036 | [Escape a Large Maze](#p1036) · [▶ Hoạt hình](../../hard/1036-escape-a-large-maze/animation.html) | Khó | BFS capped by the largest area the blocks can enclose, from both ends |
-| 1042 | [Flower Planting With No Adjacent](#p1042) | Trung bình | Greedy graph coloring |
-| 1061 | [Lexicographically Smallest Equivalent String](#p1061) | Trung bình | Union-find on 26 letters, rooted at the smallest letter |
-| 1091 | [Shortest Path in Binary Matrix](#p1091) | Trung bình | BFS over the 8-connected grid |
-| 1129 | [Shortest Path with Alternating Colors](#p1129) | Trung bình | BFS over (node, color of last edge) states |
-| 1162 | [As Far from Land as Possible](#p1162) | Trung bình | Multi-source BFS from all land cells |
+| 1042 | [Flower Planting With No Adjacent](#p1042) · [▶ Hoạt hình](../../medium/1042-flower-planting-with-no-adjacent/animation.html) | Trung bình | Greedy graph coloring |
+| 1061 | [Lexicographically Smallest Equivalent String](#p1061) · [▶ Hoạt hình](../../medium/1061-lexicographically-smallest-equivalent-string/animation.html) | Trung bình | Union-find on 26 letters, rooted at the smallest letter |
+| 1091 | [Shortest Path in Binary Matrix](#p1091) · [▶ Hoạt hình](../../medium/1091-shortest-path-in-binary-matrix/animation.html) | Trung bình | BFS over the 8-connected grid |
+| 1129 | [Shortest Path with Alternating Colors](#p1129) · [▶ Hoạt hình](../../medium/1129-shortest-path-with-alternating-colors/animation.html) | Trung bình | BFS over (node, color of last edge) states |
+| 1162 | [As Far from Land as Possible](#p1162) · [▶ Hoạt hình](../../medium/1162-as-far-from-land-as-possible/animation.html) | Trung bình | Multi-source BFS from all land cells |
 | 1192 | [Critical Connections in a Network](#p1192) · [▶ Hoạt hình](../../hard/1192-critical-connections-in-a-network/animation.html) | Khó | Tarjan's bridge finding (discovery time and low-link, iterative DFS) |
-| 1202 | [Smallest String With Swaps](#p1202) | Trung bình | Union-find components, then sort each component's letters |
+| 1202 | [Smallest String With Swaps](#p1202) · [▶ Hoạt hình](../../medium/1202-smallest-string-with-swaps/animation.html) | Trung bình | Union-find components, then sort each component's letters |
 | 1203 | [Sort Items by Groups Respecting Dependencies](#p1203) · [▶ Hoạt hình](../../hard/1203-sort-items-by-groups-respecting-dependencies/animation.html) | Khó | Two-level topological sort (groups, then items) |
 | 1210 | [Minimum Moves to Reach Target with Rotations](#p1210) · [▶ Hoạt hình](../../hard/1210-minimum-moves-to-reach-target-with-rotations/animation.html) | Khó | BFS over (row, col, orientation) states |
-| 1254 | [Number of Closed Islands](#p1254) | Trung bình | Flood fill: sink border islands, then count the rest |
+| 1254 | [Number of Closed Islands](#p1254) · [▶ Hoạt hình](../../medium/1254-number-of-closed-islands/animation.html) | Trung bình | Flood fill: sink border islands, then count the rest |
 | 1263 | [Minimum Moves to Move a Box to Their Target Location](#p1263) · [▶ Hoạt hình](../../hard/1263-minimum-moves-to-move-a-box-to-their-target-location/animation.html) | Khó | 0-1 BFS over (box, player) states |
-| 1267 | [Count Servers that Communicate](#p1267) | Trung bình | Row and column counts, two passes |
+| 1267 | [Count Servers that Communicate](#p1267) · [▶ Hoạt hình](../../medium/1267-count-servers-that-communicate/animation.html) | Trung bình | Row and column counts, two passes |
 | 1284 | [Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](#p1284) · [▶ Hoạt hình](../../hard/1284-minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix/animation.html) | Khó | BFS over bitmask states |
 | 1293 | [Shortest Path in a Grid with Obstacles Elimination](#p1293) · [▶ Hoạt hình](../../hard/1293-shortest-path-in-a-grid-with-obstacles-elimination/animation.html) | Khó | BFS over (cell, eliminations left) |
 | 1298 | [Maximum Candies You Can Get from Boxes](#p1298) · [▶ Hoạt hình](../../hard/1298-maximum-candies-you-can-get-from-boxes/animation.html) | Khó | BFS that opens a box once it is both held and unlockable |
-| 1306 | [Jump Game III](#p1306) | Trung bình | BFS over indexes with a visited array |
-| 1311 | [Get Watched Videos by Your Friends](#p1311) | Trung bình | Level-by-level BFS, then count and sort by (frequency, name) |
-| 1319 | [Number of Operations to Make Network Connected](#p1319) | Trung bình | Union-Find component count |
-| 1334 | [Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) | Trung bình | Floyd–Warshall all-pairs shortest paths |
+| 1306 | [Jump Game III](#p1306) · [▶ Hoạt hình](../../medium/1306-jump-game-iii/animation.html) | Trung bình | BFS over indexes with a visited array |
+| 1311 | [Get Watched Videos by Your Friends](#p1311) · [▶ Hoạt hình](../../medium/1311-get-watched-videos-by-your-friends/animation.html) | Trung bình | Level-by-level BFS, then count and sort by (frequency, name) |
+| 1319 | [Number of Operations to Make Network Connected](#p1319) · [▶ Hoạt hình](../../medium/1319-number-of-operations-to-make-network-connected/animation.html) | Trung bình | Union-Find component count |
+| 1334 | [Find the City With the Smallest Number of Neighbors at a Threshold Distance](#p1334) · [▶ Hoạt hình](../../medium/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/animation.html) | Trung bình | Floyd–Warshall all-pairs shortest paths |
 | 1345 | [Jump Game IV](#p1345) · [▶ Hoạt hình](../../hard/1345-jump-game-iv/animation.html) | Khó | BFS, clearing each value group after its first use |
-| 1361 | [Validate Binary Tree Nodes](#p1361) | Trung bình | In-degree check for a unique root, then BFS to confirm all nodes are reached |
+| 1361 | [Validate Binary Tree Nodes](#p1361) · [▶ Hoạt hình](../../medium/1361-validate-binary-tree-nodes/animation.html) | Trung bình | In-degree check for a unique root, then BFS to confirm all nodes are reached |
 | 1368 | [Minimum Cost to Make at Least One Valid Path in a Grid](#p1368) · [▶ Hoạt hình](../../hard/1368-minimum-cost-to-make-at-least-one-valid-path-in-a-grid/animation.html) | Khó | 0-1 BFS (deque shortest path with edge weights 0 and 1) |
-| 1376 | [Time Needed to Inform All Employees](#p1376) | Trung bình | DFS over the management tree |
+| 1376 | [Time Needed to Inform All Employees](#p1376) · [▶ Hoạt hình](../../medium/1376-time-needed-to-inform-all-employees/animation.html) | Trung bình | DFS over the management tree |
 | 1377 | [Frog Position After T Seconds](#p1377) · [▶ Hoạt hình](../../hard/1377-frog-position-after-t-seconds/animation.html) | Khó | BFS with path probabilities |
-| 1391 | [Check if There is a Valid Path in a Grid](#p1391) | Trung bình | DFS with two-way connection check |
-| 1443 | [Minimum Time to Collect All Apples in a Tree](#p1443) | Trung bình | Count edges above subtrees that contain an apple |
-| 1462 | [Course Schedule IV](#p1462) | Trung bình | Topological order with propagated reachability |
-| 1466 | [Reorder Routes to Make All Paths Lead to the City Zero](#p1466) | Trung bình | BFS from city 0 counting edges that point away |
+| 1391 | [Check if There is a Valid Path in a Grid](#p1391) · [▶ Hoạt hình](../../medium/1391-check-if-there-is-a-valid-path-in-a-grid/animation.html) | Trung bình | DFS with two-way connection check |
+| 1443 | [Minimum Time to Collect All Apples in a Tree](#p1443) · [▶ Hoạt hình](../../medium/1443-minimum-time-to-collect-all-apples-in-a-tree/animation.html) | Trung bình | Count edges above subtrees that contain an apple |
+| 1462 | [Course Schedule IV](#p1462) · [▶ Hoạt hình](../../medium/1462-course-schedule-iv/animation.html) | Trung bình | Topological order with propagated reachability |
+| 1466 | [Reorder Routes to Make All Paths Lead to the City Zero](#p1466) · [▶ Hoạt hình](../../medium/1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero/animation.html) | Trung bình | BFS from city 0 counting edges that point away |
 | 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](#p1489) · [▶ Hoạt hình](../../hard/1489-find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/animation.html) | Khó | Kruskal rerun per edge with that edge removed, then forced |
-| 1514 | [Path with Maximum Probability](#p1514) | Trung bình | Dijkstra with a max-heap on the product of probabilities |
-| 1519 | [Number of Nodes in the Sub-Tree With the Same Label](#p1519) | Trung bình | Iterative DFS: label counter before entering vs after leaving a node |
-| 1559 | [Detect Cycles in 2D Grid](#p1559) | Trung bình | Union-find over same-letter neighbours; an edge inside one set closes a cycle |
+| 1514 | [Path with Maximum Probability](#p1514) · [▶ Hoạt hình](../../medium/1514-path-with-maximum-probability/animation.html) | Trung bình | Dijkstra with a max-heap on the product of probabilities |
+| 1519 | [Number of Nodes in the Sub-Tree With the Same Label](#p1519) · [▶ Hoạt hình](../../medium/1519-number-of-nodes-in-the-sub-tree-with-the-same-label/animation.html) | Trung bình | Iterative DFS: label counter before entering vs after leaving a node |
+| 1559 | [Detect Cycles in 2D Grid](#p1559) · [▶ Hoạt hình](../../medium/1559-detect-cycles-in-2d-grid/animation.html) | Trung bình | Union-find over same-letter neighbours; an edge inside one set closes a cycle |
 | 1568 | [Minimum Number of Days to Disconnect Island](#p1568) · [▶ Hoạt hình](../../hard/1568-minimum-number-of-days-to-disconnect-island/animation.html) | Khó | Answer is at most 2; Tarjan articulation points |
 | 1579 | [Remove Max Number of Edges to Keep Graph Fully Traversable](#p1579) · [▶ Hoạt hình](../../hard/1579-remove-max-number-of-edges-to-keep-graph-fully-traversable/animation.html) | Khó | Two union-finds, shared edges first |
-| 1584 | [Min Cost to Connect All Points](#p1584) | Trung bình | Dense Prim's MST in O(n^2) without a heap |
+| 1584 | [Min Cost to Connect All Points](#p1584) · [▶ Hoạt hình](../../medium/1584-min-cost-to-connect-all-points/animation.html) | Trung bình | Dense Prim's MST in O(n^2) without a heap |
 | 1591 | [Strange Printer II](#p1591) · [▶ Hoạt hình](../../hard/1591-strange-printer-ii/animation.html) | Khó | Bounding boxes and topological sort |
-| 1615 | [Maximal Network Rank](#p1615) | Trung bình | Degrees plus adjacency matrix, try every pair |
+| 1615 | [Maximal Network Rank](#p1615) · [▶ Hoạt hình](../../medium/1615-maximal-network-rank/animation.html) | Trung bình | Degrees plus adjacency matrix, try every pair |
 | 1617 | [Count Subtrees With Max Distance Between Cities](#p1617) · [▶ Hoạt hình](../../hard/1617-count-subtrees-with-max-distance-between-cities/animation.html) | Khó | Enumerate bitmask subsets, edge count for connectivity, Floyd-Warshall distances |
 | 1627 | [Graph Connectivity With Threshold](#p1627) · [▶ Hoạt hình](../../hard/1627-graph-connectivity-with-threshold/animation.html) | Khó | Union-find over multiples (sieve style) |
-| 1631 | [Path With Minimum Effort](#p1631) | Trung bình | Dijkstra with max-edge path cost |
+| 1631 | [Path With Minimum Effort](#p1631) · [▶ Hoạt hình](../../medium/1631-path-with-minimum-effort/animation.html) | Trung bình | Dijkstra with max-edge path cost |
 | 1632 | [Rank Transform of a Matrix](#p1632) · [▶ Hoạt hình](../../hard/1632-rank-transform-of-a-matrix/animation.html) | Khó | Sort by value, union-find rows and columns per value |
-| 1654 | [Minimum Jumps to Reach Home](#p1654) | Trung bình | BFS over (position, last move was backward) with a bounded range |
+| 1654 | [Minimum Jumps to Reach Home](#p1654) · [▶ Hoạt hình](../../medium/1654-minimum-jumps-to-reach-home/animation.html) | Trung bình | BFS over (position, last move was backward) with a bounded range |
 | 1697 | [Checking Existence of Edge Length Limited Paths](#p1697) · [▶ Hoạt hình](../../hard/1697-checking-existence-of-edge-length-limited-paths/animation.html) | Khó | Offline queries sorted by limit with union-find |
 | 1719 | [Number Of Ways To Reconstruct A Tree](#p1719) · [▶ Hoạt hình](../../hard/1719-number-of-ways-to-reconstruct-a-tree/animation.html) | Khó | Degree ordering: each node's parent is its related node of smallest degree at least its own |
-| 1722 | [Minimize Hamming Distance After Swap Operations](#p1722) | Trung bình | Union-Find components, then match value counts inside each component |
+| 1722 | [Minimize Hamming Distance After Swap Operations](#p1722) · [▶ Hoạt hình](../../medium/1722-minimize-hamming-distance-after-swap-operations/animation.html) | Trung bình | Union-Find components, then match value counts inside each component |
 | 1728 | [Cat and Mouse II](#p1728) · [▶ Hoạt hình](../../hard/1728-cat-and-mouse-ii/animation.html) | Khó | Retrograde BFS over game states (topological-sort minimax) |
-| 1733 | [Minimum Number of People to Teach](#p1733) | Trung bình | Collect users in broken friendships, teach their most common language |
+| 1733 | [Minimum Number of People to Teach](#p1733) · [▶ Hoạt hình](../../medium/1733-minimum-number-of-people-to-teach/animation.html) | Trung bình | Collect users in broken friendships, teach their most common language |
 | 1761 | [Minimum Degree of a Connected Trio in a Graph](#p1761) · [▶ Hoạt hình](../../hard/1761-minimum-degree-of-a-connected-trio-in-a-graph/animation.html) | Khó | Degree counts plus a common-neighbour check per edge |
-| 1765 | [Map of Highest Peak](#p1765) | Trung bình | Multi-source BFS from all water cells |
+| 1765 | [Map of Highest Peak](#p1765) · [▶ Hoạt hình](../../medium/1765-map-of-highest-peak/animation.html) | Trung bình | Multi-source BFS from all water cells |
 | 1782 | [Count Pairs Of Nodes](#p1782) · [▶ Hoạt hình](../../hard/1782-count-pairs-of-nodes/animation.html) | Khó | Two pointers on sorted degrees, then correct connected pairs |
-| 1786 | [Number of Restricted Paths From First to Last Node](#p1786) | Trung bình | Dijkstra from the last node, then DP in order of distance |
+| 1786 | [Number of Restricted Paths From First to Last Node](#p1786) · [▶ Hoạt hình](../../medium/1786-number-of-restricted-paths-from-first-to-last-node/animation.html) | Trung bình | Dijkstra from the last node, then DP in order of distance |
 | 1857 | [Largest Color Value in a Directed Graph](#p1857) · [▶ Hoạt hình](../../hard/1857-largest-color-value-in-a-directed-graph/animation.html) | Khó | Topological sort with per-color DP |
-| 1905 | [Count Sub Islands](#p1905) | Trung bình | Flood fill each island of grid2 and check it against grid1 |
-| 1926 | [Nearest Exit from Entrance in Maze](#p1926) | Trung bình | BFS from the entrance, stop at the first border cell |
+| 1905 | [Count Sub Islands](#p1905) · [▶ Hoạt hình](../../medium/1905-count-sub-islands/animation.html) | Trung bình | Flood fill each island of grid2 and check it against grid1 |
+| 1926 | [Nearest Exit from Entrance in Maze](#p1926) · [▶ Hoạt hình](../../medium/1926-nearest-exit-from-entrance-in-maze/animation.html) | Trung bình | BFS from the entrance, stop at the first border cell |
 | 1970 | [Last Day Where You Can Still Cross](#p1970) · [▶ Hoạt hình](../../hard/1970-last-day-where-you-can-still-cross/animation.html) | Khó | Reverse time + Union-Find with virtual top and bottom nodes |
 | 1971 | [Find if Path Exists in Graph](#p1971) | Dễ | Union-Find connectivity |
-| 1976 | [Number of Ways to Arrive at Destination](#p1976) | Trung bình | Dijkstra that also counts shortest paths per node |
-| 1992 | [Find All Groups of Farmland](#p1992) | Trung bình | Detect rectangle top-left corners, then extend |
-| 2039 | [The Time When the Network Becomes Idle](#p2039) | Trung bình | BFS distances, then a formula for the last resend |
+| 1976 | [Number of Ways to Arrive at Destination](#p1976) · [▶ Hoạt hình](../../medium/1976-number-of-ways-to-arrive-at-destination/animation.html) | Trung bình | Dijkstra that also counts shortest paths per node |
+| 1992 | [Find All Groups of Farmland](#p1992) · [▶ Hoạt hình](../../medium/1992-find-all-groups-of-farmland/animation.html) | Trung bình | Detect rectangle top-left corners, then extend |
+| 2039 | [The Time When the Network Becomes Idle](#p2039) · [▶ Hoạt hình](../../medium/2039-the-time-when-the-network-becomes-idle/animation.html) | Trung bình | BFS distances, then a formula for the last resend |
 | 2045 | [Second Minimum Time to Reach Destination](#p2045) · [▶ Hoạt hình](../../hard/2045-second-minimum-time-to-reach-destination/animation.html) | Khó | BFS keeping the two smallest distinct edge counts per node |
-| 2049 | [Count Nodes With the Highest Score](#p2049) | Trung bình | Subtree sizes, product of the remaining parts |
+| 2049 | [Count Nodes With the Highest Score](#p2049) · [▶ Hoạt hình](../../medium/2049-count-nodes-with-the-highest-score/animation.html) | Trung bình | Subtree sizes, product of the remaining parts |
 | 2050 | [Parallel Courses III](#p2050) · [▶ Hoạt hình](../../hard/2050-parallel-courses-iii/animation.html) | Khó | Kahn topological order with longest-path DP |
-| 2059 | [Minimum Operations to Convert Number](#p2059) | Trung bình | BFS over the values 0..1000 |
+| 2059 | [Minimum Operations to Convert Number](#p2059) · [▶ Hoạt hình](../../medium/2059-minimum-operations-to-convert-number/animation.html) | Trung bình | BFS over the values 0..1000 |
 | 2076 | [Process Restricted Friend Requests](#p2076) · [▶ Hoạt hình](../../hard/2076-process-restricted-friend-requests/animation.html) | Khó | Union-find, check every restriction before each merge |
 | 2092 | [Find All People With Secret](#p2092) · [▶ Hoạt hình](../../hard/2092-find-all-people-with-secret/animation.html) | Khó | Union-find per time group, resetting people who did not learn it |
 | 2097 | [Valid Arrangement of Pairs](#p2097) · [▶ Hoạt hình](../../hard/2097-valid-arrangement-of-pairs/animation.html) | Khó | Eulerian path (Hierholzer's algorithm) |
-| 2101 | [Detonate the Maximum Bombs](#p2101) | Trung bình | Directed reach graph, DFS from every bomb |
-| 2115 | [Find All Possible Recipes from Given Supplies](#p2115) | Trung bình | Topological sort (Kahn's algorithm) from the supplies |
+| 2101 | [Detonate the Maximum Bombs](#p2101) · [▶ Hoạt hình](../../medium/2101-detonate-the-maximum-bombs/animation.html) | Trung bình | Directed reach graph, DFS from every bomb |
+| 2115 | [Find All Possible Recipes from Given Supplies](#p2115) · [▶ Hoạt hình](../../medium/2115-find-all-possible-recipes-from-given-supplies/animation.html) | Trung bình | Topological sort (Kahn's algorithm) from the supplies |
 | 2127 | [Maximum Employees to Be Invited to a Meeting](#p2127) · [▶ Hoạt hình](../../hard/2127-maximum-employees-to-be-invited-to-a-meeting/animation.html) | Khó | Functional graph: topological peel, largest cycle vs. 2-cycles with longest tails |
-| 2146 | [K Highest Ranked Items Within a Price Range](#p2146) | Trung bình | Level-by-level BFS, sort each level by (price, row, column) |
-| 2192 | [All Ancestors of a Node in a Directed Acyclic Graph](#p2192) | Trung bình | DFS from every node in increasing order |
+| 2146 | [K Highest Ranked Items Within a Price Range](#p2146) · [▶ Hoạt hình](../../medium/2146-k-highest-ranked-items-within-a-price-range/animation.html) | Trung bình | Level-by-level BFS, sort each level by (price, row, column) |
+| 2192 | [All Ancestors of a Node in a Directed Acyclic Graph](#p2192) · [▶ Hoạt hình](../../medium/2192-all-ancestors-of-a-node-in-a-directed-acyclic-graph/animation.html) | Trung bình | DFS from every node in increasing order |
 | 2203 | [Minimum Weighted Subgraph With the Required Paths](#p2203) · [▶ Hoạt hình](../../hard/2203-minimum-weighted-subgraph-with-the-required-paths/animation.html) | Khó | Three Dijkstra runs (one on the reversed graph), meet at a node |
 | 2242 | [Maximum Score of a Node Sequence](#p2242) · [▶ Hoạt hình](../../hard/2242-maximum-score-of-a-node-sequence/animation.html) | Khó | Enumerate the middle edge; keep the top 3 neighbours of each node |
 | 2258 | [Escape the Spreading Fire](#p2258) · [▶ Hoạt hình](../../hard/2258-escape-the-spreading-fire/animation.html) | Khó | Two BFS passes (fire, person) and the slack at the safehouse |
 | 2290 | [Minimum Obstacle Removal to Reach Corner](#p2290) · [▶ Hoạt hình](../../hard/2290-minimum-obstacle-removal-to-reach-corner/animation.html) | Khó | 0-1 BFS with a deque on a grid |
-| 2316 | [Count Unreachable Pairs of Nodes in an Undirected Graph](#p2316) | Trung bình | Union-Find component sizes |
+| 2316 | [Count Unreachable Pairs of Nodes in an Undirected Graph](#p2316) · [▶ Hoạt hình](../../medium/2316-count-unreachable-pairs-of-nodes-in-an-undirected-graph/animation.html) | Trung bình | Union-Find component sizes |
 | 2322 | [Minimum Score After Removals on a Tree](#p2322) · [▶ Hoạt hình](../../hard/2322-minimum-score-after-removals-on-a-tree/animation.html) | Khó | Subtree XOR with DFS entry/exit times |
-| 2359 | [Find Closest Node to Given Two Nodes](#p2359) | Trung bình | Walk both functional-graph paths, minimise the larger distance |
+| 2359 | [Find Closest Node to Given Two Nodes](#p2359) · [▶ Hoạt hình](../../medium/2359-find-closest-node-to-given-two-nodes/animation.html) | Trung bình | Walk both functional-graph paths, minimise the larger distance |
 | 2360 | [Longest Cycle in a Graph](#p2360) · [▶ Hoạt hình](../../hard/2360-longest-cycle-in-a-graph/animation.html) | Khó | Walk each functional-graph path once with global timestamps |
-| 2368 | [Reachable Nodes With Restrictions](#p2368) | Trung bình | BFS from node 0 with restricted nodes pre-marked as visited |
-| 2374 | [Node With Highest Edge Score](#p2374) | Trung bình | Accumulate scores in an array, then argmax with ties to the smaller index |
+| 2368 | [Reachable Nodes With Restrictions](#p2368) · [▶ Hoạt hình](../../medium/2368-reachable-nodes-with-restrictions/animation.html) | Trung bình | BFS from node 0 with restricted nodes pre-marked as visited |
+| 2374 | [Node With Highest Edge Score](#p2374) · [▶ Hoạt hình](../../medium/2374-node-with-highest-edge-score/animation.html) | Trung bình | Accumulate scores in an array, then argmax with ties to the smaller index |
 | 2392 | [Build a Matrix With Conditions](#p2392) · [▶ Hoạt hình](../../hard/2392-build-a-matrix-with-conditions/animation.html) | Khó | Two independent topological sorts (rows and columns) |
 | 2421 | [Number of Good Paths](#p2421) · [▶ Hoạt hình](../../hard/2421-number-of-good-paths/animation.html) | Khó | Union-Find adding nodes in increasing value order |
 | 2440 | [Create Components With Same Value](#p2440) · [▶ Hoạt hình](../../hard/2440-create-components-with-same-value/animation.html) | Khó | Divisor enumeration + subtree sums |
@@ -257,7 +257,7 @@ flowchart TD
 | 3690 | [Split and Merge Array Transformation](#p3690) · [▶ Hoạt hình](../../medium/3690-split-and-merge-array-transformation/animation.html) | Trung bình | BFS over arrangements |
 | 3873 | [Maximum Points Activated with One Addition](#p3873) · [▶ Hoạt hình](../../hard/3873-maximum-points-activated-with-one-addition/animation.html) | Khó | Union-find on rows and columns, join the two largest components |
 | 3887 | [Incremental Even-Weighted Cycle Queries](#p3887) · [▶ Hoạt hình](../../hard/3887-incremental-even-weighted-cycle-queries/animation.html) | Khó | Union-Find with parity |
-| 3898 | [Find the Degree of Each Vertex](#p3898) | Dễ | Row sums of the adjacency matrix |
+| 3898 | [Find the Degree of Each Vertex](#p3898) · [▶ Hoạt hình](../../easy/3898-find-the-degree-of-each-vertex/animation.html) | Dễ | Row sums of the adjacency matrix |
 | 3905 | [Multi Source Flood Fill](#p3905) · [▶ Hoạt hình](../../medium/3905-multi-source-flood-fill/animation.html) | Trung bình | Multi-source BFS seeded by decreasing colour |
 | 3910 | [Count Connected Subgraphs with Even Node Sum](#p3910) · [▶ Hoạt hình](../../hard/3910-count-connected-subgraphs-with-even-node-sum/animation.html) | Khó | Subset enumeration with bitmask flood fill |
 | 3928 | [Minimum Cost to Buy Apples II](#p3928) · [▶ Hoạt hình](../../hard/3928-minimum-cost-to-buy-apples-ii/animation.html) | Khó | Per-source Dijkstra on a two-layer state graph |
@@ -529,7 +529,7 @@ flowchart TD
 
 ## <a id="p0130"></a>130. Surrounded Regions
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/surrounded-regions/) · [Lời giải 4 ngôn ngữ](../../medium/0130-surrounded-regions/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/surrounded-regions/) · [Lời giải 4 ngôn ngữ](../../medium/0130-surrounded-regions/) · **[▶ Xem hoạt hình](../../medium/0130-surrounded-regions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -773,7 +773,7 @@ Mỗi cạnh vô hướng xuất hiện hai lần (từ hai đầu), và mỗi l
 
 ## <a id="p0200"></a>200. Number of Islands
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-islands/) · [Lời giải 4 ngôn ngữ](../../medium/0200-number-of-islands/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-islands/) · [Lời giải 4 ngôn ngữ](../../medium/0200-number-of-islands/) · **[▶ Xem hoạt hình](../../medium/0200-number-of-islands/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -901,7 +901,7 @@ flowchart TD
 
 ## <a id="p0207"></a>207. Course Schedule
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule/) · [Lời giải 4 ngôn ngữ](../../medium/0207-course-schedule/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule/) · [Lời giải 4 ngôn ngữ](../../medium/0207-course-schedule/) · **[▶ Xem hoạt hình](../../medium/0207-course-schedule/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1019,7 +1019,7 @@ Với đồ thị bên phải, ban đầu không môn nào có bậc vào 0, hà
 
 ## <a id="p0210"></a>210. Course Schedule II
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0210-course-schedule-ii/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0210-course-schedule-ii/) · **[▶ Xem hoạt hình](../../medium/0210-course-schedule-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1132,7 +1132,7 @@ flowchart TD
 
 ## <a id="p0310"></a>310. Minimum Height Trees
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-height-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0310-minimum-height-trees/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-height-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0310-minimum-height-trees/) · **[▶ Xem hoạt hình](../../medium/0310-minimum-height-trees/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1466,7 +1466,7 @@ Sắp xếp danh sách kề **giảm dần** để lấy phần tử nhỏ nhấ
 
 ## <a id="p0399"></a>399. Evaluate Division
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Shortest Path, Bellman–Ford Algorithm, Floyd–Warshall Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-division/) · [Lời giải 4 ngôn ngữ](../../medium/0399-evaluate-division/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Shortest Path, Bellman–Ford Algorithm, Floyd–Warshall Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-division/) · [Lời giải 4 ngôn ngữ](../../medium/0399-evaluate-division/) · **[▶ Xem hoạt hình](../../medium/0399-evaluate-division/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1705,7 +1705,7 @@ flowchart LR
 
 ## <a id="p0417"></a>417. Pacific Atlantic Water Flow
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/pacific-atlantic-water-flow/) · [Lời giải 4 ngôn ngữ](../../medium/0417-pacific-atlantic-water-flow/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/pacific-atlantic-water-flow/) · [Lời giải 4 ngôn ngữ](../../medium/0417-pacific-atlantic-water-flow/) · **[▶ Xem hoạt hình](../../medium/0417-pacific-atlantic-water-flow/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1819,7 +1819,7 @@ Ví dụ: ô ở giữa một "lòng chảo" (thấp hơn mọi hàng xóm) khô
 
 ## <a id="p0433"></a>433. Minimum Genetic Mutation
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-genetic-mutation/) · [Lời giải 4 ngôn ngữ](../../medium/0433-minimum-genetic-mutation/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-genetic-mutation/) · [Lời giải 4 ngôn ngữ](../../medium/0433-minimum-genetic-mutation/) · **[▶ Xem hoạt hình](../../medium/0433-minimum-genetic-mutation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2158,7 +2158,7 @@ flowchart TD
 
 ## <a id="p0542"></a>542. 01 Matrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/01-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0542-01-matrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/01-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0542-01-matrix/) · **[▶ Xem hoạt hình](../../medium/0542-01-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2269,7 +2269,7 @@ flowchart TD
 
 ## <a id="p0547"></a>547. Number of Provinces
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-provinces/) · [Lời giải 4 ngôn ngữ](../../medium/0547-number-of-provinces/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-provinces/) · [Lời giải 4 ngôn ngữ](../../medium/0547-number-of-provinces/) · **[▶ Xem hoạt hình](../../medium/0547-number-of-provinces/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2495,7 +2495,7 @@ flowchart TD
 
 ## <a id="p0684"></a>684. Redundant Connection
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/redundant-connection/) · [Lời giải 4 ngôn ngữ](../../medium/0684-redundant-connection/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/redundant-connection/) · [Lời giải 4 ngôn ngữ](../../medium/0684-redundant-connection/) · **[▶ Xem hoạt hình](../../medium/0684-redundant-connection/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2725,7 +2725,7 @@ Bỏ `[2,1]` thì còn `3 → 1 → 4 → 2`, một cây có gốc 3. Nếu bỏ
 
 ## <a id="p0690"></a>690. Employee Importance
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/employee-importance/) · [Lời giải 4 ngôn ngữ](../../medium/0690-employee-importance/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/employee-importance/) · [Lời giải 4 ngôn ngữ](../../medium/0690-employee-importance/) · **[▶ Xem hoạt hình](../../medium/0690-employee-importance/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2838,7 +2838,7 @@ Nếu hỏi mã số 2 thì chỉ duyệt cây con {2, 4}, ra 4. Điểm có th�
 
 ## <a id="p0695"></a>695. Max Area of Island
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/max-area-of-island/) · [Lời giải 4 ngôn ngữ](../../medium/0695-max-area-of-island/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/max-area-of-island/) · [Lời giải 4 ngôn ngữ](../../medium/0695-max-area-of-island/) · **[▶ Xem hoạt hình](../../medium/0695-max-area-of-island/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2952,7 +2952,7 @@ flowchart TD
 
 ## <a id="p0721"></a>721. Accounts Merge
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/accounts-merge/) · [Lời giải 4 ngôn ngữ](../../medium/0721-accounts-merge/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/accounts-merge/) · [Lời giải 4 ngôn ngữ](../../medium/0721-accounts-merge/) · **[▶ Xem hoạt hình](../../medium/0721-accounts-merge/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3067,7 +3067,7 @@ flowchart TD
 
 ## <a id="p0743"></a>743. Network Delay Time
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/network-delay-time/) · [Lời giải 4 ngôn ngữ](../../medium/0743-network-delay-time/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/network-delay-time/) · [Lời giải 4 ngôn ngữ](../../medium/0743-network-delay-time/) · **[▶ Xem hoạt hình](../../medium/0743-network-delay-time/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3303,7 +3303,7 @@ flowchart LR
 
 ## <a id="p0752"></a>752. Open the Lock
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/open-the-lock/) · [Lời giải 4 ngôn ngữ](../../medium/0752-open-the-lock/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Breadth-First Search, Bidirectional Search · [Đề bài trên LeetCode](https://leetcode.com/problems/open-the-lock/) · [Lời giải 4 ngôn ngữ](../../medium/0752-open-the-lock/) · **[▶ Xem hoạt hình](../../medium/0752-open-the-lock/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3769,7 +3769,7 @@ So sánh ba hướng: tìm kiếm nhị phân hỏi "t này đủ chưa?" nhiề
 
 ## <a id="p0785"></a>785. Is Graph Bipartite?
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/is-graph-bipartite/) · [Lời giải 4 ngôn ngữ](../../medium/0785-is-graph-bipartite/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/is-graph-bipartite/) · [Lời giải 4 ngôn ngữ](../../medium/0785-is-graph-bipartite/) · **[▶ Xem hoạt hình](../../medium/0785-is-graph-bipartite/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3889,7 +3889,7 @@ flowchart TD
 
 ## <a id="p0787"></a>787. Cheapest Flights Within K Stops
 
-**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/cheapest-flights-within-k-stops/) · [Lời giải 4 ngôn ngữ](../../medium/0787-cheapest-flights-within-k-stops/)
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path · [Đề bài trên LeetCode](https://leetcode.com/problems/cheapest-flights-within-k-stops/) · [Lời giải 4 ngôn ngữ](../../medium/0787-cheapest-flights-within-k-stops/) · **[▶ Xem hoạt hình](../../medium/0787-cheapest-flights-within-k-stops/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4010,7 +4010,7 @@ flowchart TD
 
 ## <a id="p0797"></a>797. All Paths From Source to Target
 
-**Độ khó:** Trung bình · **Tag:** Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/all-paths-from-source-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/0797-all-paths-from-source-to-target/)
+**Độ khó:** Trung bình · **Tag:** Backtracking, Depth-First Search, Breadth-First Search, Graph Theory, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/all-paths-from-source-to-target/) · [Lời giải 4 ngôn ngữ](../../medium/0797-all-paths-from-source-to-target/) · **[▶ Xem hoạt hình](../../medium/0797-all-paths-from-source-to-target/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4123,7 +4123,7 @@ flowchart TD
 
 ## <a id="p0802"></a>802. Find Eventual Safe States
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-eventual-safe-states/) · [Lời giải 4 ngôn ngữ](../../medium/0802-find-eventual-safe-states/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Kosaraju's Algorithm, Tarjan's SCC Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-eventual-safe-states/) · [Lời giải 4 ngôn ngữ](../../medium/0802-find-eventual-safe-states/) · **[▶ Xem hoạt hình](../../medium/0802-find-eventual-safe-states/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4794,7 +4794,7 @@ flowchart TD
 
 ## <a id="p0841"></a>841. Keys and Rooms
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/keys-and-rooms/) · [Lời giải 4 ngôn ngữ](../../medium/0841-keys-and-rooms/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/keys-and-rooms/) · [Lời giải 4 ngôn ngữ](../../medium/0841-keys-and-rooms/) · **[▶ Xem hoạt hình](../../medium/0841-keys-and-rooms/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5142,7 +5142,7 @@ flowchart TD
 
 ## <a id="p0851"></a>851. Loud and Rich
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/loud-and-rich/) · [Lời giải 4 ngôn ngữ](../../medium/0851-loud-and-rich/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/loud-and-rich/) · [Lời giải 4 ngôn ngữ](../../medium/0851-loud-and-rich/) · **[▶ Xem hoạt hình](../../medium/0851-loud-and-rich/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5608,7 +5608,7 @@ Ví dụ: cạnh `(0, 1, 10)`, `(0, 2, 1)`, `(1, 2, 2)`, `maxMoves = 6`. Dijkstr
 
 ## <a id="p0886"></a>886. Possible Bipartition
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/possible-bipartition/) · [Lời giải 4 ngôn ngữ](../../medium/0886-possible-bipartition/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/possible-bipartition/) · [Lời giải 4 ngôn ngữ](../../medium/0886-possible-bipartition/) · **[▶ Xem hoạt hình](../../medium/0886-possible-bipartition/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5716,7 +5716,7 @@ flowchart TD
 
 ## <a id="p0909"></a>909. Snakes and Ladders
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/snakes-and-ladders/) · [Lời giải 4 ngôn ngữ](../../medium/0909-snakes-and-ladders/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/snakes-and-ladders/) · [Lời giải 4 ngôn ngữ](../../medium/0909-snakes-and-ladders/) · **[▶ Xem hoạt hình](../../medium/0909-snakes-and-ladders/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6070,7 +6070,7 @@ flowchart TD
 
 ## <a id="p0934"></a>934. Shortest Bridge
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-bridge/) · [Lời giải 4 ngôn ngữ](../../medium/0934-shortest-bridge/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-bridge/) · [Lời giải 4 ngôn ngữ](../../medium/0934-shortest-bridge/) · **[▶ Xem hoạt hình](../../medium/0934-shortest-bridge/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6181,7 +6181,7 @@ flowchart LR
 
 ## <a id="p0947"></a>947. Most Stones Removed with Same Row or Column
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Depth-First Search, Union-Find, Graph Theory, Bipartite Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) · [Lời giải 4 ngôn ngữ](../../medium/0947-most-stones-removed-with-same-row-or-column/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Depth-First Search, Union-Find, Graph Theory, Bipartite Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) · [Lời giải 4 ngôn ngữ](../../medium/0947-most-stones-removed-with-same-row-or-column/) · **[▶ Xem hoạt hình](../../medium/0947-most-stones-removed-with-same-row-or-column/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6409,7 +6409,7 @@ flowchart TD
 
 ## <a id="p0959"></a>959. Regions Cut By Slashes
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Planar Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/regions-cut-by-slashes/) · [Lời giải 4 ngôn ngữ](../../medium/0959-regions-cut-by-slashes/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Planar Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/regions-cut-by-slashes/) · [Lời giải 4 ngôn ngữ](../../medium/0959-regions-cut-by-slashes/) · **[▶ Xem hoạt hình](../../medium/0959-regions-cut-by-slashes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6525,7 +6525,7 @@ Ví dụ lưới `["/\\", "\\/"]` (một hình thoi ở giữa): 4 góc bị c�
 
 ## <a id="p0990"></a>990. Satisfiability of Equality Equations
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/satisfiability-of-equality-equations/) · [Lời giải 4 ngôn ngữ](../../medium/0990-satisfiability-of-equality-equations/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/satisfiability-of-equality-equations/) · [Lời giải 4 ngôn ngữ](../../medium/0990-satisfiability-of-equality-equations/) · **[▶ Xem hoạt hình](../../medium/0990-satisfiability-of-equality-equations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6641,7 +6641,7 @@ flowchart TD
 
 ## <a id="p0994"></a>994. Rotting Oranges
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rotting-oranges/) · [Lời giải 4 ngôn ngữ](../../medium/0994-rotting-oranges/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/rotting-oranges/) · [Lời giải 4 ngôn ngữ](../../medium/0994-rotting-oranges/) · **[▶ Xem hoạt hình](../../medium/0994-rotting-oranges/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6749,7 +6749,7 @@ flowchart TD
 
 ## <a id="p1020"></a>1020. Number of Enclaves
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-enclaves/) · [Lời giải 4 ngôn ngữ](../../medium/1020-number-of-enclaves/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-enclaves/) · [Lời giải 4 ngôn ngữ](../../medium/1020-number-of-enclaves/) · **[▶ Xem hoạt hình](../../medium/1020-number-of-enclaves/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6862,7 +6862,7 @@ flowchart TD
 
 ## <a id="p1034"></a>1034. Coloring A Border
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/coloring-a-border/) · [Lời giải 4 ngôn ngữ](../../medium/1034-coloring-a-border/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/coloring-a-border/) · [Lời giải 4 ngôn ngữ](../../medium/1034-coloring-a-border/) · **[▶ Xem hoạt hình](../../medium/1034-coloring-a-border/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7100,7 +7100,7 @@ flowchart TD
 
 ## <a id="p1042"></a>1042. Flower Planting With No Adjacent
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Graph Coloring · [Đề bài trên LeetCode](https://leetcode.com/problems/flower-planting-with-no-adjacent/) · [Lời giải 4 ngôn ngữ](../../medium/1042-flower-planting-with-no-adjacent/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Graph Coloring · [Đề bài trên LeetCode](https://leetcode.com/problems/flower-planting-with-no-adjacent/) · [Lời giải 4 ngôn ngữ](../../medium/1042-flower-planting-with-no-adjacent/) · **[▶ Xem hoạt hình](../../medium/1042-flower-planting-with-no-adjacent/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7211,7 +7211,7 @@ flowchart TD
 
 ## <a id="p1061"></a>1061. Lexicographically Smallest Equivalent String
 
-**Độ khó:** Trung bình · **Tag:** String, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) · [Lời giải 4 ngôn ngữ](../../medium/1061-lexicographically-smallest-equivalent-string/)
+**Độ khó:** Trung bình · **Tag:** String, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) · [Lời giải 4 ngôn ngữ](../../medium/1061-lexicographically-smallest-equivalent-string/) · **[▶ Xem hoạt hình](../../medium/1061-lexicographically-smallest-equivalent-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7324,7 +7324,7 @@ flowchart TD
 
 ## <a id="p1091"></a>1091. Shortest Path in Binary Matrix
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/1091-shortest-path-in-binary-matrix/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-in-binary-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/1091-shortest-path-in-binary-matrix/) · **[▶ Xem hoạt hình](../../medium/1091-shortest-path-in-binary-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7446,7 +7446,7 @@ flowchart TD
 
 ## <a id="p1129"></a>1129. Shortest Path with Alternating Colors
 
-**Độ khó:** Trung bình · **Tag:** Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-with-alternating-colors/) · [Lời giải 4 ngôn ngữ](../../medium/1129-shortest-path-with-alternating-colors/)
+**Độ khó:** Trung bình · **Tag:** Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-path-with-alternating-colors/) · [Lời giải 4 ngôn ngữ](../../medium/1129-shortest-path-with-alternating-colors/) · **[▶ Xem hoạt hình](../../medium/1129-shortest-path-with-alternating-colors/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7555,7 +7555,7 @@ flowchart TD
 
 ## <a id="p1162"></a>1162. As Far from Land as Possible
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/as-far-from-land-as-possible/) · [Lời giải 4 ngôn ngữ](../../medium/1162-as-far-from-land-as-possible/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/as-far-from-land-as-possible/) · [Lời giải 4 ngôn ngữ](../../medium/1162-as-far-from-land-as-possible/) · **[▶ Xem hoạt hình](../../medium/1162-as-far-from-land-as-possible/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7785,7 +7785,7 @@ flowchart TD
 
 ## <a id="p1202"></a>1202. Smallest String With Swaps
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-string-with-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/1202-smallest-string-with-swaps/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-string-with-swaps/) · [Lời giải 4 ngôn ngữ](../../medium/1202-smallest-string-with-swaps/) · **[▶ Xem hoạt hình](../../medium/1202-smallest-string-with-swaps/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8146,7 +8146,7 @@ flowchart LR
 
 ## <a id="p1254"></a>1254. Number of Closed Islands
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-closed-islands/) · [Lời giải 4 ngôn ngữ](../../medium/1254-number-of-closed-islands/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-closed-islands/) · [Lời giải 4 ngôn ngữ](../../medium/1254-number-of-closed-islands/) · **[▶ Xem hoạt hình](../../medium/1254-number-of-closed-islands/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8398,7 +8398,7 @@ Tại sao đúng: mọi trạng thái trong tầng `d` đều có chi phí `d`, 
 
 ## <a id="p1267"></a>1267. Count Servers that Communicate
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-servers-that-communicate/) · [Lời giải 4 ngôn ngữ](../../medium/1267-count-servers-that-communicate/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-servers-that-communicate/) · [Lời giải 4 ngôn ngữ](../../medium/1267-count-servers-that-communicate/) · **[▶ Xem hoạt hình](../../medium/1267-count-servers-that-communicate/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8885,7 +8885,7 @@ Hộp 1 là trường hợp "có hộp trước, chìa sau": nếu chỉ kiểm 
 
 ## <a id="p1306"></a>1306. Jump Game III
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/jump-game-iii/) · [Lời giải 4 ngôn ngữ](../../medium/1306-jump-game-iii/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/jump-game-iii/) · [Lời giải 4 ngôn ngữ](../../medium/1306-jump-game-iii/) · **[▶ Xem hoạt hình](../../medium/1306-jump-game-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9003,7 +9003,7 @@ Ví dụ `arr = [3, 0, 2, 1, 2]`, `start = 2`: từ 2 tới 0 và 4; từ 0 ch�
 
 ## <a id="p1311"></a>1311. Get Watched Videos by Your Friends
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/get-watched-videos-by-your-friends/) · [Lời giải 4 ngôn ngữ](../../medium/1311-get-watched-videos-by-your-friends/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search, Graph Theory, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/get-watched-videos-by-your-friends/) · [Lời giải 4 ngôn ngữ](../../medium/1311-get-watched-videos-by-your-friends/) · **[▶ Xem hoạt hình](../../medium/1311-get-watched-videos-by-your-friends/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9125,7 +9125,7 @@ Người 3 tới được qua cả người 1 lẫn người 2, nhưng nhờ `se
 
 ## <a id="p1319"></a>1319. Number of Operations to Make Network Connected
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) · [Lời giải 4 ngôn ngữ](../../medium/1319-number-of-operations-to-make-network-connected/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) · [Lời giải 4 ngôn ngữ](../../medium/1319-number-of-operations-to-make-network-connected/) · **[▶ Xem hoạt hình](../../medium/1319-number-of-operations-to-make-network-connected/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9242,7 +9242,7 @@ Có 3 thành phần nên cần 2 thao tác. Thành phần 1 có 4 đỉnh nhưng
 
 ## <a id="p1334"></a>1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance
 
-**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Shortest Path, Dijkstra's Algorithm, Bellman–Ford Algorithm, Floyd–Warshall Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) · [Lời giải 4 ngôn ngữ](../../medium/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/)
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Shortest Path, Dijkstra's Algorithm, Bellman–Ford Algorithm, Floyd–Warshall Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) · [Lời giải 4 ngôn ngữ](../../medium/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) · **[▶ Xem hoạt hình](../../medium/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9472,7 +9472,7 @@ flowchart TD
 
 ## <a id="p1361"></a>1361. Validate Binary Tree Nodes
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-binary-tree-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/1361-validate-binary-tree-nodes/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-binary-tree-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/1361-validate-binary-tree-nodes/) · **[▶ Xem hoạt hình](../../medium/1361-validate-binary-tree-nodes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9697,7 +9697,7 @@ flowchart TD
 
 ## <a id="p1376"></a>1376. Time Needed to Inform All Employees
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-inform-all-employees/) · [Lời giải 4 ngôn ngữ](../../medium/1376-time-needed-to-inform-all-employees/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-inform-all-employees/) · [Lời giải 4 ngôn ngữ](../../medium/1376-time-needed-to-inform-all-employees/) · **[▶ Xem hoạt hình](../../medium/1376-time-needed-to-inform-all-employees/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9943,7 +9943,7 @@ Với `t = 2, target = 4`: `d = 2 = t`, đáp án 1/6. Với `t = 1, target = 7`
 
 ## <a id="p1391"></a>1391. Check if There is a Valid Path in a Grid
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-there-is-a-valid-path-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1391-check-if-there-is-a-valid-path-in-a-grid/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-there-is-a-valid-path-in-a-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1391-check-if-there-is-a-valid-path-in-a-grid/) · **[▶ Xem hoạt hình](../../medium/1391-check-if-there-is-a-valid-path-in-a-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10065,7 +10065,7 @@ flowchart TD
 
 ## <a id="p1443"></a>1443. Minimum Time to Collect All Apples in a Tree
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1443-minimum-time-to-collect-all-apples-in-a-tree/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1443-minimum-time-to-collect-all-apples-in-a-tree/) · **[▶ Xem hoạt hình](../../medium/1443-minimum-time-to-collect-all-apples-in-a-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10184,7 +10184,7 @@ flowchart TD
 
 ## <a id="p1462"></a>1462. Course Schedule IV
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-iv/) · [Lời giải 4 ngôn ngữ](../../medium/1462-course-schedule-iv/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/course-schedule-iv/) · [Lời giải 4 ngôn ngữ](../../medium/1462-course-schedule-iv/) · **[▶ Xem hoạt hình](../../medium/1462-course-schedule-iv/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10301,7 +10301,7 @@ flowchart TD
 
 ## <a id="p1466"></a>1466. Reorder Routes to Make All Paths Lead to the City Zero
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/) · [Lời giải 4 ngôn ngữ](../../medium/1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/) · [Lời giải 4 ngôn ngữ](../../medium/1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero/) · **[▶ Xem hoạt hình](../../medium/1466-reorder-routes-to-make-all-paths-lead-to-the-city-zero/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10520,7 +10520,7 @@ flowchart LR
 
 ## <a id="p1514"></a>1514. Path with Maximum Probability
 
-**Độ khó:** Trung bình · **Tag:** Array, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/path-with-maximum-probability/) · [Lời giải 4 ngôn ngữ](../../medium/1514-path-with-maximum-probability/)
+**Độ khó:** Trung bình · **Tag:** Array, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/path-with-maximum-probability/) · [Lời giải 4 ngôn ngữ](../../medium/1514-path-with-maximum-probability/) · **[▶ Xem hoạt hình](../../medium/1514-path-with-maximum-probability/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10648,7 +10648,7 @@ flowchart TD
 
 ## <a id="p1519"></a>1519. Number of Nodes in the Sub-Tree With the Same Label
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Counting, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/) · [Lời giải 4 ngôn ngữ](../../medium/1519-number-of-nodes-in-the-sub-tree-with-the-same-label/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Counting, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-nodes-in-the-sub-tree-with-the-same-label/) · [Lời giải 4 ngôn ngữ](../../medium/1519-number-of-nodes-in-the-sub-tree-with-the-same-label/) · **[▶ Xem hoạt hình](../../medium/1519-number-of-nodes-in-the-sub-tree-with-the-same-label/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10776,7 +10776,7 @@ flowchart LR
 
 ## <a id="p1559"></a>1559. Detect Cycles in 2D Grid
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-cycles-in-2d-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1559-detect-cycles-in-2d-grid/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-cycles-in-2d-grid/) · [Lời giải 4 ngôn ngữ](../../medium/1559-detect-cycles-in-2d-grid/) · **[▶ Xem hoạt hình](../../medium/1559-detect-cycles-in-2d-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11132,7 +11132,7 @@ flowchart LR
 
 ## <a id="p1584"></a>1584. Min Cost to Connect All Points
 
-**Độ khó:** Trung bình · **Tag:** Array, Union-Find, Graph Theory, Minimum Spanning Tree, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/min-cost-to-connect-all-points/) · [Lời giải 4 ngôn ngữ](../../medium/1584-min-cost-to-connect-all-points/)
+**Độ khó:** Trung bình · **Tag:** Array, Union-Find, Graph Theory, Minimum Spanning Tree, Prim's Algorithm, Kruskal's Algorithm, Borůvka's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/min-cost-to-connect-all-points/) · [Lời giải 4 ngôn ngữ](../../medium/1584-min-cost-to-connect-all-points/) · **[▶ Xem hoạt hình](../../medium/1584-min-cost-to-connect-all-points/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11366,7 +11366,7 @@ flowchart TD
 
 ## <a id="p1615"></a>1615. Maximal Network Rank
 
-**Độ khó:** Trung bình · **Tag:** Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-network-rank/) · [Lời giải 4 ngôn ngữ](../../medium/1615-maximal-network-rank/)
+**Độ khó:** Trung bình · **Tag:** Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/maximal-network-rank/) · [Lời giải 4 ngôn ngữ](../../medium/1615-maximal-network-rank/) · **[▶ Xem hoạt hình](../../medium/1615-maximal-network-rank/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11705,7 +11705,7 @@ Nếu `threshold = 0` thì `z = 1` nối mọi thành phố với nhau, đúng n
 
 ## <a id="p1631"></a>1631. Path With Minimum Effort
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/path-with-minimum-effort/) · [Lời giải 4 ngôn ngữ](../../medium/1631-path-with-minimum-effort/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/path-with-minimum-effort/) · [Lời giải 4 ngôn ngữ](../../medium/1631-path-with-minimum-effort/) · **[▶ Xem hoạt hình](../../medium/1631-path-with-minimum-effort/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11937,7 +11937,7 @@ Sau đó giá trị 2 ở (0,2) và (2,0) không cùng hàng cùng cột nên l�
 
 ## <a id="p1654"></a>1654. Minimum Jumps to Reach Home
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-home/) · [Lời giải 4 ngôn ngữ](../../medium/1654-minimum-jumps-to-reach-home/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-jumps-to-reach-home/) · [Lời giải 4 ngôn ngữ](../../medium/1654-minimum-jumps-to-reach-home/) · **[▶ Xem hoạt hình](../../medium/1654-minimum-jumps-to-reach-home/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12285,7 +12285,7 @@ flowchart LR
 
 ## <a id="p1722"></a>1722. Minimize Hamming Distance After Swap Operations
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/) · [Lời giải 4 ngôn ngữ](../../medium/1722-minimize-hamming-distance-after-swap-operations/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Union-Find · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-hamming-distance-after-swap-operations/) · [Lời giải 4 ngôn ngữ](../../medium/1722-minimize-hamming-distance-after-swap-operations/) · **[▶ Xem hoạt hình](../../medium/1722-minimize-hamming-distance-after-swap-operations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12524,7 +12524,7 @@ Ví dụ `["M.C...F"]`: với bước nhảy chuột 4, chuột nhảy qua mèo 
 
 ## <a id="p1733"></a>1733. Minimum Number of People to Teach
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-people-to-teach/) · [Lời giải 4 ngôn ngữ](../../medium/1733-minimum-number-of-people-to-teach/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-people-to-teach/) · [Lời giải 4 ngôn ngữ](../../medium/1733-minimum-number-of-people-to-teach/) · **[▶ Xem hoạt hình](../../medium/1733-minimum-number-of-people-to-teach/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12754,7 +12754,7 @@ Bậc của bộ ba = `3 + 3 + 3 - 6 = 3`, đúng bằng ba cạnh tới `4`, `5
 
 ## <a id="p1765"></a>1765. Map of Highest Peak
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/map-of-highest-peak/) · [Lời giải 4 ngôn ngữ](../../medium/1765-map-of-highest-peak/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/map-of-highest-peak/) · [Lời giải 4 ngôn ngữ](../../medium/1765-map-of-highest-peak/) · **[▶ Xem hoạt hình](../../medium/1765-map-of-highest-peak/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12986,7 +12986,7 @@ Kiểm tra lại: cặp (1, 2) chỉ chạm 3 cạnh; cặp (1, 3) và (2, 3) c�
 
 ## <a id="p1786"></a>1786. Number of Restricted Paths From First to Last Node
 
-**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) · [Lời giải 4 ngôn ngữ](../../medium/1786-number-of-restricted-paths-from-first-to-last-node/)
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Topological Sort, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) · [Lời giải 4 ngôn ngữ](../../medium/1786-number-of-restricted-paths-from-first-to-last-node/) · **[▶ Xem hoạt hình](../../medium/1786-number-of-restricted-paths-from-first-to-last-node/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13223,7 +13223,7 @@ flowchart TD
 
 ## <a id="p1905"></a>1905. Count Sub Islands
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-sub-islands/) · [Lời giải 4 ngôn ngữ](../../medium/1905-count-sub-islands/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Union-Find, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/count-sub-islands/) · [Lời giải 4 ngôn ngữ](../../medium/1905-count-sub-islands/) · **[▶ Xem hoạt hình](../../medium/1905-count-sub-islands/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13354,7 +13354,7 @@ flowchart LR
 
 ## <a id="p1926"></a>1926. Nearest Exit from Entrance in Maze
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/) · [Lời giải 4 ngôn ngữ](../../medium/1926-nearest-exit-from-entrance-in-maze/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/) · [Lời giải 4 ngôn ngữ](../../medium/1926-nearest-exit-from-entrance-in-maze/) · **[▶ Xem hoạt hình](../../medium/1926-nearest-exit-from-entrance-in-maze/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13707,7 +13707,7 @@ flowchart TD
 
 ## <a id="p1976"></a>1976. Number of Ways to Arrive at Destination
 
-**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Topological Sort, Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/) · [Lời giải 4 ngôn ngữ](../../medium/1976-number-of-ways-to-arrive-at-destination/)
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Graph Theory, Topological Sort, Shortest Path, Dijkstra's Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/) · [Lời giải 4 ngôn ngữ](../../medium/1976-number-of-ways-to-arrive-at-destination/) · **[▶ Xem hoạt hình](../../medium/1976-number-of-ways-to-arrive-at-destination/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13824,7 +13824,7 @@ flowchart TD
 
 ## <a id="p1992"></a>1992. Find All Groups of Farmland
 
-**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-groups-of-farmland/) · [Lời giải 4 ngôn ngữ](../../medium/1992-find-all-groups-of-farmland/)
+**Độ khó:** Trung bình · **Tag:** Array, Depth-First Search, Breadth-First Search, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-groups-of-farmland/) · [Lời giải 4 ngôn ngữ](../../medium/1992-find-all-groups-of-farmland/) · **[▶ Xem hoạt hình](../../medium/1992-find-all-groups-of-farmland/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13942,7 +13942,7 @@ flowchart LR
 
 ## <a id="p2039"></a>2039. The Time When the Network Becomes Idle
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/the-time-when-the-network-becomes-idle/) · [Lời giải 4 ngôn ngữ](../../medium/2039-the-time-when-the-network-becomes-idle/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/the-time-when-the-network-becomes-idle/) · [Lời giải 4 ngôn ngữ](../../medium/2039-the-time-when-the-network-becomes-idle/) · **[▶ Xem hoạt hình](../../medium/2039-the-time-when-the-network-becomes-idle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14189,7 +14189,7 @@ flowchart TD
 
 ## <a id="p2049"></a>2049. Count Nodes With the Highest Score
 
-**Độ khó:** Trung bình · **Tag:** Array, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/count-nodes-with-the-highest-score/) · [Lời giải 4 ngôn ngữ](../../medium/2049-count-nodes-with-the-highest-score/)
+**Độ khó:** Trung bình · **Tag:** Array, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/count-nodes-with-the-highest-score/) · [Lời giải 4 ngôn ngữ](../../medium/2049-count-nodes-with-the-highest-score/) · **[▶ Xem hoạt hình](../../medium/2049-count-nodes-with-the-highest-score/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14420,7 +14420,7 @@ flowchart TD
 
 ## <a id="p2059"></a>2059. Minimum Operations to Convert Number
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-convert-number/) · [Lời giải 4 ngôn ngữ](../../medium/2059-minimum-operations-to-convert-number/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-convert-number/) · [Lời giải 4 ngôn ngữ](../../medium/2059-minimum-operations-to-convert-number/) · **[▶ Xem hoạt hình](../../medium/2059-minimum-operations-to-convert-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14884,7 +14884,7 @@ Ngõ cụt `3` được ghi **đầu tiên**, nên sau khi đảo nó nằm **cu
 
 ## <a id="p2101"></a>2101. Detonate the Maximum Bombs
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Depth-First Search, Breadth-First Search, Graph Theory, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/detonate-the-maximum-bombs/) · [Lời giải 4 ngôn ngữ](../../medium/2101-detonate-the-maximum-bombs/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Depth-First Search, Breadth-First Search, Graph Theory, Geometry · [Đề bài trên LeetCode](https://leetcode.com/problems/detonate-the-maximum-bombs/) · [Lời giải 4 ngôn ngữ](../../medium/2101-detonate-the-maximum-bombs/) · **[▶ Xem hoạt hình](../../medium/2101-detonate-the-maximum-bombs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14992,7 +14992,7 @@ flowchart TD
 
 ## <a id="p2115"></a>2115. Find All Possible Recipes from Given Supplies
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) · [Lời giải 4 ngôn ngữ](../../medium/2115-find-all-possible-recipes-from-given-supplies/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) · [Lời giải 4 ngôn ngữ](../../medium/2115-find-all-possible-recipes-from-given-supplies/) · **[▶ Xem hoạt hình](../../medium/2115-find-all-possible-recipes-from-given-supplies/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15246,7 +15246,7 @@ flowchart TD
 
 ## <a id="p2146"></a>2146. K Highest Ranked Items Within a Price Range
 
-**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/k-highest-ranked-items-within-a-price-range/) · [Lời giải 4 ngôn ngữ](../../medium/2146-k-highest-ranked-items-within-a-price-range/)
+**Độ khó:** Trung bình · **Tag:** Array, Breadth-First Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/k-highest-ranked-items-within-a-price-range/) · [Lời giải 4 ngôn ngữ](../../medium/2146-k-highest-ranked-items-within-a-price-range/) · **[▶ Xem hoạt hình](../../medium/2146-k-highest-ranked-items-within-a-price-range/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15373,7 +15373,7 @@ Món ở `(2,2)` giá 5 cũng hợp lệ nhưng ở tầng 4, ta đã dừng tr�
 
 ## <a id="p2192"></a>2192. All Ancestors of a Node in a Directed Acyclic Graph
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/) · [Lời giải 4 ngôn ngữ](../../medium/2192-all-ancestors-of-a-node-in-a-directed-acyclic-graph/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort, Directed Acyclic Graph · [Đề bài trên LeetCode](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/) · [Lời giải 4 ngôn ngữ](../../medium/2192-all-ancestors-of-a-node-in-a-directed-acyclic-graph/) · **[▶ Xem hoạt hình](../../medium/2192-all-ancestors-of-a-node-in-a-directed-acyclic-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15970,7 +15970,7 @@ Hai ô trống cuối cột phải được đẩy vào **đầu** deque nên đ
 
 ## <a id="p2316"></a>2316. Count Unreachable Pairs of Nodes in an Undirected Graph
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · [Lời giải 4 ngôn ngữ](../../medium/2316-count-unreachable-pairs-of-nodes-in-an-undirected-graph/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · [Lời giải 4 ngôn ngữ](../../medium/2316-count-unreachable-pairs-of-nodes-in-an-undirected-graph/) · **[▶ Xem hoạt hình](../../medium/2316-count-unreachable-pairs-of-nodes-in-an-undirected-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16217,7 +16217,7 @@ flowchart TD
 
 ## <a id="p2359"></a>2359. Find Closest Node to Given Two Nodes
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-closest-node-to-given-two-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/2359-find-closest-node-to-given-two-nodes/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-closest-node-to-given-two-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/2359-find-closest-node-to-given-two-nodes/) · **[▶ Xem hoạt hình](../../medium/2359-find-closest-node-to-given-two-nodes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16438,7 +16438,7 @@ flowchart TD
 
 ## <a id="p2368"></a>2368. Reachable Nodes With Restrictions
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/reachable-nodes-with-restrictions/) · [Lời giải 4 ngôn ngữ](../../medium/2368-reachable-nodes-with-restrictions/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/reachable-nodes-with-restrictions/) · [Lời giải 4 ngôn ngữ](../../medium/2368-reachable-nodes-with-restrictions/) · **[▶ Xem hoạt hình](../../medium/2368-reachable-nodes-with-restrictions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16557,7 +16557,7 @@ flowchart TD
 
 ## <a id="p2374"></a>2374. Node With Highest Edge Score
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/node-with-highest-edge-score/) · [Lời giải 4 ngôn ngữ](../../medium/2374-node-with-highest-edge-score/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/node-with-highest-edge-score/) · [Lời giải 4 ngôn ngữ](../../medium/2374-node-with-highest-edge-score/) · **[▶ Xem hoạt hình](../../medium/2374-node-with-highest-edge-score/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25630,7 +25630,7 @@ flowchart LR
 
 ## <a id="p3898"></a>3898. Find the Degree of Each Vertex
 
-**Độ khó:** Dễ · **Tag:** Array, Graph Theory, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-degree-of-each-vertex/) · [Lời giải 4 ngôn ngữ](../../easy/3898-find-the-degree-of-each-vertex/)
+**Độ khó:** Dễ · **Tag:** Array, Graph Theory, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-degree-of-each-vertex/) · [Lời giải 4 ngôn ngữ](../../easy/3898-find-the-degree-of-each-vertex/) · **[▶ Xem hoạt hình](../../easy/3898-find-the-degree-of-each-vertex/animation.html)**
 
 ### Bài toán hỏi gì
 

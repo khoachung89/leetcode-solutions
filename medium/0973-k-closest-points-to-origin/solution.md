@@ -1,6 +1,6 @@
 # 973. K Closest Points to Origin
 
-**Difficulty:** Medium · **Tags:** Array, Math, Divide and Conquer, Geometry, Sorting, Heap (Priority Queue), Quickselect, K-D Tree · [Problem on LeetCode](https://leetcode.com/problems/k-closest-points-to-origin/)
+**Difficulty:** Medium · **Tags:** Array, Math, Divide and Conquer, Geometry, Sorting, Heap (Priority Queue), Quickselect, K-D Tree · [Problem on LeetCode](https://leetcode.com/problems/k-closest-points-to-origin/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

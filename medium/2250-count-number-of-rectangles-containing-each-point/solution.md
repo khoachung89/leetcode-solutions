@@ -1,6 +1,6 @@
 # 2250. Count Number of Rectangles Containing Each Point
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Binary Indexed Tree, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Binary Indexed Tree, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

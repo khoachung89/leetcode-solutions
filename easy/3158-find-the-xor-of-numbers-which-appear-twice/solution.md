@@ -1,6 +1,6 @@
 # 3158. Find the XOR of Numbers Which Appear Twice
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-xor-of-numbers-which-appear-twice/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-xor-of-numbers-which-appear-twice/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

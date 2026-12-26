@@ -1,6 +1,6 @@
 # 3402. Minimum Operations to Make Columns Strictly Increasing
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-columns-strictly-increasing/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Matrix · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-columns-strictly-increasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

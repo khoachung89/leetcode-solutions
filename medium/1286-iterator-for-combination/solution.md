@@ -1,6 +1,6 @@
 # 1286. Iterator for Combination
 
-**Difficulty:** Medium · **Tags:** String, Backtracking, Design, Iterator · [Problem on LeetCode](https://leetcode.com/problems/iterator-for-combination/)
+**Difficulty:** Medium · **Tags:** String, Backtracking, Design, Iterator · [Problem on LeetCode](https://leetcode.com/problems/iterator-for-combination/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1419. Minimum Number of Frogs Croaking
 
-**Difficulty:** Medium · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-frogs-croaking/)
+**Difficulty:** Medium · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-frogs-croaking/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

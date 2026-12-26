@@ -1,6 +1,6 @@
 # 1700. Number of Students Unable to Eat Lunch
 
-**Difficulty:** Easy · **Tags:** Array, Stack, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/)
+**Difficulty:** Easy · **Tags:** Array, Stack, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1669. Merge In Between Linked Lists
 
-**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/merge-in-between-linked-lists/)
+**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/merge-in-between-linked-lists/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

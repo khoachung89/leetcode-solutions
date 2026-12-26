@@ -1,6 +1,6 @@
 # 373. Find K Pairs with Smallest Sums
 
-**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/)
+**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 240. Search a 2D Matrix II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Divide and Conquer, Matrix · [Problem on LeetCode](https://leetcode.com/problems/search-a-2d-matrix-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Divide and Conquer, Matrix · [Problem on LeetCode](https://leetcode.com/problems/search-a-2d-matrix-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

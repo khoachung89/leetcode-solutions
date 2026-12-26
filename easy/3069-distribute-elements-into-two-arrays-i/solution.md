@@ -1,6 +1,6 @@
 # 3069. Distribute Elements Into Two Arrays I
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/distribute-elements-into-two-arrays-i/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/distribute-elements-into-two-arrays-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

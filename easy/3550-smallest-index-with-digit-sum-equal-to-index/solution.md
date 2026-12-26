@@ -1,6 +1,6 @@
 # 3550. Smallest Index With Digit Sum Equal to Index
 
-**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/smallest-index-with-digit-sum-equal-to-index/)
+**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/smallest-index-with-digit-sum-equal-to-index/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

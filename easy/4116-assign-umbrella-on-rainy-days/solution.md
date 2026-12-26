@@ -1,6 +1,6 @@
 # 4116. Assign Umbrella on Rainy Days
 
-**Difficulty:** Easy · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/assign-umbrella-on-rainy-days/)
+**Difficulty:** Easy · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/assign-umbrella-on-rainy-days/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Two people share one umbrella over a sequence of days. One of them wants it on every rainy day, the other only on a rainy day that is followed by another rainy day. When both want it, the one who has had it fewer times so far gets it (ties favour Alice). Report who gets the umbrella each day.

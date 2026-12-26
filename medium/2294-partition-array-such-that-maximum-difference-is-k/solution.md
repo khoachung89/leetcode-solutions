@@ -1,6 +1,6 @@
 # 2294. Partition Array Such That Maximum Difference Is K
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/partition-array-such-that-maximum-difference-is-k/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/partition-array-such-that-maximum-difference-is-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

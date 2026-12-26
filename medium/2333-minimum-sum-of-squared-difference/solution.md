@@ -1,6 +1,6 @@
 # 2333. Minimum Sum of Squared Difference
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-squared-difference/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-squared-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

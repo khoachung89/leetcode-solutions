@@ -47,41 +47,41 @@ flowchart TD
 | 24 | [Swap Nodes in Pairs](#p0024) · [▶ Hoạt hình](../../medium/0024-swap-nodes-in-pairs/animation.html) | Trung bình | Iterative pointer rewiring of each pair behind a dummy head |
 | 25 | [Reverse Nodes in k-Group](#p0025) · [▶ Hoạt hình](../../hard/0025-reverse-nodes-in-k-group/animation.html) | Khó | Check k nodes ahead, reverse that group in place, reconnect, repeat |
 | 61 | [Rotate List](#p0061) · [▶ Hoạt hình](../../medium/0061-rotate-list/animation.html) | Trung bình | Measure length, reduce k mod length, cut at the new tail and relink |
-| 82 | [Remove Duplicates from Sorted List II](#p0082) | Trung bình | Dummy head; unlink whole runs of repeated values |
+| 82 | [Remove Duplicates from Sorted List II](#p0082) · [▶ Hoạt hình](../../medium/0082-remove-duplicates-from-sorted-list-ii/animation.html) | Trung bình | Dummy head; unlink whole runs of repeated values |
 | 83 | [Remove Duplicates from Sorted List](#p0083) · [▶ Hoạt hình](../../easy/0083-remove-duplicates-from-sorted-list/animation.html) | Dễ | Single pass, unlinking a node when it repeats its predecessor |
-| 86 | [Partition List](#p0086) | Trung bình | Split into two dummy-headed lists (< x and >= x), then join them |
+| 86 | [Partition List](#p0086) · [▶ Hoạt hình](../../medium/0086-partition-list/animation.html) | Trung bình | Split into two dummy-headed lists (< x and >= x), then join them |
 | 92 | [Reverse Linked List II](#p0092) · [▶ Hoạt hình](../../medium/0092-reverse-linked-list-ii/animation.html) | Trung bình | Dummy head, then repeatedly move the next node to the front of the section |
-| 138 | [Copy List with Random Pointer](#p0138) | Trung bình | Interleave copies with originals, then split (O(1) extra space) |
+| 138 | [Copy List with Random Pointer](#p0138) · [▶ Hoạt hình](../../medium/0138-copy-list-with-random-pointer/animation.html) | Trung bình | Interleave copies with originals, then split (O(1) extra space) |
 | 141 | [Linked List Cycle](#p0141) · [▶ Hoạt hình](../../easy/0141-linked-list-cycle/animation.html) | Dễ | Floyd's slow and fast pointers |
-| 142 | [Linked List Cycle II](#p0142) | Trung bình | Floyd's cycle detection, then a second walk from the head to the entry |
-| 143 | [Reorder List](#p0143) | Trung bình | Find the middle, reverse the second half, merge alternately |
-| 147 | [Insertion Sort List](#p0147) | Trung bình | Insertion sort with a dummy head and a sorted-tail shortcut |
-| 148 | [Sort List](#p0148) | Trung bình | Bottom-up merge sort on the list (O(1) extra space) |
+| 142 | [Linked List Cycle II](#p0142) · [▶ Hoạt hình](../../medium/0142-linked-list-cycle-ii/animation.html) | Trung bình | Floyd's cycle detection, then a second walk from the head to the entry |
+| 143 | [Reorder List](#p0143) · [▶ Hoạt hình](../../medium/0143-reorder-list/animation.html) | Trung bình | Find the middle, reverse the second half, merge alternately |
+| 147 | [Insertion Sort List](#p0147) · [▶ Hoạt hình](../../medium/0147-insertion-sort-list/animation.html) | Trung bình | Insertion sort with a dummy head and a sorted-tail shortcut |
+| 148 | [Sort List](#p0148) · [▶ Hoạt hình](../../medium/0148-sort-list/animation.html) | Trung bình | Bottom-up merge sort on the list (O(1) extra space) |
 | 160 | [Intersection of Two Linked Lists](#p0160) · [▶ Hoạt hình](../../easy/0160-intersection-of-two-linked-lists/animation.html) | Dễ | Two pointers that switch lists to cancel the length difference |
 | 203 | [Remove Linked List Elements](#p0203) · [▶ Hoạt hình](../../easy/0203-remove-linked-list-elements/animation.html) | Dễ | Dummy head and a trailing pointer |
 | 206 | [Reverse Linked List](#p0206) · [▶ Hoạt hình](../../easy/0206-reverse-linked-list/animation.html) | Dễ | Iterative pointer reversal with prev/cur |
 | 234 | [Palindrome Linked List](#p0234) · [▶ Hoạt hình](../../easy/0234-palindrome-linked-list/animation.html) | Dễ | Fast/slow pointers to the middle, reverse the second half, compare |
-| 237 | [Delete Node in a Linked List](#p0237) | Trung bình | Copy the next node's value, then unlink the next node |
-| 328 | [Odd Even Linked List](#p0328) | Trung bình | Two interleaved chains, then link odd tail to even head |
-| 430 | [Flatten a Multilevel Doubly Linked List](#p0430) | Trung bình | Splice each child level in place while walking (O(1) extra space) |
-| 445 | [Add Two Numbers II](#p0445) | Trung bình | Stacks to add from the least significant digit, prepend result nodes |
-| 707 | [Design Linked List](#p0707) | Trung bình | Singly linked list with a sentinel head and a size counter |
-| 725 | [Split Linked List in Parts](#p0725) | Trung bình | Count the length, then cut into sized parts |
-| 817 | [Linked List Components](#p0817) | Trung bình | Hash set plus counting where a run of wanted nodes ends |
-| 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](#p1171) | Trung bình | Prefix sums with a last-occurrence map, two passes |
-| 1290 | [Convert Binary Number in a Linked List to Integer](#p1290) | Dễ | Horner's rule while walking the list |
-| 1669 | [Merge In Between Linked Lists](#p1669) | Trung bình | Find the nodes around the cut and splice the second list in |
-| 1721 | [Swapping Nodes in a Linked List](#p1721) | Trung bình | Two pointers k apart to find the k-th node from the end, then swap values |
-| 2058 | [Find the Minimum and Maximum Number of Nodes Between Critical Points](#p2058) | Trung bình | One pass remembering the first and previous critical index |
-| 2074 | [Reverse Nodes in Even Length Groups](#p2074) | Trung bình | Count each group, then reverse it in place when its length is even |
-| 2095 | [Delete the Middle Node of a Linked List](#p2095) | Trung bình | Slow and fast pointers with a head start |
-| 2130 | [Maximum Twin Sum of a Linked List](#p2130) | Trung bình | Slow/fast pointers, reverse the second half |
-| 2181 | [Merge Nodes in Between Zeros](#p2181) | Trung bình | One pass with a running sum, emit a node at each zero |
+| 237 | [Delete Node in a Linked List](#p0237) · [▶ Hoạt hình](../../medium/0237-delete-node-in-a-linked-list/animation.html) | Trung bình | Copy the next node's value, then unlink the next node |
+| 328 | [Odd Even Linked List](#p0328) · [▶ Hoạt hình](../../medium/0328-odd-even-linked-list/animation.html) | Trung bình | Two interleaved chains, then link odd tail to even head |
+| 430 | [Flatten a Multilevel Doubly Linked List](#p0430) · [▶ Hoạt hình](../../medium/0430-flatten-a-multilevel-doubly-linked-list/animation.html) | Trung bình | Splice each child level in place while walking (O(1) extra space) |
+| 445 | [Add Two Numbers II](#p0445) · [▶ Hoạt hình](../../medium/0445-add-two-numbers-ii/animation.html) | Trung bình | Stacks to add from the least significant digit, prepend result nodes |
+| 707 | [Design Linked List](#p0707) · [▶ Hoạt hình](../../medium/0707-design-linked-list/animation.html) | Trung bình | Singly linked list with a sentinel head and a size counter |
+| 725 | [Split Linked List in Parts](#p0725) · [▶ Hoạt hình](../../medium/0725-split-linked-list-in-parts/animation.html) | Trung bình | Count the length, then cut into sized parts |
+| 817 | [Linked List Components](#p0817) · [▶ Hoạt hình](../../medium/0817-linked-list-components/animation.html) | Trung bình | Hash set plus counting where a run of wanted nodes ends |
+| 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](#p1171) · [▶ Hoạt hình](../../medium/1171-remove-zero-sum-consecutive-nodes-from-linked-list/animation.html) | Trung bình | Prefix sums with a last-occurrence map, two passes |
+| 1290 | [Convert Binary Number in a Linked List to Integer](#p1290) · [▶ Hoạt hình](../../easy/1290-convert-binary-number-in-a-linked-list-to-integer/animation.html) | Dễ | Horner's rule while walking the list |
+| 1669 | [Merge In Between Linked Lists](#p1669) · [▶ Hoạt hình](../../medium/1669-merge-in-between-linked-lists/animation.html) | Trung bình | Find the nodes around the cut and splice the second list in |
+| 1721 | [Swapping Nodes in a Linked List](#p1721) · [▶ Hoạt hình](../../medium/1721-swapping-nodes-in-a-linked-list/animation.html) | Trung bình | Two pointers k apart to find the k-th node from the end, then swap values |
+| 2058 | [Find the Minimum and Maximum Number of Nodes Between Critical Points](#p2058) · [▶ Hoạt hình](../../medium/2058-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/animation.html) | Trung bình | One pass remembering the first and previous critical index |
+| 2074 | [Reverse Nodes in Even Length Groups](#p2074) · [▶ Hoạt hình](../../medium/2074-reverse-nodes-in-even-length-groups/animation.html) | Trung bình | Count each group, then reverse it in place when its length is even |
+| 2095 | [Delete the Middle Node of a Linked List](#p2095) · [▶ Hoạt hình](../../medium/2095-delete-the-middle-node-of-a-linked-list/animation.html) | Trung bình | Slow and fast pointers with a head start |
+| 2130 | [Maximum Twin Sum of a Linked List](#p2130) · [▶ Hoạt hình](../../medium/2130-maximum-twin-sum-of-a-linked-list/animation.html) | Trung bình | Slow/fast pointers, reverse the second half |
+| 2181 | [Merge Nodes in Between Zeros](#p2181) · [▶ Hoạt hình](../../medium/2181-merge-nodes-in-between-zeros/animation.html) | Trung bình | One pass with a running sum, emit a node at each zero |
 | 2487 | [Remove Nodes From Linked List](#p2487) · [▶ Hoạt hình](../../medium/2487-remove-nodes-from-linked-list/animation.html) | Trung bình | Reverse, keep nodes not below the running maximum, reverse back |
 | 2807 | [Insert Greatest Common Divisors in Linked List](#p2807) · [▶ Hoạt hình](../../medium/2807-insert-greatest-common-divisors-in-linked-list/animation.html) | Trung bình | Single pass splicing a GCD node between neighbours |
 | 2816 | [Double a Number Represented as a Linked List](#p2816) · [▶ Hoạt hình](../../medium/2816-double-a-number-represented-as-a-linked-list/animation.html) | Trung bình | Look-ahead carry: next digit >= 5 adds one |
 | 3217 | [Delete Nodes From Linked List Present in Array](#p3217) · [▶ Hoạt hình](../../medium/3217-delete-nodes-from-linked-list-present-in-array/animation.html) | Trung bình | Hash set lookup with a dummy head |
-| 3507 | [Minimum Pair Removal to Sort Array I](#p3507) | Dễ | Direct simulation |
+| 3507 | [Minimum Pair Removal to Sort Array I](#p3507) · [▶ Hoạt hình](../../easy/3507-minimum-pair-removal-to-sort-array-i/animation.html) | Dễ | Direct simulation |
 | 3510 | [Minimum Pair Removal to Sort Array II](#p3510) · [▶ Hoạt hình](../../hard/3510-minimum-pair-removal-to-sort-array-ii/animation.html) | Khó | Doubly linked list + lazy min-heap, counting inverted neighbours |
 
 ---
@@ -899,7 +899,7 @@ Một cách nhìn khác: nối đuôi vào đầu để tạo **vòng tròn**, r
 
 ## <a id="p0082"></a>82. Remove Duplicates from Sorted List II
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0082-remove-duplicates-from-sorted-list-ii/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0082-remove-duplicates-from-sorted-list-ii/) · **[▶ Xem hoạt hình](../../medium/0082-remove-duplicates-from-sorted-list-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1124,7 +1124,7 @@ flowchart LR
 
 ## <a id="p0086"></a>86. Partition List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-list/) · [Lời giải 4 ngôn ngữ](../../medium/0086-partition-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/partition-list/) · [Lời giải 4 ngôn ngữ](../../medium/0086-partition-list/) · **[▶ Xem hoạt hình](../../medium/0086-partition-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1343,7 +1343,7 @@ Bất biến: sau mỗi lần, đoạn từ `before.next` tới `first` là ph�
 
 ## <a id="p0138"></a>138. Copy List with Random Pointer
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/copy-list-with-random-pointer/) · [Lời giải 4 ngôn ngữ](../../medium/0138-copy-list-with-random-pointer/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/copy-list-with-random-pointer/) · [Lời giải 4 ngôn ngữ](../../medium/0138-copy-list-with-random-pointer/) · **[▶ Xem hoạt hình](../../medium/0138-copy-list-with-random-pointer/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1559,7 +1559,7 @@ flowchart TD
 
 ## <a id="p0142"></a>142. Linked List Cycle II
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-cycle-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0142-linked-list-cycle-ii/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Two Pointers, Floyd's Cycle Finding Algorithm · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-cycle-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0142-linked-list-cycle-ii/) · **[▶ Xem hoạt hình](../../medium/0142-linked-list-cycle-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1668,7 +1668,7 @@ flowchart TD
 
 ## <a id="p0143"></a>143. Reorder List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/reorder-list/) · [Lời giải 4 ngôn ngữ](../../medium/0143-reorder-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/reorder-list/) · [Lời giải 4 ngôn ngữ](../../medium/0143-reorder-list/) · **[▶ Xem hoạt hình](../../medium/0143-reorder-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1786,7 +1786,7 @@ Nét đậm là con trỏ mới; vòng lặp dừng khi nửa sau hết nút. N�
 
 ## <a id="p0147"></a>147. Insertion Sort List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/insertion-sort-list/) · [Lời giải 4 ngôn ngữ](../../medium/0147-insertion-sort-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/insertion-sort-list/) · [Lời giải 4 ngôn ngữ](../../medium/0147-insertion-sort-list/) · **[▶ Xem hoạt hình](../../medium/0147-insertion-sort-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1899,7 +1899,7 @@ flowchart TD
 
 ## <a id="p0148"></a>148. Sort List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-list/) · [Lời giải 4 ngôn ngữ](../../medium/0148-sort-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers, Divide and Conquer, Sorting, Merge Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-list/) · [Lời giải 4 ngôn ngữ](../../medium/0148-sort-list/) · **[▶ Xem hoạt hình](../../medium/0148-sort-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2470,7 +2470,7 @@ Với độ dài lẻ, nút giữa chỉ thuộc nửa đã đảo, nên nửa �
 
 ## <a id="p0237"></a>237. Delete Node in a Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-node-in-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0237-delete-node-in-a-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-node-in-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0237-delete-node-in-a-linked-list/) · **[▶ Xem hoạt hình](../../medium/0237-delete-node-in-a-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2570,7 +2570,7 @@ Nút đối tượng chứa `1` ban đầu bị tách khỏi danh sách; nút `n
 
 ## <a id="p0328"></a>328. Odd Even Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/odd-even-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0328-odd-even-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/odd-even-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0328-odd-even-linked-list/) · **[▶ Xem hoạt hình](../../medium/0328-odd-even-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2680,7 +2680,7 @@ flowchart TD
 
 ## <a id="p0430"></a>430. Flatten a Multilevel Doubly Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Depth-First Search, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0430-flatten-a-multilevel-doubly-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Depth-First Search, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0430-flatten-a-multilevel-doubly-linked-list/) · **[▶ Xem hoạt hình](../../medium/0430-flatten-a-multilevel-doubly-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2793,7 +2793,7 @@ Lưu ý thứ tự gán: phải đọc `node.next` (next cũ) **trước** khi g
 
 ## <a id="p0445"></a>445. Add Two Numbers II
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/add-two-numbers-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0445-add-two-numbers-ii/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/add-two-numbers-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0445-add-two-numbers-ii/) · **[▶ Xem hoạt hình](../../medium/0445-add-two-numbers-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2901,7 +2901,7 @@ flowchart TD
 
 ## <a id="p0707"></a>707. Design Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0707-design-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0707-design-linked-list/) · **[▶ Xem hoạt hình](../../medium/0707-design-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3017,7 +3017,7 @@ Xóa tại chỉ số 1 thì ngược lại: `prev.next = prev.next.next`, nút 
 
 ## <a id="p0725"></a>725. Split Linked List in Parts
 
-**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/split-linked-list-in-parts/) · [Lời giải 4 ngôn ngữ](../../medium/0725-split-linked-list-in-parts/)
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/split-linked-list-in-parts/) · [Lời giải 4 ngôn ngữ](../../medium/0725-split-linked-list-in-parts/) · **[▶ Xem hoạt hình](../../medium/0725-split-linked-list-in-parts/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3134,7 +3134,7 @@ flowchart TD
 
 ## <a id="p0817"></a>817. Linked List Components
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-components/) · [Lời giải 4 ngôn ngữ](../../medium/0817-linked-list-components/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-components/) · [Lời giải 4 ngôn ngữ](../../medium/0817-linked-list-components/) · **[▶ Xem hoạt hình](../../medium/0817-linked-list-components/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3244,7 +3244,7 @@ flowchart TD
 
 ## <a id="p1171"></a>1171. Remove Zero Sum Consecutive Nodes from Linked List
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1171-remove-zero-sum-consecutive-nodes-from-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1171-remove-zero-sum-consecutive-nodes-from-linked-list/) · **[▶ Xem hoạt hình](../../medium/1171-remove-zero-sum-consecutive-nodes-from-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3353,7 +3353,7 @@ flowchart TD
 
 ## <a id="p1290"></a>1290. Convert Binary Number in a Linked List to Integer
 
-**Độ khó:** Dễ · **Tag:** Linked List, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/) · [Lời giải 4 ngôn ngữ](../../easy/1290-convert-binary-number-in-a-linked-list-to-integer/)
+**Độ khó:** Dễ · **Tag:** Linked List, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/) · [Lời giải 4 ngôn ngữ](../../easy/1290-convert-binary-number-in-a-linked-list-to-integer/) · **[▶ Xem hoạt hình](../../easy/1290-convert-binary-number-in-a-linked-list-to-integer/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3458,7 +3458,7 @@ Hai biểu thức bằng nhau vì khai triển Horner chính là nhóm lại t�
 
 ## <a id="p1669"></a>1669. Merge In Between Linked Lists
 
-**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-in-between-linked-lists/) · [Lời giải 4 ngôn ngữ](../../medium/1669-merge-in-between-linked-lists/)
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-in-between-linked-lists/) · [Lời giải 4 ngôn ngữ](../../medium/1669-merge-in-between-linked-lists/) · **[▶ Xem hoạt hình](../../medium/1669-merge-in-between-linked-lists/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3572,7 +3572,7 @@ flowchart TD
 
 ## <a id="p1721"></a>1721. Swapping Nodes in a Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1721-swapping-nodes-in-a-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1721-swapping-nodes-in-a-linked-list/) · **[▶ Xem hoạt hình](../../medium/1721-swapping-nodes-in-a-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3677,7 +3677,7 @@ Nếu danh sách có độ dài lẻ và `k` trỏ đúng giữa, `front` và `b
 
 ## <a id="p2058"></a>2058. Find the Minimum and Maximum Number of Nodes Between Critical Points
 
-**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) · [Lời giải 4 ngôn ngữ](../../medium/2058-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/)
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) · [Lời giải 4 ngôn ngữ](../../medium/2058-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/) · **[▶ Xem hoạt hình](../../medium/2058-find-the-minimum-and-maximum-number-of-nodes-between-critical-points/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3789,7 +3789,7 @@ Cuối cùng, nếu `first == last` (không có điểm nào hoặc chỉ có m�
 
 ## <a id="p2074"></a>2074. Reverse Nodes in Even Length Groups
 
-**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/) · [Lời giải 4 ngôn ngữ](../../medium/2074-reverse-nodes-in-even-length-groups/)
+**Độ khó:** Trung bình · **Tag:** Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/) · [Lời giải 4 ngôn ngữ](../../medium/2074-reverse-nodes-in-even-length-groups/) · **[▶ Xem hoạt hình](../../medium/2074-reverse-nodes-in-even-length-groups/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3902,7 +3902,7 @@ Ví dụ nhóm cuối bị thiếu: `[1, 1, 0, 6, 5]` có nhóm 3 danh nghĩa nh
 
 ## <a id="p2095"></a>2095. Delete the Middle Node of a Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2095-delete-the-middle-node-of-a-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2095-delete-the-middle-node-of-a-linked-list/) · **[▶ Xem hoạt hình](../../medium/2095-delete-the-middle-node-of-a-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4007,7 +4007,7 @@ flowchart TD
 
 ## <a id="p2130"></a>2130. Maximum Twin Sum of a Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2130-maximum-twin-sum-of-a-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Two Pointers, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/2130-maximum-twin-sum-of-a-linked-list/) · **[▶ Xem hoạt hình](../../medium/2130-maximum-twin-sum-of-a-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4112,7 +4112,7 @@ Lưu ý: sau pha 2, nút cuối của nửa đầu (`4`) vẫn trỏ vào `2`, n
 
 ## <a id="p2181"></a>2181. Merge Nodes in Between Zeros
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [Lời giải 4 ngôn ngữ](../../medium/2181-merge-nodes-in-between-zeros/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-nodes-in-between-zeros/) · [Lời giải 4 ngôn ngữ](../../medium/2181-merge-nodes-in-between-zeros/) · **[▶ Xem hoạt hình](../../medium/2181-merge-nodes-in-between-zeros/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4661,7 +4661,7 @@ Ba lần xóa liên tiếp đều xảy ra khi `prev` vẫn là `dummy`. Nếu s
 
 ## <a id="p3507"></a>3507. Minimum Pair Removal to Sort Array I
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-i/) · [Lời giải 4 ngôn ngữ](../../easy/3507-minimum-pair-removal-to-sort-array-i/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Linked List, Heap (Priority Queue), Simulation, Doubly-Linked List, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-pair-removal-to-sort-array-i/) · [Lời giải 4 ngôn ngữ](../../easy/3507-minimum-pair-removal-to-sort-array-i/) · **[▶ Xem hoạt hình](../../easy/3507-minimum-pair-removal-to-sort-array-i/animation.html)**
 
 ### Bài toán hỏi gì
 

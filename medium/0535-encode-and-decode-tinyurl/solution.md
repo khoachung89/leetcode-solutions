@@ -1,6 +1,6 @@
 # 535. Encode and Decode TinyURL
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Design, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/encode-and-decode-tinyurl/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Design, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/encode-and-decode-tinyurl/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

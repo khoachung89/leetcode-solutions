@@ -1,6 +1,6 @@
 # 1631. Path With Minimum Effort
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/path-with-minimum-effort/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Depth-First Search, Breadth-First Search, Union-Find, Heap (Priority Queue), Matrix, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/path-with-minimum-effort/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 375. Guess Number Higher or Lower II
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Minimax, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower-ii/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Minimax, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/guess-number-higher-or-lower-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

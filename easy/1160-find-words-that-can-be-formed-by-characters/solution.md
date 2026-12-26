@@ -1,6 +1,6 @@
 # 1160. Find Words That Can Be Formed by Characters
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

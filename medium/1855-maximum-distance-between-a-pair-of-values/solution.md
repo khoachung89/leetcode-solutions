@@ -1,6 +1,6 @@
 # 1855. Maximum Distance Between a Pair of Values
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-distance-between-a-pair-of-values/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-distance-between-a-pair-of-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

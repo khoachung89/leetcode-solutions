@@ -1,6 +1,6 @@
 # 826. Most Profit Assigning Work
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/most-profit-assigning-work/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/most-profit-assigning-work/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

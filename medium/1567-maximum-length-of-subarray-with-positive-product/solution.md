@@ -1,6 +1,6 @@
 # 1567. Maximum Length of Subarray With Positive Product
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-subarray-with-positive-product/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-subarray-with-positive-product/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

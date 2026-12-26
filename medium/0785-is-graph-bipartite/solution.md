@@ -1,6 +1,6 @@
 # 785. Is Graph Bipartite?
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Problem on LeetCode](https://leetcode.com/problems/is-graph-bipartite/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Graph Coloring, Bipartite Graph · [Problem on LeetCode](https://leetcode.com/problems/is-graph-bipartite/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1360. Number of Days Between Two Dates
 
-**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-days-between-two-dates/)
+**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-days-between-two-dates/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

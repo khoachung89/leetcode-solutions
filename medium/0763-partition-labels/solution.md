@@ -1,6 +1,6 @@
 # 763. Partition Labels
 
-**Difficulty:** Medium · **Tags:** Hash Table, Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/partition-labels/)
+**Difficulty:** Medium · **Tags:** Hash Table, Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/partition-labels/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

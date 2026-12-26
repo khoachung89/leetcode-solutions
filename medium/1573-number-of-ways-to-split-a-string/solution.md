@@ -1,6 +1,6 @@
 # 1573. Number of Ways to Split a String
 
-**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-split-a-string/)
+**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-split-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

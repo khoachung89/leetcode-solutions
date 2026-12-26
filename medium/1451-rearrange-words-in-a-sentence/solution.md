@@ -1,6 +1,6 @@
 # 1451. Rearrange Words in a Sentence
 
-**Difficulty:** Medium · **Tags:** String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/rearrange-words-in-a-sentence/)
+**Difficulty:** Medium · **Tags:** String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/rearrange-words-in-a-sentence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

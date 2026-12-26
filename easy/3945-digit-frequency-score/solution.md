@@ -1,6 +1,6 @@
 # 3945. Digit Frequency Score
 
-**Difficulty:** Easy · **Tags:** Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/digit-frequency-score/)
+**Difficulty:** Easy · **Tags:** Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/digit-frequency-score/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For a positive integer, add up `digit × (number of times it occurs)` over its distinct digits.

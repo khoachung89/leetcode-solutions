@@ -1,6 +1,6 @@
 # 1324. Print Words Vertically
 
-**Difficulty:** Medium · **Tags:** Array, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/print-words-vertically/)
+**Difficulty:** Medium · **Tags:** Array, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/print-words-vertically/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

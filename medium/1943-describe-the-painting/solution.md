@@ -1,6 +1,6 @@
 # 1943. Describe the Painting
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/describe-the-painting/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/describe-the-painting/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

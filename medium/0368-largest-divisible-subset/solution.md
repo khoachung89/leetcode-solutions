@@ -1,6 +1,6 @@
 # 368. Largest Divisible Subset
 
-**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/largest-divisible-subset/)
+**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/largest-divisible-subset/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

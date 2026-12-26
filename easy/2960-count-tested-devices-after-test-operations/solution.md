@@ -1,6 +1,6 @@
 # 2960. Count Tested Devices After Test Operations
 
-**Difficulty:** Easy · **Tags:** Array, Simulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-tested-devices-after-test-operations/)
+**Difficulty:** Easy · **Tags:** Array, Simulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-tested-devices-after-test-operations/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

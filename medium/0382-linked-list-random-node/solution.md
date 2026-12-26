@@ -1,6 +1,6 @@
 # 382. Linked List Random Node
 
-**Difficulty:** Medium · **Tags:** Linked List, Math, Reservoir Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/linked-list-random-node/)
+**Difficulty:** Medium · **Tags:** Linked List, Math, Reservoir Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/linked-list-random-node/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

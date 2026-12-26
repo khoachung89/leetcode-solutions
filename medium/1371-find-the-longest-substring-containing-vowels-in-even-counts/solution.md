@@ -1,6 +1,6 @@
 # 1371. Find the Longest Substring Containing Vowels in Even Counts
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

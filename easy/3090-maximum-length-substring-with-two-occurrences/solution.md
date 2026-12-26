@@ -1,6 +1,6 @@
 # 3090. Maximum Length Substring With Two Occurrences
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-substring-with-two-occurrences/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-substring-with-two-occurrences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1352. Product of the Last K Numbers
 
-**Difficulty:** Medium · **Tags:** Array, Math, Design, Data Stream, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/product-of-the-last-k-numbers/)
+**Difficulty:** Medium · **Tags:** Array, Math, Design, Data Stream, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/product-of-the-last-k-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

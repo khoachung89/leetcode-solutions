@@ -1,6 +1,6 @@
 # 1418. Display Table of Food Orders in a Restaurant
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

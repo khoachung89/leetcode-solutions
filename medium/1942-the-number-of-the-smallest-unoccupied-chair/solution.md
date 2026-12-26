@@ -1,6 +1,6 @@
 # 1942. The Number of the Smallest Unoccupied Chair
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 486. Predict the Winner
 
-**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Recursion, Minimax, Game Theory, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/predict-the-winner/)
+**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Recursion, Minimax, Game Theory, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/predict-the-winner/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

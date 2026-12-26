@@ -1,6 +1,6 @@
 # 3200. Maximum Height of a Triangle
 
-**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-height-of-a-triangle/)
+**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximum-height-of-a-triangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

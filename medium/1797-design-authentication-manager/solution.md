@@ -1,6 +1,6 @@
 # 1797. Design Authentication Manager
 
-**Difficulty:** Medium · **Tags:** Hash Table, Linked List, Design, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/design-authentication-manager/)
+**Difficulty:** Medium · **Tags:** Hash Table, Linked List, Design, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/design-authentication-manager/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

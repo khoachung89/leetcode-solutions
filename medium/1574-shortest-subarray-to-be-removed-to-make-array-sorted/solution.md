@@ -1,6 +1,6 @@
 # 1574. Shortest Subarray to be Removed to Make Array Sorted
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

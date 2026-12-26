@@ -1,6 +1,6 @@
 # 1357. Apply Discount Every n Orders
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Design · [Problem on LeetCode](https://leetcode.com/problems/apply-discount-every-n-orders/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Design · [Problem on LeetCode](https://leetcode.com/problems/apply-discount-every-n-orders/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

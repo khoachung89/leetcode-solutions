@@ -1,6 +1,6 @@
 # 3870. Count Commas in Range
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/count-commas-in-range/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/count-commas-in-range/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Write every integer from 1 to `n` with thousands separators (a comma between each group of three digits, counted from the right). How many commas are written in total? Here `n` is at most 10^5.

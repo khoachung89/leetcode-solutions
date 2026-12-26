@@ -1,6 +1,6 @@
 # 858. Mirror Reflection
 
-**Difficulty:** Medium · **Tags:** Math, Geometry, Number Theory, Least Common Multiple, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/mirror-reflection/)
+**Difficulty:** Medium · **Tags:** Math, Geometry, Number Theory, Least Common Multiple, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/mirror-reflection/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

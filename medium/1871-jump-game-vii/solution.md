@@ -1,6 +1,6 @@
 # 1871. Jump Game VII
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/jump-game-vii/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/jump-game-vii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

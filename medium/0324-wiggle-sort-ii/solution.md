@@ -1,6 +1,6 @@
 # 324. Wiggle Sort II
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Greedy, Sorting, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/wiggle-sort-ii/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Greedy, Sorting, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/wiggle-sort-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

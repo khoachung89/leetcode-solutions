@@ -1,6 +1,6 @@
 # 2074. Reverse Nodes in Even Length Groups
 
-**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/)
+**Difficulty:** Medium · **Tags:** Linked List · [Problem on LeetCode](https://leetcode.com/problems/reverse-nodes-in-even-length-groups/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

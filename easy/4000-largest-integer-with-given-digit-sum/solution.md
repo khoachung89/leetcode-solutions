@@ -1,6 +1,6 @@
 # 4000. Largest Integer With Given Digit Sum
 
-**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-integer-with-given-digit-sum/)
+**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-integer-with-given-digit-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Return the largest integer with at most `n` digits whose digits add up to `s`, or -1 if none exists.

@@ -1,6 +1,6 @@
 # 1356. Sort Integers by The Number of 1 Bits
 
-**Difficulty:** Easy · **Tags:** Array, Bit Manipulation, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/)
+**Difficulty:** Easy · **Tags:** Array, Bit Manipulation, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

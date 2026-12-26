@@ -1,6 +1,6 @@
 # 3606. Coupon Code Validator
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/coupon-code-validator/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/coupon-code-validator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

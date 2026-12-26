@@ -1,6 +1,6 @@
 # 2217. Find Palindrome With Fixed Length
 
-**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/find-palindrome-with-fixed-length/)
+**Difficulty:** Medium · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/find-palindrome-with-fixed-length/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

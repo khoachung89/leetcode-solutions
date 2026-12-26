@@ -1,6 +1,6 @@
 # 1462. Course Schedule IV
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/course-schedule-iv/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Breadth-First Search, Graph Theory, Topological Sort · [Problem on LeetCode](https://leetcode.com/problems/course-schedule-iv/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

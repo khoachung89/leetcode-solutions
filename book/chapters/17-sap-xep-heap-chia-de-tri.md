@@ -34,45 +34,45 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 164 | [Maximum Gap](#p0164) | Trung bình | Pigeonhole buckets keeping only each bucket's min and max |
-| 215 | [Kth Largest Element in an Array](#p0215) | Trung bình | Quickselect with a random pivot and three-way partition |
+| 164 | [Maximum Gap](#p0164) · [▶ Hoạt hình](../../medium/0164-maximum-gap/animation.html) | Trung bình | Pigeonhole buckets keeping only each bucket's min and max |
+| 215 | [Kth Largest Element in an Array](#p0215) · [▶ Hoạt hình](../../medium/0215-kth-largest-element-in-an-array/animation.html) | Trung bình | Quickselect with a random pivot and three-way partition |
 | 218 | [The Skyline Problem](#p0218) · [▶ Hoạt hình](../../hard/0218-the-skyline-problem/animation.html) | Khó | Divide and conquer: merge two skylines like merge sort |
-| 313 | [Super Ugly Number](#p0313) | Trung bình | One pointer per prime merging the sorted multiples (k-way merge DP) |
-| 324 | [Wiggle Sort II](#p0324) | Trung bình | Sort, then interleave both halves in reverse |
-| 373 | [Find K Pairs with Smallest Sums](#p0373) | Trung bình | K-way merge with a min-heap |
-| 395 | [Longest Substring with At Least K Repeating Characters](#p0395) | Trung bình | Divide and conquer on letters that occur fewer than k times |
-| 451 | [Sort Characters By Frequency](#p0451) | Trung bình | Counting and bucket sort by frequency |
+| 313 | [Super Ugly Number](#p0313) · [▶ Hoạt hình](../../medium/0313-super-ugly-number/animation.html) | Trung bình | One pointer per prime merging the sorted multiples (k-way merge DP) |
+| 324 | [Wiggle Sort II](#p0324) · [▶ Hoạt hình](../../medium/0324-wiggle-sort-ii/animation.html) | Trung bình | Sort, then interleave both halves in reverse |
+| 373 | [Find K Pairs with Smallest Sums](#p0373) · [▶ Hoạt hình](../../medium/0373-find-k-pairs-with-smallest-sums/animation.html) | Trung bình | K-way merge with a min-heap |
+| 395 | [Longest Substring with At Least K Repeating Characters](#p0395) · [▶ Hoạt hình](../../medium/0395-longest-substring-with-at-least-k-repeating-characters/animation.html) | Trung bình | Divide and conquer on letters that occur fewer than k times |
+| 451 | [Sort Characters By Frequency](#p0451) · [▶ Hoạt hình](../../medium/0451-sort-characters-by-frequency/animation.html) | Trung bình | Counting and bucket sort by frequency |
 | 493 | [Reverse Pairs](#p0493) · [▶ Hoạt hình](../../hard/0493-reverse-pairs/animation.html) | Khó | Merge sort counting across halves |
-| 912 | [Sort an Array](#p0912) | Trung bình | Merge sort with a reusable buffer |
-| 973 | [K Closest Points to Origin](#p0973) | Trung bình | Quickselect on squared distance |
-| 1046 | [Last Stone Weight](#p1046) | Dễ | Max-heap simulation |
-| 1051 | [Height Checker](#p1051) | Dễ | Counting sort, then compare position by position |
-| 1122 | [Relative Sort Array](#p1122) | Dễ | Counting sort guided by the order of arr2 |
-| 1200 | [Minimum Absolute Difference](#p1200) | Dễ | Sort, then scan adjacent gaps |
-| 1333 | [Filter Restaurants by Vegan-Friendly, Price and Distance](#p1333) | Trung bình | Filter, then sort by a composite key |
-| 1337 | [The K Weakest Rows in a Matrix](#p1337) | Dễ | Binary search soldier counts, sort by (count, index) |
+| 912 | [Sort an Array](#p0912) · [▶ Hoạt hình](../../medium/0912-sort-an-array/animation.html) | Trung bình | Merge sort with a reusable buffer |
+| 973 | [K Closest Points to Origin](#p0973) · [▶ Hoạt hình](../../medium/0973-k-closest-points-to-origin/animation.html) | Trung bình | Quickselect on squared distance |
+| 1046 | [Last Stone Weight](#p1046) · [▶ Hoạt hình](../../easy/1046-last-stone-weight/animation.html) | Dễ | Max-heap simulation |
+| 1051 | [Height Checker](#p1051) · [▶ Hoạt hình](../../easy/1051-height-checker/animation.html) | Dễ | Counting sort, then compare position by position |
+| 1122 | [Relative Sort Array](#p1122) · [▶ Hoạt hình](../../easy/1122-relative-sort-array/animation.html) | Dễ | Counting sort guided by the order of arr2 |
+| 1200 | [Minimum Absolute Difference](#p1200) · [▶ Hoạt hình](../../easy/1200-minimum-absolute-difference/animation.html) | Dễ | Sort, then scan adjacent gaps |
+| 1333 | [Filter Restaurants by Vegan-Friendly, Price and Distance](#p1333) · [▶ Hoạt hình](../../medium/1333-filter-restaurants-by-vegan-friendly-price-and-distance/animation.html) | Trung bình | Filter, then sort by a composite key |
+| 1337 | [The K Weakest Rows in a Matrix](#p1337) · [▶ Hoạt hình](../../easy/1337-the-k-weakest-rows-in-a-matrix/animation.html) | Dễ | Binary search soldier counts, sort by (count, index) |
 | 1569 | [Number of Ways to Reorder Array to Get Same BST](#p1569) · [▶ Hoạt hình](../../hard/1569-number-of-ways-to-reorder-array-to-get-same-bst/animation.html) | Khó | Divide and conquer with binomial interleavings |
 | 1606 | [Find Servers That Handled Most Number of Requests](#p1606) · [▶ Hoạt hình](../../hard/1606-find-servers-that-handled-most-number-of-requests/animation.html) | Khó | Simulation with two heaps (busy by end time, free by rotated index) |
 | 1675 | [Minimize Deviation in Array](#p1675) · [▶ Hoạt hình](../../hard/1675-minimize-deviation-in-array/animation.html) | Khó | Double the odds, then keep halving the maximum with a max-heap |
-| 1705 | [Maximum Number of Eaten Apples](#p1705) | Trung bình | Greedy: min-heap by rot day, eat the apple that rots first |
-| 1738 | [Find Kth Largest XOR Coordinate Value](#p1738) | Trung bình | 2D prefix XOR, then sort the values |
-| 1792 | [Maximum Average Pass Ratio](#p1792) | Trung bình | Greedy with a max-heap on marginal gain |
-| 1801 | [Number of Orders in the Backlog](#p1801) | Trung bình | Order book with a max-heap of buys and a min-heap of sells |
-| 1834 | [Single-Threaded CPU](#p1834) | Trung bình | Event simulation with a min-heap |
+| 1705 | [Maximum Number of Eaten Apples](#p1705) · [▶ Hoạt hình](../../medium/1705-maximum-number-of-eaten-apples/animation.html) | Trung bình | Greedy: min-heap by rot day, eat the apple that rots first |
+| 1738 | [Find Kth Largest XOR Coordinate Value](#p1738) · [▶ Hoạt hình](../../medium/1738-find-kth-largest-xor-coordinate-value/animation.html) | Trung bình | 2D prefix XOR, then sort the values |
+| 1792 | [Maximum Average Pass Ratio](#p1792) · [▶ Hoạt hình](../../medium/1792-maximum-average-pass-ratio/animation.html) | Trung bình | Greedy with a max-heap on marginal gain |
+| 1801 | [Number of Orders in the Backlog](#p1801) · [▶ Hoạt hình](../../medium/1801-number-of-orders-in-the-backlog/animation.html) | Trung bình | Order book with a max-heap of buys and a min-heap of sells |
+| 1834 | [Single-Threaded CPU](#p1834) · [▶ Hoạt hình](../../medium/1834-single-threaded-cpu/animation.html) | Trung bình | Event simulation with a min-heap |
 | 1847 | [Closest Room](#p1847) · [▶ Hoạt hình](../../hard/1847-closest-room/animation.html) | Khó | Offline queries by size descending; Fenwick tree as an ordered set of room ids |
 | 1851 | [Minimum Interval to Include Each Query](#p1851) · [▶ Hoạt hình](../../hard/1851-minimum-interval-to-include-each-query/animation.html) | Khó | Offline sweep over sorted queries with a min-heap of interval sizes |
-| 1882 | [Process Tasks Using Servers](#p1882) | Trung bình | Two heaps (free and busy servers) with a time jump |
-| 1942 | [The Number of the Smallest Unoccupied Chair](#p1942) | Trung bình | Event sweep with two min-heaps (free chairs, leaving times) |
-| 1962 | [Remove Stones to Minimize the Total](#p1962) | Trung bình | Greedy: always halve the largest pile (bucket counts as a max-heap) |
-| 2054 | [Two Best Non-Overlapping Events](#p2054) | Trung bình | Sort by start, suffix maximum and binary search |
+| 1882 | [Process Tasks Using Servers](#p1882) · [▶ Hoạt hình](../../medium/1882-process-tasks-using-servers/animation.html) | Trung bình | Two heaps (free and busy servers) with a time jump |
+| 1942 | [The Number of the Smallest Unoccupied Chair](#p1942) · [▶ Hoạt hình](../../medium/1942-the-number-of-the-smallest-unoccupied-chair/animation.html) | Trung bình | Event sweep with two min-heaps (free chairs, leaving times) |
+| 1962 | [Remove Stones to Minimize the Total](#p1962) · [▶ Hoạt hình](../../medium/1962-remove-stones-to-minimize-the-total/animation.html) | Trung bình | Greedy: always halve the largest pile (bucket counts as a max-heap) |
+| 2054 | [Two Best Non-Overlapping Events](#p2054) · [▶ Hoạt hình](../../medium/2054-two-best-non-overlapping-events/animation.html) | Trung bình | Sort by start, suffix maximum and binary search |
 | 2102 | [Sequentially Ordinal Rank Tracker](#p2102) · [▶ Hoạt hình](../../hard/2102-sequentially-ordinal-rank-tracker/animation.html) | Khó | Two heaps split at the query rank |
 | 2144 | [Minimum Cost of Buying Candies With Discount](#p2144) | Dễ | Sort descending, every third item is free |
 | 2163 | [Minimum Difference in Sums After Removal of Elements](#p2163) · [▶ Hoạt hình](../../hard/2163-minimum-difference-in-sums-after-removal-of-elements/animation.html) | Khó | Prefix min-sums and suffix max-sums with heaps |
-| 2191 | [Sort the Jumbled Numbers](#p2191) | Trung bình | Precompute mapped keys, then stable sort |
-| 2208 | [Minimum Operations to Halve Array Sum](#p2208) | Trung bình | Greedy with a max-heap: always halve the largest |
+| 2191 | [Sort the Jumbled Numbers](#p2191) · [▶ Hoạt hình](../../medium/2191-sort-the-jumbled-numbers/animation.html) | Trung bình | Precompute mapped keys, then stable sort |
+| 2208 | [Minimum Operations to Halve Array Sum](#p2208) · [▶ Hoạt hình](../../medium/2208-minimum-operations-to-halve-array-sum/animation.html) | Trung bình | Greedy with a max-heap: always halve the largest |
 | 2231 | [Largest Number After Digit Swaps by Parity](#p2231) | Dễ | Sort each parity's digits descending and refill their positions |
-| 2233 | [Maximum Product After K Increments](#p2233) | Trung bình | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
-| 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) | Trung bình | Sort and take the largest gap |
+| 2233 | [Maximum Product After K Increments](#p2233) · [▶ Hoạt hình](../../medium/2233-maximum-product-after-k-increments/animation.html) | Trung bình | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
+| 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) · [▶ Hoạt hình](../../medium/2274-maximum-consecutive-floors-without-special-floors/animation.html) | Trung bình | Sort and take the largest gap |
 | 2386 | [Find the K-Sum of an Array](#p2386) · [▶ Hoạt hình](../../hard/2386-find-the-k-sum-of-an-array/animation.html) | Khó | Max sum minus the k-th smallest loss, found with a min-heap |
 | 2402 | [Meeting Rooms III](#p2402) · [▶ Hoạt hình](../../hard/2402-meeting-rooms-iii/animation.html) | Khó | Two heaps: free rooms by number, busy rooms by end time |
 | 2406 | [Divide Intervals Into Minimum Number of Groups](#p2406) · [▶ Hoạt hình](../../medium/2406-divide-intervals-into-minimum-number-of-groups/animation.html) | Trung bình | Sorted starts and ends, sweep for maximum overlap |
@@ -88,7 +88,7 @@ flowchart TD
 | 2558 | [Take Gifts From the Richest Pile](#p2558) | Dễ | Max-heap simulation |
 | 2593 | [Find Score of an Array After Marking All Elements](#p2593) · [▶ Hoạt hình](../../medium/2593-find-score-of-an-array-after-marking-all-elements/animation.html) | Trung bình | Sort indices by (value, index) and simulate marking |
 | 4055 | [Count Shadow Pairs II](#p4055) · [▶ Hoạt hình](../../hard/4055-count-shadow-pairs-ii/animation.html) | Khó | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
-| 4065 | [Rearrange Array by Removing Distinct Values](#p4065) | Dễ | Counting, then round-by-round output |
+| 4065 | [Rearrange Array by Removing Distinct Values](#p4065) · [▶ Hoạt hình](../../easy/4065-rearrange-array-by-removing-distinct-values/animation.html) | Dễ | Counting, then round-by-round output |
 | 4099 | [Minimum Operations to Sort With Locked Indices](#p4099) · [▶ Hoạt hình](../../medium/4099-minimum-operations-to-sort-with-locked-indices/animation.html) | Trung bình | Forced unlocks plus inversion count (Fenwick tree) |
 | 4147 | [Sum of Subarray Extremum Ratios II](#p4147) · [▶ Hoạt hình](../../hard/4147-sum-of-subarray-extremum-ratios-ii/animation.html) | Khó | Divide and conquer with prefix sums |
 
@@ -96,7 +96,7 @@ flowchart TD
 
 ## <a id="p0164"></a>164. Maximum Gap
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting, Bucket Sort, Radix Sort, Pigeonhole Principle · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-gap/) · [Lời giải 4 ngôn ngữ](../../medium/0164-maximum-gap/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Bucket Sort, Radix Sort, Pigeonhole Principle · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-gap/) · [Lời giải 4 ngôn ngữ](../../medium/0164-maximum-gap/) · **[▶ Xem hoạt hình](../../medium/0164-maximum-gap/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -206,7 +206,7 @@ flowchart TD
 
 ## <a id="p0215"></a>215. Kth Largest Element in an Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-largest-element-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0215-kth-largest-element-in-an-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Sorting, Heap (Priority Queue), Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-largest-element-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0215-kth-largest-element-in-an-array/) · **[▶ Xem hoạt hình](../../medium/0215-kth-largest-element-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -431,7 +431,7 @@ flowchart LR
 
 ## <a id="p0313"></a>313. Super Ugly Number
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/super-ugly-number/) · [Lời giải 4 ngôn ngữ](../../medium/0313-super-ugly-number/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Dynamic Programming · [Đề bài trên LeetCode](https://leetcode.com/problems/super-ugly-number/) · [Lời giải 4 ngôn ngữ](../../medium/0313-super-ugly-number/) · **[▶ Xem hoạt hình](../../medium/0313-super-ugly-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -544,7 +544,7 @@ flowchart TD
 
 ## <a id="p0324"></a>324. Wiggle Sort II
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Greedy, Sorting, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/wiggle-sort-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0324-wiggle-sort-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Greedy, Sorting, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/wiggle-sort-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0324-wiggle-sort-ii/) · **[▶ Xem hoạt hình](../../medium/0324-wiggle-sort-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -649,7 +649,7 @@ flowchart TD
 
 ## <a id="p0373"></a>373. Find K Pairs with Smallest Sums
 
-**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/) · [Lời giải 4 ngôn ngữ](../../medium/0373-find-k-pairs-with-smallest-sums/)
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/) · [Lời giải 4 ngôn ngữ](../../medium/0373-find-k-pairs-with-smallest-sums/) · **[▶ Xem hoạt hình](../../medium/0373-find-k-pairs-with-smallest-sums/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -757,7 +757,7 @@ flowchart LR
 
 ## <a id="p0395"></a>395. Longest Substring with At Least K Repeating Characters
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Divide and Conquer, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [Lời giải 4 ngôn ngữ](../../medium/0395-longest-substring-with-at-least-k-repeating-characters/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Divide and Conquer, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [Lời giải 4 ngôn ngữ](../../medium/0395-longest-substring-with-at-least-k-repeating-characters/) · **[▶ Xem hoạt hình](../../medium/0395-longest-substring-with-at-least-k-repeating-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -869,7 +869,7 @@ flowchart LR
 
 ## <a id="p0451"></a>451. Sort Characters By Frequency
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sorting, Heap (Priority Queue), Bucket Sort, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-characters-by-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/0451-sort-characters-by-frequency/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Sorting, Heap (Priority Queue), Bucket Sort, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-characters-by-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/0451-sort-characters-by-frequency/) · **[▶ Xem hoạt hình](../../medium/0451-sort-characters-by-frequency/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1087,7 +1087,7 @@ flowchart LR
 
 ## <a id="p0912"></a>912. Sort an Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Sorting, Heap (Priority Queue), Merge Sort, Bucket Sort, Radix Sort, Counting Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0912-sort-an-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Sorting, Heap (Priority Queue), Merge Sort, Bucket Sort, Radix Sort, Counting Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0912-sort-an-array/) · **[▶ Xem hoạt hình](../../medium/0912-sort-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1204,7 +1204,7 @@ flowchart LR
 
 ## <a id="p0973"></a>973. K Closest Points to Origin
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Divide and Conquer, Geometry, Sorting, Heap (Priority Queue), Quickselect, K-D Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/k-closest-points-to-origin/) · [Lời giải 4 ngôn ngữ](../../medium/0973-k-closest-points-to-origin/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Divide and Conquer, Geometry, Sorting, Heap (Priority Queue), Quickselect, K-D Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/k-closest-points-to-origin/) · [Lời giải 4 ngôn ngữ](../../medium/0973-k-closest-points-to-origin/) · **[▶ Xem hoạt hình](../../medium/0973-k-closest-points-to-origin/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1315,7 +1315,7 @@ flowchart LR
 
 ## <a id="p1046"></a>1046. Last Stone Weight
 
-**Độ khó:** Dễ · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/last-stone-weight/) · [Lời giải 4 ngôn ngữ](../../easy/1046-last-stone-weight/)
+**Độ khó:** Dễ · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/last-stone-weight/) · [Lời giải 4 ngôn ngữ](../../easy/1046-last-stone-weight/) · **[▶ Xem hoạt hình](../../easy/1046-last-stone-weight/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1419,7 +1419,7 @@ flowchart TD
 
 ## <a id="p1051"></a>1051. Height Checker
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting, Counting Sort, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/height-checker/) · [Lời giải 4 ngôn ngữ](../../easy/1051-height-checker/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Counting Sort, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/height-checker/) · [Lời giải 4 ngôn ngữ](../../easy/1051-height-checker/) · **[▶ Xem hoạt hình](../../easy/1051-height-checker/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1520,7 +1520,7 @@ flowchart TD
 
 ## <a id="p1122"></a>1122. Relative Sort Array
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/relative-sort-array/) · [Lời giải 4 ngôn ngữ](../../easy/1122-relative-sort-array/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Counting Sort, Quicksort, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/relative-sort-array/) · [Lời giải 4 ngôn ngữ](../../easy/1122-relative-sort-array/) · **[▶ Xem hoạt hình](../../easy/1122-relative-sort-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1622,7 +1622,7 @@ flowchart TD
 
 ## <a id="p1200"></a>1200. Minimum Absolute Difference
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference/) · [Lời giải 4 ngôn ngữ](../../easy/1200-minimum-absolute-difference/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-absolute-difference/) · [Lời giải 4 ngôn ngữ](../../easy/1200-minimum-absolute-difference/) · **[▶ Xem hoạt hình](../../easy/1200-minimum-absolute-difference/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1720,7 +1720,7 @@ flowchart TD
 
 ## <a id="p1333"></a>1333. Filter Restaurants by Vegan-Friendly, Price and Distance
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/filter-restaurants-by-vegan-friendly-price-and-distance/) · [Lời giải 4 ngôn ngữ](../../medium/1333-filter-restaurants-by-vegan-friendly-price-and-distance/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/filter-restaurants-by-vegan-friendly-price-and-distance/) · [Lời giải 4 ngôn ngữ](../../medium/1333-filter-restaurants-by-vegan-friendly-price-and-distance/) · **[▶ Xem hoạt hình](../../medium/1333-filter-restaurants-by-vegan-friendly-price-and-distance/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1846,7 +1846,7 @@ flowchart TD
 
 ## <a id="p1337"></a>1337. The K Weakest Rows in a Matrix
 
-**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1337-the-k-weakest-rows-in-a-matrix/)
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/1337-the-k-weakest-rows-in-a-matrix/) · **[▶ Xem hoạt hình](../../easy/1337-the-k-weakest-rows-in-a-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2286,7 +2286,7 @@ flowchart TD
 
 ## <a id="p1705"></a>1705. Maximum Number of Eaten Apples
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-eaten-apples/) · [Lời giải 4 ngôn ngữ](../../medium/1705-maximum-number-of-eaten-apples/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-eaten-apples/) · [Lời giải 4 ngôn ngữ](../../medium/1705-maximum-number-of-eaten-apples/) · **[▶ Xem hoạt hình](../../medium/1705-maximum-number-of-eaten-apples/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2402,7 +2402,7 @@ flowchart LR
 
 ## <a id="p1738"></a>1738. Find Kth Largest XOR Coordinate Value
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Bit Manipulation, Sorting, Heap (Priority Queue), Matrix, Prefix Sum, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/) · [Lời giải 4 ngôn ngữ](../../medium/1738-find-kth-largest-xor-coordinate-value/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Bit Manipulation, Sorting, Heap (Priority Queue), Matrix, Prefix Sum, Quickselect · [Đề bài trên LeetCode](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/) · [Lời giải 4 ngôn ngữ](../../medium/1738-find-kth-largest-xor-coordinate-value/) · **[▶ Xem hoạt hình](../../medium/1738-find-kth-largest-xor-coordinate-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2508,7 +2508,7 @@ flowchart TD
 
 ## <a id="p1792"></a>1792. Maximum Average Pass Ratio
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-average-pass-ratio/) · [Lời giải 4 ngôn ngữ](../../medium/1792-maximum-average-pass-ratio/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-average-pass-ratio/) · [Lời giải 4 ngôn ngữ](../../medium/1792-maximum-average-pass-ratio/) · **[▶ Xem hoạt hình](../../medium/1792-maximum-average-pass-ratio/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2620,7 +2620,7 @@ flowchart LR
 
 ## <a id="p1801"></a>1801. Number of Orders in the Backlog
 
-**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-orders-in-the-backlog/) · [Lời giải 4 ngôn ngữ](../../medium/1801-number-of-orders-in-the-backlog/)
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-orders-in-the-backlog/) · [Lời giải 4 ngôn ngữ](../../medium/1801-number-of-orders-in-the-backlog/) · **[▶ Xem hoạt hình](../../medium/1801-number-of-orders-in-the-backlog/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2740,7 +2740,7 @@ flowchart TD
 
 ## <a id="p1834"></a>1834. Single-Threaded CPU
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/single-threaded-cpu/) · [Lời giải 4 ngôn ngữ](../../medium/1834-single-threaded-cpu/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/single-threaded-cpu/) · [Lời giải 4 ngôn ngữ](../../medium/1834-single-threaded-cpu/) · **[▶ Xem hoạt hình](../../medium/1834-single-threaded-cpu/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3082,7 +3082,7 @@ flowchart LR
 
 ## <a id="p1882"></a>1882. Process Tasks Using Servers
 
-**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/process-tasks-using-servers/) · [Lời giải 4 ngôn ngữ](../../medium/1882-process-tasks-using-servers/)
+**Độ khó:** Trung bình · **Tag:** Array, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/process-tasks-using-servers/) · [Lời giải 4 ngôn ngữ](../../medium/1882-process-tasks-using-servers/) · **[▶ Xem hoạt hình](../../medium/1882-process-tasks-using-servers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3196,7 +3196,7 @@ flowchart LR
 
 ## <a id="p1942"></a>1942. The Number of the Smallest Unoccupied Chair
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/) · [Lời giải 4 ngôn ngữ](../../medium/1942-the-number-of-the-smallest-unoccupied-chair/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/) · [Lời giải 4 ngôn ngữ](../../medium/1942-the-number-of-the-smallest-unoccupied-chair/) · **[▶ Xem hoạt hình](../../medium/1942-the-number-of-the-smallest-unoccupied-chair/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3312,7 +3312,7 @@ Nếu hỏi khách 2 (đến lúc 4): khách 1 rời lúc 3 và khách 0 rời l
 
 ## <a id="p1962"></a>1962. Remove Stones to Minimize the Total
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-stones-to-minimize-the-total/) · [Lời giải 4 ngôn ngữ](../../medium/1962-remove-stones-to-minimize-the-total/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-stones-to-minimize-the-total/) · [Lời giải 4 ngôn ngữ](../../medium/1962-remove-stones-to-minimize-the-total/) · **[▶ Xem hoạt hình](../../medium/1962-remove-stones-to-minimize-the-total/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3421,7 +3421,7 @@ Vì sao xử lý cả lô `t` đống cùng lúc là đúng? Các đống cùng 
 
 ## <a id="p2054"></a>2054. Two Best Non-Overlapping Events
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/two-best-non-overlapping-events/) · [Lời giải 4 ngôn ngữ](../../medium/2054-two-best-non-overlapping-events/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/two-best-non-overlapping-events/) · [Lời giải 4 ngôn ngữ](../../medium/2054-two-best-non-overlapping-events/) · **[▶ Xem hoạt hình](../../medium/2054-two-best-non-overlapping-events/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3867,7 +3867,7 @@ Phía phải làm đối xứng: duyệt từ `2n - 1` về `n`, min-heap giữ 
 
 ## <a id="p2191"></a>2191. Sort the Jumbled Numbers
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-jumbled-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/2191-sort-the-jumbled-numbers/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-jumbled-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/2191-sort-the-jumbled-numbers/) · **[▶ Xem hoạt hình](../../medium/2191-sort-the-jumbled-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3978,7 +3978,7 @@ flowchart TD
 
 ## <a id="p2208"></a>2208. Minimum Operations to Halve Array Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/) · [Lời giải 4 ngôn ngữ](../../medium/2208-minimum-operations-to-halve-array-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-halve-array-sum/) · [Lời giải 4 ngôn ngữ](../../medium/2208-minimum-operations-to-halve-array-sum/) · **[▶ Xem hoạt hình](../../medium/2208-minimum-operations-to-halve-array-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4180,7 +4180,7 @@ flowchart TD
 
 ## <a id="p2233"></a>2233. Maximum Product After K Increments
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-after-k-increments/) · [Lời giải 4 ngôn ngữ](../../medium/2233-maximum-product-after-k-increments/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-after-k-increments/) · [Lời giải 4 ngôn ngữ](../../medium/2233-maximum-product-after-k-increments/) · **[▶ Xem hoạt hình](../../medium/2233-maximum-product-after-k-increments/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4283,7 +4283,7 @@ flowchart TD
 
 ## <a id="p2274"></a>2274. Maximum Consecutive Floors Without Special Floors
 
-**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-consecutive-floors-without-special-floors/) · [Lời giải 4 ngôn ngữ](../../medium/2274-maximum-consecutive-floors-without-special-floors/)
+**Độ khó:** Trung bình · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-consecutive-floors-without-special-floors/) · [Lời giải 4 ngôn ngữ](../../medium/2274-maximum-consecutive-floors-without-special-floors/) · **[▶ Xem hoạt hình](../../medium/2274-maximum-consecutive-floors-without-special-floors/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6016,7 +6016,7 @@ Cộng thêm hai cặp `(2, 4)` và `(3, 4)` được đếm đệ quy trong n�
 
 ## <a id="p4065"></a>4065. Rearrange Array by Removing Distinct Values
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation, Counting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-array-by-removing-distinct-values/) · [Lời giải 4 ngôn ngữ](../../easy/4065-rearrange-array-by-removing-distinct-values/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation, Counting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-array-by-removing-distinct-values/) · [Lời giải 4 ngôn ngữ](../../easy/4065-rearrange-array-by-removing-distinct-values/) · **[▶ Xem hoạt hình](../../easy/4065-rearrange-array-by-removing-distinct-values/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 1276. Number of Burgers with No Waste of Ingredients
 
-**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/number-of-burgers-with-no-waste-of-ingredients/)
+**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/number-of-burgers-with-no-waste-of-ingredients/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

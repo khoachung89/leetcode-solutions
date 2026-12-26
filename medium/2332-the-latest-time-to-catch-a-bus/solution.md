@@ -1,6 +1,6 @@
 # 2332. The Latest Time to Catch a Bus
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/the-latest-time-to-catch-a-bus/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/the-latest-time-to-catch-a-bus/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1954. Minimum Garden Perimeter to Collect Enough Apples
 
-**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-garden-perimeter-to-collect-enough-apples/)
+**Difficulty:** Medium · **Tags:** Math, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-garden-perimeter-to-collect-enough-apples/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 676. Implement Magic Dictionary
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Depth-First Search, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/implement-magic-dictionary/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Depth-First Search, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/implement-magic-dictionary/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

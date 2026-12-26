@@ -1,6 +1,6 @@
 # 241. Different Ways to Add Parentheses
 
-**Difficulty:** Medium · **Tags:** Math, String, Dynamic Programming, Recursion, Memoization, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/different-ways-to-add-parentheses/)
+**Difficulty:** Medium · **Tags:** Math, String, Dynamic Programming, Recursion, Memoization, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/different-ways-to-add-parentheses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

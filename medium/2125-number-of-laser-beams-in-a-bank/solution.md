@@ -1,6 +1,6 @@
 # 2125. Number of Laser Beams in a Bank
 
-**Difficulty:** Medium · **Tags:** Array, Math, String, Matrix · [Problem on LeetCode](https://leetcode.com/problems/number-of-laser-beams-in-a-bank/)
+**Difficulty:** Medium · **Tags:** Array, Math, String, Matrix · [Problem on LeetCode](https://leetcode.com/problems/number-of-laser-beams-in-a-bank/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

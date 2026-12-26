@@ -1,6 +1,6 @@
 # 300. Longest Increasing Subsequence
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/longest-increasing-subsequence/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/longest-increasing-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

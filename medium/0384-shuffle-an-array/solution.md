@@ -1,6 +1,6 @@
 # 384. Shuffle an Array
 
-**Difficulty:** Medium · **Tags:** Array, Math, Design, Randomized · [Problem on LeetCode](https://leetcode.com/problems/shuffle-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Math, Design, Randomized · [Problem on LeetCode](https://leetcode.com/problems/shuffle-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

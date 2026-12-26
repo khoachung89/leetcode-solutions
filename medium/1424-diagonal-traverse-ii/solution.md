@@ -1,6 +1,6 @@
 # 1424. Diagonal Traverse II
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/diagonal-traverse-ii/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/diagonal-traverse-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

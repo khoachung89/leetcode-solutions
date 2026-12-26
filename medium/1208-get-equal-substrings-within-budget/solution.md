@@ -1,6 +1,6 @@
 # 1208. Get Equal Substrings Within Budget
 
-**Difficulty:** Medium · **Tags:** String, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/get-equal-substrings-within-budget/)
+**Difficulty:** Medium · **Tags:** String, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/get-equal-substrings-within-budget/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

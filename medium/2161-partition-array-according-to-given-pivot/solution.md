@@ -1,6 +1,6 @@
 # 2161. Partition Array According to Given Pivot
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/partition-array-according-to-given-pivot/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/partition-array-according-to-given-pivot/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

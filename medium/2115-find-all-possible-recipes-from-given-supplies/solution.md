@@ -1,6 +1,6 @@
 # 2115. Find All Possible Recipes from Given Supplies
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Graph Theory, Topological Sort, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Graph Theory, Topological Sort, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1558. Minimum Numbers of Function Calls to Make Target Array
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-numbers-of-function-calls-to-make-target-array/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-numbers-of-function-calls-to-make-target-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

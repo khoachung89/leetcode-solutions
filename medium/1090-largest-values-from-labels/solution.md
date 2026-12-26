@@ -1,6 +1,6 @@
 # 1090. Largest Values From Labels
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/largest-values-from-labels/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/largest-values-from-labels/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

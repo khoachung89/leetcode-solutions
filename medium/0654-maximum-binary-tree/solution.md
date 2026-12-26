@@ -1,6 +1,6 @@
 # 654. Maximum Binary Tree
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Stack, Tree, Monotonic Stack, Binary Tree, Cartesian Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-binary-tree/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Stack, Tree, Monotonic Stack, Binary Tree, Cartesian Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

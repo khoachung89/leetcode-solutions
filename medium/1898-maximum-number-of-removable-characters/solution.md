@@ -1,6 +1,6 @@
 # 1898. Maximum Number of Removable Characters
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-removable-characters/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-removable-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1828. Queries on Number of Points Inside a Circle
 
-**Difficulty:** Medium · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/queries-on-number-of-points-inside-a-circle/)
+**Difficulty:** Medium · **Tags:** Array, Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/queries-on-number-of-points-inside-a-circle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

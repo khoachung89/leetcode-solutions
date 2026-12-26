@@ -1,6 +1,6 @@
 # 1743. Restore the Array From Adjacent Pairs
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/restore-the-array-from-adjacent-pairs/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/restore-the-array-from-adjacent-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

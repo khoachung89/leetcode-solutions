@@ -1,6 +1,6 @@
 # 1544. Make The String Great
 
-**Difficulty:** Easy · **Tags:** String, Stack · [Problem on LeetCode](https://leetcode.com/problems/make-the-string-great/)
+**Difficulty:** Easy · **Tags:** String, Stack · [Problem on LeetCode](https://leetcode.com/problems/make-the-string-great/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

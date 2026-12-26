@@ -1,6 +1,6 @@
 # 2096. Step-By-Step Directions From a Binary Tree Node to Another
 
-**Difficulty:** Medium · **Tags:** String, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Problem on LeetCode](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/)
+**Difficulty:** Medium · **Tags:** String, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Problem on LeetCode](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

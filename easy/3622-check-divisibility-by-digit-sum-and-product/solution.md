@@ -1,6 +1,6 @@
 # 3622. Check Divisibility by Digit Sum and Product
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/check-divisibility-by-digit-sum-and-product/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/check-divisibility-by-digit-sum-and-product/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

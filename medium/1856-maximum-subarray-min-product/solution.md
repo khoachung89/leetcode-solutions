@@ -1,6 +1,6 @@
 # 1856. Maximum Subarray Min-Product
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Monotonic Stack, Prefix Sum, Cartesian Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-min-product/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Monotonic Stack, Prefix Sum, Cartesian Tree · [Problem on LeetCode](https://leetcode.com/problems/maximum-subarray-min-product/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

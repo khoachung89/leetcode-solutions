@@ -1,6 +1,6 @@
 # 1927. Sum Game
 
-**Difficulty:** Medium · **Tags:** Math, String, Greedy, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-game/)
+**Difficulty:** Medium · **Tags:** Math, String, Greedy, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/sum-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

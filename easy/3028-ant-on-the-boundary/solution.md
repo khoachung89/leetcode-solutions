@@ -1,6 +1,6 @@
 # 3028. Ant on the Boundary
 
-**Difficulty:** Easy · **Tags:** Array, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/ant-on-the-boundary/)
+**Difficulty:** Easy · **Tags:** Array, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/ant-on-the-boundary/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

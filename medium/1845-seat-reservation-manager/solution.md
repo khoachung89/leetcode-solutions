@@ -1,6 +1,6 @@
 # 1845. Seat Reservation Manager
 
-**Difficulty:** Medium · **Tags:** Design, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/seat-reservation-manager/)
+**Difficulty:** Medium · **Tags:** Design, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/seat-reservation-manager/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

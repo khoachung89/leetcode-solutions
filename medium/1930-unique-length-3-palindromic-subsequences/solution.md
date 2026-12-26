@@ -1,6 +1,6 @@
 # 1930. Unique Length-3 Palindromic Subsequences
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/unique-length-3-palindromic-subsequences/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/unique-length-3-palindromic-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

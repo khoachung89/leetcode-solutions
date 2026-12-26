@@ -1,6 +1,6 @@
 # 1432. Max Difference You Can Get From Changing an Integer
 
-**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/)
+**Difficulty:** Medium · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

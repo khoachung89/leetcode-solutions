@@ -1,6 +1,6 @@
 # 1061. Lexicographically Smallest Equivalent String
 
-**Difficulty:** Medium · **Tags:** String, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/)
+**Difficulty:** Medium · **Tags:** String, Union-Find · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

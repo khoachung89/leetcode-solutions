@@ -1,6 +1,6 @@
 # 1512. Number of Good Pairs
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/number-of-good-pairs/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/number-of-good-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

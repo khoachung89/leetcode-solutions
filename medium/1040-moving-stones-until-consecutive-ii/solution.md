@@ -1,6 +1,6 @@
 # 1040. Moving Stones Until Consecutive II
 
-**Difficulty:** Medium · **Tags:** Array, Math, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/moving-stones-until-consecutive-ii/)
+**Difficulty:** Medium · **Tags:** Array, Math, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/moving-stones-until-consecutive-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

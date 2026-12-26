@@ -1,6 +1,6 @@
 # 3127. Make a Square with the Same Color
 
-**Difficulty:** Easy · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/make-a-square-with-the-same-color/)
+**Difficulty:** Easy · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/make-a-square-with-the-same-color/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

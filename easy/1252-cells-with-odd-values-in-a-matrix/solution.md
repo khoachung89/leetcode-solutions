@@ -1,6 +1,6 @@
 # 1252. Cells with Odd Values in a Matrix
 
-**Difficulty:** Easy · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/cells-with-odd-values-in-a-matrix/)
+**Difficulty:** Easy · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/cells-with-odd-values-in-a-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

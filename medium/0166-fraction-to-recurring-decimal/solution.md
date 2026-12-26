@@ -1,6 +1,6 @@
 # 166. Fraction to Recurring Decimal
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, String · [Problem on LeetCode](https://leetcode.com/problems/fraction-to-recurring-decimal/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, String · [Problem on LeetCode](https://leetcode.com/problems/fraction-to-recurring-decimal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1237. Find Positive Integer Solution for a Given Equation
 
-**Difficulty:** Medium · **Tags:** Math, Two Pointers, Binary Search, Interactive · [Problem on LeetCode](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/)
+**Difficulty:** Medium · **Tags:** Math, Two Pointers, Binary Search, Interactive · [Problem on LeetCode](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

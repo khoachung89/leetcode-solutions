@@ -1,6 +1,6 @@
 # 2024. Maximize the Confusion of an Exam
 
-**Difficulty:** Medium · **Tags:** String, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/)
+**Difficulty:** Medium · **Tags:** String, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

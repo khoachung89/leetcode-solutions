@@ -1,6 +1,6 @@
 # 769. Max Chunks To Make Sorted
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/max-chunks-to-make-sorted/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/max-chunks-to-make-sorted/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

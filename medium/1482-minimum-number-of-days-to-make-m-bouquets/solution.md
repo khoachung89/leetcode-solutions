@@ -1,6 +1,6 @@
 # 1482. Minimum Number of Days to Make m Bouquets
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

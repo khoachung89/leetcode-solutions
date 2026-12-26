@@ -1,6 +1,6 @@
 # 1615. Maximal Network Rank
 
-**Difficulty:** Medium · **Tags:** Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximal-network-rank/)
+**Difficulty:** Medium · **Tags:** Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/maximal-network-rank/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

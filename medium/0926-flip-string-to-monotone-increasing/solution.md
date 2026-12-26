@@ -1,6 +1,6 @@
 # 926. Flip String to Monotone Increasing
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/flip-string-to-monotone-increasing/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/flip-string-to-monotone-increasing/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

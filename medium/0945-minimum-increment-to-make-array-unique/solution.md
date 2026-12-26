@@ -1,6 +1,6 @@
 # 945. Minimum Increment to Make Array Unique
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-increment-to-make-array-unique/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-increment-to-make-array-unique/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

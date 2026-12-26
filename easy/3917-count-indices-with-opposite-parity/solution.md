@@ -1,6 +1,6 @@
 # 3917. Count Indices With Opposite Parity
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/count-indices-with-opposite-parity/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/count-indices-with-opposite-parity/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For every position, count the later positions whose value has the other parity (one even, one odd).

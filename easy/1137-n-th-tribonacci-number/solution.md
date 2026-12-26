@@ -1,6 +1,6 @@
 # 1137. N-th Tribonacci Number
 
-**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/n-th-tribonacci-number/)
+**Difficulty:** Easy · **Tags:** Math, Dynamic Programming, Memoization · [Problem on LeetCode](https://leetcode.com/problems/n-th-tribonacci-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

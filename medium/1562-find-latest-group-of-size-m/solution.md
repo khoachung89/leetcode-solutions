@@ -1,6 +1,6 @@
 # 1562. Find Latest Group of Size M
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-latest-group-of-size-m/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-latest-group-of-size-m/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

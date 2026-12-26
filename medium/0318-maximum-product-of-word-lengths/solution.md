@@ -1,6 +1,6 @@
 # 318. Maximum Product of Word Lengths
 
-**Difficulty:** Medium · **Tags:** Array, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-word-lengths/)
+**Difficulty:** Medium · **Tags:** Array, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-word-lengths/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

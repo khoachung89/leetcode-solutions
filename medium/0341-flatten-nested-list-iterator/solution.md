@@ -1,6 +1,6 @@
 # 341. Flatten Nested List Iterator
 
-**Difficulty:** Medium · **Tags:** Stack, Tree, Depth-First Search, Design, Queue, Iterator · [Problem on LeetCode](https://leetcode.com/problems/flatten-nested-list-iterator/)
+**Difficulty:** Medium · **Tags:** Stack, Tree, Depth-First Search, Design, Queue, Iterator · [Problem on LeetCode](https://leetcode.com/problems/flatten-nested-list-iterator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1376. Time Needed to Inform All Employees
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-inform-all-employees/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-inform-all-employees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

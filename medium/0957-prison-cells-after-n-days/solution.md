@@ -1,6 +1,6 @@
 # 957. Prison Cells After N Days
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/prison-cells-after-n-days/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/prison-cells-after-n-days/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

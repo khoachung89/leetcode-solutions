@@ -1,6 +1,6 @@
 # 4125. Find the Mirror Exception
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/find-the-mirror-exception/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/find-the-mirror-exception/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A value in the array is the exception if writing its digits backwards (dropping leading zeros, so 10 becomes 1) gives a number that does not occur in the array. At most one distinct value is an exception; return it, or -1.

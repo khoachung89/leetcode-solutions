@@ -1,6 +1,6 @@
 # 1362. Closest Divisors
 
-**Difficulty:** Medium · **Tags:** Math, Prime Factorization · [Problem on LeetCode](https://leetcode.com/problems/closest-divisors/)
+**Difficulty:** Medium · **Tags:** Math, Prime Factorization · [Problem on LeetCode](https://leetcode.com/problems/closest-divisors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

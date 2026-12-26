@@ -1,6 +1,6 @@
 # 1385. Find the Distance Value Between Two Arrays
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-the-distance-value-between-two-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

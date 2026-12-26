@@ -1,6 +1,6 @@
 # 4030. Check ASCII Palindromic
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/check-ascii-palindromic/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/check-ascii-palindromic/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Write each letter of a string as its 8-bit ASCII code and decide whether the concatenated bit string is a palindrome.

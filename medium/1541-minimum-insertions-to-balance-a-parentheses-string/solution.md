@@ -1,6 +1,6 @@
 # 1541. Minimum Insertions to Balance a Parentheses String
 
-**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/)
+**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/minimum-insertions-to-balance-a-parentheses-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

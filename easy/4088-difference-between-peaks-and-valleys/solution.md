@@ -1,6 +1,6 @@
 # 4088. Difference Between Peaks and Valleys
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/difference-between-peaks-and-valleys/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/difference-between-peaks-and-valleys/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Inner positions strictly above both neighbours are peaks, inner positions strictly below both are valleys. Return the sum of peak values minus the sum of valley values.

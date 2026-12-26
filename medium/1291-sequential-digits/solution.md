@@ -1,6 +1,6 @@
 # 1291. Sequential Digits
 
-**Difficulty:** Medium · **Tags:** Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sequential-digits/)
+**Difficulty:** Medium · **Tags:** Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sequential-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

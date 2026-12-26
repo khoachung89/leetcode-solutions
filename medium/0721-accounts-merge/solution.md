@@ -1,6 +1,6 @@
 # 721. Accounts Merge
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Problem on LeetCode](https://leetcode.com/problems/accounts-merge/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Problem on LeetCode](https://leetcode.com/problems/accounts-merge/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1019. Next Greater Node In Linked List
 
-**Difficulty:** Medium · **Tags:** Array, Linked List, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/next-greater-node-in-linked-list/)
+**Difficulty:** Medium · **Tags:** Array, Linked List, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/next-greater-node-in-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

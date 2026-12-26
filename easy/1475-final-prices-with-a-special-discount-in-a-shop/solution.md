@@ -1,6 +1,6 @@
 # 1475. Final Prices With a Special Discount in a Shop
 
-**Difficulty:** Easy · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/)
+**Difficulty:** Easy · **Tags:** Array, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 971. Flip Binary Tree To Match Preorder Traversal
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

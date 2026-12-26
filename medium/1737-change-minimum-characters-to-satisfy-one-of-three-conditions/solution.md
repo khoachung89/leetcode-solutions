@@ -1,6 +1,6 @@
 # 1737. Change Minimum Characters to Satisfy One of Three Conditions
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Counting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/change-minimum-characters-to-satisfy-one-of-three-conditions/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Counting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/change-minimum-characters-to-satisfy-one-of-three-conditions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

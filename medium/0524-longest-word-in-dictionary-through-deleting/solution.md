@@ -1,6 +1,6 @@
 # 524. Longest Word in Dictionary through Deleting
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

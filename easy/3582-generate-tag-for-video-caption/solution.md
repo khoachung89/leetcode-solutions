@@ -1,6 +1,6 @@
 # 3582. Generate Tag for Video Caption
 
-**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/generate-tag-for-video-caption/)
+**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/generate-tag-for-video-caption/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

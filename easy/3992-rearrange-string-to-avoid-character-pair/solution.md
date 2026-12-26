@@ -1,6 +1,6 @@
 # 3992. Rearrange String to Avoid Character Pair
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/rearrange-string-to-avoid-character-pair/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/rearrange-string-to-avoid-character-pair/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Reorder the letters of `s` so that every copy of letter `y` comes before every copy of letter `x`. Any such ordering is accepted.

@@ -1,6 +1,6 @@
 # 2043. Simple Bank System
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Simulation · [Problem on LeetCode](https://leetcode.com/problems/simple-bank-system/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Design, Simulation · [Problem on LeetCode](https://leetcode.com/problems/simple-bank-system/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

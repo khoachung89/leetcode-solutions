@@ -1,6 +1,6 @@
 # 1785. Minimum Elements to Add to Form a Given Sum
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-elements-to-add-to-form-a-given-sum/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-elements-to-add-to-form-a-given-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

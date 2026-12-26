@@ -1,6 +1,6 @@
 # 1545. Find Kth Bit in Nth Binary String
 
-**Difficulty:** Medium · **Tags:** String, Recursion, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/)
+**Difficulty:** Medium · **Tags:** String, Recursion, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

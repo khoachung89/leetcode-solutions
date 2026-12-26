@@ -1,6 +1,6 @@
 # 1614. Maximum Nesting Depth of the Parentheses
 
-**Difficulty:** Easy · **Tags:** String, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/)
+**Difficulty:** Easy · **Tags:** String, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

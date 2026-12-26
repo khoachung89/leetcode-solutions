@@ -1,6 +1,6 @@
 # 1201. Ugly Number III
 
-**Difficulty:** Medium · **Tags:** Math, Binary Search, Combinatorics, Number Theory, Least Common Multiple, Euclidean Algorithm, Greatest Common Divisor, Inclusion-Exclusion Principle · [Problem on LeetCode](https://leetcode.com/problems/ugly-number-iii/)
+**Difficulty:** Medium · **Tags:** Math, Binary Search, Combinatorics, Number Theory, Least Common Multiple, Euclidean Algorithm, Greatest Common Divisor, Inclusion-Exclusion Principle · [Problem on LeetCode](https://leetcode.com/problems/ugly-number-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

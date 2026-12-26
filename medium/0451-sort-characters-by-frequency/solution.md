@@ -1,6 +1,6 @@
 # 451. Sort Characters By Frequency
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Sorting, Heap (Priority Queue), Bucket Sort, Counting · [Problem on LeetCode](https://leetcode.com/problems/sort-characters-by-frequency/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Sorting, Heap (Priority Queue), Bucket Sort, Counting · [Problem on LeetCode](https://leetcode.com/problems/sort-characters-by-frequency/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

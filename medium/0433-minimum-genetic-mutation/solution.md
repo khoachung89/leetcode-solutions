@@ -1,6 +1,6 @@
 # 433. Minimum Genetic Mutation
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-genetic-mutation/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-genetic-mutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

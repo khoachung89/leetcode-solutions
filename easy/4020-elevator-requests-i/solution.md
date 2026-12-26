@@ -1,6 +1,6 @@
 # 4020. Elevator Requests I
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/elevator-requests-i/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/elevator-requests-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 An elevator starts on floor 0 and visits the requested floors in order, one floor per second; return the total travel time.

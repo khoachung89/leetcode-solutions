@@ -1,6 +1,6 @@
 # 1540. Can Convert String in K Moves
 
-**Difficulty:** Medium · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/can-convert-string-in-k-moves/)
+**Difficulty:** Medium · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/can-convert-string-in-k-moves/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

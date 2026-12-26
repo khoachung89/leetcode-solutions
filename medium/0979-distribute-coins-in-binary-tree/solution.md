@@ -1,6 +1,6 @@
 # 979. Distribute Coins in Binary Tree
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/distribute-coins-in-binary-tree/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/distribute-coins-in-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

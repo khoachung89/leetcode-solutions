@@ -1,6 +1,6 @@
 # 1051. Height Checker
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Counting Sort, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/height-checker/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Counting Sort, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/height-checker/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3095. Shortest Subarray With OR at Least K I
 
-**Difficulty:** Easy · **Tags:** Array, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-i/)
+**Difficulty:** Easy · **Tags:** Array, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/shortest-subarray-with-or-at-least-k-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1759. Count Number of Homogenous Substrings
 
-**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-homogenous-substrings/)
+**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-homogenous-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the substrings made of a single repeated character, modulo 10^9 + 7.

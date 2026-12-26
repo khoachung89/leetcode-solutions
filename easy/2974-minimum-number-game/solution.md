@@ -1,6 +1,6 @@
 # 2974. Minimum Number Game
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-game/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

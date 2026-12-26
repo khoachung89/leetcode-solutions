@@ -1,6 +1,6 @@
 # 932. Beautiful Array
 
-**Difficulty:** Medium · **Tags:** Array, Math, Divide and Conquer · [Problem on LeetCode](https://leetcode.com/problems/beautiful-array/)
+**Difficulty:** Medium · **Tags:** Array, Math, Divide and Conquer · [Problem on LeetCode](https://leetcode.com/problems/beautiful-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2063. Vowels of All Substrings
 
-**Difficulty:** Medium · **Tags:** Math, String, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/vowels-of-all-substrings/)
+**Difficulty:** Medium · **Tags:** Math, String, Dynamic Programming, Combinatorics · [Problem on LeetCode](https://leetcode.com/problems/vowels-of-all-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

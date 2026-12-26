@@ -1,6 +1,6 @@
 # 3880. Minimum Absolute Difference Between Two Values
 
-**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-two-values/)
+**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimum-absolute-difference-between-two-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The array holds only 0, 1 and 2. Find the smallest distance between the index of a 1 and the index of a 2, or `-1` if the array lacks one of the two values.

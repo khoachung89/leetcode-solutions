@@ -1,6 +1,6 @@
 # 2196. Create Binary Tree From Descriptions
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/create-binary-tree-from-descriptions/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/create-binary-tree-from-descriptions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

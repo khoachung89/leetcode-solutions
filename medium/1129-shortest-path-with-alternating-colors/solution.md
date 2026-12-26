@@ -1,6 +1,6 @@
 # 1129. Shortest Path with Alternating Colors
 
-**Difficulty:** Medium · **Tags:** Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-with-alternating-colors/)
+**Difficulty:** Medium · **Tags:** Breadth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/shortest-path-with-alternating-colors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

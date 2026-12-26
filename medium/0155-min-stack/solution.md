@@ -1,6 +1,6 @@
 # 155. Min Stack
 
-**Difficulty:** Medium · **Tags:** Stack, Design · [Problem on LeetCode](https://leetcode.com/problems/min-stack/)
+**Difficulty:** Medium · **Tags:** Stack, Design · [Problem on LeetCode](https://leetcode.com/problems/min-stack/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

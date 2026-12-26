@@ -1,6 +1,6 @@
 # 658. Find K Closest Elements
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Sliding Window, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-k-closest-elements/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Sliding Window, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-k-closest-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1656. Design an Ordered Stream
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Design, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-an-ordered-stream/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Design, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-an-ordered-stream/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

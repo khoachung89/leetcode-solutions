@@ -1,6 +1,6 @@
 # 686. Repeated String Match
 
-**Difficulty:** Medium · **Tags:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Problem on LeetCode](https://leetcode.com/problems/repeated-string-match/)
+**Difficulty:** Medium · **Tags:** String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm, Boyer–Moore String-Search Algorithm · [Problem on LeetCode](https://leetcode.com/problems/repeated-string-match/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

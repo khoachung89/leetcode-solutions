@@ -1,6 +1,6 @@
 # 532. K-diff Pairs in an Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/k-diff-pairs-in-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/k-diff-pairs-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

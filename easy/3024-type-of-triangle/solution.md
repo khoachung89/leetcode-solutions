@@ -1,6 +1,6 @@
 # 3024. Type of Triangle
 
-**Difficulty:** Easy · **Tags:** Array, Math, Sorting, Polygons · [Problem on LeetCode](https://leetcode.com/problems/type-of-triangle/)
+**Difficulty:** Easy · **Tags:** Array, Math, Sorting, Polygons · [Problem on LeetCode](https://leetcode.com/problems/type-of-triangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

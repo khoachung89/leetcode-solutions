@@ -1,6 +1,6 @@
 # 1684. Count the Number of Consistent Strings
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-consistent-strings/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-the-number-of-consistent-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

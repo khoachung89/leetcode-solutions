@@ -1,6 +1,6 @@
 # 677. Map Sum Pairs
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/map-sum-pairs/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/map-sum-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

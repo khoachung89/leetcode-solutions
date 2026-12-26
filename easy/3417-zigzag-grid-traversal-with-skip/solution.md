@@ -1,6 +1,6 @@
 # 3417. Zigzag Grid Traversal With Skip
 
-**Difficulty:** Easy · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/zigzag-grid-traversal-with-skip/)
+**Difficulty:** Easy · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/zigzag-grid-traversal-with-skip/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

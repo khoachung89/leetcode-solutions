@@ -1,6 +1,6 @@
 # 274. H-Index
 
-**Difficulty:** Medium · **Tags:** Array, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/h-index/)
+**Difficulty:** Medium · **Tags:** Array, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/h-index/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

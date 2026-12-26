@@ -1,6 +1,6 @@
 # 1299. Replace Elements with Greatest Element on Right Side
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

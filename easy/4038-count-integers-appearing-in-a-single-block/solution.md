@@ -1,6 +1,6 @@
 # 4038. Count Integers Appearing in a Single Block
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-integers-appearing-in-a-single-block/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-integers-appearing-in-a-single-block/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the distinct values whose occurrences form one contiguous run in the array.

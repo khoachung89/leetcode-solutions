@@ -1,6 +1,6 @@
 # 3314. Construct the Minimum Bitwise Array I
 
-**Difficulty:** Easy · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/construct-the-minimum-bitwise-array-i/)
+**Difficulty:** Easy · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/construct-the-minimum-bitwise-array-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

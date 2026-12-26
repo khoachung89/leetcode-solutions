@@ -1,6 +1,6 @@
 # 988. Smallest String Starting From Leaf
 
-**Difficulty:** Medium · **Tags:** String, Backtracking, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/smallest-string-starting-from-leaf/)
+**Difficulty:** Medium · **Tags:** String, Backtracking, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/smallest-string-starting-from-leaf/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

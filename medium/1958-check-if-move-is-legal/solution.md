@@ -1,6 +1,6 @@
 # 1958. Check if Move is Legal
 
-**Difficulty:** Medium · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/check-if-move-is-legal/)
+**Difficulty:** Medium · **Tags:** Array, Matrix, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/check-if-move-is-legal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

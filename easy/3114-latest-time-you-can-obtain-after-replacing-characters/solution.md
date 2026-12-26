@@ -1,6 +1,6 @@
 # 3114. Latest Time You Can Obtain After Replacing Characters
 
-**Difficulty:** Easy · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/latest-time-you-can-obtain-after-replacing-characters/)
+**Difficulty:** Easy · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/latest-time-you-can-obtain-after-replacing-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

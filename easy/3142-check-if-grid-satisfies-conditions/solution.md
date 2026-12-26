@@ -1,6 +1,6 @@
 # 3142. Check if Grid Satisfies Conditions
 
-**Difficulty:** Easy · **Tags:** Array, Matrix · [Problem on LeetCode](https://leetcode.com/problems/check-if-grid-satisfies-conditions/)
+**Difficulty:** Easy · **Tags:** Array, Matrix · [Problem on LeetCode](https://leetcode.com/problems/check-if-grid-satisfies-conditions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

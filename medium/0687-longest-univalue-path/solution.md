@@ -1,6 +1,6 @@
 # 687. Longest Univalue Path
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/longest-univalue-path/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/longest-univalue-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

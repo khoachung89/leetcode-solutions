@@ -1,6 +1,6 @@
 # 1300. Sum of Mutated Array Closest to Target
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-mutated-array-closest-to-target/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-mutated-array-closest-to-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2155. All Divisions With the Highest Score of a Binary Array
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/all-divisions-with-the-highest-score-of-a-binary-array/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/all-divisions-with-the-highest-score-of-a-binary-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

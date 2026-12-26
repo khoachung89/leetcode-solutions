@@ -1,6 +1,6 @@
 # 1297. Maximum Number of Occurrences of a Substring
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

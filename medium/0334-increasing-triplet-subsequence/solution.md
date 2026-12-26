@@ -1,6 +1,6 @@
 # 334. Increasing Triplet Subsequence
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/increasing-triplet-subsequence/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/increasing-triplet-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1486. XOR Operation in an Array
 
-**Difficulty:** Easy · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/xor-operation-in-an-array/)
+**Difficulty:** Easy · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/xor-operation-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

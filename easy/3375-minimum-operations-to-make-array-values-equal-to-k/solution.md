@@ -1,6 +1,6 @@
 # 3375. Minimum Operations to Make Array Values Equal to K
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-values-equal-to-k/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-values-equal-to-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

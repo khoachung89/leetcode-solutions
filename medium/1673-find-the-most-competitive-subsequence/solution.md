@@ -1,6 +1,6 @@
 # 1673. Find the Most Competitive Subsequence
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/find-the-most-competitive-subsequence/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/find-the-most-competitive-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

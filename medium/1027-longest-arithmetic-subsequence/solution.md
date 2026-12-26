@@ -1,6 +1,6 @@
 # 1027. Longest Arithmetic Subsequence
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-arithmetic-subsequence/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-arithmetic-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

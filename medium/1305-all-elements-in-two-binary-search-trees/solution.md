@@ -1,6 +1,6 @@
 # 1305. All Elements in Two Binary Search Trees
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Search Tree, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Search Tree, Sorting, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

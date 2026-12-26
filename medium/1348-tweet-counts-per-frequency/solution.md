@@ -1,6 +1,6 @@
 # 1348. Tweet Counts Per Frequency
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Binary Search, Design, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/tweet-counts-per-frequency/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Binary Search, Design, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/tweet-counts-per-frequency/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3842. Toggle Light Bulbs
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/toggle-light-bulbs/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/toggle-light-bulbs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Light bulbs numbered 1 to 100 start off. Each number in the input flips that bulb. List the bulbs that end up on, in increasing order.

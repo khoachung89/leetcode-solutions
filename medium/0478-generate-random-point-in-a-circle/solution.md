@@ -1,6 +1,6 @@
 # 478. Generate Random Point in a Circle
 
-**Difficulty:** Medium · **Tags:** Math, Geometry, Rejection Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/generate-random-point-in-a-circle/)
+**Difficulty:** Medium · **Tags:** Math, Geometry, Rejection Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/generate-random-point-in-a-circle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3206. Alternating Groups I
 
-**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/alternating-groups-i/)
+**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/alternating-groups-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Tiles colored 0 or 1 stand in a circle. Count the runs of three neighbouring tiles whose middle tile has a different color from both of its sides.

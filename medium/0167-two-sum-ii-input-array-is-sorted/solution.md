@@ -1,6 +1,6 @@
 # 167. Two Sum II - Input Array Is Sorted
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

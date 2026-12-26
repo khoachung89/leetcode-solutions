@@ -1,6 +1,6 @@
 # 1915. Number of Wonderful Substrings
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-wonderful-substrings/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-wonderful-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 The string uses only the letters `a` to `j`. Count its non-empty substrings in which at most one letter occurs an odd number of times.

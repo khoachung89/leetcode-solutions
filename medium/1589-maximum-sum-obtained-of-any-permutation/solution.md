@@ -1,6 +1,6 @@
 # 1589. Maximum Sum Obtained of Any Permutation
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

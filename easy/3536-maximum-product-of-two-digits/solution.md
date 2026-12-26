@@ -1,6 +1,6 @@
 # 3536. Maximum Product of Two Digits
 
-**Difficulty:** Easy · **Tags:** Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-two-digits/)
+**Difficulty:** Easy · **Tags:** Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-of-two-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

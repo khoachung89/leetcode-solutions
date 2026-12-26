@@ -1,6 +1,6 @@
 # 1081. Smallest Subsequence of Distinct Characters
 
-**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/)
+**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

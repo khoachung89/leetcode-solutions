@@ -1,6 +1,6 @@
 # 2150. Find All Lonely Numbers in the Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-all-lonely-numbers-in-the-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-all-lonely-numbers-in-the-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3884. First Matching Character From Both Ends
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/first-matching-character-from-both-ends/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/first-matching-character-from-both-ends/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Pair position `i` of a lowercase string with its mirror position `n - 1 - i`. Return the smallest `i` whose two characters are equal, or `-1` if no pair matches.

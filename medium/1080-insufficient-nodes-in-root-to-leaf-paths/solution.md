@@ -1,6 +1,6 @@
 # 1080. Insufficient Nodes in Root to Leaf Paths
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

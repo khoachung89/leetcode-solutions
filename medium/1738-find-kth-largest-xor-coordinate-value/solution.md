@@ -1,6 +1,6 @@
 # 1738. Find Kth Largest XOR Coordinate Value
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Bit Manipulation, Sorting, Heap (Priority Queue), Matrix, Prefix Sum, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Bit Manipulation, Sorting, Heap (Priority Queue), Matrix, Prefix Sum, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/find-kth-largest-xor-coordinate-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

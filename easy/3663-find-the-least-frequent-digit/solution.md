@@ -1,6 +1,6 @@
 # 3663. Find The Least Frequent Digit
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-the-least-frequent-digit/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-the-least-frequent-digit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

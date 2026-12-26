@@ -1,6 +1,6 @@
 # 1247. Minimum Swaps to Make Strings Equal
 
-**Difficulty:** Medium · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-make-strings-equal/)
+**Difficulty:** Medium · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-make-strings-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

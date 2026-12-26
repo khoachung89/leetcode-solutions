@@ -1,6 +1,6 @@
 # 1156. Swap For Longest Repeated Character Substring
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/swap-for-longest-repeated-character-substring/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/swap-for-longest-repeated-character-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

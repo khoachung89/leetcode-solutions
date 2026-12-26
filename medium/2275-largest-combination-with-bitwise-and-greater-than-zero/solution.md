@@ -1,6 +1,6 @@
 # 2275. Largest Combination With Bitwise AND Greater Than Zero
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/largest-combination-with-bitwise-and-greater-than-zero/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/largest-combination-with-bitwise-and-greater-than-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

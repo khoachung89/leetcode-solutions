@@ -1,6 +1,6 @@
 # 894. All Possible Full Binary Trees
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Tree, Recursion, Memoization, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/all-possible-full-binary-trees/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Tree, Recursion, Memoization, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/all-possible-full-binary-trees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2135. Count Words Obtained After Adding a Letter
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-words-obtained-after-adding-a-letter/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Bit Manipulation, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-words-obtained-after-adding-a-letter/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

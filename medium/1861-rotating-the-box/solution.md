@@ -1,6 +1,6 @@
 # 1861. Rotating the Box
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Matrix · [Problem on LeetCode](https://leetcode.com/problems/rotating-the-box/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Matrix · [Problem on LeetCode](https://leetcode.com/problems/rotating-the-box/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

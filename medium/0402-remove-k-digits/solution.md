@@ -1,6 +1,6 @@
 # 402. Remove K Digits
 
-**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/remove-k-digits/)
+**Difficulty:** Medium · **Tags:** String, Stack, Greedy, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/remove-k-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

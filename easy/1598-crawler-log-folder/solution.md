@@ -1,6 +1,6 @@
 # 1598. Crawler Log Folder
 
-**Difficulty:** Easy · **Tags:** Array, String, Stack · [Problem on LeetCode](https://leetcode.com/problems/crawler-log-folder/)
+**Difficulty:** Easy · **Tags:** Array, String, Stack · [Problem on LeetCode](https://leetcode.com/problems/crawler-log-folder/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

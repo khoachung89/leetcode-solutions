@@ -1,6 +1,6 @@
 # 846. Hand of Straights
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/hand-of-straights/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/hand-of-straights/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

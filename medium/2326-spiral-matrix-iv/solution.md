@@ -1,6 +1,6 @@
 # 2326. Spiral Matrix IV
 
-**Difficulty:** Medium · **Tags:** Array, Linked List, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/spiral-matrix-iv/)
+**Difficulty:** Medium · **Tags:** Array, Linked List, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/spiral-matrix-iv/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 898. Bitwise ORs of Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/bitwise-ors-of-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/bitwise-ors-of-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

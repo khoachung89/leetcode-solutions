@@ -1,6 +1,6 @@
 # 3852. Smallest Pair With Different Frequencies
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/smallest-pair-with-different-frequencies/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/smallest-pair-with-different-frequencies/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Among pairs of distinct values `x < y` that occur a different number of times, return the pair with the smallest `x`, breaking ties by the smallest `y`; return `[-1, -1]` if no such pair exists.

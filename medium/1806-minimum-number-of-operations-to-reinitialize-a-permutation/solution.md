@@ -1,6 +1,6 @@
 # 1806. Minimum Number of Operations to Reinitialize a Permutation
 
-**Difficulty:** Medium · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-reinitialize-a-permutation/)
+**Difficulty:** Medium · **Tags:** Array, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-reinitialize-a-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

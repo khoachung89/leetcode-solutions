@@ -1,6 +1,6 @@
 # 3345. Smallest Divisible Digit Product I
 
-**Difficulty:** Easy · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/smallest-divisible-digit-product-i/)
+**Difficulty:** Easy · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/smallest-divisible-digit-product-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

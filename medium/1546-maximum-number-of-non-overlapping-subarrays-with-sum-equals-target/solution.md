@@ -1,6 +1,6 @@
 # 1546. Maximum Number of Non-Overlapping Subarrays With Sum Equals Target
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-non-overlapping-subarrays-with-sum-equals-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4083. Minimum Deletions to Make Array Sharp
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-array-sharp/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-array-sharp/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Delete as few elements as possible so that in what remains no two neighbours have XOR equal to zero.

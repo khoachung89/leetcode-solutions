@@ -1,6 +1,6 @@
 # 791. Custom Sort String
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/custom-sort-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/custom-sort-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4065. Rearrange Array by Removing Distinct Values
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation, Counting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/rearrange-array-by-removing-distinct-values/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue), Simulation, Counting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/rearrange-array-by-removing-distinct-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Repeatedly take one copy of every value still present, write those values in increasing order, and remove them, until nothing is left. Return everything written.

@@ -1,6 +1,6 @@
 # 143. Reorder List
 
-**Difficulty:** Medium · **Tags:** Linked List, Two Pointers, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/reorder-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Two Pointers, Stack, Recursion · [Problem on LeetCode](https://leetcode.com/problems/reorder-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

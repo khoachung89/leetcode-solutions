@@ -1,6 +1,6 @@
 # 1048. Longest String Chain
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, String, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/longest-string-chain/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, String, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/longest-string-chain/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

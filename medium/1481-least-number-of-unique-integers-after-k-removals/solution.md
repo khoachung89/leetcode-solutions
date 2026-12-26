@@ -1,6 +1,6 @@
 # 1481. Least Number of Unique Integers after K Removals
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/least-number-of-unique-integers-after-k-removals/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/least-number-of-unique-integers-after-k-removals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

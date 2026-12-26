@@ -1,6 +1,6 @@
 # 397. Integer Replacement
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Greedy, Bit Manipulation, Memoization · [Problem on LeetCode](https://leetcode.com/problems/integer-replacement/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Greedy, Bit Manipulation, Memoization · [Problem on LeetCode](https://leetcode.com/problems/integer-replacement/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

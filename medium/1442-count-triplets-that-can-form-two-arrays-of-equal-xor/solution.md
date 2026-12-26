@@ -1,6 +1,6 @@
 # 1442. Count Triplets That Can Form Two Arrays of Equal XOR
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

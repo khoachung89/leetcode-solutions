@@ -1,6 +1,6 @@
 # 1497. Check If Array Pairs Are Divisible by k
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-if-array-pairs-are-divisible-by-k/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-if-array-pairs-are-divisible-by-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

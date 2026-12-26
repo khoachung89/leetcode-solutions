@@ -1,6 +1,6 @@
 # 319. Bulb Switcher
 
-**Difficulty:** Medium · **Tags:** Math, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/bulb-switcher/)
+**Difficulty:** Medium · **Tags:** Math, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/bulb-switcher/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

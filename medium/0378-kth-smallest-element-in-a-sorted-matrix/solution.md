@@ -1,6 +1,6 @@
 # 378. Kth Smallest Element in a Sorted Matrix
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sorting, Heap (Priority Queue), Matrix · [Problem on LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

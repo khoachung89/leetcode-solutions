@@ -1,6 +1,6 @@
 # 713. Subarray Product Less Than K
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/subarray-product-less-than-k/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/subarray-product-less-than-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

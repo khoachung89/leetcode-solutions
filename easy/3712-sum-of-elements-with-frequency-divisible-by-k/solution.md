@@ -1,6 +1,6 @@
 # 3712. Sum of Elements With Frequency Divisible by K
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-elements-with-frequency-divisible-by-k/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/sum-of-elements-with-frequency-divisible-by-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1219. Path with Maximum Gold
 
-**Difficulty:** Medium · **Tags:** Array, Backtracking, Matrix · [Problem on LeetCode](https://leetcode.com/problems/path-with-maximum-gold/)
+**Difficulty:** Medium · **Tags:** Array, Backtracking, Matrix · [Problem on LeetCode](https://leetcode.com/problems/path-with-maximum-gold/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

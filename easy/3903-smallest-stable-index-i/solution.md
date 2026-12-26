@@ -1,6 +1,6 @@
 # 3903. Smallest Stable Index I
 
-**Difficulty:** Easy · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/smallest-stable-index-i/)
+**Difficulty:** Easy · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/smallest-stable-index-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For every index `i`, take the largest value from the start up to `i` and subtract the smallest value from `i` to the end. Find the first index where this difference is at most `k`, or `-1` if there is none (array length up to 100).

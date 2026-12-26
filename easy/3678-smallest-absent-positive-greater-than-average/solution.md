@@ -1,6 +1,6 @@
 # 3678. Smallest Absent Positive Greater Than Average
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/smallest-absent-positive-greater-than-average/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/smallest-absent-positive-greater-than-average/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

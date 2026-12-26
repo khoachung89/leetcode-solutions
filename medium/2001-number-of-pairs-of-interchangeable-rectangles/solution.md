@@ -1,6 +1,6 @@
 # 2001. Number of Pairs of Interchangeable Rectangles
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/number-of-pairs-of-interchangeable-rectangles/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Counting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/number-of-pairs-of-interchangeable-rectangles/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

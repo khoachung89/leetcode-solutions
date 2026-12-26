@@ -1,6 +1,6 @@
 # 1283. Find the Smallest Divisor Given a Threshold
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

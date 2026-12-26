@@ -1,6 +1,6 @@
 # 1401. Circle and Rectangle Overlapping
 
-**Difficulty:** Medium · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/circle-and-rectangle-overlapping/)
+**Difficulty:** Medium · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/circle-and-rectangle-overlapping/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

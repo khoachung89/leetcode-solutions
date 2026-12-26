@@ -1,6 +1,6 @@
 # 3954. Sum of Compatible Numbers in Range I
 
-**Difficulty:** Easy · **Tags:** Dynamic Programming, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-compatible-numbers-in-range-i/)
+**Difficulty:** Easy · **Tags:** Dynamic Programming, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-compatible-numbers-in-range-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Add up all positive integers `x` that lie within distance `k` of `n` and share no set bit with `n`.

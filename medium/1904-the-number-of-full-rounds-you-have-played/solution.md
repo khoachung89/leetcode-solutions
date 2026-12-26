@@ -1,6 +1,6 @@
 # 1904. The Number of Full Rounds You Have Played
 
-**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-full-rounds-you-have-played/)
+**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/the-number-of-full-rounds-you-have-played/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

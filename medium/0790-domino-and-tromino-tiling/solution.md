@@ -1,6 +1,6 @@
 # 790. Domino and Tromino Tiling
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/domino-and-tromino-tiling/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/domino-and-tromino-tiling/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

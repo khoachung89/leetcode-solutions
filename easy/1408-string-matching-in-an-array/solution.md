@@ -1,6 +1,6 @@
 # 1408. String Matching in an Array
 
-**Difficulty:** Easy · **Tags:** Array, String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/string-matching-in-an-array/)
+**Difficulty:** Easy · **Tags:** Array, String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/string-matching-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

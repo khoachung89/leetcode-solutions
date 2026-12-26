@@ -1,6 +1,6 @@
 # 395. Longest Substring with At Least K Repeating Characters
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Divide and Conquer, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Divide and Conquer, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

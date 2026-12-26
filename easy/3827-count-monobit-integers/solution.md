@@ -1,6 +1,6 @@
 # 3827. Count Monobit Integers
 
-**Difficulty:** Easy · **Tags:** Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-monobit-integers/)
+**Difficulty:** Easy · **Tags:** Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-monobit-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

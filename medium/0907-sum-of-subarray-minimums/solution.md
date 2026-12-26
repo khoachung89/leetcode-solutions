@@ -1,6 +1,6 @@
 # 907. Sum of Subarray Minimums
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-minimums/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Stack, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/sum-of-subarray-minimums/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

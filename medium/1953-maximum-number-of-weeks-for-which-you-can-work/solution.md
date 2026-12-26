@@ -1,6 +1,6 @@
 # 1953. Maximum Number of Weeks for Which You Can Work
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-weeks-for-which-you-can-work/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-weeks-for-which-you-can-work/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

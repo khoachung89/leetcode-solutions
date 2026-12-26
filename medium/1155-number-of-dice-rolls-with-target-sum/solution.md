@@ -1,6 +1,6 @@
 # 1155. Number of Dice Rolls With Target Sum
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

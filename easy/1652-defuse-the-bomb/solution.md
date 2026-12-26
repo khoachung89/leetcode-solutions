@@ -1,6 +1,6 @@
 # 1652. Defuse the Bomb
 
-**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/defuse-the-bomb/)
+**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/defuse-the-bomb/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A circular array is rewritten all at once: with `k > 0` each entry becomes the sum of the `k` entries after it, with `k < 0` the sum of the `|k|` entries before it, and with `k = 0` every entry becomes 0.

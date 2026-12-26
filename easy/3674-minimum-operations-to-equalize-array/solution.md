@@ -1,6 +1,6 @@
 # 3674. Minimum Operations to Equalize Array
 
-**Difficulty:** Easy · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-equalize-array/)
+**Difficulty:** Easy · **Tags:** Array, Bit Manipulation, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-equalize-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

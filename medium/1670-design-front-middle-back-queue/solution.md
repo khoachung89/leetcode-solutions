@@ -1,6 +1,6 @@
 # 1670. Design Front Middle Back Queue
 
-**Difficulty:** Medium · **Tags:** Array, Linked List, Design, Queue, Doubly-Linked List, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-front-middle-back-queue/)
+**Difficulty:** Medium · **Tags:** Array, Linked List, Design, Queue, Doubly-Linked List, Data Stream · [Problem on LeetCode](https://leetcode.com/problems/design-front-middle-back-queue/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

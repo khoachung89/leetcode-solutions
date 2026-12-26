@@ -1,6 +1,6 @@
 # 1653. Minimum Deletions to Make String Balanced
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Stack · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A string holds only `a` and `b`. Delete the fewest characters so that no `b` stands before an `a`, that is, the string becomes some `a`'s followed by some `b`'s.

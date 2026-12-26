@@ -1,6 +1,6 @@
 # 861. Score After Flipping Matrix
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/score-after-flipping-matrix/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Bit Manipulation, Matrix · [Problem on LeetCode](https://leetcode.com/problems/score-after-flipping-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

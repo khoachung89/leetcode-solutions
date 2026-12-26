@@ -1,6 +1,6 @@
 # 1502. Can Make Arithmetic Progression From Sequence
 
-**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/)
+**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

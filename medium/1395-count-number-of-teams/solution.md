@@ -1,6 +1,6 @@
 # 1395. Count Number of Teams
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-teams/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Binary Indexed Tree, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-teams/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

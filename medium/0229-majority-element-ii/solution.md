@@ -1,6 +1,6 @@
 # 229. Majority Element II
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Counting, Boyer–Moore Majority Vote Algorithm · [Problem on LeetCode](https://leetcode.com/problems/majority-element-ii/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Counting, Boyer–Moore Majority Vote Algorithm · [Problem on LeetCode](https://leetcode.com/problems/majority-element-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

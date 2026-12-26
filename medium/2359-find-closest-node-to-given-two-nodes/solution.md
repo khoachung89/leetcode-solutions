@@ -1,6 +1,6 @@
 # 2359. Find Closest Node to Given Two Nodes
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-closest-node-to-given-two-nodes/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-closest-node-to-given-two-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

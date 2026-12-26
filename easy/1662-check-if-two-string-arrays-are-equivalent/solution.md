@@ -1,6 +1,6 @@
 # 1662. Check If Two String Arrays are Equivalent
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-two-string-arrays-are-equivalent/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-two-string-arrays-are-equivalent/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

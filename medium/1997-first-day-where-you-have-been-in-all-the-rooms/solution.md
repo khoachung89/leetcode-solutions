@@ -1,6 +1,6 @@
 # 1997. First Day Where You Have Been in All the Rooms
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/first-day-where-you-have-been-in-all-the-rooms/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/first-day-where-you-have-been-in-all-the-rooms/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

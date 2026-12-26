@@ -1,6 +1,6 @@
 # 855. Exam Room
 
-**Difficulty:** Medium · **Tags:** Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/exam-room/)
+**Difficulty:** Medium · **Tags:** Design, Heap (Priority Queue), Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/exam-room/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

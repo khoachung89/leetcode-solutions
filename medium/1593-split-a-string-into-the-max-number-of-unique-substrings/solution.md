@@ -1,6 +1,6 @@
 # 1593. Split a String Into the Max Number of Unique Substrings
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/split-a-string-into-the-max-number-of-unique-substrings/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/split-a-string-into-the-max-number-of-unique-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

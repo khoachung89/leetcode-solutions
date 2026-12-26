@@ -1,6 +1,6 @@
 # 3541. Find Most Frequent Vowel and Consonant
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-most-frequent-vowel-and-consonant/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-most-frequent-vowel-and-consonant/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2055. Plates Between Candles
 
-**Difficulty:** Medium · **Tags:** Array, String, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/plates-between-candles/)
+**Difficulty:** Medium · **Tags:** Array, String, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/plates-between-candles/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

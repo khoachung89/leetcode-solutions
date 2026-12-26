@@ -1,6 +1,6 @@
 # 692. Top K Frequent Words
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie, Sorting, Heap (Priority Queue), Bucket Sort, Counting · [Problem on LeetCode](https://leetcode.com/problems/top-k-frequent-words/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie, Sorting, Heap (Priority Queue), Bucket Sort, Counting · [Problem on LeetCode](https://leetcode.com/problems/top-k-frequent-words/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

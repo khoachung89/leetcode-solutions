@@ -1,6 +1,6 @@
 # 1008. Construct Binary Search Tree from Preorder Traversal
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Tree, Binary Search Tree, Monotonic Stack, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Tree, Binary Search Tree, Monotonic Stack, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

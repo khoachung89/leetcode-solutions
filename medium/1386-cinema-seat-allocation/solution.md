@@ -1,6 +1,6 @@
 # 1386. Cinema Seat Allocation
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/cinema-seat-allocation/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/cinema-seat-allocation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

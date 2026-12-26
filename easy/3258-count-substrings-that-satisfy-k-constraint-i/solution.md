@@ -1,6 +1,6 @@
 # 3258. Count Substrings That Satisfy K-Constraint I
 
-**Difficulty:** Easy · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-that-satisfy-k-constraint-i/)
+**Difficulty:** Easy · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/count-substrings-that-satisfy-k-constraint-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

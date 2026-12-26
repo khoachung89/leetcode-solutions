@@ -1,6 +1,6 @@
 # 1561. Maximum Number of Coins You Can Get
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-coins-you-can-get/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Sorting, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-coins-you-can-get/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

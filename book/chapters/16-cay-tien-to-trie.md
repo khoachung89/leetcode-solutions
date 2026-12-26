@@ -34,30 +34,30 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 208 | [Implement Trie (Prefix Tree)](#p0208) | Trung bình | Trie of child links with an end-of-word flag |
-| 211 | [Design Add and Search Words Data Structure](#p0211) | Trung bình | Trie with depth-first search branching on wildcards |
+| 208 | [Implement Trie (Prefix Tree)](#p0208) · [▶ Hoạt hình](../../medium/0208-implement-trie-prefix-tree/animation.html) | Trung bình | Trie of child links with an end-of-word flag |
+| 211 | [Design Add and Search Words Data Structure](#p0211) · [▶ Hoạt hình](../../medium/0211-design-add-and-search-words-data-structure/animation.html) | Trung bình | Trie with depth-first search branching on wildcards |
 | 212 | [Word Search II](#p0212) · [▶ Hoạt hình](../../hard/0212-word-search-ii/animation.html) | Khó | Trie-guided backtracking with branch pruning |
-| 386 | [Lexicographical Numbers](#p0386) | Trung bình | Iterative pre-order walk of the implicit digit trie |
-| 421 | [Maximum XOR of Two Numbers in an Array](#p0421) | Trung bình | Greedy bit by bit with a hash set of prefixes |
+| 386 | [Lexicographical Numbers](#p0386) · [▶ Hoạt hình](../../medium/0386-lexicographical-numbers/animation.html) | Trung bình | Iterative pre-order walk of the implicit digit trie |
+| 421 | [Maximum XOR of Two Numbers in an Array](#p0421) · [▶ Hoạt hình](../../medium/0421-maximum-xor-of-two-numbers-in-an-array/animation.html) | Trung bình | Greedy bit by bit with a hash set of prefixes |
 | 440 | [K-th Smallest in Lexicographical Order](#p0440) · [▶ Hoạt hình](../../hard/0440-k-th-smallest-in-lexicographical-order/animation.html) | Khó | Walk an implicit denary trie, skipping whole subtrees by size |
 | 472 | [Concatenated Words](#p0472) · [▶ Hoạt hình](../../hard/0472-concatenated-words/animation.html) | Khó | Sort by length, then word-break DP against shorter words |
-| 648 | [Replace Words](#p0648) | Trung bình | Trie lookup of the shortest prefix |
-| 676 | [Implement Magic Dictionary](#p0676) | Trung bình | Wildcard pattern counts in a hash map |
-| 677 | [Map Sum Pairs](#p0677) | Trung bình | Trie with prefix sums updated by the change in value |
-| 720 | [Longest Word in Dictionary](#p0720) | Trung bình | Sorting with a set of buildable prefixes |
+| 648 | [Replace Words](#p0648) · [▶ Hoạt hình](../../medium/0648-replace-words/animation.html) | Trung bình | Trie lookup of the shortest prefix |
+| 676 | [Implement Magic Dictionary](#p0676) · [▶ Hoạt hình](../../medium/0676-implement-magic-dictionary/animation.html) | Trung bình | Wildcard pattern counts in a hash map |
+| 677 | [Map Sum Pairs](#p0677) · [▶ Hoạt hình](../../medium/0677-map-sum-pairs/animation.html) | Trung bình | Trie with prefix sums updated by the change in value |
+| 720 | [Longest Word in Dictionary](#p0720) · [▶ Hoạt hình](../../medium/0720-longest-word-in-dictionary/animation.html) | Trung bình | Sorting with a set of buildable prefixes |
 | 745 | [Prefix and Suffix Search](#p0745) · [▶ Hoạt hình](../../hard/0745-prefix-and-suffix-search/animation.html) | Khó | Hash map of every prefix#suffix pair |
-| 820 | [Short Encoding of Words](#p0820) | Trung bình | Hash set: drop every word that is a proper suffix of another |
+| 820 | [Short Encoding of Words](#p0820) · [▶ Hoạt hình](../../medium/0820-short-encoding-of-words/animation.html) | Trung bình | Hash set: drop every word that is a proper suffix of another |
 | 1032 | [Stream of Characters](#p1032) · [▶ Hoạt hình](../../hard/1032-stream-of-characters/animation.html) | Khó | Trie of reversed words, walked from the newest letter |
-| 1268 | [Search Suggestions System](#p1268) | Trung bình | Sort, then lower-bound binary search per prefix |
+| 1268 | [Search Suggestions System](#p1268) · [▶ Hoạt hình](../../medium/1268-search-suggestions-system/animation.html) | Trung bình | Sort, then lower-bound binary search per prefix |
 | 1707 | [Maximum XOR With an Element From Array](#p1707) · [▶ Hoạt hình](../../hard/1707-maximum-xor-with-an-element-from-array/animation.html) | Khó | Offline queries sorted by limit + binary trie, greedy from the top bit |
 | 1803 | [Count Pairs With XOR in a Range](#p1803) · [▶ Hoạt hình](../../hard/1803-count-pairs-with-xor-in-a-range/animation.html) | Khó | Binary trie counting pairs with XOR below a limit |
 | 1938 | [Maximum Genetic Difference Query](#p1938) · [▶ Hoạt hình](../../hard/1938-maximum-genetic-difference-query/animation.html) | Khó | Offline DFS with a binary trie that holds the root-to-node path |
 | 1948 | [Delete Duplicate Folders in System](#p1948) · [▶ Hoạt hình](../../hard/1948-delete-duplicate-folders-in-system/animation.html) | Khó | Trie plus canonical subtree ids (sorted child signatures) counted in a hash map |
 | 2227 | [Encrypt and Decrypt Strings](#p2227) · [▶ Hoạt hình](../../hard/2227-encrypt-and-decrypt-strings/animation.html) | Khó | Encrypt the dictionary up front and count the results |
-| 2261 | [K Divisible Elements Subarrays](#p2261) | Trung bình | Trie of subarrays: count new nodes while extending each start |
+| 2261 | [K Divisible Elements Subarrays](#p2261) · [▶ Hoạt hình](../../medium/2261-k-divisible-elements-subarrays/animation.html) | Trung bình | Trie of subarrays: count new nodes while extending each start |
 | 2416 | [Sum of Prefix Scores of Strings](#p2416) · [▶ Hoạt hình](../../hard/2416-sum-of-prefix-scores-of-strings/animation.html) | Khó | Trie with a pass-through counter on every node |
 | 2935 | [Maximum Strong Pair XOR II](#p2935) · [▶ Hoạt hình](../../hard/2935-maximum-strong-pair-xor-ii/animation.html) | Khó | Sorted sliding window with a binary trie that supports deletion |
-| 3042 | [Count Prefix and Suffix Pairs I](#p3042) | Dễ | Check every pair |
+| 3042 | [Count Prefix and Suffix Pairs I](#p3042) · [▶ Hoạt hình](../../easy/3042-count-prefix-and-suffix-pairs-i/animation.html) | Dễ | Check every pair |
 | 3045 | [Count Prefix and Suffix Pairs II](#p3045) · [▶ Hoạt hình](../../hard/3045-count-prefix-and-suffix-pairs-ii/animation.html) | Khó | Trie over (prefix char, suffix char) pairs |
 | 3093 | [Longest Common Suffix Queries](#p3093) · [▶ Hoạt hình](../../hard/3093-longest-common-suffix-queries/animation.html) | Khó | Trie of reversed words storing the best index per node |
 | 3485 | [Longest Common Prefix of K Strings After Removal](#p3485) · [▶ Hoạt hình](../../hard/3485-longest-common-prefix-of-k-strings-after-removal/animation.html) | Khó | Trie with prefix counts per depth |
@@ -69,7 +69,7 @@ flowchart TD
 
 ## <a id="p0208"></a>208. Implement Trie (Prefix Tree)
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-trie-prefix-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0208-implement-trie-prefix-tree/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-trie-prefix-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0208-implement-trie-prefix-tree/) · **[▶ Xem hoạt hình](../../medium/0208-implement-trie-prefix-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -192,7 +192,7 @@ flowchart LR
 
 ## <a id="p0211"></a>211. Design Add and Search Words Data Structure
 
-**Độ khó:** Trung bình · **Tag:** String, Depth-First Search, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/design-add-and-search-words-data-structure/) · [Lời giải 4 ngôn ngữ](../../medium/0211-design-add-and-search-words-data-structure/)
+**Độ khó:** Trung bình · **Tag:** String, Depth-First Search, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/design-add-and-search-words-data-structure/) · [Lời giải 4 ngôn ngữ](../../medium/0211-design-add-and-search-words-data-structure/) · **[▶ Xem hoạt hình](../../medium/0211-design-add-and-search-words-data-structure/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -442,7 +442,7 @@ flowchart TD
 
 ## <a id="p0386"></a>386. Lexicographical Numbers
 
-**Độ khó:** Trung bình · **Tag:** Depth-First Search, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographical-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0386-lexicographical-numbers/)
+**Độ khó:** Trung bình · **Tag:** Depth-First Search, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographical-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0386-lexicographical-numbers/) · **[▶ Xem hoạt hình](../../medium/0386-lexicographical-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -554,7 +554,7 @@ Ví dụ tại `cur = 13` với `n = 13`: `130 > 13`, và `14 > 13` nên leo lê
 
 ## <a id="p0421"></a>421. Maximum XOR of Two Numbers in an Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0421-maximum-xor-of-two-numbers-in-an-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Bit Manipulation, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0421-maximum-xor-of-two-numbers-in-an-array/) · **[▶ Xem hoạt hình](../../medium/0421-maximum-xor-of-two-numbers-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -894,7 +894,7 @@ Mỗi mũi tên là một bước "từ điểm cắt `j` hợp lệ, đoạn `w
 
 ## <a id="p0648"></a>648. Replace Words
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-words/) · [Lời giải 4 ngôn ngữ](../../medium/0648-replace-words/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-words/) · [Lời giải 4 ngôn ngữ](../../medium/0648-replace-words/) · **[▶ Xem hoạt hình](../../medium/0648-replace-words/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1005,7 +1005,7 @@ flowchart LR
 
 ## <a id="p0676"></a>676. Implement Magic Dictionary
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Depth-First Search, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-magic-dictionary/) · [Lời giải 4 ngôn ngữ](../../medium/0676-implement-magic-dictionary/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Depth-First Search, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-magic-dictionary/) · [Lời giải 4 ngôn ngữ](../../medium/0676-implement-magic-dictionary/) · **[▶ Xem hoạt hình](../../medium/0676-implement-magic-dictionary/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1131,7 +1131,7 @@ flowchart TD
 
 ## <a id="p0677"></a>677. Map Sum Pairs
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/map-sum-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/0677-map-sum-pairs/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/map-sum-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/0677-map-sum-pairs/) · **[▶ Xem hoạt hình](../../medium/0677-map-sum-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1243,7 +1243,7 @@ Nếu lỡ cộng 10 thay vì 7, `sum("ap")` sẽ ra 15, tính giá trị cũ c�
 
 ## <a id="p0720"></a>720. Longest Word in Dictionary
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-word-in-dictionary/) · [Lời giải 4 ngôn ngữ](../../medium/0720-longest-word-in-dictionary/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-word-in-dictionary/) · [Lời giải 4 ngôn ngữ](../../medium/0720-longest-word-in-dictionary/) · **[▶ Xem hoạt hình](../../medium/0720-longest-word-in-dictionary/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1461,7 +1461,7 @@ flowchart TD
 
 ## <a id="p0820"></a>820. Short Encoding of Words
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/short-encoding-of-words/) · [Lời giải 4 ngôn ngữ](../../medium/0820-short-encoding-of-words/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Trie · [Đề bài trên LeetCode](https://leetcode.com/problems/short-encoding-of-words/) · [Lời giải 4 ngôn ngữ](../../medium/0820-short-encoding-of-words/) · **[▶ Xem hoạt hình](../../medium/0820-short-encoding-of-words/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1693,7 +1693,7 @@ flowchart LR
 
 ## <a id="p1268"></a>1268. Search Suggestions System
 
-**Độ khó:** Trung bình · **Tag:** Array, String, Binary Search, Trie, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/search-suggestions-system/) · [Lời giải 4 ngôn ngữ](../../medium/1268-search-suggestions-system/)
+**Độ khó:** Trung bình · **Tag:** Array, String, Binary Search, Trie, Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/search-suggestions-system/) · [Lời giải 4 ngôn ngữ](../../medium/1268-search-suggestions-system/) · **[▶ Xem hoạt hình](../../medium/1268-search-suggestions-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2389,7 +2389,7 @@ flowchart LR
 
 ## <a id="p2261"></a>2261. K Divisible Elements Subarrays
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Trie, Rolling Hash, Hash Function, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/k-divisible-elements-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2261-k-divisible-elements-subarrays/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Trie, Rolling Hash, Hash Function, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/k-divisible-elements-subarrays/) · [Lời giải 4 ngôn ngữ](../../medium/2261-k-divisible-elements-subarrays/) · **[▶ Xem hoạt hình](../../medium/2261-k-divisible-elements-subarrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2724,7 +2724,7 @@ Mảng `[1, 2, 3, 4, 5]`: khi `y = 4`, cửa sổ là `{2, 3, 4}` (vì `1 < 4/2`
 
 ## <a id="p3042"></a>3042. Count Prefix and Suffix Pairs I
 
-**Độ khó:** Dễ · **Tag:** Array, String, Trie, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-i/) · [Lời giải 4 ngôn ngữ](../../easy/3042-count-prefix-and-suffix-pairs-i/)
+**Độ khó:** Dễ · **Tag:** Array, String, Trie, Rolling Hash, String Matching, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefix-and-suffix-pairs-i/) · [Lời giải 4 ngôn ngữ](../../easy/3042-count-prefix-and-suffix-pairs-i/) · **[▶ Xem hoạt hình](../../easy/3042-count-prefix-and-suffix-pairs-i/animation.html)**
 
 ### Bài toán hỏi gì
 

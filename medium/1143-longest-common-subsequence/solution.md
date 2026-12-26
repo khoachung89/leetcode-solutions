@@ -1,6 +1,6 @@
 # 1143. Longest Common Subsequence
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/longest-common-subsequence/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/longest-common-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

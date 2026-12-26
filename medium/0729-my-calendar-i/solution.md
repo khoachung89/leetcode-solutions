@@ -1,6 +1,6 @@
 # 729. My Calendar I
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Design, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/my-calendar-i/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Design, Segment Tree, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/my-calendar-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

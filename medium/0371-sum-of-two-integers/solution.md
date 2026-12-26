@@ -1,6 +1,6 @@
 # 371. Sum of Two Integers
 
-**Difficulty:** Medium · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-two-integers/)
+**Difficulty:** Medium · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-two-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

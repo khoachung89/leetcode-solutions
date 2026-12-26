@@ -1,6 +1,6 @@
 # 3908. Valid Digit Number
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/valid-digit-number/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/valid-digit-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Given a number `n` and a digit `x`, decide whether `x` appears somewhere in `n` but is not its leading digit.

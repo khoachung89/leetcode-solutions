@@ -1,6 +1,6 @@
 # 3392. Count Subarrays of Length Three With a Condition
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-of-length-three-with-a-condition/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/count-subarrays-of-length-three-with-a-condition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

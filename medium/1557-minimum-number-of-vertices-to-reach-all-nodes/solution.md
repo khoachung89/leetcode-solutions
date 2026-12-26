@@ -1,6 +1,6 @@
 # 1557. Minimum Number of Vertices to Reach All Nodes
 
-**Difficulty:** Medium · **Tags:** Graph Theory, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/)
+**Difficulty:** Medium · **Tags:** Graph Theory, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

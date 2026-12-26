@@ -1,6 +1,6 @@
 # 1365. How Many Numbers Are Smaller Than the Current Number
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

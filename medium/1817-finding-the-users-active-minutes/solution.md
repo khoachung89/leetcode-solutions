@@ -1,6 +1,6 @@
 # 1817. Finding the Users Active Minutes
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/finding-the-users-active-minutes/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table · [Problem on LeetCode](https://leetcode.com/problems/finding-the-users-active-minutes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each log line says a user did something at a given minute. A user's active-minute count is the number of distinct minutes they appear in. Return an array of length `k` whose position `j` (1-based) counts the users with exactly `j` active minutes.

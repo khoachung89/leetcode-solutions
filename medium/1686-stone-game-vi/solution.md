@@ -1,6 +1,6 @@
 # 1686. Stone Game VI
 
-**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Minimax, Sorting, Heap (Priority Queue), Game Theory, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-vi/)
+**Difficulty:** Medium · **Tags:** Array, Math, Greedy, Minimax, Sorting, Heap (Priority Queue), Game Theory, Zero-Sum Game · [Problem on LeetCode](https://leetcode.com/problems/stone-game-vi/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

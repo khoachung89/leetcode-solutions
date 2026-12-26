@@ -1,6 +1,6 @@
 # 1190. Reverse Substrings Between Each Pair of Parentheses
 
-**Difficulty:** Medium · **Tags:** String, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/)
+**Difficulty:** Medium · **Tags:** String, Stack, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

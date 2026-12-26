@@ -1,6 +1,6 @@
 # 1292. Maximum Side Length of a Square with Sum Less than or Equal to Threshold
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

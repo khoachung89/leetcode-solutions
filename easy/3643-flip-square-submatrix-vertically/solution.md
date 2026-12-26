@@ -1,6 +1,6 @@
 # 3643. Flip Square Submatrix Vertically
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Matrix · [Problem on LeetCode](https://leetcode.com/problems/flip-square-submatrix-vertically/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Matrix · [Problem on LeetCode](https://leetcode.com/problems/flip-square-submatrix-vertically/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

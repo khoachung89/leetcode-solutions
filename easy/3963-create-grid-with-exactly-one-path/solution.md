@@ -1,6 +1,6 @@
 # 3963. Create Grid With Exactly One Path
 
-**Difficulty:** Easy · **Tags:** (none listed) · [Problem on LeetCode](https://leetcode.com/problems/create-grid-with-exactly-one-path/)
+**Difficulty:** Easy · **Tags:** (none listed) · [Problem on LeetCode](https://leetcode.com/problems/create-grid-with-exactly-one-path/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

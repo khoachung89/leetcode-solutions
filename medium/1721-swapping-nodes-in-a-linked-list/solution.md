@@ -1,6 +1,6 @@
 # 1721. Swapping Nodes in a Linked List
 
-**Difficulty:** Medium · **Tags:** Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/swapping-nodes-in-a-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

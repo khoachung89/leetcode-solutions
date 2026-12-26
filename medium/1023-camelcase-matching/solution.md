@@ -1,6 +1,6 @@
 # 1023. Camelcase Matching
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Trie, String Matching · [Problem on LeetCode](https://leetcode.com/problems/camelcase-matching/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, String, Trie, String Matching · [Problem on LeetCode](https://leetcode.com/problems/camelcase-matching/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

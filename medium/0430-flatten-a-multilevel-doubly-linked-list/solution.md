@@ -1,6 +1,6 @@
 # 430. Flatten a Multilevel Doubly Linked List
 
-**Difficulty:** Medium · **Tags:** Linked List, Depth-First Search, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/)
+**Difficulty:** Medium · **Tags:** Linked List, Depth-First Search, Doubly-Linked List · [Problem on LeetCode](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

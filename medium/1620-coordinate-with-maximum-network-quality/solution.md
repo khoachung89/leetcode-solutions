@@ -1,6 +1,6 @@
 # 1620. Coordinate With Maximum Network Quality
 
-**Difficulty:** Medium · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/coordinate-with-maximum-network-quality/)
+**Difficulty:** Medium · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/coordinate-with-maximum-network-quality/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

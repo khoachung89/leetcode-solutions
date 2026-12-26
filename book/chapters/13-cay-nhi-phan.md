@@ -46,124 +46,124 @@ flowchart TD
 |---:|---|---|---|
 | 94 | [Binary Tree Inorder Traversal](#p0094) · [▶ Hoạt hình](../../easy/0094-binary-tree-inorder-traversal/animation.html) | Dễ | Iterative in-order walk with an explicit stack of left spines |
 | 95 | [Unique Binary Search Trees II](#p0095) · [▶ Hoạt hình](../../medium/0095-unique-binary-search-trees-ii/animation.html) | Trung bình | Pick each root, combine all left and right subtrees of each value range (memoized) |
-| 98 | [Validate Binary Search Tree](#p0098) | Trung bình | DFS passing down the open (low, high) interval each node must fit in |
-| 99 | [Recover Binary Search Tree](#p0099) | Trung bình | Morris in-order walk finds the two inversions, then swap the values |
+| 98 | [Validate Binary Search Tree](#p0098) · [▶ Hoạt hình](../../medium/0098-validate-binary-search-tree/animation.html) | Trung bình | DFS passing down the open (low, high) interval each node must fit in |
+| 99 | [Recover Binary Search Tree](#p0099) · [▶ Hoạt hình](../../medium/0099-recover-binary-search-tree/animation.html) | Trung bình | Morris in-order walk finds the two inversions, then swap the values |
 | 100 | [Same Tree](#p0100) · [▶ Hoạt hình](../../easy/0100-same-tree/animation.html) | Dễ | Walk both trees in lockstep, comparing paired nodes |
 | 101 | [Symmetric Tree](#p0101) · [▶ Hoạt hình](../../easy/0101-symmetric-tree/animation.html) | Dễ | Walk mirrored pairs of nodes with a stack |
 | 102 | [Binary Tree Level Order Traversal](#p0102) · [▶ Hoạt hình](../../medium/0102-binary-tree-level-order-traversal/animation.html) | Trung bình | BFS one level at a time |
 | 103 | [Binary Tree Zigzag Level Order Traversal](#p0103) · [▶ Hoạt hình](../../medium/0103-binary-tree-zigzag-level-order-traversal/animation.html) | Trung bình | BFS by levels, reversing every other level's values |
 | 104 | [Maximum Depth of Binary Tree](#p0104) · [▶ Hoạt hình](../../easy/0104-maximum-depth-of-binary-tree/animation.html) | Dễ | BFS counting levels |
 | 105 | [Construct Binary Tree from Preorder and Inorder Traversal](#p0105) · [▶ Hoạt hình](../../medium/0105-construct-binary-tree-from-preorder-and-inorder-traversal/animation.html) | Trung bình | Divide and conquer on index ranges with a value-to-inorder-index map |
-| 106 | [Construct Binary Tree from Inorder and Postorder Traversal](#p0106) | Trung bình | Divide and conquer on index ranges with a value-to-inorder-index map |
-| 107 | [Binary Tree Level Order Traversal II](#p0107) | Trung bình | BFS by levels, then reverse the list of levels |
+| 106 | [Construct Binary Tree from Inorder and Postorder Traversal](#p0106) · [▶ Hoạt hình](../../medium/0106-construct-binary-tree-from-inorder-and-postorder-traversal/animation.html) | Trung bình | Divide and conquer on index ranges with a value-to-inorder-index map |
+| 107 | [Binary Tree Level Order Traversal II](#p0107) · [▶ Hoạt hình](../../medium/0107-binary-tree-level-order-traversal-ii/animation.html) | Trung bình | BFS by levels, then reverse the list of levels |
 | 108 | [Convert Sorted Array to Binary Search Tree](#p0108) · [▶ Hoạt hình](../../easy/0108-convert-sorted-array-to-binary-search-tree/animation.html) | Dễ | Divide and conquer: middle element as root |
-| 109 | [Convert Sorted List to Binary Search Tree](#p0109) | Trung bình | Inorder simulation: build the tree by position while walking the list once |
+| 109 | [Convert Sorted List to Binary Search Tree](#p0109) · [▶ Hoạt hình](../../medium/0109-convert-sorted-list-to-binary-search-tree/animation.html) | Trung bình | Inorder simulation: build the tree by position while walking the list once |
 | 110 | [Balanced Binary Tree](#p0110) · [▶ Hoạt hình](../../easy/0110-balanced-binary-tree/animation.html) | Dễ | Post-order DFS computing heights bottom-up, stopping at the first imbalance |
 | 111 | [Minimum Depth of Binary Tree](#p0111) · [▶ Hoạt hình](../../easy/0111-minimum-depth-of-binary-tree/animation.html) | Dễ | Level-order BFS that stops at the first leaf |
 | 112 | [Path Sum](#p0112) · [▶ Hoạt hình](../../easy/0112-path-sum/animation.html) | Dễ | DFS carrying the remaining sum down to each leaf |
-| 113 | [Path Sum II](#p0113) | Trung bình | DFS backtracking with one shared path list |
-| 114 | [Flatten Binary Tree to Linked List](#p0114) | Trung bình | Morris-style rewiring: splice the left subtree in before the right one |
+| 113 | [Path Sum II](#p0113) · [▶ Hoạt hình](../../medium/0113-path-sum-ii/animation.html) | Trung bình | DFS backtracking with one shared path list |
+| 114 | [Flatten Binary Tree to Linked List](#p0114) · [▶ Hoạt hình](../../medium/0114-flatten-binary-tree-to-linked-list/animation.html) | Trung bình | Morris-style rewiring: splice the left subtree in before the right one |
 | 116 | [Populating Next Right Pointers in Each Node](#p0116) · [▶ Hoạt hình](../../medium/0116-populating-next-right-pointers-in-each-node/animation.html) | Trung bình | Level walk over next pointers already set, O(1) space |
 | 117 | [Populating Next Right Pointers in Each Node II](#p0117) · [▶ Hoạt hình](../../medium/0117-populating-next-right-pointers-in-each-node-ii/animation.html) | Trung bình | Level walk over next pointers, building the next level behind a dummy head |
 | 124 | [Binary Tree Maximum Path Sum](#p0124) · [▶ Hoạt hình](../../hard/0124-binary-tree-maximum-path-sum/animation.html) | Khó | Post-order DFS: best downward gain per node, answer bends at some node |
-| 129 | [Sum Root to Leaf Numbers](#p0129) | Trung bình | DFS carrying the number built so far (value * 10 + digit) |
+| 129 | [Sum Root to Leaf Numbers](#p0129) · [▶ Hoạt hình](../../medium/0129-sum-root-to-leaf-numbers/animation.html) | Trung bình | DFS carrying the number built so far (value * 10 + digit) |
 | 144 | [Binary Tree Preorder Traversal](#p0144) · [▶ Hoạt hình](../../easy/0144-binary-tree-preorder-traversal/animation.html) | Dễ | Iterative DFS with an explicit stack (push right, then left) |
 | 145 | [Binary Tree Postorder Traversal](#p0145) · [▶ Hoạt hình](../../easy/0145-binary-tree-postorder-traversal/animation.html) | Dễ | Iterative DFS with a stack and a last-visited pointer |
-| 199 | [Binary Tree Right Side View](#p0199) | Trung bình | BFS by level, keeping the last node of each level |
-| 222 | [Count Complete Tree Nodes](#p0222) | Trung bình | Compare subtree heights to skip a perfect half at each level |
+| 199 | [Binary Tree Right Side View](#p0199) · [▶ Hoạt hình](../../medium/0199-binary-tree-right-side-view/animation.html) | Trung bình | BFS by level, keeping the last node of each level |
+| 222 | [Count Complete Tree Nodes](#p0222) · [▶ Hoạt hình](../../medium/0222-count-complete-tree-nodes/animation.html) | Trung bình | Compare subtree heights to skip a perfect half at each level |
 | 226 | [Invert Binary Tree](#p0226) · [▶ Hoạt hình](../../easy/0226-invert-binary-tree/animation.html) | Dễ | Swap the children of every node during a traversal |
-| 230 | [Kth Smallest Element in a BST](#p0230) | Trung bình | Iterative in-order traversal stopping at the k-th node |
-| 235 | [Lowest Common Ancestor of a Binary Search Tree](#p0235) | Trung bình | Walk down from the root until p and q fall on different sides |
-| 236 | [Lowest Common Ancestor of a Binary Tree](#p0236) | Trung bình | Parent map from an iterative DFS, then intersect the ancestor chains |
+| 230 | [Kth Smallest Element in a BST](#p0230) · [▶ Hoạt hình](../../medium/0230-kth-smallest-element-in-a-bst/animation.html) | Trung bình | Iterative in-order traversal stopping at the k-th node |
+| 235 | [Lowest Common Ancestor of a Binary Search Tree](#p0235) · [▶ Hoạt hình](../../medium/0235-lowest-common-ancestor-of-a-binary-search-tree/animation.html) | Trung bình | Walk down from the root until p and q fall on different sides |
+| 236 | [Lowest Common Ancestor of a Binary Tree](#p0236) · [▶ Hoạt hình](../../medium/0236-lowest-common-ancestor-of-a-binary-tree/animation.html) | Trung bình | Parent map from an iterative DFS, then intersect the ancestor chains |
 | 257 | [Binary Tree Paths](#p0257) · [▶ Hoạt hình](../../easy/0257-binary-tree-paths/animation.html) | Dễ | DFS carrying the path text, record it at each leaf |
-| 337 | [House Robber III](#p0337) | Trung bình | Post-order tree DP returning (take, skip) per node |
+| 337 | [House Robber III](#p0337) · [▶ Hoạt hình](../../medium/0337-house-robber-iii/animation.html) | Trung bình | Post-order tree DP returning (take, skip) per node |
 | 404 | [Sum of Left Leaves](#p0404) · [▶ Hoạt hình](../../easy/0404-sum-of-left-leaves/animation.html) | Dễ | DFS carrying an is-left-child flag |
-| 427 | [Construct Quad Tree](#p0427) | Trung bình | Divide and conquer, merging four equal leaves bottom-up |
-| 429 | [N-ary Tree Level Order Traversal](#p0429) | Trung bình | BFS one level at a time |
-| 437 | [Path Sum III](#p0437) | Trung bình | DFS with a hash map of prefix sums on the current path |
-| 449 | [Serialize and Deserialize BST](#p0449) | Trung bình | Preorder encoding rebuilt with value bounds |
-| 450 | [Delete Node in a BST](#p0450) | Trung bình | Iterative BST search, replace with in-order successor |
+| 427 | [Construct Quad Tree](#p0427) · [▶ Hoạt hình](../../medium/0427-construct-quad-tree/animation.html) | Trung bình | Divide and conquer, merging four equal leaves bottom-up |
+| 429 | [N-ary Tree Level Order Traversal](#p0429) · [▶ Hoạt hình](../../medium/0429-n-ary-tree-level-order-traversal/animation.html) | Trung bình | BFS one level at a time |
+| 437 | [Path Sum III](#p0437) · [▶ Hoạt hình](../../medium/0437-path-sum-iii/animation.html) | Trung bình | DFS with a hash map of prefix sums on the current path |
+| 449 | [Serialize and Deserialize BST](#p0449) · [▶ Hoạt hình](../../medium/0449-serialize-and-deserialize-bst/animation.html) | Trung bình | Preorder encoding rebuilt with value bounds |
+| 450 | [Delete Node in a BST](#p0450) · [▶ Hoạt hình](../../medium/0450-delete-node-in-a-bst/animation.html) | Trung bình | Iterative BST search, replace with in-order successor |
 | 501 | [Find Mode in Binary Search Tree](#p0501) · [▶ Hoạt hình](../../easy/0501-find-mode-in-binary-search-tree/animation.html) | Dễ | In-order traversal counting runs of equal values |
-| 508 | [Most Frequent Subtree Sum](#p0508) | Trung bình | Post-order subtree sums counted in a hash map |
-| 513 | [Find Bottom Left Tree Value](#p0513) | Trung bình | Right-to-left BFS, the last node dequeued |
-| 515 | [Find Largest Value in Each Tree Row](#p0515) | Trung bình | Level-order BFS keeping each row's maximum |
+| 508 | [Most Frequent Subtree Sum](#p0508) · [▶ Hoạt hình](../../medium/0508-most-frequent-subtree-sum/animation.html) | Trung bình | Post-order subtree sums counted in a hash map |
+| 513 | [Find Bottom Left Tree Value](#p0513) · [▶ Hoạt hình](../../medium/0513-find-bottom-left-tree-value/animation.html) | Trung bình | Right-to-left BFS, the last node dequeued |
+| 515 | [Find Largest Value in Each Tree Row](#p0515) · [▶ Hoạt hình](../../medium/0515-find-largest-value-in-each-tree-row/animation.html) | Trung bình | Level-order BFS keeping each row's maximum |
 | 530 | [Minimum Absolute Difference in BST](#p0530) · [▶ Hoạt hình](../../easy/0530-minimum-absolute-difference-in-bst/animation.html) | Dễ | In-order traversal comparing consecutive values |
-| 538 | [Convert BST to Greater Tree](#p0538) | Trung bình | Reverse in-order traversal with a running sum |
+| 538 | [Convert BST to Greater Tree](#p0538) · [▶ Hoạt hình](../../medium/0538-convert-bst-to-greater-tree/animation.html) | Trung bình | Reverse in-order traversal with a running sum |
 | 543 | [Diameter of Binary Tree](#p0543) · [▶ Hoạt hình](../../easy/0543-diameter-of-binary-tree/animation.html) | Dễ | Post-order depths; best left + right depth at any node |
-| 558 | [Logical OR of Two Binary Grids Represented as Quad-Trees](#p0558) | Trung bình | Recursion on both trees, leaf shortcuts, merge four equal leaves |
+| 558 | [Logical OR of Two Binary Grids Represented as Quad-Trees](#p0558) · [▶ Hoạt hình](../../medium/0558-logical-or-of-two-binary-grids-represented-as-quad-trees/animation.html) | Trung bình | Recursion on both trees, leaf shortcuts, merge four equal leaves |
 | 559 | [Maximum Depth of N-ary Tree](#p0559) · [▶ Hoạt hình](../../easy/0559-maximum-depth-of-n-ary-tree/animation.html) | Dễ | BFS counting levels |
 | 563 | [Binary Tree Tilt](#p0563) · [▶ Hoạt hình](../../easy/0563-binary-tree-tilt/animation.html) | Dễ | Post-order DFS returning subtree sums |
 | 572 | [Subtree of Another Tree](#p0572) · [▶ Hoạt hình](../../easy/0572-subtree-of-another-tree/animation.html) | Dễ | DFS over every node plus a same-tree check |
 | 589 | [N-ary Tree Preorder Traversal](#p0589) · [▶ Hoạt hình](../../easy/0589-n-ary-tree-preorder-traversal/animation.html) | Dễ | Iterative DFS with an explicit stack |
 | 590 | [N-ary Tree Postorder Traversal](#p0590) · [▶ Hoạt hình](../../easy/0590-n-ary-tree-postorder-traversal/animation.html) | Dễ | Iterative DFS: mirrored preorder, then reverse |
 | 617 | [Merge Two Binary Trees](#p0617) · [▶ Hoạt hình](../../easy/0617-merge-two-binary-trees/animation.html) | Dễ | Simultaneous DFS over both trees, reusing a subtree when the other side is empty |
-| 623 | [Add One Row to Tree](#p0623) | Trung bình | Level-order walk to depth - 1, then splice new nodes between parents and children |
+| 623 | [Add One Row to Tree](#p0623) · [▶ Hoạt hình](../../medium/0623-add-one-row-to-tree/animation.html) | Trung bình | Level-order walk to depth - 1, then splice new nodes between parents and children |
 | 637 | [Average of Levels in Binary Tree](#p0637) · [▶ Hoạt hình](../../easy/0637-average-of-levels-in-binary-tree/animation.html) | Dễ | Level-order traversal (BFS by levels) |
-| 652 | [Find Duplicate Subtrees](#p0652) | Trung bình | Post-order hashing: give each subtree shape an id from (left id, value, right id) |
+| 652 | [Find Duplicate Subtrees](#p0652) · [▶ Hoạt hình](../../medium/0652-find-duplicate-subtrees/animation.html) | Trung bình | Post-order hashing: give each subtree shape an id from (left id, value, right id) |
 | 653 | [Two Sum IV - Input is a BST](#p0653) · [▶ Hoạt hình](../../easy/0653-two-sum-iv-input-is-a-bst/animation.html) | Dễ | Tree traversal with a hash set of seen values |
-| 654 | [Maximum Binary Tree](#p0654) | Trung bình | Monotonic decreasing stack building a Cartesian tree in one pass |
-| 655 | [Print Binary Tree](#p0655) | Trung bình | Compute the height, then place each node at the middle of its column range |
-| 662 | [Maximum Width of Binary Tree](#p0662) | Trung bình | BFS with heap positions re-based on every level |
-| 669 | [Trim a Binary Search Tree](#p0669) | Trung bình | Use the BST order to drop whole subtrees that fall outside the range |
+| 654 | [Maximum Binary Tree](#p0654) · [▶ Hoạt hình](../../medium/0654-maximum-binary-tree/animation.html) | Trung bình | Monotonic decreasing stack building a Cartesian tree in one pass |
+| 655 | [Print Binary Tree](#p0655) · [▶ Hoạt hình](../../medium/0655-print-binary-tree/animation.html) | Trung bình | Compute the height, then place each node at the middle of its column range |
+| 662 | [Maximum Width of Binary Tree](#p0662) · [▶ Hoạt hình](../../medium/0662-maximum-width-of-binary-tree/animation.html) | Trung bình | BFS with heap positions re-based on every level |
+| 669 | [Trim a Binary Search Tree](#p0669) · [▶ Hoạt hình](../../medium/0669-trim-a-binary-search-tree/animation.html) | Trung bình | Use the BST order to drop whole subtrees that fall outside the range |
 | 671 | [Second Minimum Node In a Binary Tree](#p0671) · [▶ Hoạt hình](../../easy/0671-second-minimum-node-in-a-binary-tree/animation.html) | Dễ | DFS that stops at the first value above the root's minimum on each path |
-| 687 | [Longest Univalue Path](#p0687) | Trung bình | Post-order DFS returning one-sided arm length |
+| 687 | [Longest Univalue Path](#p0687) · [▶ Hoạt hình](../../medium/0687-longest-univalue-path/animation.html) | Trung bình | Post-order DFS returning one-sided arm length |
 | 700 | [Search in a Binary Search Tree](#p0700) · [▶ Hoạt hình](../../easy/0700-search-in-a-binary-search-tree/animation.html) | Dễ | Walk down the BST, one side per step |
-| 701 | [Insert into a Binary Search Tree](#p0701) | Trung bình | Walk down the BST and attach a new leaf at the empty spot |
+| 701 | [Insert into a Binary Search Tree](#p0701) · [▶ Hoạt hình](../../medium/0701-insert-into-a-binary-search-tree/animation.html) | Trung bình | Walk down the BST and attach a new leaf at the empty spot |
 | 783 | [Minimum Distance Between BST Nodes](#p0783) · [▶ Hoạt hình](../../easy/0783-minimum-distance-between-bst-nodes/animation.html) | Dễ | In-order traversal, compare neighbours |
-| 814 | [Binary Tree Pruning](#p0814) | Trung bình | Post-order DFS that drops 0-leaves bottom-up |
-| 863 | [All Nodes Distance K in Binary Tree](#p0863) | Trung bình | Parent map turns the tree into a graph, then BFS k steps from the target |
-| 865 | [Smallest Subtree with all the Deepest Nodes](#p0865) | Trung bình | Post-order DFS returning (depth, answer subtree) for each node |
+| 814 | [Binary Tree Pruning](#p0814) · [▶ Hoạt hình](../../medium/0814-binary-tree-pruning/animation.html) | Trung bình | Post-order DFS that drops 0-leaves bottom-up |
+| 863 | [All Nodes Distance K in Binary Tree](#p0863) · [▶ Hoạt hình](../../medium/0863-all-nodes-distance-k-in-binary-tree/animation.html) | Trung bình | Parent map turns the tree into a graph, then BFS k steps from the target |
+| 865 | [Smallest Subtree with all the Deepest Nodes](#p0865) · [▶ Hoạt hình](../../medium/0865-smallest-subtree-with-all-the-deepest-nodes/animation.html) | Trung bình | Post-order DFS returning (depth, answer subtree) for each node |
 | 872 | [Leaf-Similar Trees](#p0872) · [▶ Hoạt hình](../../easy/0872-leaf-similar-trees/animation.html) | Dễ | DFS leaf sequence comparison |
-| 889 | [Construct Binary Tree from Preorder and Postorder Traversal](#p0889) | Trung bình | Divide and conquer: the left child's postorder index gives the subtree size |
-| 894 | [All Possible Full Binary Trees](#p0894) | Trung bình | Memoized recursion over odd left-subtree sizes |
+| 889 | [Construct Binary Tree from Preorder and Postorder Traversal](#p0889) · [▶ Hoạt hình](../../medium/0889-construct-binary-tree-from-preorder-and-postorder-traversal/animation.html) | Trung bình | Divide and conquer: the left child's postorder index gives the subtree size |
+| 894 | [All Possible Full Binary Trees](#p0894) · [▶ Hoạt hình](../../medium/0894-all-possible-full-binary-trees/animation.html) | Trung bình | Memoized recursion over odd left-subtree sizes |
 | 897 | [Increasing Order Search Tree](#p0897) · [▶ Hoạt hình](../../easy/0897-increasing-order-search-tree/animation.html) | Dễ | In-order traversal relinking nodes onto a tail pointer |
-| 919 | [Complete Binary Tree Inserter](#p0919) | Trung bình | Level-order array of nodes; parent of index i is (i - 1) / 2 |
+| 919 | [Complete Binary Tree Inserter](#p0919) · [▶ Hoạt hình](../../medium/0919-complete-binary-tree-inserter/animation.html) | Trung bình | Level-order array of nodes; parent of index i is (i - 1) / 2 |
 | 938 | [Range Sum of BST](#p0938) · [▶ Hoạt hình](../../easy/0938-range-sum-of-bst/animation.html) | Dễ | DFS that prunes subtrees outside the range |
-| 951 | [Flip Equivalent Binary Trees](#p0951) | Trung bình | Recursive pairing of subtrees (iterative stack) |
-| 958 | [Check Completeness of a Binary Tree](#p0958) | Trung bình | BFS that stops trusting nodes after the first gap |
+| 951 | [Flip Equivalent Binary Trees](#p0951) · [▶ Hoạt hình](../../medium/0951-flip-equivalent-binary-trees/animation.html) | Trung bình | Recursive pairing of subtrees (iterative stack) |
+| 958 | [Check Completeness of a Binary Tree](#p0958) · [▶ Hoạt hình](../../medium/0958-check-completeness-of-a-binary-tree/animation.html) | Trung bình | BFS that stops trusting nodes after the first gap |
 | 965 | [Univalued Binary Tree](#p0965) · [▶ Hoạt hình](../../easy/0965-univalued-binary-tree/animation.html) | Dễ | Iterative DFS comparing with the root value |
 | 968 | [Binary Tree Cameras](#p0968) · [▶ Hoạt hình](../../hard/0968-binary-tree-cameras/animation.html) | Khó | Greedy post-order with three node states |
-| 971 | [Flip Binary Tree To Match Preorder Traversal](#p0971) | Trung bình | Preorder DFS that flips exactly when the right child is next in voyage |
-| 979 | [Distribute Coins in Binary Tree](#p0979) | Trung bình | Post-order DFS returning each subtree's coin surplus |
+| 971 | [Flip Binary Tree To Match Preorder Traversal](#p0971) · [▶ Hoạt hình](../../medium/0971-flip-binary-tree-to-match-preorder-traversal/animation.html) | Trung bình | Preorder DFS that flips exactly when the right child is next in voyage |
+| 979 | [Distribute Coins in Binary Tree](#p0979) · [▶ Hoạt hình](../../medium/0979-distribute-coins-in-binary-tree/animation.html) | Trung bình | Post-order DFS returning each subtree's coin surplus |
 | 987 | [Vertical Order Traversal of a Binary Tree](#p0987) · [▶ Hoạt hình](../../hard/0987-vertical-order-traversal-of-a-binary-tree/animation.html) | Khó | DFS with coordinates, then sort by (column, row, value) |
-| 988 | [Smallest String Starting From Leaf](#p0988) | Trung bình | DFS carrying the leaf-to-root string, compare full strings at leaves |
+| 988 | [Smallest String Starting From Leaf](#p0988) · [▶ Hoạt hình](../../medium/0988-smallest-string-starting-from-leaf/animation.html) | Trung bình | DFS carrying the leaf-to-root string, compare full strings at leaves |
 | 993 | [Cousins in Binary Tree](#p0993) · [▶ Hoạt hình](../../easy/0993-cousins-in-binary-tree/animation.html) | Dễ | Level-order BFS tracking each node's parent |
-| 998 | [Maximum Binary Tree II](#p0998) | Trung bình | Walk the right spine and splice in the new node |
-| 1008 | [Construct Binary Search Tree from Preorder Traversal](#p1008) | Trung bình | Monotonic stack of nodes awaiting a right child |
+| 998 | [Maximum Binary Tree II](#p0998) · [▶ Hoạt hình](../../medium/0998-maximum-binary-tree-ii/animation.html) | Trung bình | Walk the right spine and splice in the new node |
+| 1008 | [Construct Binary Search Tree from Preorder Traversal](#p1008) · [▶ Hoạt hình](../../medium/1008-construct-binary-search-tree-from-preorder-traversal/animation.html) | Trung bình | Monotonic stack of nodes awaiting a right child |
 | 1022 | [Sum of Root To Leaf Binary Numbers](#p1022) · [▶ Hoạt hình](../../easy/1022-sum-of-root-to-leaf-binary-numbers/animation.html) | Dễ | DFS carrying the path's value (shift left, add bit) |
-| 1026 | [Maximum Difference Between Node and Ancestor](#p1026) | Trung bình | DFS carrying the path's min and max |
+| 1026 | [Maximum Difference Between Node and Ancestor](#p1026) · [▶ Hoạt hình](../../medium/1026-maximum-difference-between-node-and-ancestor/animation.html) | Trung bình | DFS carrying the path's min and max |
 | 1028 | [Recover a Tree From Preorder Traversal](#p1028) · [▶ Hoạt hình](../../hard/1028-recover-a-tree-from-preorder-traversal/animation.html) | Khó | Stack of the current path indexed by depth |
-| 1038 | [Binary Search Tree to Greater Sum Tree](#p1038) | Trung bình | Reverse in-order traversal with a running sum |
-| 1080 | [Insufficient Nodes in Root to Leaf Paths](#p1080) | Trung bình | Post-order DFS that prunes children with no sufficient path |
-| 1110 | [Delete Nodes And Return Forest](#p1110) | Trung bình | DFS that detaches deleted nodes and collects new roots |
-| 1123 | [Lowest Common Ancestor of Deepest Leaves](#p1123) | Trung bình | Post-order DFS returning (subtree height, LCA of its deepest leaves) |
-| 1145 | [Binary Tree Coloring Game](#p1145) | Trung bình | Count the three regions around x and check if one holds a majority |
-| 1161 | [Maximum Level Sum of a Binary Tree](#p1161) | Trung bình | Level-order BFS |
-| 1261 | [Find Elements in a Contaminated Binary Tree](#p1261) | Trung bình | DFS recovery of heap-style values into a hash set |
-| 1302 | [Deepest Leaves Sum](#p1302) | Trung bình | BFS level by level, keep the last level's sum |
-| 1305 | [All Elements in Two Binary Search Trees](#p1305) | Trung bình | In-order traversal of each BST, then merge two sorted lists |
-| 1315 | [Sum of Nodes with Even-Valued Grandparent](#p1315) | Trung bình | DFS carrying parent and grandparent parity |
-| 1325 | [Delete Leaves With a Given Value](#p1325) | Trung bình | Post-order pruning |
-| 1339 | [Maximum Product of Splitted Binary Tree](#p1339) | Trung bình | Subtree sums in post-order, best split near half the total |
-| 1367 | [Linked List in Binary Tree](#p1367) | Trung bình | KMP automaton carried down a tree DFS |
-| 1372 | [Longest ZigZag Path in a Binary Tree](#p1372) | Trung bình | Top-down DFS carrying the zigzag length for each last direction |
+| 1038 | [Binary Search Tree to Greater Sum Tree](#p1038) · [▶ Hoạt hình](../../medium/1038-binary-search-tree-to-greater-sum-tree/animation.html) | Trung bình | Reverse in-order traversal with a running sum |
+| 1080 | [Insufficient Nodes in Root to Leaf Paths](#p1080) · [▶ Hoạt hình](../../medium/1080-insufficient-nodes-in-root-to-leaf-paths/animation.html) | Trung bình | Post-order DFS that prunes children with no sufficient path |
+| 1110 | [Delete Nodes And Return Forest](#p1110) · [▶ Hoạt hình](../../medium/1110-delete-nodes-and-return-forest/animation.html) | Trung bình | DFS that detaches deleted nodes and collects new roots |
+| 1123 | [Lowest Common Ancestor of Deepest Leaves](#p1123) · [▶ Hoạt hình](../../medium/1123-lowest-common-ancestor-of-deepest-leaves/animation.html) | Trung bình | Post-order DFS returning (subtree height, LCA of its deepest leaves) |
+| 1145 | [Binary Tree Coloring Game](#p1145) · [▶ Hoạt hình](../../medium/1145-binary-tree-coloring-game/animation.html) | Trung bình | Count the three regions around x and check if one holds a majority |
+| 1161 | [Maximum Level Sum of a Binary Tree](#p1161) · [▶ Hoạt hình](../../medium/1161-maximum-level-sum-of-a-binary-tree/animation.html) | Trung bình | Level-order BFS |
+| 1261 | [Find Elements in a Contaminated Binary Tree](#p1261) · [▶ Hoạt hình](../../medium/1261-find-elements-in-a-contaminated-binary-tree/animation.html) | Trung bình | DFS recovery of heap-style values into a hash set |
+| 1302 | [Deepest Leaves Sum](#p1302) · [▶ Hoạt hình](../../medium/1302-deepest-leaves-sum/animation.html) | Trung bình | BFS level by level, keep the last level's sum |
+| 1305 | [All Elements in Two Binary Search Trees](#p1305) · [▶ Hoạt hình](../../medium/1305-all-elements-in-two-binary-search-trees/animation.html) | Trung bình | In-order traversal of each BST, then merge two sorted lists |
+| 1315 | [Sum of Nodes with Even-Valued Grandparent](#p1315) · [▶ Hoạt hình](../../medium/1315-sum-of-nodes-with-even-valued-grandparent/animation.html) | Trung bình | DFS carrying parent and grandparent parity |
+| 1325 | [Delete Leaves With a Given Value](#p1325) · [▶ Hoạt hình](../../medium/1325-delete-leaves-with-a-given-value/animation.html) | Trung bình | Post-order pruning |
+| 1339 | [Maximum Product of Splitted Binary Tree](#p1339) · [▶ Hoạt hình](../../medium/1339-maximum-product-of-splitted-binary-tree/animation.html) | Trung bình | Subtree sums in post-order, best split near half the total |
+| 1367 | [Linked List in Binary Tree](#p1367) · [▶ Hoạt hình](../../medium/1367-linked-list-in-binary-tree/animation.html) | Trung bình | KMP automaton carried down a tree DFS |
+| 1372 | [Longest ZigZag Path in a Binary Tree](#p1372) · [▶ Hoạt hình](../../medium/1372-longest-zigzag-path-in-a-binary-tree/animation.html) | Trung bình | Top-down DFS carrying the zigzag length for each last direction |
 | 1373 | [Maximum Sum BST in Binary Tree](#p1373) · [▶ Hoạt hình](../../hard/1373-maximum-sum-bst-in-binary-tree/animation.html) | Khó | Post-order DP returning (is BST, min, max, sum) per subtree |
-| 1379 | [Find a Corresponding Node of a Binary Tree in a Clone of That Tree](#p1379) | Dễ | Lockstep DFS over both trees, matching target by identity |
-| 1382 | [Balance a Binary Search Tree](#p1382) | Trung bình | In-order to a sorted list, then rebuild from the middle out |
-| 1448 | [Count Good Nodes in Binary Tree](#p1448) | Trung bình | DFS passing down the path maximum |
-| 1457 | [Pseudo-Palindromic Paths in a Binary Tree](#p1457) | Trung bình | DFS carrying a parity bitmask |
-| 1530 | [Number of Good Leaf Nodes Pairs](#p1530) | Trung bình | Post-order DFS returning leaf counts per depth |
-| 1609 | [Even Odd Tree](#p1609) | Trung bình | Level-order BFS checking parity and strict order per level |
+| 1379 | [Find a Corresponding Node of a Binary Tree in a Clone of That Tree](#p1379) · [▶ Hoạt hình](../../easy/1379-find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/animation.html) | Dễ | Lockstep DFS over both trees, matching target by identity |
+| 1382 | [Balance a Binary Search Tree](#p1382) · [▶ Hoạt hình](../../medium/1382-balance-a-binary-search-tree/animation.html) | Trung bình | In-order to a sorted list, then rebuild from the middle out |
+| 1448 | [Count Good Nodes in Binary Tree](#p1448) · [▶ Hoạt hình](../../medium/1448-count-good-nodes-in-binary-tree/animation.html) | Trung bình | DFS passing down the path maximum |
+| 1457 | [Pseudo-Palindromic Paths in a Binary Tree](#p1457) · [▶ Hoạt hình](../../medium/1457-pseudo-palindromic-paths-in-a-binary-tree/animation.html) | Trung bình | DFS carrying a parity bitmask |
+| 1530 | [Number of Good Leaf Nodes Pairs](#p1530) · [▶ Hoạt hình](../../medium/1530-number-of-good-leaf-nodes-pairs/animation.html) | Trung bình | Post-order DFS returning leaf counts per depth |
+| 1609 | [Even Odd Tree](#p1609) · [▶ Hoạt hình](../../medium/1609-even-odd-tree/animation.html) | Trung bình | Level-order BFS checking parity and strict order per level |
 | 1766 | [Tree of Coprimes](#p1766) · [▶ Hoạt hình](../../hard/1766-tree-of-coprimes/animation.html) | Khó | DFS with a per-value stack of (node, depth) over values 1..50 |
 | 1932 | [Merge BSTs to Create Single BST](#p1932) · [▶ Hoạt hình](../../hard/1932-merge-bsts-to-create-single-bst/animation.html) | Khó | Pick the root that is no leaf, graft trees at matching leaves while checking BST bounds |
 | 2003 | [Smallest Missing Genetic Value in Each Subtree](#p2003) · [▶ Hoạt hình](../../hard/2003-smallest-missing-genetic-value-in-each-subtree/animation.html) | Khó | Walk up from the node holding 1, DFS new subtrees into a seen set |
-| 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](#p2096) | Trung bình | Root-to-node paths, strip the common prefix (LCA) |
-| 2196 | [Create Binary Tree From Descriptions](#p2196) | Trung bình | Hash map of nodes; root is the parent that is never a child |
+| 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](#p2096) · [▶ Hoạt hình](../../medium/2096-step-by-step-directions-from-a-binary-tree-node-to-another/animation.html) | Trung bình | Root-to-node paths, strip the common prefix (LCA) |
+| 2196 | [Create Binary Tree From Descriptions](#p2196) · [▶ Hoạt hình](../../medium/2196-create-binary-tree-from-descriptions/animation.html) | Trung bình | Hash map of nodes; root is the parent that is never a child |
 | 2236 | [Root Equals Sum of Children](#p2236) | Dễ | Direct comparison of the root with its two children |
 | 2246 | [Longest Path With Different Adjacent Characters](#p2246) · [▶ Hoạt hình](../../hard/2246-longest-path-with-different-adjacent-characters/animation.html) | Khó | Bottom-up tree DP keeping the two longest valid child chains |
-| 2265 | [Count Nodes Equal to Average of Subtree](#p2265) | Trung bình | Post-order DFS returning (sum, size) |
+| 2265 | [Count Nodes Equal to Average of Subtree](#p2265) · [▶ Hoạt hình](../../medium/2265-count-nodes-equal-to-average-of-subtree/animation.html) | Trung bình | Post-order DFS returning (sum, size) |
 | 2331 | [Evaluate Boolean Binary Tree](#p2331) | Dễ | Post-order DFS |
-| 2385 | [Amount of Time for Binary Tree to Be Infected](#p2385) | Trung bình | Parent map, then BFS from the start node |
+| 2385 | [Amount of Time for Binary Tree to Be Infected](#p2385) · [▶ Hoạt hình](../../medium/2385-amount-of-time-for-binary-tree-to-be-infected/animation.html) | Trung bình | Parent map, then BFS from the start node |
 | 2415 | [Reverse Odd Levels of Binary Tree](#p2415) · [▶ Hoạt hình](../../medium/2415-reverse-odd-levels-of-binary-tree/animation.html) | Trung bình | DFS over mirror-image node pairs, swapping values on odd levels |
 | 2458 | [Height of Binary Tree After Subtree Removal Queries](#p2458) · [▶ Hoạt hình](../../hard/2458-height-of-binary-tree-after-subtree-removal-queries/animation.html) | Khó | Per-depth top two heights after one DFS/BFS pass |
 | 2471 | [Minimum Number of Operations to Sort a Binary Tree by Level](#p2471) · [▶ Hoạt hình](../../medium/2471-minimum-number-of-operations-to-sort-a-binary-tree-by-level/animation.html) | Trung bình | Level-order BFS, then count permutation cycles per level |
@@ -432,7 +432,7 @@ flowchart LR
 
 ## <a id="p0098"></a>98. Validate Binary Search Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0098-validate-binary-search-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0098-validate-binary-search-tree/) · **[▶ Xem hoạt hình](../../medium/0098-validate-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -546,7 +546,7 @@ flowchart TD
 
 ## <a id="p0099"></a>99. Recover Binary Search Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/recover-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0099-recover-binary-search-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/recover-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0099-recover-binary-search-tree/) · **[▶ Xem hoạt hình](../../medium/0099-recover-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1336,7 +1336,7 @@ Kết quả: cây `3` với con trái `9`, con phải `20`; `20` có con trái `
 
 ## <a id="p0106"></a>106. Construct Binary Tree from Inorder and Postorder Traversal
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0106-construct-binary-tree-from-inorder-and-postorder-traversal/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0106-construct-binary-tree-from-inorder-and-postorder-traversal/) · **[▶ Xem hoạt hình](../../medium/0106-construct-binary-tree-from-inorder-and-postorder-traversal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1455,7 +1455,7 @@ flowchart LR
 
 ## <a id="p0107"></a>107. Binary Tree Level Order Traversal II
 
-**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0107-binary-tree-level-order-traversal-ii/)
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-level-order-traversal-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0107-binary-tree-level-order-traversal-ii/) · **[▶ Xem hoạt hình](../../medium/0107-binary-tree-level-order-traversal-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1671,7 +1671,7 @@ flowchart TD
 
 ## <a id="p0109"></a>109. Convert Sorted List to Binary Search Tree
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Divide and Conquer, Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0109-convert-sorted-list-to-binary-search-tree/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Divide and Conquer, Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0109-convert-sorted-list-to-binary-search-tree/) · **[▶ Xem hoạt hình](../../medium/0109-convert-sorted-list-to-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2134,7 +2134,7 @@ Dùng ngăn xếp tường minh thay cho đệ quy giúp tránh tràn ngăn xế
 
 ## <a id="p0113"></a>113. Path Sum II
 
-**Độ khó:** Trung bình · **Tag:** Backtracking, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/path-sum-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0113-path-sum-ii/)
+**Độ khó:** Trung bình · **Tag:** Backtracking, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/path-sum-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0113-path-sum-ii/) · **[▶ Xem hoạt hình](../../medium/0113-path-sum-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2253,7 +2253,7 @@ Vì `need` là một số nguyên truyền theo tham số, nó tự "hoàn tác"
 
 ## <a id="p0114"></a>114. Flatten Binary Tree to Linked List
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Stack, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0114-flatten-binary-tree-to-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Stack, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/0114-flatten-binary-tree-to-linked-list/) · **[▶ Xem hoạt hình](../../medium/0114-flatten-binary-tree-to-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2731,7 +2731,7 @@ flowchart TD
 
 ## <a id="p0129"></a>129. Sum Root to Leaf Numbers
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-root-to-leaf-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0129-sum-root-to-leaf-numbers/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-root-to-leaf-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/0129-sum-root-to-leaf-numbers/) · **[▶ Xem hoạt hình](../../medium/0129-sum-root-to-leaf-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3060,7 +3060,7 @@ flowchart TD
 
 ## <a id="p0199"></a>199. Binary Tree Right Side View
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-right-side-view/) · [Lời giải 4 ngôn ngữ](../../medium/0199-binary-tree-right-side-view/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-right-side-view/) · [Lời giải 4 ngôn ngữ](../../medium/0199-binary-tree-right-side-view/) · **[▶ Xem hoạt hình](../../medium/0199-binary-tree-right-side-view/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3171,7 +3171,7 @@ flowchart TD
 
 ## <a id="p0222"></a>222. Count Complete Tree Nodes
 
-**Độ khó:** Trung bình · **Tag:** Binary Search, Bit Manipulation, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-complete-tree-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/0222-count-complete-tree-nodes/)
+**Độ khó:** Trung bình · **Tag:** Binary Search, Bit Manipulation, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-complete-tree-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/0222-count-complete-tree-nodes/) · **[▶ Xem hoạt hình](../../medium/0222-count-complete-tree-nodes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3402,7 +3402,7 @@ flowchart TD
 
 ## <a id="p0230"></a>230. Kth Smallest Element in a BST
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) · [Lời giải 4 ngôn ngữ](../../medium/0230-kth-smallest-element-in-a-bst/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) · [Lời giải 4 ngôn ngữ](../../medium/0230-kth-smallest-element-in-a-bst/) · **[▶ Xem hoạt hình](../../medium/0230-kth-smallest-element-in-a-bst/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3522,7 +3522,7 @@ flowchart TD
 
 ## <a id="p0235"></a>235. Lowest Common Ancestor of a Binary Search Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0235-lowest-common-ancestor-of-a-binary-search-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0235-lowest-common-ancestor-of-a-binary-search-tree/) · **[▶ Xem hoạt hình](../../medium/0235-lowest-common-ancestor-of-a-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3642,7 +3642,7 @@ Trường hợp `p = 2`, `q = 4`: tại nút `6` cả hai nhỏ hơn nên sang t
 
 ## <a id="p0236"></a>236. Lowest Common Ancestor of a Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0236-lowest-common-ancestor-of-a-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0236-lowest-common-ancestor-of-a-binary-tree/) · **[▶ Xem hoạt hình](../../medium/0236-lowest-common-ancestor-of-a-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3871,7 +3871,7 @@ flowchart TD
 
 ## <a id="p0337"></a>337. House Robber III
 
-**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/house-robber-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0337-house-robber-iii/)
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/house-robber-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0337-house-robber-iii/) · **[▶ Xem hoạt hình](../../medium/0337-house-robber-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4099,7 +4099,7 @@ flowchart TD
 
 ## <a id="p0427"></a>427. Construct Quad Tree
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Tree, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-quad-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0427-construct-quad-tree/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Tree, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-quad-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0427-construct-quad-tree/) · **[▶ Xem hoạt hình](../../medium/0427-construct-quad-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4213,7 +4213,7 @@ Với nút trong, `val` không có ý nghĩa (LeetCode chấp nhận cả hai gi
 
 ## <a id="p0429"></a>429. N-ary Tree Level Order Traversal
 
-**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/n-ary-tree-level-order-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0429-n-ary-tree-level-order-traversal/)
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/n-ary-tree-level-order-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0429-n-ary-tree-level-order-traversal/) · **[▶ Xem hoạt hình](../../medium/0429-n-ary-tree-level-order-traversal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4323,7 +4323,7 @@ Thứ tự trong tầng kế tiếp tự động đúng: ta đi các nút của 
 
 ## <a id="p0437"></a>437. Path Sum III
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/path-sum-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0437-path-sum-iii/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/path-sum-iii/) · [Lời giải 4 ngôn ngữ](../../medium/0437-path-sum-iii/) · **[▶ Xem hoạt hình](../../medium/0437-path-sum-iii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4439,7 +4439,7 @@ flowchart LR
 
 ## <a id="p0449"></a>449. Serialize and Deserialize BST
 
-**Độ khó:** Trung bình · **Tag:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/serialize-and-deserialize-bst/) · [Lời giải 4 ngôn ngữ](../../medium/0449-serialize-and-deserialize-bst/)
+**Độ khó:** Trung bình · **Tag:** String, Tree, Depth-First Search, Breadth-First Search, Design, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/serialize-and-deserialize-bst/) · [Lời giải 4 ngôn ngữ](../../medium/0449-serialize-and-deserialize-bst/) · **[▶ Xem hoạt hình](../../medium/0449-serialize-and-deserialize-bst/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4556,7 +4556,7 @@ Bộ kiểm thử là phép **khứ hồi**: một codec mã hóa, một codec *
 
 ## <a id="p0450"></a>450. Delete Node in a BST
 
-**Độ khó:** Trung bình · **Tag:** Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-node-in-a-bst/) · [Lời giải 4 ngôn ngữ](../../medium/0450-delete-node-in-a-bst/)
+**Độ khó:** Trung bình · **Tag:** Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-node-in-a-bst/) · [Lời giải 4 ngôn ngữ](../../medium/0450-delete-node-in-a-bst/) · **[▶ Xem hoạt hình](../../medium/0450-delete-node-in-a-bst/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4796,7 +4796,7 @@ flowchart TD
 
 ## <a id="p0508"></a>508. Most Frequent Subtree Sum
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/most-frequent-subtree-sum/) · [Lời giải 4 ngôn ngữ](../../medium/0508-most-frequent-subtree-sum/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/most-frequent-subtree-sum/) · [Lời giải 4 ngôn ngữ](../../medium/0508-most-frequent-subtree-sum/) · **[▶ Xem hoạt hình](../../medium/0508-most-frequent-subtree-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4905,7 +4905,7 @@ flowchart LR
 
 ## <a id="p0513"></a>513. Find Bottom Left Tree Value
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-bottom-left-tree-value/) · [Lời giải 4 ngôn ngữ](../../medium/0513-find-bottom-left-tree-value/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-bottom-left-tree-value/) · [Lời giải 4 ngôn ngữ](../../medium/0513-find-bottom-left-tree-value/) · **[▶ Xem hoạt hình](../../medium/0513-find-bottom-left-tree-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5015,7 +5015,7 @@ Thứ tự lấy ra: 1 | 3, 2 | 6, 5, 4 | 7. Mỗi tầng đi từ phải sang t
 
 ## <a id="p0515"></a>515. Find Largest Value in Each Tree Row
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-largest-value-in-each-tree-row/) · [Lời giải 4 ngôn ngữ](../../medium/0515-find-largest-value-in-each-tree-row/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-largest-value-in-each-tree-row/) · [Lời giải 4 ngôn ngữ](../../medium/0515-find-largest-value-in-each-tree-row/) · **[▶ Xem hoạt hình](../../medium/0515-find-largest-value-in-each-tree-row/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5230,7 +5230,7 @@ flowchart TD
 
 ## <a id="p0538"></a>538. Convert BST to Greater Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-bst-to-greater-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0538-convert-bst-to-greater-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-bst-to-greater-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0538-convert-bst-to-greater-tree/) · **[▶ Xem hoạt hình](../../medium/0538-convert-bst-to-greater-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5454,7 +5454,7 @@ flowchart TD
 
 ## <a id="p0558"></a>558. Logical OR of Two Binary Grids Represented as Quad-Trees
 
-**Độ khó:** Trung bình · **Tag:** Divide and Conquer, Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0558-logical-or-of-two-binary-grids-represented-as-quad-trees/)
+**Độ khó:** Trung bình · **Tag:** Divide and Conquer, Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0558-logical-or-of-two-binary-grids-represented-as-quad-trees/) · **[▶ Xem hoạt hình](../../medium/0558-logical-or-of-two-binary-grids-represented-as-quad-trees/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6218,7 +6218,7 @@ Kết quả `[3,4,5,5,4,null,7]`. Các nút 5, 4, 7 được lấy nguyên từ 
 
 ## <a id="p0623"></a>623. Add One Row to Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/add-one-row-to-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0623-add-one-row-to-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/add-one-row-to-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0623-add-one-row-to-tree/) · **[▶ Xem hoạt hình](../../medium/0623-add-one-row-to-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6446,7 +6446,7 @@ flowchart LR
 
 ## <a id="p0652"></a>652. Find Duplicate Subtrees
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-duplicate-subtrees/) · [Lời giải 4 ngôn ngữ](../../medium/0652-find-duplicate-subtrees/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-duplicate-subtrees/) · [Lời giải 4 ngôn ngữ](../../medium/0652-find-duplicate-subtrees/) · **[▶ Xem hoạt hình](../../medium/0652-find-duplicate-subtrees/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6668,7 +6668,7 @@ flowchart TD
 
 ## <a id="p0654"></a>654. Maximum Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Stack, Tree, Monotonic Stack, Binary Tree, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0654-maximum-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Array, Divide and Conquer, Stack, Tree, Monotonic Stack, Binary Tree, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0654-maximum-binary-tree/) · **[▶ Xem hoạt hình](../../medium/0654-maximum-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6782,7 +6782,7 @@ Lưu ý: khi `6` lấy `3` làm con trái, cả chuỗi `3 → 2 → 1` đi theo
 
 ## <a id="p0655"></a>655. Print Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/print-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0655-print-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/print-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0655-print-binary-tree/) · **[▶ Xem hoạt hình](../../medium/0655-print-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6890,7 +6890,7 @@ Lưới kết quả (ô trống để rỗng): hàng 0 có `1` ở cột 3; hàn
 
 ## <a id="p0662"></a>662. Maximum Width of Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-width-of-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0662-maximum-width-of-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-width-of-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0662-maximum-width-of-binary-tree/) · **[▶ Xem hoạt hình](../../medium/0662-maximum-width-of-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6998,7 +6998,7 @@ flowchart LR
 
 ## <a id="p0669"></a>669. Trim a Binary Search Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/trim-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0669-trim-a-binary-search-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/trim-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0669-trim-a-binary-search-tree/) · **[▶ Xem hoạt hình](../../medium/0669-trim-a-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7217,7 +7217,7 @@ flowchart LR
 
 ## <a id="p0687"></a>687. Longest Univalue Path
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-univalue-path/) · [Lời giải 4 ngôn ngữ](../../medium/0687-longest-univalue-path/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-univalue-path/) · [Lời giải 4 ngôn ngữ](../../medium/0687-longest-univalue-path/) · **[▶ Xem hoạt hình](../../medium/0687-longest-univalue-path/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7440,7 +7440,7 @@ flowchart TD
 
 ## <a id="p0701"></a>701. Insert into a Binary Search Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-into-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0701-insert-into-a-binary-search-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-into-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0701-insert-into-a-binary-search-tree/) · **[▶ Xem hoạt hình](../../medium/0701-insert-into-a-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7664,7 +7664,7 @@ Duyệt bằng ngăn xếp: đi xuống trái hết mức và đẩy các nút v
 
 ## <a id="p0814"></a>814. Binary Tree Pruning
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-pruning/) · [Lời giải 4 ngôn ngữ](../../medium/0814-binary-tree-pruning/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-pruning/) · [Lời giải 4 ngôn ngữ](../../medium/0814-binary-tree-pruning/) · **[▶ Xem hoạt hình](../../medium/0814-binary-tree-pruning/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7772,7 +7772,7 @@ flowchart TD
 
 ## <a id="p0863"></a>863. All Nodes Distance K in Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0863-all-nodes-distance-k-in-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0863-all-nodes-distance-k-in-binary-tree/) · **[▶ Xem hoạt hình](../../medium/0863-all-nodes-distance-k-in-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7883,7 +7883,7 @@ Nút 1 được tìm thấy nhờ cạnh đi lên `5 → 3`; đó chính là ph�
 
 ## <a id="p0865"></a>865. Smallest Subtree with all the Deepest Nodes
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/0865-smallest-subtree-with-all-the-deepest-nodes/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/) · [Lời giải 4 ngôn ngữ](../../medium/0865-smallest-subtree-with-all-the-deepest-nodes/) · **[▶ Xem hoạt hình](../../medium/0865-smallest-subtree-with-all-the-deepest-nodes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8101,7 +8101,7 @@ flowchart TD
 
 ## <a id="p0889"></a>889. Construct Binary Tree from Preorder and Postorder Traversal
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0889-construct-binary-tree-from-preorder-and-postorder-traversal/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Divide and Conquer, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0889-construct-binary-tree-from-preorder-and-postorder-traversal/) · **[▶ Xem hoạt hình](../../medium/0889-construct-binary-tree-from-preorder-and-postorder-traversal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8219,7 +8219,7 @@ flowchart LR
 
 ## <a id="p0894"></a>894. All Possible Full Binary Trees
 
-**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Recursion, Memoization, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/all-possible-full-binary-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0894-all-possible-full-binary-trees/)
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Recursion, Memoization, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/all-possible-full-binary-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0894-all-possible-full-binary-trees/) · **[▶ Xem hoạt hình](../../medium/0894-all-possible-full-binary-trees/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8440,7 +8440,7 @@ flowchart TD
 
 ## <a id="p0919"></a>919. Complete Binary Tree Inserter
 
-**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Design, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/complete-binary-tree-inserter/) · [Lời giải 4 ngôn ngữ](../../medium/0919-complete-binary-tree-inserter/)
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Design, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/complete-binary-tree-inserter/) · [Lời giải 4 ngôn ngữ](../../medium/0919-complete-binary-tree-inserter/) · **[▶ Xem hoạt hình](../../medium/0919-complete-binary-tree-inserter/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8670,7 +8670,7 @@ flowchart TD
 
 ## <a id="p0951"></a>951. Flip Equivalent Binary Trees
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/flip-equivalent-binary-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0951-flip-equivalent-binary-trees/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/flip-equivalent-binary-trees/) · [Lời giải 4 ngôn ngữ](../../medium/0951-flip-equivalent-binary-trees/) · **[▶ Xem hoạt hình](../../medium/0951-flip-equivalent-binary-trees/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8781,7 +8781,7 @@ flowchart LR
 
 ## <a id="p0958"></a>958. Check Completeness of a Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/check-completeness-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0958-check-completeness-of-a-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/check-completeness-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0958-check-completeness-of-a-binary-tree/) · **[▶ Xem hoạt hình](../../medium/0958-check-completeness-of-a-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9104,7 +9104,7 @@ flowchart LR
 
 ## <a id="p0971"></a>971. Flip Binary Tree To Match Preorder Traversal
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0971-flip-binary-tree-to-match-preorder-traversal/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/flip-binary-tree-to-match-preorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/0971-flip-binary-tree-to-match-preorder-traversal/) · **[▶ Xem hoạt hình](../../medium/0971-flip-binary-tree-to-match-preorder-traversal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9219,7 +9219,7 @@ Ngăn xếp lấy ra phần tử đẩy vào **sau cùng**, nên muốn thăm co
 
 ## <a id="p0979"></a>979. Distribute Coins in Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/distribute-coins-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0979-distribute-coins-in-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/distribute-coins-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/0979-distribute-coins-in-binary-tree/) · **[▶ Xem hoạt hình](../../medium/0979-distribute-coins-in-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9434,7 +9434,7 @@ Trường hợp cùng hàng cùng cột (ví dụ cây đầy đủ `[1..7]`, c�
 
 ## <a id="p0988"></a>988. Smallest String Starting From Leaf
 
-**Độ khó:** Trung bình · **Tag:** String, Backtracking, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-string-starting-from-leaf/) · [Lời giải 4 ngôn ngữ](../../medium/0988-smallest-string-starting-from-leaf/)
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-string-starting-from-leaf/) · [Lời giải 4 ngôn ngữ](../../medium/0988-smallest-string-starting-from-leaf/) · **[▶ Xem hoạt hình](../../medium/0988-smallest-string-starting-from-leaf/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9655,7 +9655,7 @@ flowchart TD
 
 ## <a id="p0998"></a>998. Maximum Binary Tree II
 
-**Độ khó:** Trung bình · **Tag:** Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-binary-tree-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0998-maximum-binary-tree-ii/)
+**Độ khó:** Trung bình · **Tag:** Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-binary-tree-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0998-maximum-binary-tree-ii/) · **[▶ Xem hoạt hình](../../medium/0998-maximum-binary-tree-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9773,7 +9773,7 @@ flowchart TD
 
 ## <a id="p1008"></a>1008. Construct Binary Search Tree from Preorder Traversal
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Tree, Binary Search Tree, Monotonic Stack, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/1008-construct-binary-search-tree-from-preorder-traversal/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Tree, Binary Search Tree, Monotonic Stack, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/) · [Lời giải 4 ngôn ngữ](../../medium/1008-construct-binary-search-tree-from-preorder-traversal/) · **[▶ Xem hoạt hình](../../medium/1008-construct-binary-search-tree-from-preorder-traversal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9986,7 +9986,7 @@ Tổng các lá: 4 + 5 + 6 + 7 = 22. Không cần lưu chuỗi `100`, `101`, ...
 
 ## <a id="p1026"></a>1026. Maximum Difference Between Node and Ancestor
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/) · [Lời giải 4 ngôn ngữ](../../medium/1026-maximum-difference-between-node-and-ancestor/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-difference-between-node-and-ancestor/) · [Lời giải 4 ngôn ngữ](../../medium/1026-maximum-difference-between-node-and-ancestor/) · **[▶ Xem hoạt hình](../../medium/1026-maximum-difference-between-node-and-ancestor/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10224,7 +10224,7 @@ flowchart TD
 
 ## <a id="p1038"></a>1038. Binary Search Tree to Greater Sum Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1038-binary-search-tree-to-greater-sum-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-search-tree-to-greater-sum-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1038-binary-search-tree-to-greater-sum-tree/) · **[▶ Xem hoạt hình](../../medium/1038-binary-search-tree-to-greater-sum-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10332,7 +10332,7 @@ flowchart TD
 
 ## <a id="p1080"></a>1080. Insufficient Nodes in Root to Leaf Paths
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/) · [Lời giải 4 ngôn ngữ](../../medium/1080-insufficient-nodes-in-root-to-leaf-paths/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/) · [Lời giải 4 ngôn ngữ](../../medium/1080-insufficient-nodes-in-root-to-leaf-paths/) · **[▶ Xem hoạt hình](../../medium/1080-insufficient-nodes-in-root-to-leaf-paths/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10445,7 +10445,7 @@ Kết quả: `[1, null, -3, 4]`. Nút `2` bị xóa dù tổng tới nó là 3, 
 
 ## <a id="p1110"></a>1110. Delete Nodes And Return Forest
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-nodes-and-return-forest/) · [Lời giải 4 ngôn ngữ](../../medium/1110-delete-nodes-and-return-forest/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-nodes-and-return-forest/) · [Lời giải 4 ngôn ngữ](../../medium/1110-delete-nodes-and-return-forest/) · **[▶ Xem hoạt hình](../../medium/1110-delete-nodes-and-return-forest/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10567,7 +10567,7 @@ Rừng kết quả: `[1, 2, null, 4]`, `[6]`, `[7]`. Nút 5 là lá bị xoá n�
 
 ## <a id="p1123"></a>1123. Lowest Common Ancestor of Deepest Leaves
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/) · [Lời giải 4 ngôn ngữ](../../medium/1123-lowest-common-ancestor-of-deepest-leaves/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/) · [Lời giải 4 ngôn ngữ](../../medium/1123-lowest-common-ancestor-of-deepest-leaves/) · **[▶ Xem hoạt hình](../../medium/1123-lowest-common-ancestor-of-deepest-leaves/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10683,7 +10683,7 @@ Chú ý: một lá có hai con rỗng cao bằng nhau (0 = 0), nên đáp án c�
 
 ## <a id="p1145"></a>1145. Binary Tree Coloring Game
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-coloring-game/) · [Lời giải 4 ngôn ngữ](../../medium/1145-binary-tree-coloring-game/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-tree-coloring-game/) · [Lời giải 4 ngôn ngữ](../../medium/1145-binary-tree-coloring-game/) · **[▶ Xem hoạt hình](../../medium/1145-binary-tree-coloring-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10796,7 +10796,7 @@ Vì `n` lẻ nên không có hòa: vùng lớn nhất hoặc quá nửa, hoặc 
 
 ## <a id="p1161"></a>1161. Maximum Level Sum of a Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1161-maximum-level-sum-of-a-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1161-maximum-level-sum-of-a-binary-tree/) · **[▶ Xem hoạt hình](../../medium/1161-maximum-level-sum-of-a-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -10903,7 +10903,7 @@ Mấu chốt vận hành: ở đầu mỗi vòng, hàng đợi chứa **đúng**
 
 ## <a id="p1261"></a>1261. Find Elements in a Contaminated Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1261-find-elements-in-a-contaminated-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Design, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1261-find-elements-in-a-contaminated-binary-tree/) · **[▶ Xem hoạt hình](../../medium/1261-find-elements-in-a-contaminated-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11020,7 +11020,7 @@ Bộ kiểm thử thiết kế dựng cây từ mảng theo thứ tự tầng c�
 
 ## <a id="p1302"></a>1302. Deepest Leaves Sum
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/deepest-leaves-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1302-deepest-leaves-sum/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/deepest-leaves-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1302-deepest-leaves-sum/) · **[▶ Xem hoạt hình](../../medium/1302-deepest-leaves-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11131,7 +11131,7 @@ Chú ý nút 5 là lá nhưng **không** ở tầng sâu nhất, nên không đ�
 
 ## <a id="p1305"></a>1305. All Elements in Two Binary Search Trees
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Sorting, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/) · [Lời giải 4 ngôn ngữ](../../medium/1305-all-elements-in-two-binary-search-trees/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Search Tree, Sorting, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/all-elements-in-two-binary-search-trees/) · [Lời giải 4 ngôn ngữ](../../medium/1305-all-elements-in-two-binary-search-trees/) · **[▶ Xem hoạt hình](../../medium/1305-all-elements-in-two-binary-search-trees/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11241,7 +11241,7 @@ Khi hai phần tử bằng nhau, lấy bên nào trước cũng đúng; dùng `<
 
 ## <a id="p1315"></a>1315. Sum of Nodes with Even-Valued Grandparent
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/) · [Lời giải 4 ngôn ngữ](../../medium/1315-sum-of-nodes-with-even-valued-grandparent/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/) · [Lời giải 4 ngôn ngữ](../../medium/1315-sum-of-nodes-with-even-valued-grandparent/) · **[▶ Xem hoạt hình](../../medium/1315-sum-of-nodes-with-even-valued-grandparent/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11350,7 +11350,7 @@ Trong ví dụ đầu tiên của bài, gốc 6 có bốn cháu 2, 7, 1, 3 (tổ
 
 ## <a id="p1325"></a>1325. Delete Leaves With a Given Value
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-leaves-with-a-given-value/) · [Lời giải 4 ngôn ngữ](../../medium/1325-delete-leaves-with-a-given-value/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-leaves-with-a-given-value/) · [Lời giải 4 ngôn ngữ](../../medium/1325-delete-leaves-with-a-given-value/) · **[▶ Xem hoạt hình](../../medium/1325-delete-leaves-with-a-given-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11461,7 +11461,7 @@ Riêng gốc không có cha để cắt nó, nên kiểm tra ở cuối cùng: n
 
 ## <a id="p1339"></a>1339. Maximum Product of Splitted Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-splitted-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1339-maximum-product-of-splitted-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-of-splitted-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1339-maximum-product-of-splitted-binary-tree/) · **[▶ Xem hoạt hình](../../medium/1339-maximum-product-of-splitted-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11574,7 +11574,7 @@ flowchart LR
 
 ## <a id="p1367"></a>1367. Linked List in Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1367-linked-list-in-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1367-linked-list-in-binary-tree/) · **[▶ Xem hoạt hình](../../medium/1367-linked-list-in-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11696,7 +11696,7 @@ flowchart TD
 
 ## <a id="p1372"></a>1372. Longest ZigZag Path in a Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1372-longest-zigzag-path-in-a-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Dynamic Programming, Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1372-longest-zigzag-path-in-a-binary-tree/) · **[▶ Xem hoạt hình](../../medium/1372-longest-zigzag-path-in-a-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11927,7 +11927,7 @@ Các lá đều là BST; tổng lớn nhất là `2`.
 
 ## <a id="p1379"></a>1379. Find a Corresponding Node of a Binary Tree in a Clone of That Tree
 
-**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/) · [Lời giải 4 ngôn ngữ](../../easy/1379-find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/)
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/) · [Lời giải 4 ngôn ngữ](../../easy/1379-find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/) · **[▶ Xem hoạt hình](../../easy/1379-find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12044,7 +12044,7 @@ flowchart LR
 
 ## <a id="p1382"></a>1382. Balance a Binary Search Tree
 
-**Độ khó:** Trung bình · **Tag:** Divide and Conquer, Greedy, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/balance-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1382-balance-a-binary-search-tree/)
+**Độ khó:** Trung bình · **Tag:** Divide and Conquer, Greedy, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/balance-a-binary-search-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1382-balance-a-binary-search-tree/) · **[▶ Xem hoạt hình](../../medium/1382-balance-a-binary-search-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12157,7 +12157,7 @@ Tại nút 2: cây con trái cao 1, cây con phải cao 2, chênh 1, hợp lệ.
 
 ## <a id="p1448"></a>1448. Count Good Nodes in Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1448-count-good-nodes-in-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1448-count-good-nodes-in-binary-tree/) · **[▶ Xem hoạt hình](../../medium/1448-count-good-nodes-in-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12266,7 +12266,7 @@ flowchart TD
 
 ## <a id="p1457"></a>1457. Pseudo-Palindromic Paths in a Binary Tree
 
-**Độ khó:** Trung bình · **Tag:** Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1457-pseudo-palindromic-paths-in-a-binary-tree/)
+**Độ khó:** Trung bình · **Tag:** Bit Manipulation, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/pseudo-palindromic-paths-in-a-binary-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1457-pseudo-palindromic-paths-in-a-binary-tree/) · **[▶ Xem hoạt hình](../../medium/1457-pseudo-palindromic-paths-in-a-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12381,7 +12381,7 @@ flowchart TD
 
 ## <a id="p1530"></a>1530. Number of Good Leaf Nodes Pairs
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-good-leaf-nodes-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/1530-number-of-good-leaf-nodes-pairs/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree, DP on Trees · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-good-leaf-nodes-pairs/) · [Lời giải 4 ngôn ngữ](../../medium/1530-number-of-good-leaf-nodes-pairs/) · **[▶ Xem hoạt hình](../../medium/1530-number-of-good-leaf-nodes-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12501,7 +12501,7 @@ flowchart LR
 
 ## <a id="p1609"></a>1609. Even Odd Tree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/even-odd-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1609-even-odd-tree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/even-odd-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1609-even-odd-tree/) · **[▶ Xem hoạt hình](../../medium/1609-even-odd-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12962,7 +12962,7 @@ flowchart LR
 
 ## <a id="p2096"></a>2096. Step-By-Step Directions From a Binary Tree Node to Another
 
-**Độ khó:** Trung bình · **Tag:** String, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) · [Lời giải 4 ngôn ngữ](../../medium/2096-step-by-step-directions-from-a-binary-tree-node-to-another/)
+**Độ khó:** Trung bình · **Tag:** String, Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Đề bài trên LeetCode](https://leetcode.com/problems/step-by-step-directions-from-a-binary-tree-node-to-another/) · [Lời giải 4 ngôn ngữ](../../medium/2096-step-by-step-directions-from-a-binary-tree-node-to-another/) · **[▶ Xem hoạt hình](../../medium/2096-step-by-step-directions-from-a-binary-tree-node-to-another/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13075,7 +13075,7 @@ Nếu đích nằm trong cây con của nút xuất phát, phần còn lại c�
 
 ## <a id="p2196"></a>2196. Create Binary Tree From Descriptions
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/create-binary-tree-from-descriptions/) · [Lời giải 4 ngôn ngữ](../../medium/2196-create-binary-tree-from-descriptions/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/create-binary-tree-from-descriptions/) · [Lời giải 4 ngôn ngữ](../../medium/2196-create-binary-tree-from-descriptions/) · **[▶ Xem hoạt hình](../../medium/2196-create-binary-tree-from-descriptions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13403,7 +13403,7 @@ flowchart LR
 
 ## <a id="p2265"></a>2265. Count Nodes Equal to Average of Subtree
 
-**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree/) · [Lời giải 4 ngôn ngữ](../../medium/2265-count-nodes-equal-to-average-of-subtree/)
+**Độ khó:** Trung bình · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree/) · [Lời giải 4 ngôn ngữ](../../medium/2265-count-nodes-equal-to-average-of-subtree/) · **[▶ Xem hoạt hình](../../medium/2265-count-nodes-equal-to-average-of-subtree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13628,7 +13628,7 @@ flowchart TD
 
 ## <a id="p2385"></a>2385. Amount of Time for Binary Tree to Be Infected
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/) · [Lời giải 4 ngôn ngữ](../../medium/2385-amount-of-time-for-binary-tree-to-be-infected/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/) · [Lời giải 4 ngôn ngữ](../../medium/2385-amount-of-time-for-binary-tree-to-be-infected/) · **[▶ Xem hoạt hình](../../medium/2385-amount-of-time-for-binary-tree-to-be-infected/animation.html)**
 
 ### Bài toán hỏi gì
 

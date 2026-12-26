@@ -1,6 +1,6 @@
 # 1217. Minimum Cost to Move Chips to The Same Position
 
-**Difficulty:** Easy · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-move-chips-to-the-same-position/)
+**Difficulty:** Easy · **Tags:** Array, Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-to-move-chips-to-the-same-position/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

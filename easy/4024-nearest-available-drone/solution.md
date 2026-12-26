@@ -1,6 +1,6 @@
 # 4024. Nearest Available Drone
 
-**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/nearest-available-drone/)
+**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/nearest-available-drone/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Among drones whose Manhattan distance to the target is within their range, return the index of the closest one (smallest index on ties), or -1.

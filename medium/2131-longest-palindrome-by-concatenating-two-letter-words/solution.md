@@ -1,6 +1,6 @@
 # 2131. Longest Palindrome by Concatenating Two Letter Words
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/longest-palindrome-by-concatenating-two-letter-words/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/longest-palindrome-by-concatenating-two-letter-words/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

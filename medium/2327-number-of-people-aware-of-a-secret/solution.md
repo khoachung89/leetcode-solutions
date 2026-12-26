@@ -1,6 +1,6 @@
 # 2327. Number of People Aware of a Secret
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-people-aware-of-a-secret/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-people-aware-of-a-secret/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

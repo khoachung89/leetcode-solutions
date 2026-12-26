@@ -1,6 +1,6 @@
 # 1599. Maximum Profit of Operating a Centennial Wheel
 
-**Difficulty:** Medium · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-profit-of-operating-a-centennial-wheel/)
+**Difficulty:** Medium · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/maximum-profit-of-operating-a-centennial-wheel/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

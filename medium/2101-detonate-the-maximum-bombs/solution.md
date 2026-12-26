@@ -1,6 +1,6 @@
 # 2101. Detonate the Maximum Bombs
 
-**Difficulty:** Medium · **Tags:** Array, Math, Depth-First Search, Breadth-First Search, Graph Theory, Geometry · [Problem on LeetCode](https://leetcode.com/problems/detonate-the-maximum-bombs/)
+**Difficulty:** Medium · **Tags:** Array, Math, Depth-First Search, Breadth-First Search, Graph Theory, Geometry · [Problem on LeetCode](https://leetcode.com/problems/detonate-the-maximum-bombs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

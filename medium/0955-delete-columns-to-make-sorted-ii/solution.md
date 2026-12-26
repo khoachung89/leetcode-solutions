@@ -1,6 +1,6 @@
 # 955. Delete Columns to Make Sorted II
 
-**Difficulty:** Medium · **Tags:** Array, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/delete-columns-to-make-sorted-ii/)
+**Difficulty:** Medium · **Tags:** Array, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/delete-columns-to-make-sorted-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

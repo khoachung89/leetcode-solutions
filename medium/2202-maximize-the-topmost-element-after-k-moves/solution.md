@@ -1,6 +1,6 @@
 # 2202. Maximize the Topmost Element After K Moves
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-topmost-element-after-k-moves/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximize-the-topmost-element-after-k-moves/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

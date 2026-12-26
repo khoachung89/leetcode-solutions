@@ -1,6 +1,6 @@
 # 372. Super Pow
 
-**Difficulty:** Medium · **Tags:** Math, Divide and Conquer, Euler's Totient Function, Euler's Theorem · [Problem on LeetCode](https://leetcode.com/problems/super-pow/)
+**Difficulty:** Medium · **Tags:** Math, Divide and Conquer, Euler's Totient Function, Euler's Theorem · [Problem on LeetCode](https://leetcode.com/problems/super-pow/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

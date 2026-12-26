@@ -1,6 +1,6 @@
 # 1887. Reduction Operations to Make the Array Elements Equal
 
-**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/reduction-operations-to-make-the-array-elements-equal/)
+**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/reduction-operations-to-make-the-array-elements-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

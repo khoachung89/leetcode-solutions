@@ -1,6 +1,6 @@
 # 1901. Find a Peak Element II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-a-peak-element-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-a-peak-element-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

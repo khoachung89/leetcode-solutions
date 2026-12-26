@@ -1,6 +1,6 @@
 # 937. Reorder Data in Log Files
 
-**Difficulty:** Medium · **Tags:** Array, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/reorder-data-in-log-files/)
+**Difficulty:** Medium · **Tags:** Array, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/reorder-data-in-log-files/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 659. Split Array into Consecutive Subsequences
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/split-array-into-consecutive-subsequences/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/split-array-into-consecutive-subsequences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

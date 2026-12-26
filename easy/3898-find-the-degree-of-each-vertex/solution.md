@@ -1,6 +1,6 @@
 # 3898. Find the Degree of Each Vertex
 
-**Difficulty:** Easy · **Tags:** Array, Graph Theory, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-degree-of-each-vertex/)
+**Difficulty:** Easy · **Tags:** Array, Graph Theory, Matrix · [Problem on LeetCode](https://leetcode.com/problems/find-the-degree-of-each-vertex/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3912. Valid Elements in an Array
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/valid-elements-in-an-array/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/valid-elements-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Keep, in their original order, the elements that are strictly larger than everything before them or strictly larger than everything after them. The first and last elements always count.

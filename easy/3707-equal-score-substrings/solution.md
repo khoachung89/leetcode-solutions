@@ -1,6 +1,6 @@
 # 3707. Equal Score Substrings
 
-**Difficulty:** Easy · **Tags:** String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/equal-score-substrings/)
+**Difficulty:** Easy · **Tags:** String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/equal-score-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 406. Queue Reconstruction by Height
 
-**Difficulty:** Medium · **Tags:** Array, Binary Indexed Tree, Segment Tree, Sorting · [Problem on LeetCode](https://leetcode.com/problems/queue-reconstruction-by-height/)
+**Difficulty:** Medium · **Tags:** Array, Binary Indexed Tree, Segment Tree, Sorting · [Problem on LeetCode](https://leetcode.com/problems/queue-reconstruction-by-height/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

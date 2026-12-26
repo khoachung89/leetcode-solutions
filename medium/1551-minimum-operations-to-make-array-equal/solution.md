@@ -1,6 +1,6 @@
 # 1551. Minimum Operations to Make Array Equal
 
-**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-equal/)
+**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-array-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

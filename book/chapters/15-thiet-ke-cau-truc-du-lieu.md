@@ -36,68 +36,68 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 146 | [LRU Cache](#p0146) | Trung bình | Hash map plus doubly linked list ordered by recency |
-| 155 | [Min Stack](#p0155) | Trung bình | Stack of (value, running minimum) pairs |
-| 173 | [Binary Search Tree Iterator](#p0173) | Trung bình | Controlled in-order traversal with an explicit stack |
+| 146 | [LRU Cache](#p0146) · [▶ Hoạt hình](../../medium/0146-lru-cache/animation.html) | Trung bình | Hash map plus doubly linked list ordered by recency |
+| 155 | [Min Stack](#p0155) · [▶ Hoạt hình](../../medium/0155-min-stack/animation.html) | Trung bình | Stack of (value, running minimum) pairs |
+| 173 | [Binary Search Tree Iterator](#p0173) · [▶ Hoạt hình](../../medium/0173-binary-search-tree-iterator/animation.html) | Trung bình | Controlled in-order traversal with an explicit stack |
 | 225 | [Implement Stack using Queues](#p0225) · [▶ Hoạt hình](../../easy/0225-implement-stack-using-queues/animation.html) | Dễ | Single queue rotated after each push |
 | 232 | [Implement Queue using Stacks](#p0232) · [▶ Hoạt hình](../../easy/0232-implement-queue-using-stacks/animation.html) | Dễ | Inbox and outbox stacks, refill outbox only when empty |
-| 284 | [Peeking Iterator](#p0284) | Trung bình | Read one item ahead into a buffer |
+| 284 | [Peeking Iterator](#p0284) · [▶ Hoạt hình](../../medium/0284-peeking-iterator/animation.html) | Trung bình | Read one item ahead into a buffer |
 | 295 | [Find Median from Data Stream](#p0295) · [▶ Hoạt hình](../../hard/0295-find-median-from-data-stream/animation.html) | Khó | Two heaps: max-heap for the lower half, min-heap for the upper half |
 | 297 | [Serialize and Deserialize Binary Tree](#p0297) · [▶ Hoạt hình](../../hard/0297-serialize-and-deserialize-binary-tree/animation.html) | Khó | Level-order encoding with a null marker, rebuilt with a queue |
-| 341 | [Flatten Nested List Iterator](#p0341) | Trung bình | Lazy DFS with an explicit stack of (list, index) frames |
-| 355 | [Design Twitter](#p0355) | Trung bình | Per-user timestamped tweet lists merged with a max-heap (k-way merge) |
-| 380 | [Insert Delete GetRandom O(1)](#p0380) | Trung bình | Array plus value-to-index map, swap with last on delete |
+| 341 | [Flatten Nested List Iterator](#p0341) · [▶ Hoạt hình](../../medium/0341-flatten-nested-list-iterator/animation.html) | Trung bình | Lazy DFS with an explicit stack of (list, index) frames |
+| 355 | [Design Twitter](#p0355) · [▶ Hoạt hình](../../medium/0355-design-twitter/animation.html) | Trung bình | Per-user timestamped tweet lists merged with a max-heap (k-way merge) |
+| 380 | [Insert Delete GetRandom O(1)](#p0380) · [▶ Hoạt hình](../../medium/0380-insert-delete-getrandom-o1/animation.html) | Trung bình | Array plus value-to-index map, swap with last on delete |
 | 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](#p0381) · [▶ Hoạt hình](../../hard/0381-insert-delete-getrandom-o1-duplicates-allowed/animation.html) | Khó | Array plus value-to-index-set map, swap with last on delete |
 | 432 | [All O`one Data Structure](#p0432) · [▶ Hoạt hình](../../hard/0432-all-oone-data-structure/animation.html) | Khó | Hash map into a doubly linked list of count buckets |
 | 460 | [LFU Cache](#p0460) · [▶ Hoạt hình](../../hard/0460-lfu-cache/animation.html) | Khó | Hash maps of key nodes and frequency lists |
-| 535 | [Encode and Decode TinyURL](#p0535) | Trung bình | Counter in base 62 with two hash maps |
-| 622 | [Design Circular Queue](#p0622) | Trung bình | Ring buffer with head index and count |
-| 641 | [Design Circular Deque](#p0641) | Trung bình | Ring buffer with head index and count |
+| 535 | [Encode and Decode TinyURL](#p0535) · [▶ Hoạt hình](../../medium/0535-encode-and-decode-tinyurl/animation.html) | Trung bình | Counter in base 62 with two hash maps |
+| 622 | [Design Circular Queue](#p0622) · [▶ Hoạt hình](../../medium/0622-design-circular-queue/animation.html) | Trung bình | Ring buffer with head index and count |
+| 641 | [Design Circular Deque](#p0641) · [▶ Hoạt hình](../../medium/0641-design-circular-deque/animation.html) | Trung bình | Ring buffer with head index and count |
 | 703 | [Kth Largest Element in a Stream](#p0703) · [▶ Hoạt hình](../../easy/0703-kth-largest-element-in-a-stream/animation.html) | Dễ | Min-heap of size k |
 | 705 | [Design HashSet](#p0705) · [▶ Hoạt hình](../../easy/0705-design-hashset/animation.html) | Dễ | Bucket array with separate chaining |
 | 706 | [Design HashMap](#p0706) · [▶ Hoạt hình](../../easy/0706-design-hashmap/animation.html) | Dễ | Bucket array with separate chaining of key-value pairs |
-| 855 | [Exam Room](#p0855) | Trung bình | Sorted list of taken seats; scan the gaps and the two ends on each seat |
+| 855 | [Exam Room](#p0855) · [▶ Hoạt hình](../../medium/0855-exam-room/animation.html) | Trung bình | Sorted list of taken seats; scan the gaps and the two ends on each seat |
 | 895 | [Maximum Frequency Stack](#p0895) · [▶ Hoạt hình](../../hard/0895-maximum-frequency-stack/animation.html) | Khó | One stack per frequency level plus a count map |
-| 900 | [RLE Iterator](#p0900) | Trung bình | Pointer into the run-length pairs, consuming counts in place |
+| 900 | [RLE Iterator](#p0900) · [▶ Hoạt hình](../../medium/0900-rle-iterator/animation.html) | Trung bình | Pointer into the run-length pairs, consuming counts in place |
 | 933 | [Number of Recent Calls](#p0933) · [▶ Hoạt hình](../../easy/0933-number-of-recent-calls/animation.html) | Dễ | Queue as a sliding time window |
-| 1146 | [Snapshot Array](#p1146) | Trung bình | Per-index change history with binary search by snap id |
+| 1146 | [Snapshot Array](#p1146) · [▶ Hoạt hình](../../medium/1146-snapshot-array/animation.html) | Trung bình | Per-index change history with binary search by snap id |
 | 1172 | [Dinner Plate Stacks](#p1172) · [▶ Hoạt hình](../../hard/1172-dinner-plate-stacks/animation.html) | Khó | List of stacks plus a lazy min-heap of indexes with room |
 | 1206 | [Design Skiplist](#p1206) · [▶ Hoạt hình](../../hard/1206-design-skiplist/animation.html) | Khó | Skip list with randomized tower heights |
-| 1286 | [Iterator for Combination](#p1286) | Trung bình | Next combination by advancing an index array |
-| 1348 | [Tweet Counts Per Frequency](#p1348) | Trung bình | Sorted time lists per name, binary search and bucket by chunk |
-| 1352 | [Product of the Last K Numbers](#p1352) | Trung bình | Prefix products reset at every zero |
-| 1357 | [Apply Discount Every n Orders](#p1357) | Trung bình | Price lookup table plus a customer counter |
-| 1396 | [Design Underground System](#p1396) | Trung bình | Two hash maps: open trips and running totals per route |
-| 1472 | [Design Browser History](#p1472) | Trung bình | Array with a cursor and a live-end index |
-| 1476 | [Subrectangle Queries](#p1476) | Trung bình | Update log scanned newest first |
+| 1286 | [Iterator for Combination](#p1286) · [▶ Hoạt hình](../../medium/1286-iterator-for-combination/animation.html) | Trung bình | Next combination by advancing an index array |
+| 1348 | [Tweet Counts Per Frequency](#p1348) · [▶ Hoạt hình](../../medium/1348-tweet-counts-per-frequency/animation.html) | Trung bình | Sorted time lists per name, binary search and bucket by chunk |
+| 1352 | [Product of the Last K Numbers](#p1352) · [▶ Hoạt hình](../../medium/1352-product-of-the-last-k-numbers/animation.html) | Trung bình | Prefix products reset at every zero |
+| 1357 | [Apply Discount Every n Orders](#p1357) · [▶ Hoạt hình](../../medium/1357-apply-discount-every-n-orders/animation.html) | Trung bình | Price lookup table plus a customer counter |
+| 1396 | [Design Underground System](#p1396) · [▶ Hoạt hình](../../medium/1396-design-underground-system/animation.html) | Trung bình | Two hash maps: open trips and running totals per route |
+| 1472 | [Design Browser History](#p1472) · [▶ Hoạt hình](../../medium/1472-design-browser-history/animation.html) | Trung bình | Array with a cursor and a live-end index |
+| 1476 | [Subrectangle Queries](#p1476) · [▶ Hoạt hình](../../medium/1476-subrectangle-queries/animation.html) | Trung bình | Update log scanned newest first |
 | 1483 | [Kth Ancestor of a Tree Node](#p1483) · [▶ Hoạt hình](../../hard/1483-kth-ancestor-of-a-tree-node/animation.html) | Khó | Binary lifting (jump pointers by powers of two) |
-| 1600 | [Throne Inheritance](#p1600) | Trung bình | Family tree with lazy death marks, preorder DFS |
-| 1603 | [Design Parking System](#p1603) | Dễ | One free-slot counter per car type |
+| 1600 | [Throne Inheritance](#p1600) · [▶ Hoạt hình](../../medium/1600-throne-inheritance/animation.html) | Trung bình | Family tree with lazy death marks, preorder DFS |
+| 1603 | [Design Parking System](#p1603) · [▶ Hoạt hình](../../easy/1603-design-parking-system/animation.html) | Dễ | One free-slot counter per car type |
 | 1622 | [Fancy Sequence](#p1622) · [▶ Hoạt hình](../../hard/1622-fancy-sequence/animation.html) | Khó | Global affine map with modular inverse |
-| 1656 | [Design an Ordered Stream](#p1656) | Dễ | Array of slots with a moving pointer |
-| 1670 | [Design Front Middle Back Queue](#p1670) | Trung bình | Two balanced deques split at the middle |
-| 1797 | [Design Authentication Manager](#p1797) | Trung bình | Hash map in expiry order with lazy eviction |
+| 1656 | [Design an Ordered Stream](#p1656) · [▶ Hoạt hình](../../easy/1656-design-an-ordered-stream/animation.html) | Dễ | Array of slots with a moving pointer |
+| 1670 | [Design Front Middle Back Queue](#p1670) · [▶ Hoạt hình](../../medium/1670-design-front-middle-back-queue/animation.html) | Trung bình | Two balanced deques split at the middle |
+| 1797 | [Design Authentication Manager](#p1797) · [▶ Hoạt hình](../../medium/1797-design-authentication-manager/animation.html) | Trung bình | Hash map in expiry order with lazy eviction |
 | 1825 | [Finding MK Average](#p1825) · [▶ Hoạt hình](../../hard/1825-finding-mk-average/animation.html) | Khó | Sliding window with Fenwick trees of counts and sums over values |
-| 1845 | [Seat Reservation Manager](#p1845) | Trung bình | Min-heap of returned seats plus a counter for untouched ones |
-| 1865 | [Finding Pairs With a Certain Sum](#p1865) | Trung bình | Hash map of the long array's values, scan the short array |
+| 1845 | [Seat Reservation Manager](#p1845) · [▶ Hoạt hình](../../medium/1845-seat-reservation-manager/animation.html) | Trung bình | Min-heap of returned seats plus a counter for untouched ones |
+| 1865 | [Finding Pairs With a Certain Sum](#p1865) · [▶ Hoạt hình](../../medium/1865-finding-pairs-with-a-certain-sum/animation.html) | Trung bình | Hash map of the long array's values, scan the short array |
 | 1912 | [Design Movie Rental System](#p1912) · [▶ Hoạt hình](../../hard/1912-design-movie-rental-system/animation.html) | Khó | Min-heaps with lazy deletion |
-| 1993 | [Operations on Tree](#p1993) | Trung bình | Lock owner array, ancestor walk and subtree DFS |
-| 2013 | [Detect Squares](#p2013) | Trung bình | Point counts with diagonal enumeration |
-| 2034 | [Stock Price Fluctuation](#p2034) | Trung bình | Hash map plus two heaps with lazy deletion |
-| 2043 | [Simple Bank System](#p2043) | Trung bình | Array of balances with validity checks before each change |
-| 2069 | [Walking Robot Simulation II](#p2069) | Trung bình | Track the position as an offset along the perimeter, modulo its length |
-| 2080 | [Range Frequency Queries](#p2080) | Trung bình | Index lists per value plus binary search |
-| 2241 | [Design an ATM Machine](#p2241) | Trung bình | Greedy from the largest note, commit only on success |
+| 1993 | [Operations on Tree](#p1993) · [▶ Hoạt hình](../../medium/1993-operations-on-tree/animation.html) | Trung bình | Lock owner array, ancestor walk and subtree DFS |
+| 2013 | [Detect Squares](#p2013) · [▶ Hoạt hình](../../medium/2013-detect-squares/animation.html) | Trung bình | Point counts with diagonal enumeration |
+| 2034 | [Stock Price Fluctuation](#p2034) · [▶ Hoạt hình](../../medium/2034-stock-price-fluctuation/animation.html) | Trung bình | Hash map plus two heaps with lazy deletion |
+| 2043 | [Simple Bank System](#p2043) · [▶ Hoạt hình](../../medium/2043-simple-bank-system/animation.html) | Trung bình | Array of balances with validity checks before each change |
+| 2069 | [Walking Robot Simulation II](#p2069) · [▶ Hoạt hình](../../medium/2069-walking-robot-simulation-ii/animation.html) | Trung bình | Track the position as an offset along the perimeter, modulo its length |
+| 2080 | [Range Frequency Queries](#p2080) · [▶ Hoạt hình](../../medium/2080-range-frequency-queries/animation.html) | Trung bình | Index lists per value plus binary search |
+| 2241 | [Design an ATM Machine](#p2241) · [▶ Hoạt hình](../../medium/2241-design-an-atm-machine/animation.html) | Trung bình | Greedy from the largest note, commit only on success |
 | 2296 | [Design a Text Editor](#p2296) · [▶ Hoạt hình](../../hard/2296-design-a-text-editor/animation.html) | Khó | Two stacks split at the cursor |
-| 2336 | [Smallest Number in Infinite Set](#p2336) | Trung bình | Counter for the untouched tail plus a min-heap of added-back numbers |
-| 2349 | [Design a Number Container System](#p2349) | Trung bình | Per-number min-heaps of indexes with lazy deletion |
-| 2353 | [Design a Food Rating System](#p2353) | Trung bình | Per-cuisine max-heaps with lazy deletion |
+| 2336 | [Smallest Number in Infinite Set](#p2336) · [▶ Hoạt hình](../../medium/2336-smallest-number-in-infinite-set/animation.html) | Trung bình | Counter for the untouched tail plus a min-heap of added-back numbers |
+| 2349 | [Design a Number Container System](#p2349) · [▶ Hoạt hình](../../medium/2349-design-a-number-container-system/animation.html) | Trung bình | Per-number min-heaps of indexes with lazy deletion |
+| 2353 | [Design a Food Rating System](#p2353) · [▶ Hoạt hình](../../medium/2353-design-a-food-rating-system/animation.html) | Trung bình | Per-cuisine max-heaps with lazy deletion |
 | 2408 | [Design SQL](#p2408) · [▶ Hoạt hình](../../medium/2408-design-sql/animation.html) | Trung bình | Hash map of tables, each an ordered map from row id to row |
 | 2424 | [Longest Uploaded Prefix](#p2424) · [▶ Hoạt hình](../../medium/2424-longest-uploaded-prefix/animation.html) | Trung bình | Boolean array with a pointer that only moves forward |
 | 2502 | [Design Memory Allocator](#p2502) · [▶ Hoạt hình](../../medium/2502-design-memory-allocator/animation.html) | Trung bình | Owner array with a leftmost free-run scan |
 | 2526 | [Find Consecutive Integers from a Data Stream](#p2526) · [▶ Hoạt hình](../../medium/2526-find-consecutive-integers-from-a-data-stream/animation.html) | Trung bình | Running streak counter |
 | 2671 | [Frequency Tracker](#p2671) · [▶ Hoạt hình](../../medium/2671-frequency-tracker/animation.html) | Trung bình | Two hash maps: value counts and counts of counts |
-| 3242 | [Design Neighbor Sum Service](#p3242) | Dễ | Map each value to its cell, then sum the in-grid neighbours |
+| 3242 | [Design Neighbor Sum Service](#p3242) · [▶ Hoạt hình](../../easy/3242-design-neighbor-sum-service/animation.html) | Dễ | Map each value to its cell, then sum the in-grid neighbours |
 | 3275 | [K-th Nearest Obstacle Queries](#p3275) · [▶ Hoạt hình](../../medium/3275-k-th-nearest-obstacle-queries/animation.html) | Trung bình | Max-heap of the k smallest distances |
 | 3408 | [Design Task Manager](#p3408) · [▶ Hoạt hình](../../medium/3408-design-task-manager/animation.html) | Trung bình | Max-heap with lazy deletion checked against a hash map |
 | 3484 | [Design Spreadsheet](#p3484) · [▶ Hoạt hình](../../medium/3484-design-spreadsheet/animation.html) | Trung bình | Hash map of set cells and formula parsing |
@@ -112,7 +112,7 @@ flowchart TD
 
 ## <a id="p0146"></a>146. LRU Cache
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/lru-cache/) · [Lời giải 4 ngôn ngữ](../../medium/0146-lru-cache/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/lru-cache/) · [Lời giải 4 ngôn ngữ](../../medium/0146-lru-cache/) · **[▶ Xem hoạt hình](../../medium/0146-lru-cache/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -241,7 +241,7 @@ flowchart TD
 
 ## <a id="p0155"></a>155. Min Stack
 
-**Độ khó:** Trung bình · **Tag:** Stack, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/min-stack/) · [Lời giải 4 ngôn ngữ](../../medium/0155-min-stack/)
+**Độ khó:** Trung bình · **Tag:** Stack, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/min-stack/) · [Lời giải 4 ngôn ngữ](../../medium/0155-min-stack/) · **[▶ Xem hoạt hình](../../medium/0155-min-stack/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -356,7 +356,7 @@ flowchart LR
 
 ## <a id="p0173"></a>173. Binary Search Tree Iterator
 
-**Độ khó:** Trung bình · **Tag:** Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-search-tree-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0173-binary-search-tree-iterator/)
+**Độ khó:** Trung bình · **Tag:** Stack, Tree, Design, Binary Search Tree, Binary Tree, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/binary-search-tree-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0173-binary-search-tree-iterator/) · **[▶ Xem hoạt hình](../../medium/0173-binary-search-tree-iterator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -708,7 +708,7 @@ flowchart LR
 
 ## <a id="p0284"></a>284. Peeking Iterator
 
-**Độ khó:** Trung bình · **Tag:** Array, Design, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/peeking-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0284-peeking-iterator/)
+**Độ khó:** Trung bình · **Tag:** Array, Design, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/peeking-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0284-peeking-iterator/) · **[▶ Xem hoạt hình](../../medium/0284-peeking-iterator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1087,7 +1087,7 @@ Bộ kiểm thử của repo kiểm tra theo kiểu khứ hồi giống LeetCode
 
 ## <a id="p0341"></a>341. Flatten Nested List Iterator
 
-**Độ khó:** Trung bình · **Tag:** Stack, Tree, Depth-First Search, Design, Queue, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-nested-list-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0341-flatten-nested-list-iterator/)
+**Độ khó:** Trung bình · **Tag:** Stack, Tree, Depth-First Search, Design, Queue, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/flatten-nested-list-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0341-flatten-nested-list-iterator/) · **[▶ Xem hoạt hình](../../medium/0341-flatten-nested-list-iterator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1211,7 +1211,7 @@ Bộ kiểm thử chạy bộ duyệt đúng như LeetCode: gọi `hasNext()`/`n
 
 ## <a id="p0355"></a>355. Design Twitter
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/design-twitter/) · [Lời giải 4 ngôn ngữ](../../medium/0355-design-twitter/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/design-twitter/) · [Lời giải 4 ngôn ngữ](../../medium/0355-design-twitter/) · **[▶ Xem hoạt hình](../../medium/0355-design-twitter/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1335,7 +1335,7 @@ flowchart TD
 
 ## <a id="p0380"></a>380. Insert Delete GetRandom O(1)
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1/) · [Lời giải 4 ngôn ngữ](../../medium/0380-insert-delete-getrandom-o1/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1/) · [Lời giải 4 ngôn ngữ](../../medium/0380-insert-delete-getrandom-o1/) · **[▶ Xem hoạt hình](../../medium/0380-insert-delete-getrandom-o1/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1817,7 +1817,7 @@ flowchart TD
 
 ## <a id="p0535"></a>535. Encode and Decode TinyURL
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/encode-and-decode-tinyurl/) · [Lời giải 4 ngôn ngữ](../../medium/0535-encode-and-decode-tinyurl/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design, Hash Function · [Đề bài trên LeetCode](https://leetcode.com/problems/encode-and-decode-tinyurl/) · [Lời giải 4 ngôn ngữ](../../medium/0535-encode-and-decode-tinyurl/) · **[▶ Xem hoạt hình](../../medium/0535-encode-and-decode-tinyurl/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1933,7 +1933,7 @@ Bộ kiểm thử của repo gọi `decode` trên chính giá trị mà `encode`
 
 ## <a id="p0622"></a>622. Design Circular Queue
 
-**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/design-circular-queue/) · [Lời giải 4 ngôn ngữ](../../medium/0622-design-circular-queue/)
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/design-circular-queue/) · [Lời giải 4 ngôn ngữ](../../medium/0622-design-circular-queue/) · **[▶ Xem hoạt hình](../../medium/0622-design-circular-queue/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2058,7 +2058,7 @@ Lưu ý `deQueue` không cần xóa giá trị cũ trong mảng: ô đó đã n�
 
 ## <a id="p0641"></a>641. Design Circular Deque
 
-**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/design-circular-deque/) · [Lời giải 4 ngôn ngữ](../../medium/0641-design-circular-deque/)
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/design-circular-deque/) · [Lời giải 4 ngôn ngữ](../../medium/0641-design-circular-deque/) · **[▶ Xem hoạt hình](../../medium/0641-design-circular-deque/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2527,7 +2527,7 @@ flowchart TD
 
 ## <a id="p0855"></a>855. Exam Room
 
-**Độ khó:** Trung bình · **Tag:** Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/exam-room/) · [Lời giải 4 ngôn ngữ](../../medium/0855-exam-room/)
+**Độ khó:** Trung bình · **Tag:** Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/exam-room/) · [Lời giải 4 ngôn ngữ](../../medium/0855-exam-room/) · **[▶ Xem hoạt hình](../../medium/0855-exam-room/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2773,7 +2773,7 @@ stateDiagram-v2
 
 ## <a id="p0900"></a>900. RLE Iterator
 
-**Độ khó:** Trung bình · **Tag:** Array, Design, Counting, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/rle-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0900-rle-iterator/)
+**Độ khó:** Trung bình · **Tag:** Array, Design, Counting, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/rle-iterator/) · [Lời giải 4 ngôn ngữ](../../medium/0900-rle-iterator/) · **[▶ Xem hoạt hình](../../medium/0900-rle-iterator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2990,7 +2990,7 @@ flowchart TD
 
 ## <a id="p1146"></a>1146. Snapshot Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Persistent Data Structure · [Đề bài trên LeetCode](https://leetcode.com/problems/snapshot-array/) · [Lời giải 4 ngôn ngữ](../../medium/1146-snapshot-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Persistent Data Structure · [Đề bài trên LeetCode](https://leetcode.com/problems/snapshot-array/) · [Lời giải 4 ngôn ngữ](../../medium/1146-snapshot-array/) · **[▶ Xem hoạt hình](../../medium/1146-snapshot-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3368,7 +3368,7 @@ flowchart TD
 
 ## <a id="p1286"></a>1286. Iterator for Combination
 
-**Độ khó:** Trung bình · **Tag:** String, Backtracking, Design, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/iterator-for-combination/) · [Lời giải 4 ngôn ngữ](../../medium/1286-iterator-for-combination/)
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Design, Iterator · [Đề bài trên LeetCode](https://leetcode.com/problems/iterator-for-combination/) · [Lời giải 4 ngôn ngữ](../../medium/1286-iterator-for-combination/) · **[▶ Xem hoạt hình](../../medium/1286-iterator-for-combination/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3492,7 +3492,7 @@ Ta luôn giữ sẵn tổ hợp **sẽ trả về lần tới**; `next()` dựng
 
 ## <a id="p1348"></a>1348. Tweet Counts Per Frequency
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Design, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/tweet-counts-per-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/1348-tweet-counts-per-frequency/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Binary Search, Design, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/tweet-counts-per-frequency/) · [Lời giải 4 ngôn ngữ](../../medium/1348-tweet-counts-per-frequency/) · **[▶ Xem hoạt hình](../../medium/1348-tweet-counts-per-frequency/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3607,7 +3607,7 @@ Tweet tại 30 và 200 nằm ngoài khoảng nên tìm kiếm nhị phân bỏ q
 
 ## <a id="p1352"></a>1352. Product of the Last K Numbers
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Design, Data Stream, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/product-of-the-last-k-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/1352-product-of-the-last-k-numbers/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Design, Data Stream, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/product-of-the-last-k-numbers/) · [Lời giải 4 ngôn ngữ](../../medium/1352-product-of-the-last-k-numbers/) · **[▶ Xem hoạt hình](../../medium/1352-product-of-the-last-k-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3726,7 +3726,7 @@ Phần tử canh `1` ở đầu giúp công thức chia vẫn đúng khi `k` b�
 
 ## <a id="p1357"></a>1357. Apply Discount Every n Orders
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-discount-every-n-orders/) · [Lời giải 4 ngôn ngữ](../../medium/1357-apply-discount-every-n-orders/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-discount-every-n-orders/) · [Lời giải 4 ngôn ngữ](../../medium/1357-apply-discount-every-n-orders/) · **[▶ Xem hoạt hình](../../medium/1357-apply-discount-every-n-orders/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3854,7 +3854,7 @@ sequenceDiagram
 
 ## <a id="p1396"></a>1396. Design Underground System
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-underground-system/) · [Lời giải 4 ngôn ngữ](../../medium/1396-design-underground-system/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, String, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-underground-system/) · [Lời giải 4 ngôn ngữ](../../medium/1396-design-underground-system/) · **[▶ Xem hoạt hình](../../medium/1396-design-underground-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3985,7 +3985,7 @@ sequenceDiagram
 
 ## <a id="p1472"></a>1472. Design Browser History
 
-**Độ khó:** Trung bình · **Tag:** Array, Linked List, Stack, Design, Doubly-Linked List, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-browser-history/) · [Lời giải 4 ngôn ngữ](../../medium/1472-design-browser-history/)
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Stack, Design, Doubly-Linked List, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-browser-history/) · [Lời giải 4 ngôn ngữ](../../medium/1472-design-browser-history/) · **[▶ Xem hoạt hình](../../medium/1472-design-browser-history/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4105,7 +4105,7 @@ stateDiagram-v2
 
 ## <a id="p1476"></a>1476. Subrectangle Queries
 
-**Độ khó:** Trung bình · **Tag:** Array, Design, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/subrectangle-queries/) · [Lời giải 4 ngôn ngữ](../../medium/1476-subrectangle-queries/)
+**Độ khó:** Trung bình · **Tag:** Array, Design, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/subrectangle-queries/) · [Lời giải 4 ngôn ngữ](../../medium/1476-subrectangle-queries/) · **[▶ Xem hoạt hình](../../medium/1476-subrectangle-queries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4350,7 +4350,7 @@ flowchart LR
 
 ## <a id="p1600"></a>1600. Throne Inheritance
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/throne-inheritance/) · [Lời giải 4 ngôn ngữ](../../medium/1600-throne-inheritance/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Tree, Depth-First Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/throne-inheritance/) · [Lời giải 4 ngôn ngữ](../../medium/1600-throne-inheritance/) · **[▶ Xem hoạt hình](../../medium/1600-throne-inheritance/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4477,7 +4477,7 @@ flowchart TD
 
 ## <a id="p1603"></a>1603. Design Parking System
 
-**Độ khó:** Dễ · **Tag:** Design, Simulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/design-parking-system/) · [Lời giải 4 ngôn ngữ](../../easy/1603-design-parking-system/)
+**Độ khó:** Dễ · **Tag:** Design, Simulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/design-parking-system/) · [Lời giải 4 ngôn ngữ](../../easy/1603-design-parking-system/) · **[▶ Xem hoạt hình](../../easy/1603-design-parking-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4711,7 +4711,7 @@ Giá trị "1/2" thực chất là nghịch đảo của 2 theo modulo; nó số
 
 ## <a id="p1656"></a>1656. Design an Ordered Stream
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Design, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-an-ordered-stream/) · [Lời giải 4 ngôn ngữ](../../easy/1656-design-an-ordered-stream/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Design, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-an-ordered-stream/) · [Lời giải 4 ngôn ngữ](../../easy/1656-design-an-ordered-stream/) · **[▶ Xem hoạt hình](../../easy/1656-design-an-ordered-stream/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4828,7 +4828,7 @@ flowchart LR
 
 ## <a id="p1670"></a>1670. Design Front Middle Back Queue
 
-**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue, Doubly-Linked List, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-front-middle-back-queue/) · [Lời giải 4 ngôn ngữ](../../medium/1670-design-front-middle-back-queue/)
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Design, Queue, Doubly-Linked List, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/design-front-middle-back-queue/) · [Lời giải 4 ngôn ngữ](../../medium/1670-design-front-middle-back-queue/) · **[▶ Xem hoạt hình](../../medium/1670-design-front-middle-back-queue/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4954,7 +4954,7 @@ flowchart TD
 
 ## <a id="p1797"></a>1797. Design Authentication Manager
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/design-authentication-manager/) · [Lời giải 4 ngôn ngữ](../../medium/1797-design-authentication-manager/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Linked List, Design, Doubly-Linked List · [Đề bài trên LeetCode](https://leetcode.com/problems/design-authentication-manager/) · [Lời giải 4 ngôn ngữ](../../medium/1797-design-authentication-manager/) · **[▶ Xem hoạt hình](../../medium/1797-design-authentication-manager/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5215,7 +5215,7 @@ flowchart TD
 
 ## <a id="p1845"></a>1845. Seat Reservation Manager
 
-**Độ khó:** Trung bình · **Tag:** Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/seat-reservation-manager/) · [Lời giải 4 ngôn ngữ](../../medium/1845-seat-reservation-manager/)
+**Độ khó:** Trung bình · **Tag:** Design, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/seat-reservation-manager/) · [Lời giải 4 ngôn ngữ](../../medium/1845-seat-reservation-manager/) · **[▶ Xem hoạt hình](../../medium/1845-seat-reservation-manager/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5331,7 +5331,7 @@ flowchart LR
 
 ## <a id="p1865"></a>1865. Finding Pairs With a Certain Sum
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-pairs-with-a-certain-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1865-finding-pairs-with-a-certain-sum/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-pairs-with-a-certain-sum/) · [Lời giải 4 ngôn ngữ](../../medium/1865-finding-pairs-with-a-certain-sum/) · **[▶ Xem hoạt hình](../../medium/1865-finding-pairs-with-a-certain-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5602,7 +5602,7 @@ stateDiagram-v2
 
 ## <a id="p1993"></a>1993. Operations on Tree
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/operations-on-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1993-operations-on-tree/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Tree, Depth-First Search, Breadth-First Search, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/operations-on-tree/) · [Lời giải 4 ngôn ngữ](../../medium/1993-operations-on-tree/) · **[▶ Xem hoạt hình](../../medium/1993-operations-on-tree/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5728,7 +5728,7 @@ flowchart TD
 
 ## <a id="p2013"></a>2013. Detect Squares
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Counting, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-squares/) · [Lời giải 4 ngôn ngữ](../../medium/2013-detect-squares/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Counting, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/detect-squares/) · [Lời giải 4 ngôn ngữ](../../medium/2013-detect-squares/) · **[▶ Xem hoạt hình](../../medium/2013-detect-squares/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5845,7 +5845,7 @@ Thêm một bản sao `(11,2)` nữa thì `cnt[11][2] = 2` và kết quả thàn
 
 ## <a id="p2034"></a>2034. Stock Price Fluctuation
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/stock-price-fluctuation/) · [Lời giải 4 ngôn ngữ](../../medium/2034-stock-price-fluctuation/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/stock-price-fluctuation/) · [Lời giải 4 ngôn ngữ](../../medium/2034-stock-price-fluctuation/) · **[▶ Xem hoạt hình](../../medium/2034-stock-price-fluctuation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5968,7 +5968,7 @@ Ví dụ: `update(1, 10)`, `update(2, 5)`, rồi sửa `update(1, 3)`. Heap max 
 
 ## <a id="p2043"></a>2043. Simple Bank System
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/simple-bank-system/) · [Lời giải 4 ngôn ngữ](../../medium/2043-simple-bank-system/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/simple-bank-system/) · [Lời giải 4 ngôn ngữ](../../medium/2043-simple-bank-system/) · **[▶ Xem hoạt hình](../../medium/2043-simple-bank-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6082,7 +6082,7 @@ flowchart LR
 
 ## <a id="p2069"></a>2069. Walking Robot Simulation II
 
-**Độ khó:** Trung bình · **Tag:** Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/walking-robot-simulation-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2069-walking-robot-simulation-ii/)
+**Độ khó:** Trung bình · **Tag:** Design, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/walking-robot-simulation-ii/) · [Lời giải 4 ngôn ngữ](../../medium/2069-walking-robot-simulation-ii/) · **[▶ Xem hoạt hình](../../medium/2069-walking-robot-simulation-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6208,7 +6208,7 @@ Ví dụ trên lưới `6 x 3`: đi 2, rồi 2 thì offset 4, vị trí `(4, 0)`
 
 ## <a id="p2080"></a>2080. Range Frequency Queries
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/range-frequency-queries/) · [Lời giải 4 ngôn ngữ](../../medium/2080-range-frequency-queries/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, Binary Search, Design, Segment Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/range-frequency-queries/) · [Lời giải 4 ngôn ngữ](../../medium/2080-range-frequency-queries/) · **[▶ Xem hoạt hình](../../medium/2080-range-frequency-queries/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6315,7 +6315,7 @@ flowchart LR
 
 ## <a id="p2241"></a>2241. Design an ATM Machine
 
-**Độ khó:** Trung bình · **Tag:** Array, Greedy, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-an-atm-machine/) · [Lời giải 4 ngôn ngữ](../../medium/2241-design-an-atm-machine/)
+**Độ khó:** Trung bình · **Tag:** Array, Greedy, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-an-atm-machine/) · [Lời giải 4 ngôn ngữ](../../medium/2241-design-an-atm-machine/) · **[▶ Xem hoạt hình](../../medium/2241-design-an-atm-machine/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6558,7 +6558,7 @@ flowchart LR
 
 ## <a id="p2336"></a>2336. Smallest Number in Infinite Set
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-number-in-infinite-set/) · [Lời giải 4 ngôn ngữ](../../medium/2336-smallest-number-in-infinite-set/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-number-in-infinite-set/) · [Lời giải 4 ngôn ngữ](../../medium/2336-smallest-number-in-infinite-set/) · **[▶ Xem hoạt hình](../../medium/2336-smallest-number-in-infinite-set/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6675,7 +6675,7 @@ flowchart TD
 
 ## <a id="p2349"></a>2349. Design a Number Container System
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-number-container-system/) · [Lời giải 4 ngôn ngữ](../../medium/2349-design-a-number-container-system/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-number-container-system/) · [Lời giải 4 ngôn ngữ](../../medium/2349-design-a-number-container-system/) · **[▶ Xem hoạt hình](../../medium/2349-design-a-number-container-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6790,7 +6790,7 @@ flowchart LR
 
 ## <a id="p2353"></a>2353. Design a Food Rating System
 
-**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-food-rating-system/) · [Lời giải 4 ngôn ngữ](../../medium/2353-design-a-food-rating-system/)
+**Độ khó:** Trung bình · **Tag:** Array, Hash Table, String, Design, Heap (Priority Queue), Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-food-rating-system/) · [Lời giải 4 ngôn ngữ](../../medium/2353-design-a-food-rating-system/) · **[▶ Xem hoạt hình](../../medium/2353-design-a-food-rating-system/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7495,7 +7495,7 @@ flowchart TD
 
 ## <a id="p3242"></a>3242. Design Neighbor Sum Service
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Design, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/design-neighbor-sum-service/) · [Lời giải 4 ngôn ngữ](../../easy/3242-design-neighbor-sum-service/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Design, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/design-neighbor-sum-service/) · [Lời giải 4 ngôn ngữ](../../easy/3242-design-neighbor-sum-service/) · **[▶ Xem hoạt hình](../../easy/3242-design-neighbor-sum-service/animation.html)**
 
 ### Bài toán hỏi gì
 

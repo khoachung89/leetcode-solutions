@@ -1,6 +1,6 @@
 # 497. Random Point in Non-overlapping Rectangles
 
-**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Reservoir Sampling, Prefix Sum, Ordered Set, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/)
+**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Reservoir Sampling, Prefix Sum, Ordered Set, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

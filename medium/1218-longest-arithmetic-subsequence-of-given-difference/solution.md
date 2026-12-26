@@ -1,6 +1,6 @@
 # 1218. Longest Arithmetic Subsequence of Given Difference
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

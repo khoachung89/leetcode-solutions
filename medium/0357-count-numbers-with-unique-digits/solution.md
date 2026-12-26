@@ -1,6 +1,6 @@
 # 357. Count Numbers with Unique Digits
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/count-numbers-with-unique-digits/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/count-numbers-with-unique-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

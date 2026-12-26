@@ -1,6 +1,6 @@
 # 2900. Longest Unequal Adjacent Groups Subsequence I
 
-**Difficulty:** Easy · **Tags:** Array, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/longest-unequal-adjacent-groups-subsequence-i/)
+**Difficulty:** Easy · **Tags:** Array, String, Dynamic Programming, Greedy · [Problem on LeetCode](https://leetcode.com/problems/longest-unequal-adjacent-groups-subsequence-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

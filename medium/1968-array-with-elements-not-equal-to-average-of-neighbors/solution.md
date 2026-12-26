@@ -1,6 +1,6 @@
 # 1968. Array With Elements Not Equal to Average of Neighbors
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/array-with-elements-not-equal-to-average-of-neighbors/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/array-with-elements-not-equal-to-average-of-neighbors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

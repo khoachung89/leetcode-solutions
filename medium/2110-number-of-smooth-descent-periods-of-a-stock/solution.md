@@ -1,6 +1,6 @@
 # 2110. Number of Smooth Descent Periods of a Stock
 
-**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/number-of-smooth-descent-periods-of-a-stock/)
+**Difficulty:** Medium · **Tags:** Array, Math, Two Pointers, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/number-of-smooth-descent-periods-of-a-stock/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

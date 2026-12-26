@@ -1,6 +1,6 @@
 # 2352. Equal Row and Column Pairs
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/equal-row-and-column-pairs/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/equal-row-and-column-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

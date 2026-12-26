@@ -1,6 +1,6 @@
 # 1621. Number of Sets of K Non-Overlapping Line Segments
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Combinatorics, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-sets-of-k-non-overlapping-line-segments/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Combinatorics, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-sets-of-k-non-overlapping-line-segments/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

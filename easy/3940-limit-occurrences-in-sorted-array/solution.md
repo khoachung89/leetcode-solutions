@@ -1,6 +1,6 @@
 # 3940. Limit Occurrences in Sorted Array
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/limit-occurrences-in-sorted-array/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/limit-occurrences-in-sorted-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Given a sorted array, keep every value at most `k` times (exactly `k` times if it had more), in the original order, and return the shortened array.

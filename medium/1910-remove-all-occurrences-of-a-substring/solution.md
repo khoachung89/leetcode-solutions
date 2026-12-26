@@ -1,6 +1,6 @@
 # 1910. Remove All Occurrences of a Substring
 
-**Difficulty:** Medium · **Tags:** String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/)
+**Difficulty:** Medium · **Tags:** String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

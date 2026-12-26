@@ -1,6 +1,6 @@
 # 842. Split Array into Fibonacci Sequence
 
-**Difficulty:** Medium · **Tags:** String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/split-array-into-fibonacci-sequence/)
+**Difficulty:** Medium · **Tags:** String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/split-array-into-fibonacci-sequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

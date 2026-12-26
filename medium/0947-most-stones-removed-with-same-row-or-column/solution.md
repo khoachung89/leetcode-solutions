@@ -1,6 +1,6 @@
 # 947. Most Stones Removed with Same Row or Column
 
-**Difficulty:** Medium · **Tags:** Hash Table, Depth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/)
+**Difficulty:** Medium · **Tags:** Hash Table, Depth-First Search, Union-Find, Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

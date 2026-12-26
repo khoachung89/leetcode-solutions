@@ -1,6 +1,6 @@
 # 1636. Sort Array by Increasing Frequency
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-array-by-increasing-frequency/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-array-by-increasing-frequency/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

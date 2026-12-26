@@ -1,6 +1,6 @@
 # 1233. Remove Sub-Folders from the Filesystem
 
-**Difficulty:** Medium · **Tags:** Array, String, Depth-First Search, Trie · [Problem on LeetCode](https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/)
+**Difficulty:** Medium · **Tags:** Array, String, Depth-First Search, Trie · [Problem on LeetCode](https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

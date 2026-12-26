@@ -1,6 +1,6 @@
 # 2170. Minimum Operations to Make the Array Alternating
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-the-array-alternating/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-operations-to-make-the-array-alternating/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

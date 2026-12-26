@@ -1,6 +1,6 @@
 # 1015. Smallest Integer Divisible by K
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, Pigeonhole Principle · [Problem on LeetCode](https://leetcode.com/problems/smallest-integer-divisible-by-k/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, Pigeonhole Principle · [Problem on LeetCode](https://leetcode.com/problems/smallest-integer-divisible-by-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

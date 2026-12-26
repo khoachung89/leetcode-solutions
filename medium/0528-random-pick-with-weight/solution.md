@@ -1,6 +1,6 @@
 # 528. Random Pick with Weight
 
-**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Prefix Sum, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-pick-with-weight/)
+**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Prefix Sum, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-pick-with-weight/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

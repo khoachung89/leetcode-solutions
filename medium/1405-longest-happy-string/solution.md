@@ -1,6 +1,6 @@
 # 1405. Longest Happy String
 
-**Difficulty:** Medium · **Tags:** String, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/longest-happy-string/)
+**Difficulty:** Medium · **Tags:** String, Greedy, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/longest-happy-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 4052. Cyclically Shift Rows and Columns
 
-**Difficulty:** Easy · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/cyclically-shift-rows-and-columns/)
+**Difficulty:** Easy · **Tags:** Array, Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/cyclically-shift-rows-and-columns/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Rotate every row of a square grid to the left by its own amount, then rotate every column of the result upward by its own amount, and return the final grid.

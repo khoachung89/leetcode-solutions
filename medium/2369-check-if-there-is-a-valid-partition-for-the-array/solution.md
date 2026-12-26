@@ -1,6 +1,6 @@
 # 2369. Check if There is a Valid Partition For The Array
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/check-if-there-is-a-valid-partition-for-the-array/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/check-if-there-is-a-valid-partition-for-the-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

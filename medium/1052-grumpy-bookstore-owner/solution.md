@@ -1,6 +1,6 @@
 # 1052. Grumpy Bookstore Owner
 
-**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/grumpy-bookstore-owner/)
+**Difficulty:** Medium · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/grumpy-bookstore-owner/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

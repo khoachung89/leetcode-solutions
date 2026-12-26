@@ -1,6 +1,6 @@
 # 2222. Number of Ways to Select Buildings
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-select-buildings/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-select-buildings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

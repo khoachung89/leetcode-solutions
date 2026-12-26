@@ -1,6 +1,6 @@
 # 556. Next Greater Element III
 
-**Difficulty:** Medium · **Tags:** Math, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/next-greater-element-iii/)
+**Difficulty:** Medium · **Tags:** Math, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/next-greater-element-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

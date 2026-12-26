@@ -1,6 +1,6 @@
 # 1382. Balance a Binary Search Tree
 
-**Difficulty:** Medium · **Tags:** Divide and Conquer, Greedy, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/balance-a-binary-search-tree/)
+**Difficulty:** Medium · **Tags:** Divide and Conquer, Greedy, Tree, Depth-First Search, Binary Search Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/balance-a-binary-search-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

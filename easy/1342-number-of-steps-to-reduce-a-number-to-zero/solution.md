@@ -1,6 +1,6 @@
 # 1342. Number of Steps to Reduce a Number to Zero
 
-**Difficulty:** Easy · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/)
+**Difficulty:** Easy · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

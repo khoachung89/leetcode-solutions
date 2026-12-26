@@ -1,6 +1,6 @@
 # 2358. Maximum Number of Groups Entering a Competition
 
-**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-groups-entering-a-competition/)
+**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-groups-entering-a-competition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

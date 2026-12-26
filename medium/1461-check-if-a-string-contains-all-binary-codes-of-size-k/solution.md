@@ -1,6 +1,6 @@
 # 1461. Check If a String Contains All Binary Codes of Size K
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Rolling Hash, Hash Function, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Bit Manipulation, Rolling Hash, Hash Function, Directed Acyclic Graph · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

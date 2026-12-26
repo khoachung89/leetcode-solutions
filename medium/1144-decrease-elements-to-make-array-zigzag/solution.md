@@ -1,6 +1,6 @@
 # 1144. Decrease Elements To Make Array Zigzag
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/decrease-elements-to-make-array-zigzag/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/decrease-elements-to-make-array-zigzag/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

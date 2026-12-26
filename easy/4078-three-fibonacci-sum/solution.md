@@ -1,6 +1,6 @@
 # 4078. Three Fibonacci Sum
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/three-fibonacci-sum/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/three-fibonacci-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Decide whether `n` equals the sum of three back-to-back terms of the Fibonacci sequence that starts 0, 1, 1, 2, ...

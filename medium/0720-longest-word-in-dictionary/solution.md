@@ -1,6 +1,6 @@
 # 720. Longest Word in Dictionary
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie, Sorting · [Problem on LeetCode](https://leetcode.com/problems/longest-word-in-dictionary/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Trie, Sorting · [Problem on LeetCode](https://leetcode.com/problems/longest-word-in-dictionary/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

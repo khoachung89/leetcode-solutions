@@ -1,6 +1,6 @@
 # 1588. Sum of All Odd Length Subarrays
 
-**Difficulty:** Easy · **Tags:** Array, Math, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-all-odd-length-subarrays/)
+**Difficulty:** Easy · **Tags:** Array, Math, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/sum-of-all-odd-length-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

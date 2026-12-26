@@ -1,6 +1,6 @@
 # 3210. Find the Encrypted String
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/find-the-encrypted-string/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/find-the-encrypted-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Build a new string in which each position holds the character that sits `k` places further along the original string, counting cyclically.

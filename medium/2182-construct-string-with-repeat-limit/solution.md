@@ -1,6 +1,6 @@
 # 2182. Construct String With Repeat Limit
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Heap (Priority Queue), Counting · [Problem on LeetCode](https://leetcode.com/problems/construct-string-with-repeat-limit/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Heap (Priority Queue), Counting · [Problem on LeetCode](https://leetcode.com/problems/construct-string-with-repeat-limit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

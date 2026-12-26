@@ -1,6 +1,6 @@
 # 3936. Minimum Swaps to Move Zeros to End
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-move-zeros-to-end/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/minimum-swaps-to-move-zeros-to-end/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Any two positions of the array may be swapped in one step. Find the fewest swaps that leave every zero after every non-zero value (the order of the other values does not matter).

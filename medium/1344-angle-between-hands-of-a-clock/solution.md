@@ -1,6 +1,6 @@
 # 1344. Angle Between Hands of a Clock
 
-**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/angle-between-hands-of-a-clock/)
+**Difficulty:** Medium · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/angle-between-hands-of-a-clock/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

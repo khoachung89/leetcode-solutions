@@ -1,6 +1,6 @@
 # 731. My Calendar II
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/my-calendar-ii/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Design, Segment Tree, Prefix Sum, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/my-calendar-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

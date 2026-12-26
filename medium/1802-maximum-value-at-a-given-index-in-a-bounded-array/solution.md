@@ -1,6 +1,6 @@
 # 1802. Maximum Value at a Given Index in a Bounded Array
 
-**Difficulty:** Medium · **Tags:** Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-at-a-given-index-in-a-bounded-array/)
+**Difficulty:** Medium · **Tags:** Math, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-at-a-given-index-in-a-bounded-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

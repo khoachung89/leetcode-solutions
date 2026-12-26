@@ -1,6 +1,6 @@
 # 287. Find the Duplicate Number
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/find-the-duplicate-number/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/find-the-duplicate-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3010. Divide an Array Into Subarrays With Minimum Cost I
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-i/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

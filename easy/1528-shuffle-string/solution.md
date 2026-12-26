@@ -1,6 +1,6 @@
 # 1528. Shuffle String
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/shuffle-string/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/shuffle-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each character of `s` comes with the position it should occupy in the result (`indices` is a permutation). Build the rearranged string.

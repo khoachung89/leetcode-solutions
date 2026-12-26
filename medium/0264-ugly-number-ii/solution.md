@@ -1,6 +1,6 @@
 # 264. Ugly Number II
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, Dynamic Programming, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/ugly-number-ii/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, Dynamic Programming, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/ugly-number-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

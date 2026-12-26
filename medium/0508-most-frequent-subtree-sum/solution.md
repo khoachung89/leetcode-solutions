@@ -1,6 +1,6 @@
 # 508. Most Frequent Subtree Sum
 
-**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/most-frequent-subtree-sum/)
+**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Binary Tree, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/most-frequent-subtree-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

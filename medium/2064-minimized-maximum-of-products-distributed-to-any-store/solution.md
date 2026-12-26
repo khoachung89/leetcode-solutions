@@ -1,6 +1,6 @@
 # 2064. Minimized Maximum of Products Distributed to Any Store
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

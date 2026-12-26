@@ -1,6 +1,6 @@
 # 756. Pyramid Transition Matrix
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/pyramid-transition-matrix/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Backtracking, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/pyramid-transition-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

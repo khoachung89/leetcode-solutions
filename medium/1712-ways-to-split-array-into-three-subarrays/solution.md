@@ -1,6 +1,6 @@
 # 1712. Ways to Split Array Into Three Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/ways-to-split-array-into-three-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Binary Search, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/ways-to-split-array-into-three-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

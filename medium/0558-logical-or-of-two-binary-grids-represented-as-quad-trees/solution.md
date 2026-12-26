@@ -1,6 +1,6 @@
 # 558. Logical OR of Two Binary Grids Represented as Quad-Trees
 
-**Difficulty:** Medium · **Tags:** Divide and Conquer, Tree · [Problem on LeetCode](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/)
+**Difficulty:** Medium · **Tags:** Divide and Conquer, Tree · [Problem on LeetCode](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 LeetCode calls the node class `Node`; here it is `QuadNode` (`val`, `isLeaf`, `topLeft`, `topRight`, `bottomLeft`, `bottomRight`).
 

@@ -1,6 +1,6 @@
 # 494. Target Sum
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/target-sum/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Knapsack Problem, 0-1 Knapsack · [Problem on LeetCode](https://leetcode.com/problems/target-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

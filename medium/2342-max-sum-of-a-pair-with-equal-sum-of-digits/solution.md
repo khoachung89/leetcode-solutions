@@ -1,6 +1,6 @@
 # 2342. Max Sum of a Pair With Equal Sum of Digits
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/max-sum-of-a-pair-with-equal-sum-of-digits/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/max-sum-of-a-pair-with-equal-sum-of-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

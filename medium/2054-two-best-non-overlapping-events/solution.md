@@ -1,6 +1,6 @@
 # 2054. Two Best Non-Overlapping Events
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/two-best-non-overlapping-events/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/two-best-non-overlapping-events/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

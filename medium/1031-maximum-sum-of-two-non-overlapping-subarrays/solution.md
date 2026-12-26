@@ -1,6 +1,6 @@
 # 1031. Maximum Sum of Two Non-Overlapping Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-two-non-overlapping-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-of-two-non-overlapping-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

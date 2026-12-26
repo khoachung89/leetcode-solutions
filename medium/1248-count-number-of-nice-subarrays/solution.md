@@ -1,6 +1,6 @@
 # 1248. Count Number of Nice Subarrays
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-nice-subarrays/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-nice-subarrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

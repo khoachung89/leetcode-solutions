@@ -1,6 +1,6 @@
 # 2225. Find Players With Zero or One Losses
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-players-with-zero-or-one-losses/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/find-players-with-zero-or-one-losses/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

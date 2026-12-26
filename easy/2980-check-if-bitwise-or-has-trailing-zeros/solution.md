@@ -1,6 +1,6 @@
 # 2980. Check if Bitwise OR Has Trailing Zeros
 
-**Difficulty:** Easy · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/check-if-bitwise-or-has-trailing-zeros/)
+**Difficulty:** Easy · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/check-if-bitwise-or-has-trailing-zeros/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

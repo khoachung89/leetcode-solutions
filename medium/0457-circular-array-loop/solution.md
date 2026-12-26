@@ -1,6 +1,6 @@
 # 457. Circular Array Loop
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/circular-array-loop/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Two Pointers, Floyd's Cycle Finding Algorithm · [Problem on LeetCode](https://leetcode.com/problems/circular-array-loop/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

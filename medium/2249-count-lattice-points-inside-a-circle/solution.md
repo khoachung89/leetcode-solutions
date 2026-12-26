@@ -1,6 +1,6 @@
 # 2249. Count Lattice Points Inside a Circle
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Geometry, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-lattice-points-inside-a-circle/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Geometry, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-lattice-points-inside-a-circle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

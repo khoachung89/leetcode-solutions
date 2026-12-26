@@ -1,6 +1,6 @@
 # 1403. Minimum Subsequence in Non-Increasing Order
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-subsequence-in-non-increasing-order/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

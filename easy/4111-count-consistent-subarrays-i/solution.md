@@ -1,6 +1,6 @@
 # 4111. Count Consistent Subarrays I
 
-**Difficulty:** Easy · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/count-consistent-subarrays-i/)
+**Difficulty:** Easy · **Tags:** none listed · [Problem on LeetCode](https://leetcode.com/problems/count-consistent-subarrays-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the subarrays whose bitwise AND equals their smallest element.

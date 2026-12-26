@@ -1,6 +1,6 @@
 # 583. Delete Operation for Two Strings
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/delete-operation-for-two-strings/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/delete-operation-for-two-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

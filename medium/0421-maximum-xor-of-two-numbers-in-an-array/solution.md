@@ -1,6 +1,6 @@
 # 421. Maximum XOR of Two Numbers in an Array
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Bit Manipulation, Trie · [Problem on LeetCode](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

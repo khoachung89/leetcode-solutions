@@ -1,6 +1,6 @@
 # 1104. Path In Zigzag Labelled Binary Tree
 
-**Difficulty:** Medium · **Tags:** Math, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/path-in-zigzag-labelled-binary-tree/)
+**Difficulty:** Medium · **Tags:** Math, Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/path-in-zigzag-labelled-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

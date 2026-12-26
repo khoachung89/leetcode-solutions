@@ -1,6 +1,6 @@
 # 1807. Evaluate the Bracket Pairs of a String
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/evaluate-the-bracket-pairs-of-a-string/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/evaluate-the-bracket-pairs-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

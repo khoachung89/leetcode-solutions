@@ -1,6 +1,6 @@
 # 939. Minimum Area Rectangle
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Geometry, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-area-rectangle/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Geometry, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-area-rectangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

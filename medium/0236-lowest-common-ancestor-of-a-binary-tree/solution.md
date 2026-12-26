@@ -1,6 +1,6 @@
 # 236. Lowest Common Ancestor of a Binary Tree
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Problem on LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor · [Problem on LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

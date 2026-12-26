@@ -1,6 +1,6 @@
 # 1648. Sell Diminishing-Valued Colored Balls
 
-**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/)
+**Difficulty:** Medium · **Tags:** Array, Math, Binary Search, Greedy, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/sell-diminishing-valued-colored-balls/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each color has some balls in stock, and a ball sells for the number of balls of its color still in stock at that moment. Sell exactly `orders` balls for the largest total, returned modulo 1e9+7.

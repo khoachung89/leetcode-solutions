@@ -1,6 +1,6 @@
 # 2266. Count Number of Texts
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-texts/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, String, Dynamic Programming · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-texts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

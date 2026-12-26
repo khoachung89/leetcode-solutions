@@ -1,6 +1,6 @@
 # 304. Range Sum Query 2D - Immutable
 
-**Difficulty:** Medium · **Tags:** Array, Design, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-sum-query-2d-immutable/)
+**Difficulty:** Medium · **Tags:** Array, Design, Matrix, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/range-sum-query-2d-immutable/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

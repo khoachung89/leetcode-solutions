@@ -1,6 +1,6 @@
 # 565. Array Nesting
 
-**Difficulty:** Medium · **Tags:** Array, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/array-nesting/)
+**Difficulty:** Medium · **Tags:** Array, Depth-First Search · [Problem on LeetCode](https://leetcode.com/problems/array-nesting/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

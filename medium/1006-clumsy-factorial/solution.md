@@ -1,6 +1,6 @@
 # 1006. Clumsy Factorial
 
-**Difficulty:** Medium · **Tags:** Math, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/clumsy-factorial/)
+**Difficulty:** Medium · **Tags:** Math, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/clumsy-factorial/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

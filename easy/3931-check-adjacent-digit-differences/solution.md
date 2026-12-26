@@ -1,6 +1,6 @@
 # 3931. Check Adjacent Digit Differences
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/check-adjacent-digit-differences/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/check-adjacent-digit-differences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Decide whether every two neighbouring digits of a digit string differ by at most 2.

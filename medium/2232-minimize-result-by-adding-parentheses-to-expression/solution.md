@@ -1,6 +1,6 @@
 # 2232. Minimize Result by Adding Parentheses to Expression
 
-**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimize-result-by-adding-parentheses-to-expression/)
+**Difficulty:** Medium · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/minimize-result-by-adding-parentheses-to-expression/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

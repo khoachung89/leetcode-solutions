@@ -1,6 +1,6 @@
 # 386. Lexicographical Numbers
 
-**Difficulty:** Medium · **Tags:** Depth-First Search, Trie · [Problem on LeetCode](https://leetcode.com/problems/lexicographical-numbers/)
+**Difficulty:** Medium · **Tags:** Depth-First Search, Trie · [Problem on LeetCode](https://leetcode.com/problems/lexicographical-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

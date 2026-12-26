@@ -1,6 +1,6 @@
 # 1833. Maximum Ice Cream Bars
 
-**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/maximum-ice-cream-bars/)
+**Difficulty:** Medium · **Tags:** Array, Greedy, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/maximum-ice-cream-bars/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

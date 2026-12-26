@@ -1,6 +1,6 @@
 # 1072. Flip Columns For Maximum Number of Equal Rows
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/flip-columns-for-maximum-number-of-equal-rows/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/flip-columns-for-maximum-number-of-equal-rows/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

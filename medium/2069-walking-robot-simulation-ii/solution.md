@@ -1,6 +1,6 @@
 # 2069. Walking Robot Simulation II
 
-**Difficulty:** Medium · **Tags:** Design, Simulation · [Problem on LeetCode](https://leetcode.com/problems/walking-robot-simulation-ii/)
+**Difficulty:** Medium · **Tags:** Design, Simulation · [Problem on LeetCode](https://leetcode.com/problems/walking-robot-simulation-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

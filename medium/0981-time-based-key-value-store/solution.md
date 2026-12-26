@@ -1,6 +1,6 @@
 # 981. Time Based Key-Value Store
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Binary Search, Design · [Problem on LeetCode](https://leetcode.com/problems/time-based-key-value-store/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Binary Search, Design · [Problem on LeetCode](https://leetcode.com/problems/time-based-key-value-store/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

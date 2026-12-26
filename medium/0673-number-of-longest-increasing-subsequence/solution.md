@@ -1,6 +1,6 @@
 # 673. Number of Longest Increasing Subsequence
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Binary Indexed Tree, Segment Tree, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/number-of-longest-increasing-subsequence/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Binary Indexed Tree, Segment Tree, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/number-of-longest-increasing-subsequence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

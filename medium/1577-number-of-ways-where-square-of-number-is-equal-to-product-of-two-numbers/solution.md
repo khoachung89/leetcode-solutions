@@ -1,6 +1,6 @@
 # 1577. Number of Ways Where Square of Number Is Equal to Product of Two Numbers
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-where-square-of-number-is-equal-to-product-of-two-numbers/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-where-square-of-number-is-equal-to-product-of-two-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

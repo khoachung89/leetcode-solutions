@@ -1,6 +1,6 @@
 # 3370. Smallest Number With All Set Bits
 
-**Difficulty:** Easy · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/smallest-number-with-all-set-bits/)
+**Difficulty:** Easy · **Tags:** Math, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/smallest-number-with-all-set-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1760. Minimum Limit of Balls in a Bag
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-limit-of-balls-in-a-bag/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each operation splits one bag into two non-empty bags. With at most `maxOperations` splits, make the largest bag as small as possible and return that size.

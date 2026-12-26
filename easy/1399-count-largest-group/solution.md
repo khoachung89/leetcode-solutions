@@ -1,6 +1,6 @@
 # 1399. Count Largest Group
 
-**Difficulty:** Easy · **Tags:** Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-largest-group/)
+**Difficulty:** Easy · **Tags:** Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-largest-group/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

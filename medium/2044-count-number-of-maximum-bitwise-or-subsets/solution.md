@@ -1,6 +1,6 @@
 # 2044. Count Number of Maximum Bitwise-OR Subsets
 
-**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/)
+**Difficulty:** Medium · **Tags:** Array, Backtracking, Bit Manipulation, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

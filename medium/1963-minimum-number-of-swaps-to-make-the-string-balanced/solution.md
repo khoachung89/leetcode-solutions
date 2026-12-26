@@ -1,6 +1,6 @@
 # 1963. Minimum Number of Swaps to Make the String Balanced
 
-**Difficulty:** Medium · **Tags:** Two Pointers, String, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/)
+**Difficulty:** Medium · **Tags:** Two Pointers, String, Stack, Greedy, Bracket Sequences · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

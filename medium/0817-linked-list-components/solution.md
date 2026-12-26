@@ -1,6 +1,6 @@
 # 817. Linked List Components
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/linked-list-components/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Linked List · [Problem on LeetCode](https://leetcode.com/problems/linked-list-components/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2165. Smallest Value of the Rearranged Number
 
-**Difficulty:** Medium · **Tags:** Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/smallest-value-of-the-rearranged-number/)
+**Difficulty:** Medium · **Tags:** Math, Sorting · [Problem on LeetCode](https://leetcode.com/problems/smallest-value-of-the-rearranged-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

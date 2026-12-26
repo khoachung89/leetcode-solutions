@@ -1,6 +1,6 @@
 # 4139. Longest Subsequence With Prime Differences I
 
-**Difficulty:** Easy · **Tags:** Array, Math, Dynamic Programming, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-with-prime-differences-i/)
+**Difficulty:** Easy · **Tags:** Array, Math, Dynamic Programming, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-with-prime-differences-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

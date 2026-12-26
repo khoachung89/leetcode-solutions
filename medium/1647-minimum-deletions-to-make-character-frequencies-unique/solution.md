@@ -1,6 +1,6 @@
 # 1647. Minimum Deletions to Make Character Frequencies Unique
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Delete as few characters as possible from a lowercase string so that no two distinct letters that remain occur the same number of times (a letter deleted completely no longer counts).

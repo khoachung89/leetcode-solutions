@@ -1,6 +1,6 @@
 # 2201. Count Artifacts That Can Be Extracted
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-artifacts-that-can-be-extracted/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-artifacts-that-can-be-extracted/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

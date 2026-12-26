@@ -1,6 +1,6 @@
 # 1513. Number of Substrings With Only 1s
 
-**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-substrings-with-only-1s/)
+**Difficulty:** Medium · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/number-of-substrings-with-only-1s/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

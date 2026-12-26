@@ -1,6 +1,6 @@
 # 1849. Splitting a String Into Descending Consecutive Values
 
-**Difficulty:** Medium · **Tags:** String, Backtracking, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/splitting-a-string-into-descending-consecutive-values/)
+**Difficulty:** Medium · **Tags:** String, Backtracking, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/splitting-a-string-into-descending-consecutive-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 399. Evaluate Division
 
-**Difficulty:** Medium · **Tags:** Array, String, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Shortest Path, Bellman–Ford Algorithm, Floyd–Warshall Algorithm · [Problem on LeetCode](https://leetcode.com/problems/evaluate-division/)
+**Difficulty:** Medium · **Tags:** Array, String, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Shortest Path, Bellman–Ford Algorithm, Floyd–Warshall Algorithm · [Problem on LeetCode](https://leetcode.com/problems/evaluate-division/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

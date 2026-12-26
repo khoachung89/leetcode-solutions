@@ -1,6 +1,6 @@
 # 823. Binary Trees With Factors
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/binary-trees-with-factors/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Dynamic Programming, Sorting · [Problem on LeetCode](https://leetcode.com/problems/binary-trees-with-factors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1123. Lowest Common Ancestor of Deepest Leaves
 
-**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/)
+**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Breadth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor, DP on Trees · [Problem on LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

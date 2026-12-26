@@ -1,6 +1,6 @@
 # 840. Magic Squares In Grid
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Matrix · [Problem on LeetCode](https://leetcode.com/problems/magic-squares-in-grid/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Math, Matrix · [Problem on LeetCode](https://leetcode.com/problems/magic-squares-in-grid/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

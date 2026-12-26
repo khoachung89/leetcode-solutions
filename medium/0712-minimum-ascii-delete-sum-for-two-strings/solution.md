@@ -1,6 +1,6 @@
 # 712. Minimum ASCII Delete Sum for Two Strings
 
-**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/)
+**Difficulty:** Medium · **Tags:** String, Dynamic Programming, Longest Common Subsequence · [Problem on LeetCode](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

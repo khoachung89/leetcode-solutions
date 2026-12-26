@@ -1,6 +1,6 @@
 # 3216. Lexicographically Smallest String After a Swap
 
-**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-a-swap/)
+**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-string-after-a-swap/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A string of digits may have at most one swap of two neighbouring digits that are both even or both odd. Return the smallest string (in dictionary order) you can get.

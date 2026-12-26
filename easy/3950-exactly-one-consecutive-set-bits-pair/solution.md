@@ -1,6 +1,6 @@
 # 3950. Exactly One Consecutive Set Bits Pair
 
-**Difficulty:** Easy · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/exactly-one-consecutive-set-bits-pair/)
+**Difficulty:** Easy · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/exactly-one-consecutive-set-bits-pair/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Decide whether the binary form of `n` has exactly one place where two neighbouring bits are both 1. Overlapping pairs count separately, so `111` has two pairs.

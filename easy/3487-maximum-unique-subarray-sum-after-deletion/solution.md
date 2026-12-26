@@ -1,6 +1,6 @@
 # 3487. Maximum Unique Subarray Sum After Deletion
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-unique-subarray-sum-after-deletion/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-unique-subarray-sum-after-deletion/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

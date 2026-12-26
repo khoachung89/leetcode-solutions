@@ -1,6 +1,6 @@
 # 1560. Most Visited Sector in a Circular Track
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/most-visited-sector-in-a-circular-track/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/most-visited-sector-in-a-circular-track/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1946. Largest Number After Mutating Substring
 
-**Difficulty:** Medium · **Tags:** Array, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-number-after-mutating-substring/)
+**Difficulty:** Medium · **Tags:** Array, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-number-after-mutating-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

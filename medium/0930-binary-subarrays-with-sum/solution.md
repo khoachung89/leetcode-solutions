@@ -1,6 +1,6 @@
 # 930. Binary Subarrays With Sum
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/binary-subarrays-with-sum/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/binary-subarrays-with-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3000. Maximum Area of Longest Diagonal Rectangle
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/maximum-area-of-longest-diagonal-rectangle/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/maximum-area-of-longest-diagonal-rectangle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

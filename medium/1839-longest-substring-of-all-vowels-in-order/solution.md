@@ -1,6 +1,6 @@
 # 1839. Longest Substring Of All Vowels in Order
 
-**Difficulty:** Medium · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-substring-of-all-vowels-in-order/)
+**Difficulty:** Medium · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-substring-of-all-vowels-in-order/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

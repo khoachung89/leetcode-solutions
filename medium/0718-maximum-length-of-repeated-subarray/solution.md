@@ -1,6 +1,6 @@
 # 718. Maximum Length of Repeated Subarray
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Sliding Window, Rolling Hash, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-repeated-subarray/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Dynamic Programming, Sliding Window, Rolling Hash, Hash Function · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-repeated-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

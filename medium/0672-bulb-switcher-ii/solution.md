@@ -1,6 +1,6 @@
 # 672. Bulb Switcher II
 
-**Difficulty:** Medium · **Tags:** Math, Bit Manipulation, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/bulb-switcher-ii/)
+**Difficulty:** Medium · **Tags:** Math, Bit Manipulation, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/bulb-switcher-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

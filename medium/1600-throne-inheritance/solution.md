@@ -1,6 +1,6 @@
 # 1600. Throne Inheritance
 
-**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Design · [Problem on LeetCode](https://leetcode.com/problems/throne-inheritance/)
+**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Design · [Problem on LeetCode](https://leetcode.com/problems/throne-inheritance/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1422. Maximum Score After Splitting a String
 
-**Difficulty:** Easy · **Tags:** String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-after-splitting-a-string/)
+**Difficulty:** Easy · **Tags:** String, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-score-after-splitting-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

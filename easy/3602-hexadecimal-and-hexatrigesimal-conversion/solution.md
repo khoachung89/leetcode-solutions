@@ -1,6 +1,6 @@
 # 3602. Hexadecimal and Hexatrigesimal Conversion
 
-**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/hexadecimal-and-hexatrigesimal-conversion/)
+**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/hexadecimal-and-hexatrigesimal-conversion/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

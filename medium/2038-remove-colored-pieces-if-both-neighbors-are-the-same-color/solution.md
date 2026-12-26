@@ -1,6 +1,6 @@
 # 2038. Remove Colored Pieces if Both Neighbors are the Same Color
 
-**Difficulty:** Medium · **Tags:** Math, String, Greedy, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/remove-colored-pieces-if-both-neighbors-are-the-same-color/)
+**Difficulty:** Medium · **Tags:** Math, String, Greedy, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/remove-colored-pieces-if-both-neighbors-are-the-same-color/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 279. Perfect Squares
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Breadth-First Search, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/perfect-squares/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Breadth-First Search, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/perfect-squares/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

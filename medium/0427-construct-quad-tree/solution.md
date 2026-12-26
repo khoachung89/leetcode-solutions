@@ -1,6 +1,6 @@
 # 427. Construct Quad Tree
 
-**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Tree, Matrix · [Problem on LeetCode](https://leetcode.com/problems/construct-quad-tree/)
+**Difficulty:** Medium · **Tags:** Array, Divide and Conquer, Tree, Matrix · [Problem on LeetCode](https://leetcode.com/problems/construct-quad-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

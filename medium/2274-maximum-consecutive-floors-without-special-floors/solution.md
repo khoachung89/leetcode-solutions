@@ -1,6 +1,6 @@
 # 2274. Maximum Consecutive Floors Without Special Floors
 
-**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-consecutive-floors-without-special-floors/)
+**Difficulty:** Medium · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/maximum-consecutive-floors-without-special-floors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

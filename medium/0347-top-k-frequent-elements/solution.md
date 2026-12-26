@@ -1,6 +1,6 @@
 # 347. Top K Frequent Elements
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket Sort, Counting, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/top-k-frequent-elements/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket Sort, Counting, Quickselect · [Problem on LeetCode](https://leetcode.com/problems/top-k-frequent-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

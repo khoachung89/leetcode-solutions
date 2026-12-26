@@ -1,6 +1,6 @@
 # 633. Sum of Square Numbers
 
-**Difficulty:** Medium · **Tags:** Math, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/sum-of-square-numbers/)
+**Difficulty:** Medium · **Tags:** Math, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/sum-of-square-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

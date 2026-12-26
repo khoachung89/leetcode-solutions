@@ -1,6 +1,6 @@
 # 1774. Closest Dessert Cost
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Knapsack Problem, Mixed Knapsack · [Problem on LeetCode](https://leetcode.com/problems/closest-dessert-cost/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Backtracking, Knapsack Problem, Mixed Knapsack · [Problem on LeetCode](https://leetcode.com/problems/closest-dessert-cost/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

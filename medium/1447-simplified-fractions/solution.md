@@ -1,6 +1,6 @@
 # 1447. Simplified Fractions
 
-**Difficulty:** Medium · **Tags:** Math, String, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/simplified-fractions/)
+**Difficulty:** Medium · **Tags:** Math, String, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/simplified-fractions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

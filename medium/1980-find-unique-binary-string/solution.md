@@ -1,6 +1,6 @@
 # 1980. Find Unique Binary String
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/find-unique-binary-string/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Backtracking · [Problem on LeetCode](https://leetcode.com/problems/find-unique-binary-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

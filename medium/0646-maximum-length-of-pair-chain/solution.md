@@ -1,6 +1,6 @@
 # 646. Maximum Length of Pair Chain
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-pair-chain/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Greedy, Sorting, Longest Increasing Subsequence · [Problem on LeetCode](https://leetcode.com/problems/maximum-length-of-pair-chain/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1976. Number of Ways to Arrive at Destination
 
-**Difficulty:** Medium · **Tags:** Dynamic Programming, Graph Theory, Topological Sort, Shortest Path, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/)
+**Difficulty:** Medium · **Tags:** Dynamic Programming, Graph Theory, Topological Sort, Shortest Path, Dijkstra's Algorithm · [Problem on LeetCode](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

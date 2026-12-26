@@ -1,6 +1,6 @@
 # 2260. Minimum Consecutive Cards to Pick Up
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-consecutive-cards-to-pick-up/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-consecutive-cards-to-pick-up/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

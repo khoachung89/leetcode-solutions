@@ -1,6 +1,6 @@
 # 3875. Construct Uniform Parity Array I
 
-**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/construct-uniform-parity-array-i/)
+**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/construct-uniform-parity-array-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For each position of an array of distinct integers you either keep the value or replace it with the value minus the value at some other position. Can the resulting array be made all even or all odd?

@@ -1,6 +1,6 @@
 # 3222. Find the Winning Player in Coin Game
 
-**Difficulty:** Easy · **Tags:** Math, Simulation, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/find-the-winning-player-in-coin-game/)
+**Difficulty:** Easy · **Tags:** Math, Simulation, Game Theory · [Problem on LeetCode](https://leetcode.com/problems/find-the-winning-player-in-coin-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 3364. Minimum Positive Sum Subarray
 
-**Difficulty:** Easy · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-positive-sum-subarray/)
+**Difficulty:** Easy · **Tags:** Array, Sliding Window, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/minimum-positive-sum-subarray/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

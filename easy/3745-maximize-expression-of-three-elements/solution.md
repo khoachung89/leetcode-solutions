@@ -1,6 +1,6 @@
 # 3745. Maximize Expression of Three Elements
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximize-expression-of-three-elements/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/maximize-expression-of-three-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

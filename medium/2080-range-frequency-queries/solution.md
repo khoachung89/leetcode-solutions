@@ -1,6 +1,6 @@
 # 2080. Range Frequency Queries
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/range-frequency-queries/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, Binary Search, Design, Segment Tree · [Problem on LeetCode](https://leetcode.com/problems/range-frequency-queries/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

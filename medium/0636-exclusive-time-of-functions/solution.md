@@ -1,6 +1,6 @@
 # 636. Exclusive Time of Functions
 
-**Difficulty:** Medium · **Tags:** Array, Stack · [Problem on LeetCode](https://leetcode.com/problems/exclusive-time-of-functions/)
+**Difficulty:** Medium · **Tags:** Array, Stack · [Problem on LeetCode](https://leetcode.com/problems/exclusive-time-of-functions/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

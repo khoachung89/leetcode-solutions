@@ -1,6 +1,6 @@
 # 606. Construct String from Binary Tree
 
-**Difficulty:** Medium · **Tags:** String, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/construct-string-from-binary-tree/)
+**Difficulty:** Medium · **Tags:** String, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/construct-string-from-binary-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 519. Random Flip Matrix
 
-**Difficulty:** Medium · **Tags:** Hash Table, Math, Reservoir Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-flip-matrix/)
+**Difficulty:** Medium · **Tags:** Hash Table, Math, Reservoir Sampling, Randomized · [Problem on LeetCode](https://leetcode.com/problems/random-flip-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

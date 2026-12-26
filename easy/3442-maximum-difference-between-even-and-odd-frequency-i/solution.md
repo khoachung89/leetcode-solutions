@@ -1,6 +1,6 @@
 # 3442. Maximum Difference Between Even and Odd Frequency I
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-i/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-between-even-and-odd-frequency-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

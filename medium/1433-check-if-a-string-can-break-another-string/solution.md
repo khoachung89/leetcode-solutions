@@ -1,6 +1,6 @@
 # 1433. Check If a String Can Break Another String
 
-**Difficulty:** Medium · **Tags:** String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-string-can-break-another-string/)
+**Difficulty:** Medium · **Tags:** String, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-string-can-break-another-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

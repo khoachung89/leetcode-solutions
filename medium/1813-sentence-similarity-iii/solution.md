@@ -1,6 +1,6 @@
 # 1813. Sentence Similarity III
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/sentence-similarity-iii/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/sentence-similarity-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

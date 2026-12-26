@@ -1,6 +1,6 @@
 # 1455. Check If a Word Occurs As a Prefix of Any Word in a Sentence
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1033. Moving Stones Until Consecutive
 
-**Difficulty:** Medium · **Tags:** Math, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/moving-stones-until-consecutive/)
+**Difficulty:** Medium · **Tags:** Math, Brainteaser · [Problem on LeetCode](https://leetcode.com/problems/moving-stones-until-consecutive/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

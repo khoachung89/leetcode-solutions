@@ -1,6 +1,6 @@
 # 2226. Maximum Candies Allocated to K Children
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-candies-allocated-to-k-children/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/maximum-candies-allocated-to-k-children/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

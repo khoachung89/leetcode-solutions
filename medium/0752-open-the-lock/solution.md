@@ -1,6 +1,6 @@
 # 752. Open the Lock
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/open-the-lock/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Breadth-First Search, Bidirectional Search · [Problem on LeetCode](https://leetcode.com/problems/open-the-lock/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

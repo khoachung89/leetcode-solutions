@@ -1,6 +1,6 @@
 # 518. Coin Change II
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/coin-change-ii/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Knapsack Problem, Complete Knapsack · [Problem on LeetCode](https://leetcode.com/problems/coin-change-ii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

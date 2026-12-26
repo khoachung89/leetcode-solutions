@@ -1,6 +1,6 @@
 # 3407. Substring Matching Pattern
 
-**Difficulty:** Easy · **Tags:** String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/substring-matching-pattern/)
+**Difficulty:** Easy · **Tags:** String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/substring-matching-pattern/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

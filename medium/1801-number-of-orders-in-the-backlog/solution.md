@@ -1,6 +1,6 @@
 # 1801. Number of Orders in the Backlog
 
-**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-orders-in-the-backlog/)
+**Difficulty:** Medium · **Tags:** Array, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-orders-in-the-backlog/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

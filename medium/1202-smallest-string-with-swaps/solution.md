@@ -1,6 +1,6 @@
 # 1202. Smallest String With Swaps
 
-**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Problem on LeetCode](https://leetcode.com/problems/smallest-string-with-swaps/)
+**Difficulty:** Medium · **Tags:** Array, Hash Table, String, Depth-First Search, Breadth-First Search, Union-Find, Sorting · [Problem on LeetCode](https://leetcode.com/problems/smallest-string-with-swaps/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

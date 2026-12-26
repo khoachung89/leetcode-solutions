@@ -1,6 +1,6 @@
 # 1375. Number of Times Binary String Is Prefix-Aligned
 
-**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/number-of-times-binary-string-is-prefix-aligned/)
+**Difficulty:** Medium · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/number-of-times-binary-string-is-prefix-aligned/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2034. Stock Price Fluctuation
 
-**Difficulty:** Medium · **Tags:** Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/stock-price-fluctuation/)
+**Difficulty:** Medium · **Tags:** Hash Table, Design, Heap (Priority Queue), Data Stream, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/stock-price-fluctuation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

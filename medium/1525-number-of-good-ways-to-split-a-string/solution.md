@@ -1,6 +1,6 @@
 # 1525. Number of Good Ways to Split a String
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-good-ways-to-split-a-string/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Dynamic Programming, Bit Manipulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-good-ways-to-split-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Cut the string into a non-empty left part and a non-empty right part. Count the cut positions where both parts contain the same number of distinct letters.

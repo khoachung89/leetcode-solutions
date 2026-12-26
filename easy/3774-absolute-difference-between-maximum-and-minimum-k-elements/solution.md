@@ -1,6 +1,6 @@
 # 3774. Absolute Difference Between Maximum and Minimum K Elements
 
-**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/absolute-difference-between-maximum-and-minimum-k-elements/)
+**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/absolute-difference-between-maximum-and-minimum-k-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

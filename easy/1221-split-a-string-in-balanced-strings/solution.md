@@ -1,6 +1,6 @@
 # 1221. Split a String in Balanced Strings
 
-**Difficulty:** Easy · **Tags:** String, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/split-a-string-in-balanced-strings/)
+**Difficulty:** Easy · **Tags:** String, Greedy, Counting · [Problem on LeetCode](https://leetcode.com/problems/split-a-string-in-balanced-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

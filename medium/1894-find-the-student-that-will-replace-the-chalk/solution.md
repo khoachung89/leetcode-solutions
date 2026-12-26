@@ -1,6 +1,6 @@
 # 1894. Find the Student that Will Replace the Chalk
 
-**Difficulty:** Medium · **Tags:** Array, Binary Search, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-student-that-will-replace-the-chalk/)
+**Difficulty:** Medium · **Tags:** Array, Binary Search, Simulation, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-student-that-will-replace-the-chalk/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

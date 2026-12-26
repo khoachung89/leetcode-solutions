@@ -1,6 +1,6 @@
 # 3545. Minimum Deletions for At Most K Distinct Characters
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Greedy, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

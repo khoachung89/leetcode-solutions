@@ -1,6 +1,6 @@
 # 640. Solve the Equation
 
-**Difficulty:** Medium · **Tags:** Math, String, Simulation, Linear Algebra · [Problem on LeetCode](https://leetcode.com/problems/solve-the-equation/)
+**Difficulty:** Medium · **Tags:** Math, String, Simulation, Linear Algebra · [Problem on LeetCode](https://leetcode.com/problems/solve-the-equation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1877. Minimize Maximum Pair Sum in Array
 
-**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/)
+**Difficulty:** Medium · **Tags:** Array, Two Pointers, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

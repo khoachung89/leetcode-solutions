@@ -1,6 +1,6 @@
 # 1409. Queries on a Permutation With Key
 
-**Difficulty:** Medium · **Tags:** Array, Binary Indexed Tree, Simulation, Sqrt Decomposition · [Problem on LeetCode](https://leetcode.com/problems/queries-on-a-permutation-with-key/)
+**Difficulty:** Medium · **Tags:** Array, Binary Indexed Tree, Simulation, Sqrt Decomposition · [Problem on LeetCode](https://leetcode.com/problems/queries-on-a-permutation-with-key/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1680. Concatenation of Consecutive Binary Numbers
 
-**Difficulty:** Medium · **Tags:** Math, Bit Manipulation, Simulation · [Problem on LeetCode](https://leetcode.com/problems/concatenation-of-consecutive-binary-numbers/)
+**Difficulty:** Medium · **Tags:** Math, Bit Manipulation, Simulation · [Problem on LeetCode](https://leetcode.com/problems/concatenation-of-consecutive-binary-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

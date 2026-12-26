@@ -1,6 +1,6 @@
 # 1046. Last Stone Weight
 
-**Difficulty:** Easy · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/last-stone-weight/)
+**Difficulty:** Easy · **Tags:** Array, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/last-stone-weight/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

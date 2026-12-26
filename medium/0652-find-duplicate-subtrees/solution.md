@@ -1,6 +1,6 @@
 # 652. Find Duplicate Subtrees
 
-**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/find-duplicate-subtrees/)
+**Difficulty:** Medium · **Tags:** Hash Table, Tree, Depth-First Search, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/find-duplicate-subtrees/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

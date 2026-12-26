@@ -1,6 +1,6 @@
 # 1306. Jump Game III
 
-**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/jump-game-iii/)
+**Difficulty:** Medium · **Tags:** Array, Depth-First Search, Breadth-First Search · [Problem on LeetCode](https://leetcode.com/problems/jump-game-iii/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

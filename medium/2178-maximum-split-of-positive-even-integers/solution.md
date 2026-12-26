@@ -1,6 +1,6 @@
 # 2178. Maximum Split of Positive Even Integers
 
-**Difficulty:** Medium · **Tags:** Math, Backtracking, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-split-of-positive-even-integers/)
+**Difficulty:** Medium · **Tags:** Math, Backtracking, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-split-of-positive-even-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

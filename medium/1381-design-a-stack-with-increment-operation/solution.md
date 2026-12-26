@@ -1,6 +1,6 @@
 # 1381. Design a Stack With Increment Operation
 
-**Difficulty:** Medium · **Tags:** Array, Stack, Design · [Problem on LeetCode](https://leetcode.com/problems/design-a-stack-with-increment-operation/)
+**Difficulty:** Medium · **Tags:** Array, Stack, Design · [Problem on LeetCode](https://leetcode.com/problems/design-a-stack-with-increment-operation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

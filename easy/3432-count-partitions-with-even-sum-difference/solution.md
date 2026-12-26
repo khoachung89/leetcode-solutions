@@ -1,6 +1,6 @@
 # 3432. Count Partitions with Even Sum Difference
 
-**Difficulty:** Easy · **Tags:** Array, Math, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-partitions-with-even-sum-difference/)
+**Difficulty:** Easy · **Tags:** Array, Math, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/count-partitions-with-even-sum-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

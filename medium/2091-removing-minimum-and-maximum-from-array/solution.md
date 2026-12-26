@@ -1,6 +1,6 @@
 # 2091. Removing Minimum and Maximum From Array
 
-**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/removing-minimum-and-maximum-from-array/)
+**Difficulty:** Medium · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/removing-minimum-and-maximum-from-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

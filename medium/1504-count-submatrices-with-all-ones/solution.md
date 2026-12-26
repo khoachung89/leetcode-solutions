@@ -1,6 +1,6 @@
 # 1504. Count Submatrices With All Ones
 
-**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-submatrices-with-all-ones/)
+**Difficulty:** Medium · **Tags:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Problem on LeetCode](https://leetcode.com/problems/count-submatrices-with-all-ones/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

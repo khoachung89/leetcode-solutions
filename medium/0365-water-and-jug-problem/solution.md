@@ -1,6 +1,6 @@
 # 365. Water and Jug Problem
 
-**Difficulty:** Medium · **Tags:** Math, Depth-First Search, Breadth-First Search, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm · [Problem on LeetCode](https://leetcode.com/problems/water-and-jug-problem/)
+**Difficulty:** Medium · **Tags:** Math, Depth-First Search, Breadth-First Search, Bézout's Lemma, Euclidean Algorithm, Greatest Common Divisor, Extended Euclidean Algorithm · [Problem on LeetCode](https://leetcode.com/problems/water-and-jug-problem/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

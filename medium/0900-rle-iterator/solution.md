@@ -1,6 +1,6 @@
 # 900. RLE Iterator
 
-**Difficulty:** Medium · **Tags:** Array, Design, Counting, Iterator · [Problem on LeetCode](https://leetcode.com/problems/rle-iterator/)
+**Difficulty:** Medium · **Tags:** Array, Design, Counting, Iterator · [Problem on LeetCode](https://leetcode.com/problems/rle-iterator/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

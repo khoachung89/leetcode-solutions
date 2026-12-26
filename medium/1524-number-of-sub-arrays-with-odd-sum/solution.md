@@ -1,6 +1,6 @@
 # 1524. Number of Sub-arrays With Odd Sum
 
-**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-sub-arrays-with-odd-sum/)
+**Difficulty:** Medium · **Tags:** Array, Math, Dynamic Programming, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/number-of-sub-arrays-with-odd-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the contiguous subarrays of a positive integer array whose sum is odd, modulo 10^9 + 7.

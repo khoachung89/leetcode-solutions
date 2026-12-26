@@ -1,6 +1,6 @@
 # 1361. Validate Binary Tree Nodes
 
-**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/validate-binary-tree-nodes/)
+**Difficulty:** Medium · **Tags:** Tree, Depth-First Search, Breadth-First Search, Union-Find, Graph Theory, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/validate-binary-tree-nodes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

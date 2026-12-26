@@ -1,6 +1,6 @@
 # 208. Implement Trie (Prefix Tree)
 
-**Difficulty:** Medium · **Tags:** Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/implement-trie-prefix-tree/)
+**Difficulty:** Medium · **Tags:** Hash Table, String, Design, Trie · [Problem on LeetCode](https://leetcode.com/problems/implement-trie-prefix-tree/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

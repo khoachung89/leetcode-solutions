@@ -1,6 +1,6 @@
 # 2310. Sum of Numbers With Units Digit K
 
-**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-numbers-with-units-digit-k/)
+**Difficulty:** Medium · **Tags:** Math, Dynamic Programming, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-numbers-with-units-digit-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

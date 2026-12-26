@@ -1,6 +1,6 @@
 # 3633. Earliest Finish Time for Land and Water Rides I
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-i/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/earliest-finish-time-for-land-and-water-rides-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

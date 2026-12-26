@@ -38,21 +38,21 @@ flowchart TD
 
 | # | Bài | Độ khó | Kỹ thuật |
 |---:|---|---|---|
-| 382 | [Linked List Random Node](#p0382) | Trung bình | Reservoir sampling (keep the k-th item with probability 1/k) |
-| 384 | [Shuffle an Array](#p0384) | Trung bình | Fisher-Yates shuffle |
-| 398 | [Random Pick Index](#p0398) | Trung bình | Value-to-indexes hash map (reservoir sampling as the O(1)-memory variant) |
-| 470 | [Implement Rand10() Using Rand7()](#p0470) | Trung bình | Rejection sampling on a 7 x 7 grid, reusing the rejected remainder |
-| 478 | [Generate Random Point in a Circle](#p0478) | Trung bình | Polar sampling with distance r * sqrt(u) (inverse transform) |
-| 497 | [Random Point in Non-overlapping Rectangles](#p0497) | Trung bình | Prefix sums of point counts plus binary search on one random ticket |
-| 519 | [Random Flip Matrix](#p0519) | Trung bình | Virtual Fisher-Yates shuffle with a hash map of moved slots |
-| 528 | [Random Pick with Weight](#p0528) | Trung bình | Prefix sums plus binary search on one random ticket |
+| 382 | [Linked List Random Node](#p0382) · [▶ Hoạt hình](../../medium/0382-linked-list-random-node/animation.html) | Trung bình | Reservoir sampling (keep the k-th item with probability 1/k) |
+| 384 | [Shuffle an Array](#p0384) · [▶ Hoạt hình](../../medium/0384-shuffle-an-array/animation.html) | Trung bình | Fisher-Yates shuffle |
+| 398 | [Random Pick Index](#p0398) · [▶ Hoạt hình](../../medium/0398-random-pick-index/animation.html) | Trung bình | Value-to-indexes hash map (reservoir sampling as the O(1)-memory variant) |
+| 470 | [Implement Rand10() Using Rand7()](#p0470) · [▶ Hoạt hình](../../medium/0470-implement-rand10-using-rand7/animation.html) | Trung bình | Rejection sampling on a 7 x 7 grid, reusing the rejected remainder |
+| 478 | [Generate Random Point in a Circle](#p0478) · [▶ Hoạt hình](../../medium/0478-generate-random-point-in-a-circle/animation.html) | Trung bình | Polar sampling with distance r * sqrt(u) (inverse transform) |
+| 497 | [Random Point in Non-overlapping Rectangles](#p0497) · [▶ Hoạt hình](../../medium/0497-random-point-in-non-overlapping-rectangles/animation.html) | Trung bình | Prefix sums of point counts plus binary search on one random ticket |
+| 519 | [Random Flip Matrix](#p0519) · [▶ Hoạt hình](../../medium/0519-random-flip-matrix/animation.html) | Trung bình | Virtual Fisher-Yates shuffle with a hash map of moved slots |
+| 528 | [Random Pick with Weight](#p0528) · [▶ Hoạt hình](../../medium/0528-random-pick-with-weight/animation.html) | Trung bình | Prefix sums plus binary search on one random ticket |
 | 710 | [Random Pick with Blacklist](#p0710) · [▶ Hoạt hình](../../hard/0710-random-pick-with-blacklist/animation.html) | Khó | Draw from a shrunk range and remap blacklisted numbers to the tail |
 
 ---
 
 ## <a id="p0382"></a>382. Linked List Random Node
 
-**Độ khó:** Trung bình · **Tag:** Linked List, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-random-node/) · [Lời giải 4 ngôn ngữ](../../medium/0382-linked-list-random-node/)
+**Độ khó:** Trung bình · **Tag:** Linked List, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/linked-list-random-node/) · [Lời giải 4 ngôn ngữ](../../medium/0382-linked-list-random-node/) · **[▶ Xem hoạt hình](../../medium/0382-linked-list-random-node/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -168,7 +168,7 @@ Bộ kiểm thử chấp nhận một lần gọi nếu kết quả là giá tr�
 
 ## <a id="p0384"></a>384. Shuffle an Array
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/shuffle-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0384-shuffle-an-array/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Design, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/shuffle-an-array/) · [Lời giải 4 ngôn ngữ](../../medium/0384-shuffle-an-array/) · **[▶ Xem hoạt hình](../../medium/0384-shuffle-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -279,7 +279,7 @@ Bộ kiểm thử không thể đòi một thứ tự cố định. Một lần 
 
 ## <a id="p0398"></a>398. Random Pick Index
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-index/) · [Lời giải 4 ngôn ngữ](../../medium/0398-random-pick-index/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-index/) · [Lời giải 4 ngôn ngữ](../../medium/0398-random-pick-index/) · **[▶ Xem hoạt hình](../../medium/0398-random-pick-index/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -385,7 +385,7 @@ Bộ kiểm thử chấp nhận một lần `pick` nếu kết quả là một t
 
 ## <a id="p0470"></a>470. Implement Rand10() Using Rand7()
 
-**Độ khó:** Trung bình · **Tag:** Math, Rejection Sampling, Randomized, Probability and Statistics · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-rand10-using-rand7/) · [Lời giải 4 ngôn ngữ](../../medium/0470-implement-rand10-using-rand7/)
+**Độ khó:** Trung bình · **Tag:** Math, Rejection Sampling, Randomized, Probability and Statistics · [Đề bài trên LeetCode](https://leetcode.com/problems/implement-rand10-using-rand7/) · [Lời giải 4 ngôn ngữ](../../medium/0470-implement-rand10-using-rand7/) · **[▶ Xem hoạt hình](../../medium/0470-implement-rand10-using-rand7/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -486,7 +486,7 @@ Bộ kiểm thử của repo gọi `rand10()` tới 200000 lần và kiểm tra 
 
 ## <a id="p0478"></a>478. Generate Random Point in a Circle
 
-**Độ khó:** Trung bình · **Tag:** Math, Geometry, Rejection Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-random-point-in-a-circle/) · [Lời giải 4 ngôn ngữ](../../medium/0478-generate-random-point-in-a-circle/)
+**Độ khó:** Trung bình · **Tag:** Math, Geometry, Rejection Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/generate-random-point-in-a-circle/) · [Lời giải 4 ngôn ngữ](../../medium/0478-generate-random-point-in-a-circle/) · **[▶ Xem hoạt hình](../../medium/0478-generate-random-point-in-a-circle/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -591,7 +591,7 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm nằm trong hình tròn, v
 
 ## <a id="p0497"></a>497. Random Point in Non-overlapping Rectangles
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Reservoir Sampling, Prefix Sum, Ordered Set, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/) · [Lời giải 4 ngôn ngữ](../../medium/0497-random-point-in-non-overlapping-rectangles/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Reservoir Sampling, Prefix Sum, Ordered Set, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/) · [Lời giải 4 ngôn ngữ](../../medium/0497-random-point-in-non-overlapping-rectangles/) · **[▶ Xem hoạt hình](../../medium/0497-random-point-in-non-overlapping-rectangles/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -707,7 +707,7 @@ Bộ kiểm thử của repo kiểm tra mỗi điểm là điểm nguyên nằm 
 
 ## <a id="p0519"></a>519. Random Flip Matrix
 
-**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-flip-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0519-random-flip-matrix/)
+**Độ khó:** Trung bình · **Tag:** Hash Table, Math, Reservoir Sampling, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-flip-matrix/) · [Lời giải 4 ngôn ngữ](../../medium/0519-random-flip-matrix/) · **[▶ Xem hoạt hình](../../medium/0519-random-flip-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -823,7 +823,7 @@ Bộ kiểm thử của repo kiểm tra ba điều: trên lưới nhỏ, lật h
 
 ## <a id="p0528"></a>528. Random Pick with Weight
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Prefix Sum, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-with-weight/) · [Lời giải 4 ngôn ngữ](../../medium/0528-random-pick-with-weight/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Binary Search, Prefix Sum, Randomized · [Đề bài trên LeetCode](https://leetcode.com/problems/random-pick-with-weight/) · [Lời giải 4 ngôn ngữ](../../medium/0528-random-pick-with-weight/) · **[▶ Xem hoạt hình](../../medium/0528-random-pick-with-weight/animation.html)**
 
 ### Bài toán hỏi gì
 

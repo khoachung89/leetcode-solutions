@@ -1,6 +1,6 @@
 # 3014. Minimum Number of Pushes to Type Word I
 
-**Difficulty:** Easy · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-pushes-to-type-word-i/)
+**Difficulty:** Easy · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-pushes-to-type-word-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

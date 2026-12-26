@@ -42,61 +42,61 @@ flowchart TD
 | 71 | [Simplify Path](#p0071) · [▶ Hoạt hình](../../medium/0071-simplify-path/animation.html) | Trung bình | Split on slashes and keep a stack of directory names |
 | 84 | [Largest Rectangle in Histogram](#p0084) · [▶ Hoạt hình](../../hard/0084-largest-rectangle-in-histogram/animation.html) | Khó | Increasing monotonic stack; each popped bar's width runs between its smaller neighbours |
 | 85 | [Maximal Rectangle](#p0085) · [▶ Hoạt hình](../../hard/0085-maximal-rectangle/animation.html) | Khó | Row-by-row column heights, then largest rectangle in a histogram per row |
-| 150 | [Evaluate Reverse Polish Notation](#p0150) | Trung bình | Operand stack: pop two on each operator |
+| 150 | [Evaluate Reverse Polish Notation](#p0150) · [▶ Hoạt hình](../../medium/0150-evaluate-reverse-polish-notation/animation.html) | Trung bình | Operand stack: pop two on each operator |
 | 224 | [Basic Calculator](#p0224) · [▶ Hoạt hình](../../hard/0224-basic-calculator/animation.html) | Khó | Running sum with a stack saving (result, sign) at each parenthesis |
-| 227 | [Basic Calculator II](#p0227) | Trung bình | One pass keeping the pending term instead of a stack |
-| 316 | [Remove Duplicate Letters](#p0316) | Trung bình | Greedy monotonic stack using each letter's last occurrence |
-| 385 | [Mini Parser](#p0385) | Trung bình | Stack of open lists while scanning the string |
-| 388 | [Longest Absolute File Path](#p0388) | Trung bình | Stack of path lengths indexed by depth |
-| 394 | [Decode String](#p0394) | Trung bình | Stack of (prefix, count) frames |
-| 402 | [Remove K Digits](#p0402) | Trung bình | Greedy monotonic increasing stack |
-| 456 | [132 Pattern](#p0456) | Trung bình | Monotonic stack from the right |
+| 227 | [Basic Calculator II](#p0227) · [▶ Hoạt hình](../../medium/0227-basic-calculator-ii/animation.html) | Trung bình | One pass keeping the pending term instead of a stack |
+| 316 | [Remove Duplicate Letters](#p0316) · [▶ Hoạt hình](../../medium/0316-remove-duplicate-letters/animation.html) | Trung bình | Greedy monotonic stack using each letter's last occurrence |
+| 385 | [Mini Parser](#p0385) · [▶ Hoạt hình](../../medium/0385-mini-parser/animation.html) | Trung bình | Stack of open lists while scanning the string |
+| 388 | [Longest Absolute File Path](#p0388) · [▶ Hoạt hình](../../medium/0388-longest-absolute-file-path/animation.html) | Trung bình | Stack of path lengths indexed by depth |
+| 394 | [Decode String](#p0394) · [▶ Hoạt hình](../../medium/0394-decode-string/animation.html) | Trung bình | Stack of (prefix, count) frames |
+| 402 | [Remove K Digits](#p0402) · [▶ Hoạt hình](../../medium/0402-remove-k-digits/animation.html) | Trung bình | Greedy monotonic increasing stack |
+| 456 | [132 Pattern](#p0456) · [▶ Hoạt hình](../../medium/0456-132-pattern/animation.html) | Trung bình | Monotonic stack from the right |
 | 496 | [Next Greater Element I](#p0496) · [▶ Hoạt hình](../../easy/0496-next-greater-element-i/animation.html) | Dễ | Monotonic stack plus hash map |
-| 503 | [Next Greater Element II](#p0503) | Trung bình | Monotonic stack over two passes of the circular array |
-| 636 | [Exclusive Time of Functions](#p0636) | Trung bình | Call stack simulation with a running timestamp |
-| 678 | [Valid Parenthesis String](#p0678) | Trung bình | Greedy: track the range [lo, hi] of possible open-bracket counts |
+| 503 | [Next Greater Element II](#p0503) · [▶ Hoạt hình](../../medium/0503-next-greater-element-ii/animation.html) | Trung bình | Monotonic stack over two passes of the circular array |
+| 636 | [Exclusive Time of Functions](#p0636) · [▶ Hoạt hình](../../medium/0636-exclusive-time-of-functions/animation.html) | Trung bình | Call stack simulation with a running timestamp |
+| 678 | [Valid Parenthesis String](#p0678) · [▶ Hoạt hình](../../medium/0678-valid-parenthesis-string/animation.html) | Trung bình | Greedy: track the range [lo, hi] of possible open-bracket counts |
 | 682 | [Baseball Game](#p0682) · [▶ Hoạt hình](../../easy/0682-baseball-game/animation.html) | Dễ | Simulate the record with a stack of scores |
-| 735 | [Asteroid Collision](#p0735) | Trung bình | Stack simulation |
-| 739 | [Daily Temperatures](#p0739) | Trung bình | Monotonic decreasing stack of indices |
+| 735 | [Asteroid Collision](#p0735) · [▶ Hoạt hình](../../medium/0735-asteroid-collision/animation.html) | Trung bình | Stack simulation |
+| 739 | [Daily Temperatures](#p0739) · [▶ Hoạt hình](../../medium/0739-daily-temperatures/animation.html) | Trung bình | Monotonic decreasing stack of indices |
 | 768 | [Max Chunks To Make Sorted II](#p0768) · [▶ Hoạt hình](../../hard/0768-max-chunks-to-make-sorted-ii/animation.html) | Khó | Monotonic stack of chunk maxima |
-| 769 | [Max Chunks To Make Sorted](#p0769) | Trung bình | Prefix maximum equals index |
-| 853 | [Car Fleet](#p0853) | Trung bình | Sort by position from the target back, count strictly slower arrival times |
-| 901 | [Online Stock Span](#p0901) | Trung bình | Monotonic decreasing stack of (price, span) pairs |
-| 907 | [Sum of Subarray Minimums](#p0907) | Trung bình | Monotonic stack: count subarrays where each element is the minimum |
-| 921 | [Minimum Add to Make Parentheses Valid](#p0921) | Trung bình | Greedy balance counter |
-| 946 | [Validate Stack Sequences](#p0946) | Trung bình | Stack simulation with greedy pops |
-| 962 | [Maximum Width Ramp](#p0962) | Trung bình | Decreasing stack of start candidates, scan ends from the right |
-| 1003 | [Check If Word Is Valid After Substitutions](#p1003) | Trung bình | Stack that removes each completed "abc" |
-| 1019 | [Next Greater Node In Linked List](#p1019) | Trung bình | Copy to array, then a decreasing monotonic stack of indices |
+| 769 | [Max Chunks To Make Sorted](#p0769) · [▶ Hoạt hình](../../medium/0769-max-chunks-to-make-sorted/animation.html) | Trung bình | Prefix maximum equals index |
+| 853 | [Car Fleet](#p0853) · [▶ Hoạt hình](../../medium/0853-car-fleet/animation.html) | Trung bình | Sort by position from the target back, count strictly slower arrival times |
+| 901 | [Online Stock Span](#p0901) · [▶ Hoạt hình](../../medium/0901-online-stock-span/animation.html) | Trung bình | Monotonic decreasing stack of (price, span) pairs |
+| 907 | [Sum of Subarray Minimums](#p0907) · [▶ Hoạt hình](../../medium/0907-sum-of-subarray-minimums/animation.html) | Trung bình | Monotonic stack: count subarrays where each element is the minimum |
+| 921 | [Minimum Add to Make Parentheses Valid](#p0921) · [▶ Hoạt hình](../../medium/0921-minimum-add-to-make-parentheses-valid/animation.html) | Trung bình | Greedy balance counter |
+| 946 | [Validate Stack Sequences](#p0946) · [▶ Hoạt hình](../../medium/0946-validate-stack-sequences/animation.html) | Trung bình | Stack simulation with greedy pops |
+| 962 | [Maximum Width Ramp](#p0962) · [▶ Hoạt hình](../../medium/0962-maximum-width-ramp/animation.html) | Trung bình | Decreasing stack of start candidates, scan ends from the right |
+| 1003 | [Check If Word Is Valid After Substitutions](#p1003) · [▶ Hoạt hình](../../medium/1003-check-if-word-is-valid-after-substitutions/animation.html) | Trung bình | Stack that removes each completed "abc" |
+| 1019 | [Next Greater Node In Linked List](#p1019) · [▶ Hoạt hình](../../medium/1019-next-greater-node-in-linked-list/animation.html) | Trung bình | Copy to array, then a decreasing monotonic stack of indices |
 | 1021 | [Remove Outermost Parentheses](#p1021) · [▶ Hoạt hình](../../easy/1021-remove-outermost-parentheses/animation.html) | Dễ | Depth counter instead of a stack |
-| 1047 | [Remove All Adjacent Duplicates In String](#p1047) | Dễ | Stack of kept characters |
-| 1081 | [Smallest Subsequence of Distinct Characters](#p1081) | Trung bình | Greedy monotonic stack with last-occurrence indexes |
+| 1047 | [Remove All Adjacent Duplicates In String](#p1047) · [▶ Hoạt hình](../../easy/1047-remove-all-adjacent-duplicates-in-string/animation.html) | Dễ | Stack of kept characters |
+| 1081 | [Smallest Subsequence of Distinct Characters](#p1081) · [▶ Hoạt hình](../../medium/1081-smallest-subsequence-of-distinct-characters/animation.html) | Trung bình | Greedy monotonic stack with last-occurrence indexes |
 | 1106 | [Parsing A Boolean Expression](#p1106) · [▶ Hoạt hình](../../hard/1106-parsing-a-boolean-expression/animation.html) | Khó | Stack: reduce each group when its ')' arrives |
-| 1111 | [Maximum Nesting Depth of Two Valid Parentheses Strings](#p1111) | Trung bình | Split by parity of nesting level |
-| 1130 | [Minimum Cost Tree From Leaf Values](#p1130) | Trung bình | Greedy: remove the smallest leaf first, with a decreasing monotonic stack |
-| 1190 | [Reverse Substrings Between Each Pair of Parentheses](#p1190) | Trung bình | Stack-matched pairs, then a wormhole walk that flips direction |
-| 1209 | [Remove All Adjacent Duplicates in String II](#p1209) | Trung bình | Stack of (character, run length) pairs |
-| 1249 | [Minimum Remove to Make Valid Parentheses](#p1249) | Trung bình | Stack of open-bracket indexes, drop unmatched brackets |
-| 1381 | [Design a Stack With Increment Operation](#p1381) | Trung bình | Lazy increments on an array stack |
-| 1441 | [Build an Array With Stack Operations](#p1441) | Trung bình | Simulation: push every number up to the last target, pop the unwanted ones |
-| 1475 | [Final Prices With a Special Discount in a Shop](#p1475) | Dễ | Monotonic stack of indexes waiting for a discount |
-| 1504 | [Count Submatrices With All Ones](#p1504) | Trung bình | Column heights per row plus a monotonic stack counting submatrices per bottom-right corner |
-| 1673 | [Find the Most Competitive Subsequence](#p1673) | Trung bình | Monotonic increasing stack with a length budget |
-| 1696 | [Jump Game VI](#p1696) | Trung bình | DP with a monotonic deque over the last k states |
+| 1111 | [Maximum Nesting Depth of Two Valid Parentheses Strings](#p1111) · [▶ Hoạt hình](../../medium/1111-maximum-nesting-depth-of-two-valid-parentheses-strings/animation.html) | Trung bình | Split by parity of nesting level |
+| 1130 | [Minimum Cost Tree From Leaf Values](#p1130) · [▶ Hoạt hình](../../medium/1130-minimum-cost-tree-from-leaf-values/animation.html) | Trung bình | Greedy: remove the smallest leaf first, with a decreasing monotonic stack |
+| 1190 | [Reverse Substrings Between Each Pair of Parentheses](#p1190) · [▶ Hoạt hình](../../medium/1190-reverse-substrings-between-each-pair-of-parentheses/animation.html) | Trung bình | Stack-matched pairs, then a wormhole walk that flips direction |
+| 1209 | [Remove All Adjacent Duplicates in String II](#p1209) · [▶ Hoạt hình](../../medium/1209-remove-all-adjacent-duplicates-in-string-ii/animation.html) | Trung bình | Stack of (character, run length) pairs |
+| 1249 | [Minimum Remove to Make Valid Parentheses](#p1249) · [▶ Hoạt hình](../../medium/1249-minimum-remove-to-make-valid-parentheses/animation.html) | Trung bình | Stack of open-bracket indexes, drop unmatched brackets |
+| 1381 | [Design a Stack With Increment Operation](#p1381) · [▶ Hoạt hình](../../medium/1381-design-a-stack-with-increment-operation/animation.html) | Trung bình | Lazy increments on an array stack |
+| 1441 | [Build an Array With Stack Operations](#p1441) · [▶ Hoạt hình](../../medium/1441-build-an-array-with-stack-operations/animation.html) | Trung bình | Simulation: push every number up to the last target, pop the unwanted ones |
+| 1475 | [Final Prices With a Special Discount in a Shop](#p1475) · [▶ Hoạt hình](../../easy/1475-final-prices-with-a-special-discount-in-a-shop/animation.html) | Dễ | Monotonic stack of indexes waiting for a discount |
+| 1504 | [Count Submatrices With All Ones](#p1504) · [▶ Hoạt hình](../../medium/1504-count-submatrices-with-all-ones/animation.html) | Trung bình | Column heights per row plus a monotonic stack counting submatrices per bottom-right corner |
+| 1673 | [Find the Most Competitive Subsequence](#p1673) · [▶ Hoạt hình](../../medium/1673-find-the-most-competitive-subsequence/animation.html) | Trung bình | Monotonic increasing stack with a length budget |
+| 1696 | [Jump Game VI](#p1696) · [▶ Hoạt hình](../../medium/1696-jump-game-vi/animation.html) | Trung bình | DP with a monotonic deque over the last k states |
 | 1776 | [Car Fleet II](#p1776) · [▶ Hoạt hình](../../hard/1776-car-fleet-ii/animation.html) | Khó | Monotonic stack from the front car backwards |
-| 1856 | [Maximum Subarray Min-Product](#p1856) | Trung bình | Monotonic stack with prefix sums |
+| 1856 | [Maximum Subarray Min-Product](#p1856) · [▶ Hoạt hình](../../medium/1856-maximum-subarray-min-product/animation.html) | Trung bình | Monotonic stack with prefix sums |
 | 1896 | [Minimum Cost to Change the Final Value of Expression](#p1896) · [▶ Hoạt hình](../../hard/1896-minimum-cost-to-change-the-final-value-of-expression/animation.html) | Khó | Stack evaluation of (value, flip cost) pairs |
-| 1910 | [Remove All Occurrences of a Substring](#p1910) | Trung bình | Stack of characters, pop when the top spells the pattern |
+| 1910 | [Remove All Occurrences of a Substring](#p1910) · [▶ Hoạt hình](../../medium/1910-remove-all-occurrences-of-a-substring/animation.html) | Trung bình | Stack of characters, pop when the top spells the pattern |
 | 1944 | [Number of Visible People in a Queue](#p1944) · [▶ Hoạt hình](../../hard/1944-number-of-visible-people-in-a-queue/animation.html) | Khó | Monotonic decreasing stack scanned from the right |
-| 1963 | [Minimum Number of Swaps to Make the String Balanced](#p1963) | Trung bình | Greedy bracket matching: count unmatched closers |
-| 2104 | [Sum of Subarray Ranges](#p2104) | Trung bình | Monotonic stack: contribution of each element as max and as min |
-| 2116 | [Check if a Parentheses String Can Be Valid](#p2116) | Trung bình | Two greedy balance scans (left and right) |
+| 1963 | [Minimum Number of Swaps to Make the String Balanced](#p1963) · [▶ Hoạt hình](../../medium/1963-minimum-number-of-swaps-to-make-the-string-balanced/animation.html) | Trung bình | Greedy bracket matching: count unmatched closers |
+| 2104 | [Sum of Subarray Ranges](#p2104) · [▶ Hoạt hình](../../medium/2104-sum-of-subarray-ranges/animation.html) | Trung bình | Monotonic stack: contribution of each element as max and as min |
+| 2116 | [Check if a Parentheses String Can Be Valid](#p2116) · [▶ Hoạt hình](../../medium/2116-check-if-a-parentheses-string-can-be-valid/animation.html) | Trung bình | Two greedy balance scans (left and right) |
 | 2197 | [Replace Non-Coprime Numbers in Array](#p2197) · [▶ Hoạt hình](../../hard/2197-replace-non-coprime-numbers-in-array/animation.html) | Khó | Stack merging with gcd/lcm |
-| 2211 | [Count Collisions on a Road](#p2211) | Trung bình | Trim escaping cars at both ends, count the remaining movers |
+| 2211 | [Count Collisions on a Road](#p2211) · [▶ Hoạt hình](../../medium/2211-count-collisions-on-a-road/animation.html) | Trung bình | Trim escaping cars at both ends, count the remaining movers |
 | 2281 | [Sum of Total Strength of Wizards](#p2281) · [▶ Hoạt hình](../../hard/2281-sum-of-total-strength-of-wizards/animation.html) | Khó | Monotonic stack for each minimum's range plus prefix sums of prefix sums |
-| 2289 | [Steps to Make Array Non-decreasing](#p2289) | Trung bình | Monotonic stack storing the step each value is removed |
+| 2289 | [Steps to Make Array Non-decreasing](#p2289) · [▶ Hoạt hình](../../medium/2289-steps-to-make-array-non-decreasing/animation.html) | Trung bình | Monotonic stack storing the step each value is removed |
 | 2334 | [Subarray With Elements Greater Than Varying Threshold](#p2334) · [▶ Hoạt hình](../../hard/2334-subarray-with-elements-greater-than-varying-threshold/animation.html) | Khó | Monotonic stack: widest window per minimum |
-| 2375 | [Construct Smallest Number From DI String](#p2375) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
+| 2375 | [Construct Smallest Number From DI String](#p2375) · [▶ Hoạt hình](../../medium/2375-construct-smallest-number-from-di-string/animation.html) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
 | 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) · [▶ Hoạt hình](../../medium/2434-using-a-robot-to-print-the-lexicographically-smallest-string/animation.html) | Trung bình | Greedy stack with suffix minimums |
 | 2454 | [Next Greater Element IV](#p2454) · [▶ Hoạt hình](../../hard/2454-next-greater-element-iv/animation.html) | Khó | Two monotonic stacks (waiting for first and second greater) |
 | 2696 | [Minimum String Length After Removing Substrings](#p2696) | Dễ | Stack cancels matching pairs |
@@ -689,7 +689,7 @@ Lưu ý hàng 3: ô `"0"` ở cột 1, 2, 4 làm chiều cao về 0 ngay, vì m�
 
 ## <a id="p0150"></a>150. Evaluate Reverse Polish Notation
 
-**Độ khó:** Trung bình · **Tag:** Array, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-reverse-polish-notation/) · [Lời giải 4 ngôn ngữ](../../medium/0150-evaluate-reverse-polish-notation/)
+**Độ khó:** Trung bình · **Tag:** Array, Math, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-reverse-polish-notation/) · [Lời giải 4 ngôn ngữ](../../medium/0150-evaluate-reverse-polish-notation/) · **[▶ Xem hoạt hình](../../medium/0150-evaluate-reverse-polish-notation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -921,7 +921,7 @@ sequenceDiagram
 
 ## <a id="p0227"></a>227. Basic Calculator II
 
-**Độ khó:** Trung bình · **Tag:** Math, String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0227-basic-calculator-ii/)
+**Độ khó:** Trung bình · **Tag:** Math, String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/basic-calculator-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0227-basic-calculator-ii/) · **[▶ Xem hoạt hình](../../medium/0227-basic-calculator-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1032,7 +1032,7 @@ Ví dụ này cho thấy vì sao phải làm tròn về 0: `-3 // 2` trong Pytho
 
 ## <a id="p0316"></a>316. Remove Duplicate Letters
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicate-letters/) · [Lời giải 4 ngôn ngữ](../../medium/0316-remove-duplicate-letters/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-duplicate-letters/) · [Lời giải 4 ngôn ngữ](../../medium/0316-remove-duplicate-letters/) · **[▶ Xem hoạt hình](../../medium/0316-remove-duplicate-letters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1145,7 +1145,7 @@ flowchart LR
 
 ## <a id="p0385"></a>385. Mini Parser
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/mini-parser/) · [Lời giải 4 ngôn ngữ](../../medium/0385-mini-parser/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/mini-parser/) · [Lời giải 4 ngôn ngữ](../../medium/0385-mini-parser/) · **[▶ Xem hoạt hình](../../medium/0385-mini-parser/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1269,7 +1269,7 @@ flowchart LR
 
 ## <a id="p0388"></a>388. Longest Absolute File Path
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-absolute-file-path/) · [Lời giải 4 ngôn ngữ](../../medium/0388-longest-absolute-file-path/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Depth-First Search · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-absolute-file-path/) · [Lời giải 4 ngôn ngữ](../../medium/0388-longest-absolute-file-path/) · **[▶ Xem hoạt hình](../../medium/0388-longest-absolute-file-path/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1382,7 +1382,7 @@ Chú ý dòng `subdir2`: ngăn xếp bị cắt về độ sâu 1 trước khi �
 
 ## <a id="p0394"></a>394. Decode String
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/decode-string/) · [Lời giải 4 ngôn ngữ](../../medium/0394-decode-string/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Recursion · [Đề bài trên LeetCode](https://leetcode.com/problems/decode-string/) · [Lời giải 4 ngôn ngữ](../../medium/0394-decode-string/) · **[▶ Xem hoạt hình](../../medium/0394-decode-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1496,7 +1496,7 @@ flowchart LR
 
 ## <a id="p0402"></a>402. Remove K Digits
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-k-digits/) · [Lời giải 4 ngôn ngữ](../../medium/0402-remove-k-digits/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-k-digits/) · [Lời giải 4 ngôn ngữ](../../medium/0402-remove-k-digits/) · **[▶ Xem hoạt hình](../../medium/0402-remove-k-digits/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1605,7 +1605,7 @@ flowchart TD
 
 ## <a id="p0456"></a>456. 132 Pattern
 
-**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Stack, Monotonic Stack, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/132-pattern/) · [Lời giải 4 ngôn ngữ](../../medium/0456-132-pattern/)
+**Độ khó:** Trung bình · **Tag:** Array, Binary Search, Stack, Monotonic Stack, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/132-pattern/) · [Lời giải 4 ngôn ngữ](../../medium/0456-132-pattern/) · **[▶ Xem hoạt hình](../../medium/0456-132-pattern/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1816,7 +1816,7 @@ flowchart TD
 
 ## <a id="p0503"></a>503. Next Greater Element II
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0503-next-greater-element-ii/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-element-ii/) · [Lời giải 4 ngôn ngữ](../../medium/0503-next-greater-element-ii/) · **[▶ Xem hoạt hình](../../medium/0503-next-greater-element-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -1928,7 +1928,7 @@ Hai số 3 đều không có số lớn **hơn hẳn**, nên giữ -1. Đó là 
 
 ## <a id="p0636"></a>636. Exclusive Time of Functions
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/exclusive-time-of-functions/) · [Lời giải 4 ngôn ngữ](../../medium/0636-exclusive-time-of-functions/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/exclusive-time-of-functions/) · [Lời giải 4 ngôn ngữ](../../medium/0636-exclusive-time-of-functions/) · **[▶ Xem hoạt hình](../../medium/0636-exclusive-time-of-functions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2051,7 +2051,7 @@ flowchart TD
 
 ## <a id="p0678"></a>678. Valid Parenthesis String
 
-**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-parenthesis-string/) · [Lời giải 4 ngôn ngữ](../../medium/0678-valid-parenthesis-string/)
+**Độ khó:** Trung bình · **Tag:** String, Dynamic Programming, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/valid-parenthesis-string/) · [Lời giải 4 ngôn ngữ](../../medium/0678-valid-parenthesis-string/) · **[▶ Xem hoạt hình](../../medium/0678-valid-parenthesis-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2268,7 +2268,7 @@ flowchart TD
 
 ## <a id="p0735"></a>735. Asteroid Collision
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/asteroid-collision/) · [Lời giải 4 ngôn ngữ](../../medium/0735-asteroid-collision/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/asteroid-collision/) · [Lời giải 4 ngôn ngữ](../../medium/0735-asteroid-collision/) · **[▶ Xem hoạt hình](../../medium/0735-asteroid-collision/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2376,7 +2376,7 @@ flowchart TD
 
 ## <a id="p0739"></a>739. Daily Temperatures
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/daily-temperatures/) · [Lời giải 4 ngôn ngữ](../../medium/0739-daily-temperatures/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/daily-temperatures/) · [Lời giải 4 ngôn ngữ](../../medium/0739-daily-temperatures/) · **[▶ Xem hoạt hình](../../medium/0739-daily-temperatures/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2593,7 +2593,7 @@ Hai khúc có cực đại 3 và 5 bị gộp với `x = 2`, vì sau khi sắp 2
 
 ## <a id="p0769"></a>769. Max Chunks To Make Sorted
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/max-chunks-to-make-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/0769-max-chunks-to-make-sorted/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/max-chunks-to-make-sorted/) · [Lời giải 4 ngôn ngữ](../../medium/0769-max-chunks-to-make-sorted/) · **[▶ Xem hoạt hình](../../medium/0769-max-chunks-to-make-sorted/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2697,7 +2697,7 @@ flowchart TD
 
 ## <a id="p0853"></a>853. Car Fleet
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/car-fleet/) · [Lời giải 4 ngôn ngữ](../../medium/0853-car-fleet/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Sorting, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/car-fleet/) · [Lời giải 4 ngôn ngữ](../../medium/0853-car-fleet/) · **[▶ Xem hoạt hình](../../medium/0853-car-fleet/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2804,7 +2804,7 @@ flowchart TD
 
 ## <a id="p0901"></a>901. Online Stock Span
 
-**Độ khó:** Trung bình · **Tag:** Stack, Design, Monotonic Stack, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/online-stock-span/) · [Lời giải 4 ngôn ngữ](../../medium/0901-online-stock-span/)
+**Độ khó:** Trung bình · **Tag:** Stack, Design, Monotonic Stack, Data Stream · [Đề bài trên LeetCode](https://leetcode.com/problems/online-stock-span/) · [Lời giải 4 ngôn ngữ](../../medium/0901-online-stock-span/) · **[▶ Xem hoạt hình](../../medium/0901-online-stock-span/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -2919,7 +2919,7 @@ Nhờ "nuốt" ngày cũ, phần tử `(85, 6)` đại diện cho 6 ngày cùng 
 
 ## <a id="p0907"></a>907. Sum of Subarray Minimums
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-minimums/) · [Lời giải 4 ngôn ngữ](../../medium/0907-sum-of-subarray-minimums/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-minimums/) · [Lời giải 4 ngôn ngữ](../../medium/0907-sum-of-subarray-minimums/) · **[▶ Xem hoạt hình](../../medium/0907-sum-of-subarray-minimums/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3025,7 +3025,7 @@ Lượt phải giống hệt nhưng đi từ cuối về đầu và pop khi `≥
 
 ## <a id="p0921"></a>921. Minimum Add to Make Parentheses Valid
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) · [Lời giải 4 ngôn ngữ](../../medium/0921-minimum-add-to-make-parentheses-valid/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) · [Lời giải 4 ngôn ngữ](../../medium/0921-minimum-add-to-make-parentheses-valid/) · **[▶ Xem hoạt hình](../../medium/0921-minimum-add-to-make-parentheses-valid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3133,7 +3133,7 @@ flowchart LR
 
 ## <a id="p0946"></a>946. Validate Stack Sequences
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-stack-sequences/) · [Lời giải 4 ngôn ngữ](../../medium/0946-validate-stack-sequences/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/validate-stack-sequences/) · [Lời giải 4 ngôn ngữ](../../medium/0946-validate-stack-sequences/) · **[▶ Xem hoạt hình](../../medium/0946-validate-stack-sequences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3240,7 +3240,7 @@ flowchart TD
 
 ## <a id="p0962"></a>962. Maximum Width Ramp
 
-**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-width-ramp/) · [Lời giải 4 ngôn ngữ](../../medium/0962-maximum-width-ramp/)
+**Độ khó:** Trung bình · **Tag:** Array, Two Pointers, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-width-ramp/) · [Lời giải 4 ngôn ngữ](../../medium/0962-maximum-width-ramp/) · **[▶ Xem hoạt hình](../../medium/0962-maximum-width-ramp/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3344,7 +3344,7 @@ flowchart LR
 
 ## <a id="p1003"></a>1003. Check If Word Is Valid After Substitutions
 
-**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/) · [Lời giải 4 ngôn ngữ](../../medium/1003-check-if-word-is-valid-after-substitutions/)
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/) · [Lời giải 4 ngôn ngữ](../../medium/1003-check-if-word-is-valid-after-substitutions/) · **[▶ Xem hoạt hình](../../medium/1003-check-if-word-is-valid-after-substitutions/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3452,7 +3452,7 @@ Với `"abccba"`: sau `abc` ngăn xếp rỗng, rồi gặp `c` thứ hai khi kh
 
 ## <a id="p1019"></a>1019. Next Greater Node In Linked List
 
-**Độ khó:** Trung bình · **Tag:** Array, Linked List, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-node-in-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1019-next-greater-node-in-linked-list/)
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/next-greater-node-in-linked-list/) · [Lời giải 4 ngôn ngữ](../../medium/1019-next-greater-node-in-linked-list/) · **[▶ Xem hoạt hình](../../medium/1019-next-greater-node-in-linked-list/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3667,7 +3667,7 @@ Thứ tự "kiểm tra rồi tăng" với ngoặc mở và "giảm rồi kiểm 
 
 ## <a id="p1047"></a>1047. Remove All Adjacent Duplicates In String
 
-**Độ khó:** Dễ · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/1047-remove-all-adjacent-duplicates-in-string/)
+**Độ khó:** Dễ · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/1047-remove-all-adjacent-duplicates-in-string/) · **[▶ Xem hoạt hình](../../easy/1047-remove-all-adjacent-duplicates-in-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3770,7 +3770,7 @@ flowchart TD
 
 ## <a id="p1081"></a>1081. Smallest Subsequence of Distinct Characters
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/) · [Lời giải 4 ngôn ngữ](../../medium/1081-smallest-subsequence-of-distinct-characters/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/) · [Lời giải 4 ngôn ngữ](../../medium/1081-smallest-subsequence-of-distinct-characters/) · **[▶ Xem hoạt hình](../../medium/1081-smallest-subsequence-of-distinct-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -3991,7 +3991,7 @@ flowchart LR
 
 ## <a id="p1111"></a>1111. Maximum Nesting Depth of Two Valid Parentheses Strings
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/) · [Lời giải 4 ngôn ngữ](../../medium/1111-maximum-nesting-depth-of-two-valid-parentheses-strings/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-nesting-depth-of-two-valid-parentheses-strings/) · [Lời giải 4 ngôn ngữ](../../medium/1111-maximum-nesting-depth-of-two-valid-parentheses-strings/) · **[▶ Xem hoạt hình](../../medium/1111-maximum-nesting-depth-of-two-valid-parentheses-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4102,7 +4102,7 @@ Kết quả `[1, 0, 0, 0, 0, 1]`: chuỗi nhãn 1 là `"()"`, chuỗi nhãn 0 l�
 
 ## <a id="p1130"></a>1130. Minimum Cost Tree From Leaf Values
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/) · [Lời giải 4 ngôn ngữ](../../medium/1130-minimum-cost-tree-from-leaf-values/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Greedy, Monotonic Stack, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/) · [Lời giải 4 ngôn ngữ](../../medium/1130-minimum-cost-tree-from-leaf-values/) · **[▶ Xem hoạt hình](../../medium/1130-minimum-cost-tree-from-leaf-values/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4206,7 +4206,7 @@ flowchart LR
 
 ## <a id="p1190"></a>1190. Reverse Substrings Between Each Pair of Parentheses
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/1190-reverse-substrings-between-each-pair-of-parentheses/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/1190-reverse-substrings-between-each-pair-of-parentheses/) · **[▶ Xem hoạt hình](../../medium/1190-reverse-substrings-between-each-pair-of-parentheses/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4322,7 +4322,7 @@ Mỗi cặp ngoặc bị chạm đúng hai lần tính chung cho cả hai dấu 
 
 ## <a id="p1209"></a>1209. Remove All Adjacent Duplicates in String II
 
-**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) · [Lời giải 4 ngôn ngữ](../../medium/1209-remove-all-adjacent-duplicates-in-string-ii/)
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) · [Lời giải 4 ngôn ngữ](../../medium/1209-remove-all-adjacent-duplicates-in-string-ii/) · **[▶ Xem hoạt hình](../../medium/1209-remove-all-adjacent-duplicates-in-string-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4430,7 +4430,7 @@ flowchart LR
 
 ## <a id="p1249"></a>1249. Minimum Remove to Make Valid Parentheses
 
-**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/1249-minimum-remove-to-make-valid-parentheses/)
+**Độ khó:** Trung bình · **Tag:** String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/) · [Lời giải 4 ngôn ngữ](../../medium/1249-minimum-remove-to-make-valid-parentheses/) · **[▶ Xem hoạt hình](../../medium/1249-minimum-remove-to-make-valid-parentheses/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4543,7 +4543,7 @@ flowchart LR
 
 ## <a id="p1381"></a>1381. Design a Stack With Increment Operation
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-stack-with-increment-operation/) · [Lời giải 4 ngôn ngữ](../../medium/1381-design-a-stack-with-increment-operation/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Design · [Đề bài trên LeetCode](https://leetcode.com/problems/design-a-stack-with-increment-operation/) · [Lời giải 4 ngôn ngữ](../../medium/1381-design-a-stack-with-increment-operation/) · **[▶ Xem hoạt hình](../../medium/1381-design-a-stack-with-increment-operation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4664,7 +4664,7 @@ stateDiagram-v2
 
 ## <a id="p1441"></a>1441. Build an Array With Stack Operations
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/build-an-array-with-stack-operations/) · [Lời giải 4 ngôn ngữ](../../medium/1441-build-an-array-with-stack-operations/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/build-an-array-with-stack-operations/) · [Lời giải 4 ngôn ngữ](../../medium/1441-build-an-array-with-stack-operations/) · **[▶ Xem hoạt hình](../../medium/1441-build-an-array-with-stack-operations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4768,7 +4768,7 @@ flowchart TD
 
 ## <a id="p1475"></a>1475. Final Prices With a Special Discount in a Shop
 
-**Độ khó:** Dễ · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) · [Lời giải 4 ngôn ngữ](../../easy/1475-final-prices-with-a-special-discount-in-a-shop/)
+**Độ khó:** Dễ · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/final-prices-with-a-special-discount-in-a-shop/) · [Lời giải 4 ngôn ngữ](../../easy/1475-final-prices-with-a-special-discount-in-a-shop/) · **[▶ Xem hoạt hình](../../easy/1475-final-prices-with-a-special-discount-in-a-shop/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4876,7 +4876,7 @@ flowchart TD
 
 ## <a id="p1504"></a>1504. Count Submatrices With All Ones
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-all-ones/) · [Lời giải 4 ngôn ngữ](../../medium/1504-count-submatrices-with-all-ones/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Stack, Matrix, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/count-submatrices-with-all-ones/) · [Lời giải 4 ngôn ngữ](../../medium/1504-count-submatrices-with-all-ones/) · **[▶ Xem hoạt hình](../../medium/1504-count-submatrices-with-all-ones/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4991,7 +4991,7 @@ flowchart TD
 
 ## <a id="p1673"></a>1673. Find the Most Competitive Subsequence
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-most-competitive-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/1673-find-the-most-competitive-subsequence/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Greedy, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-most-competitive-subsequence/) · [Lời giải 4 ngôn ngữ](../../medium/1673-find-the-most-competitive-subsequence/) · **[▶ Xem hoạt hình](../../medium/1673-find-the-most-competitive-subsequence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5103,7 +5103,7 @@ flowchart TD
 
 ## <a id="p1696"></a>1696. Jump Game VI
 
-**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/jump-game-vi/) · [Lời giải 4 ngôn ngữ](../../medium/1696-jump-game-vi/)
+**Độ khó:** Trung bình · **Tag:** Array, Dynamic Programming, Queue, Heap (Priority Queue), Monotonic Queue · [Đề bài trên LeetCode](https://leetcode.com/problems/jump-game-vi/) · [Lời giải 4 ngôn ngữ](../../medium/1696-jump-game-vi/) · **[▶ Xem hoạt hình](../../medium/1696-jump-game-vi/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5333,7 +5333,7 @@ Kết quả `[2, 1, 1.5, -1]`. Ở xe 0, ứng viên đúng là xe 3, đầu đo
 
 ## <a id="p1856"></a>1856. Maximum Subarray Min-Product
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack, Prefix Sum, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-min-product/) · [Lời giải 4 ngôn ngữ](../../medium/1856-maximum-subarray-min-product/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack, Prefix Sum, Cartesian Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-subarray-min-product/) · [Lời giải 4 ngôn ngữ](../../medium/1856-maximum-subarray-min-product/) · **[▶ Xem hoạt hình](../../medium/1856-maximum-subarray-min-product/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5571,7 +5571,7 @@ flowchart TD
 
 ## <a id="p1910"></a>1910. Remove All Occurrences of a Substring
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/) · [Lời giải 4 ngôn ngữ](../../medium/1910-remove-all-occurrences-of-a-substring/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-all-occurrences-of-a-substring/) · [Lời giải 4 ngôn ngữ](../../medium/1910-remove-all-occurrences-of-a-substring/) · **[▶ Xem hoạt hình](../../medium/1910-remove-all-occurrences-of-a-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5794,7 +5794,7 @@ Kết quả `[3, 1, 2, 1, 1, 0]`.
 
 ## <a id="p1963"></a>1963. Minimum Number of Swaps to Make the String Balanced
 
-**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) · [Lời giải 4 ngôn ngữ](../../medium/1963-minimum-number-of-swaps-to-make-the-string-balanced/)
+**Độ khó:** Trung bình · **Tag:** Two Pointers, String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) · [Lời giải 4 ngôn ngữ](../../medium/1963-minimum-number-of-swaps-to-make-the-string-balanced/) · **[▶ Xem hoạt hình](../../medium/1963-minimum-number-of-swaps-to-make-the-string-balanced/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5901,7 +5901,7 @@ flowchart TD
 
 ## <a id="p2104"></a>2104. Sum of Subarray Ranges
 
-**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2104-sum-of-subarray-ranges/)
+**Độ khó:** Trung bình · **Tag:** Array, Stack, Monotonic Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-subarray-ranges/) · [Lời giải 4 ngôn ngữ](../../medium/2104-sum-of-subarray-ranges/) · **[▶ Xem hoạt hình](../../medium/2104-sum-of-subarray-ranges/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6008,7 +6008,7 @@ Làm tương tự cho phần min: sáu mảng con `[3]`, `[1]`, `[2]`, `[3,1]`, 
 
 ## <a id="p2116"></a>2116. Check if a Parentheses String Can Be Valid
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/) · [Lời giải 4 ngôn ngữ](../../medium/2116-check-if-a-parentheses-string-can-be-valid/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Greedy, Bracket Sequences · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/) · [Lời giải 4 ngôn ngữ](../../medium/2116-check-if-a-parentheses-string-can-be-valid/) · **[▶ Xem hoạt hình](../../medium/2116-check-if-a-parentheses-string-can-be-valid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6232,7 +6232,7 @@ flowchart TD
 
 ## <a id="p2211"></a>2211. Count Collisions on a Road
 
-**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-collisions-on-a-road/) · [Lời giải 4 ngôn ngữ](../../medium/2211-count-collisions-on-a-road/)
+**Độ khó:** Trung bình · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-collisions-on-a-road/) · [Lời giải 4 ngôn ngữ](../../medium/2211-count-collisions-on-a-road/) · **[▶ Xem hoạt hình](../../medium/2211-count-collisions-on-a-road/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6446,7 +6446,7 @@ Kiểm tra: các mảng con nhận chỉ số 2 làm min là `[0..2], [0..3], [1
 
 ## <a id="p2289"></a>2289. Steps to Make Array Non-decreasing
 
-**Độ khó:** Trung bình · **Tag:** Array, Linked List, Dynamic Programming, Stack, Monotonic Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/steps-to-make-array-non-decreasing/) · [Lời giải 4 ngôn ngữ](../../medium/2289-steps-to-make-array-non-decreasing/)
+**Độ khó:** Trung bình · **Tag:** Array, Linked List, Dynamic Programming, Stack, Monotonic Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/steps-to-make-array-non-decreasing/) · [Lời giải 4 ngôn ngữ](../../medium/2289-steps-to-make-array-non-decreasing/) · **[▶ Xem hoạt hình](../../medium/2289-steps-to-make-array-non-decreasing/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6670,7 +6670,7 @@ Phần tử còn lại trong ngăn xếp khi kết thúc có biên phải là `n
 
 ## <a id="p2375"></a>2375. Construct Smallest Number From DI String
 
-**Độ khó:** Trung bình · **Tag:** String, Backtracking, Stack, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-smallest-number-from-di-string/) · [Lời giải 4 ngôn ngữ](../../medium/2375-construct-smallest-number-from-di-string/)
+**Độ khó:** Trung bình · **Tag:** String, Backtracking, Stack, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/construct-smallest-number-from-di-string/) · [Lời giải 4 ngôn ngữ](../../medium/2375-construct-smallest-number-from-di-string/) · **[▶ Xem hoạt hình](../../medium/2375-construct-smallest-number-from-di-string/animation.html)**
 
 ### Bài toán hỏi gì
 

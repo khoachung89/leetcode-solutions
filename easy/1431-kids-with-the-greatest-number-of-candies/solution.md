@@ -1,6 +1,6 @@
 # 1431. Kids With the Greatest Number of Candies
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 
