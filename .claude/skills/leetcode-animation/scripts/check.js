@@ -6,16 +6,19 @@
    node check.js --phone 1313         the sheet shows the phone layout (360 px), actual size
    node check.js --audit [1313 ...]   layout check only, of the pages as they are (no numbers = every page)
 
+   A short form in build/anim-src/NNNN.txt that is newer than tools/anim/NNNN.js is expanded first (short.md).
    Results go to build/anim-check/ (ignored by git): NNNN.png is the contact sheet, NNNN.ok says this
    exact version passed. ship.sh refuses an animation without it. Exit code 1 = something is wrong.
-   Chrome is searched in the usual places; set CHROME to point at another one. */
+   Chrome is searched in the usual places; set CHROME to point at another one. Without a Chrome that starts,
+   or with LITE=1, lite.js does the same job with jsdom and estimated letter widths. */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), { spawn, spawnSync } = require("child_process"), { pathToFileURL } = require("url");
 const git = spawnSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" });
 const ROOT = path.resolve(git.stdout.trim()), OUT = path.join(ROOT, "build", "anim-check"), TMP = path.join(OUT, "tmp-" + process.pid);
 const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), audit = flags.includes("--audit"), phoneSheet = flags.includes("--phone"), sample = (flags.find((f) => f.startsWith("--sample=")) || "=main").split("=")[1];
 let ids = process.argv.slice(2).filter((a) => /^\d+$/.test(a)).map((a) => a.padStart(4, "0"));
 const CHROME = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((p) => p && fs.existsSync(p));
-if (!CHROME) { console.error("Chrome not found: set CHROME=/path/to/chrome"); process.exit(1); }
+const TOOLS = path.resolve(process.env.ANIM_TOOLS || path.join(ROOT, "build", "anim-tools")), ROOT_USER = process.getuid && process.getuid() === 0 ? ["--no-sandbox"] : []; // Chrome refuses root otherwise
+let lite = !!process.env.LITE || !CHROME;
 
 const folders = {};
 for (const d of ["easy", "medium", "hard"]) for (const f of fs.readdirSync(path.join(ROOT, d))) folders[f.slice(0, 4)] = path.join(ROOT, d, f);
@@ -62,7 +65,7 @@ function chrome(id, tag, width, names, sheet, tries = 2) {
       .replace("</head>", () => `<style>${phone}</style></head>`)
       .replace("window.animation = {", () => "window.PROBLEM_ = PROBLEM; window.animation = {")
       .replace("</body>", () => `<script>(${probe})(${JSON.stringify(names)},${sheet},${audit ? 5 : 25})</script></body>`));
-    const args = ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${prof}`, "--virtual-time-budget=4000", `--window-size=${width === 360 ? 500 : width},${sheet ? process.env.H || 1100 : 900}`, sheet ? `--screenshot=${path.join(OUT, id + ".png")}` : "--dump-dom", pathToFileURL(f).href];
+    const args = ["--headless=new", ...ROOT_USER, "--disable-gpu", "--hide-scrollbars", "--no-first-run", `--user-data-dir=${prof}`, "--virtual-time-budget=4000", `--window-size=${width === 360 ? 500 : width},${sheet ? process.env.H || 1100 : 900}`, sheet ? `--screenshot=${path.join(OUT, id + ".png")}` : "--dump-dom", pathToFileURL(f).href];
     const p = spawn(CHROME, args, { stdio: ["ignore", "pipe", "ignore"] }), timer = setTimeout(() => p.kill(), 45000);
     let o = "";
     p.stdout.on("data", (d) => (o += d));
@@ -78,10 +81,27 @@ function chrome(id, tag, width, names, sheet, tries = 2) {
   });
 }
 
-const run = (cmd, args) => new Promise((done) => { const p = spawn(cmd, args, { cwd: ROOT }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.stderr.on("data", (d) => (o += d)); p.on("close", (code) => done([code, o])); });
+const run = (cmd, args, env = {}) => new Promise((done) => { const p = spawn(cmd, args, { cwd: ROOT, env: { ...process.env, ...env } }); let o = ""; p.stdout.on("data", (d) => (o += d)); p.stderr.on("data", (d) => (o += d)); p.on("close", (code) => done([code, o])); });
+/* A Chrome that hangs would cost 90 s per page before it says NO REPORT, so try it on an empty page first. */
+const starts = () => new Promise((done) => {
+  const p = spawn(CHROME, ["--headless=new", ...ROOT_USER, "--disable-gpu", "--no-first-run", `--user-data-dir=${path.join(TMP, "start")}`, "--dump-dom", "data:text/html,<p>ready</p>"], { stdio: ["ignore", "pipe", "ignore"] }), timer = setTimeout(() => { p.kill("SIGKILL"); p.stdout.destroy(); done(false); }, 15000);
+  let o = "";
+  p.stdout.on("data", (d) => (o += d));
+  p.on("error", () => done(false));
+  p.on("close", () => { clearTimeout(timer); done(o.includes("ready")); });
+});
+async function liteCheck(id) {
+  const [, text] = await run(process.execPath, [path.join(__dirname, "lite.js"), id, page(id), source(id), audit ? "-" : path.join(OUT, id + ".png"), sample, phoneSheet ? "1" : "0", audit ? "3" : "12"], { ANIM_TOOLS: TOOLS });
+  const m = text.match(/REPORT([\s\S]*)END/), none = { runs: 0, bad: ["NO REPORT: " + text.trim().split("\n").slice(0, 6).join(" ")], more: 0 };
+  return m ? JSON.parse(m[1]) : [none, none];
+}
 let failed = 0;
 async function one(id) {
-  const lines = [], ok = path.join(OUT, id + ".ok");
+  const lines = [], ok = path.join(OUT, id + ".ok"), short = path.join(ROOT, "build", "anim-src", id + ".txt"), time = (f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0);
+  if (!audit && time(short) > time(source(id))) {
+    const [code, text] = await run(process.execPath, [path.join(__dirname, "expand.js"), id]);
+    if (code) { failed++; return console.log(`${id} FAIL short form\n${text.split("\n").filter((l) => !/^\s+at /.test(l)).slice(0, 10).join("\n")}`); }
+  }
   if (!folders[id] || !fs.existsSync(source(id))) { failed++; return console.log(`${id} FAIL no tools/anim/${id}.js or no problem folder`); }
   if (!audit) {
     fs.rmSync(ok, { force: true });
@@ -90,9 +110,8 @@ async function one(id) {
     if (code) { failed++; return console.log(`${id} FAIL build\n${lines.join("\n")}\n`); }
   }
   const names = [...Object.keys(new Function(fs.readFileSync(source(id), "utf8") + "\nreturn PROBLEM")().samples), "random"];
-  const jobs = [360, 1120].map((w) => chrome(id, w, w, names, false));
-  if (!audit) jobs.push(chrome(id, "sheet", 1200, [sample], true));
-  const [phone, desk] = await Promise.all(jobs);
+  const chromeCheck = () => Promise.all([...[360, 1120].map((w) => chrome(id, w, w, names, false)), ...(audit ? [] : [chrome(id, "sheet", 1200, [sample], true)])]);
+  const [phone, desk] = await (lite ? liteCheck(id) : chromeCheck());
   for (const [w, r] of [[360, phone], [1120, desk]]) if (r.bad.length) lines.push(`  ${w}px: ${r.bad.join(" | ")}${r.more ? ` | +${r.more} more` : ""}`);
   const bad = phone.bad.length + desk.bad.length;
   if (bad) failed++;
@@ -107,6 +126,11 @@ if (flags.includes("--verify")) { // used by ship.sh: did this exact version pas
 }
 fs.mkdirSync(TMP, { recursive: true });
 (async () => {
+  if (!lite && !(await starts())) { lite = true; console.log(`Chrome does not start here (${CHROME})`); }
+  if (lite) {
+    if (!["jsdom", "@resvg/resvg-js"].every((m) => fs.existsSync(path.join(TOOLS, "node_modules", m)))) { console.error("No Chrome that works. Set CHROME=/path/to/chrome, or get the check without a browser once with: npm i --prefix build/anim-tools jsdom @resvg/resvg-js"); process.exit(1); }
+    console.log("checking without a browser: letter widths are estimates");
+  }
   const queue = [...ids], total = ids.length;
   await Promise.all(Array.from({ length: Number(process.env.JOBS) || (audit ? 6 : 3) }, async () => { while (queue.length) await one(queue.shift()); }));
   try { fs.rmSync(TMP, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}

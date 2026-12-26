@@ -93,6 +93,7 @@ Mở file cùng dạng trong `tools/anim/`, chép phần `draw` rồi sửa.
 | Tổng dồn, lớn nhất phía sau | 1365; 1299, 3904 |
 | Sắp xếp, thứ hạng, tham lam | 1122, 1331, 1356, 1389, 1403 |
 | Bit | 0693, 0762, 0868, 1009, 1342 |
+| Lưới số, sàng | 0204 |
 | Chữ số, cộng cột, ngày tháng | 0989, 1281, 1295, 1317; 1154, 1185, 1360 |
 | Quy hoạch động | 0746, 1137 |
 | Chuỗi, từ | 0819, 0824, 0929, 1108, 1160, 1309 |
