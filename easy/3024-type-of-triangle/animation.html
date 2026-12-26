@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3024. Type of Triangle: hoạt hình lời giải</title>
+<meta name="claude:search" content="A step-by-step animation, in Vietnamese and English, of LeetCode 3024, Type of Triangle. Sort the three sides. They form a triangle only if the two short ones together are longer than the longest, and equal neighbours then tell the type. Viewers play, pause, step or scrub, switch language, change speed and try random three sides from 1 to 12.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#ffffff, #0f1217); --ink: light-dark(#10131a, #eceef2); --soft: light-dark(#5a606c, #a3aab6); --line: light-dark(#cfd4dc, #363d49); --pane: light-dark(#f3f5f8, #181d25); --red: light-dark(#c1121f, #ff7b80); --g0: light-dark(#0b4f8a, #6db3f2); --g1: light-dark(#a85400, #f2a65a); --g2: light-dark(#00756a, #4fd1c0); --g3: light-dark(#7a3ea1, #cf9bf0); --g4: light-dark(#5b6b00, #c3d44e); --blue: var(--g0); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Literata, Georgia, "Times New Roman", serif; overflow-x: clip; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 14px 0 10px; }
+header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; }
+header .links a { padding: 10px 0; }
+#lang { display: flex; margin-left: auto; border: 1px solid var(--line); border-radius: 8px; overflow: clip; }
+#lang button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: var(--pane); color: var(--soft); }
+#lang button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#lang button:focus-visible { outline-offset: -4px; }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.08; font-weight: 600; margin: 4px 0 0; letter-spacing: -.01em; }
+
+#parts { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+#parts button { background: none; border: 0; border-bottom: 4px solid transparent; min-height: 44px; padding: 6px 4px; color: var(--soft); }
+#parts button[aria-current] { color: var(--ink); font-weight: 600; border-color: var(--red); }
+
+#say { padding: 14px 0 6px; }
+#say b { color: var(--red); font-weight: 600; }
+#say h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
+#say p { margin: 0; max-width: 72ch; }
+#calc { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; margin-bottom: 8px; font-size: 16px; }
+#calc div { padding: 2px 10px; border-radius: 6px; border: 2px solid var(--g); font-variant-numeric: tabular-nums; }
+#calc strong { color: var(--g); }
+
+#scene { display: block; width: 100%; font-variant-numeric: tabular-nums; }
+#scene * { vector-effect: non-scaling-stroke; }
+#scene text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); white-space: pre; transition: fill .3s; }
+#scene .s { transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .3s; }
+#scene rect { transition: x .55s, y .55s, width .55s, height .55s, fill .3s, stroke .3s; }
+#scene path { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: d .55s cubic-bezier(.4, 0, .2, 1), stroke .3s, opacity .3s; }
+#scene .new { animation: appear .4s; }
+@keyframes appear { from { opacity: 0; } }
+
+#play { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line); }
+#play .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding-block: 8px; }
+#play .keys { display: flex; gap: 6px; }
+#play button, #play select, #samples button { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--pane); padding: 0 10px; }
+#play svg { width: 20px; height: 20px; fill: currentColor; display: block; margin: auto; }
+#play #go { background: var(--red); border-color: var(--red); color: var(--bg); min-width: 60px; }
+#seek { width: 100%; height: 32px; accent-color: var(--red); margin: 0; }
+#count { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#play .right { display: flex; align-items: center; gap: 10px; }
+
+#samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 0; margin-top: 10px; border-top: 1px solid var(--line); }
+#samples button[aria-pressed=true] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+#samples #big { margin-left: auto; }
+.code { background: var(--pane); padding: 20px 0 28px; }
+.code h2 { font-size: 21px; margin: 0 0 8px; font-weight: 600; }
+.code p { margin: 0 0 10px; color: var(--soft); font-size: 15px; }
+#src { margin: 0; overflow-x: auto; font: 14px/1.6 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+#src span { display: block; width: max-content; min-width: 100%; padding: 0 10px; border-left: 4px solid transparent; white-space: pre; }
+#src .on { border-color: var(--red); background: color-mix(in srgb, var(--red) 13%, transparent); }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header { padding: 4px 0; }
+  header .links { gap: 0 14px; font-size: 14px; }
+  #lang button { padding: 0 6px; }
+  h1 { font-size: clamp(18px, 5.6vw, 26px); }
+  #parts button { font-size: 15px; }
+  #say { padding-top: 8px; }
+  #say h2 { font-size: 18px; }
+  #calc { font-size: 15px; }
+  #play .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding-block: 4px 8px; }
+  #play .right { display: contents; }
+  #seek { grid-column: 1; grid-row: 1; height: 28px; }
+  #count { grid-column: 2; grid-row: 1; }
+  #play .keys { grid-column: 1; grid-row: 2; }
+  #speed { grid-column: 2; grid-row: 2; }
+  #samples #big { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, #scene * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="links"><a id="back" href="solution.md">← Lời giải viết</a><a id="leet" href="https://leetcode.com/problems/type-of-triangle/">Đề LeetCode</a>
+    <div id="lang" role="group" aria-label="Ngôn ngữ / Language"><button lang="vi" aria-label="Tiếng Việt">VI</button><button lang="en" aria-label="English">EN</button></div></div>
+  <h1 id="title">3024. Type of Triangle</h1>
+</header>
+<nav id="parts"></nav>
+<main>
+<div id="say"><h2></h2><p></p></div>
+<div id="calc"></div>
+<svg id="scene" role="img"></svg>
+<div id="samples"></div>
+</main>
+</div>
+<section class="code"><div class="wrap">
+  <h2></h2>
+  <p></p>
+  <div id="src"></div>
+</div></section>
+<div id="play"><div class="wrap">
+  <div class="keys">
+    <button id="first"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+    <button id="go"></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+  </div>
+  <input id="seek" type="range" min="0" value="0">
+  <div class="right"><span id="count"></span>
+  <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2.5">2.5×</option></select></div>
+</div></div>
+
+<script>
+{
+/* ---------- this problem: record(input) runs the algorithm once and keeps a picture of every step; draw(step, g) paints one ---------- */
+
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 3024, Type of Triangle. Sort the three sides. They form a triangle only if the two short ones together are longer than the longest, and equal neighbours then tell the type. Viewers play, pause, step or scrub, switch language, change speed and try random three sides from 1 to 12.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[4, 9, 4]] },
+    ex1: { name: ["Tam giác thường", "All sides different"], input: [[4, 3, 5]] },
+    ex2: { name: ["Tam giác cân", "Two equal sides"], input: [[5, 3, 5]] },
+    ex3: { name: ["Tam giác đều", "All sides equal"], input: [[6, 6, 6]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const a = r(2, 12), k = r(0, 9), b = k < 2 ? a : r(1, 12), c = k < 5 ? a : r(1, 12); return [r(0, 1) ? [a, b, c] : [c, a, b]];
+  },
+  code: [
+    "a, b, c = sorted(nums)",
+    "if a + b <= c:",
+    "    return \"none\"",
+    "if a == c:",
+    "    return \"equilateral\"",
+    "if a == b or b == c:",
+    "    return \"isosceles\"",
+    "return \"scalene\"",
+  ],
+
+  record([N]) {
+    const steps = [],
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const o = [0, 1, 2].sort((i, j) => N[i] - N[j] || i - j), [a, b, c] = o.map((i) => N[i]), none = a + b <= c, answer = none ? "none" : a === c ? "equilateral" : a === b || b === c ? "isosceles" : "scalene";
+    const [p, q, s] = N, ok = p + q > s && p + s > q && q + s > p, plain = !ok ? "none" : ["", "equilateral", "isosceles", "scalene"][new Set(N).size];
+    if (plain !== answer) throw new Error("recorded run differs from checking all three inequalities");
+    const NAME = { none: ["không phải tam giác", "not a triangle"], equilateral: ["tam giác đều", "equilateral"], isosceles: ["tam giác cân", "isosceles"], scalene: ["tam giác thường", "scalene"] }[answer], eq = new Set(N).size, look3 = ["", ["tam giác đều", "equilateral"], ["tam giác cân", "isosceles"], ["tam giác thường", "scalene"]][eq];
+    push(0, ["Ba cạnh này tạo thành tam giác gì?", "What triangle do these three sides make?"], ["<b>Đều</b>: ba cạnh bằng nhau. <b>Cân</b>: đúng hai cạnh bằng nhau. <b>Thường</b>: khác nhau hết. Cũng có thể <b>không ghép được</b>.", "<b>Equilateral</b>: all equal. <b>Isosceles</b>: exactly two equal. <b>Scalene</b>: all different. Or they may <b>not close up</b> at all."], { ord: [0, 1, 2] });
+    push(0, [`Đáp án của ví dụ này: ${NAME[0]}`, `This example's answer: ${NAME[1]}`], none ? [`Hai cạnh ${a} và ${b} không đủ dài để khép lại trên cạnh ${c}. Trả về “none”.`, `Sides ${a} and ${b} are too short to meet above side ${c}. Return “none”.`] : [`Ghép được, và trả về “${answer}”.`, `They close up, and the result is “${answer}”.`], { ord: [0, 1, 2], shape: 1 });
+    push(1, none ? ["Chỉ cần xem cạnh nào bằng nhau?", "Just see which sides are equal?"] : ["Kiểm tra cả ba tổng?", "Check all three sums?"], none ? [`${eq === 3 ? "Ba cạnh khác nhau" : eq === 2 ? "Có hai cạnh bằng nhau" : "Ba cạnh bằng nhau"} nên dễ trả lời “${look3[0]}”. <b>Sai</b>: ${a} + ${b} = ${a + b}, không vượt quá ${c}, nên chẳng có tam giác nào.`, `${eq === 3 ? "All sides differ" : eq === 2 ? "Two sides are equal" : "All sides are equal"}, so “${look3[1]}” is tempting. <b>Wrong</b>: ${a} + ${b} = ${a + b} is not more than ${c}, so there is no triangle.`] : [`Tổng hai cạnh bất kỳ phải lớn hơn cạnh còn lại, tức là <b>ba</b> phép so. Viết đủ cả ba thì đúng, nhưng dài và dễ sót.`, `Any two sides together must be longer than the third, which is <b>three</b> checks. Writing them all is correct, but long and easy to get wrong.`], { ord: [0, 1, 2], shape: none ? 1 : 0 });
+    push(1, ["Sắp xếp thì chỉ còn một phép so", "After sorting, one check is enough"], ["Cạnh dài nhất là cạnh khó khép nhất. Nếu <b>hai cạnh ngắn cộng lại dài hơn nó</b> thì hai điều kiện kia tự đúng.", "The longest side is the hardest to close. If the <b>two short sides together are longer</b>, the other two conditions hold by themselves."], { ord: [0, 1, 2] });
+    push(2, [`Sắp xếp: ${a} ≤ ${b} ≤ ${c}`, `Sort: ${a} ≤ ${b} ≤ ${c}`], ["Hai cạnh bằng nhau, nếu có, giờ nằm sát nhau.", "Equal sides, if any, are now next to each other."], { ord: o, abc: 1, lines: [0] });
+    push(2, [`${a} + ${b} = ${a + b} ${none ? "≤" : ">"} ${c}: ${none ? "không khép được" : "khép được"}`, `${a} + ${b} = ${a + b} ${none ? "≤" : ">"} ${c}: ${none ? "it does not close" : "it closes"}`], none ? [a + b === c ? "Vừa khít thì ba cạnh nằm bẹp trên một đường thẳng. Trả về “none”." : `Còn hở <b>${c - a - b}</b>. Trả về “none”, không cần xem cạnh nào bằng nhau.`, a + b === c ? "An exact fit leaves all three flat on one line. Return “none”." : `A gap of <b>${c - a - b}</b> remains. Return “none”, whichever sides are equal.`] : ["Đây là tam giác thật. Giờ mới xem đến các cạnh bằng nhau.", "It is a real triangle. Only now look at which sides are equal."], { ord: o, abc: 1, join: 1, shape: 1, lines: none ? [1, 2] : [1] });
+    if (!none) {
+      push(2, a === c ? [`Ngắn nhất = dài nhất = ${a}: đều`, `Shortest = longest = ${a}: equilateral`] : [`${a} khác ${c}: không đều`, `${a} is not ${c}: not equilateral`], a === c ? ["Cạnh ở giữa bị kẹp giữa hai số bằng nhau nên cũng bằng.", "The middle side is squeezed between two equal ones, so it is equal too."] : ["Ngắn nhất và dài nhất đã khác nhau thì không thể bằng nhau cả ba.", "If the shortest and the longest differ, all three cannot be equal."], { ord: o, abc: 1, join: 1, shape: 1, cmp: [0, 2], lines: a === c ? [3, 4] : [3] });
+      if (a !== c) push(2, answer === "isosceles" ? [`Hai cạnh kề nhau cùng bằng ${b}: cân`, `Two neighbours are both ${b}: isosceles`] : [`${a}, ${b}, ${c} khác nhau hết: thường`, `${a}, ${b}, ${c} all differ: scalene`], answer === "isosceles" ? ["Đã sắp xếp nên chỉ cần so các cạnh đứng cạnh nhau.", "After sorting, comparing neighbours is enough."] : ["Không cặp kề nhau nào bằng nhau.", "No two neighbours are equal."], { ord: o, abc: 1, join: 1, shape: 1, cmp: answer === "isosceles" ? (a === b ? [0, 1] : [1, 2]) : [0, 1, 2], lines: answer === "isosceles" ? [5, 6] : [5, 7] });
+    }
+    end([`<b>${NAME[0][0].toUpperCase() + NAME[0].slice(1)}</b>: trả về “${answer}”.`, `<b>${NAME[1][0].toUpperCase() + NAME[1].slice(1)}</b>: return “${answer}”.`], ["Chỉ có ba số: <b>O(1)</b>.", "Only three numbers: <b>O(1)</b>."], ["<b>Sắp xếp</b> biến ba điều kiện thành một. Và kiểm tra <b>có phải tam giác không</b> trước khi phân loại.", "<b>Sorting</b> turns three conditions into one. And check <b>whether it is a triangle</b> before naming its type."], { ord: o, abc: 1, join: 1, shape: 1, lines: [{ none: 2, equilateral: 4, isosceles: 6, scalene: 7 }[answer]] });
+    return { answer, steps, N, o, a, b, c, none };
+  },
+
+  draw(st, g, { N, o, a, b, c, none, answer }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    const u = (W - 70) / Math.max(c, a + b, 1), rowY = {}, x0 = 40;
+    y += 4;
+    st.ord.forEach((i, k) => {
+      const v = N[i], hot = st.cmp && st.cmp.includes(k), yy = y + 15; rowY[k] = yy;
+      g.box("s" + i, x0 + v * u / 2, yy, v * u, 24, { t: v, size: 16, bold: true, r: 5, c: hot ? "g1" : ["g0", "g3", "g4"][o.indexOf(i)], fill: hot ? "solid" : "tint", ink: hot ? undefined : "ink" });
+      if (st.abc) g.text("n" + k, x0 - 14, yy, "abc"[k], { size: 16, bold: true, c: "ink" });
+      y += 31;
+    });
+    if (st.join) {
+      y += 6; const yy = y + 15;
+      g.text("jl", x0 - 5, yy, "a + b", { size: 13.5, a: "end" });
+      g.box("ja", x0 + a * u / 2, yy, a * u, 24, { t: a, size: 16, bold: true, r: 5, c: "g0", fill: "tint", ink: "ink" });
+      g.box("jb", x0 + a * u + b * u / 2, yy, b * u, 24, { t: b, size: 16, bold: true, r: 5, c: "g3", fill: "tint", ink: "ink" });
+      const xc = x0 + c * u; const lc = { c: none ? "red" : "g2", w: 3 }; g.line("jc", xc, rowY[2] + 13, xc, yy - 13, lc); g.line("jd", xc, yy + 13, xc, yy + 21, lc);
+      y += 38;
+    }
+    if (st.shape) {
+      const w = Math.min(W - 60, 240), k = w / Math.max(c, 1), xl = W / 2 - w / 2, xr = W / 2 + w / 2, px = none ? 0 : (a * a - b * b + c * c) / (2 * c), H = none ? 34 : Math.max(0, Math.sqrt(Math.max(0, a * a - px * px))) * k, base = y + 16 + H, col = none ? "red" : "g2";
+      g.line("tc", xl, base, xr, base, { c: "g4", w: 5 });
+      if (none) { const t = a + b === c ? 0 : .32, L = (len) => [Math.cos(t) * len * k, Math.sin(t) * len * k], [ax, ay] = L(a), [bx, by] = L(b), up = t ? 0 : 9; g.line("ta", xl, base - up, xl + ax, base - ay - up, { c: "g0", w: 5 }); g.line("tb", xr, base - up, xr - bx, base - by - up, { c: "g3", w: 5 }); }
+      else { const X = xl + px * k, Y = base - H; g.line("ta", xl, base, X, Y, { c: "g0", w: 5 }); g.line("tb", xr, base, X, Y, { c: "g3", w: 5 }); }
+      y = base + 12;
+      note("sh", none ? (a + b === c ? ["nằm bẹp, không có tam giác", "flat, no triangle"] : ["hai đầu không chạm nhau", "the two ends do not meet"]) : ["ba cạnh khép kín", "the three sides close up"], { size: 14, c: col, bold: true });
+    }
+    if (st.done) ans(answer);
+    g.text("floor", 0, y, "");
+  },
+};
+
+/* ---------- shared player (tools/anim/shell.html): words are [Vietnamese, English] pairs ---------- */
+
+const $ = (id) => document.getElementById(id);
+const UI = {
+  parts: [["Bài toán", "Problem"], ["Cái bẫy", "The trap"], ["Lời giải", "Solution"], ["Kết quả", "Result"]],
+  partsLabel: ["Các phần", "Sections"], leet: ["Đề LeetCode", "On LeetCode"],
+  codeTitle: ["Đoạn code đang chạy", "The code being run"],
+  codeNote: ["Python rút gọn từ solution.py. Dòng được tô là dòng ứng với bước đang xem.", "Python, shortened from solution.py. The highlighted lines belong to the step on screen."],
+  samples: ["Ví dụ:", "Examples:"], big: ["Phóng to hình", "Enlarge picture"], random: ["Ngẫu nhiên", "Random"],
+  first: ["Về đầu", "Back to start"], prev: ["Bước trước", "Previous step"], next: ["Bước sau", "Next step"], seek: ["Kéo tới bước", "Go to step"], speed: ["Tốc độ", "Speed"],
+  play: ["Phát", "Play"], pause: ["Tạm dừng", "Pause"], again: ["Xem lại từ đầu", "Watch again"],
+  step: ["Bước", "Step"], doc: ["hoạt hình lời giải", "animated solution"],
+};
+let lang = 0;
+try { lang = localStorage.getItem("anim-lang") === "en" ? 1 : 0; } catch {}
+const t = (x) => Array.isArray(x) ? x[lang] : x;
+const plain = (x) => t(x).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const backVi = $("back").textContent, backEn = $("back").getAttribute("href") === "solution.md" ? "← Written solution" : "← Back to the book";
+let run, at = 0, playing = false, timer = 0, zoom = 1, height = 0, chosen = "main";
+
+/* The pen handed to draw(). Every shape has a key; a shape that keeps its key glides to its new place. */
+const NS = "http://www.w3.org/2000/svg";
+const layers = [0, 1, 2].map(() => $("scene").appendChild(document.createElementNS(NS, "g")));
+let shapes = new Map();
+const ink = (c) => `var(--${c})`;
+const FILL = { pane: () => "var(--pane)", tint: (c) => `color-mix(in srgb, ${ink(c)} 20%, var(--bg))`, solid: ink, none: () => "none" };
+
+function pen(W, live) {
+  const g = { W, H: 0, t };
+  const seen = new Set();
+  const grow = (y) => { if (y > g.H) g.H = y; };
+  const make = (key, layer, html) => {
+    seen.add(key);
+    let e = shapes.get(key);
+    const fresh = !e;
+    if (fresh) {
+      e = document.createElementNS(NS, "g");
+      e.innerHTML = html;
+      e.setAttribute("class", "s new");
+      // A box on layer 0 is a backdrop: it goes under the lines already there.
+      if (!layer && html[1] === "r") layers[0].prepend(e); else layers[layer].append(e);
+      shapes.set(key, e);
+    }
+    return [e, fresh];
+  };
+  const place = (e, fresh, x, y, o) => {
+    const to = `translate(${x}px, ${y}px) scale(${o.pop ? 1.12 : 1})`;
+    if (fresh && o.from && !calm) { e.style.transform = `translate(${o.from[0]}px, ${o.from[1]}px)`; e.getBoundingClientRect(); }
+    e.style.transform = to;
+    e.style.opacity = o.dim ? (o.dim === true ? .32 : o.dim) : 1;
+  };
+  /* Box centred on x, y. o: t text, c colour, on thick edge, fill, size, dim, pop, r corner, dash, ink text colour, layer, from [x, y] */
+  g.box = (key, x, y, w, h, o = {}) => {
+    grow(y + h / 2 + 3);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 1, "<rect/><text/>");
+    const [rect, text] = e.children, c = o.c || "line";
+    Object.assign(rect.style, { x: -w / 2 + "px", y: -h / 2 + "px", width: Math.max(0, w) + "px", height: Math.max(0, h) + "px", fill: FILL[o.fill || "pane"](c), stroke: ink(c), strokeWidth: o.on ? 3 : o.edge ?? 1, strokeDasharray: o.dash ? "5 4" : "none" });
+    rect.setAttribute("rx", o.r ?? 6);
+    text.textContent = o.t === undefined ? "" : t(o.t);
+    text.style.fontSize = (o.size || Math.min(w, h) * .46) + "px";
+    text.style.fontWeight = o.bold || o.fill === "solid" ? 600 : 400;
+    text.style.fill = o.ink ? ink(o.ink) : o.fill === "solid" ? "var(--bg)" : "var(--ink)";
+    place(e, fresh, x, y, o);
+  };
+  /* Words at x, y. o: size, c, bold, a anchor (start, middle, end), dim, layer */
+  g.text = (key, x, y, words, o = {}) => {
+    const size = o.size || 15;
+    grow(y + size * .7);
+    if (!live) return;
+    const [e, fresh] = make(key, o.layer ?? 2, "<text/>");
+    const text = e.firstChild;
+    text.textContent = t(words);
+    text.style.fontSize = size + "px";
+    text.style.fontWeight = o.bold ? 600 : 400;
+    text.style.fill = ink(o.c || "soft");
+    text.style.textAnchor = o.a || "middle";
+    place(e, fresh, x, y, o);
+  };
+  /* Line from (x1, y1) to (x2, y2). o: bend (sideways bulge), arrow, c, w, dash, dim, layer */
+  g.line = (key, x1, y1, x2, y2, o = {}) => {
+    grow(Math.max(y1, y2) + 2);
+    if (!live) return;
+    const [e] = make(key, o.layer ?? 0, "<path/><path/>");
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, bend = o.bend || 0;
+    const cx = (x1 + x2) / 2 + dy / len * bend * 2, cy = (y1 + y2) / 2 - dx / len * bend * 2;
+    const a = Math.atan2(y2 - cy, x2 - cx), head = o.arrow ? 7 : 0;
+    const wing = (s) => `${x2 - Math.cos(a + s) * head} ${y2 - Math.sin(a + s) * head}`;
+    const ds = [`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`, `M ${wing(.5)} L ${x2} ${y2} L ${wing(-.5)}`];
+    [...e.children].forEach((p, k) => {
+      p.setAttribute("d", ds[k]);
+      p.style.d = `path("${ds[k]}")`;
+      p.style.stroke = ink(o.c || "soft");
+      p.style.strokeWidth = o.w || 2;
+      p.style.strokeDasharray = o.dash && !k ? "5 5" : "none";
+    });
+    e.lastChild.style.display = head ? "" : "none";
+    e.style.opacity = o.dim ? .32 : 1;
+  };
+  /* A name hanging under (or over) a cell, tied to it by a thin line. */
+  g.tag = (key, x, from, y, words, c = "red") => {
+    g.line(key + "|", x, from, x, y + (y > from ? -9 : 9), { c, w: 2 });
+    const wide = t(words).length * 8.2 + 4;
+    g.text(key + "_", Math.max(wide / 2, Math.min(W - wide / 2, x)), y, words, { c, bold: true, size: 14 });
+  };
+  g.done = () => {
+    if (!live) return;
+    for (const [key, e] of shapes) if (!seen.has(key)) { e.remove(); shapes.delete(key); }
+  };
+  return g;
+}
+
+function fit() {
+  const box = $("scene").clientWidth || 340, W = Math.max(PROBLEM.minWidth || 320, Math.round(box / zoom));
+  // One height for all steps, for the words and for the picture, so the page does not jump.
+  const say = $("say"), calc = $("calc");
+  say.style.minHeight = calc.style.minHeight = "";
+  let high = 0, chips = 0;
+  for (const s of run.steps) { tell(s); high = Math.max(high, say.offsetHeight); chips = Math.max(chips, calc.offsetHeight); }
+  say.style.minHeight = high + "px";
+  calc.style.minHeight = chips + "px";
+  tell(run.steps[at] || run.steps[0]);
+  height = Math.ceil(Math.max(...run.steps.map((s) => { const g = pen(W, false); PROBLEM.draw(s, g, run); return g.H; })));
+  $("scene").setAttribute("viewBox", `0 0 ${W} ${height}`);
+  $("scene").dataset.w = W;
+}
+function tell(s) {
+  $("say").children[0].textContent = t(s.title);
+  $("say").children[1].innerHTML = t(s.text);
+  $("calc").innerHTML = (s.calc || []).map((x) => `<div style="--g:var(--${x.c || "g0"})">${t(x.t)}</div>`).join("");
+}
+function paint() {
+  const g = pen(Number($("scene").dataset.w), true);
+  PROBLEM.draw(run.steps[at], g, run);
+  g.done();
+}
+
+function load(input) {
+  run = PROBLEM.record(input);
+  shapes.forEach((e) => e.remove());
+  shapes = new Map();
+  $("seek").max = run.steps.length - 1;
+  fit();
+  show(0);
+}
+
+function show(i) {
+  at = Math.max(0, Math.min(i, run.steps.length - 1));
+  const s = run.steps[at];
+  tell(s);
+  paint();
+  $("scene").setAttribute("aria-label", plain(s.title) + ". " + plain(s.text));
+  [...$("src").children].forEach((e, k) => e.classList.toggle("on", (s.lines || []).includes(k)));
+  [...$("parts").children].forEach((e, k) => { if (k === s.part) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current"); });
+  $("seek").value = at;
+  $("seek").setAttribute("aria-valuetext", `${t(UI.step)} ${at + 1}: ${plain(s.title)}`);
+  $("count").textContent = `${at + 1}/${run.steps.length}`;
+  schedule();
+}
+
+const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again: "M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" };
+function schedule() {
+  clearTimeout(timer);
+  const last = at === run.steps.length - 1;
+  if (last) playing = false;
+  const icon = playing ? "pause" : last ? "again" : "play";
+  $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
+  $("go").setAttribute("aria-label", t(UI[icon]));
+  // A screen reader hears each step while the viewer moves by hand, not during playback.
+  $("say").setAttribute("aria-live", playing ? "off" : "polite");
+  if (!playing || document.hidden) return;
+  // Long enough to read the words of this step.
+  const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
+  timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
+}
+function toggle() {
+  const last = at === run.steps.length - 1;
+  playing = !playing;
+  if (playing && last) show(0); else schedule();
+}
+function step(d) { playing = false; show(at + d); }
+
+function words() {
+  document.documentElement.lang = lang ? "en" : "vi";
+  document.title = $("title").textContent + ": " + t(UI.doc);
+  [...$("lang").children].forEach((b, k) => b.setAttribute("aria-pressed", k === lang));
+  $("back").textContent = lang ? backEn : backVi;
+  $("leet").textContent = t(UI.leet);
+  $("parts").setAttribute("aria-label", t(UI.partsLabel));
+  $("parts").innerHTML = UI.parts.map((p) => `<button>${t(p)}</button>`).join("");
+  [...$("parts").children].forEach((b, k) => { b.onclick = () => show(run.steps.findIndex((s) => s.part === k)); });
+  document.querySelector(".code h2").textContent = t(UI.codeTitle);
+  document.querySelector(".code p").textContent = t(UI.codeNote);
+  $("src").innerHTML = PROBLEM.code.map((l) => `<span>${t(l).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
+  $("samples").innerHTML = t(UI.samples) + Object.entries({ ...PROBLEM.samples, random: { name: UI.random } }).map(([k, s]) => `<button data-k="${k}" aria-pressed="${k === chosen}">${t(s.name)}</button>`).join("") + `<button id="big" aria-pressed="${zoom > 1}">${t(UI.big)}</button>`;
+  for (const id of ["first", "prev", "next", "seek", "speed"]) $(id).setAttribute("aria-label", t(UI[id]));
+}
+
+$("lang").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  lang = b.lang === "en" ? 1 : 0;
+  try { localStorage.setItem("anim-lang", b.lang); } catch {}
+  words();
+  fit();
+  show(at);
+};
+$("samples").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "big") {
+    zoom = zoom > 1 ? 1 : 1.5;
+    b.setAttribute("aria-pressed", zoom > 1);
+    fit();
+    paint();
+    return;
+  }
+  chosen = b.dataset.k;
+  $("samples").querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
+};
+$("go").onclick = toggle;
+$("first").onclick = () => { playing = false; show(0); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("speed").onchange = schedule;
+document.addEventListener("visibilitychange", schedule);
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches("select, input")) return;
+  if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === " " && !e.target.matches("button, a")) { e.preventDefault(); toggle(); }
+});
+
+playing = !calm;
+words();
+load(PROBLEM.samples.main.input);
+let wide = $("scene").clientWidth;
+const sized = new ResizeObserver(() => { if ($("scene").clientWidth !== wide) { wide = $("scene").clientWidth; fit(); paint(); } });
+document.fonts?.ready.then(() => { fit(); paint(); });
+sized.observe($("scene"));
+window.animation = { get run() { return run; }, show, load, stop() { playing = false; schedule(); } };
+}
+</script>
+</body>
+</html>
