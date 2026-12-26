@@ -1,0 +1,44 @@
+const PROBLEM = {
+  search: "A step-by-step animation, in Vietnamese and English, of LeetCode 260, Single Number III. XOR of everything leaves the two single numbers mixed together. Any bit that is on in that mix is a bit where they differ, so it splits the list into two halves with one single number each. Viewers play, pause, step or scrub, switch language, change speed and try random four to eight numbers from 0 to 15.",
+  samples: {
+    main: { name: ["Ví dụ chính", "Main example"], input: [[6, 2, 5, 6, 9, 2]] },
+    leet: { name: ["Ví dụ LeetCode", "LeetCode example"], input: [[1, 2, 1, 3, 2, 5]] },
+    ex1: { name: ["Chỉ có hai số", "Just two numbers"], input: [[7, 4]] },
+  },
+  random() {
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const S = new Set(), k = r(1, 3); while (S.size < k + 2) S.add(r(0, 15)); const L = [...S]; return [[...L.slice(0, k), ...L].sort(() => r(0, 1) - 0.5)];
+  },
+  code: [
+    ["trộn = XOR của mọi số          (các cặp tự triệt tiêu,     còn a ⊕ b)", "mix = XOR of all numbers          (pairs cancel,     leaving a ⊕ b)"],
+    ["bit = bit 1 thấp nhất của trộn          (chỗ a và b khác nhau)", "bit = lowest 1 bit of mix          (where a and b differ)"],
+    ["a = XOR của các số CÓ bit đó", "a = XOR of the numbers that HAVE this bit"],
+    ["b = trộn ⊕ a          (XOR của nhóm còn lại)", "b = mix ⊕ a          (XOR of the other group)"],
+    ["trả về [a, b]", "return [a, b]"],
+  ],
+
+  record([A]) {
+    const steps = [],
+      num = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "."),
+      numE = (x) => String(x).replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+      push = (part, title, text, extra = {}) => { if (part !== 2 || steps.length < 60) steps.push({ part, title, text: text.map((s) => s.replace(/<(?!\/?b>)/g, "&lt;")), ...extra }); },
+      end = (result, cost, tip, extra = {}) => { push(3, ["Đáp án", "Answer"], result, { done: true, ...extra }); push(3, ["Chi phí", "Cost"], cost, { done: true, ...extra }); push(3, ["Điều nên nhớ", "What to remember"], tip, { done: true, ...extra }); };
+    const n = A.length, X = A.reduce((a, b) => a ^ b, 0), lb = X & -X, a = A.filter((v) => v & lb).reduce((p, q) => p ^ q, 0), answer = [a, X ^ a], b = answer[1], sm = n <= 8 && A.every((v) => v >= 0 && v <= 31), L = sm ? Math.max(1, Math.max(...A).toString(2).length) : 1, bi = Math.round(Math.log2(Math.abs(lb))), bs = (v) => v.toString(2).padStart(L, "0"), G1 = A.filter((v) => v & lb), G0 = A.filter((v) => !(v & lb)), ls = (l, f) => l.slice(0, 10).map(f).join(", ") + (l.length > 10 ? ", …" : "");
+    push(0, ["Hai số chỉ xuất hiện một lần", "Two numbers appear only once"], ["Mọi số khác đều xuất hiện <b>đúng hai lần</b>. Tìm hai số lẻ ấy, chỉ một lượt và <b>O(1)</b> bộ nhớ.", "Every other number appears <b>exactly twice</b>. Find the two single ones in linear time with <b>O(1)</b> memory."], { z: 0 });
+    push(0, [`Đó là ${num(a)} và ${num(b)}`, `They are ${numE(a)} and ${numE(b)}`], ["Các số còn lại đều có đôi.", "All the others come in pairs."], { z: 0, hi: 1 });
+    push(1, ["XOR tất cả lại với nhau?", "XOR everything together?"], [`Các cặp triệt tiêu, nhưng còn lại <b>${num(X)}</b> = ${num(a)} ⊕ ${num(b)}: hai số lẻ bị <b>trộn vào nhau</b>. Còn đếm bằng bảng thì tốn bộ nhớ.`, `Pairs cancel, but what is left is <b>${numE(X)}</b> = ${numE(a)} ⊕ ${numE(b)}: the two singles are <b>mixed</b>. Counting in a table costs memory.`], { z: 0, bad: 1 });
+    if (sm) { push(2, ["Viết các số dưới dạng nhị phân", "Write the numbers in binary"], ["XOR xét <b>từng cột</b>: số lượng bit 1 lẻ thì ra 1, chẵn thì ra 0. Hai số giống nhau luôn triệt tiêu.", "XOR works <b>column by column</b>: an odd number of ones gives 1, an even number gives 0. Equal numbers always cancel."], { z: 1 }); push(2, [`Trộn tất cả: ${bs(X)}`, `Mix them all: ${bs(X)}`], [`Đó là ${num(a)} ⊕ ${num(b)}. Cột nào ra <b>1</b> là cột mà hai số lẻ <b>khác nhau</b>.`, `That is ${numE(a)} ⊕ ${numE(b)}. A column that gives <b>1</b> is one where the two singles <b>differ</b>.`], { z: 1, x: 1, lines: [0] }); push(2, ["Chọn cột 1 ngoài cùng bên phải", "Pick the rightmost column with a 1"], ["Một trong hai số lẻ có bit này, số kia thì không. Hai số trong cùng một cặp thì <b>giống hệt nhau</b> ở cột này.", "One of the two singles has this bit, the other does not. Both members of a pair are <b>the same</b> in this column."], { z: 1, x: 1, bt: 1, lines: [1] }); push(2, ["Chia thành hai nhóm theo bit đó", "Split into two groups by that bit"], ["Cặp nào cũng ở <b>cùng một nhóm</b>, còn hai số lẻ bị <b>tách ra</b>.", "Each pair stays <b>in one group</b>, while the two singles are <b>separated</b>."], { z: 2, bt: 1, lines: [2] }); push(2, [`XOR nhóm có bit: ${num(a)}`, `XOR the group with the bit: ${numE(a)}`], [`${G1.map(num).join(" ⊕ ")} = <b>${num(a)}</b>.`, `${G1.map(numE).join(" ⊕ ")} = <b>${numE(a)}</b>.`], { z: 2, bt: 1, g1: 1, lines: [2] }); push(2, [`Nhóm còn lại cho ${num(b)}`, `The other group gives ${numE(b)}`], [`${G0.map(num).join(" ⊕ ")} = <b>${num(b)}</b>, cũng chính là ${num(X)} ⊕ ${num(a)}.`, `${G0.map(numE).join(" ⊕ ")} = <b>${numE(b)}</b>, the same as ${numE(X)} ⊕ ${numE(a)}.`], { z: 2, bt: 1, g1: 1, g0: 1, lines: [3, 4] }); } else push(2, ["Tách bằng một bit khác nhau", "Split by a bit where they differ"], [`Có bit: XOR ra ${num(a)}. Không có: XOR ra ${num(b)}.`, `With the bit: XOR gives ${numE(a)}. Without: ${numE(b)}.`], { z: 0, lines: [0, 1, 2, 3, 4] });
+    end([`<b>${num(a)}</b> và <b>${num(b)}</b>.`, `<b>${numE(a)}</b> and <b>${numE(b)}</b>.`], ["Hai lượt đi qua mảng: <b>O(n)</b>, bộ nhớ <b>O(1)</b>.", "Two passes over the array: <b>O(n)</b>, memory <b>O(1)</b>."], ["Hai ẩn bị trộn vào nhau? Tìm <b>một điểm khác nhau</b> rồi tách thành hai bài toán nhỏ.", "Two unknowns mixed together? Find <b>one difference</b> and split into two small problems."], { z: 2, bt: 1, g1: 1, g0: 1 });
+    return { answer, steps, A: sm ? A : [], X, lb, bi, L, a, b, n, h: Math.max(G1.length, G0.length), sm, as: `${num(a)}, ${num(b)}`, answer };
+  },
+
+  draw(st, g, { A, X, lb, bi, L, a, b, n, h, sm, as }) {
+    const { W } = g;
+    let y = 0;
+    const note = (k, words, o = {}) => { const size = o.size || 14, most = (o.w || W - 10) / size / .53, lines = [""]; for (const w of String(g.t(words)).split(" ")) if ((lines.at(-1) + w).length + 1 > most) lines.push(w); else lines[lines.length - 1] += (lines.at(-1) && " ") + w; lines.forEach((s, j) => g.text(k + "." + j, o.x || W / 2, y + size * .7 + j * size * 1.35, s, { size, c: o.c, bold: o.bold })); y += lines.length * size * 1.35 + 5; };
+    const ans = (words) => { const len = String(g.t(words)).length; g.box("ans", W / 2, y + 18, Math.min(W - 8, len * 9.2 + 30), 32, { t: words, size: Math.min(16, (W - 20) / len * 1.75), bold: true, r: 8, c: "g2", fill: "solid" }); y += 40; };
+    if (!sm) note("b0", ["(không tiện vẽ)", "(not practical to draw)"]); else { const u = Math.min(30, (W - 100) / (2 * L)), vw = 34, bw = vw + L * u, rh = 31, z = st.z, gp = Math.min(40, W - 2 * bw - 14), xl = (W - 2 * bw - gp) / 2, xr = xl + bw + gp, xc = (W - bw) / 2, y1 = y + 34, cn = [0, 0], one = Math.min(48, (W - 8) / n); const row = (k, x, yy, v, o) => { g.text(k + "v", x + vw / 2 - 2, yy, String(v), { size: 16, bold: true, c: o.c }); for (let j = 0; j < L; j++) { const p = L - 1 - j, on = (v >> p) & 1, pk = st.bt && p === bi; g.box(k + "b" + j, x + vw + (j + 0.5) * u, yy, u - 3, rh - 6, { t: String(on), size: 14.5, bold: !!on, r: 4, c: pk ? "g1" : on ? o.c : "line", fill: pk && on ? "solid" : on || pk ? "tint" : "none" }); } }; if (z === 0) A.forEach((v, i) => { const s = v === a || v === b; g.box("i" + i, W / 2 + (i - (n - 1) / 2) * one, y1 - 10, one - 6, 36, { t: String(v), size: 17, bold: true, r: 6, c: st.hi && s ? "g2" : "ink", fill: "tint" }); }); else { A.forEach((v, i) => { const w = v & lb ? 0 : 1, q = z === 1 ? i : cn[w]++, x = z === 1 ? xc : w ? xr : xl, s = v === a || v === b, sh = z === 2 && ((w === 0 && st.g1) || (w === 1 && st.g0)); row("r" + i, x, y1 + q * rh - (z === 1 ? 20 : 0), v, { c: sh && s ? "g2" : sh ? "soft" : "g0" }); }); if (z === 1 && st.x) { const yy = y1 + n * rh - 14; g.line("xl", xc, yy - rh / 2 - 1, xc + bw, yy - rh / 2 - 1, { c: "ink", w: 1.6 }); row("x", xc, yy + 2, X, { c: "g3" }); } if (z === 2) { g.text("h1", xl + bw / 2, y1 - 26, g.t(["có bit", "has the bit"]), { size: 13, bold: true, c: "g1" }); g.text("h0", xr + bw / 2, y1 - 26, g.t(["không có bit", "without it"]), { size: 13, bold: true, c: "soft" }); [[st.g1, xl, a, 0, "p"], [st.g0, xr, b, 1, "q"]].forEach(([on, x, v, w, k]) => { if (!on) return; const yy = y1 + h * rh + 6; g.line(k + "l", x, yy - rh / 2 - 1, x + bw, yy - rh / 2 - 1, { c: "ink", w: 1.6 }); row(k, x, yy + 2, v, { c: "g2" }); }); } } y = y1 + Math.max(n, h + 1) * rh + 12; }
+    if (st.done) ans([as, as.replace(/\./g, ",")]);
+    g.text("floor", 0, y, "");
+  },
+};
