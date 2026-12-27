@@ -1,6 +1,6 @@
 # 2535. Difference Between Element Sum and Digit Sum of an Array
 
-**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/difference-between-element-sum-and-digit-sum-of-an-array/)
+**Difficulty:** Easy · **Tags:** Array, Math · [Problem on LeetCode](https://leetcode.com/problems/difference-between-element-sum-and-digit-sum-of-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

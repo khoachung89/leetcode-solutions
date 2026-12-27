@@ -1,6 +1,6 @@
 # 2600. K Items With the Maximum Sum
 
-**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/k-items-with-the-maximum-sum/)
+**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/k-items-with-the-maximum-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2032. Two Out of Three
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/two-out-of-three/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/two-out-of-three/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

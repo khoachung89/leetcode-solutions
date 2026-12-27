@@ -1,6 +1,6 @@
 # 1796. Second Largest Digit in a String
 
-**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/second-largest-digit-in-a-string/)
+**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/second-largest-digit-in-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

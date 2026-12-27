@@ -1,6 +1,6 @@
 # 2873. Maximum Value of an Ordered Triplet I
 
-**Difficulty:** Easy · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/)
+**Difficulty:** Easy · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

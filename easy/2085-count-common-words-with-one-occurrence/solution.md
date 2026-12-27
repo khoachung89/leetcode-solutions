@@ -1,6 +1,6 @@
 # 2085. Count Common Words With One Occurrence
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-common-words-with-one-occurrence/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-common-words-with-one-occurrence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

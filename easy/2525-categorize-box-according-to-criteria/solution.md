@@ -1,6 +1,6 @@
 # 2525. Categorize Box According to Criteria
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/categorize-box-according-to-criteria/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/categorize-box-according-to-criteria/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

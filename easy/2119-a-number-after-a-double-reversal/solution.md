@@ -1,6 +1,6 @@
 # 2119. A Number After a Double Reversal
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/a-number-after-a-double-reversal/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/a-number-after-a-double-reversal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

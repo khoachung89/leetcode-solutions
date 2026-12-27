@@ -1,6 +1,6 @@
 # 1961. Check If String Is a Prefix of Array
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

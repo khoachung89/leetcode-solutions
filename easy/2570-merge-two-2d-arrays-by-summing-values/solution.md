@@ -1,6 +1,6 @@
 # 2570. Merge Two 2D Arrays by Summing Values
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Each input is a list of `[id, value]` pairs sorted by id with unique ids. Combine them into one id-sorted list where an id that appears in both lists gets the sum of its two values.

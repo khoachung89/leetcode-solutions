@@ -1,6 +1,6 @@
 # 2341. Maximum Number of Pairs in Array
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-pairs-in-array/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-pairs-in-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

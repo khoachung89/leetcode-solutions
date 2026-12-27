@@ -1,6 +1,6 @@
 # 1897. Redistribute Characters to Make All Strings Equal
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2729. Check if The Number is Fascinating
 
-**Difficulty:** Easy · **Tags:** Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/check-if-the-number-is-fascinating/)
+**Difficulty:** Easy · **Tags:** Hash Table, Math · [Problem on LeetCode](https://leetcode.com/problems/check-if-the-number-is-fascinating/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Write a three-digit number, then its double, then its triple, one after another. Decide whether the result uses each digit 1 through 9 exactly once and no zero.

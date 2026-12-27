@@ -1,6 +1,6 @@
 # 2235. Add Two Integers
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/add-two-integers/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/add-two-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2496. Maximum Value of a String in an Array
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-a-string-in-an-array/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/maximum-value-of-a-string-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

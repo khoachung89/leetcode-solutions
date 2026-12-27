@@ -153,7 +153,7 @@ flowchart TD
 | 1905 | [Count Sub Islands](#p1905) · [▶ Hoạt hình](../../medium/1905-count-sub-islands/animation.html) | Trung bình | Flood fill each island of grid2 and check it against grid1 |
 | 1926 | [Nearest Exit from Entrance in Maze](#p1926) · [▶ Hoạt hình](../../medium/1926-nearest-exit-from-entrance-in-maze/animation.html) | Trung bình | BFS from the entrance, stop at the first border cell |
 | 1970 | [Last Day Where You Can Still Cross](#p1970) · [▶ Hoạt hình](../../hard/1970-last-day-where-you-can-still-cross/animation.html) | Khó | Reverse time + Union-Find with virtual top and bottom nodes |
-| 1971 | [Find if Path Exists in Graph](#p1971) | Dễ | Union-Find connectivity |
+| 1971 | [Find if Path Exists in Graph](#p1971) · [▶ Hoạt hình](../../easy/1971-find-if-path-exists-in-graph/animation.html) | Dễ | Union-Find connectivity |
 | 1976 | [Number of Ways to Arrive at Destination](#p1976) · [▶ Hoạt hình](../../medium/1976-number-of-ways-to-arrive-at-destination/animation.html) | Trung bình | Dijkstra that also counts shortest paths per node |
 | 1992 | [Find All Groups of Farmland](#p1992) · [▶ Hoạt hình](../../medium/1992-find-all-groups-of-farmland/animation.html) | Trung bình | Detect rectangle top-left corners, then extend |
 | 2039 | [The Time When the Network Becomes Idle](#p2039) · [▶ Hoạt hình](../../medium/2039-the-time-when-the-network-becomes-idle/animation.html) | Trung bình | BFS distances, then a formula for the last resend |
@@ -13585,7 +13585,7 @@ Ngược lại, nếu dùng tìm kiếm nhị phân: chọn ngày `mid`, ngập 
 
 ## <a id="p1971"></a>1971. Find if Path Exists in Graph
 
-**Độ khó:** Dễ · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-if-path-exists-in-graph/) · [Lời giải 4 ngôn ngữ](../../easy/1971-find-if-path-exists-in-graph/)
+**Độ khó:** Dễ · **Tag:** Depth-First Search, Breadth-First Search, Union-Find, Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-if-path-exists-in-graph/) · [Lời giải 4 ngôn ngữ](../../easy/1971-find-if-path-exists-in-graph/) · **[▶ Xem hoạt hình](../../easy/1971-find-if-path-exists-in-graph/animation.html)**
 
 ### Bài toán hỏi gì
 

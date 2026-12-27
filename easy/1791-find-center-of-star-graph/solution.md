@@ -1,6 +1,6 @@
 # 1791. Find Center of Star Graph
 
-**Difficulty:** Easy · **Tags:** Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-center-of-star-graph/)
+**Difficulty:** Easy · **Tags:** Graph Theory · [Problem on LeetCode](https://leetcode.com/problems/find-center-of-star-graph/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

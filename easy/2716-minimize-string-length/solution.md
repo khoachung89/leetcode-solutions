@@ -1,6 +1,6 @@
 # 2716. Minimize String Length
 
-**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/minimize-string-length/)
+**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/minimize-string-length/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 You may repeatedly pick a character and delete the nearest other copy of it on the left or on the right. Return the shortest length the string can reach.

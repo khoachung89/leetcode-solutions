@@ -1,6 +1,6 @@
 # 2506. Count Pairs Of Similar Strings
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-similar-strings/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-of-similar-strings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

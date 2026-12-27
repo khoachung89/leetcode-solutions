@@ -1,6 +1,6 @@
 # 2389. Longest Subsequence With Limited Sum
 
-**Difficulty:** Easy · **Tags:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-with-limited-sum/)
+**Difficulty:** Easy · **Tags:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/longest-subsequence-with-limited-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

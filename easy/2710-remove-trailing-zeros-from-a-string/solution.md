@@ -1,6 +1,6 @@
 # 2710. Remove Trailing Zeros From a String
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/remove-trailing-zeros-from-a-string/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/remove-trailing-zeros-from-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A positive integer is given as a decimal string. Return it with all zeros at its end removed.

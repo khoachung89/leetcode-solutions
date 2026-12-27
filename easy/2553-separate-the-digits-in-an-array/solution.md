@@ -1,6 +1,6 @@
 # 2553. Separate the Digits in an Array
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/separate-the-digits-in-an-array/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/separate-the-digits-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2652. Sum Multiples
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/sum-multiples/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/sum-multiples/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

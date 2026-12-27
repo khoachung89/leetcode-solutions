@@ -1,6 +1,6 @@
 # 2864. Maximum Odd Binary Number
 
-**Difficulty:** Easy · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-odd-binary-number/)
+**Difficulty:** Easy · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-odd-binary-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

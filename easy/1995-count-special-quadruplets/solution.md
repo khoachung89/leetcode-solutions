@@ -1,6 +1,6 @@
 # 1995. Count Special Quadruplets
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-special-quadruplets/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-special-quadruplets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

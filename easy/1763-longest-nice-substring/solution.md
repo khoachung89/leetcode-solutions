@@ -1,6 +1,6 @@
 # 1763. Longest Nice Substring
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Divide and Conquer, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-nice-substring/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Divide and Conquer, Bit Manipulation, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-nice-substring/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

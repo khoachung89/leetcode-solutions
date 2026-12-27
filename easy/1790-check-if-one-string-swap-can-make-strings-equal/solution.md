@@ -1,6 +1,6 @@
 # 1790. Check if One String Swap Can Make Strings Equal
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

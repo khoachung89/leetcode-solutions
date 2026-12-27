@@ -78,17 +78,17 @@ flowchart TD
 | 1744 | [Can You Eat Your Favorite Candy on Your Favorite Day?](#p1744) · [▶ Hoạt hình](../../medium/1744-can-you-eat-your-favorite-candy-on-your-favorite-day/animation.html) | Trung bình | Prefix sums and interval overlap |
 | 1749 | [Maximum Absolute Sum of Any Subarray](#p1749) · [▶ Hoạt hình](../../medium/1749-maximum-absolute-sum-of-any-subarray/animation.html) | Trung bình | Prefix sums: largest prefix minus smallest prefix |
 | 1769 | [Minimum Number of Operations to Move All Balls to Each Box](#p1769) · [▶ Hoạt hình](../../medium/1769-minimum-number-of-operations-to-move-all-balls-to-each-box/animation.html) | Trung bình | Two sweeps carrying ball count and running cost |
-| 1854 | [Maximum Population Year](#p1854) | Dễ | Difference array over years |
+| 1854 | [Maximum Population Year](#p1854) · [▶ Hoạt hình](../../easy/1854-maximum-population-year/animation.html) | Dễ | Difference array over years |
 | 1862 | [Sum of Floored Pairs](#p1862) · [▶ Hoạt hình](../../hard/1862-sum-of-floored-pairs/animation.html) | Khó | Counting with prefix sums over multiples |
-| 1893 | [Check if All the Integers in a Range Are Covered](#p1893) | Dễ | Difference array with a running prefix sum |
+| 1893 | [Check if All the Integers in a Range Are Covered](#p1893) · [▶ Hoạt hình](../../easy/1893-check-if-all-the-integers-in-a-range-are-covered/animation.html) | Dễ | Difference array with a running prefix sum |
 | 1906 | [Minimum Absolute Difference Queries](#p1906) · [▶ Hoạt hình](../../medium/1906-minimum-absolute-difference-queries/animation.html) | Trung bình | Prefix counts per value over a small value range |
 | 1943 | [Describe the Painting](#p1943) · [▶ Hoạt hình](../../medium/1943-describe-the-painting/animation.html) | Trung bình | Sweep line over a difference map, keeping every endpoint as a boundary |
-| 1991 | [Find the Middle Index in Array](#p1991) | Dễ | Running prefix sum compared with total minus prefix |
+| 1991 | [Find the Middle Index in Array](#p1991) · [▶ Hoạt hình](../../easy/1991-find-the-middle-index-in-array/animation.html) | Dễ | Running prefix sum compared with total minus prefix |
 | 2012 | [Sum of Beauty in the Array](#p2012) · [▶ Hoạt hình](../../medium/2012-sum-of-beauty-in-the-array/animation.html) | Trung bình | Prefix maximum and suffix minimum arrays |
 | 2025 | [Maximum Number of Ways to Partition an Array](#p2025) · [▶ Hoạt hình](../../hard/2025-maximum-number-of-ways-to-partition-an-array/animation.html) | Khó | Prefix-sum gaps in two hash maps, split by the changed index |
 | 2055 | [Plates Between Candles](#p2055) · [▶ Hoạt hình](../../medium/2055-plates-between-candles/animation.html) | Trung bình | Prefix sums plus nearest-candle arrays |
 | 2100 | [Find Good Days to Rob the Bank](#p2100) · [▶ Hoạt hình](../../medium/2100-find-good-days-to-rob-the-bank/animation.html) | Trung bình | Run lengths from both sides (prefix/suffix DP) |
-| 2148 | [Count Elements With Strictly Smaller and Greater Elements](#p2148) | Dễ | Count values strictly between the minimum and maximum |
+| 2148 | [Count Elements With Strictly Smaller and Greater Elements](#p2148) · [▶ Hoạt hình](../../easy/2148-count-elements-with-strictly-smaller-and-greater-elements/animation.html) | Dễ | Count values strictly between the minimum and maximum |
 | 2155 | [All Divisions With the Highest Score of a Binary Array](#p2155) · [▶ Hoạt hình](../../medium/2155-all-divisions-with-the-highest-score-of-a-binary-array/animation.html) | Trung bình | Running score updated one split at a time |
 | 2179 | [Count Good Triplets in an Array](#p2179) · [▶ Hoạt hình](../../hard/2179-count-good-triplets-in-an-array/animation.html) | Khó | Fix the middle element, count both sides with a Fenwick tree |
 | 2213 | [Longest Substring of One Repeating Character](#p2213) · [▶ Hoạt hình](../../hard/2213-longest-substring-of-one-repeating-character/animation.html) | Khó | Segment tree storing prefix, suffix and best run per node |
@@ -107,7 +107,7 @@ flowchart TD
 | 2536 | [Increment Submatrices by One](#p2536) · [▶ Hoạt hình](../../medium/2536-increment-submatrices-by-one/animation.html) | Trung bình | 2D difference array plus 2D prefix sum |
 | 2559 | [Count Vowel Strings in Ranges](#p2559) · [▶ Hoạt hình](../../medium/2559-count-vowel-strings-in-ranges/animation.html) | Trung bình | Prefix sum over a 0/1 flag |
 | 2569 | [Handling Sum Queries After Update](#p2569) · [▶ Hoạt hình](../../hard/2569-handling-sum-queries-after-update/animation.html) | Khó | Segment tree with lazy range flip counting ones |
-| 2574 | [Left and Right Sum Differences](#p2574) | Dễ | Running left sum and remaining right sum |
+| 2574 | [Left and Right Sum Differences](#p2574) · [▶ Hoạt hình](../../easy/2574-left-and-right-sum-differences/animation.html) | Dễ | Running left sum and remaining right sum |
 | 2588 | [Count the Number of Beautiful Subarrays](#p2588) · [▶ Hoạt hình](../../medium/2588-count-the-number-of-beautiful-subarrays/animation.html) | Trung bình | Prefix XOR with a hash map of counts |
 | 2615 | [Sum of Distances](#p2615) · [▶ Hoạt hình](../../medium/2615-sum-of-distances/animation.html) | Trung bình | Group indices by value, prefix sums of indices |
 | 2640 | [Find the Score of All Prefixes of an Array](#p2640) · [▶ Hoạt hình](../../medium/2640-find-the-score-of-all-prefixes-of-an-array/animation.html) | Trung bình | Running prefix maximum and running sum |
@@ -116,7 +116,7 @@ flowchart TD
 | 2772 | [Apply Operations to Make All Array Elements Equal to Zero](#p2772) · [▶ Hoạt hình](../../medium/2772-apply-operations-to-make-all-array-elements-equal-to-zero/animation.html) | Trung bình | Greedy with a difference array |
 | 2817 | [Minimum Absolute Difference Between Elements With Constraint](#p2817) · [▶ Hoạt hình](../../medium/2817-minimum-absolute-difference-between-elements-with-constraint/animation.html) | Trung bình | Ordered set (Fenwick tree over ranks) with predecessor/successor queries |
 | 2845 | [Count of Interesting Subarrays](#p2845) · [▶ Hoạt hình](../../medium/2845-count-of-interesting-subarrays/animation.html) | Trung bình | Prefix count modulo with a hash map |
-| 2873 | [Maximum Value of an Ordered Triplet I](#p2873) | Dễ | One pass tracking best prefix max and best difference |
+| 2873 | [Maximum Value of an Ordered Triplet I](#p2873) · [▶ Hoạt hình](../../easy/2873-maximum-value-of-an-ordered-triplet-i/animation.html) | Dễ | One pass tracking best prefix max and best difference |
 | 2874 | [Maximum Value of an Ordered Triplet II](#p2874) · [▶ Hoạt hình](../../medium/2874-maximum-value-of-an-ordered-triplet-ii/animation.html) | Trung bình | One pass tracking best prefix max and best difference |
 | 2909 | [Minimum Sum of Mountain Triplets II](#p2909) · [▶ Hoạt hình](../../medium/2909-minimum-sum-of-mountain-triplets-ii/animation.html) | Trung bình | Prefix and suffix minimums around each peak |
 | 2913 | [Subarrays Distinct Element Sum of Squares I](#p2913) · [▶ Hoạt hình](../../easy/2913-subarrays-distinct-element-sum-of-squares-i/animation.html) | Dễ | Brute force over all subarrays with a set |
@@ -4653,7 +4653,7 @@ flowchart TD
 
 ## <a id="p1854"></a>1854. Maximum Population Year
 
-**Độ khó:** Dễ · **Tag:** Array, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-population-year/) · [Lời giải 4 ngôn ngữ](../../easy/1854-maximum-population-year/)
+**Độ khó:** Dễ · **Tag:** Array, Counting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-population-year/) · [Lời giải 4 ngôn ngữ](../../easy/1854-maximum-population-year/) · **[▶ Xem hoạt hình](../../easy/1854-maximum-population-year/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4874,7 +4874,7 @@ flowchart LR
 
 ## <a id="p1893"></a>1893. Check if All the Integers in a Range Are Covered
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) · [Lời giải 4 ngôn ngữ](../../easy/1893-check-if-all-the-integers-in-a-range-are-covered/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) · [Lời giải 4 ngôn ngữ](../../easy/1893-check-if-all-the-integers-in-a-range-are-covered/) · **[▶ Xem hoạt hình](../../easy/1893-check-if-all-the-integers-in-a-range-are-covered/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5214,7 +5214,7 @@ flowchart TD
 
 ## <a id="p1991"></a>1991. Find the Middle Index in Array
 
-**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-middle-index-in-array/) · [Lời giải 4 ngôn ngữ](../../easy/1991-find-the-middle-index-in-array/)
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-middle-index-in-array/) · [Lời giải 4 ngôn ngữ](../../easy/1991-find-the-middle-index-in-array/) · **[▶ Xem hoạt hình](../../easy/1991-find-the-middle-index-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5770,7 +5770,7 @@ flowchart TD
 
 ## <a id="p2148"></a>2148. Count Elements With Strictly Smaller and Greater Elements
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2148-count-elements-with-strictly-smaller-and-greater-elements/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2148-count-elements-with-strictly-smaller-and-greater-elements/) · **[▶ Xem hoạt hình](../../easy/2148-count-elements-with-strictly-smaller-and-greater-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7867,7 +7867,7 @@ Ví dụ `nums1 = [1, 0, 1]`, `nums2 = [0, 0, 0]`: đảo vị trí 1 cho `[1, 1
 
 ## <a id="p2574"></a>2574. Left and Right Sum Differences
 
-**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/left-and-right-sum-differences/) · [Lời giải 4 ngôn ngữ](../../easy/2574-left-and-right-sum-differences/)
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/left-and-right-sum-differences/) · [Lời giải 4 ngôn ngữ](../../easy/2574-left-and-right-sum-differences/) · **[▶ Xem hoạt hình](../../easy/2574-left-and-right-sum-differences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8826,7 +8826,7 @@ Ba mảng con thỏa là `[3]`, `[3, 2]`, `[3, 2, 4]`, mỗi cái đều bắt �
 
 ## <a id="p2873"></a>2873. Maximum Value of an Ordered Triplet I
 
-**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/) · [Lời giải 4 ngôn ngữ](../../easy/2873-maximum-value-of-an-ordered-triplet-i/)
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-an-ordered-triplet-i/) · [Lời giải 4 ngôn ngữ](../../easy/2873-maximum-value-of-an-ordered-triplet-i/) · **[▶ Xem hoạt hình](../../easy/2873-maximum-value-of-an-ordered-triplet-i/animation.html)**
 
 ### Bài toán hỏi gì
 

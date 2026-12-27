@@ -1,6 +1,6 @@
 # 2099. Find Subsequence of Length K With the Largest Sum
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-subsequence-of-length-k-with-the-largest-sum/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/find-subsequence-of-length-k-with-the-largest-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

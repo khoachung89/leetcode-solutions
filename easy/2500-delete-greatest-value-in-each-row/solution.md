@@ -1,6 +1,6 @@
 # 2500. Delete Greatest Value in Each Row
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Heap (Priority Queue), Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/delete-greatest-value-in-each-row/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Heap (Priority Queue), Matrix, Simulation · [Problem on LeetCode](https://leetcode.com/problems/delete-greatest-value-in-each-row/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

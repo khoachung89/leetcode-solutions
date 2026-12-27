@@ -1,6 +1,6 @@
 # 1752. Check if Array Is Sorted and Rotated
 
-**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/)
+**Difficulty:** Easy · **Tags:** Array · [Problem on LeetCode](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Decide whether the array could be a non-decreasing array that has been rotated by some number of positions (zero included). Duplicates are allowed.

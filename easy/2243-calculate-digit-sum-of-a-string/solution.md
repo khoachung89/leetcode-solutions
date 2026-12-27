@@ -1,6 +1,6 @@
 # 2243. Calculate Digit Sum of a String
 
-**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/calculate-digit-sum-of-a-string/)
+**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/calculate-digit-sum-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

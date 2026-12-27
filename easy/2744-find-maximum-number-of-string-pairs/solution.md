@@ -1,6 +1,6 @@
 # 2744. Find Maximum Number of String Pairs
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-number-of-string-pairs/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-maximum-number-of-string-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

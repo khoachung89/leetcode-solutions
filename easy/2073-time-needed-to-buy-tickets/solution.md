@@ -1,6 +1,6 @@
 # 2073. Time Needed to Buy Tickets
 
-**Difficulty:** Easy · **Tags:** Array, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-buy-tickets/)
+**Difficulty:** Easy · **Tags:** Array, Queue, Simulation · [Problem on LeetCode](https://leetcode.com/problems/time-needed-to-buy-tickets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

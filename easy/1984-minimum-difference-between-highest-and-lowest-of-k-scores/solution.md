@@ -1,6 +1,6 @@
 # 1984. Minimum Difference Between Highest and Lowest of K Scores
 
-**Difficulty:** Easy · **Tags:** Array, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/)
+**Difficulty:** Easy · **Tags:** Array, Sliding Window, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

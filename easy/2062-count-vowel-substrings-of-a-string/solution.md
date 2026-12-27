@@ -1,6 +1,6 @@
 # 2062. Count Vowel Substrings of a String
 
-**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/count-vowel-substrings-of-a-string/)
+**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/count-vowel-substrings-of-a-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

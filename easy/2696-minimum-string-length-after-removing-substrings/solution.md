@@ -1,6 +1,6 @@
 # 2696. Minimum String Length After Removing Substrings
 
-**Difficulty:** Easy · **Tags:** String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-string-length-after-removing-substrings/)
+**Difficulty:** Easy · **Tags:** String, Stack, Simulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-string-length-after-removing-substrings/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

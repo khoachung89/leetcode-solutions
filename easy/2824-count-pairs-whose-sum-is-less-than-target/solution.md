@@ -1,6 +1,6 @@
 # 2824. Count Pairs Whose Sum is Less than Target
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

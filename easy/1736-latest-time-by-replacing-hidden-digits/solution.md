@@ -1,6 +1,6 @@
 # 1736. Latest Time by Replacing Hidden Digits
 
-**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/)
+**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

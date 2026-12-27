@@ -1,6 +1,6 @@
 # 1742. Maximum Number of Balls in a Box
 
-**Difficulty:** Easy · **Tags:** Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-balls-in-a-box/)
+**Difficulty:** Easy · **Tags:** Hash Table, Math, Counting · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-balls-in-a-box/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

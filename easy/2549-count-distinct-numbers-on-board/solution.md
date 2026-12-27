@@ -1,6 +1,6 @@
 # 2549. Count Distinct Numbers on Board
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-distinct-numbers-on-board/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Simulation · [Problem on LeetCode](https://leetcode.com/problems/count-distinct-numbers-on-board/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

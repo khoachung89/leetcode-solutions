@@ -1,6 +1,6 @@
 # 2148. Count Elements With Strictly Smaller and Greater Elements
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/count-elements-with-strictly-smaller-and-greater-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

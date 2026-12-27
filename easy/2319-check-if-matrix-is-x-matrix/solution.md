@@ -1,6 +1,6 @@
 # 2319. Check if Matrix Is X-Matrix
 
-**Difficulty:** Easy · **Tags:** Array, Matrix · [Problem on LeetCode](https://leetcode.com/problems/check-if-matrix-is-x-matrix/)
+**Difficulty:** Easy · **Tags:** Array, Matrix · [Problem on LeetCode](https://leetcode.com/problems/check-if-matrix-is-x-matrix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

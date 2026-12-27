@@ -1,6 +1,6 @@
 # 2138. Divide a String Into Groups of Size k
 
-**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/)
+**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

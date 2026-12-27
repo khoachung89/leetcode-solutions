@@ -1,6 +1,6 @@
 # 1945. Sum of Digits of String After Convert
 
-**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-digits-of-string-after-convert/)
+**Difficulty:** Easy · **Tags:** String, Simulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-digits-of-string-after-convert/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

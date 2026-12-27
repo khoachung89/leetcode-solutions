@@ -1,6 +1,6 @@
 # 1903. Largest Odd Number in String
 
-**Difficulty:** Easy · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-odd-number-in-string/)
+**Difficulty:** Easy · **Tags:** Math, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/largest-odd-number-in-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

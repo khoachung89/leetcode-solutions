@@ -1,6 +1,6 @@
 # 2042. Check if Numbers Are Ascending in a Sentence
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

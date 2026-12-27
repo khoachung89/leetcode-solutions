@@ -1,6 +1,6 @@
 # 2566. Maximum Difference by Remapping a Digit
 
-**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-by-remapping-a-digit/)
+**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-difference-by-remapping-a-digit/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

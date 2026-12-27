@@ -1,6 +1,6 @@
 # 2833. Furthest Point From Origin
 
-**Difficulty:** Easy · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/furthest-point-from-origin/)
+**Difficulty:** Easy · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/furthest-point-from-origin/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

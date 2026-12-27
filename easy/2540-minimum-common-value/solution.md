@@ -1,6 +1,6 @@
 # 2540. Minimum Common Value
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-common-value/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Binary Search · [Problem on LeetCode](https://leetcode.com/problems/minimum-common-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

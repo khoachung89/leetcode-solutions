@@ -1,6 +1,6 @@
 # 2697. Lexicographically Smallest Palindrome
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindrome/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindrome/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

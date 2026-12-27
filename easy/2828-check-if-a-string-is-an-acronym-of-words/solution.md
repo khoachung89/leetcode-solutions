@@ -1,6 +1,6 @@
 # 2828. Check if a String Is an Acronym of Words
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-string-is-an-acronym-of-words/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/check-if-a-string-is-an-acronym-of-words/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

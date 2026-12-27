@@ -1,6 +1,6 @@
 # 2595. Number of Even and Odd Bits
 
-**Difficulty:** Easy · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-even-and-odd-bits/)
+**Difficulty:** Easy · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/number-of-even-and-odd-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

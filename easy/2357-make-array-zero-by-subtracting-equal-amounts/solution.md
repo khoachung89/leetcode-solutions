@@ -1,6 +1,6 @@
 # 2357. Make Array Zero by Subtracting Equal Amounts
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

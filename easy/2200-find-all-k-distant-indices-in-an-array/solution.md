@@ -1,6 +1,6 @@
 # 2200. Find All K-Distant Indices in an Array
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/find-all-k-distant-indices-in-an-array/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/find-all-k-distant-indices-in-an-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

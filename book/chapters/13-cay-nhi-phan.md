@@ -159,10 +159,10 @@ flowchart TD
 | 2003 | [Smallest Missing Genetic Value in Each Subtree](#p2003) · [▶ Hoạt hình](../../hard/2003-smallest-missing-genetic-value-in-each-subtree/animation.html) | Khó | Walk up from the node holding 1, DFS new subtrees into a seen set |
 | 2096 | [Step-By-Step Directions From a Binary Tree Node to Another](#p2096) · [▶ Hoạt hình](../../medium/2096-step-by-step-directions-from-a-binary-tree-node-to-another/animation.html) | Trung bình | Root-to-node paths, strip the common prefix (LCA) |
 | 2196 | [Create Binary Tree From Descriptions](#p2196) · [▶ Hoạt hình](../../medium/2196-create-binary-tree-from-descriptions/animation.html) | Trung bình | Hash map of nodes; root is the parent that is never a child |
-| 2236 | [Root Equals Sum of Children](#p2236) | Dễ | Direct comparison of the root with its two children |
+| 2236 | [Root Equals Sum of Children](#p2236) · [▶ Hoạt hình](../../easy/2236-root-equals-sum-of-children/animation.html) | Dễ | Direct comparison of the root with its two children |
 | 2246 | [Longest Path With Different Adjacent Characters](#p2246) · [▶ Hoạt hình](../../hard/2246-longest-path-with-different-adjacent-characters/animation.html) | Khó | Bottom-up tree DP keeping the two longest valid child chains |
 | 2265 | [Count Nodes Equal to Average of Subtree](#p2265) · [▶ Hoạt hình](../../medium/2265-count-nodes-equal-to-average-of-subtree/animation.html) | Trung bình | Post-order DFS returning (sum, size) |
-| 2331 | [Evaluate Boolean Binary Tree](#p2331) | Dễ | Post-order DFS |
+| 2331 | [Evaluate Boolean Binary Tree](#p2331) · [▶ Hoạt hình](../../easy/2331-evaluate-boolean-binary-tree/animation.html) | Dễ | Post-order DFS |
 | 2385 | [Amount of Time for Binary Tree to Be Infected](#p2385) · [▶ Hoạt hình](../../medium/2385-amount-of-time-for-binary-tree-to-be-infected/animation.html) | Trung bình | Parent map, then BFS from the start node |
 | 2415 | [Reverse Odd Levels of Binary Tree](#p2415) · [▶ Hoạt hình](../../medium/2415-reverse-odd-levels-of-binary-tree/animation.html) | Trung bình | DFS over mirror-image node pairs, swapping values on odd levels |
 | 2458 | [Height of Binary Tree After Subtree Removal Queries](#p2458) · [▶ Hoạt hình](../../hard/2458-height-of-binary-tree-after-subtree-removal-queries/animation.html) | Khó | Per-depth top two heights after one DFS/BFS pass |
@@ -13187,7 +13187,7 @@ flowchart LR
 
 ## <a id="p2236"></a>2236. Root Equals Sum of Children
 
-**Độ khó:** Dễ · **Tag:** Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/root-equals-sum-of-children/) · [Lời giải 4 ngôn ngữ](../../easy/2236-root-equals-sum-of-children/)
+**Độ khó:** Dễ · **Tag:** Tree, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/root-equals-sum-of-children/) · [Lời giải 4 ngôn ngữ](../../easy/2236-root-equals-sum-of-children/) · **[▶ Xem hoạt hình](../../easy/2236-root-equals-sum-of-children/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13512,7 +13512,7 @@ sequenceDiagram
 
 ## <a id="p2331"></a>2331. Evaluate Boolean Binary Tree
 
-**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-boolean-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/2331-evaluate-boolean-binary-tree/)
+**Độ khó:** Dễ · **Tag:** Tree, Depth-First Search, Binary Tree · [Đề bài trên LeetCode](https://leetcode.com/problems/evaluate-boolean-binary-tree/) · [Lời giải 4 ngôn ngữ](../../easy/2331-evaluate-boolean-binary-tree/) · **[▶ Xem hoạt hình](../../easy/2331-evaluate-boolean-binary-tree/animation.html)**
 
 ### Bài toán hỏi gì
 

@@ -1,6 +1,6 @@
 # 2114. Maximum Number of Words Found in Sentences
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

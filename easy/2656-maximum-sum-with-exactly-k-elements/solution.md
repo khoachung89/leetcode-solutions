@@ -1,6 +1,6 @@
 # 2656. Maximum Sum With Exactly K Elements
 
-**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-with-exactly-k-elements/)
+**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/maximum-sum-with-exactly-k-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

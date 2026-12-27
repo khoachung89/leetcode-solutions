@@ -1,6 +1,6 @@
 # 2591. Distribute Money to Maximum Children
 
-**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/distribute-money-to-maximum-children/)
+**Difficulty:** Easy · **Tags:** Math, Greedy · [Problem on LeetCode](https://leetcode.com/problems/distribute-money-to-maximum-children/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

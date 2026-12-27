@@ -1,6 +1,6 @@
 # 2562. Find the Array Concatenation Value
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-array-concatenation-value/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-array-concatenation-value/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

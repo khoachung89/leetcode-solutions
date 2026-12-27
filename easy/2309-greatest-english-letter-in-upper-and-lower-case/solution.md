@@ -1,6 +1,6 @@
 # 2309. Greatest English Letter in Upper and Lower Case
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/greatest-english-letter-in-upper-and-lower-case/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/greatest-english-letter-in-upper-and-lower-case/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2843. Count Symmetric Integers
 
-**Difficulty:** Easy · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-symmetric-integers/)
+**Difficulty:** Easy · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-symmetric-integers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -91,8 +91,8 @@ flowchart TD
 | 1674 | [Minimum Moves to Make Array Complementary](#p1674) · [▶ Hoạt hình](../../medium/1674-minimum-moves-to-make-array-complementary/animation.html) | Trung bình | Difference array over every possible target sum |
 | 1706 | [Where Will the Ball Fall](#p1706) · [▶ Hoạt hình](../../medium/1706-where-will-the-ball-fall/animation.html) | Trung bình | Simulate each ball row by row, checking the neighbour board |
 | 1727 | [Largest Submatrix With Rearrangements](#p1727) · [▶ Hoạt hình](../../medium/1727-largest-submatrix-with-rearrangements/animation.html) | Trung bình | Column heights per row, sorted descending |
-| 1732 | [Find the Highest Altitude](#p1732) | Dễ | Running prefix sum with a maximum |
-| 1779 | [Find Nearest Point That Has the Same X or Y Coordinate](#p1779) | Dễ | Linear scan keeping the best index |
+| 1732 | [Find the Highest Altitude](#p1732) · [▶ Hoạt hình](../../easy/1732-find-the-highest-altitude/animation.html) | Dễ | Running prefix sum with a maximum |
+| 1779 | [Find Nearest Point That Has the Same X or Y Coordinate](#p1779) · [▶ Hoạt hình](../../easy/1779-find-nearest-point-that-has-the-same-x-or-y-coordinate/animation.html) | Dễ | Linear scan keeping the best index |
 | 1860 | [Incremental Memory Leak](#p1860) · [▶ Hoạt hình](../../medium/1860-incremental-memory-leak/animation.html) | Trung bình | Simulation |
 | 1861 | [Rotating the Box](#p1861) · [▶ Hoạt hình](../../medium/1861-rotating-the-box/animation.html) | Trung bình | Per-row gravity scan while rotating |
 | 1878 | [Get Biggest Three Rhombus Sums in a Grid](#p1878) · [▶ Hoạt hình](../../medium/1878-get-biggest-three-rhombus-sums-in-a-grid/animation.html) | Trung bình | Enumerate every rhombus, keep the top three distinct sums |
@@ -100,32 +100,32 @@ flowchart TD
 | 1914 | [Cyclically Rotating a Grid](#p1914) · [▶ Hoạt hình](../../medium/1914-cyclically-rotating-a-grid/animation.html) | Trung bình | Flatten each layer and shift by k mod its length |
 | 1958 | [Check if Move is Legal](#p1958) · [▶ Hoạt hình](../../medium/1958-check-if-move-is-legal/animation.html) | Trung bình | Walk the eight directions from the move |
 | 2018 | [Check if Word Can Be Placed In Crossword](#p2018) · [▶ Hoạt hình](../../medium/2018-check-if-word-can-be-placed-in-crossword/animation.html) | Trung bình | Split rows and columns into '#'-bounded runs, match the word both ways |
-| 2022 | [Convert 1D Array Into 2D Array](#p2022) | Dễ | Size check, then slice row by row (index r * n + c) |
-| 2073 | [Time Needed to Buy Tickets](#p2073) | Dễ | Count each person's purchases before person k finishes, in one pass |
+| 2022 | [Convert 1D Array Into 2D Array](#p2022) · [▶ Hoạt hình](../../easy/2022-convert-1d-array-into-2d-array/animation.html) | Dễ | Size check, then slice row by row (index r * n + c) |
+| 2073 | [Time Needed to Buy Tickets](#p2073) · [▶ Hoạt hình](../../easy/2073-time-needed-to-buy-tickets/animation.html) | Dễ | Count each person's purchases before person k finishes, in one pass |
 | 2120 | [Execution of All Suffix Instructions Staying in a Grid](#p2120) · [▶ Hoạt hình](../../medium/2120-execution-of-all-suffix-instructions-staying-in-a-grid/animation.html) | Trung bình | Simulate every suffix |
 | 2132 | [Stamping the Grid](#p2132) · [▶ Hoạt hình](../../hard/2132-stamping-the-grid/animation.html) | Khó | Greedy placement with 2D prefix sums and a 2D difference array |
 | 2161 | [Partition Array According to Given Pivot](#p2161) · [▶ Hoạt hình](../../medium/2161-partition-array-according-to-given-pivot/animation.html) | Trung bình | Stable partition with two write pointers |
-| 2164 | [Sort Even and Odd Indices Independently](#p2164) | Dễ | Split by index parity, sort, interleave |
-| 2210 | [Count Hills and Valleys in an Array](#p2210) | Dễ | One pass, comparing each run of equal values with its neighbours |
+| 2164 | [Sort Even and Odd Indices Independently](#p2164) · [▶ Hoạt hình](../../easy/2164-sort-even-and-odd-indices-independently/animation.html) | Dễ | Split by index parity, sort, interleave |
+| 2210 | [Count Hills and Valleys in an Array](#p2210) · [▶ Hoạt hình](../../easy/2210-count-hills-and-valleys-in-an-array/animation.html) | Dễ | One pass, comparing each run of equal values with its neighbours |
 | 2245 | [Maximum Trailing Zeros in a Cornered Path](#p2245) · [▶ Hoạt hình](../../medium/2245-maximum-trailing-zeros-in-a-cornered-path/animation.html) | Trung bình | Row and column prefix sums of factors 2 and 5; try 4 L-shapes per corner |
 | 2257 | [Count Unguarded Cells in the Grid](#p2257) · [▶ Hoạt hình](../../medium/2257-count-unguarded-cells-in-the-grid/animation.html) | Trung bình | Four directional sweeps with a 'currently seeing' flag |
 | 2276 | [Count Integers in Intervals](#p2276) · [▶ Hoạt hình](../../hard/2276-count-integers-in-intervals/animation.html) | Khó | Sorted disjoint intervals merged on insert with a running total |
-| 2293 | [Min Max Game](#p2293) | Dễ | In-place round-by-round simulation |
-| 2303 | [Calculate Amount Paid in Taxes](#p2303) | Dễ | Walk the brackets, taxing each slice of income |
-| 2319 | [Check if Matrix Is X-Matrix](#p2319) | Dễ | Cell-by-cell diagonal check |
+| 2293 | [Min Max Game](#p2293) · [▶ Hoạt hình](../../easy/2293-min-max-game/animation.html) | Dễ | In-place round-by-round simulation |
+| 2303 | [Calculate Amount Paid in Taxes](#p2303) · [▶ Hoạt hình](../../easy/2303-calculate-amount-paid-in-taxes/animation.html) | Dễ | Walk the brackets, taxing each slice of income |
+| 2319 | [Check if Matrix Is X-Matrix](#p2319) · [▶ Hoạt hình](../../easy/2319-check-if-matrix-is-x-matrix/animation.html) | Dễ | Cell-by-cell diagonal check |
 | 2326 | [Spiral Matrix IV](#p2326) · [▶ Hoạt hình](../../medium/2326-spiral-matrix-iv/animation.html) | Trung bình | Spiral simulation with direction turns |
 | 2352 | [Equal Row and Column Pairs](#p2352) · [▶ Hoạt hình](../../medium/2352-equal-row-and-column-pairs/animation.html) | Trung bình | Hash rows, look up each column |
 | 2365 | [Task Scheduler II](#p2365) · [▶ Hoạt hình](../../medium/2365-task-scheduler-ii/animation.html) | Trung bình | Simulation with a map of next allowed day per task type |
-| 2373 | [Largest Local Values in a Matrix](#p2373) | Dễ | Scan every 3x3 window |
+| 2373 | [Largest Local Values in a Matrix](#p2373) · [▶ Hoạt hình](../../easy/2373-largest-local-values-in-a-matrix/animation.html) | Dễ | Scan every 3x3 window |
 | 2428 | [Maximum Sum of an Hourglass](#p2428) · [▶ Hoạt hình](../../medium/2428-maximum-sum-of-an-hourglass/animation.html) | Trung bình | Enumerate every 3 x 3 window |
-| 2432 | [The Employee That Worked on the Longest Task](#p2432) | Dễ | One pass tracking the previous end time |
-| 2460 | [Apply Operations to an Array](#p2460) | Dễ | Simulation then stable zero compaction |
-| 2465 | [Number of Distinct Averages](#p2465) | Dễ | Sort, pair ends with two pointers, set of sums |
+| 2432 | [The Employee That Worked on the Longest Task](#p2432) · [▶ Hoạt hình](../../easy/2432-the-employee-that-worked-on-the-longest-task/animation.html) | Dễ | One pass tracking the previous end time |
+| 2460 | [Apply Operations to an Array](#p2460) · [▶ Hoạt hình](../../easy/2460-apply-operations-to-an-array/animation.html) | Dễ | Simulation then stable zero compaction |
+| 2465 | [Number of Distinct Averages](#p2465) · [▶ Hoạt hình](../../easy/2465-number-of-distinct-averages/animation.html) | Dễ | Sort, pair ends with two pointers, set of sums |
 | 2482 | [Difference Between Ones and Zeros in Row and Column](#p2482) · [▶ Hoạt hình](../../medium/2482-difference-between-ones-and-zeros-in-row-and-column/animation.html) | Trung bình | Precompute row and column counts of ones |
 | 2580 | [Count Ways to Group Overlapping Ranges](#p2580) · [▶ Hoạt hình](../../medium/2580-count-ways-to-group-overlapping-ranges/animation.html) | Trung bình | Sort and merge intervals, answer 2^blocks |
-| 2660 | [Determine the Winner of a Bowling Game](#p2660) | Dễ | Simulation with a look-back of two turns |
-| 2717 | [Semi-Ordered Permutation](#p2717) | Dễ | Find positions of 1 and n; subtract one swap when they cross |
-| 2739 | [Total Distance Traveled](#p2739) | Dễ | Simulate in steps of five litres |
+| 2660 | [Determine the Winner of a Bowling Game](#p2660) · [▶ Hoạt hình](../../easy/2660-determine-the-winner-of-a-bowling-game/animation.html) | Dễ | Simulation with a look-back of two turns |
+| 2717 | [Semi-Ordered Permutation](#p2717) · [▶ Hoạt hình](../../easy/2717-semi-ordered-permutation/animation.html) | Dễ | Find positions of 1 and n; subtract one swap when they cross |
+| 2739 | [Total Distance Traveled](#p2739) · [▶ Hoạt hình](../../easy/2739-total-distance-traveled/animation.html) | Dễ | Simulate in steps of five litres |
 | 2906 | [Construct Product Matrix](#p2906) · [▶ Hoạt hình](../../medium/2906-construct-product-matrix/animation.html) | Trung bình | Prefix and suffix products over the flattened grid |
 | 3402 | [Minimum Operations to Make Columns Strictly Increasing](#p3402) · [▶ Hoạt hình](../../easy/3402-minimum-operations-to-make-columns-strictly-increasing/animation.html) | Dễ | Greedy: raise each cell to just above the one above it |
 | 3417 | [Zigzag Grid Traversal With Skip](#p3417) · [▶ Hoạt hình](../../easy/3417-zigzag-grid-traversal-with-skip/animation.html) | Dễ | Simulate the snake order with one global take/skip flag |
@@ -5390,7 +5390,7 @@ flowchart LR
 
 ## <a id="p1732"></a>1732. Find the Highest Altitude
 
-**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-highest-altitude/) · [Lời giải 4 ngôn ngữ](../../easy/1732-find-the-highest-altitude/)
+**Độ khó:** Dễ · **Tag:** Array, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-highest-altitude/) · [Lời giải 4 ngôn ngữ](../../easy/1732-find-the-highest-altitude/) · **[▶ Xem hoạt hình](../../easy/1732-find-the-highest-altitude/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5491,7 +5491,7 @@ flowchart TD
 
 ## <a id="p1779"></a>1779. Find Nearest Point That Has the Same X or Y Coordinate
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-nearest-point-that-has-the-same-x-or-y-coordinate/) · [Lời giải 4 ngôn ngữ](../../easy/1779-find-nearest-point-that-has-the-same-x-or-y-coordinate/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-nearest-point-that-has-the-same-x-or-y-coordinate/) · [Lời giải 4 ngôn ngữ](../../easy/1779-find-nearest-point-that-has-the-same-x-or-y-coordinate/) · **[▶ Xem hoạt hình](../../easy/1779-find-nearest-point-that-has-the-same-x-or-y-coordinate/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6381,7 +6381,7 @@ Ví dụ khe `a _ c` khớp với từ `cba` vì từ đảo là `abc`: ô 0 là
 
 ## <a id="p2022"></a>2022. Convert 1D Array Into 2D Array
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-1d-array-into-2d-array/) · [Lời giải 4 ngôn ngữ](../../easy/2022-convert-1d-array-into-2d-array/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/convert-1d-array-into-2d-array/) · [Lời giải 4 ngôn ngữ](../../easy/2022-convert-1d-array-into-2d-array/) · **[▶ Xem hoạt hình](../../easy/2022-convert-1d-array-into-2d-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6481,7 +6481,7 @@ flowchart TD
 
 ## <a id="p2073"></a>2073. Time Needed to Buy Tickets
 
-**Độ khó:** Dễ · **Tag:** Array, Queue, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-buy-tickets/) · [Lời giải 4 ngôn ngữ](../../easy/2073-time-needed-to-buy-tickets/)
+**Độ khó:** Dễ · **Tag:** Array, Queue, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/time-needed-to-buy-tickets/) · [Lời giải 4 ngôn ngữ](../../easy/2073-time-needed-to-buy-tickets/) · **[▶ Xem hoạt hình](../../easy/2073-time-needed-to-buy-tickets/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6930,7 +6930,7 @@ flowchart TD
 
 ## <a id="p2164"></a>2164. Sort Even and Odd Indices Independently
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-even-and-odd-indices-independently/) · [Lời giải 4 ngôn ngữ](../../easy/2164-sort-even-and-odd-indices-independently/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-even-and-odd-indices-independently/) · [Lời giải 4 ngôn ngữ](../../easy/2164-sort-even-and-odd-indices-independently/) · **[▶ Xem hoạt hình](../../easy/2164-sort-even-and-odd-indices-independently/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7031,7 +7031,7 @@ flowchart TD
 
 ## <a id="p2210"></a>2210. Count Hills and Valleys in an Array
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/count-hills-and-valleys-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2210-count-hills-and-valleys-in-an-array/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/count-hills-and-valleys-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2210-count-hills-and-valleys-in-an-array/) · **[▶ Xem hoạt hình](../../easy/2210-count-hills-and-valleys-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7493,7 +7493,7 @@ flowchart TD
 
 ## <a id="p2293"></a>2293. Min Max Game
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/min-max-game/) · [Lời giải 4 ngôn ngữ](../../easy/2293-min-max-game/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/min-max-game/) · [Lời giải 4 ngôn ngữ](../../easy/2293-min-max-game/) · **[▶ Xem hoạt hình](../../easy/2293-min-max-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7594,7 +7594,7 @@ flowchart LR
 
 ## <a id="p2303"></a>2303. Calculate Amount Paid in Taxes
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-amount-paid-in-taxes/) · [Lời giải 4 ngôn ngữ](../../easy/2303-calculate-amount-paid-in-taxes/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-amount-paid-in-taxes/) · [Lời giải 4 ngôn ngữ](../../easy/2303-calculate-amount-paid-in-taxes/) · **[▶ Xem hoạt hình](../../easy/2303-calculate-amount-paid-in-taxes/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7703,7 +7703,7 @@ flowchart TD
 
 ## <a id="p2319"></a>2319. Check if Matrix Is X-Matrix
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-matrix-is-x-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/2319-check-if-matrix-is-x-matrix/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-matrix-is-x-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/2319-check-if-matrix-is-x-matrix/) · **[▶ Xem hoạt hình](../../easy/2319-check-if-matrix-is-x-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8147,7 +8147,7 @@ Lưu ý `nextFree[t] = day + space + 1`: phải có `space` ngày **trọn vẹn
 
 ## <a id="p2373"></a>2373. Largest Local Values in a Matrix
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/2373-largest-local-values-in-a-matrix/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-local-values-in-a-matrix/) · [Lời giải 4 ngôn ngữ](../../easy/2373-largest-local-values-in-a-matrix/) · **[▶ Xem hoạt hình](../../easy/2373-largest-local-values-in-a-matrix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8369,7 +8369,7 @@ Ví dụ lưới 3 × 3 chứa 1..9 chỉ có đúng một đồng hồ cát: `1
 
 ## <a id="p2432"></a>2432. The Employee That Worked on the Longest Task
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/the-employee-that-worked-on-the-longest-task/) · [Lời giải 4 ngôn ngữ](../../easy/2432-the-employee-that-worked-on-the-longest-task/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/the-employee-that-worked-on-the-longest-task/) · [Lời giải 4 ngôn ngữ](../../easy/2432-the-employee-that-worked-on-the-longest-task/) · **[▶ Xem hoạt hình](../../easy/2432-the-employee-that-worked-on-the-longest-task/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8481,7 +8481,7 @@ flowchart TD
 
 ## <a id="p2460"></a>2460. Apply Operations to an Array
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2460-apply-operations-to-an-array/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/apply-operations-to-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2460-apply-operations-to-an-array/) · **[▶ Xem hoạt hình](../../easy/2460-apply-operations-to-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8584,7 +8584,7 @@ flowchart LR
 
 ## <a id="p2465"></a>2465. Number of Distinct Averages
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-distinct-averages/) · [Lời giải 4 ngôn ngữ](../../easy/2465-number-of-distinct-averages/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-distinct-averages/) · [Lời giải 4 ngôn ngữ](../../easy/2465-number-of-distinct-averages/) · **[▶ Xem hoạt hình](../../easy/2465-number-of-distinct-averages/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8891,7 +8891,7 @@ flowchart TD
 
 ## <a id="p2660"></a>2660. Determine the Winner of a Bowling Game
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-the-winner-of-a-bowling-game/) · [Lời giải 4 ngôn ngữ](../../easy/2660-determine-the-winner-of-a-bowling-game/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-the-winner-of-a-bowling-game/) · [Lời giải 4 ngôn ngữ](../../easy/2660-determine-the-winner-of-a-bowling-game/) · **[▶ Xem hoạt hình](../../easy/2660-determine-the-winner-of-a-bowling-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -8989,7 +8989,7 @@ flowchart TD
 
 ## <a id="p2717"></a>2717. Semi-Ordered Permutation
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/semi-ordered-permutation/) · [Lời giải 4 ngôn ngữ](../../easy/2717-semi-ordered-permutation/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/semi-ordered-permutation/) · [Lời giải 4 ngôn ngữ](../../easy/2717-semi-ordered-permutation/) · **[▶ Xem hoạt hình](../../easy/2717-semi-ordered-permutation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9091,7 +9091,7 @@ flowchart TD
 
 ## <a id="p2739"></a>2739. Total Distance Traveled
 
-**Độ khó:** Dễ · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/total-distance-traveled/) · [Lời giải 4 ngôn ngữ](../../easy/2739-total-distance-traveled/)
+**Độ khó:** Dễ · **Tag:** Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/total-distance-traveled/) · [Lời giải 4 ngôn ngữ](../../easy/2739-total-distance-traveled/) · **[▶ Xem hoạt hình](../../easy/2739-total-distance-traveled/animation.html)**
 
 ### Bài toán hỏi gì
 

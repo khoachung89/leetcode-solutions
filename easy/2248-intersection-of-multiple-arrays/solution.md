@@ -1,6 +1,6 @@
 # 2248. Intersection of Multiple Arrays
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/intersection-of-multiple-arrays/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Counting · [Problem on LeetCode](https://leetcode.com/problems/intersection-of-multiple-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

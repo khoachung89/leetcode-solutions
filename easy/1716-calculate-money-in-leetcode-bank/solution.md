@@ -1,6 +1,6 @@
 # 1716. Calculate Money in Leetcode Bank
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/calculate-money-in-leetcode-bank/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/calculate-money-in-leetcode-bank/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

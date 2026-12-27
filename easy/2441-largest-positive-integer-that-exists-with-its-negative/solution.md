@@ -1,6 +1,6 @@
 # 2441. Largest Positive Integer That Exists With Its Negative
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/largest-positive-integer-that-exists-with-its-negative/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/largest-positive-integer-that-exists-with-its-negative/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

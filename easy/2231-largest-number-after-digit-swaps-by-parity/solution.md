@@ -1,6 +1,6 @@
 # 2231. Largest Number After Digit Swaps by Parity
 
-**Difficulty:** Easy · **Tags:** Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/)
+**Difficulty:** Easy · **Tags:** Sorting, Heap (Priority Queue) · [Problem on LeetCode](https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

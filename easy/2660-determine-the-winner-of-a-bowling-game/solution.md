@@ -1,6 +1,6 @@
 # 2660. Determine the Winner of a Bowling Game
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/determine-the-winner-of-a-bowling-game/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/determine-the-winner-of-a-bowling-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

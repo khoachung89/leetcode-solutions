@@ -1,6 +1,6 @@
 # 2363. Merge Similar Items
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/merge-similar-items/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Ordered Set · [Problem on LeetCode](https://leetcode.com/problems/merge-similar-items/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

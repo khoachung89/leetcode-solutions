@@ -66,26 +66,26 @@ flowchart TD
 | 1962 | [Remove Stones to Minimize the Total](#p1962) · [▶ Hoạt hình](../../medium/1962-remove-stones-to-minimize-the-total/animation.html) | Trung bình | Greedy: always halve the largest pile (bucket counts as a max-heap) |
 | 2054 | [Two Best Non-Overlapping Events](#p2054) · [▶ Hoạt hình](../../medium/2054-two-best-non-overlapping-events/animation.html) | Trung bình | Sort by start, suffix maximum and binary search |
 | 2102 | [Sequentially Ordinal Rank Tracker](#p2102) · [▶ Hoạt hình](../../hard/2102-sequentially-ordinal-rank-tracker/animation.html) | Khó | Two heaps split at the query rank |
-| 2144 | [Minimum Cost of Buying Candies With Discount](#p2144) | Dễ | Sort descending, every third item is free |
+| 2144 | [Minimum Cost of Buying Candies With Discount](#p2144) · [▶ Hoạt hình](../../easy/2144-minimum-cost-of-buying-candies-with-discount/animation.html) | Dễ | Sort descending, every third item is free |
 | 2163 | [Minimum Difference in Sums After Removal of Elements](#p2163) · [▶ Hoạt hình](../../hard/2163-minimum-difference-in-sums-after-removal-of-elements/animation.html) | Khó | Prefix min-sums and suffix max-sums with heaps |
 | 2191 | [Sort the Jumbled Numbers](#p2191) · [▶ Hoạt hình](../../medium/2191-sort-the-jumbled-numbers/animation.html) | Trung bình | Precompute mapped keys, then stable sort |
 | 2208 | [Minimum Operations to Halve Array Sum](#p2208) · [▶ Hoạt hình](../../medium/2208-minimum-operations-to-halve-array-sum/animation.html) | Trung bình | Greedy with a max-heap: always halve the largest |
-| 2231 | [Largest Number After Digit Swaps by Parity](#p2231) | Dễ | Sort each parity's digits descending and refill their positions |
+| 2231 | [Largest Number After Digit Swaps by Parity](#p2231) · [▶ Hoạt hình](../../easy/2231-largest-number-after-digit-swaps-by-parity/animation.html) | Dễ | Sort each parity's digits descending and refill their positions |
 | 2233 | [Maximum Product After K Increments](#p2233) · [▶ Hoạt hình](../../medium/2233-maximum-product-after-k-increments/animation.html) | Trung bình | Greedy: raise the minimum, done in bulk by leveling a sorted prefix |
 | 2274 | [Maximum Consecutive Floors Without Special Floors](#p2274) · [▶ Hoạt hình](../../medium/2274-maximum-consecutive-floors-without-special-floors/animation.html) | Trung bình | Sort and take the largest gap |
 | 2386 | [Find the K-Sum of an Array](#p2386) · [▶ Hoạt hình](../../hard/2386-find-the-k-sum-of-an-array/animation.html) | Khó | Max sum minus the k-th smallest loss, found with a min-heap |
 | 2402 | [Meeting Rooms III](#p2402) · [▶ Hoạt hình](../../hard/2402-meeting-rooms-iii/animation.html) | Khó | Two heaps: free rooms by number, busy rooms by end time |
 | 2406 | [Divide Intervals Into Minimum Number of Groups](#p2406) · [▶ Hoạt hình](../../medium/2406-divide-intervals-into-minimum-number-of-groups/animation.html) | Trung bình | Sorted starts and ends, sweep for maximum overlap |
-| 2418 | [Sort the People](#p2418) | Dễ | Sort indexes by height in descending order |
+| 2418 | [Sort the People](#p2418) · [▶ Hoạt hình](../../easy/2418-sort-the-people/animation.html) | Dễ | Sort indexes by height in descending order |
 | 2456 | [Most Popular Video Creator](#p2456) · [▶ Hoạt hình](../../medium/2456-most-popular-video-creator/animation.html) | Trung bình | Hash maps of view totals and best video per creator |
 | 2462 | [Total Cost to Hire K Workers](#p2462) · [▶ Hoạt hình](../../medium/2462-total-cost-to-hire-k-workers/animation.html) | Trung bình | Min-heap over two candidate ends with two pointers |
-| 2500 | [Delete Greatest Value in Each Row](#p2500) | Dễ | Sort each row, sum column maxima |
+| 2500 | [Delete Greatest Value in Each Row](#p2500) · [▶ Hoạt hình](../../easy/2500-delete-greatest-value-in-each-row/animation.html) | Dễ | Sort each row, sum column maxima |
 | 2530 | [Maximal Score After Applying K Operations](#p2530) · [▶ Hoạt hình](../../medium/2530-maximal-score-after-applying-k-operations/animation.html) | Trung bình | Greedy with a max-heap |
 | 2532 | [Time to Cross a Bridge](#p2532) · [▶ Hoạt hình](../../hard/2532-time-to-cross-a-bridge/animation.html) | Khó | Event simulation with four priority queues |
 | 2542 | [Maximum Subsequence Score](#p2542) · [▶ Hoạt hình](../../medium/2542-maximum-subsequence-score/animation.html) | Trung bình | Sort by the minimum factor, min-heap of the k largest sums |
 | 2545 | [Sort the Students by Their Kth Score](#p2545) · [▶ Hoạt hình](../../medium/2545-sort-the-students-by-their-kth-score/animation.html) | Trung bình | Sort rows by a key column |
 | 2551 | [Put Marbles in Bags](#p2551) · [▶ Hoạt hình](../../hard/2551-put-marbles-in-bags/animation.html) | Khó | Greedy: sort boundary pair sums |
-| 2558 | [Take Gifts From the Richest Pile](#p2558) | Dễ | Max-heap simulation |
+| 2558 | [Take Gifts From the Richest Pile](#p2558) · [▶ Hoạt hình](../../easy/2558-take-gifts-from-the-richest-pile/animation.html) | Dễ | Max-heap simulation |
 | 2593 | [Find Score of an Array After Marking All Elements](#p2593) · [▶ Hoạt hình](../../medium/2593-find-score-of-an-array-after-marking-all-elements/animation.html) | Trung bình | Sort indices by (value, index) and simulate marking |
 | 4055 | [Count Shadow Pairs II](#p4055) · [▶ Hoạt hình](../../hard/4055-count-shadow-pairs-ii/animation.html) | Khó | Divide and conquer with a Fenwick tree (empty-rectangle pairs) |
 | 4065 | [Rearrange Array by Removing Distinct Values](#p4065) · [▶ Hoạt hình](../../easy/4065-rearrange-array-by-removing-distinct-values/animation.html) | Dễ | Counting, then round-by-round output |
@@ -3660,7 +3660,7 @@ flowchart TD
 
 ## <a id="p2144"></a>2144. Minimum Cost of Buying Candies With Discount
 
-**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/) · [Lời giải 4 ngôn ngữ](../../easy/2144-minimum-cost-of-buying-candies-with-discount/)
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/) · [Lời giải 4 ngôn ngữ](../../easy/2144-minimum-cost-of-buying-candies-with-discount/) · **[▶ Xem hoạt hình](../../easy/2144-minimum-cost-of-buying-candies-with-discount/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4078,7 +4078,7 @@ flowchart TD
 
 ## <a id="p2231"></a>2231. Largest Number After Digit Swaps by Parity
 
-**Độ khó:** Dễ · **Tag:** Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/) · [Lời giải 4 ngôn ngữ](../../easy/2231-largest-number-after-digit-swaps-by-parity/)
+**Độ khó:** Dễ · **Tag:** Sorting, Heap (Priority Queue) · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-number-after-digit-swaps-by-parity/) · [Lời giải 4 ngôn ngữ](../../easy/2231-largest-number-after-digit-swaps-by-parity/) · **[▶ Xem hoạt hình](../../easy/2231-largest-number-after-digit-swaps-by-parity/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4729,7 +4729,7 @@ flowchart LR
 
 ## <a id="p2418"></a>2418. Sort the People
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-people/) · [Lời giải 4 ngôn ngữ](../../easy/2418-sort-the-people/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/sort-the-people/) · [Lời giải 4 ngôn ngữ](../../easy/2418-sort-the-people/) · **[▶ Xem hoạt hình](../../easy/2418-sort-the-people/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5058,7 +5058,7 @@ flowchart TD
 
 ## <a id="p2500"></a>2500. Delete Greatest Value in Each Row
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting, Heap (Priority Queue), Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-greatest-value-in-each-row/) · [Lời giải 4 ngôn ngữ](../../easy/2500-delete-greatest-value-in-each-row/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Heap (Priority Queue), Matrix, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-greatest-value-in-each-row/) · [Lời giải 4 ngôn ngữ](../../easy/2500-delete-greatest-value-in-each-row/) · **[▶ Xem hoạt hình](../../easy/2500-delete-greatest-value-in-each-row/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5690,7 +5690,7 @@ flowchart LR
 
 ## <a id="p2558"></a>2558. Take Gifts From the Richest Pile
 
-**Độ khó:** Dễ · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/take-gifts-from-the-richest-pile/) · [Lời giải 4 ngôn ngữ](../../easy/2558-take-gifts-from-the-richest-pile/)
+**Độ khó:** Dễ · **Tag:** Array, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/take-gifts-from-the-richest-pile/) · [Lời giải 4 ngôn ngữ](../../easy/2558-take-gifts-from-the-richest-pile/) · **[▶ Xem hoạt hình](../../easy/2558-take-gifts-from-the-richest-pile/animation.html)**
 
 ### Bài toán hỏi gì
 

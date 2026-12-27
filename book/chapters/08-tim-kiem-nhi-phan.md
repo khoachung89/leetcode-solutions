@@ -99,12 +99,12 @@ flowchart TD
 | 2226 | [Maximum Candies Allocated to K Children](#p2226) · [▶ Hoạt hình](../../medium/2226-maximum-candies-allocated-to-k-children/animation.html) | Trung bình | Binary search on the answer |
 | 2300 | [Successful Pairs of Spells and Potions](#p2300) · [▶ Hoạt hình](../../medium/2300-successful-pairs-of-spells-and-potions/animation.html) | Trung bình | Sort potions, binary search the ceiling threshold per spell |
 | 2332 | [The Latest Time to Catch a Bus](#p2332) · [▶ Hoạt hình](../../medium/2332-the-latest-time-to-catch-a-bus/animation.html) | Trung bình | Sorting and boarding simulation with two pointers |
-| 2389 | [Longest Subsequence With Limited Sum](#p2389) | Dễ | Sort, prefix sums, upper-bound binary search |
+| 2389 | [Longest Subsequence With Limited Sum](#p2389) · [▶ Hoạt hình](../../easy/2389-longest-subsequence-with-limited-sum/animation.html) | Dễ | Sort, prefix sums, upper-bound binary search |
 | 2439 | [Minimize Maximum of Array](#p2439) · [▶ Hoạt hình](../../medium/2439-minimize-maximum-of-array/animation.html) | Trung bình | Prefix sum averages (ceil) |
 | 2448 | [Minimum Cost to Make Array Equal](#p2448) · [▶ Hoạt hình](../../hard/2448-minimum-cost-to-make-array-equal/animation.html) | Khó | Weighted median |
 | 2517 | [Maximum Tastiness of Candy Basket](#p2517) · [▶ Hoạt hình](../../medium/2517-maximum-tastiness-of-candy-basket/animation.html) | Trung bình | Binary search on the answer with a greedy check |
 | 2528 | [Maximize the Minimum Powered City](#p2528) · [▶ Hoạt hình](../../hard/2528-maximize-the-minimum-powered-city/animation.html) | Khó | Binary search on the answer, greedy placement with a difference array |
-| 2529 | [Maximum Count of Positive Integer and Negative Integer](#p2529) | Dễ | Two lower-bound binary searches (for 0 and for 1) |
+| 2529 | [Maximum Count of Positive Integer and Negative Integer](#p2529) · [▶ Hoạt hình](../../easy/2529-maximum-count-of-positive-integer-and-negative-integer/animation.html) | Dễ | Two lower-bound binary searches (for 0 and for 1) |
 | 2560 | [House Robber IV](#p2560) · [▶ Hoạt hình](../../medium/2560-house-robber-iv/animation.html) | Trung bình | Binary search on the answer with a greedy check |
 | 2563 | [Count the Number of Fair Pairs](#p2563) · [▶ Hoạt hình](../../medium/2563-count-the-number-of-fair-pairs/animation.html) | Trung bình | Sort, then count pairs with sum at most X by two pointers |
 | 2594 | [Minimum Time to Repair Cars](#p2594) · [▶ Hoạt hình](../../medium/2594-minimum-time-to-repair-cars/animation.html) | Trung bình | Binary search on the answer (time) |
@@ -6758,7 +6758,7 @@ flowchart TD
 
 ## <a id="p2389"></a>2389. Longest Subsequence With Limited Sum
 
-**Độ khó:** Dễ · **Tag:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-with-limited-sum/) · [Lời giải 4 ngôn ngữ](../../easy/2389-longest-subsequence-with-limited-sum/)
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Greedy, Sorting, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-subsequence-with-limited-sum/) · [Lời giải 4 ngôn ngữ](../../easy/2389-longest-subsequence-with-limited-sum/) · **[▶ Xem hoạt hình](../../easy/2389-longest-subsequence-with-limited-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7305,7 +7305,7 @@ Ví dụ `stations = [1, 2, 4, 5, 0]`, `r = 1`, `k = 2`: điện năng ban đầ
 
 ## <a id="p2529"></a>2529. Maximum Count of Positive Integer and Negative Integer
 
-**Độ khó:** Dễ · **Tag:** Array, Binary Search, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/) · [Lời giải 4 ngôn ngữ](../../easy/2529-maximum-count-of-positive-integer-and-negative-integer/)
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/) · [Lời giải 4 ngôn ngữ](../../easy/2529-maximum-count-of-positive-integer-and-negative-integer/) · **[▶ Xem hoạt hình](../../easy/2529-maximum-count-of-positive-integer-and-negative-integer/animation.html)**
 
 ### Bài toán hỏi gì
 

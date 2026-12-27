@@ -1,6 +1,6 @@
 # 2605. Form Smallest Number From Two Digit Arrays
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/form-smallest-number-from-two-digit-arrays/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/form-smallest-number-from-two-digit-arrays/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

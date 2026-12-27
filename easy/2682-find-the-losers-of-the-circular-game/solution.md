@@ -1,6 +1,6 @@
 # 2682. Find the Losers of the Circular Game
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-losers-of-the-circular-game/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Simulation · [Problem on LeetCode](https://leetcode.com/problems/find-the-losers-of-the-circular-game/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

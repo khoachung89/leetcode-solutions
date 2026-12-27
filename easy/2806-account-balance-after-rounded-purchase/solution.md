@@ -1,6 +1,6 @@
 # 2806. Account Balance After Rounded Purchase
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/account-balance-after-rounded-purchase/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/account-balance-after-rounded-purchase/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

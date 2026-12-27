@@ -1,6 +1,6 @@
 # 2574. Left and Right Sum Differences
 
-**Difficulty:** Easy · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/left-and-right-sum-differences/)
+**Difficulty:** Easy · **Tags:** Array, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/left-and-right-sum-differences/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 For every index, compare the sum of the elements strictly before it with the sum of the elements strictly after it, and output the absolute difference of the two.

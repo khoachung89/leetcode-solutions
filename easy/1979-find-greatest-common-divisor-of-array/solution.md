@@ -1,6 +1,6 @@
 # 1979. Find Greatest Common Divisor of Array
 
-**Difficulty:** Easy · **Tags:** Array, Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/find-greatest-common-divisor-of-array/)
+**Difficulty:** Easy · **Tags:** Array, Math, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/find-greatest-common-divisor-of-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

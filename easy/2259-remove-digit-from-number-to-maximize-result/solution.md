@@ -1,6 +1,6 @@
 # 2259. Remove Digit From Number to Maximize Result
 
-**Difficulty:** Easy · **Tags:** String, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/)
+**Difficulty:** Easy · **Tags:** String, Greedy, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

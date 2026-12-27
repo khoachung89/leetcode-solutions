@@ -1,6 +1,6 @@
 # 2446. Determine if Two Events Have Conflict
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/determine-if-two-events-have-conflict/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/determine-if-two-events-have-conflict/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

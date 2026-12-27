@@ -1,6 +1,6 @@
 # 2303. Calculate Amount Paid in Taxes
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/calculate-amount-paid-in-taxes/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/calculate-amount-paid-in-taxes/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2154. Keep Multiplying Found Values by Two
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/keep-multiplying-found-values-by-two/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting, Simulation · [Problem on LeetCode](https://leetcode.com/problems/keep-multiplying-found-values-by-two/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

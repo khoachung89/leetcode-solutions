@@ -1,6 +1,6 @@
 # 2383. Minimum Hours of Training to Win a Competition
 
-**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-hours-of-training-to-win-a-competition/)
+**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-hours-of-training-to-win-a-competition/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

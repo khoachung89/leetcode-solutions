@@ -1,6 +1,6 @@
 # 2748. Number of Beautiful Pairs
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/number-of-beautiful-pairs/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Math, Counting, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/number-of-beautiful-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2733. Neither Minimum nor Maximum
 
-**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/neither-minimum-nor-maximum/)
+**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/neither-minimum-nor-maximum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

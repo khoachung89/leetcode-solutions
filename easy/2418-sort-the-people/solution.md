@@ -1,6 +1,6 @@
 # 2418. Sort the People
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-the-people/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, String, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-the-people/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

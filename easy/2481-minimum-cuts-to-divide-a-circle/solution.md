@@ -1,6 +1,6 @@
 # 2481. Minimum Cuts to Divide a Circle
 
-**Difficulty:** Easy · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/minimum-cuts-to-divide-a-circle/)
+**Difficulty:** Easy · **Tags:** Math, Geometry · [Problem on LeetCode](https://leetcode.com/problems/minimum-cuts-to-divide-a-circle/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the fewest straight cuts (each either a full diameter or a single radius) that split a circle into `n` equal slices.

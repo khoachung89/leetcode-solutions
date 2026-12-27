@@ -1,6 +1,6 @@
 # 1893. Check if All the Integers in a Range Are Covered
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/check-if-all-the-integers-in-a-range-are-covered/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

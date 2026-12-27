@@ -1,6 +1,6 @@
 # 2614. Prime In Diagonal
 
-**Difficulty:** Easy · **Tags:** Array, Math, Matrix, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-in-diagonal/)
+**Difficulty:** Easy · **Tags:** Array, Math, Matrix, Number Theory · [Problem on LeetCode](https://leetcode.com/problems/prime-in-diagonal/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

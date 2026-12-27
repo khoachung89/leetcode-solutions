@@ -1,6 +1,6 @@
 # 1957. Delete Characters to Make Fancy String
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/delete-characters-to-make-fancy-string/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/delete-characters-to-make-fancy-string/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1854. Maximum Population Year
 
-**Difficulty:** Easy · **Tags:** Array, Counting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-population-year/)
+**Difficulty:** Easy · **Tags:** Array, Counting, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/maximum-population-year/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

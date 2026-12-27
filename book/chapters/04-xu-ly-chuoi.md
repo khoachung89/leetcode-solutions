@@ -139,91 +139,91 @@ flowchart TD
 | 1668 | [Maximum Repeating Substring](#p1668) · [▶ Hoạt hình](../../easy/1668-maximum-repeating-substring/animation.html) | Dễ | Grow the repetition while it is still a substring |
 | 1678 | [Goal Parser Interpretation](#p1678) · [▶ Hoạt hình](../../easy/1678-goal-parser-interpretation/animation.html) | Dễ | Single left-to-right scan over the tokens |
 | 1694 | [Reformat Phone Number](#p1694) · [▶ Hoạt hình](../../easy/1694-reformat-phone-number/animation.html) | Dễ | Split into blocks of 3, handle the last 4 digits as 2+2 |
-| 1704 | [Determine if String Halves Are Alike](#p1704) | Dễ | Count vowels with a single +1/-1 balance |
+| 1704 | [Determine if String Halves Are Alike](#p1704) · [▶ Hoạt hình](../../easy/1704-determine-if-string-halves-are-alike/animation.html) | Dễ | Count vowels with a single +1/-1 balance |
 | 1717 | [Maximum Score From Removing Substrings](#p1717) · [▶ Hoạt hình](../../medium/1717-maximum-score-from-removing-substrings/animation.html) | Trung bình | Greedy: remove the higher-scoring pair first, counting like a stack |
-| 1736 | [Latest Time by Replacing Hidden Digits](#p1736) | Dễ | Greedy digit by digit, largest digit that keeps a valid time |
+| 1736 | [Latest Time by Replacing Hidden Digits](#p1736) · [▶ Hoạt hình](../../easy/1736-latest-time-by-replacing-hidden-digits/animation.html) | Dễ | Greedy digit by digit, largest digit that keeps a valid time |
 | 1754 | [Largest Merge Of Two Strings](#p1754) · [▶ Hoạt hình](../../medium/1754-largest-merge-of-two-strings/animation.html) | Trung bình | Greedy: take from the lexicographically larger remaining suffix |
-| 1758 | [Minimum Changes To Make Alternating Binary String](#p1758) | Dễ | Count mismatches against one alternating pattern |
+| 1758 | [Minimum Changes To Make Alternating Binary String](#p1758) · [▶ Hoạt hình](../../easy/1758-minimum-changes-to-make-alternating-binary-string/animation.html) | Dễ | Count mismatches against one alternating pattern |
 | 1759 | [Count Number of Homogenous Substrings](#p1759) · [▶ Hoạt hình](../../medium/1759-count-number-of-homogenous-substrings/animation.html) | Trung bình | Run lengths: add the current run length at each character |
-| 1763 | [Longest Nice Substring](#p1763) | Dễ | Divide and conquer on characters missing their other case |
-| 1768 | [Merge Strings Alternately](#p1768) | Dễ | Two pointers taking one character from each string in turn |
+| 1763 | [Longest Nice Substring](#p1763) · [▶ Hoạt hình](../../easy/1763-longest-nice-substring/animation.html) | Dễ | Divide and conquer on characters missing their other case |
+| 1768 | [Merge Strings Alternately](#p1768) · [▶ Hoạt hình](../../easy/1768-merge-strings-alternately/animation.html) | Dễ | Two pointers taking one character from each string in turn |
 | 1781 | [Sum of Beauty of All Substrings](#p1781) · [▶ Hoạt hình](../../medium/1781-sum-of-beauty-of-all-substrings/animation.html) | Trung bình | Extend each start, keep 26 running counts |
-| 1784 | [Check if Binary String Has at Most One Segment of Ones](#p1784) | Dễ | Look for the pattern "01" |
+| 1784 | [Check if Binary String Has at Most One Segment of Ones](#p1784) · [▶ Hoạt hình](../../easy/1784-check-if-binary-string-has-at-most-one-segment-of-ones/animation.html) | Dễ | Look for the pattern "01" |
 | 1807 | [Evaluate the Bracket Pairs of a String](#p1807) · [▶ Hoạt hình](../../medium/1807-evaluate-the-bracket-pairs-of-a-string/animation.html) | Trung bình | Single scan with a hash map for bracket keys |
-| 1816 | [Truncate Sentence](#p1816) | Dễ | Count spaces until the k-th one |
+| 1816 | [Truncate Sentence](#p1816) · [▶ Hoạt hình](../../easy/1816-truncate-sentence/animation.html) | Dễ | Count spaces until the k-th one |
 | 1864 | [Minimum Number of Swaps to Make the Binary String Alternating](#p1864) · [▶ Hoạt hình](../../medium/1864-minimum-number-of-swaps-to-make-the-binary-string-alternating/animation.html) | Trung bình | Count mismatches against both alternating patterns |
-| 1869 | [Longer Contiguous Segments of Ones than Zeros](#p1869) | Dễ | One pass tracking the current run length |
-| 1880 | [Check if Word Equals Summation of Two Words](#p1880) | Dễ | Read each word as a base-10 number (Horner's rule) |
+| 1869 | [Longer Contiguous Segments of Ones than Zeros](#p1869) · [▶ Hoạt hình](../../easy/1869-longer-contiguous-segments-of-ones-than-zeros/animation.html) | Dễ | One pass tracking the current run length |
+| 1880 | [Check if Word Equals Summation of Two Words](#p1880) · [▶ Hoạt hình](../../easy/1880-check-if-word-equals-summation-of-two-words/animation.html) | Dễ | Read each word as a base-10 number (Horner's rule) |
 | 1881 | [Maximum Value after Insertion](#p1881) · [▶ Hoạt hình](../../medium/1881-maximum-value-after-insertion/animation.html) | Trung bình | Greedy: insert at the first digit the new digit beats |
-| 1903 | [Largest Odd Number in String](#p1903) | Dễ | Scan from the right for the last odd digit |
+| 1903 | [Largest Odd Number in String](#p1903) · [▶ Hoạt hình](../../easy/1903-largest-odd-number-in-string/animation.html) | Dễ | Scan from the right for the last odd digit |
 | 1904 | [The Number of Full Rounds You Have Played](#p1904) · [▶ Hoạt hình](../../medium/1904-the-number-of-full-rounds-you-have-played/animation.html) | Trung bình | Round login up and logout down to 15-minute marks |
-| 1945 | [Sum of Digits of String After Convert](#p1945) | Dễ | Simulation with digit sums, skipping the long digit string |
+| 1945 | [Sum of Digits of String After Convert](#p1945) · [▶ Hoạt hình](../../easy/1945-sum-of-digits-of-string-after-convert/animation.html) | Dễ | Simulation with digit sums, skipping the long digit string |
 | 1946 | [Largest Number After Mutating Substring](#p1946) · [▶ Hoạt hình](../../medium/1946-largest-number-after-mutating-substring/animation.html) | Trung bình | Greedy: start at the first improvable digit, stop at the first worse one |
-| 1957 | [Delete Characters to Make Fancy String](#p1957) | Dễ | Greedy one-pass build, compare with last two kept |
+| 1957 | [Delete Characters to Make Fancy String](#p1957) · [▶ Hoạt hình](../../easy/1957-delete-characters-to-make-fancy-string/animation.html) | Dễ | Greedy one-pass build, compare with last two kept |
 | 1960 | [Maximum Product of the Length of Two Palindromic Substrings](#p1960) · [▶ Hoạt hình](../../hard/1960-maximum-product-of-the-length-of-two-palindromic-substrings/animation.html) | Khó | Manacher plus best-prefix / best-suffix arrays |
-| 1961 | [Check If String Is a Prefix of Array](#p1961) | Dễ | Match words one by one with a position pointer |
-| 1974 | [Minimum Time to Type Word Using Special Typewriter](#p1974) | Dễ | Greedy: shorter arc on a circle of 26 letters |
+| 1961 | [Check If String Is a Prefix of Array](#p1961) · [▶ Hoạt hình](../../easy/1961-check-if-string-is-a-prefix-of-array/animation.html) | Dễ | Match words one by one with a position pointer |
+| 1974 | [Minimum Time to Type Word Using Special Typewriter](#p1974) · [▶ Hoạt hình](../../easy/1974-minimum-time-to-type-word-using-special-typewriter/animation.html) | Dễ | Greedy: shorter arc on a circle of 26 letters |
 | 1977 | [Number of Ways to Separate Numbers](#p1977) · [▶ Hoạt hình](../../hard/1977-number-of-ways-to-separate-numbers/animation.html) | Khó | Suffix DP over (start, minimum length) with LCP comparisons and suffix sums |
 | 1980 | [Find Unique Binary String](#p1980) · [▶ Hoạt hình](../../medium/1980-find-unique-binary-string/animation.html) | Trung bình | Cantor's diagonal argument: flip the i-th bit of the i-th string |
 | 1985 | [Find the Kth Largest Integer in the Array](#p1985) · [▶ Hoạt hình](../../medium/1985-find-the-kth-largest-integer-in-the-array/animation.html) | Trung bình | Sort numeric strings by (length, text) descending |
 | 1987 | [Number of Unique Good Subsequences](#p1987) · [▶ Hoạt hình](../../hard/1987-number-of-unique-good-subsequences/animation.html) | Khó | Count distinct subsequences by their last character |
 | 2002 | [Maximum Product of the Length of Two Palindromic Subsequences](#p2002) · [▶ Hoạt hình](../../medium/2002-maximum-product-of-the-length-of-two-palindromic-subsequences/animation.html) | Trung bình | Bitmask enumeration with best-palindrome-in-submask DP |
 | 2014 | [Longest Subsequence Repeated k Times](#p2014) · [▶ Hoạt hình](../../hard/2014-longest-subsequence-repeated-k-times/animation.html) | Khó | BFS over candidate subsequences built from frequent characters |
-| 2027 | [Minimum Moves to Convert String](#p2027) | Dễ | Greedy: start a 3-wide move at the leftmost remaining X |
+| 2027 | [Minimum Moves to Convert String](#p2027) · [▶ Hoạt hình](../../easy/2027-minimum-moves-to-convert-string/animation.html) | Dễ | Greedy: start a 3-wide move at the leftmost remaining X |
 | 2030 | [Smallest K-Length Subsequence With Occurrences of a Letter](#p2030) · [▶ Hoạt hình](../../hard/2030-smallest-k-length-subsequence-with-occurrences-of-a-letter/animation.html) | Khó | Monotonic stack with quota guards |
 | 2038 | [Remove Colored Pieces if Both Neighbors are the Same Color](#p2038) · [▶ Hoạt hình](../../medium/2038-remove-colored-pieces-if-both-neighbors-are-the-same-color/animation.html) | Trung bình | Count each player's independent moves |
-| 2042 | [Check if Numbers Are Ascending in a Sentence](#p2042) | Dễ | Split into tokens and track the previous number |
-| 2047 | [Number of Valid Words in a Sentence](#p2047) | Dễ | Split into tokens and validate each with one scan |
+| 2042 | [Check if Numbers Are Ascending in a Sentence](#p2042) · [▶ Hoạt hình](../../easy/2042-check-if-numbers-are-ascending-in-a-sentence/animation.html) | Dễ | Split into tokens and track the previous number |
+| 2047 | [Number of Valid Words in a Sentence](#p2047) · [▶ Hoạt hình](../../easy/2047-number-of-valid-words-in-a-sentence/animation.html) | Dễ | Split into tokens and validate each with one scan |
 | 2060 | [Check if an Original String Exists Given Two Encoded Strings](#p2060) · [▶ Hoạt hình](../../hard/2060-check-if-an-original-string-exists-given-two-encoded-strings/animation.html) | Khó | Memoized DFS on (i, j, length difference) |
 | 2063 | [Vowels of All Substrings](#p2063) · [▶ Hoạt hình](../../medium/2063-vowels-of-all-substrings/animation.html) | Trung bình | Contribution counting: each vowel appears in (i + 1) * (n - i) substrings |
 | 2075 | [Decode the Slanted Ciphertext](#p2075) · [▶ Hoạt hình](../../medium/2075-decode-the-slanted-ciphertext/animation.html) | Trung bình | Read the matrix along diagonals, trim trailing spaces |
-| 2103 | [Rings and Rods](#p2103) | Dễ | Colour bitmask per rod |
-| 2108 | [Find First Palindromic String in the Array](#p2108) | Dễ | Two-pointer palindrome check |
+| 2103 | [Rings and Rods](#p2103) · [▶ Hoạt hình](../../easy/2103-rings-and-rods/animation.html) | Dễ | Colour bitmask per rod |
+| 2108 | [Find First Palindromic String in the Array](#p2108) · [▶ Hoạt hình](../../easy/2108-find-first-palindromic-string-in-the-array/animation.html) | Dễ | Two-pointer palindrome check |
 | 2109 | [Adding Spaces to a String](#p2109) · [▶ Hoạt hình](../../medium/2109-adding-spaces-to-a-string/animation.html) | Trung bình | Copy slices between consecutive space indices |
-| 2114 | [Maximum Number of Words Found in Sentences](#p2114) | Dễ | Count spaces per sentence |
-| 2124 | [Check if All A's Appears Before All B's](#p2124) | Dễ | Look for the pattern "ba" |
-| 2129 | [Capitalize the Title](#p2129) | Dễ | Split, normalise case per word, join |
-| 2138 | [Divide a String Into Groups of Size k](#p2138) | Dễ | Chunk by k, pad the last chunk |
+| 2114 | [Maximum Number of Words Found in Sentences](#p2114) · [▶ Hoạt hình](../../easy/2114-maximum-number-of-words-found-in-sentences/animation.html) | Dễ | Count spaces per sentence |
+| 2124 | [Check if All A's Appears Before All B's](#p2124) · [▶ Hoạt hình](../../easy/2124-check-if-all-as-appears-before-all-bs/animation.html) | Dễ | Look for the pattern "ba" |
+| 2129 | [Capitalize the Title](#p2129) · [▶ Hoạt hình](../../easy/2129-capitalize-the-title/animation.html) | Dễ | Split, normalise case per word, join |
+| 2138 | [Divide a String Into Groups of Size k](#p2138) · [▶ Hoạt hình](../../easy/2138-divide-a-string-into-groups-of-size-k/animation.html) | Dễ | Chunk by k, pad the last chunk |
 | 2182 | [Construct String With Repeat Limit](#p2182) · [▶ Hoạt hình](../../medium/2182-construct-string-with-repeat-limit/animation.html) | Trung bình | Greedy over letter counts, largest letter first with one-letter separators |
-| 2185 | [Counting Words With a Given Prefix](#p2185) | Dễ | Check each word's prefix directly |
+| 2185 | [Counting Words With a Given Prefix](#p2185) · [▶ Hoạt hình](../../easy/2185-counting-words-with-a-given-prefix/animation.html) | Dễ | Check each word's prefix directly |
 | 2186 | [Minimum Number of Steps to Make Two Strings Anagram II](#p2186) · [▶ Hoạt hình](../../medium/2186-minimum-number-of-steps-to-make-two-strings-anagram-ii/animation.html) | Trung bình | Letter count difference |
-| 2194 | [Cells in a Range on an Excel Sheet](#p2194) | Dễ | Nested loops over column and row characters |
+| 2194 | [Cells in a Range on an Excel Sheet](#p2194) · [▶ Hoạt hình](../../easy/2194-cells-in-a-range-on-an-excel-sheet/animation.html) | Dễ | Nested loops over column and row characters |
 | 2207 | [Maximize Number of Subsequences in a String](#p2207) · [▶ Hoạt hình](../../medium/2207-maximize-number-of-subsequences-in-a-string/animation.html) | Trung bình | Count pairs in one pass; insert at the front or the end |
 | 2223 | [Sum of Scores of Built Strings](#p2223) · [▶ Hoạt hình](../../hard/2223-sum-of-scores-of-built-strings/animation.html) | Khó | Z-function |
 | 2232 | [Minimize Result by Adding Parentheses to Expression](#p2232) · [▶ Hoạt hình](../../medium/2232-minimize-result-by-adding-parentheses-to-expression/animation.html) | Trung bình | Enumerate both parenthesis positions |
-| 2243 | [Calculate Digit Sum of a String](#p2243) | Dễ | Simulate rounds of grouping and summing digits |
-| 2255 | [Count Prefixes of a Given String](#p2255) | Dễ | Check each word with a prefix test |
-| 2259 | [Remove Digit From Number to Maximize Result](#p2259) | Dễ | Greedy: first occurrence followed by a larger digit, else the last one |
-| 2264 | [Largest 3-Same-Digit Number in String](#p2264) | Dễ | Scan every window of three characters |
-| 2278 | [Percentage of Letter in String](#p2278) | Dễ | Count then integer division |
+| 2243 | [Calculate Digit Sum of a String](#p2243) · [▶ Hoạt hình](../../easy/2243-calculate-digit-sum-of-a-string/animation.html) | Dễ | Simulate rounds of grouping and summing digits |
+| 2255 | [Count Prefixes of a Given String](#p2255) · [▶ Hoạt hình](../../easy/2255-count-prefixes-of-a-given-string/animation.html) | Dễ | Check each word with a prefix test |
+| 2259 | [Remove Digit From Number to Maximize Result](#p2259) · [▶ Hoạt hình](../../easy/2259-remove-digit-from-number-to-maximize-result/animation.html) | Dễ | Greedy: first occurrence followed by a larger digit, else the last one |
+| 2264 | [Largest 3-Same-Digit Number in String](#p2264) · [▶ Hoạt hình](../../easy/2264-largest-3-same-digit-number-in-string/animation.html) | Dễ | Scan every window of three characters |
+| 2278 | [Percentage of Letter in String](#p2278) · [▶ Hoạt hình](../../easy/2278-percentage-of-letter-in-string/animation.html) | Dễ | Count then integer division |
 | 2288 | [Apply Discount to Prices](#p2288) · [▶ Hoạt hình](../../medium/2288-apply-discount-to-prices/animation.html) | Trung bình | Word-by-word parsing with exact integer cents |
-| 2299 | [Strong Password Checker II](#p2299) | Dễ | Single scan with category flags |
+| 2299 | [Strong Password Checker II](#p2299) · [▶ Hoạt hình](../../easy/2299-strong-password-checker-ii/animation.html) | Dễ | Single scan with category flags |
 | 2301 | [Match Substring After Replacement](#p2301) · [▶ Hoạt hình](../../hard/2301-match-substring-after-replacement/animation.html) | Khó | Brute-force window check with a replacement lookup table |
-| 2309 | [Greatest English Letter in Upper and Lower Case](#p2309) | Dễ | Character set, scan letters from Z down |
-| 2315 | [Count Asterisks](#p2315) | Dễ | Single scan with an inside-pair flag |
-| 2325 | [Decode the Message](#p2325) | Dễ | Hash map built from first occurrences |
+| 2309 | [Greatest English Letter in Upper and Lower Case](#p2309) · [▶ Hoạt hình](../../easy/2309-greatest-english-letter-in-upper-and-lower-case/animation.html) | Dễ | Character set, scan letters from Z down |
+| 2315 | [Count Asterisks](#p2315) · [▶ Hoạt hình](../../easy/2315-count-asterisks/animation.html) | Dễ | Single scan with an inside-pair flag |
+| 2325 | [Decode the Message](#p2325) · [▶ Hoạt hình](../../easy/2325-decode-the-message/animation.html) | Dễ | Hash map built from first occurrences |
 | 2343 | [Query Kth Smallest Trimmed Number](#p2343) · [▶ Hoạt hình](../../medium/2343-query-kth-smallest-trimmed-number/animation.html) | Trung bình | LSD radix sort, keeping the order after each digit |
-| 2351 | [First Letter to Appear Twice](#p2351) | Dễ | Seen-set as a 26-bit mask |
+| 2351 | [First Letter to Appear Twice](#p2351) · [▶ Hoạt hình](../../easy/2351-first-letter-to-appear-twice/animation.html) | Dễ | Seen-set as a 26-bit mask |
 | 2384 | [Largest Palindromic Number](#p2384) · [▶ Hoạt hình](../../medium/2384-largest-palindromic-number/animation.html) | Trung bình | Count digits, greedy pairs from 9 down, best odd digit in the middle |
 | 2390 | [Removing Stars From a String](#p2390) · [▶ Hoạt hình](../../medium/2390-removing-stars-from-a-string/animation.html) | Trung bình | Stack of kept characters |
-| 2399 | [Check Distances Between Same Letters](#p2399) | Dễ | Remember each letter's first index |
+| 2399 | [Check Distances Between Same Letters](#p2399) · [▶ Hoạt hình](../../easy/2399-check-distances-between-same-letters/animation.html) | Dễ | Remember each letter's first index |
 | 2414 | [Length of the Longest Alphabetical Continuous Substring](#p2414) · [▶ Hoạt hình](../../medium/2414-length-of-the-longest-alphabetical-continuous-substring/animation.html) | Trung bình | One pass tracking the current run of consecutive letters |
-| 2437 | [Number of Valid Clock Times](#p2437) | Dễ | Count matching hours and minutes separately, then multiply |
-| 2446 | [Determine if Two Events Have Conflict](#p2446) | Dễ | Interval overlap via string comparison |
+| 2437 | [Number of Valid Clock Times](#p2437) · [▶ Hoạt hình](../../easy/2437-number-of-valid-clock-times/animation.html) | Dễ | Count matching hours and minutes separately, then multiply |
+| 2446 | [Determine if Two Events Have Conflict](#p2446) · [▶ Hoạt hình](../../easy/2446-determine-if-two-events-have-conflict/animation.html) | Dễ | Interval overlap via string comparison |
 | 2452 | [Words Within Two Edits of Dictionary](#p2452) · [▶ Hoạt hình](../../medium/2452-words-within-two-edits-of-dictionary/animation.html) | Trung bình | Brute-force comparison counting mismatched positions |
 | 2468 | [Split Message Based on Limit](#p2468) · [▶ Hoạt hình](../../hard/2468-split-message-based-on-limit/animation.html) | Khó | Enumerate the part count with a running digit total, then cut greedily |
-| 2490 | [Circular Sentence](#p2490) | Dễ | Check characters around each space |
-| 2496 | [Maximum Value of a String in an Array](#p2496) | Dễ | Direct evaluation |
-| 2515 | [Shortest Distance to Target String in a Circular Array](#p2515) | Dễ | Linear scan with circular distance min(d, n - d) |
+| 2490 | [Circular Sentence](#p2490) · [▶ Hoạt hình](../../easy/2490-circular-sentence/animation.html) | Dễ | Check characters around each space |
+| 2496 | [Maximum Value of a String in an Array](#p2496) · [▶ Hoạt hình](../../easy/2496-maximum-value-of-a-string-in-an-array/animation.html) | Dễ | Direct evaluation |
+| 2515 | [Shortest Distance to Target String in a Circular Array](#p2515) · [▶ Hoạt hình](../../easy/2515-shortest-distance-to-target-string-in-a-circular-array/animation.html) | Dễ | Linear scan with circular distance min(d, n - d) |
 | 2522 | [Partition String Into Substrings With Values at Most K](#p2522) · [▶ Hoạt hình](../../medium/2522-partition-string-into-substrings-with-values-at-most-k/animation.html) | Trung bình | Greedy: extend each piece as long as it stays <= k |
 | 2564 | [Substring XOR Queries](#p2564) · [▶ Hoạt hình](../../medium/2564-substring-xor-queries/animation.html) | Trung bình | XOR inversion plus a table of short substrings |
 | 2573 | [Find the String with LCP](#p2573) · [▶ Hoạt hình](../../hard/2573-find-the-string-with-lcp/animation.html) | Khó | Greedy letter assignment, then DP verification of the LCP table |
-| 2586 | [Count the Number of Vowel Strings in Range](#p2586) | Dễ | Linear scan checking first and last character |
-| 2609 | [Find the Longest Balanced Substring of a Binary String](#p2609) | Dễ | Scan runs of zeros followed by ones |
-| 2710 | [Remove Trailing Zeros From a String](#p2710) | Dễ | Scan from the end past the zeros |
+| 2586 | [Count the Number of Vowel Strings in Range](#p2586) · [▶ Hoạt hình](../../easy/2586-count-the-number-of-vowel-strings-in-range/animation.html) | Dễ | Linear scan checking first and last character |
+| 2609 | [Find the Longest Balanced Substring of a Binary String](#p2609) · [▶ Hoạt hình](../../easy/2609-find-the-longest-balanced-substring-of-a-binary-string/animation.html) | Dễ | Scan runs of zeros followed by ones |
+| 2710 | [Remove Trailing Zeros From a String](#p2710) · [▶ Hoạt hình](../../easy/2710-remove-trailing-zeros-from-a-string/animation.html) | Dễ | Scan from the end past the zeros |
 | 2785 | [Sort Vowels in a String](#p2785) · [▶ Hoạt hình](../../medium/2785-sort-vowels-in-a-string/animation.html) | Trung bình | Extract, sort and write back into the vowel slots |
 | 2800 | [Shortest String That Contains Three Strings](#p2800) · [▶ Hoạt hình](../../medium/2800-shortest-string-that-contains-three-strings/animation.html) | Trung bình | Try all 6 orders, merging with maximum overlap |
-| 2810 | [Faulty Keyboard](#p2810) | Dễ | Lazy reversal: double-ended buffer plus a direction flag |
+| 2810 | [Faulty Keyboard](#p2810) · [▶ Hoạt hình](../../easy/2810-faulty-keyboard/animation.html) | Dễ | Lazy reversal: double-ended buffer plus a direction flag |
 | 2851 | [String Transformation](#p2851) · [▶ Hoạt hình](../../hard/2851-string-transformation/animation.html) | Khó | KMP rotation matching plus closed-form rotation counting |
 | 2914 | [Minimum Number of Changes to Make Binary String Beautiful](#p2914) · [▶ Hoạt hình](../../medium/2914-minimum-number-of-changes-to-make-binary-string-beautiful/animation.html) | Trung bình | Count mismatched aligned pairs |
 | 2947 | [Count Beautiful Substrings I](#p2947) · [▶ Hoạt hình](../../medium/2947-count-beautiful-substrings-i/animation.html) | Trung bình | Enumerate substrings with running vowel and consonant counts |
@@ -11094,7 +11094,7 @@ Ví dụ với 8 chữ số `12345678`: còn 8 > 4 nên cắt `123`; còn 5 > 4 
 
 ## <a id="p1704"></a>1704. Determine if String Halves Are Alike
 
-**Độ khó:** Dễ · **Tag:** String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-if-string-halves-are-alike/) · [Lời giải 4 ngôn ngữ](../../easy/1704-determine-if-string-halves-are-alike/)
+**Độ khó:** Dễ · **Tag:** String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-if-string-halves-are-alike/) · [Lời giải 4 ngôn ngữ](../../easy/1704-determine-if-string-halves-are-alike/) · **[▶ Xem hoạt hình](../../easy/1704-determine-if-string-halves-are-alike/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11305,7 +11305,7 @@ Phần còn lại sau lượt ưu tiên là `a...b` (một `a` rồi một `b`),
 
 ## <a id="p1736"></a>1736. Latest Time by Replacing Hidden Digits
 
-**Độ khó:** Dễ · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/) · [Lời giải 4 ngôn ngữ](../../easy/1736-latest-time-by-replacing-hidden-digits/)
+**Độ khó:** Dễ · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/latest-time-by-replacing-hidden-digits/) · [Lời giải 4 ngôn ngữ](../../easy/1736-latest-time-by-replacing-hidden-digits/) · **[▶ Xem hoạt hình](../../easy/1736-latest-time-by-replacing-hidden-digits/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11511,7 +11511,7 @@ Bước D là bước "hòa ký tự đầu": cả hai bắt đầu bằng `a`, 
 
 ## <a id="p1758"></a>1758. Minimum Changes To Make Alternating Binary String
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-changes-to-make-alternating-binary-string/) · [Lời giải 4 ngôn ngữ](../../easy/1758-minimum-changes-to-make-alternating-binary-string/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-changes-to-make-alternating-binary-string/) · [Lời giải 4 ngôn ngữ](../../easy/1758-minimum-changes-to-make-alternating-binary-string/) · **[▶ Xem hoạt hình](../../easy/1758-minimum-changes-to-make-alternating-binary-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11711,7 +11711,7 @@ flowchart TD
 
 ## <a id="p1763"></a>1763. Longest Nice Substring
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Divide and Conquer, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-nice-substring/) · [Lời giải 4 ngôn ngữ](../../easy/1763-longest-nice-substring/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Divide and Conquer, Bit Manipulation, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-nice-substring/) · [Lời giải 4 ngôn ngữ](../../easy/1763-longest-nice-substring/) · **[▶ Xem hoạt hình](../../easy/1763-longest-nice-substring/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -11824,7 +11824,7 @@ flowchart TD
 
 ## <a id="p1768"></a>1768. Merge Strings Alternately
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-strings-alternately/) · [Lời giải 4 ngôn ngữ](../../easy/1768-merge-strings-alternately/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-strings-alternately/) · [Lời giải 4 ngôn ngữ](../../easy/1768-merge-strings-alternately/) · **[▶ Xem hoạt hình](../../easy/1768-merge-strings-alternately/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12032,7 +12032,7 @@ flowchart TD
 
 ## <a id="p1784"></a>1784. Check if Binary String Has at Most One Segment of Ones
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/) · [Lời giải 4 ngôn ngữ](../../easy/1784-check-if-binary-string-has-at-most-one-segment-of-ones/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/) · [Lời giải 4 ngôn ngữ](../../easy/1784-check-if-binary-string-has-at-most-one-segment-of-ones/) · **[▶ Xem hoạt hình](../../easy/1784-check-if-binary-string-has-at-most-one-segment-of-ones/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12243,7 +12243,7 @@ flowchart TD
 
 ## <a id="p1816"></a>1816. Truncate Sentence
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/truncate-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/1816-truncate-sentence/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/truncate-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/1816-truncate-sentence/) · **[▶ Xem hoạt hình](../../easy/1816-truncate-sentence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12454,7 +12454,7 @@ flowchart TD
 
 ## <a id="p1869"></a>1869. Longer Contiguous Segments of Ones than Zeros
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/longer-contiguous-segments-of-ones-than-zeros/) · [Lời giải 4 ngôn ngữ](../../easy/1869-longer-contiguous-segments-of-ones-than-zeros/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/longer-contiguous-segments-of-ones-than-zeros/) · [Lời giải 4 ngôn ngữ](../../easy/1869-longer-contiguous-segments-of-ones-than-zeros/) · **[▶ Xem hoạt hình](../../easy/1869-longer-contiguous-segments-of-ones-than-zeros/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12553,7 +12553,7 @@ flowchart TD
 
 ## <a id="p1880"></a>1880. Check if Word Equals Summation of Two Words
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-word-equals-summation-of-two-words/) · [Lời giải 4 ngôn ngữ](../../easy/1880-check-if-word-equals-summation-of-two-words/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-word-equals-summation-of-two-words/) · [Lời giải 4 ngôn ngữ](../../easy/1880-check-if-word-equals-summation-of-two-words/) · **[▶ Xem hoạt hình](../../easy/1880-check-if-word-equals-summation-of-two-words/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12763,7 +12763,7 @@ Khi gặp chữ số **bằng** `x`, chèn trước hay sau đều cho cùng m�
 
 ## <a id="p1903"></a>1903. Largest Odd Number in String
 
-**Độ khó:** Dễ · **Tag:** Math, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-odd-number-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/1903-largest-odd-number-in-string/)
+**Độ khó:** Dễ · **Tag:** Math, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-odd-number-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/1903-largest-odd-number-in-string/) · **[▶ Xem hoạt hình](../../easy/1903-largest-odd-number-in-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -12972,7 +12972,7 @@ Ví dụ `21:30` đến `03:00`: start = 1290, finish = 180 + 1440 = 1620; first
 
 ## <a id="p1945"></a>1945. Sum of Digits of String After Convert
 
-**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-digits-of-string-after-convert/) · [Lời giải 4 ngôn ngữ](../../easy/1945-sum-of-digits-of-string-after-convert/)
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-digits-of-string-after-convert/) · [Lời giải 4 ngôn ngữ](../../easy/1945-sum-of-digits-of-string-after-convert/) · **[▶ Xem hoạt hình](../../easy/1945-sum-of-digits-of-string-after-convert/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13187,7 +13187,7 @@ Nếu dừng ngay khi gặp `change[d] == d`, ta chỉ được `"22321"`, nhỏ
 
 ## <a id="p1957"></a>1957. Delete Characters to Make Fancy String
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-characters-to-make-fancy-string/) · [Lời giải 4 ngôn ngữ](../../easy/1957-delete-characters-to-make-fancy-string/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/delete-characters-to-make-fancy-string/) · [Lời giải 4 ngôn ngữ](../../easy/1957-delete-characters-to-make-fancy-string/) · **[▶ Xem hoạt hình](../../easy/1957-delete-characters-to-make-fancy-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13405,7 +13405,7 @@ Vì sao trừ 2 là đúng? `"bab"` kết thúc ở chỉ số 3 với tâm 2; c
 
 ## <a id="p1961"></a>1961. Check If String Is a Prefix of Array
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/) · [Lời giải 4 ngôn ngữ](../../easy/1961-check-if-string-is-a-prefix-of-array/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/) · [Lời giải 4 ngôn ngữ](../../easy/1961-check-if-string-is-a-prefix-of-array/) · **[▶ Xem hoạt hình](../../easy/1961-check-if-string-is-a-prefix-of-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -13516,7 +13516,7 @@ flowchart TD
 
 ## <a id="p1974"></a>1974. Minimum Time to Type Word Using Special Typewriter
 
-**Độ khó:** Dễ · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-type-word-using-special-typewriter/) · [Lời giải 4 ngôn ngữ](../../easy/1974-minimum-time-to-type-word-using-special-typewriter/)
+**Độ khó:** Dễ · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-time-to-type-word-using-special-typewriter/) · [Lời giải 4 ngôn ngữ](../../easy/1974-minimum-time-to-type-word-using-special-typewriter/) · **[▶ Xem hoạt hình](../../easy/1974-minimum-time-to-type-word-using-special-typewriter/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14263,7 +14263,7 @@ flowchart LR
 
 ## <a id="p2027"></a>2027. Minimum Moves to Convert String
 
-**Độ khó:** Dễ · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-convert-string/) · [Lời giải 4 ngôn ngữ](../../easy/2027-minimum-moves-to-convert-string/)
+**Độ khó:** Dễ · **Tag:** String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-moves-to-convert-string/) · [Lời giải 4 ngôn ngữ](../../easy/2027-minimum-moves-to-convert-string/) · **[▶ Xem hoạt hình](../../easy/2027-minimum-moves-to-convert-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14589,7 +14589,7 @@ Trận đấu thực chất là: mỗi lượt, người chơi tiêu một đơn
 
 ## <a id="p2042"></a>2042. Check if Numbers Are Ascending in a Sentence
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/2042-check-if-numbers-are-ascending-in-a-sentence/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-numbers-are-ascending-in-a-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/2042-check-if-numbers-are-ascending-in-a-sentence/) · **[▶ Xem hoạt hình](../../easy/2042-check-if-numbers-are-ascending-in-a-sentence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -14696,7 +14696,7 @@ flowchart TD
 
 ## <a id="p2047"></a>2047. Number of Valid Words in a Sentence
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-words-in-a-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/2047-number-of-valid-words-in-a-sentence/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-words-in-a-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/2047-number-of-valid-words-in-a-sentence/) · **[▶ Xem hoạt hình](../../easy/2047-number-of-valid-words-in-a-sentence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15152,7 +15152,7 @@ flowchart TD
 
 ## <a id="p2103"></a>2103. Rings and Rods
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/rings-and-rods/) · [Lời giải 4 ngôn ngữ](../../easy/2103-rings-and-rods/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/rings-and-rods/) · [Lời giải 4 ngôn ngữ](../../easy/2103-rings-and-rods/) · **[▶ Xem hoạt hình](../../easy/2103-rings-and-rods/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15258,7 +15258,7 @@ flowchart TD
 
 ## <a id="p2108"></a>2108. Find First Palindromic String in the Array
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-first-palindromic-string-in-the-array/) · [Lời giải 4 ngôn ngữ](../../easy/2108-find-first-palindromic-string-in-the-array/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-first-palindromic-string-in-the-array/) · [Lời giải 4 ngôn ngữ](../../easy/2108-find-first-palindromic-string-in-the-array/) · **[▶ Xem hoạt hình](../../easy/2108-find-first-palindromic-string-in-the-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15473,7 +15473,7 @@ flowchart TD
 
 ## <a id="p2114"></a>2114. Maximum Number of Words Found in Sentences
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/) · [Lời giải 4 ngôn ngữ](../../easy/2114-maximum-number-of-words-found-in-sentences/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-words-found-in-sentences/) · [Lời giải 4 ngôn ngữ](../../easy/2114-maximum-number-of-words-found-in-sentences/) · **[▶ Xem hoạt hình](../../easy/2114-maximum-number-of-words-found-in-sentences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15580,7 +15580,7 @@ flowchart TD
 
 ## <a id="p2124"></a>2124. Check if All A's Appears Before All B's
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/) · [Lời giải 4 ngôn ngữ](../../easy/2124-check-if-all-as-appears-before-all-bs/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/) · [Lời giải 4 ngôn ngữ](../../easy/2124-check-if-all-as-appears-before-all-bs/) · **[▶ Xem hoạt hình](../../easy/2124-check-if-all-as-appears-before-all-bs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15681,7 +15681,7 @@ flowchart LR
 
 ## <a id="p2129"></a>2129. Capitalize the Title
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/capitalize-the-title/) · [Lời giải 4 ngôn ngữ](../../easy/2129-capitalize-the-title/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/capitalize-the-title/) · [Lời giải 4 ngôn ngữ](../../easy/2129-capitalize-the-title/) · **[▶ Xem hoạt hình](../../easy/2129-capitalize-the-title/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15788,7 +15788,7 @@ flowchart LR
 
 ## <a id="p2138"></a>2138. Divide a String Into Groups of Size k
 
-**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/) · [Lời giải 4 ngôn ngữ](../../easy/2138-divide-a-string-into-groups-of-size-k/)
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-a-string-into-groups-of-size-k/) · [Lời giải 4 ngôn ngữ](../../easy/2138-divide-a-string-into-groups-of-size-k/) · **[▶ Xem hoạt hình](../../easy/2138-divide-a-string-into-groups-of-size-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16010,7 +16010,7 @@ flowchart TD
 
 ## <a id="p2185"></a>2185. Counting Words With a Given Prefix
 
-**Độ khó:** Dễ · **Tag:** Array, String, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/2185-counting-words-with-a-given-prefix/)
+**Độ khó:** Dễ · **Tag:** Array, String, String Matching · [Đề bài trên LeetCode](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [Lời giải 4 ngôn ngữ](../../easy/2185-counting-words-with-a-given-prefix/) · **[▶ Xem hoạt hình](../../easy/2185-counting-words-with-a-given-prefix/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16212,7 +16212,7 @@ flowchart TD
 
 ## <a id="p2194"></a>2194. Cells in a Range on an Excel Sheet
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/cells-in-a-range-on-an-excel-sheet/) · [Lời giải 4 ngôn ngữ](../../easy/2194-cells-in-a-range-on-an-excel-sheet/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/cells-in-a-range-on-an-excel-sheet/) · [Lời giải 4 ngôn ngữ](../../easy/2194-cells-in-a-range-on-an-excel-sheet/) · **[▶ Xem hoạt hình](../../easy/2194-cells-in-a-range-on-an-excel-sheet/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16645,7 +16645,7 @@ flowchart TD
 
 ## <a id="p2243"></a>2243. Calculate Digit Sum of a String
 
-**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-digit-sum-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2243-calculate-digit-sum-of-a-string/)
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/calculate-digit-sum-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2243-calculate-digit-sum-of-a-string/) · **[▶ Xem hoạt hình](../../easy/2243-calculate-digit-sum-of-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16751,7 +16751,7 @@ flowchart LR
 
 ## <a id="p2255"></a>2255. Count Prefixes of a Given String
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefixes-of-a-given-string/) · [Lời giải 4 ngôn ngữ](../../easy/2255-count-prefixes-of-a-given-string/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-prefixes-of-a-given-string/) · [Lời giải 4 ngôn ngữ](../../easy/2255-count-prefixes-of-a-given-string/) · **[▶ Xem hoạt hình](../../easy/2255-count-prefixes-of-a-given-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16852,7 +16852,7 @@ flowchart TD
 
 ## <a id="p2259"></a>2259. Remove Digit From Number to Maximize Result
 
-**Độ khó:** Dễ · **Tag:** String, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/) · [Lời giải 4 ngôn ngữ](../../easy/2259-remove-digit-from-number-to-maximize-result/)
+**Độ khó:** Dễ · **Tag:** String, Greedy, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-digit-from-number-to-maximize-result/) · [Lời giải 4 ngôn ngữ](../../easy/2259-remove-digit-from-number-to-maximize-result/) · **[▶ Xem hoạt hình](../../easy/2259-remove-digit-from-number-to-maximize-result/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16957,7 +16957,7 @@ flowchart LR
 
 ## <a id="p2264"></a>2264. Largest 3-Same-Digit Number in String
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-3-same-digit-number-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/2264-largest-3-same-digit-number-in-string/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-3-same-digit-number-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/2264-largest-3-same-digit-number-in-string/) · **[▶ Xem hoạt hình](../../easy/2264-largest-3-same-digit-number-in-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17060,7 +17060,7 @@ flowchart TD
 
 ## <a id="p2278"></a>2278. Percentage of Letter in String
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/percentage-of-letter-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/2278-percentage-of-letter-in-string/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/percentage-of-letter-in-string/) · [Lời giải 4 ngôn ngữ](../../easy/2278-percentage-of-letter-in-string/) · **[▶ Xem hoạt hình](../../easy/2278-percentage-of-letter-in-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17268,7 +17268,7 @@ flowchart LR
 
 ## <a id="p2299"></a>2299. Strong Password Checker II
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/strong-password-checker-ii/) · [Lời giải 4 ngôn ngữ](../../easy/2299-strong-password-checker-ii/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/strong-password-checker-ii/) · [Lời giải 4 ngôn ngữ](../../easy/2299-strong-password-checker-ii/) · **[▶ Xem hoạt hình](../../easy/2299-strong-password-checker-ii/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17493,7 +17493,7 @@ flowchart TD
 
 ## <a id="p2309"></a>2309. Greatest English Letter in Upper and Lower Case
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/greatest-english-letter-in-upper-and-lower-case/) · [Lời giải 4 ngôn ngữ](../../easy/2309-greatest-english-letter-in-upper-and-lower-case/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/greatest-english-letter-in-upper-and-lower-case/) · [Lời giải 4 ngôn ngữ](../../easy/2309-greatest-english-letter-in-upper-and-lower-case/) · **[▶ Xem hoạt hình](../../easy/2309-greatest-english-letter-in-upper-and-lower-case/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17594,7 +17594,7 @@ flowchart TD
 
 ## <a id="p2315"></a>2315. Count Asterisks
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-asterisks/) · [Lời giải 4 ngôn ngữ](../../easy/2315-count-asterisks/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-asterisks/) · [Lời giải 4 ngôn ngữ](../../easy/2315-count-asterisks/) · **[▶ Xem hoạt hình](../../easy/2315-count-asterisks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17697,7 +17697,7 @@ flowchart LR
 
 ## <a id="p2325"></a>2325. Decode the Message
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/decode-the-message/) · [Lời giải 4 ngôn ngữ](../../easy/2325-decode-the-message/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/decode-the-message/) · [Lời giải 4 ngôn ngữ](../../easy/2325-decode-the-message/) · **[▶ Xem hoạt hình](../../easy/2325-decode-the-message/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17918,7 +17918,7 @@ flowchart LR
 
 ## <a id="p2351"></a>2351. First Letter to Appear Twice
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/first-letter-to-appear-twice/) · [Lời giải 4 ngôn ngữ](../../easy/2351-first-letter-to-appear-twice/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/first-letter-to-appear-twice/) · [Lời giải 4 ngôn ngữ](../../easy/2351-first-letter-to-appear-twice/) · **[▶ Xem hoạt hình](../../easy/2351-first-letter-to-appear-twice/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18242,7 +18242,7 @@ flowchart TD
 
 ## <a id="p2399"></a>2399. Check Distances Between Same Letters
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-distances-between-same-letters/) · [Lời giải 4 ngôn ngữ](../../easy/2399-check-distances-between-same-letters/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-distances-between-same-letters/) · [Lời giải 4 ngôn ngữ](../../easy/2399-check-distances-between-same-letters/) · **[▶ Xem hoạt hình](../../easy/2399-check-distances-between-same-letters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18460,7 +18460,7 @@ flowchart TD
 
 ## <a id="p2437"></a>2437. Number of Valid Clock Times
 
-**Độ khó:** Dễ · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-clock-times/) · [Lời giải 4 ngôn ngữ](../../easy/2437-number-of-valid-clock-times/)
+**Độ khó:** Dễ · **Tag:** String, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-valid-clock-times/) · [Lời giải 4 ngôn ngữ](../../easy/2437-number-of-valid-clock-times/) · **[▶ Xem hoạt hình](../../easy/2437-number-of-valid-clock-times/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18569,7 +18569,7 @@ Với `"?4"`: chỉ `04` và `14` khớp (`24` vượt quá 23), nên có 2 gi�
 
 ## <a id="p2446"></a>2446. Determine if Two Events Have Conflict
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-if-two-events-have-conflict/) · [Lời giải 4 ngôn ngữ](../../easy/2446-determine-if-two-events-have-conflict/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/determine-if-two-events-have-conflict/) · [Lời giải 4 ngôn ngữ](../../easy/2446-determine-if-two-events-have-conflict/) · **[▶ Xem hoạt hình](../../easy/2446-determine-if-two-events-have-conflict/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18890,7 +18890,7 @@ Với mẫu thứ hai, "short message" (13 ký tự) và `limit = 15`: `k = 1` c
 
 ## <a id="p2490"></a>2490. Circular Sentence
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/circular-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/2490-circular-sentence/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/circular-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/2490-circular-sentence/) · **[▶ Xem hoạt hình](../../easy/2490-circular-sentence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18988,7 +18988,7 @@ flowchart TD
 
 ## <a id="p2496"></a>2496. Maximum Value of a String in an Array
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-a-string-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2496-maximum-value-of-a-string-in-an-array/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-value-of-a-string-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2496-maximum-value-of-a-string-in-an-array/) · **[▶ Xem hoạt hình](../../easy/2496-maximum-value-of-a-string-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19084,7 +19084,7 @@ flowchart TD
 
 ## <a id="p2515"></a>2515. Shortest Distance to Target String in a Circular Array
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/) · [Lời giải 4 ngôn ngữ](../../easy/2515-shortest-distance-to-target-string-in-a-circular-array/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/) · [Lời giải 4 ngôn ngữ](../../easy/2515-shortest-distance-to-target-string-in-a-circular-array/) · **[▶ Xem hoạt hình](../../easy/2515-shortest-distance-to-target-string-in-a-circular-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19513,7 +19513,7 @@ Nếu thay ô cuối `lcp[3][3]` thành 3, bước dựng vẫn ra `abab`, nhưn
 
 ## <a id="p2586"></a>2586. Count the Number of Vowel Strings in Range
 
-**Độ khó:** Dễ · **Tag:** Array, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-vowel-strings-in-range/) · [Lời giải 4 ngôn ngữ](../../easy/2586-count-the-number-of-vowel-strings-in-range/)
+**Độ khó:** Dễ · **Tag:** Array, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-the-number-of-vowel-strings-in-range/) · [Lời giải 4 ngôn ngữ](../../easy/2586-count-the-number-of-vowel-strings-in-range/) · **[▶ Xem hoạt hình](../../easy/2586-count-the-number-of-vowel-strings-in-range/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19613,7 +19613,7 @@ flowchart TD
 
 ## <a id="p2609"></a>2609. Find the Longest Balanced Substring of a Binary String
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-balanced-substring-of-a-binary-string/) · [Lời giải 4 ngôn ngữ](../../easy/2609-find-the-longest-balanced-substring-of-a-binary-string/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-longest-balanced-substring-of-a-binary-string/) · [Lời giải 4 ngôn ngữ](../../easy/2609-find-the-longest-balanced-substring-of-a-binary-string/) · **[▶ Xem hoạt hình](../../easy/2609-find-the-longest-balanced-substring-of-a-binary-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19715,7 +19715,7 @@ Khi xâu bắt đầu bằng `1`, lượt đầu có `z = 0` nên đóng góp 0;
 
 ## <a id="p2710"></a>2710. Remove Trailing Zeros From a String
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-trailing-zeros-from-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2710-remove-trailing-zeros-from-a-string/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-trailing-zeros-from-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2710-remove-trailing-zeros-from-a-string/) · **[▶ Xem hoạt hình](../../easy/2710-remove-trailing-zeros-from-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20024,7 +20024,7 @@ flowchart LR
 
 ## <a id="p2810"></a>2810. Faulty Keyboard
 
-**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/faulty-keyboard/) · [Lời giải 4 ngôn ngữ](../../easy/2810-faulty-keyboard/)
+**Độ khó:** Dễ · **Tag:** String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/faulty-keyboard/) · [Lời giải 4 ngôn ngữ](../../easy/2810-faulty-keyboard/) · **[▶ Xem hoạt hình](../../easy/2810-faulty-keyboard/animation.html)**
 
 ### Bài toán hỏi gì
 

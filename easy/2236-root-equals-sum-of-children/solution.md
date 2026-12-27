@@ -1,6 +1,6 @@
 # 2236. Root Equals Sum of Children
 
-**Difficulty:** Easy · **Tags:** Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/root-equals-sum-of-children/)
+**Difficulty:** Easy · **Tags:** Tree, Binary Tree · [Problem on LeetCode](https://leetcode.com/problems/root-equals-sum-of-children/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

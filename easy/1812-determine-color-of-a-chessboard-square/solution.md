@@ -1,6 +1,6 @@
 # 1812. Determine Color of a Chessboard Square
 
-**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/determine-color-of-a-chessboard-square/)
+**Difficulty:** Easy · **Tags:** Math, String · [Problem on LeetCode](https://leetcode.com/problems/determine-color-of-a-chessboard-square/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2367. Number of Arithmetic Triplets
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-arithmetic-triplets/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-arithmetic-triplets/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2515. Shortest Distance to Target String in a Circular Array
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/shortest-distance-to-target-string-in-a-circular-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

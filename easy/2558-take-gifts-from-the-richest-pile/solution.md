@@ -1,6 +1,6 @@
 # 2558. Take Gifts From the Richest Pile
 
-**Difficulty:** Easy · **Tags:** Array, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/take-gifts-from-the-richest-pile/)
+**Difficulty:** Easy · **Tags:** Array, Heap (Priority Queue), Simulation · [Problem on LeetCode](https://leetcode.com/problems/take-gifts-from-the-richest-pile/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

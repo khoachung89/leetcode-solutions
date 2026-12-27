@@ -124,13 +124,13 @@ flowchart TD
 | 2149 | [Rearrange Array Elements by Sign](#p2149) · [▶ Hoạt hình](../../medium/2149-rearrange-array-elements-by-sign/animation.html) | Trung bình | Two write pointers: even slots for positives, odd for negatives |
 | 2193 | [Minimum Number of Moves to Make Palindrome](#p2193) · [▶ Hoạt hình](../../hard/2193-minimum-number-of-moves-to-make-palindrome/animation.html) | Khó | Greedy two pointers: fix the outer pair, bubble the partner |
 | 2337 | [Move Pieces to Obtain a String](#p2337) · [▶ Hoạt hình](../../medium/2337-move-pieces-to-obtain-a-string/animation.html) | Trung bình | Two pointers over the pieces, skipping blanks |
-| 2511 | [Maximum Enemy Forts That Can Be Captured](#p2511) | Dễ | One pass remembering the last non-zero cell |
-| 2540 | [Minimum Common Value](#p2540) | Dễ | Two pointers on sorted arrays |
-| 2562 | [Find the Array Concatenation Value](#p2562) | Dễ | Two pointers from both ends |
+| 2511 | [Maximum Enemy Forts That Can Be Captured](#p2511) · [▶ Hoạt hình](../../easy/2511-maximum-enemy-forts-that-can-be-captured/animation.html) | Dễ | One pass remembering the last non-zero cell |
+| 2540 | [Minimum Common Value](#p2540) · [▶ Hoạt hình](../../easy/2540-minimum-common-value/animation.html) | Dễ | Two pointers on sorted arrays |
+| 2562 | [Find the Array Concatenation Value](#p2562) · [▶ Hoạt hình](../../easy/2562-find-the-array-concatenation-value/animation.html) | Dễ | Two pointers from both ends |
 | 2565 | [Subsequence With the Minimum Score](#p2565) · [▶ Hoạt hình](../../hard/2565-subsequence-with-the-minimum-score/animation.html) | Khó | Prefix and suffix greedy matching with two pointers |
 | 2592 | [Maximize Greatness of an Array](#p2592) · [▶ Hoạt hình](../../medium/2592-maximize-greatness-of-an-array/animation.html) | Trung bình | Sort + two pointers greedy matching |
-| 2697 | [Lexicographically Smallest Palindrome](#p2697) | Dễ | Two pointers, keep the smaller letter of each pair |
-| 2824 | [Count Pairs Whose Sum is Less than Target](#p2824) | Dễ | Sort, then two pointers counting pairs in bulk |
+| 2697 | [Lexicographically Smallest Palindrome](#p2697) · [▶ Hoạt hình](../../easy/2697-lexicographically-smallest-palindrome/animation.html) | Dễ | Two pointers, keep the smaller letter of each pair |
+| 2824 | [Count Pairs Whose Sum is Less than Target](#p2824) · [▶ Hoạt hình](../../easy/2824-count-pairs-whose-sum-is-less-than-target/animation.html) | Dễ | Sort, then two pointers counting pairs in bulk |
 | 2825 | [Make String a Subsequence Using Cyclic Increments](#p2825) · [▶ Hoạt hình](../../medium/2825-make-string-a-subsequence-using-cyclic-increments/animation.html) | Trung bình | Greedy two-pointer subsequence matching |
 | 2856 | [Minimum Array Length After Pair Removals](#p2856) · [▶ Hoạt hình](../../medium/2856-minimum-array-length-after-pair-removals/animation.html) | Trung bình | Majority count decides the leftover |
 | 2903 | [Find Indices With Index and Value Difference I](#p2903) · [▶ Hoạt hình](../../easy/2903-find-indices-with-index-and-value-difference-i/animation.html) | Dễ | Sliding gap with running min/max index |
@@ -9178,7 +9178,7 @@ flowchart TD
 
 ## <a id="p2511"></a>2511. Maximum Enemy Forts That Can Be Captured
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-enemy-forts-that-can-be-captured/) · [Lời giải 4 ngôn ngữ](../../easy/2511-maximum-enemy-forts-that-can-be-captured/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-enemy-forts-that-can-be-captured/) · [Lời giải 4 ngôn ngữ](../../easy/2511-maximum-enemy-forts-that-can-be-captured/) · **[▶ Xem hoạt hình](../../easy/2511-maximum-enemy-forts-that-can-be-captured/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9282,7 +9282,7 @@ flowchart TD
 
 ## <a id="p2540"></a>2540. Minimum Common Value
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-common-value/) · [Lời giải 4 ngôn ngữ](../../easy/2540-minimum-common-value/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Binary Search · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-common-value/) · [Lời giải 4 ngôn ngữ](../../easy/2540-minimum-common-value/) · **[▶ Xem hoạt hình](../../easy/2540-minimum-common-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9376,7 +9376,7 @@ Ví dụ `[1, 2, 3, 6]` và `[2, 3, 4, 5]`: so `1` với `2`, bỏ `1`; so `2` v
 
 ## <a id="p2562"></a>2562. Find the Array Concatenation Value
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-array-concatenation-value/) · [Lời giải 4 ngôn ngữ](../../easy/2562-find-the-array-concatenation-value/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-array-concatenation-value/) · [Lời giải 4 ngôn ngữ](../../easy/2562-find-the-array-concatenation-value/) · **[▶ Xem hoạt hình](../../easy/2562-find-the-array-concatenation-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9680,7 +9680,7 @@ flowchart TD
 
 ## <a id="p2697"></a>2697. Lexicographically Smallest Palindrome
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindrome/) · [Lời giải 4 ngôn ngữ](../../easy/2697-lexicographically-smallest-palindrome/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Greedy · [Đề bài trên LeetCode](https://leetcode.com/problems/lexicographically-smallest-palindrome/) · [Lời giải 4 ngôn ngữ](../../easy/2697-lexicographically-smallest-palindrome/) · **[▶ Xem hoạt hình](../../easy/2697-lexicographically-smallest-palindrome/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -9781,7 +9781,7 @@ flowchart TD
 
 ## <a id="p2824"></a>2824. Count Pairs Whose Sum is Less than Target
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/) · [Lời giải 4 ngôn ngữ](../../easy/2824-count-pairs-whose-sum-is-less-than-target/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-whose-sum-is-less-than-target/) · [Lời giải 4 ngôn ngữ](../../easy/2824-count-pairs-whose-sum-is-less-than-target/) · **[▶ Xem hoạt hình](../../easy/2824-count-pairs-whose-sum-is-less-than-target/animation.html)**
 
 ### Bài toán hỏi gì
 

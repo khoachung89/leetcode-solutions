@@ -1,6 +1,6 @@
 # 2224. Minimum Number of Operations to Convert Time
 
-**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-convert-time/)
+**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-operations-to-convert-time/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

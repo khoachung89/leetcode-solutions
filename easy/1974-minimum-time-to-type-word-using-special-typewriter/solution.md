@@ -1,6 +1,6 @@
 # 1974. Minimum Time to Type Word Using Special Typewriter
 
-**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-type-word-using-special-typewriter/)
+**Difficulty:** Easy · **Tags:** String, Greedy · [Problem on LeetCode](https://leetcode.com/problems/minimum-time-to-type-word-using-special-typewriter/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

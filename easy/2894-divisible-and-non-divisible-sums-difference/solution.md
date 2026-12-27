@@ -1,6 +1,6 @@
 # 2894. Divisible and Non-divisible Sums Difference
 
-**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/divisible-and-non-divisible-sums-difference/)
+**Difficulty:** Easy · **Tags:** Math · [Problem on LeetCode](https://leetcode.com/problems/divisible-and-non-divisible-sums-difference/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

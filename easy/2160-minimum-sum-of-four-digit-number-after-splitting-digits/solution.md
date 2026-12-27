@@ -1,6 +1,6 @@
 # 2160. Minimum Sum of Four Digit Number After Splitting Digits
 
-**Difficulty:** Easy · **Tags:** Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/)
+**Difficulty:** Easy · **Tags:** Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-sum-of-four-digit-number-after-splitting-digits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

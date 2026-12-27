@@ -1,6 +1,6 @@
 # 2379. Minimum Recolors to Get K Consecutive Black Blocks
 
-**Difficulty:** Easy · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/)
+**Difficulty:** Easy · **Tags:** String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

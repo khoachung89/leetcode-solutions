@@ -1,6 +1,6 @@
 # 2760. Longest Even Odd Subarray With Threshold
 
-**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-even-odd-subarray-with-threshold/)
+**Difficulty:** Easy · **Tags:** Array, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/longest-even-odd-subarray-with-threshold/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1920. Build Array from Permutation
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/build-array-from-permutation/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/build-array-from-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Given a permutation of `0 .. n-1`, produce the array whose entry `i` is the value found by following `nums` twice from `i`, that is `nums[nums[i]]`.

@@ -1,6 +1,6 @@
 # 2839. Check if Strings Can be Made Equal With Operations I
 
-**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/check-if-strings-can-be-made-equal-with-operations-i/)
+**Difficulty:** Easy · **Tags:** String · [Problem on LeetCode](https://leetcode.com/problems/check-if-strings-can-be-made-equal-with-operations-i/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

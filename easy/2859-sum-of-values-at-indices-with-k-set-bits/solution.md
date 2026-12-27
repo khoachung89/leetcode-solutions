@@ -1,6 +1,6 @@
 # 2859. Sum of Values at Indices With K Set Bits
 
-**Difficulty:** Easy · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-values-at-indices-with-k-set-bits/)
+**Difficulty:** Easy · **Tags:** Array, Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/sum-of-values-at-indices-with-k-set-bits/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

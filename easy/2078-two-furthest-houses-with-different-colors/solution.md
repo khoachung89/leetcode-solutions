@@ -1,6 +1,6 @@
 # 2078. Two Furthest Houses With Different Colors
 
-**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/two-furthest-houses-with-different-colors/)
+**Difficulty:** Easy · **Tags:** Array, Greedy · [Problem on LeetCode](https://leetcode.com/problems/two-furthest-houses-with-different-colors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

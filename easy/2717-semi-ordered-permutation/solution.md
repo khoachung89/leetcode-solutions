@@ -1,6 +1,6 @@
 # 2717. Semi-Ordered Permutation
 
-**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/semi-ordered-permutation/)
+**Difficulty:** Easy · **Tags:** Array, Simulation · [Problem on LeetCode](https://leetcode.com/problems/semi-ordered-permutation/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Using swaps of neighbouring elements, bring `1` to the front and `n` to the back of a permutation of `1..n`. Return the fewest swaps needed.

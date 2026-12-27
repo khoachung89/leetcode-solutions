@@ -1,6 +1,6 @@
 # 1925. Count Square Sum Triples
 
-**Difficulty:** Easy · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-square-sum-triples/)
+**Difficulty:** Easy · **Tags:** Math, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/count-square-sum-triples/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Count the ordered triples `(a, b, c)` of integers between 1 and `n` with `a² + b² = c²`.

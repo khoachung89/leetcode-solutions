@@ -78,21 +78,21 @@ flowchart TD
 | 1703 | [Minimum Adjacent Swaps for K Consecutive Ones](#p1703) · [▶ Hoạt hình](../../hard/1703-minimum-adjacent-swaps-for-k-consecutive-ones/animation.html) | Khó | Shift positions by index, then sliding window to the median with prefix sums |
 | 1838 | [Frequency of the Most Frequent Element](#p1838) · [▶ Hoạt hình](../../medium/1838-frequency-of-the-most-frequent-element/animation.html) | Trung bình | Sort and sliding window on raise cost |
 | 1839 | [Longest Substring Of All Vowels in Order](#p1839) · [▶ Hoạt hình](../../medium/1839-longest-substring-of-all-vowels-in-order/animation.html) | Trung bình | One pass over non-decreasing runs, counting vowel kinds |
-| 1876 | [Substrings of Size Three with Distinct Characters](#p1876) | Dễ | Fixed-size sliding window |
+| 1876 | [Substrings of Size Three with Distinct Characters](#p1876) · [▶ Hoạt hình](../../easy/1876-substrings-of-size-three-with-distinct-characters/animation.html) | Dễ | Fixed-size sliding window |
 | 1888 | [Minimum Number of Flips to Make the Binary String Alternating](#p1888) · [▶ Hoạt hình](../../medium/1888-minimum-number-of-flips-to-make-the-binary-string-alternating/animation.html) | Trung bình | Sliding window of length n over s + s |
-| 1984 | [Minimum Difference Between Highest and Lowest of K Scores](#p1984) | Dễ | Sort, then slide a window of k consecutive values |
+| 1984 | [Minimum Difference Between Highest and Lowest of K Scores](#p1984) · [▶ Hoạt hình](../../easy/1984-minimum-difference-between-highest-and-lowest-of-k-scores/animation.html) | Dễ | Sort, then slide a window of k consecutive values |
 | 2009 | [Minimum Number of Operations to Make Array Continuous](#p2009) · [▶ Hoạt hình](../../hard/2009-minimum-number-of-operations-to-make-array-continuous/animation.html) | Khó | Sort unique values and slide a window of width n |
 | 2024 | [Maximize the Confusion of an Exam](#p2024) · [▶ Hoạt hình](../../medium/2024-maximize-the-confusion-of-an-exam/animation.html) | Trung bình | Sliding window while the rarer letter count stays at most k |
-| 2062 | [Count Vowel Substrings of a String](#p2062) | Dễ | One pass tracking the last index of each vowel and of the last consonant |
+| 2062 | [Count Vowel Substrings of a String](#p2062) · [▶ Hoạt hình](../../easy/2062-count-vowel-substrings-of-a-string/animation.html) | Dễ | One pass tracking the last index of each vowel and of the last consonant |
 | 2090 | [K Radius Subarray Averages](#p2090) · [▶ Hoạt hình](../../medium/2090-k-radius-subarray-averages/animation.html) | Trung bình | Fixed-size sliding window sum |
 | 2106 | [Maximum Fruits Harvested After at Most K Steps](#p2106) · [▶ Hoạt hình](../../hard/2106-maximum-fruits-harvested-after-at-most-k-steps/animation.html) | Khó | Sliding window over positions with a turn-once step cost |
 | 2134 | [Minimum Swaps to Group All 1's Together II](#p2134) · [▶ Hoạt hình](../../medium/2134-minimum-swaps-to-group-all-1s-together-ii/animation.html) | Trung bình | Fixed-size sliding window on a circular array |
 | 2156 | [Find Substring With Given Hash Value](#p2156) · [▶ Hoạt hình](../../hard/2156-find-substring-with-given-hash-value/animation.html) | Khó | Rolling hash slid from right to left |
-| 2200 | [Find All K-Distant Indices in an Array](#p2200) | Dễ | Merge the windows around each key with a moving pointer |
-| 2269 | [Find the K-Beauty of a Number](#p2269) | Dễ | Fixed-size window over the decimal digits |
+| 2200 | [Find All K-Distant Indices in an Array](#p2200) · [▶ Hoạt hình](../../easy/2200-find-all-k-distant-indices-in-an-array/animation.html) | Dễ | Merge the windows around each key with a moving pointer |
+| 2269 | [Find the K-Beauty of a Number](#p2269) · [▶ Hoạt hình](../../easy/2269-find-the-k-beauty-of-a-number/animation.html) | Dễ | Fixed-size window over the decimal digits |
 | 2271 | [Maximum White Tiles Covered by a Carpet](#p2271) · [▶ Hoạt hình](../../medium/2271-maximum-white-tiles-covered-by-a-carpet/animation.html) | Trung bình | Sort, then sliding window with the carpet starting at a tile |
 | 2302 | [Count Subarrays With Score Less Than K](#p2302) · [▶ Hoạt hình](../../hard/2302-count-subarrays-with-score-less-than-k/animation.html) | Khó | Variable-size sliding window counting subarrays per right end |
-| 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](#p2379) | Dễ | Fixed-size sliding window counting white blocks |
+| 2379 | [Minimum Recolors to Get K Consecutive Black Blocks](#p2379) · [▶ Hoạt hình](../../easy/2379-minimum-recolors-to-get-k-consecutive-black-blocks/animation.html) | Dễ | Fixed-size sliding window counting white blocks |
 | 2398 | [Maximum Number of Robots Within Budget](#p2398) · [▶ Hoạt hình](../../hard/2398-maximum-number-of-robots-within-budget/animation.html) | Khó | Sliding window with a monotonic deque for the maximum |
 | 2401 | [Longest Nice Subarray](#p2401) · [▶ Hoạt hình](../../medium/2401-longest-nice-subarray/animation.html) | Trung bình | Sliding window with an OR mask of used bits |
 | 2444 | [Count Subarrays With Fixed Bounds](#p2444) · [▶ Hoạt hình](../../hard/2444-count-subarrays-with-fixed-bounds/animation.html) | Khó | Last-seen positions |
@@ -103,7 +103,7 @@ flowchart TD
 | 2653 | [Sliding Subarray Beauty](#p2653) · [▶ Hoạt hình](../../medium/2653-sliding-subarray-beauty/animation.html) | Trung bình | Sliding window with a counting array over the small value range |
 | 2730 | [Find the Longest Semi-Repetitive Substring](#p2730) · [▶ Hoạt hình](../../medium/2730-find-the-longest-semi-repetitive-substring/animation.html) | Trung bình | Sliding window allowing one equal adjacent pair |
 | 2747 | [Count Zero Request Servers](#p2747) · [▶ Hoạt hình](../../medium/2747-count-zero-request-servers/animation.html) | Trung bình | Offline queries with a sliding time window |
-| 2760 | [Longest Even Odd Subarray With Threshold](#p2760) | Dễ | One pass tracking the valid run ending here |
+| 2760 | [Longest Even Odd Subarray With Threshold](#p2760) · [▶ Hoạt hình](../../easy/2760-longest-even-odd-subarray-with-threshold/animation.html) | Dễ | One pass tracking the valid run ending here |
 | 2762 | [Continuous Subarrays](#p2762) · [▶ Hoạt hình](../../medium/2762-continuous-subarrays/animation.html) | Trung bình | Sliding window with monotonic max and min deques |
 | 2779 | [Maximum Beauty of an Array After Applying Operation](#p2779) · [▶ Hoạt hình](../../medium/2779-maximum-beauty-of-an-array-after-applying-operation/animation.html) | Trung bình | Sort and sliding window of width 2k |
 | 2781 | [Length of the Longest Valid Substring](#p2781) · [▶ Hoạt hình](../../hard/2781-length-of-the-longest-valid-substring/animation.html) | Khó | Sliding window with a hash set of short suffixes |
@@ -4773,7 +4773,7 @@ flowchart LR
 
 ## <a id="p1876"></a>1876. Substrings of Size Three with Distinct Characters
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Sliding Window, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1876-substrings-of-size-three-with-distinct-characters/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Sliding Window, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1876-substrings-of-size-three-with-distinct-characters/) · **[▶ Xem hoạt hình](../../easy/1876-substrings-of-size-three-with-distinct-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -4985,7 +4985,7 @@ flowchart TD
 
 ## <a id="p1984"></a>1984. Minimum Difference Between Highest and Lowest of K Scores
 
-**Độ khó:** Dễ · **Tag:** Array, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/) · [Lời giải 4 ngôn ngữ](../../easy/1984-minimum-difference-between-highest-and-lowest-of-k-scores/)
+**Độ khó:** Dễ · **Tag:** Array, Sliding Window, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/) · [Lời giải 4 ngôn ngữ](../../easy/1984-minimum-difference-between-highest-and-lowest-of-k-scores/) · **[▶ Xem hoạt hình](../../easy/1984-minimum-difference-between-highest-and-lowest-of-k-scores/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5295,7 +5295,7 @@ flowchart LR
 
 ## <a id="p2062"></a>2062. Count Vowel Substrings of a String
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-vowel-substrings-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2062-count-vowel-substrings-of-a-string/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-vowel-substrings-of-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/2062-count-vowel-substrings-of-a-string/) · **[▶ Xem hoạt hình](../../easy/2062-count-vowel-substrings-of-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5837,7 +5837,7 @@ flowchart TD
 
 ## <a id="p2200"></a>2200. Find All K-Distant Indices in an Array
 
-**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-k-distant-indices-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2200-find-all-k-distant-indices-in-an-array/)
+**Độ khó:** Dễ · **Tag:** Array, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/find-all-k-distant-indices-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2200-find-all-k-distant-indices-in-an-array/) · **[▶ Xem hoạt hình](../../easy/2200-find-all-k-distant-indices-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -5939,7 +5939,7 @@ flowchart TD
 
 ## <a id="p2269"></a>2269. Find the K-Beauty of a Number
 
-**Độ khó:** Dễ · **Tag:** Math, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-k-beauty-of-a-number/) · [Lời giải 4 ngôn ngữ](../../easy/2269-find-the-k-beauty-of-a-number/)
+**Độ khó:** Dễ · **Tag:** Math, String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-k-beauty-of-a-number/) · [Lời giải 4 ngôn ngữ](../../easy/2269-find-the-k-beauty-of-a-number/) · **[▶ Xem hoạt hình](../../easy/2269-find-the-k-beauty-of-a-number/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -6262,7 +6262,7 @@ flowchart TD
 
 ## <a id="p2379"></a>2379. Minimum Recolors to Get K Consecutive Black Blocks
 
-**Độ khó:** Dễ · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/) · [Lời giải 4 ngôn ngữ](../../easy/2379-minimum-recolors-to-get-k-consecutive-black-blocks/)
+**Độ khó:** Dễ · **Tag:** String, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/) · [Lời giải 4 ngôn ngữ](../../easy/2379-minimum-recolors-to-get-k-consecutive-black-blocks/) · **[▶ Xem hoạt hình](../../easy/2379-minimum-recolors-to-get-k-consecutive-black-blocks/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -7450,7 +7450,7 @@ flowchart TD
 
 ## <a id="p2760"></a>2760. Longest Even Odd Subarray With Threshold
 
-**Độ khó:** Dễ · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-even-odd-subarray-with-threshold/) · [Lời giải 4 ngôn ngữ](../../easy/2760-longest-even-odd-subarray-with-threshold/)
+**Độ khó:** Dễ · **Tag:** Array, Sliding Window · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-even-odd-subarray-with-threshold/) · [Lời giải 4 ngôn ngữ](../../easy/2760-longest-even-odd-subarray-with-threshold/) · **[▶ Xem hoạt hình](../../easy/2760-longest-even-odd-subarray-with-threshold/animation.html)**
 
 ### Bài toán hỏi gì
 

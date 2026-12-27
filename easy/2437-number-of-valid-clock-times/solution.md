@@ -1,6 +1,6 @@
 # 2437. Number of Valid Clock Times
 
-**Difficulty:** Easy · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-valid-clock-times/)
+**Difficulty:** Easy · **Tags:** String, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/number-of-valid-clock-times/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

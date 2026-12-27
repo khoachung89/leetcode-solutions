@@ -1,6 +1,6 @@
 # 1859. Sorting the Sentence
 
-**Difficulty:** Easy · **Tags:** String, Sorting, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/sorting-the-sentence/)
+**Difficulty:** Easy · **Tags:** String, Sorting, Bubble Sort · [Problem on LeetCode](https://leetcode.com/problems/sorting-the-sentence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

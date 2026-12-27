@@ -1,6 +1,6 @@
 # 2475. Number of Unequal Triplets in Array
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-unequal-triplets-in-array/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-unequal-triplets-in-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -169,133 +169,133 @@ flowchart TD
 | 1688 | [Count of Matches in Tournament](#p1688) · [▶ Hoạt hình](../../easy/1688-count-of-matches-in-tournament/animation.html) | Dễ | Math: every match eliminates one team |
 | 1700 | [Number of Students Unable to Eat Lunch](#p1700) · [▶ Hoạt hình](../../easy/1700-number-of-students-unable-to-eat-lunch/animation.html) | Dễ | Count preferences; stop at the first sandwich nobody wants |
 | 1711 | [Count Good Meals](#p1711) · [▶ Hoạt hình](../../medium/1711-count-good-meals/animation.html) | Trung bình | Hash map complement lookup over the 22 possible powers of two |
-| 1725 | [Number Of Rectangles That Can Form The Largest Square](#p1725) | Dễ | One pass tracking the maximum and its count |
+| 1725 | [Number Of Rectangles That Can Form The Largest Square](#p1725) · [▶ Hoạt hình](../../easy/1725-number-of-rectangles-that-can-form-the-largest-square/animation.html) | Dễ | One pass tracking the maximum and its count |
 | 1726 | [Tuple with Same Product](#p1726) · [▶ Hoạt hình](../../medium/1726-tuple-with-same-product/animation.html) | Trung bình | Count pair products in a hash map, 8 tuples per matching pair of pairs |
-| 1742 | [Maximum Number of Balls in a Box](#p1742) | Dễ | Count by digit sum |
+| 1742 | [Maximum Number of Balls in a Box](#p1742) · [▶ Hoạt hình](../../easy/1742-maximum-number-of-balls-in-a-box/animation.html) | Dễ | Count by digit sum |
 | 1743 | [Restore the Array From Adjacent Pairs](#p1743) · [▶ Hoạt hình](../../medium/1743-restore-the-array-from-adjacent-pairs/animation.html) | Trung bình | Adjacency map, walk from an end |
-| 1748 | [Sum of Unique Elements](#p1748) | Dễ | Frequency count |
-| 1773 | [Count Items Matching a Rule](#p1773) | Dễ | Map the rule key to a column index and count |
-| 1790 | [Check if One String Swap Can Make Strings Equal](#p1790) | Dễ | Collect mismatched positions |
-| 1791 | [Find Center of Star Graph](#p1791) | Dễ | Common endpoint of two edges |
-| 1796 | [Second Largest Digit in a String](#p1796) | Dễ | Track the top two distinct values |
-| 1805 | [Number of Different Integers in a String](#p1805) | Dễ | Split on letters, strip leading zeros, hash set |
+| 1748 | [Sum of Unique Elements](#p1748) · [▶ Hoạt hình](../../easy/1748-sum-of-unique-elements/animation.html) | Dễ | Frequency count |
+| 1773 | [Count Items Matching a Rule](#p1773) · [▶ Hoạt hình](../../easy/1773-count-items-matching-a-rule/animation.html) | Dễ | Map the rule key to a column index and count |
+| 1790 | [Check if One String Swap Can Make Strings Equal](#p1790) · [▶ Hoạt hình](../../easy/1790-check-if-one-string-swap-can-make-strings-equal/animation.html) | Dễ | Collect mismatched positions |
+| 1791 | [Find Center of Star Graph](#p1791) · [▶ Hoạt hình](../../easy/1791-find-center-of-star-graph/animation.html) | Dễ | Common endpoint of two edges |
+| 1796 | [Second Largest Digit in a String](#p1796) · [▶ Hoạt hình](../../easy/1796-second-largest-digit-in-a-string/animation.html) | Dễ | Track the top two distinct values |
+| 1805 | [Number of Different Integers in a String](#p1805) · [▶ Hoạt hình](../../easy/1805-number-of-different-integers-in-a-string/animation.html) | Dễ | Split on letters, strip leading zeros, hash set |
 | 1814 | [Count Nice Pairs in an Array](#p1814) · [▶ Hoạt hình](../../medium/1814-count-nice-pairs-in-an-array/animation.html) | Trung bình | Hash map counting of x - rev(x) |
 | 1817 | [Finding the Users Active Minutes](#p1817) · [▶ Hoạt hình](../../medium/1817-finding-the-users-active-minutes/animation.html) | Trung bình | Hash map of sets, then count by set size |
-| 1832 | [Check if the Sentence Is Pangram](#p1832) | Dễ | 26-bit letter mask |
-| 1844 | [Replace All Digits with Characters](#p1844) | Dễ | Simulation: shift the previous letter by the digit |
-| 1848 | [Minimum Distance to the Target Element](#p1848) | Dễ | Expand outwards from start until the target is hit |
-| 1859 | [Sorting the Sentence](#p1859) | Dễ | Place words by their index digit |
-| 1897 | [Redistribute Characters to Make All Strings Equal](#p1897) | Dễ | Count letters, check divisibility by the word count |
-| 1913 | [Maximum Product Difference Between Two Pairs](#p1913) | Dễ | One pass tracking the two largest and two smallest |
-| 1920 | [Build Array from Permutation](#p1920) | Dễ | In-place encoding of two values per slot |
-| 1929 | [Concatenation of Array](#p1929) | Dễ | Fill ans[i] and ans[i + n] in one pass |
-| 1935 | [Maximum Number of Words You Can Type](#p1935) | Dễ | Set of broken letters, check each word |
-| 1941 | [Check if All Characters Have Equal Number of Occurrences](#p1941) | Dễ | Count letters, then check the non-zero counts are all equal |
-| 1967 | [Number of Strings That Appear as Substrings in Word](#p1967) | Dễ | Substring search for each pattern |
-| 1995 | [Count Special Quadruplets](#p1995) | Dễ | Meet in the middle: count d - c, match a + b |
+| 1832 | [Check if the Sentence Is Pangram](#p1832) · [▶ Hoạt hình](../../easy/1832-check-if-the-sentence-is-pangram/animation.html) | Dễ | 26-bit letter mask |
+| 1844 | [Replace All Digits with Characters](#p1844) · [▶ Hoạt hình](../../easy/1844-replace-all-digits-with-characters/animation.html) | Dễ | Simulation: shift the previous letter by the digit |
+| 1848 | [Minimum Distance to the Target Element](#p1848) · [▶ Hoạt hình](../../easy/1848-minimum-distance-to-the-target-element/animation.html) | Dễ | Expand outwards from start until the target is hit |
+| 1859 | [Sorting the Sentence](#p1859) · [▶ Hoạt hình](../../easy/1859-sorting-the-sentence/animation.html) | Dễ | Place words by their index digit |
+| 1897 | [Redistribute Characters to Make All Strings Equal](#p1897) · [▶ Hoạt hình](../../easy/1897-redistribute-characters-to-make-all-strings-equal/animation.html) | Dễ | Count letters, check divisibility by the word count |
+| 1913 | [Maximum Product Difference Between Two Pairs](#p1913) · [▶ Hoạt hình](../../easy/1913-maximum-product-difference-between-two-pairs/animation.html) | Dễ | One pass tracking the two largest and two smallest |
+| 1920 | [Build Array from Permutation](#p1920) · [▶ Hoạt hình](../../easy/1920-build-array-from-permutation/animation.html) | Dễ | In-place encoding of two values per slot |
+| 1929 | [Concatenation of Array](#p1929) · [▶ Hoạt hình](../../easy/1929-concatenation-of-array/animation.html) | Dễ | Fill ans[i] and ans[i + n] in one pass |
+| 1935 | [Maximum Number of Words You Can Type](#p1935) · [▶ Hoạt hình](../../easy/1935-maximum-number-of-words-you-can-type/animation.html) | Dễ | Set of broken letters, check each word |
+| 1941 | [Check if All Characters Have Equal Number of Occurrences](#p1941) · [▶ Hoạt hình](../../easy/1941-check-if-all-characters-have-equal-number-of-occurrences/animation.html) | Dễ | Count letters, then check the non-zero counts are all equal |
+| 1967 | [Number of Strings That Appear as Substrings in Word](#p1967) · [▶ Hoạt hình](../../easy/1967-number-of-strings-that-appear-as-substrings-in-word/animation.html) | Dễ | Substring search for each pattern |
+| 1995 | [Count Special Quadruplets](#p1995) · [▶ Hoạt hình](../../easy/1995-count-special-quadruplets/animation.html) | Dễ | Meet in the middle: count d - c, match a + b |
 | 1996 | [The Number of Weak Characters in the Game](#p1996) · [▶ Hoạt hình](../../medium/1996-the-number-of-weak-characters-in-the-game/animation.html) | Trung bình | Sort by attack desc / defense asc, track max defense |
-| 2000 | [Reverse Prefix of Word](#p2000) | Dễ | Find first occurrence, reverse the prefix |
+| 2000 | [Reverse Prefix of Word](#p2000) · [▶ Hoạt hình](../../easy/2000-reverse-prefix-of-word/animation.html) | Dễ | Find first occurrence, reverse the prefix |
 | 2001 | [Number of Pairs of Interchangeable Rectangles](#p2001) · [▶ Hoạt hình](../../medium/2001-number-of-pairs-of-interchangeable-rectangles/animation.html) | Trung bình | Reduce each ratio by its gcd and count equal ratios |
-| 2006 | [Count Number of Pairs With Absolute Difference K](#p2006) | Dễ | Hash map counting of value plus and minus k |
+| 2006 | [Count Number of Pairs With Absolute Difference K](#p2006) · [▶ Hoạt hình](../../easy/2006-count-number-of-pairs-with-absolute-difference-k/animation.html) | Dễ | Hash map counting of value plus and minus k |
 | 2007 | [Find Original Array From Doubled Array](#p2007) · [▶ Hoạt hình](../../medium/2007-find-original-array-from-doubled-array/animation.html) | Trung bình | Greedy matching from the smallest value with a counter |
-| 2011 | [Final Value of Variable After Performing Operations](#p2011) | Dễ | Simulation by the middle character |
+| 2011 | [Final Value of Variable After Performing Operations](#p2011) · [▶ Hoạt hình](../../easy/2011-final-value-of-variable-after-performing-operations/animation.html) | Dễ | Simulation by the middle character |
 | 2023 | [Number of Pairs of Strings With Concatenation Equal to Target](#p2023) · [▶ Hoạt hình](../../medium/2023-number-of-pairs-of-strings-with-concatenation-equal-to-target/animation.html) | Trung bình | Count strings, look up the suffix each prefix needs |
-| 2032 | [Two Out of Three](#p2032) | Dễ | Bitmask of source arrays per value |
-| 2037 | [Minimum Number of Moves to Seat Everyone](#p2037) | Dễ | Sort both and pair in order |
-| 2053 | [Kth Distinct String in an Array](#p2053) | Dễ | Count occurrences, then scan in order |
-| 2057 | [Smallest Index With Equal Value](#p2057) | Dễ | Linear scan with a modulo check |
-| 2068 | [Check Whether Two Strings are Almost Equivalent](#p2068) | Dễ | One 26-slot array of count differences |
-| 2085 | [Count Common Words With One Occurrence](#p2085) | Dễ | Two frequency maps |
-| 2089 | [Find Target Indices After Sorting Array](#p2089) | Dễ | Counting smaller and equal values instead of sorting |
-| 2094 | [Finding 3-Digit Even Numbers](#p2094) | Dễ | Enumerate the 450 candidates and check digit counts |
+| 2032 | [Two Out of Three](#p2032) · [▶ Hoạt hình](../../easy/2032-two-out-of-three/animation.html) | Dễ | Bitmask of source arrays per value |
+| 2037 | [Minimum Number of Moves to Seat Everyone](#p2037) · [▶ Hoạt hình](../../easy/2037-minimum-number-of-moves-to-seat-everyone/animation.html) | Dễ | Sort both and pair in order |
+| 2053 | [Kth Distinct String in an Array](#p2053) · [▶ Hoạt hình](../../easy/2053-kth-distinct-string-in-an-array/animation.html) | Dễ | Count occurrences, then scan in order |
+| 2057 | [Smallest Index With Equal Value](#p2057) · [▶ Hoạt hình](../../easy/2057-smallest-index-with-equal-value/animation.html) | Dễ | Linear scan with a modulo check |
+| 2068 | [Check Whether Two Strings are Almost Equivalent](#p2068) · [▶ Hoạt hình](../../easy/2068-check-whether-two-strings-are-almost-equivalent/animation.html) | Dễ | One 26-slot array of count differences |
+| 2085 | [Count Common Words With One Occurrence](#p2085) · [▶ Hoạt hình](../../easy/2085-count-common-words-with-one-occurrence/animation.html) | Dễ | Two frequency maps |
+| 2089 | [Find Target Indices After Sorting Array](#p2089) · [▶ Hoạt hình](../../easy/2089-find-target-indices-after-sorting-array/animation.html) | Dễ | Counting smaller and equal values instead of sorting |
+| 2094 | [Finding 3-Digit Even Numbers](#p2094) · [▶ Hoạt hình](../../easy/2094-finding-3-digit-even-numbers/animation.html) | Dễ | Enumerate the 450 candidates and check digit counts |
 | 2110 | [Number of Smooth Descent Periods of a Stock](#p2110) · [▶ Hoạt hình](../../medium/2110-number-of-smooth-descent-periods-of-a-stock/animation.html) | Trung bình | Count runs ending at each day |
 | 2121 | [Intervals Between Identical Elements](#p2121) · [▶ Hoạt hình](../../medium/2121-intervals-between-identical-elements/animation.html) | Trung bình | Group indices by value, prefix sums of indices |
 | 2122 | [Recover the Original Array](#p2122) · [▶ Hoạt hình](../../hard/2122-recover-the-original-array/animation.html) | Khó | Enumerate 2k from the smallest value, then greedy two-pointer matching |
-| 2133 | [Check if Every Row and Column Contains All Numbers](#p2133) | Dễ | Seen-array per row and column |
+| 2133 | [Check if Every Row and Column Contains All Numbers](#p2133) · [▶ Hoạt hình](../../easy/2133-check-if-every-row-and-column-contains-all-numbers/animation.html) | Dễ | Seen-array per row and column |
 | 2150 | [Find All Lonely Numbers in the Array](#p2150) · [▶ Hoạt hình](../../medium/2150-find-all-lonely-numbers-in-the-array/animation.html) | Trung bình | Frequency map, check value and both neighbours |
-| 2154 | [Keep Multiplying Found Values by Two](#p2154) | Dễ | Hash set lookup while doubling |
+| 2154 | [Keep Multiplying Found Values by Two](#p2154) · [▶ Hoạt hình](../../easy/2154-keep-multiplying-found-values-by-two/animation.html) | Dễ | Hash set lookup while doubling |
 | 2170 | [Minimum Operations to Make the Array Alternating](#p2170) · [▶ Hoạt hình](../../medium/2170-minimum-operations-to-make-the-array-alternating/animation.html) | Trung bình | Top-two frequencies on even and odd positions |
-| 2176 | [Count Equal and Divisible Pairs in an Array](#p2176) | Dễ | Check every pair |
-| 2190 | [Most Frequent Number Following Key In an Array](#p2190) | Dễ | Count the successors of key with a hash map |
+| 2176 | [Count Equal and Divisible Pairs in an Array](#p2176) · [▶ Hoạt hình](../../easy/2176-count-equal-and-divisible-pairs-in-an-array/animation.html) | Dễ | Check every pair |
+| 2190 | [Most Frequent Number Following Key In an Array](#p2190) · [▶ Hoạt hình](../../easy/2190-most-frequent-number-following-key-in-an-array/animation.html) | Dễ | Count the successors of key with a hash map |
 | 2201 | [Count Artifacts That Can Be Extracted](#p2201) · [▶ Hoạt hình](../../medium/2201-count-artifacts-that-can-be-extracted/animation.html) | Trung bình | Hash set of dug cells, check each artifact's cells |
-| 2206 | [Divide Array Into Equal Pairs](#p2206) | Dễ | Counting: every value must occur an even number of times |
-| 2215 | [Find the Difference of Two Arrays](#p2215) | Dễ | Hash sets |
+| 2206 | [Divide Array Into Equal Pairs](#p2206) · [▶ Hoạt hình](../../easy/2206-divide-array-into-equal-pairs/animation.html) | Dễ | Counting: every value must occur an even number of times |
+| 2215 | [Find the Difference of Two Arrays](#p2215) · [▶ Hoạt hình](../../easy/2215-find-the-difference-of-two-arrays/animation.html) | Dễ | Hash sets |
 | 2225 | [Find Players With Zero or One Losses](#p2225) · [▶ Hoạt hình](../../medium/2225-find-players-with-zero-or-one-losses/animation.html) | Trung bình | Count losses per player in a hash map |
-| 2239 | [Find Closest Number to Zero](#p2239) | Dễ | Single pass keeping the best by (absolute value, then larger value) |
+| 2239 | [Find Closest Number to Zero](#p2239) · [▶ Hoạt hình](../../easy/2239-find-closest-number-to-zero/animation.html) | Dễ | Single pass keeping the best by (absolute value, then larger value) |
 | 2244 | [Minimum Rounds to Complete All Tasks](#p2244) · [▶ Hoạt hình](../../medium/2244-minimum-rounds-to-complete-all-tasks/animation.html) | Trung bình | Count each difficulty, then ceil(count / 3) rounds |
-| 2248 | [Intersection of Multiple Arrays](#p2248) | Dễ | Count occurrences over all arrays; keep values seen in every array |
+| 2248 | [Intersection of Multiple Arrays](#p2248) · [▶ Hoạt hình](../../easy/2248-intersection-of-multiple-arrays/animation.html) | Dễ | Count occurrences over all arrays; keep values seen in every array |
 | 2260 | [Minimum Consecutive Cards to Pick Up](#p2260) · [▶ Hoạt hình](../../medium/2260-minimum-consecutive-cards-to-pick-up/animation.html) | Trung bình | Hash map of last seen index per value |
-| 2273 | [Find Resultant Array After Removing Anagrams](#p2273) | Dễ | Compare sorted-letter keys with the last kept word |
-| 2283 | [Check if Number Has Equal Digit Count and Digit Value](#p2283) | Dễ | Digit frequency array compared position by position |
+| 2273 | [Find Resultant Array After Removing Anagrams](#p2273) · [▶ Hoạt hình](../../easy/2273-find-resultant-array-after-removing-anagrams/animation.html) | Dễ | Compare sorted-letter keys with the last kept word |
+| 2283 | [Check if Number Has Equal Digit Count and Digit Value](#p2283) · [▶ Hoạt hình](../../easy/2283-check-if-number-has-equal-digit-count-and-digit-value/animation.html) | Dễ | Digit frequency array compared position by position |
 | 2284 | [Sender With Largest Word Count](#p2284) · [▶ Hoạt hình](../../medium/2284-sender-with-largest-word-count/animation.html) | Trung bình | Hash map of word totals with a tie-break by name |
-| 2287 | [Rearrange Characters to Make Target String](#p2287) | Dễ | Letter counts, minimum ratio over needed letters |
+| 2287 | [Rearrange Characters to Make Target String](#p2287) · [▶ Hoạt hình](../../easy/2287-rearrange-characters-to-make-target-string/animation.html) | Dễ | Letter counts, minimum ratio over needed letters |
 | 2295 | [Replace Elements in an Array](#p2295) · [▶ Hoạt hình](../../medium/2295-replace-elements-in-an-array/animation.html) | Trung bình | Hash map from value to index, updated per operation |
 | 2306 | [Naming a Company](#p2306) · [▶ Hoạt hình](../../hard/2306-naming-a-company/animation.html) | Khó | Group suffixes by first letter and count pairs of letter groups |
-| 2341 | [Maximum Number of Pairs in Array](#p2341) | Dễ | Count occurrences, pairs = sum of count / 2 |
+| 2341 | [Maximum Number of Pairs in Array](#p2341) · [▶ Hoạt hình](../../easy/2341-maximum-number-of-pairs-in-array/animation.html) | Dễ | Count occurrences, pairs = sum of count / 2 |
 | 2342 | [Max Sum of a Pair With Equal Sum of Digits](#p2342) · [▶ Hoạt hình](../../medium/2342-max-sum-of-a-pair-with-equal-sum-of-digits/animation.html) | Trung bình | Hash map from digit sum to the largest value seen |
-| 2347 | [Best Poker Hand](#p2347) | Dễ | Check suits, then the highest rank count |
-| 2357 | [Make Array Zero by Subtracting Equal Amounts](#p2357) | Dễ | Count distinct positive values |
-| 2363 | [Merge Similar Items](#p2363) | Dễ | Counting array indexed by value |
+| 2347 | [Best Poker Hand](#p2347) · [▶ Hoạt hình](../../easy/2347-best-poker-hand/animation.html) | Dễ | Check suits, then the highest rank count |
+| 2357 | [Make Array Zero by Subtracting Equal Amounts](#p2357) · [▶ Hoạt hình](../../easy/2357-make-array-zero-by-subtracting-equal-amounts/animation.html) | Dễ | Count distinct positive values |
+| 2363 | [Merge Similar Items](#p2363) · [▶ Hoạt hình](../../easy/2363-merge-similar-items/animation.html) | Dễ | Counting array indexed by value |
 | 2364 | [Count Number of Bad Pairs](#p2364) · [▶ Hoạt hình](../../medium/2364-count-number-of-bad-pairs/animation.html) | Trung bình | Rewrite as nums[i] - i, count good pairs with a hash map |
-| 2367 | [Number of Arithmetic Triplets](#p2367) | Dễ | Hash set lookup of x - diff and x - 2*diff |
-| 2395 | [Find Subarrays With Equal Sum](#p2395) | Dễ | Hash set of adjacent pair sums |
-| 2404 | [Most Frequent Even Element](#p2404) | Dễ | Counting with a hash map, ties to the smallest |
-| 2423 | [Remove Letter To Equalize Frequency](#p2423) | Dễ | Count letters, then try removing each letter once |
-| 2441 | [Largest Positive Integer That Exists With Its Negative](#p2441) | Dễ | Hash set lookup |
+| 2367 | [Number of Arithmetic Triplets](#p2367) · [▶ Hoạt hình](../../easy/2367-number-of-arithmetic-triplets/animation.html) | Dễ | Hash set lookup of x - diff and x - 2*diff |
+| 2395 | [Find Subarrays With Equal Sum](#p2395) · [▶ Hoạt hình](../../easy/2395-find-subarrays-with-equal-sum/animation.html) | Dễ | Hash set of adjacent pair sums |
+| 2404 | [Most Frequent Even Element](#p2404) · [▶ Hoạt hình](../../easy/2404-most-frequent-even-element/animation.html) | Dễ | Counting with a hash map, ties to the smallest |
+| 2423 | [Remove Letter To Equalize Frequency](#p2423) · [▶ Hoạt hình](../../easy/2423-remove-letter-to-equalize-frequency/animation.html) | Dễ | Count letters, then try removing each letter once |
+| 2441 | [Largest Positive Integer That Exists With Its Negative](#p2441) · [▶ Hoạt hình](../../easy/2441-largest-positive-integer-that-exists-with-its-negative/animation.html) | Dễ | Hash set lookup |
 | 2442 | [Count Number of Distinct Integers After Reverse Operations](#p2442) · [▶ Hoạt hình](../../medium/2442-count-number-of-distinct-integers-after-reverse-operations/animation.html) | Trung bình | Hash set + digit reversal |
-| 2451 | [Odd String Difference](#p2451) | Dễ | Difference arrays as hash keys, find the unique one |
+| 2451 | [Odd String Difference](#p2451) · [▶ Hoạt hình](../../easy/2451-odd-string-difference/animation.html) | Dễ | Difference arrays as hash keys, find the unique one |
 | 2453 | [Destroy Sequential Targets](#p2453) · [▶ Hoạt hình](../../medium/2453-destroy-sequential-targets/animation.html) | Trung bình | Count values by remainder modulo space |
-| 2475 | [Number of Unequal Triplets in Array](#p2475) | Dễ | Count values, then before x group x after for each group |
+| 2475 | [Number of Unequal Triplets in Array](#p2475) · [▶ Hoạt hình](../../easy/2475-number-of-unequal-triplets-in-array/animation.html) | Dễ | Count values, then before x group x after for each group |
 | 2488 | [Count Subarrays With Median K](#p2488) · [▶ Hoạt hình](../../hard/2488-count-subarrays-with-median-k/animation.html) | Khó | Balance counting around k's position |
 | 2501 | [Longest Square Streak in an Array](#p2501) · [▶ Hoạt hình](../../medium/2501-longest-square-streak-in-an-array/animation.html) | Trung bình | Hash set: follow the chain x, x^2, x^4, ... |
-| 2506 | [Count Pairs Of Similar Strings](#p2506) | Dễ | Bitmask of letters + counting equal masks |
+| 2506 | [Count Pairs Of Similar Strings](#p2506) · [▶ Hoạt hình](../../easy/2506-count-pairs-of-similar-strings/animation.html) | Dễ | Bitmask of letters + counting equal masks |
 | 2512 | [Reward Top K Students](#p2512) · [▶ Hoạt hình](../../medium/2512-reward-top-k-students/animation.html) | Trung bình | Hash map of word weights + sort by (score desc, id asc) |
 | 2531 | [Make Number of Distinct Characters Equal](#p2531) · [▶ Hoạt hình](../../medium/2531-make-number-of-distinct-characters-equal/animation.html) | Trung bình | Try all 26 x 26 letter swaps on count arrays |
-| 2549 | [Count Distinct Numbers on Board](#p2549) | Dễ | Math: x - 1 always divides x mod (x - 1) = 1 |
-| 2570 | [Merge Two 2D Arrays by Summing Values](#p2570) | Dễ | Two pointers merge of sorted lists |
-| 2605 | [Form Smallest Number From Two Digit Arrays](#p2605) | Dễ | Common digit if any, otherwise the two minimum digits |
+| 2549 | [Count Distinct Numbers on Board](#p2549) · [▶ Hoạt hình](../../easy/2549-count-distinct-numbers-on-board/animation.html) | Dễ | Math: x - 1 always divides x mod (x - 1) = 1 |
+| 2570 | [Merge Two 2D Arrays by Summing Values](#p2570) · [▶ Hoạt hình](../../easy/2570-merge-two-2d-arrays-by-summing-values/animation.html) | Dễ | Two pointers merge of sorted lists |
+| 2605 | [Form Smallest Number From Two Digit Arrays](#p2605) · [▶ Hoạt hình](../../easy/2605-form-smallest-number-from-two-digit-arrays/animation.html) | Dễ | Common digit if any, otherwise the two minimum digits |
 | 2610 | [Convert an Array Into a 2D Array With Conditions](#p2610) · [▶ Hoạt hình](../../medium/2610-convert-an-array-into-a-2d-array-with-conditions/animation.html) | Trung bình | Counting: the k-th copy of a value goes to row k |
-| 2639 | [Find the Width of Columns of a Grid](#p2639) | Dễ | Column-wise maximum of string lengths |
-| 2643 | [Row With Maximum Ones](#p2643) | Dễ | Count ones per row, keep the first maximum |
-| 2644 | [Find the Maximum Divisibility Score](#p2644) | Dễ | Brute-force count per divisor with tie-break |
+| 2639 | [Find the Width of Columns of a Grid](#p2639) · [▶ Hoạt hình](../../easy/2639-find-the-width-of-columns-of-a-grid/animation.html) | Dễ | Column-wise maximum of string lengths |
+| 2643 | [Row With Maximum Ones](#p2643) · [▶ Hoạt hình](../../easy/2643-row-with-maximum-ones/animation.html) | Dễ | Count ones per row, keep the first maximum |
+| 2644 | [Find the Maximum Divisibility Score](#p2644) · [▶ Hoạt hình](../../easy/2644-find-the-maximum-divisibility-score/animation.html) | Dễ | Brute-force count per divisor with tie-break |
 | 2657 | [Find the Prefix Common Array of Two Arrays](#p2657) · [▶ Hoạt hình](../../medium/2657-find-the-prefix-common-array-of-two-arrays/animation.html) | Trung bình | Counting seen values in one pass |
 | 2661 | [First Completely Painted Row or Column](#p2661) · [▶ Hoạt hình](../../medium/2661-first-completely-painted-row-or-column/animation.html) | Trung bình | Position lookup plus row/column counters |
-| 2670 | [Find the Distinct Difference Array](#p2670) | Dễ | Prefix and suffix distinct counts with sets |
+| 2670 | [Find the Distinct Difference Array](#p2670) · [▶ Hoạt hình](../../easy/2670-find-the-distinct-difference-array/animation.html) | Dễ | Prefix and suffix distinct counts with sets |
 | 2672 | [Number of Adjacent Elements With the Same Color](#p2672) · [▶ Hoạt hình](../../medium/2672-number-of-adjacent-elements-with-the-same-color/animation.html) | Trung bình | Incremental counting: update only the two neighbouring pairs |
-| 2678 | [Number of Senior Citizens](#p2678) | Dễ | Parse fixed-position digits |
-| 2682 | [Find the Losers of the Circular Game](#p2682) | Dễ | Simulation with a visited array |
+| 2678 | [Number of Senior Citizens](#p2678) · [▶ Hoạt hình](../../easy/2678-number-of-senior-citizens/animation.html) | Dễ | Parse fixed-position digits |
+| 2682 | [Find the Losers of the Circular Game](#p2682) · [▶ Hoạt hình](../../easy/2682-find-the-losers-of-the-circular-game/animation.html) | Dễ | Simulation with a visited array |
 | 2711 | [Difference of Number of Distinct Values on Diagonals](#p2711) · [▶ Hoạt hình](../../medium/2711-difference-of-number-of-distinct-values-on-diagonals/animation.html) | Trung bình | Walk each diagonal twice with a set: prefix and suffix distinct counts |
-| 2716 | [Minimize String Length](#p2716) | Dễ | Count distinct characters with a set |
+| 2716 | [Minimize String Length](#p2716) · [▶ Hoạt hình](../../easy/2716-minimize-string-length/animation.html) | Dễ | Count distinct characters with a set |
 | 2718 | [Sum of Matrix After Queries](#p2718) · [▶ Hoạt hình](../../medium/2718-sum-of-matrix-after-queries/animation.html) | Trung bình | Process queries backwards, counting untouched rows and columns |
-| 2729 | [Check if The Number is Fascinating](#p2729) | Dễ | Concatenate n, 2n, 3n and check the digits 1-9 appear once |
-| 2733 | [Neither Minimum nor Maximum](#p2733) | Dễ | Median of the first three elements |
+| 2729 | [Check if The Number is Fascinating](#p2729) · [▶ Hoạt hình](../../easy/2729-check-if-the-number-is-fascinating/animation.html) | Dễ | Concatenate n, 2n, 3n and check the digits 1-9 appear once |
+| 2733 | [Neither Minimum nor Maximum](#p2733) · [▶ Hoạt hình](../../easy/2733-neither-minimum-nor-maximum/animation.html) | Dễ | Median of the first three elements |
 | 2735 | [Collecting Chocolates](#p2735) · [▶ Hoạt hình](../../medium/2735-collecting-chocolates/animation.html) | Trung bình | Enumerate the rotation count with running minimums |
 | 2740 | [Find the Value of the Partition](#p2740) · [▶ Hoạt hình](../../medium/2740-find-the-value-of-the-partition/animation.html) | Trung bình | Sort and take the smallest adjacent gap |
-| 2744 | [Find Maximum Number of String Pairs](#p2744) | Dễ | Hash set of words seen, look up each reversal |
-| 2748 | [Number of Beautiful Pairs](#p2748) | Dễ | Count leading digits seen so far, check gcd against the last digit |
+| 2744 | [Find Maximum Number of String Pairs](#p2744) · [▶ Hoạt hình](../../easy/2744-find-maximum-number-of-string-pairs/animation.html) | Dễ | Hash set of words seen, look up each reversal |
+| 2748 | [Number of Beautiful Pairs](#p2748) · [▶ Hoạt hình](../../easy/2748-number-of-beautiful-pairs/animation.html) | Dễ | Count leading digits seen so far, check gcd against the last digit |
 | 2763 | [Sum of Imbalance Numbers of All Subarrays](#p2763) · [▶ Hoạt hình](../../hard/2763-sum-of-imbalance-numbers-of-all-subarrays/animation.html) | Khó | Extend each start, count runs of consecutive values incrementally |
-| 2765 | [Longest Alternating Subarray](#p2765) | Dễ | Linear scan over maximal +1/-1 runs |
+| 2765 | [Longest Alternating Subarray](#p2765) · [▶ Hoạt hình](../../easy/2765-longest-alternating-subarray/animation.html) | Dễ | Linear scan over maximal +1/-1 runs |
 | 2766 | [Relocate Marbles](#p2766) · [▶ Hoạt hình](../../medium/2766-relocate-marbles/animation.html) | Trung bình | Hash set of occupied positions |
 | 2768 | [Number of Black Blocks](#p2768) · [▶ Hoạt hình](../../medium/2768-number-of-black-blocks/animation.html) | Trung bình | Hash map over the 2x2 blocks each black cell touches |
-| 2778 | [Sum of Squares of Special Elements](#p2778) | Dễ | Enumerate the divisors of n |
+| 2778 | [Sum of Squares of Special Elements](#p2778) · [▶ Hoạt hình](../../easy/2778-sum-of-squares-of-special-elements/animation.html) | Dễ | Enumerate the divisors of n |
 | 2780 | [Minimum Index of a Valid Split](#p2780) · [▶ Hoạt hình](../../medium/2780-minimum-index-of-a-valid-split/animation.html) | Trung bình | Majority vote and a prefix count sweep |
-| 2784 | [Check if Array is Good](#p2784) | Dễ | Counting with the length fixing the maximum |
-| 2788 | [Split Strings by Separator](#p2788) | Dễ | Split each string and drop empty pieces |
-| 2798 | [Number of Employees Who Met the Target](#p2798) | Dễ | Single pass count |
+| 2784 | [Check if Array is Good](#p2784) · [▶ Hoạt hình](../../easy/2784-check-if-array-is-good/animation.html) | Dễ | Counting with the length fixing the maximum |
+| 2788 | [Split Strings by Separator](#p2788) · [▶ Hoạt hình](../../easy/2788-split-strings-by-separator/animation.html) | Dễ | Split each string and drop empty pieces |
+| 2798 | [Number of Employees Who Met the Target](#p2798) · [▶ Hoạt hình](../../easy/2798-number-of-employees-who-met-the-target/animation.html) | Dễ | Single pass count |
 | 2808 | [Minimum Seconds to Equalize a Circular Array](#p2808) · [▶ Hoạt hình](../../medium/2808-minimum-seconds-to-equalize-a-circular-array/animation.html) | Trung bình | Largest circular gap between equal values, halved |
-| 2815 | [Max Pair Sum in an Array](#p2815) | Dễ | Bucket by largest digit, keep the best value per bucket |
-| 2828 | [Check if a String Is an Acronym of Words](#p2828) | Dễ | Length check, then compare first letters |
-| 2833 | [Furthest Point From Origin](#p2833) | Dễ | Count L, R and wildcards; wildcards follow the majority |
-| 2839 | [Check if Strings Can be Made Equal With Operations I](#p2839) | Dễ | Compare the even and odd index pairs |
+| 2815 | [Max Pair Sum in an Array](#p2815) · [▶ Hoạt hình](../../easy/2815-max-pair-sum-in-an-array/animation.html) | Dễ | Bucket by largest digit, keep the best value per bucket |
+| 2828 | [Check if a String Is an Acronym of Words](#p2828) · [▶ Hoạt hình](../../easy/2828-check-if-a-string-is-an-acronym-of-words/animation.html) | Dễ | Length check, then compare first letters |
+| 2833 | [Furthest Point From Origin](#p2833) · [▶ Hoạt hình](../../easy/2833-furthest-point-from-origin/animation.html) | Dễ | Count L, R and wildcards; wildcards follow the majority |
+| 2839 | [Check if Strings Can be Made Equal With Operations I](#p2839) · [▶ Hoạt hình](../../easy/2839-check-if-strings-can-be-made-equal-with-operations-i/animation.html) | Dễ | Compare the even and odd index pairs |
 | 2840 | [Check if Strings Can be Made Equal With Operations II](#p2840) · [▶ Hoạt hình](../../medium/2840-check-if-strings-can-be-made-equal-with-operations-ii/animation.html) | Trung bình | Letter counts per index parity |
-| 2843 | [Count Symmetric Integers](#p2843) | Dễ | Enumerate and compare half digit sums |
-| 2848 | [Points That Intersect With Cars](#p2848) | Dễ | Difference array over the number line |
-| 2855 | [Minimum Right Shifts to Sort the Array](#p2855) | Dễ | Find the single descent of a rotated sorted array |
+| 2843 | [Count Symmetric Integers](#p2843) · [▶ Hoạt hình](../../easy/2843-count-symmetric-integers/animation.html) | Dễ | Enumerate and compare half digit sums |
+| 2848 | [Points That Intersect With Cars](#p2848) · [▶ Hoạt hình](../../easy/2848-points-that-intersect-with-cars/animation.html) | Dễ | Difference array over the number line |
+| 2855 | [Minimum Right Shifts to Sort the Array](#p2855) · [▶ Hoạt hình](../../easy/2855-minimum-right-shifts-to-sort-the-array/animation.html) | Dễ | Find the single descent of a rotated sorted array |
 | 2857 | [Count Pairs of Points With Distance k](#p2857) · [▶ Hoạt hình](../../medium/2857-count-pairs-of-points-with-distance-k/animation.html) | Trung bình | Enumerate the split of k and look up the partner in a hash map |
 | 2860 | [Happy Students](#p2860) · [▶ Hoạt hình](../../medium/2860-happy-students/animation.html) | Trung bình | Sort and enumerate the group size |
-| 2869 | [Minimum Operations to Collect Elements](#p2869) | Dễ | Scan from the end with a set of collected values |
+| 2869 | [Minimum Operations to Collect Elements](#p2869) · [▶ Hoạt hình](../../easy/2869-minimum-operations-to-collect-elements/animation.html) | Dễ | Scan from the end with a set of collected values |
 | 2870 | [Minimum Number of Operations to Make Array Empty](#p2870) · [▶ Hoạt hình](../../medium/2870-minimum-number-of-operations-to-make-array-empty/animation.html) | Trung bình | Count frequencies, ceil(count / 3) per value |
-| 2899 | [Last Visited Integers](#p2899) | Dễ | Simulation with a run counter |
+| 2899 | [Last Visited Integers](#p2899) · [▶ Hoạt hình](../../easy/2899-last-visited-integers/animation.html) | Dễ | Simulation with a run counter |
 | 2900 | [Longest Unequal Adjacent Groups Subsequence I](#p2900) · [▶ Hoạt hình](../../easy/2900-longest-unequal-adjacent-groups-subsequence-i/animation.html) | Dễ | Greedy: one word per run of equal groups |
 | 2908 | [Minimum Sum of Mountain Triplets I](#p2908) · [▶ Hoạt hình](../../easy/2908-minimum-sum-of-mountain-triplets-i/animation.html) | Dễ | Fix the peak, take the smallest value on each side |
 | 2910 | [Minimum Number of Groups to Create a Valid Assignment](#p2910) · [▶ Hoạt hình](../../medium/2910-minimum-number-of-groups-to-create-a-valid-assignment/animation.html) | Trung bình | Try group sizes from the smallest frequency down |
@@ -15067,7 +15067,7 @@ flowchart LR
 
 ## <a id="p1725"></a>1725. Number Of Rectangles That Can Form The Largest Square
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-rectangles-that-can-form-the-largest-square/) · [Lời giải 4 ngôn ngữ](../../easy/1725-number-of-rectangles-that-can-form-the-largest-square/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-rectangles-that-can-form-the-largest-square/) · [Lời giải 4 ngôn ngữ](../../easy/1725-number-of-rectangles-that-can-form-the-largest-square/) · **[▶ Xem hoạt hình](../../easy/1725-number-of-rectangles-that-can-form-the-largest-square/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15279,7 +15279,7 @@ flowchart TD
 
 ## <a id="p1742"></a>1742. Maximum Number of Balls in a Box
 
-**Độ khó:** Dễ · **Tag:** Hash Table, Math, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-balls-in-a-box/) · [Lời giải 4 ngôn ngữ](../../easy/1742-maximum-number-of-balls-in-a-box/)
+**Độ khó:** Dễ · **Tag:** Hash Table, Math, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-balls-in-a-box/) · [Lời giải 4 ngôn ngữ](../../easy/1742-maximum-number-of-balls-in-a-box/) · **[▶ Xem hoạt hình](../../easy/1742-maximum-number-of-balls-in-a-box/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15489,7 +15489,7 @@ flowchart TD
 
 ## <a id="p1748"></a>1748. Sum of Unique Elements
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-unique-elements/) · [Lời giải 4 ngôn ngữ](../../easy/1748-sum-of-unique-elements/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-unique-elements/) · [Lời giải 4 ngôn ngữ](../../easy/1748-sum-of-unique-elements/) · **[▶ Xem hoạt hình](../../easy/1748-sum-of-unique-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15586,7 +15586,7 @@ flowchart TD
 
 ## <a id="p1773"></a>1773. Count Items Matching a Rule
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-items-matching-a-rule/) · [Lời giải 4 ngôn ngữ](../../easy/1773-count-items-matching-a-rule/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/count-items-matching-a-rule/) · [Lời giải 4 ngôn ngữ](../../easy/1773-count-items-matching-a-rule/) · **[▶ Xem hoạt hình](../../easy/1773-count-items-matching-a-rule/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15685,7 +15685,7 @@ Ví dụ: quy tắc `("color", "silver")` với ba món `phone/blue`, `computer/
 
 ## <a id="p1790"></a>1790. Check if One String Swap Can Make Strings Equal
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/) · [Lời giải 4 ngôn ngữ](../../easy/1790-check-if-one-string-swap-can-make-strings-equal/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-one-string-swap-can-make-strings-equal/) · [Lời giải 4 ngôn ngữ](../../easy/1790-check-if-one-string-swap-can-make-strings-equal/) · **[▶ Xem hoạt hình](../../easy/1790-check-if-one-string-swap-can-make-strings-equal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15782,7 +15782,7 @@ Ví dụ `s1 = "bank"`, `s2 = "kanb"`: lệch ở vị trí 0 (`b`/`k`) và 3 (`
 
 ## <a id="p1791"></a>1791. Find Center of Star Graph
 
-**Độ khó:** Dễ · **Tag:** Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-center-of-star-graph/) · [Lời giải 4 ngôn ngữ](../../easy/1791-find-center-of-star-graph/)
+**Độ khó:** Dễ · **Tag:** Graph Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/find-center-of-star-graph/) · [Lời giải 4 ngôn ngữ](../../easy/1791-find-center-of-star-graph/) · **[▶ Xem hoạt hình](../../easy/1791-find-center-of-star-graph/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15884,7 +15884,7 @@ flowchart TD
 
 ## <a id="p1796"></a>1796. Second Largest Digit in a String
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/second-largest-digit-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/1796-second-largest-digit-in-a-string/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/second-largest-digit-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/1796-second-largest-digit-in-a-string/) · **[▶ Xem hoạt hình](../../easy/1796-second-largest-digit-in-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -15987,7 +15987,7 @@ flowchart LR
 
 ## <a id="p1805"></a>1805. Number of Different Integers in a String
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-different-integers-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/1805-number-of-different-integers-in-a-string/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-different-integers-in-a-string/) · [Lời giải 4 ngôn ngữ](../../easy/1805-number-of-different-integers-in-a-string/) · **[▶ Xem hoạt hình](../../easy/1805-number-of-different-integers-in-a-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16303,7 +16303,7 @@ flowchart TD
 
 ## <a id="p1832"></a>1832. Check if the Sentence Is Pangram
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-the-sentence-is-pangram/) · [Lời giải 4 ngôn ngữ](../../easy/1832-check-if-the-sentence-is-pangram/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-the-sentence-is-pangram/) · [Lời giải 4 ngôn ngữ](../../easy/1832-check-if-the-sentence-is-pangram/) · **[▶ Xem hoạt hình](../../easy/1832-check-if-the-sentence-is-pangram/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16405,7 +16405,7 @@ flowchart LR
 
 ## <a id="p1844"></a>1844. Replace All Digits with Characters
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-all-digits-with-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1844-replace-all-digits-with-characters/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/replace-all-digits-with-characters/) · [Lời giải 4 ngôn ngữ](../../easy/1844-replace-all-digits-with-characters/) · **[▶ Xem hoạt hình](../../easy/1844-replace-all-digits-with-characters/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16507,7 +16507,7 @@ flowchart TD
 
 ## <a id="p1848"></a>1848. Minimum Distance to the Target Element
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-distance-to-the-target-element/) · [Lời giải 4 ngôn ngữ](../../easy/1848-minimum-distance-to-the-target-element/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-distance-to-the-target-element/) · [Lời giải 4 ngôn ngữ](../../easy/1848-minimum-distance-to-the-target-element/) · **[▶ Xem hoạt hình](../../easy/1848-minimum-distance-to-the-target-element/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16610,7 +16610,7 @@ flowchart TD
 
 ## <a id="p1859"></a>1859. Sorting the Sentence
 
-**Độ khó:** Dễ · **Tag:** String, Sorting, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sorting-the-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/1859-sorting-the-sentence/)
+**Độ khó:** Dễ · **Tag:** String, Sorting, Bubble Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/sorting-the-sentence/) · [Lời giải 4 ngôn ngữ](../../easy/1859-sorting-the-sentence/) · **[▶ Xem hoạt hình](../../easy/1859-sorting-the-sentence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16715,7 +16715,7 @@ flowchart TD
 
 ## <a id="p1897"></a>1897. Redistribute Characters to Make All Strings Equal
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal/) · [Lời giải 4 ngôn ngữ](../../easy/1897-redistribute-characters-to-make-all-strings-equal/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/redistribute-characters-to-make-all-strings-equal/) · [Lời giải 4 ngôn ngữ](../../easy/1897-redistribute-characters-to-make-all-strings-equal/) · **[▶ Xem hoạt hình](../../easy/1897-redistribute-characters-to-make-all-strings-equal/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16817,7 +16817,7 @@ flowchart TD
 
 ## <a id="p1913"></a>1913. Maximum Product Difference Between Two Pairs
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting, Quicksort · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-difference-between-two-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/1913-maximum-product-difference-between-two-pairs/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting, Quicksort · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-product-difference-between-two-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/1913-maximum-product-difference-between-two-pairs/) · **[▶ Xem hoạt hình](../../easy/1913-maximum-product-difference-between-two-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -16922,7 +16922,7 @@ flowchart TD
 
 ## <a id="p1920"></a>1920. Build Array from Permutation
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/build-array-from-permutation/) · [Lời giải 4 ngôn ngữ](../../easy/1920-build-array-from-permutation/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/build-array-from-permutation/) · [Lời giải 4 ngôn ngữ](../../easy/1920-build-array-from-permutation/) · **[▶ Xem hoạt hình](../../easy/1920-build-array-from-permutation/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17020,7 +17020,7 @@ flowchart TD
 
 ## <a id="p1929"></a>1929. Concatenation of Array
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/concatenation-of-array/) · [Lời giải 4 ngôn ngữ](../../easy/1929-concatenation-of-array/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/concatenation-of-array/) · [Lời giải 4 ngôn ngữ](../../easy/1929-concatenation-of-array/) · **[▶ Xem hoạt hình](../../easy/1929-concatenation-of-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17114,7 +17114,7 @@ Kết quả: `[1, 2, 1, 1, 2, 1]`.
 
 ## <a id="p1935"></a>1935. Maximum Number of Words You Can Type
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-words-you-can-type/) · [Lời giải 4 ngôn ngữ](../../easy/1935-maximum-number-of-words-you-can-type/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-words-you-can-type/) · [Lời giải 4 ngôn ngữ](../../easy/1935-maximum-number-of-words-you-can-type/) · **[▶ Xem hoạt hình](../../easy/1935-maximum-number-of-words-you-can-type/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17209,7 +17209,7 @@ flowchart TD
 
 ## <a id="p1941"></a>1941. Check if All Characters Have Equal Number of Occurrences
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-characters-have-equal-number-of-occurrences/) · [Lời giải 4 ngôn ngữ](../../easy/1941-check-if-all-characters-have-equal-number-of-occurrences/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-all-characters-have-equal-number-of-occurrences/) · [Lời giải 4 ngôn ngữ](../../easy/1941-check-if-all-characters-have-equal-number-of-occurrences/) · **[▶ Xem hoạt hình](../../easy/1941-check-if-all-characters-have-equal-number-of-occurrences/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17304,7 +17304,7 @@ Với `s = "aaabb"`: tập tần suất khác 0 là `{3, 2}`, có hai giá trị
 
 ## <a id="p1967"></a>1967. Number of Strings That Appear as Substrings in Word
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-strings-that-appear-as-substrings-in-word/) · [Lời giải 4 ngôn ngữ](../../easy/1967-number-of-strings-that-appear-as-substrings-in-word/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-strings-that-appear-as-substrings-in-word/) · [Lời giải 4 ngôn ngữ](../../easy/1967-number-of-strings-that-appear-as-substrings-in-word/) · **[▶ Xem hoạt hình](../../easy/1967-number-of-strings-that-appear-as-substrings-in-word/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17414,7 +17414,7 @@ flowchart TD
 
 ## <a id="p1995"></a>1995. Count Special Quadruplets
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-special-quadruplets/) · [Lời giải 4 ngôn ngữ](../../easy/1995-count-special-quadruplets/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-special-quadruplets/) · [Lời giải 4 ngôn ngữ](../../easy/1995-count-special-quadruplets/) · **[▶ Xem hoạt hình](../../easy/1995-count-special-quadruplets/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17613,7 +17613,7 @@ flowchart TD
 
 ## <a id="p2000"></a>2000. Reverse Prefix of Word
 
-**Độ khó:** Dễ · **Tag:** Two Pointers, String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-prefix-of-word/) · [Lời giải 4 ngôn ngữ](../../easy/2000-reverse-prefix-of-word/)
+**Độ khó:** Dễ · **Tag:** Two Pointers, String, Stack · [Đề bài trên LeetCode](https://leetcode.com/problems/reverse-prefix-of-word/) · [Lời giải 4 ngôn ngữ](../../easy/2000-reverse-prefix-of-word/) · **[▶ Xem hoạt hình](../../easy/2000-reverse-prefix-of-word/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -17818,7 +17818,7 @@ flowchart TD
 
 ## <a id="p2006"></a>2006. Count Number of Pairs With Absolute Difference K
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/) · [Lời giải 4 ngôn ngữ](../../easy/2006-count-number-of-pairs-with-absolute-difference-k/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/) · [Lời giải 4 ngôn ngữ](../../easy/2006-count-number-of-pairs-with-absolute-difference-k/) · **[▶ Xem hoạt hình](../../easy/2006-count-number-of-pairs-with-absolute-difference-k/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18034,7 +18034,7 @@ flowchart TD
 
 ## <a id="p2011"></a>2011. Final Value of Variable After Performing Operations
 
-**Độ khó:** Dễ · **Tag:** Array, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/final-value-of-variable-after-performing-operations/) · [Lời giải 4 ngôn ngữ](../../easy/2011-final-value-of-variable-after-performing-operations/)
+**Độ khó:** Dễ · **Tag:** Array, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/final-value-of-variable-after-performing-operations/) · [Lời giải 4 ngôn ngữ](../../easy/2011-final-value-of-variable-after-performing-operations/) · **[▶ Xem hoạt hình](../../easy/2011-final-value-of-variable-after-performing-operations/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18238,7 +18238,7 @@ Với `n` chuỗi và đích dài `L`:
 
 ## <a id="p2032"></a>2032. Two Out of Three
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/two-out-of-three/) · [Lời giải 4 ngôn ngữ](../../easy/2032-two-out-of-three/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/two-out-of-three/) · [Lời giải 4 ngôn ngữ](../../easy/2032-two-out-of-three/) · **[▶ Xem hoạt hình](../../easy/2032-two-out-of-three/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18342,7 +18342,7 @@ flowchart TD
 
 ## <a id="p2037"></a>2037. Minimum Number of Moves to Seat Everyone
 
-**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting, Counting Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-seat-everyone/) · [Lời giải 4 ngôn ngữ](../../easy/2037-minimum-number-of-moves-to-seat-everyone/)
+**Độ khó:** Dễ · **Tag:** Array, Greedy, Sorting, Counting Sort · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-seat-everyone/) · [Lời giải 4 ngôn ngữ](../../easy/2037-minimum-number-of-moves-to-seat-everyone/) · **[▶ Xem hoạt hình](../../easy/2037-minimum-number-of-moves-to-seat-everyone/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18444,7 +18444,7 @@ flowchart TD
 
 ## <a id="p2053"></a>2053. Kth Distinct String in an Array
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-distinct-string-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2053-kth-distinct-string-in-an-array/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/kth-distinct-string-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2053-kth-distinct-string-in-an-array/) · **[▶ Xem hoạt hình](../../easy/2053-kth-distinct-string-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18552,7 +18552,7 @@ flowchart TD
 
 ## <a id="p2057"></a>2057. Smallest Index With Equal Value
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-index-with-equal-value/) · [Lời giải 4 ngôn ngữ](../../easy/2057-smallest-index-with-equal-value/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/smallest-index-with-equal-value/) · [Lời giải 4 ngôn ngữ](../../easy/2057-smallest-index-with-equal-value/) · **[▶ Xem hoạt hình](../../easy/2057-smallest-index-with-equal-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18653,7 +18653,7 @@ Vì giá trị trong mảng chỉ từ 0 đến 9, phép `mod 10` đưa chỉ s�
 
 ## <a id="p2068"></a>2068. Check Whether Two Strings are Almost Equivalent
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent/) · [Lời giải 4 ngôn ngữ](../../easy/2068-check-whether-two-strings-are-almost-equivalent/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent/) · [Lời giải 4 ngôn ngữ](../../easy/2068-check-whether-two-strings-are-almost-equivalent/) · **[▶ Xem hoạt hình](../../easy/2068-check-whether-two-strings-are-almost-equivalent/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18742,7 +18742,7 @@ flowchart LR
 
 ## <a id="p2085"></a>2085. Count Common Words With One Occurrence
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-common-words-with-one-occurrence/) · [Lời giải 4 ngôn ngữ](../../easy/2085-count-common-words-with-one-occurrence/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-common-words-with-one-occurrence/) · [Lời giải 4 ngôn ngữ](../../easy/2085-count-common-words-with-one-occurrence/) · **[▶ Xem hoạt hình](../../easy/2085-count-common-words-with-one-occurrence/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18836,7 +18836,7 @@ flowchart LR
 
 ## <a id="p2089"></a>2089. Find Target Indices After Sorting Array
 
-**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-target-indices-after-sorting-array/) · [Lời giải 4 ngôn ngữ](../../easy/2089-find-target-indices-after-sorting-array/)
+**Độ khó:** Dễ · **Tag:** Array, Binary Search, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-target-indices-after-sorting-array/) · [Lời giải 4 ngôn ngữ](../../easy/2089-find-target-indices-after-sorting-array/) · **[▶ Xem hoạt hình](../../easy/2089-find-target-indices-after-sorting-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -18935,7 +18935,7 @@ flowchart TD
 
 ## <a id="p2094"></a>2094. Finding 3-Digit Even Numbers
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Recursion, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-3-digit-even-numbers/) · [Lời giải 4 ngôn ngữ](../../easy/2094-finding-3-digit-even-numbers/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Recursion, Sorting, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/finding-3-digit-even-numbers/) · [Lời giải 4 ngôn ngữ](../../easy/2094-finding-3-digit-even-numbers/) · **[▶ Xem hoạt hình](../../easy/2094-finding-3-digit-even-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19369,7 +19369,7 @@ flowchart LR
 
 ## <a id="p2133"></a>2133. Check if Every Row and Column Contains All Numbers
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-every-row-and-column-contains-all-numbers/) · [Lời giải 4 ngôn ngữ](../../easy/2133-check-if-every-row-and-column-contains-all-numbers/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-every-row-and-column-contains-all-numbers/) · [Lời giải 4 ngôn ngữ](../../easy/2133-check-if-every-row-and-column-contains-all-numbers/) · **[▶ Xem hoạt hình](../../easy/2133-check-if-every-row-and-column-contains-all-numbers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19573,7 +19573,7 @@ Chú ý: một giá trị xuất hiện hai lần (như `3` trong `[1, 3, 5, 3]`
 
 ## <a id="p2154"></a>2154. Keep Multiplying Found Values by Two
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/keep-multiplying-found-values-by-two/) · [Lời giải 4 ngôn ngữ](../../easy/2154-keep-multiplying-found-values-by-two/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/keep-multiplying-found-values-by-two/) · [Lời giải 4 ngôn ngữ](../../easy/2154-keep-multiplying-found-values-by-two/) · **[▶ Xem hoạt hình](../../easy/2154-keep-multiplying-found-values-by-two/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19779,7 +19779,7 @@ flowchart LR
 
 ## <a id="p2176"></a>2176. Count Equal and Divisible Pairs in an Array
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/count-equal-and-divisible-pairs-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2176-count-equal-and-divisible-pairs-in-an-array/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/count-equal-and-divisible-pairs-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2176-count-equal-and-divisible-pairs-in-an-array/) · **[▶ Xem hoạt hình](../../easy/2176-count-equal-and-divisible-pairs-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -19884,7 +19884,7 @@ flowchart LR
 
 ## <a id="p2190"></a>2190. Most Frequent Number Following Key In an Array
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-frequent-number-following-key-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2190-most-frequent-number-following-key-in-an-array/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-frequent-number-following-key-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2190-most-frequent-number-following-key-in-an-array/) · **[▶ Xem hoạt hình](../../easy/2190-most-frequent-number-following-key-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20108,7 +20108,7 @@ Có thể dừng ngay khi gặp ô đầu tiên chưa đào: một ô thiếu l�
 
 ## <a id="p2206"></a>2206. Divide Array Into Equal Pairs
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-array-into-equal-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/2206-divide-array-into-equal-pairs/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/divide-array-into-equal-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/2206-divide-array-into-equal-pairs/) · **[▶ Xem hoạt hình](../../easy/2206-divide-array-into-equal-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20208,7 +20208,7 @@ flowchart TD
 
 ## <a id="p2215"></a>2215. Find the Difference of Two Arrays
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-difference-of-two-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2215-find-the-difference-of-two-arrays/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-difference-of-two-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2215-find-the-difference-of-two-arrays/) · **[▶ Xem hoạt hình](../../easy/2215-find-the-difference-of-two-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20419,7 +20419,7 @@ flowchart TD
 
 ## <a id="p2239"></a>2239. Find Closest Number to Zero
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-closest-number-to-zero/) · [Lời giải 4 ngôn ngữ](../../easy/2239-find-closest-number-to-zero/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-closest-number-to-zero/) · [Lời giải 4 ngôn ngữ](../../easy/2239-find-closest-number-to-zero/) · **[▶ Xem hoạt hình](../../easy/2239-find-closest-number-to-zero/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20633,7 +20633,7 @@ flowchart TD
 
 ## <a id="p2248"></a>2248. Intersection of Multiple Arrays
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/intersection-of-multiple-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2248-intersection-of-multiple-arrays/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/intersection-of-multiple-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2248-intersection-of-multiple-arrays/) · **[▶ Xem hoạt hình](../../easy/2248-intersection-of-multiple-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20844,7 +20844,7 @@ Lưu ý phải **ghi đè** `last[v] = i` sau khi so sánh, để lần sau ghé
 
 ## <a id="p2273"></a>2273. Find Resultant Array After Removing Anagrams
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-resultant-array-after-removing-anagrams/) · [Lời giải 4 ngôn ngữ](../../easy/2273-find-resultant-array-after-removing-anagrams/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/find-resultant-array-after-removing-anagrams/) · [Lời giải 4 ngôn ngữ](../../easy/2273-find-resultant-array-after-removing-anagrams/) · **[▶ Xem hoạt hình](../../easy/2273-find-resultant-array-after-removing-anagrams/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -20948,7 +20948,7 @@ Chú ý: so sánh với từ **được giữ** gần nhất, không phải từ
 
 ## <a id="p2283"></a>2283. Check if Number Has Equal Digit Count and Digit Value
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-number-has-equal-digit-count-and-digit-value/) · [Lời giải 4 ngôn ngữ](../../easy/2283-check-if-number-has-equal-digit-count-and-digit-value/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-number-has-equal-digit-count-and-digit-value/) · [Lời giải 4 ngôn ngữ](../../easy/2283-check-if-number-has-equal-digit-count-and-digit-value/) · **[▶ Xem hoạt hình](../../easy/2283-check-if-number-has-equal-digit-count-and-digit-value/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21163,7 +21163,7 @@ flowchart TD
 
 ## <a id="p2287"></a>2287. Rearrange Characters to Make Target String
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-characters-to-make-target-string/) · [Lời giải 4 ngôn ngữ](../../easy/2287-rearrange-characters-to-make-target-string/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/rearrange-characters-to-make-target-string/) · [Lời giải 4 ngôn ngữ](../../easy/2287-rearrange-characters-to-make-target-string/) · **[▶ Xem hoạt hình](../../easy/2287-rearrange-characters-to-make-target-string/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21473,7 +21473,7 @@ flowchart LR
 
 ## <a id="p2341"></a>2341. Maximum Number of Pairs in Array
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-pairs-in-array/) · [Lời giải 4 ngôn ngữ](../../easy/2341-maximum-number-of-pairs-in-array/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/maximum-number-of-pairs-in-array/) · [Lời giải 4 ngôn ngữ](../../easy/2341-maximum-number-of-pairs-in-array/) · **[▶ Xem hoạt hình](../../easy/2341-maximum-number-of-pairs-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21668,7 +21668,7 @@ flowchart LR
 
 ## <a id="p2347"></a>2347. Best Poker Hand
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/best-poker-hand/) · [Lời giải 4 ngôn ngữ](../../easy/2347-best-poker-hand/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/best-poker-hand/) · [Lời giải 4 ngôn ngữ](../../easy/2347-best-poker-hand/) · **[▶ Xem hoạt hình](../../easy/2347-best-poker-hand/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21764,7 +21764,7 @@ Ví dụ hạng `[4, 4, 2, 4, 4]` với chất khác nhau: không phải flush, 
 
 ## <a id="p2357"></a>2357. Make Array Zero by Subtracting Equal Amounts
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/) · [Lời giải 4 ngôn ngữ](../../easy/2357-make-array-zero-by-subtracting-equal-amounts/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/make-array-zero-by-subtracting-equal-amounts/) · [Lời giải 4 ngôn ngữ](../../easy/2357-make-array-zero-by-subtracting-equal-amounts/) · **[▶ Xem hoạt hình](../../easy/2357-make-array-zero-by-subtracting-equal-amounts/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -21863,7 +21863,7 @@ flowchart LR
 
 ## <a id="p2363"></a>2363. Merge Similar Items
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-similar-items/) · [Lời giải 4 ngôn ngữ](../../easy/2363-merge-similar-items/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting, Ordered Set · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-similar-items/) · [Lời giải 4 ngôn ngữ](../../easy/2363-merge-similar-items/) · **[▶ Xem hoạt hình](../../easy/2363-merge-similar-items/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22084,7 +22084,7 @@ flowchart TD
 
 ## <a id="p2367"></a>2367. Number of Arithmetic Triplets
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-arithmetic-triplets/) · [Lời giải 4 ngôn ngữ](../../easy/2367-number-of-arithmetic-triplets/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-arithmetic-triplets/) · [Lời giải 4 ngôn ngữ](../../easy/2367-number-of-arithmetic-triplets/) · **[▶ Xem hoạt hình](../../easy/2367-number-of-arithmetic-triplets/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22190,7 +22190,7 @@ Một cách khác không cần bộ nhớ thêm là **ba con trỏ** chạy cùn
 
 ## <a id="p2395"></a>2395. Find Subarrays With Equal Sum
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-subarrays-with-equal-sum/) · [Lời giải 4 ngôn ngữ](../../easy/2395-find-subarrays-with-equal-sum/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-subarrays-with-equal-sum/) · [Lời giải 4 ngôn ngữ](../../easy/2395-find-subarrays-with-equal-sum/) · **[▶ Xem hoạt hình](../../easy/2395-find-subarrays-with-equal-sum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22294,7 +22294,7 @@ flowchart TD
 
 ## <a id="p2404"></a>2404. Most Frequent Even Element
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-frequent-even-element/) · [Lời giải 4 ngôn ngữ](../../easy/2404-most-frequent-even-element/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/most-frequent-even-element/) · [Lời giải 4 ngôn ngữ](../../easy/2404-most-frequent-even-element/) · **[▶ Xem hoạt hình](../../easy/2404-most-frequent-even-element/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22397,7 +22397,7 @@ flowchart TD
 
 ## <a id="p2423"></a>2423. Remove Letter To Equalize Frequency
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-letter-to-equalize-frequency/) · [Lời giải 4 ngôn ngữ](../../easy/2423-remove-letter-to-equalize-frequency/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/remove-letter-to-equalize-frequency/) · [Lời giải 4 ngôn ngữ](../../easy/2423-remove-letter-to-equalize-frequency/) · **[▶ Xem hoạt hình](../../easy/2423-remove-letter-to-equalize-frequency/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22502,7 +22502,7 @@ Tập rỗng xảy ra khi từ chỉ có một ký tự: xóa xong không còn g
 
 ## <a id="p2441"></a>2441. Largest Positive Integer That Exists With Its Negative
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-positive-integer-that-exists-with-its-negative/) · [Lời giải 4 ngôn ngữ](../../easy/2441-largest-positive-integer-that-exists-with-its-negative/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/largest-positive-integer-that-exists-with-its-negative/) · [Lời giải 4 ngôn ngữ](../../easy/2441-largest-positive-integer-that-exists-with-its-negative/) · **[▶ Xem hoạt hình](../../easy/2441-largest-positive-integer-that-exists-with-its-negative/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22709,7 +22709,7 @@ flowchart LR
 
 ## <a id="p2451"></a>2451. Odd String Difference
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/odd-string-difference/) · [Lời giải 4 ngôn ngữ](../../easy/2451-odd-string-difference/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/odd-string-difference/) · [Lời giải 4 ngôn ngữ](../../easy/2451-odd-string-difference/) · **[▶ Xem hoạt hình](../../easy/2451-odd-string-difference/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -22923,7 +22923,7 @@ flowchart TD
 
 ## <a id="p2475"></a>2475. Number of Unequal Triplets in Array
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unequal-triplets-in-array/) · [Lời giải 4 ngôn ngữ](../../easy/2475-number-of-unequal-triplets-in-array/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-unequal-triplets-in-array/) · [Lời giải 4 ngôn ngữ](../../easy/2475-number-of-unequal-triplets-in-array/) · **[▶ Xem hoạt hình](../../easy/2475-number-of-unequal-triplets-in-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23251,7 +23251,7 @@ flowchart TD
 
 ## <a id="p2506"></a>2506. Count Pairs Of Similar Strings
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-of-similar-strings/) · [Lời giải 4 ngôn ngữ](../../easy/2506-count-pairs-of-similar-strings/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Bit Manipulation, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/count-pairs-of-similar-strings/) · [Lời giải 4 ngôn ngữ](../../easy/2506-count-pairs-of-similar-strings/) · **[▶ Xem hoạt hình](../../easy/2506-count-pairs-of-similar-strings/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23586,7 +23586,7 @@ Ví dụ `word1 = "abcc"`, `word2 = "aab"`: `d1 = 3`, `d2 = 2`. Thử `a = 'c'`,
 
 ## <a id="p2549"></a>2549. Count Distinct Numbers on Board
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-distinct-numbers-on-board/) · [Lời giải 4 ngôn ngữ](../../easy/2549-count-distinct-numbers-on-board/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Math, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/count-distinct-numbers-on-board/) · [Lời giải 4 ngôn ngữ](../../easy/2549-count-distinct-numbers-on-board/) · **[▶ Xem hoạt hình](../../easy/2549-count-distinct-numbers-on-board/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23682,7 +23682,7 @@ flowchart TD
 
 ## <a id="p2570"></a>2570. Merge Two 2D Arrays by Summing Values
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/) · [Lời giải 4 ngôn ngữ](../../easy/2570-merge-two-2d-arrays-by-summing-values/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Two Pointers · [Đề bài trên LeetCode](https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/) · [Lời giải 4 ngôn ngữ](../../easy/2570-merge-two-2d-arrays-by-summing-values/) · **[▶ Xem hoạt hình](../../easy/2570-merge-two-2d-arrays-by-summing-values/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23790,7 +23790,7 @@ flowchart LR
 
 ## <a id="p2605"></a>2605. Form Smallest Number From Two Digit Arrays
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/form-smallest-number-from-two-digit-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2605-form-smallest-number-from-two-digit-arrays/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/form-smallest-number-from-two-digit-arrays/) · [Lời giải 4 ngôn ngữ](../../easy/2605-form-smallest-number-from-two-digit-arrays/) · **[▶ Xem hoạt hình](../../easy/2605-form-smallest-number-from-two-digit-arrays/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -23988,7 +23988,7 @@ Hàng mới chỉ được mở khi một giá trị đạt tới số đếm m�
 
 ## <a id="p2639"></a>2639. Find the Width of Columns of a Grid
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-width-of-columns-of-a-grid/) · [Lời giải 4 ngôn ngữ](../../easy/2639-find-the-width-of-columns-of-a-grid/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-width-of-columns-of-a-grid/) · [Lời giải 4 ngôn ngữ](../../easy/2639-find-the-width-of-columns-of-a-grid/) · **[▶ Xem hoạt hình](../../easy/2639-find-the-width-of-columns-of-a-grid/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24089,7 +24089,7 @@ flowchart TD
 
 ## <a id="p2643"></a>2643. Row With Maximum Ones
 
-**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/row-with-maximum-ones/) · [Lời giải 4 ngôn ngữ](../../easy/2643-row-with-maximum-ones/)
+**Độ khó:** Dễ · **Tag:** Array, Matrix · [Đề bài trên LeetCode](https://leetcode.com/problems/row-with-maximum-ones/) · [Lời giải 4 ngôn ngữ](../../easy/2643-row-with-maximum-ones/) · **[▶ Xem hoạt hình](../../easy/2643-row-with-maximum-ones/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24192,7 +24192,7 @@ flowchart TD
 
 ## <a id="p2644"></a>2644. Find the Maximum Divisibility Score
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-maximum-divisibility-score/) · [Lời giải 4 ngôn ngữ](../../easy/2644-find-the-maximum-divisibility-score/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-maximum-divisibility-score/) · [Lời giải 4 ngôn ngữ](../../easy/2644-find-the-maximum-divisibility-score/) · **[▶ Xem hoạt hình](../../easy/2644-find-the-maximum-divisibility-score/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24504,7 +24504,7 @@ Chú ý đừng nhầm: hàng có `n` ô (số cột), cột có `m` ô (số h�
 
 ## <a id="p2670"></a>2670. Find the Distinct Difference Array
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-distinct-difference-array/) · [Lời giải 4 ngôn ngữ](../../easy/2670-find-the-distinct-difference-array/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-distinct-difference-array/) · [Lời giải 4 ngôn ngữ](../../easy/2670-find-the-distinct-difference-array/) · **[▶ Xem hoạt hình](../../easy/2670-find-the-distinct-difference-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24714,7 +24714,7 @@ flowchart TD
 
 ## <a id="p2678"></a>2678. Number of Senior Citizens
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-senior-citizens/) · [Lời giải 4 ngôn ngữ](../../easy/2678-number-of-senior-citizens/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-senior-citizens/) · [Lời giải 4 ngôn ngữ](../../easy/2678-number-of-senior-citizens/) · **[▶ Xem hoạt hình](../../easy/2678-number-of-senior-citizens/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -24819,7 +24819,7 @@ flowchart TD
 
 ## <a id="p2682"></a>2682. Find the Losers of the Circular Game
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-losers-of-the-circular-game/) · [Lời giải 4 ngôn ngữ](../../easy/2682-find-the-losers-of-the-circular-game/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-the-losers-of-the-circular-game/) · [Lời giải 4 ngôn ngữ](../../easy/2682-find-the-losers-of-the-circular-game/) · **[▶ Xem hoạt hình](../../easy/2682-find-the-losers-of-the-circular-game/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25026,7 +25026,7 @@ flowchart TD
 
 ## <a id="p2716"></a>2716. Minimize String Length
 
-**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-string-length/) · [Lời giải 4 ngôn ngữ](../../easy/2716-minimize-string-length/)
+**Độ khó:** Dễ · **Tag:** Hash Table, String · [Đề bài trên LeetCode](https://leetcode.com/problems/minimize-string-length/) · [Lời giải 4 ngôn ngữ](../../easy/2716-minimize-string-length/) · **[▶ Xem hoạt hình](../../easy/2716-minimize-string-length/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25231,7 +25231,7 @@ flowchart TD
 
 ## <a id="p2729"></a>2729. Check if The Number is Fascinating
 
-**Độ khó:** Dễ · **Tag:** Hash Table, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-the-number-is-fascinating/) · [Lời giải 4 ngôn ngữ](../../easy/2729-check-if-the-number-is-fascinating/)
+**Độ khó:** Dễ · **Tag:** Hash Table, Math · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-the-number-is-fascinating/) · [Lời giải 4 ngôn ngữ](../../easy/2729-check-if-the-number-is-fascinating/) · **[▶ Xem hoạt hình](../../easy/2729-check-if-the-number-is-fascinating/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25332,7 +25332,7 @@ Với `n = 100`, chuỗi là `100200300`, có chữ số 0 nên sai ngay.
 
 ## <a id="p2733"></a>2733. Neither Minimum nor Maximum
 
-**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/neither-minimum-nor-maximum/) · [Lời giải 4 ngôn ngữ](../../easy/2733-neither-minimum-nor-maximum/)
+**Độ khó:** Dễ · **Tag:** Array, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/neither-minimum-nor-maximum/) · [Lời giải 4 ngôn ngữ](../../easy/2733-neither-minimum-nor-maximum/) · **[▶ Xem hoạt hình](../../easy/2733-neither-minimum-nor-maximum/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25624,7 +25624,7 @@ flowchart TD
 
 ## <a id="p2744"></a>2744. Find Maximum Number of String Pairs
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-number-of-string-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/2744-find-maximum-number-of-string-pairs/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, String, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/find-maximum-number-of-string-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/2744-find-maximum-number-of-string-pairs/) · **[▶ Xem hoạt hình](../../easy/2744-find-maximum-number-of-string-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25727,7 +25727,7 @@ flowchart TD
 
 ## <a id="p2748"></a>2748. Number of Beautiful Pairs
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Math, Counting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-beautiful-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/2748-number-of-beautiful-pairs/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Math, Counting, Number Theory · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-beautiful-pairs/) · [Lời giải 4 ngôn ngữ](../../easy/2748-number-of-beautiful-pairs/) · **[▶ Xem hoạt hình](../../easy/2748-number-of-beautiful-pairs/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -25947,7 +25947,7 @@ Với `i = 1`: `{3}` rồi `{1, 3}` (2 cụm, +1) rồi `{1, 3, 4}` (2 cụm, +1
 
 ## <a id="p2765"></a>2765. Longest Alternating Subarray
 
-**Độ khó:** Dễ · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-alternating-subarray/) · [Lời giải 4 ngôn ngữ](../../easy/2765-longest-alternating-subarray/)
+**Độ khó:** Dễ · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/longest-alternating-subarray/) · [Lời giải 4 ngôn ngữ](../../easy/2765-longest-alternating-subarray/) · **[▶ Xem hoạt hình](../../easy/2765-longest-alternating-subarray/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26275,7 +26275,7 @@ flowchart LR
 
 ## <a id="p2778"></a>2778. Sum of Squares of Special Elements
 
-**Độ khó:** Dễ · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-squares-of-special-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2778-sum-of-squares-of-special-elements/)
+**Độ khó:** Dễ · **Tag:** Array, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/sum-of-squares-of-special-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2778-sum-of-squares-of-special-elements/) · **[▶ Xem hoạt hình](../../easy/2778-sum-of-squares-of-special-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26483,7 +26483,7 @@ Lưu ý điều kiện "hơn một nửa" là **nghiêm ngặt**: 2 trên 4 chư
 
 ## <a id="p2784"></a>2784. Check if Array is Good
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-array-is-good/) · [Lời giải 4 ngôn ngữ](../../easy/2784-check-if-array-is-good/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Sorting · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-array-is-good/) · [Lời giải 4 ngôn ngữ](../../easy/2784-check-if-array-is-good/) · **[▶ Xem hoạt hình](../../easy/2784-check-if-array-is-good/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26580,7 +26580,7 @@ Ví dụ `[2, 1, 3]`: độ dài 3 nên `n = 2`, nhưng có giá trị 3 vượt
 
 ## <a id="p2788"></a>2788. Split Strings by Separator
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/split-strings-by-separator/) · [Lời giải 4 ngôn ngữ](../../easy/2788-split-strings-by-separator/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/split-strings-by-separator/) · [Lời giải 4 ngôn ngữ](../../easy/2788-split-strings-by-separator/) · **[▶ Xem hoạt hình](../../easy/2788-split-strings-by-separator/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26672,7 +26672,7 @@ flowchart LR
 
 ## <a id="p2798"></a>2798. Number of Employees Who Met the Target
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-employees-who-met-the-target/) · [Lời giải 4 ngôn ngữ](../../easy/2798-number-of-employees-who-met-the-target/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/number-of-employees-who-met-the-target/) · [Lời giải 4 ngôn ngữ](../../easy/2798-number-of-employees-who-met-the-target/) · **[▶ Xem hoạt hình](../../easy/2798-number-of-employees-who-met-the-target/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26857,7 +26857,7 @@ Chọn `v = 3` cũng cho khoảng trống 3 (ô 4, 0, 1 vòng qua cuối), nên 
 
 ## <a id="p2815"></a>2815. Max Pair Sum in an Array
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/max-pair-sum-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2815-max-pair-sum-in-an-array/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table · [Đề bài trên LeetCode](https://leetcode.com/problems/max-pair-sum-in-an-array/) · [Lời giải 4 ngôn ngữ](../../easy/2815-max-pair-sum-in-an-array/) · **[▶ Xem hoạt hình](../../easy/2815-max-pair-sum-in-an-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -26947,7 +26947,7 @@ Ví dụ `[51, 71, 17, 24, 42]`: nhóm 7 gồm 71 và 17 cho 88; nhóm 4 gồm 2
 
 ## <a id="p2828"></a>2828. Check if a String Is an Acronym of Words
 
-**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-a-string-is-an-acronym-of-words/) · [Lời giải 4 ngôn ngữ](../../easy/2828-check-if-a-string-is-an-acronym-of-words/)
+**Độ khó:** Dễ · **Tag:** Array, String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-a-string-is-an-acronym-of-words/) · [Lời giải 4 ngôn ngữ](../../easy/2828-check-if-a-string-is-an-acronym-of-words/) · **[▶ Xem hoạt hình](../../easy/2828-check-if-a-string-is-an-acronym-of-words/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27044,7 +27044,7 @@ Ví dụ `words = ["never", "gonna", "give"]`, `s = "ngg"`: độ dài 3 = 3; `n
 
 ## <a id="p2833"></a>2833. Furthest Point From Origin
 
-**Độ khó:** Dễ · **Tag:** String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/furthest-point-from-origin/) · [Lời giải 4 ngôn ngữ](../../easy/2833-furthest-point-from-origin/)
+**Độ khó:** Dễ · **Tag:** String, Counting · [Đề bài trên LeetCode](https://leetcode.com/problems/furthest-point-from-origin/) · [Lời giải 4 ngôn ngữ](../../easy/2833-furthest-point-from-origin/) · **[▶ Xem hoạt hình](../../easy/2833-furthest-point-from-origin/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27140,7 +27140,7 @@ flowchart LR
 
 ## <a id="p2839"></a>2839. Check if Strings Can be Made Equal With Operations I
 
-**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-strings-can-be-made-equal-with-operations-i/) · [Lời giải 4 ngôn ngữ](../../easy/2839-check-if-strings-can-be-made-equal-with-operations-i/)
+**Độ khó:** Dễ · **Tag:** String · [Đề bài trên LeetCode](https://leetcode.com/problems/check-if-strings-can-be-made-equal-with-operations-i/) · [Lời giải 4 ngôn ngữ](../../easy/2839-check-if-strings-can-be-made-equal-with-operations-i/) · **[▶ Xem hoạt hình](../../easy/2839-check-if-strings-can-be-made-equal-with-operations-i/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27353,7 +27353,7 @@ flowchart LR
 
 ## <a id="p2843"></a>2843. Count Symmetric Integers
 
-**Độ khó:** Dễ · **Tag:** Math, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-symmetric-integers/) · [Lời giải 4 ngôn ngữ](../../easy/2843-count-symmetric-integers/)
+**Độ khó:** Dễ · **Tag:** Math, Enumeration · [Đề bài trên LeetCode](https://leetcode.com/problems/count-symmetric-integers/) · [Lời giải 4 ngôn ngữ](../../easy/2843-count-symmetric-integers/) · **[▶ Xem hoạt hình](../../easy/2843-count-symmetric-integers/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27455,7 +27455,7 @@ flowchart LR
 
 ## <a id="p2848"></a>2848. Points That Intersect With Cars
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/points-that-intersect-with-cars/) · [Lời giải 4 ngôn ngữ](../../easy/2848-points-that-intersect-with-cars/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Prefix Sum · [Đề bài trên LeetCode](https://leetcode.com/problems/points-that-intersect-with-cars/) · [Lời giải 4 ngôn ngữ](../../easy/2848-points-that-intersect-with-cars/) · **[▶ Xem hoạt hình](../../easy/2848-points-that-intersect-with-cars/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27562,7 +27562,7 @@ flowchart TD
 
 ## <a id="p2855"></a>2855. Minimum Right Shifts to Sort the Array
 
-**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-right-shifts-to-sort-the-array/) · [Lời giải 4 ngôn ngữ](../../easy/2855-minimum-right-shifts-to-sort-the-array/)
+**Độ khó:** Dễ · **Tag:** Array · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-right-shifts-to-sort-the-array/) · [Lời giải 4 ngôn ngữ](../../easy/2855-minimum-right-shifts-to-sort-the-array/) · **[▶ Xem hoạt hình](../../easy/2855-minimum-right-shifts-to-sort-the-array/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -27886,7 +27886,7 @@ flowchart TD
 
 ## <a id="p2869"></a>2869. Minimum Operations to Collect Elements
 
-**Độ khó:** Dễ · **Tag:** Array, Hash Table, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-collect-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2869-minimum-operations-to-collect-elements/)
+**Độ khó:** Dễ · **Tag:** Array, Hash Table, Bit Manipulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-operations-to-collect-elements/) · [Lời giải 4 ngôn ngữ](../../easy/2869-minimum-operations-to-collect-elements/) · **[▶ Xem hoạt hình](../../easy/2869-minimum-operations-to-collect-elements/animation.html)**
 
 ### Bài toán hỏi gì
 
@@ -28097,7 +28097,7 @@ flowchart LR
 
 ## <a id="p2899"></a>2899. Last Visited Integers
 
-**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/last-visited-integers/) · [Lời giải 4 ngôn ngữ](../../easy/2899-last-visited-integers/)
+**Độ khó:** Dễ · **Tag:** Array, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/last-visited-integers/) · [Lời giải 4 ngôn ngữ](../../easy/2899-last-visited-integers/) · **[▶ Xem hoạt hình](../../easy/2899-last-visited-integers/animation.html)**
 
 ### Bài toán hỏi gì
 

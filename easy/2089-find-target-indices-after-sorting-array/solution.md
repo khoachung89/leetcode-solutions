@@ -1,6 +1,6 @@
 # 2089. Find Target Indices After Sorting Array
 
-**Difficulty:** Easy · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-target-indices-after-sorting-array/)
+**Difficulty:** Easy · **Tags:** Array, Binary Search, Sorting · [Problem on LeetCode](https://leetcode.com/problems/find-target-indices-after-sorting-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1816. Truncate Sentence
 
-**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/truncate-sentence/)
+**Difficulty:** Easy · **Tags:** Array, String · [Problem on LeetCode](https://leetcode.com/problems/truncate-sentence/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 A sentence is made of words separated by single spaces. Keep only its first `k` words.

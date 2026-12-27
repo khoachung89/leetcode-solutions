@@ -1,6 +1,6 @@
 # 2133. Check if Every Row and Column Contains All Numbers
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/check-if-every-row-and-column-contains-all-numbers/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Matrix · [Problem on LeetCode](https://leetcode.com/problems/check-if-every-row-and-column-contains-all-numbers/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

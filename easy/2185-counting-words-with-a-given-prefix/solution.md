@@ -1,6 +1,6 @@
 # 2185. Counting Words With a Given Prefix
 
-**Difficulty:** Easy · **Tags:** Array, String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/counting-words-with-a-given-prefix/)
+**Difficulty:** Easy · **Tags:** Array, String, String Matching · [Problem on LeetCode](https://leetcode.com/problems/counting-words-with-a-given-prefix/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

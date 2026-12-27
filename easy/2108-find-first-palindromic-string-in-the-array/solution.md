@@ -1,6 +1,6 @@
 # 2108. Find First Palindromic String in the Array
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/find-first-palindromic-string-in-the-array/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers, String · [Problem on LeetCode](https://leetcode.com/problems/find-first-palindromic-string-in-the-array/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

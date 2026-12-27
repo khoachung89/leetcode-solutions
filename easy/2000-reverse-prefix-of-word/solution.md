@@ -1,6 +1,6 @@
 # 2000. Reverse Prefix of Word
 
-**Difficulty:** Easy · **Tags:** Two Pointers, String, Stack · [Problem on LeetCode](https://leetcode.com/problems/reverse-prefix-of-word/)
+**Difficulty:** Easy · **Tags:** Two Pointers, String, Stack · [Problem on LeetCode](https://leetcode.com/problems/reverse-prefix-of-word/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

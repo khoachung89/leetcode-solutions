@@ -1,6 +1,6 @@
 # 1913. Maximum Product Difference Between Two Pairs
 
-**Difficulty:** Easy · **Tags:** Array, Sorting, Quicksort · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-difference-between-two-pairs/)
+**Difficulty:** Easy · **Tags:** Array, Sorting, Quicksort · [Problem on LeetCode](https://leetcode.com/problems/maximum-product-difference-between-two-pairs/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 1863. Sum of All Subset XOR Totals
 
-**Difficulty:** Easy · **Tags:** Array, Math, Backtracking, Bit Manipulation, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-all-subset-xor-totals/)
+**Difficulty:** Easy · **Tags:** Array, Math, Backtracking, Bit Manipulation, Combinatorics, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-all-subset-xor-totals/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2778. Sum of Squares of Special Elements
 
-**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-squares-of-special-elements/)
+**Difficulty:** Easy · **Tags:** Array, Enumeration · [Problem on LeetCode](https://leetcode.com/problems/sum-of-squares-of-special-elements/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2351. First Letter to Appear Twice
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/first-letter-to-appear-twice/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Bit Manipulation, Counting · [Problem on LeetCode](https://leetcode.com/problems/first-letter-to-appear-twice/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

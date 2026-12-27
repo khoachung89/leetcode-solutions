@@ -1,6 +1,6 @@
 # 2144. Minimum Cost of Buying Candies With Discount
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/minimum-cost-of-buying-candies-with-discount/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

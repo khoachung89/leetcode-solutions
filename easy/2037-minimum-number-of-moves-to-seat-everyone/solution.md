@@ -1,6 +1,6 @@
 # 2037. Minimum Number of Moves to Seat Everyone
 
-**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-seat-everyone/)
+**Difficulty:** Easy · **Tags:** Array, Greedy, Sorting, Counting Sort · [Problem on LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-seat-everyone/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

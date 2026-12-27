@@ -1,6 +1,6 @@
 # 2511. Maximum Enemy Forts That Can Be Captured
 
-**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/maximum-enemy-forts-that-can-be-captured/)
+**Difficulty:** Easy · **Tags:** Array, Two Pointers · [Problem on LeetCode](https://leetcode.com/problems/maximum-enemy-forts-that-can-be-captured/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

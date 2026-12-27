@@ -1,6 +1,6 @@
 # 1935. Maximum Number of Words You Can Type
 
-**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-words-you-can-type/)
+**Difficulty:** Easy · **Tags:** Hash Table, String · [Problem on LeetCode](https://leetcode.com/problems/maximum-number-of-words-you-can-type/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

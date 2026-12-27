@@ -1,6 +1,6 @@
 # 2269. Find the K-Beauty of a Number
 
-**Difficulty:** Easy · **Tags:** Math, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-k-beauty-of-a-number/)
+**Difficulty:** Easy · **Tags:** Math, String, Sliding Window · [Problem on LeetCode](https://leetcode.com/problems/find-the-k-beauty-of-a-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

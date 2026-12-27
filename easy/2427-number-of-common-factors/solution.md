@@ -1,6 +1,6 @@
 # 2427. Number of Common Factors
 
-**Difficulty:** Easy · **Tags:** Math, Enumeration, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/number-of-common-factors/)
+**Difficulty:** Easy · **Tags:** Math, Enumeration, Number Theory, Euclidean Algorithm, Greatest Common Divisor · [Problem on LeetCode](https://leetcode.com/problems/number-of-common-factors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2465. Number of Distinct Averages
 
-**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-distinct-averages/)
+**Difficulty:** Easy · **Tags:** Array, Hash Table, Two Pointers, Sorting · [Problem on LeetCode](https://leetcode.com/problems/number-of-distinct-averages/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

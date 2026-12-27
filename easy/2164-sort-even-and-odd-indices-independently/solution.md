@@ -1,6 +1,6 @@
 # 2164. Sort Even and Odd Indices Independently
 
-**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-even-and-odd-indices-independently/)
+**Difficulty:** Easy · **Tags:** Array, Sorting · [Problem on LeetCode](https://leetcode.com/problems/sort-even-and-odd-indices-independently/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

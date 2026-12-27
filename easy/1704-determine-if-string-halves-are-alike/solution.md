@@ -1,6 +1,6 @@
 # 1704. Determine if String Halves Are Alike
 
-**Difficulty:** Easy · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/determine-if-string-halves-are-alike/)
+**Difficulty:** Easy · **Tags:** String, Counting · [Problem on LeetCode](https://leetcode.com/problems/determine-if-string-halves-are-alike/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

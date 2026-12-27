@@ -1,6 +1,6 @@
 # 2578. Split With Minimum Sum
 
-**Difficulty:** Easy · **Tags:** Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/split-with-minimum-sum/)
+**Difficulty:** Easy · **Tags:** Math, Greedy, Sorting · [Problem on LeetCode](https://leetcode.com/problems/split-with-minimum-sum/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Distribute all digits of a positive integer between two new non-negative integers (any order, leading zeros allowed) so that the two numbers add up to as little as possible, and return that sum.

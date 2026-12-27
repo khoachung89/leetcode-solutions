@@ -1,6 +1,6 @@
 # 2485. Find the Pivot Integer
 
-**Difficulty:** Easy · **Tags:** Math, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-pivot-integer/)
+**Difficulty:** Easy · **Tags:** Math, Prefix Sum · [Problem on LeetCode](https://leetcode.com/problems/find-the-pivot-integer/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 Find the integer `x` in `1..n` for which the sum `1 + ... + x` equals the sum `x + ... + n`, or return `-1` if there is none.

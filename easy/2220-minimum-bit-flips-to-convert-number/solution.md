@@ -1,6 +1,6 @@
 # 2220. Minimum Bit Flips to Convert Number
 
-**Difficulty:** Easy · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-bit-flips-to-convert-number/)
+**Difficulty:** Easy · **Tags:** Bit Manipulation · [Problem on LeetCode](https://leetcode.com/problems/minimum-bit-flips-to-convert-number/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

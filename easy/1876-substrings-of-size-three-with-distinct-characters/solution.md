@@ -1,6 +1,6 @@
 # 1876. Substrings of Size Three with Distinct Characters
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Sliding Window, Counting · [Problem on LeetCode](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Sliding Window, Counting · [Problem on LeetCode](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -1,6 +1,6 @@
 # 2068. Check Whether Two Strings are Almost Equivalent
 
-**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent/)
+**Difficulty:** Easy · **Tags:** Hash Table, String, Counting · [Problem on LeetCode](https://leetcode.com/problems/check-whether-two-strings-are-almost-equivalent/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

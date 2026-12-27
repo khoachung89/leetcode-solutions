@@ -1,6 +1,6 @@
 # 1952. Three Divisors
 
-**Difficulty:** Easy · **Tags:** Math, Enumeration, Number Theory, Prime Factorization, Sieve Theory · [Problem on LeetCode](https://leetcode.com/problems/three-divisors/)
+**Difficulty:** Easy · **Tags:** Math, Enumeration, Number Theory, Prime Factorization, Sieve Theory · [Problem on LeetCode](https://leetcode.com/problems/three-divisors/) · [▶ Animation](animation.html) (in Vietnamese and English, open it in a browser)
 
 ## What is asked
 

@@ -99,7 +99,7 @@ flowchart TD
 | 2375 | [Construct Smallest Number From DI String](#p2375) · [▶ Hoạt hình](../../medium/2375-construct-smallest-number-from-di-string/animation.html) | Trung bình | Greedy: write 1..n+1 in order and reverse each run under a 'D' block (stack) |
 | 2434 | [Using a Robot to Print the Lexicographically Smallest String](#p2434) · [▶ Hoạt hình](../../medium/2434-using-a-robot-to-print-the-lexicographically-smallest-string/animation.html) | Trung bình | Greedy stack with suffix minimums |
 | 2454 | [Next Greater Element IV](#p2454) · [▶ Hoạt hình](../../hard/2454-next-greater-element-iv/animation.html) | Khó | Two monotonic stacks (waiting for first and second greater) |
-| 2696 | [Minimum String Length After Removing Substrings](#p2696) | Dễ | Stack cancels matching pairs |
+| 2696 | [Minimum String Length After Removing Substrings](#p2696) · [▶ Hoạt hình](../../easy/2696-minimum-string-length-after-removing-substrings/animation.html) | Dễ | Stack cancels matching pairs |
 | 2736 | [Maximum Sum Queries](#p2736) · [▶ Hoạt hình](../../hard/2736-maximum-sum-queries/animation.html) | Khó | Offline queries sorted by x with a monotonic stack and binary search |
 | 2751 | [Robot Collisions](#p2751) · [▶ Hoạt hình](../../hard/2751-robot-collisions/animation.html) | Khó | Sort by position, stack of right-moving robots |
 | 2818 | [Apply Operations to Maximize Score](#p2818) · [▶ Hoạt hình](../../hard/2818-apply-operations-to-maximize-score/animation.html) | Khó | Prime-factor sieve, monotonic stack for subarray counts, greedy by value with fast power |
@@ -6992,7 +6992,7 @@ flowchart TD
 
 ## <a id="p2696"></a>2696. Minimum String Length After Removing Substrings
 
-**Độ khó:** Dễ · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-string-length-after-removing-substrings/) · [Lời giải 4 ngôn ngữ](../../easy/2696-minimum-string-length-after-removing-substrings/)
+**Độ khó:** Dễ · **Tag:** String, Stack, Simulation · [Đề bài trên LeetCode](https://leetcode.com/problems/minimum-string-length-after-removing-substrings/) · [Lời giải 4 ngôn ngữ](../../easy/2696-minimum-string-length-after-removing-substrings/) · **[▶ Xem hoạt hình](../../easy/2696-minimum-string-length-after-removing-substrings/animation.html)**
 
 ### Bài toán hỏi gì
 
