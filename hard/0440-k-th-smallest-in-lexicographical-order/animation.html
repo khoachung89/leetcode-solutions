@@ -414,23 +414,23 @@ const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4v16H6zM14 4h4v16h-4z", again
 function schedule() {
   clearTimeout(timer);
   const last = at === run.steps.length - 1;
-  if (last) playing = false;
-  const icon = playing ? "pause" : last ? "again" : "play";
+  const icon = last ? "again" : playing ? "pause" : "play";
   $("go").innerHTML = `<svg viewBox="0 0 24 24"><path d="${ICON[icon]}"/></svg>`;
   $("go").setAttribute("aria-label", t(UI[icon]));
   // A screen reader hears each step while the viewer moves by hand, not during playback.
-  $("say").setAttribute("aria-live", playing ? "off" : "polite");
-  if (!playing || document.hidden) return;
+  $("say").setAttribute("aria-live", playing && !last ? "off" : "polite");
+  if (!playing || last || document.hidden) return;
   // Long enough to read the words of this step.
   const s = run.steps[at], letters = plain(s.title).length + plain(s.text).length;
   timer = setTimeout(() => show(at + 1), (1100 + letters * 42) / Number($("speed").value));
 }
+// Only the pause button stops playback: moving to another step or example goes on playing from there.
 function toggle() {
   const last = at === run.steps.length - 1;
-  playing = !playing;
-  if (playing && last) show(0); else schedule();
+  playing = last || !playing;
+  if (last) show(0); else schedule();
 }
-function step(d) { playing = false; show(at + d); }
+function step(d) { show(at + d); }
 
 function words() {
   document.documentElement.lang = lang ? "en" : "vi";
@@ -472,10 +472,10 @@ $("samples").onclick = (e) => {
   load(chosen === "random" ? PROBLEM.random() : PROBLEM.samples[chosen].input);
 };
 $("go").onclick = toggle;
-$("first").onclick = () => { playing = false; show(0); };
+$("first").onclick = () => show(0);
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
-$("seek").oninput = () => { playing = false; show(Number($("seek").value)); };
+$("seek").oninput = () => show(Number($("seek").value));
 $("speed").onchange = schedule;
 document.addEventListener("visibilitychange", schedule);
 document.addEventListener("keydown", (e) => {
